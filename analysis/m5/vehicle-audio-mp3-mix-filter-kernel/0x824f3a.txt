@@ -1,0 +1,50 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00824f3a
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00824f3a, 00824f73]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void M5_0x824f3a(int param_1,int *param_2)
+
+{
+  float fVar1;
+  
+  fVar1 = ((float)*param_2 + (float)*param_2) / (float)param_2[1];
+  *(float *)(param_1 + 0x24) = fVar1;
+  *(float *)(param_1 + 0x20) = 1.0 - fVar1;
+  fVar1 = _DAT_008ae820;
+  *(float *)(param_1 + 0x24) = (float)param_2[2] * *(float *)(param_1 + 0x24) * _DAT_008ae820;
+  *(float *)(param_1 + 0x20) = (float)param_2[2] * *(float *)(param_1 + 0x20) * fVar1;
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+00824f3a MOV ECX,dword ptr [ESP + 0x8]
+00824f3e FILD dword ptr [ECX]
+00824f40 MOV EAX,dword ptr [ESP + 0x4]
+00824f44 FADD ST0,ST0
+00824f46 FIDIV dword ptr [ECX + 0x4]
+00824f49 FST float ptr [EAX + 0x24]
+00824f4c FLD1
+00824f4e FSUB ST0,ST1
+00824f50 FSTP float ptr [EAX + 0x20]
+00824f53 FSTP ST0
+00824f55 FLD float ptr [0x008ae820]
+  READ -> 008ae820
+00824f5b FILD dword ptr [ECX + 0x8]
+00824f5e FMUL float ptr [EAX + 0x24]
+00824f61 FMUL ST1
+00824f63 FSTP float ptr [EAX + 0x24]
+00824f66 FILD dword ptr [ECX + 0x8]
+00824f69 FMUL float ptr [EAX + 0x20]
+00824f6c FMUL ST1
+00824f6e FSTP float ptr [EAX + 0x20]
+00824f71 FSTP ST0
+00824f73 RET
+
+ENTRY XREFS (bounded to decoded seeds)

@@ -1,0 +1,84 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+00648040 <.text+0x247040>:
+  648040:	64 a1 00 00 00 00    	mov    eax,fs:0x0
+  648046:	6a ff                	push   0xffffffff
+  648048:	68 ef 9e 87 00       	push   0x879eef
+  64804d:	50                   	push   eax
+  64804e:	64 89 25 00 00 00 00 	mov    DWORD PTR fs:0x0,esp
+  648055:	53                   	push   ebx
+  648056:	8b 5c 24 14          	mov    ebx,DWORD PTR [esp+0x14]
+  64805a:	56                   	push   esi
+  64805b:	8b f1                	mov    esi,ecx
+  64805d:	3b 9e 68 02 00 00    	cmp    ebx,DWORD PTR [esi+0x268]
+  648063:	8b 44 24 1c          	mov    eax,DWORD PTR [esp+0x1c]
+  648067:	57                   	push   edi
+  648068:	75 0c                	jne    0x648076
+  64806a:	3b 86 74 02 00 00    	cmp    eax,DWORD PTR [esi+0x274]
+  648070:	0f 84 b6 00 00 00    	je     0x64812c
+  648076:	8b be 70 02 00 00    	mov    edi,DWORD PTR [esi+0x270]
+  64807c:	85 ff                	test   edi,edi
+  64807e:	89 9e 68 02 00 00    	mov    DWORD PTR [esi+0x268],ebx
+  648084:	89 86 74 02 00 00    	mov    DWORD PTR [esi+0x274],eax
+  64808a:	74 3d                	je     0x6480c9
+  64808c:	8b cf                	mov    ecx,edi
+  64808e:	e8 7d d1 fe ff       	call   0x635210
+  648093:	8b 47 04             	mov    eax,DWORD PTR [edi+0x4]
+  648096:	85 c0                	test   eax,eax
+  648098:	74 0f                	je     0x6480a9
+  64809a:	6a 00                	push   0x0
+  64809c:	6a 24                	push   0x24
+  64809e:	50                   	push   eax
+  64809f:	b9 30 5b 92 00       	mov    ecx,0x925b30
+  6480a4:	e8 c7 82 f8 ff       	call   0x5d0370
+  6480a9:	6a 00                	push   0x0
+  6480ab:	6a 0c                	push   0xc
+  6480ad:	57                   	push   edi
+  6480ae:	b9 30 5b 92 00       	mov    ecx,0x925b30
+  6480b3:	c7 47 04 00 00 00 00 	mov    DWORD PTR [edi+0x4],0x0
+  6480ba:	e8 b1 82 f8 ff       	call   0x5d0370
+  6480bf:	c7 86 70 02 00 00 00 	mov    DWORD PTR [esi+0x270],0x0
+  6480c6:	00 00 00 
+  6480c9:	85 db                	test   ebx,ebx
+  6480cb:	7c 58                	jl     0x648125
+  6480cd:	e8 9e c2 fe ff       	call   0x634370
+  6480d2:	8b 5c 98 08          	mov    ebx,DWORD PTR [eax+ebx*4+0x8]
+  6480d6:	85 db                	test   ebx,ebx
+  6480d8:	74 4b                	je     0x648125
+  6480da:	8b 86 74 02 00 00    	mov    eax,DWORD PTR [esi+0x274]
+  6480e0:	50                   	push   eax
+  6480e1:	68 98 19 ee 2d       	push   0x2dee1998
+  6480e6:	e8 e5 de e0 ff       	call   0x455fd0
+  6480eb:	8b f8                	mov    edi,eax
+  6480ed:	83 c4 08             	add    esp,0x8
+  6480f0:	85 ff                	test   edi,edi
+  6480f2:	74 31                	je     0x648125
+  6480f4:	6a 00                	push   0x0
+  6480f6:	6a 0c                	push   0xc
+  6480f8:	b9 30 5b 92 00       	mov    ecx,0x925b30
+  6480fd:	e8 ce a8 f8 ff       	call   0x5d29d0
+  648102:	89 44 24 1c          	mov    DWORD PTR [esp+0x1c],eax
+  648106:	85 c0                	test   eax,eax
+  648108:	c7 44 24 14 00 00 00 	mov    DWORD PTR [esp+0x14],0x0
+  64810f:	00 
+  648110:	74 0b                	je     0x64811d
+  648112:	57                   	push   edi
+  648113:	53                   	push   ebx
+  648114:	8b c8                	mov    ecx,eax
+  648116:	e8 b5 f8 ff ff       	call   0x6479d0
+  64811b:	eb 02                	jmp    0x64811f
+  64811d:	33 c0                	xor    eax,eax
+  64811f:	89 86 70 02 00 00    	mov    DWORD PTR [esi+0x270],eax
+  648125:	8b ce                	mov    ecx,esi
+  648127:	e8 e4 bb fe ff       	call   0x633d10
+  64812c:	8b 4c 24 0c          	mov    ecx,DWORD PTR [esp+0xc]
+  648130:	5f                   	pop    edi
+  648131:	5e                   	pop    esi
+  648132:	64 89 0d 00 00 00 00 	mov    DWORD PTR fs:0x0,ecx
+  648139:	5b                   	pop    ebx
+  64813a:	83 c4 0c             	add    esp,0xc
+  64813d:	c2 08 00             	ret    0x8

@@ -1,0 +1,137 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+006880c0 <.text+0x2870c0>:
+  6880c0:	8b 81 98 00 00 00    	mov    0x98(%ecx),%eax
+  6880c6:	c3                   	ret
+  6880c7:	cc                   	int3
+  6880c8:	cc                   	int3
+  6880c9:	cc                   	int3
+  6880ca:	cc                   	int3
+  6880cb:	cc                   	int3
+  6880cc:	cc                   	int3
+  6880cd:	cc                   	int3
+  6880ce:	cc                   	int3
+  6880cf:	cc                   	int3
+  6880d0:	8a 81 a8 00 00 00    	mov    0xa8(%ecx),%al
+  6880d6:	c3                   	ret
+  6880d7:	cc                   	int3
+  6880d8:	cc                   	int3
+  6880d9:	cc                   	int3
+  6880da:	cc                   	int3
+  6880db:	cc                   	int3
+  6880dc:	cc                   	int3
+  6880dd:	cc                   	int3
+  6880de:	cc                   	int3
+  6880df:	cc                   	int3
+  6880e0:	8a 81 dc 00 00 00    	mov    0xdc(%ecx),%al
+  6880e6:	c3                   	ret
+  6880e7:	cc                   	int3
+  6880e8:	cc                   	int3
+  6880e9:	cc                   	int3
+  6880ea:	cc                   	int3
+  6880eb:	cc                   	int3
+  6880ec:	cc                   	int3
+  6880ed:	cc                   	int3
+  6880ee:	cc                   	int3
+  6880ef:	cc                   	int3
+  6880f0:	8b 81 e0 00 00 00    	mov    0xe0(%ecx),%eax
+  6880f6:	c3                   	ret
+  6880f7:	cc                   	int3
+  6880f8:	cc                   	int3
+  6880f9:	cc                   	int3
+  6880fa:	cc                   	int3
+  6880fb:	cc                   	int3
+  6880fc:	cc                   	int3
+  6880fd:	cc                   	int3
+  6880fe:	cc                   	int3
+  6880ff:	cc                   	int3
+  688100:	8b 81 e8 00 00 00    	mov    0xe8(%ecx),%eax
+  688106:	d1 e8                	shr    $1,%eax
+  688108:	83 e0 01             	and    $0x1,%eax
+  68810b:	c3                   	ret
+  68810c:	cc                   	int3
+  68810d:	cc                   	int3
+  68810e:	cc                   	int3
+  68810f:	cc                   	int3
+  688110:	8a 91 b1 00 00 00    	mov    0xb1(%ecx),%dl
+  688116:	33 c0                	xor    %eax,%eax
+  688118:	84 d2                	test   %dl,%dl
+  68811a:	0f 95 c0             	setne  %al
+  68811d:	c3                   	ret
+  68811e:	cc                   	int3
+  68811f:	cc                   	int3
+  688120:	d9 81 d4 00 00 00    	flds   0xd4(%ecx)
+  688126:	c3                   	ret
+  688127:	cc                   	int3
+  688128:	cc                   	int3
+  688129:	cc                   	int3
+  68812a:	cc                   	int3
+  68812b:	cc                   	int3
+  68812c:	cc                   	int3
+  68812d:	cc                   	int3
+  68812e:	cc                   	int3
+  68812f:	cc                   	int3
+  688130:	d9 81 d8 00 00 00    	flds   0xd8(%ecx)
+  688136:	c3                   	ret
+  688137:	cc                   	int3
+  688138:	cc                   	int3
+  688139:	cc                   	int3
+  68813a:	cc                   	int3
+  68813b:	cc                   	int3
+  68813c:	cc                   	int3
+  68813d:	cc                   	int3
+  68813e:	cc                   	int3
+  68813f:	cc                   	int3
+  688140:	8b 41 4c             	mov    0x4c(%ecx),%eax
+  688143:	85 c0                	test   %eax,%eax
+  688145:	74 1a                	je     0x688161
+  688147:	8b c8                	mov    %eax,%ecx
+  688149:	8b 01                	mov    (%ecx),%eax
+  68814b:	ff 50 0c             	call   *0xc(%eax)
+  68814e:	d8 1d 68 09 89 00    	fcomps 0x890968
+  688154:	df e0                	fnstsw %ax
+  688156:	f6 c4 41             	test   $0x41,%ah
+  688159:	75 06                	jne    0x688161
+  68815b:	b8 01 00 00 00       	mov    $0x1,%eax
+  688160:	c3                   	ret
+  688161:	33 c0                	xor    %eax,%eax
+  688163:	c3                   	ret
+  688164:	cc                   	int3
+  688165:	cc                   	int3
+  688166:	cc                   	int3
+  688167:	cc                   	int3
+  688168:	cc                   	int3
+  688169:	cc                   	int3
+  68816a:	cc                   	int3
+  68816b:	cc                   	int3
+  68816c:	cc                   	int3
+  68816d:	cc                   	int3
+  68816e:	cc                   	int3
+  68816f:	cc                   	int3
+  688170:	8b 41 4c             	mov    0x4c(%ecx),%eax
+  688173:	85 c0                	test   %eax,%eax
+  688175:	74 07                	je     0x68817e
+  688177:	8b c8                	mov    %eax,%ecx
+  688179:	8b 01                	mov    (%ecx),%eax
+  68817b:	ff 60 18             	jmp    *0x18(%eax)
+  68817e:	32 c0                	xor    %al,%al
+  688180:	c3                   	ret
+  688181:	cc                   	int3
+  688182:	cc                   	int3
+  688183:	cc                   	int3
+  688184:	cc                   	int3
+  688185:	cc                   	int3
+  688186:	cc                   	int3
+  688187:	cc                   	int3
+  688188:	cc                   	int3
+  688189:	cc                   	int3
+  68818a:	cc                   	int3
+  68818b:	cc                   	int3
+  68818c:	cc                   	int3
+  68818d:	cc                   	int3
+  68818e:	cc                   	int3
+  68818f:	cc                   	int3

@@ -1,0 +1,39 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00825a40
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00825a40, 00825a7c]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void M5_0x825a40(void)
+
+{
+  _DAT_009c2340 = &UNK_00827122;
+  _DAT_009c23a0 = 0x2c;
+  _DAT_009c23a4 = 0x54;
+  _DAT_009c2344 = M5_0x82701d;
+  _DAT_009c2348 = M5_0x826e00;
+  _DAT_009c23a8 = 0x3c;
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+00825a40 MOV dword ptr [0x009c2340],0x827122
+  WRITE -> 009c2340
+00825a4a MOV dword ptr [0x009c23a0],0x2c
+  WRITE -> 009c23a0
+00825a54 MOV dword ptr [0x009c23a4],0x54
+  WRITE -> 009c23a4
+00825a5e MOV dword ptr [0x009c2344],0x82701d
+  WRITE -> 009c2344
+00825a68 MOV dword ptr [0x009c2348],0x826e00
+  WRITE -> 009c2348
+00825a72 MOV dword ptr [0x009c23a8],0x3c
+  WRITE -> 009c23a8
+00825a7c RET
+
+ENTRY XREFS (bounded to decoded seeds)

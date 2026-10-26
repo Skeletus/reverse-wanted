@@ -1,0 +1,193 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 0081a86b
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[0081a86b, 0081a97f] [0081bcd9, 0081bce5]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void M5_0x81a86b(int param_1,undefined4 param_2,int param_3)
+
+{
+  int iVar1;
+  int *piVar2;
+  int iVar3;
+  
+  func_0x0081bccb();
+  if ((*(short *)(param_3 + 0x1c) < *(short *)(param_3 + 0x1e)) &&
+     (iVar1 = func_0x0081e9e7(*(undefined4 *)(param_3 + 0x30)), iVar1 != 0)) {
+    func_0x00819670(iVar1,*(undefined4 *)(param_3 + 0x2c),*(undefined4 *)(param_3 + 0x30));
+    piVar2 = (int *)(*(int *)(param_3 + 0x34) + iVar1);
+    piVar2[2] = param_1;
+    *piVar2 = param_3;
+    piVar2[1] = iVar1;
+    func_0x0081962e(iVar1);
+    iVar3 = iVar1 + 0x18;
+    *(undefined4 *)(iVar1 + 0x10) = *(undefined4 *)(param_3 + 0x28);
+    *(int *)(iVar1 + 0x14) = iVar3;
+    func_0x0081962e(iVar1 + 8);
+    if (*(char *)(param_3 + 0x25) != '\0') {
+      *(undefined **)(iVar1 + 0x20) = &UNK_0081a80f;
+      *(int *)(iVar1 + 0x24) = iVar3;
+      func_0x008311d4(iVar3);
+      iVar3 = iVar1 + 0x2c;
+    }
+    iVar1 = 0;
+    if (*(short *)(param_3 + 0x20) != 0) {
+      do {
+        *(undefined **)(iVar3 + 0x10) = &UNK_0081a801;
+        *(int *)(iVar3 + 0x14) = iVar3;
+        func_0x008318c7(iVar3,iVar3 + 8);
+        iVar3 = iVar3 + 0x1c;
+        iVar1 = iVar1 + 1;
+      } while (iVar1 < (int)(uint)*(ushort *)(param_3 + 0x20));
+    }
+    if (*(char *)(param_3 + 0x26) != '\0') {
+      *(code **)(iVar3 + 8) = M5_0x81a81b;
+      *(int *)(iVar3 + 0xc) = iVar3;
+      func_0x00831208(iVar3);
+      iVar3 = iVar3 + 0x14 + (uint)*(byte *)(iVar3 + 0x10) * 4;
+    }
+    iVar1 = 0;
+    if (*(short *)(param_3 + 0x22) != 0) {
+      do {
+        *(undefined **)(iVar3 + 0x10) = &UNK_0081a841;
+        *(int *)(iVar3 + 0x14) = iVar3;
+        func_0x008316d0(iVar3,iVar3 + 8);
+        iVar3 = iVar3 + 0x1c + (uint)*(byte *)(iVar3 + 0x18) * 4;
+        iVar1 = iVar1 + 1;
+      } while (iVar1 < (int)(uint)*(ushort *)(param_3 + 0x22));
+    }
+    *(short *)(param_3 + 0x1c) = *(short *)(param_3 + 0x1c) + 1;
+  }
+  DAT_009c2189 = DAT_009c2189 + -1;
+                    /* WARNING: Could not recover jumptable at 0x0081bce0. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*_DAT_0090bcec)();
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+0081a86b PUSH ESI
+0081a86c CALL 0x0081bccb
+  UNCONDITIONAL_CALL -> 0081bccb
+0081a871 MOV ESI,dword ptr [ESP + 0x10]
+0081a875 MOV AX,word ptr [ESI + 0x1c]
+0081a879 CMP AX,word ptr [ESI + 0x1e]
+0081a87d JGE 0x0081a890
+  CONDITIONAL_JUMP -> 0081a890
+0081a87f PUSH EDI
+0081a880 PUSH dword ptr [ESI + 0x30]
+0081a883 CALL 0x0081e9e7
+  UNCONDITIONAL_CALL -> 0081e9e7
+0081a888 MOV EDI,EAX
+0081a88a TEST EDI,EDI
+0081a88c POP ECX
+0081a88d JNZ 0x0081a896
+  CONDITIONAL_JUMP -> 0081a896
+0081a88f POP EDI
+0081a890 POP ESI
+0081a891 JMP 0x0081a97b
+  UNCONDITIONAL_JUMP -> 0081a97b
+0081a896 PUSH EBX
+0081a897 PUSH dword ptr [ESI + 0x30]
+0081a89a PUSH dword ptr [ESI + 0x2c]
+0081a89d PUSH EDI
+0081a89e CALL 0x00819670
+  UNCONDITIONAL_CALL -> 00819670
+0081a8a3 MOV EAX,dword ptr [ESI + 0x34]
+0081a8a6 MOV ECX,dword ptr [ESP + 0x1c]
+0081a8aa ADD EAX,EDI
+0081a8ac ADD ESP,0xc
+0081a8af MOV dword ptr [EAX + 0x8],ECX
+0081a8b2 PUSH EDI
+0081a8b3 LEA ECX,[ESI + 0x38]
+0081a8b6 MOV dword ptr [EAX],ESI
+0081a8b8 MOV dword ptr [EAX + 0x4],EDI
+0081a8bb CALL 0x0081962e
+  UNCONDITIONAL_CALL -> 0081962e
+0081a8c0 MOV EAX,dword ptr [ESI + 0x28]
+0081a8c3 LEA EBX,[EDI + 0x18]
+0081a8c6 MOV dword ptr [EDI + 0x10],EAX
+0081a8c9 MOV dword ptr [EDI + 0x14],EBX
+0081a8cc ADD EDI,0x8
+0081a8cf PUSH EDI
+0081a8d0 MOV ECX,0x9c1be8
+0081a8d5 CALL 0x0081962e
+  UNCONDITIONAL_CALL -> 0081962e
+0081a8da CMP byte ptr [ESI + 0x25],0x0
+0081a8de MOV EDI,EBX
+0081a8e0 JZ 0x0081a8f9
+  CONDITIONAL_JUMP -> 0081a8f9
+0081a8e2 MOV ECX,dword ptr [ESP + 0x10]
+0081a8e6 PUSH EDI
+0081a8e7 MOV dword ptr [EDI + 0x8],0x81a80f
+0081a8ee MOV dword ptr [EDI + 0xc],EDI
+0081a8f1 CALL 0x008311d4
+  UNCONDITIONAL_CALL -> 008311d4
+0081a8f6 ADD EDI,0x14
+0081a8f9 XOR EBX,EBX
+0081a8fb CMP word ptr [ESI + 0x20],BX
+0081a8ff JBE 0x0081a923
+  CONDITIONAL_JUMP -> 0081a923
+0081a901 LEA EAX,[EDI + 0x8]
+0081a904 PUSH EAX
+0081a905 PUSH EDI
+0081a906 MOV dword ptr [EDI + 0x10],0x81a801
+0081a90d MOV dword ptr [EDI + 0x14],EDI
+0081a910 CALL 0x008318c7
+  UNCONDITIONAL_CALL -> 008318c7
+0081a915 MOVZX EAX,word ptr [ESI + 0x20]
+0081a919 ADD EDI,0x1c
+0081a91c INC EBX
+0081a91d CMP EBX,EAX
+0081a91f POP ECX
+0081a920 POP ECX
+0081a921 JL 0x0081a901
+  CONDITIONAL_JUMP -> 0081a901
+0081a923 CMP byte ptr [ESI + 0x26],0x0
+0081a927 JZ 0x0081a945
+  CONDITIONAL_JUMP -> 0081a945
+0081a929 MOV ECX,dword ptr [ESP + 0x10]
+0081a92d PUSH EDI
+0081a92e MOV dword ptr [EDI + 0x8],0x81a81b
+0081a935 MOV dword ptr [EDI + 0xc],EDI
+0081a938 CALL 0x00831208
+  UNCONDITIONAL_CALL -> 00831208
+0081a93d MOVZX EAX,byte ptr [EDI + 0x10]
+0081a941 LEA EDI,[EDI + EAX*0x4 + 0x14]
+0081a945 XOR EBX,EBX
+0081a947 CMP word ptr [ESI + 0x22],BX
+0081a94b JBE 0x0081a974
+  CONDITIONAL_JUMP -> 0081a974
+0081a94d LEA EAX,[EDI + 0x8]
+0081a950 PUSH EAX
+0081a951 PUSH EDI
+0081a952 MOV dword ptr [EDI + 0x10],0x81a841
+0081a959 MOV dword ptr [EDI + 0x14],EDI
+0081a95c CALL 0x008316d0
+  UNCONDITIONAL_CALL -> 008316d0
+0081a961 MOVZX EAX,byte ptr [EDI + 0x18]
+0081a965 LEA EDI,[EDI + EAX*0x4 + 0x1c]
+0081a969 MOVZX EAX,word ptr [ESI + 0x22]
+0081a96d INC EBX
+0081a96e CMP EBX,EAX
+0081a970 POP ECX
+0081a971 POP ECX
+0081a972 JL 0x0081a94d
+  CONDITIONAL_JUMP -> 0081a94d
+0081a974 INC word ptr [ESI + 0x1c]
+0081a978 POP EBX
+0081a979 POP EDI
+0081a97a POP ESI
+0081a97b JMP 0x0081bcd9
+  UNCONDITIONAL_JUMP -> 0081bcd9
+0081bcd9 SUB byte ptr [0x009c2189],0x1
+  READ_WRITE -> 009c2189
+0081bce0 JMP dword ptr [0x0090bcec]
+  INDIRECTION -> 0090bcec
+
+ENTRY XREFS (bounded to decoded seeds)

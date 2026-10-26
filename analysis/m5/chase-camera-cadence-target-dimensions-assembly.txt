@@ -1,0 +1,49 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+006cfbda <.text+0x2cebda>:
+  6cfbda:	a1 b0 96 91 00       	mov    eax,ds:0x9196b0
+  6cfbdf:	8b 15 90 97 91 00    	mov    edx,DWORD PTR ds:0x919790
+  6cfbe5:	8b 0d 00 98 91 00    	mov    ecx,DWORD PTR ds:0x919800
+  6cfbeb:	55                   	push   ebp
+  6cfbec:	8b 2d 40 2b 98 00    	mov    ebp,DWORD PTR ds:0x982b40
+  6cfbf2:	83 ed 00             	sub    ebp,0x0
+  6cfbf5:	56                   	push   esi
+  6cfbf6:	8b 35 e4 2b 98 00    	mov    esi,DWORD PTR ds:0x982be4
+  6cfbfc:	57                   	push   edi
+  6cfbfd:	8b 3d e8 2b 98 00    	mov    edi,DWORD PTR ds:0x982be8
+  6cfc03:	74 5c                	je     0x6cfc61
+  6cfc05:	4d                   	dec    ebp
+  6cfc06:	74 3a                	je     0x6cfc42
+  6cfc08:	4d                   	dec    ebp
+  6cfc09:	75 7d                	jne    0x6cfc88
+  6cfc0b:	89 70 14             	mov    DWORD PTR [eax+0x14],esi
+  6cfc0e:	89 78 18             	mov    DWORD PTR [eax+0x18],edi
+  6cfc11:	89 58 10             	mov    DWORD PTR [eax+0x10],ebx
+  6cfc14:	88 1d 58 96 91 00    	mov    BYTE PTR ds:0x919658,bl
+  6cfc1a:	89 5a 10             	mov    DWORD PTR [edx+0x10],ebx
+  6cfc1d:	88 1d 38 97 91 00    	mov    BYTE PTR ds:0x919738,bl
+  6cfc23:	c7 41 14 40 01 00 00 	mov    DWORD PTR [ecx+0x14],0x140
+  6cfc2a:	c7 41 18 f0 00 00 00 	mov    DWORD PTR [ecx+0x18],0xf0
+  6cfc31:	89 59 10             	mov    DWORD PTR [ecx+0x10],ebx
+  6cfc34:	88 1d a8 97 91 00    	mov    BYTE PTR ds:0x9197a8,bl
+  6cfc3a:	88 1d 68 99 91 00    	mov    BYTE PTR ds:0x919968,bl
+  6cfc40:	eb 46                	jmp    0x6cfc88
+  6cfc42:	89 70 14             	mov    DWORD PTR [eax+0x14],esi
+  6cfc45:	89 78 18             	mov    DWORD PTR [eax+0x18],edi
+  6cfc48:	89 58 10             	mov    DWORD PTR [eax+0x10],ebx
+  6cfc4b:	88 1d 58 96 91 00    	mov    BYTE PTR ds:0x919658,bl
+  6cfc51:	c7 42 10 00 00 00 00 	mov    DWORD PTR [edx+0x10],0x0
+  6cfc58:	c6 05 38 97 91 00 00 	mov    BYTE PTR ds:0x919738,0x0
+  6cfc5f:	eb c2                	jmp    0x6cfc23
+  6cfc61:	33 f6                	xor    esi,esi
+  6cfc63:	89 70 10             	mov    DWORD PTR [eax+0x10],esi
+  6cfc66:	c6 05 58 96 91 00 00 	mov    BYTE PTR ds:0x919658,0x0
+  6cfc6d:	89 72 10             	mov    DWORD PTR [edx+0x10],esi
+  6cfc70:	c6 05 38 97 91 00 00 	mov    BYTE PTR ds:0x919738,0x0
+  6cfc77:	89 71 10             	mov    DWORD PTR [ecx+0x10],esi
+  6cfc7a:	c6 05 a8 97 91 00 00 	mov    BYTE PTR ds:0x9197a8,0x0
+  6cfc81:	c6 05 68 99 91 00 00 	mov    BYTE PTR ds:0x919968,0x0

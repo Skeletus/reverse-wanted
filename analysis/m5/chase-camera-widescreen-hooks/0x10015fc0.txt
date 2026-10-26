@@ -1,0 +1,93 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/scripts/NFSMostWanted.WidescreenFix.asi
+SHA256: 7d0c4df27985f958683e3e639b76355483a0d248489be69c09b220351ebaecac
+Entry: 10015fc0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[10015fc0, 10016060]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+float10 M5_0x10015fc0(int *param_1)
+
+{
+  uint uVar1;
+  
+  param_1[7] = *(int *)(*param_1 + 0x60);
+  uVar1 = param_1[6];
+  if ((uVar1 == 1) || (uVar1 == 4)) {
+    _DAT_100562d0 = (float)_DAT_100562c8;
+    _DAT_100562d4 = _DAT_1005505c;
+    _DAT_100562d8 = _DAT_10055058;
+  }
+  else {
+    _DAT_100562d4 = 0x3f000000;
+    _DAT_100562d8 = 0x3f800000;
+    if (10 < uVar1) {
+      _DAT_100562d0 = _DAT_10055060;
+      return (float10)_DAT_10055060;
+    }
+    _DAT_100562d0 = 1.0;
+  }
+  if (param_1[6] == 3) {
+    return (float10)fRam10055054;
+  }
+  return (float10)fRam10055050;
+}
+
+
+ASSEMBLY AND REFERENCES
+10015fc0 PUSH EBP
+10015fc1 MOV EBP,ESP
+10015fc3 MOV ECX,dword ptr [EBP + 0x8]
+10015fc6 MOV EAX,dword ptr [ECX]
+10015fc8 MOV EAX,dword ptr [EAX + 0x60]
+10015fcb MOV dword ptr [ECX + 0x1c],EAX
+10015fce MOV EAX,dword ptr [ECX + 0x18]
+10015fd1 CMP EAX,0x1
+10015fd4 JZ 0x10016019
+  CONDITIONAL_JUMP -> 10016019
+10015fd6 CMP EAX,0x4
+10015fd9 JZ 0x10016019
+  CONDITIONAL_JUMP -> 10016019
+10015fdb MOV dword ptr [0x100562d4],0x3f000000
+  WRITE -> 100562d4
+10015fe5 MOV dword ptr [0x100562d8],0x3f800000
+  WRITE -> 100562d8
+10015fef CMP EAX,0xa
+10015ff2 JBE 0x1001600d
+  CONDITIONAL_JUMP -> 1001600d
+10015ff4 MOVSS XMM0,dword ptr [0x10055060]
+  READ -> 10055060
+10015ffc MOVSS dword ptr [0x100562d0],XMM0
+  WRITE -> 100562d0
+10016004 FLD float ptr DS:[0x10055060]
+1001600b POP EBP
+1001600c RET
+1001600d MOV dword ptr [0x100562d0],0x3f800000
+  WRITE -> 100562d0
+10016017 JMP 0x10016049
+  UNCONDITIONAL_JUMP -> 10016049
+10016019 MOVSS XMM0,dword ptr [0x100562c8]
+  READ -> 100562c8
+10016021 MOVSS dword ptr [0x100562d0],XMM0
+  WRITE -> 100562d0
+10016029 MOVSS XMM0,dword ptr [0x1005505c]
+  READ -> 1005505c
+10016031 MOVSS dword ptr [0x100562d4],XMM0
+  WRITE -> 100562d4
+10016039 MOVSS XMM0,dword ptr [0x10055058]
+  READ -> 10055058
+10016041 MOVSS dword ptr [0x100562d8],XMM0
+  WRITE -> 100562d8
+10016049 CMP dword ptr [ECX + 0x18],0x3
+1001604d JNZ 0x10016058
+  CONDITIONAL_JUMP -> 10016058
+1001604f FLD float ptr DS:[0x10055054]
+10016056 POP EBP
+10016057 RET
+10016058 FLD float ptr DS:[0x10055050]
+1001605f POP EBP
+10016060 RET
+
+ENTRY XREFS (bounded to decoded seeds)

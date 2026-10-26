@@ -1,0 +1,40 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+006a96c0 <.text+0x2a86c0>:
+  6a96c0:	8b 81 b0 00 00 00    	mov    eax,DWORD PTR [ecx+0xb0]
+  6a96c6:	c3                   	ret
+  6a96c7:	cc                   	int3
+  6a96c8:	cc                   	int3
+  6a96c9:	cc                   	int3
+  6a96ca:	cc                   	int3
+  6a96cb:	cc                   	int3
+  6a96cc:	cc                   	int3
+  6a96cd:	cc                   	int3
+  6a96ce:	cc                   	int3
+  6a96cf:	cc                   	int3
+  6a96d0:	8b 44 24 04          	mov    eax,DWORD PTR [esp+0x4]
+  6a96d4:	83 f8 02             	cmp    eax,0x2
+  6a96d7:	73 10                	jae    0x6a96e9
+  6a96d9:	d9 84 81 d4 00 00 00 	fld    DWORD PTR [ecx+eax*4+0xd4]
+  6a96e0:	d8 0d 64 09 89 00    	fmul   DWORD PTR ds:0x890964
+  6a96e6:	c2 04 00             	ret    0x4
+  6a96e9:	d9 05 68 09 89 00    	fld    DWORD PTR ds:0x890968
+  6a96ef:	c2 04 00             	ret    0x4
+  6a96f2:	cc                   	int3
+  6a96f3:	cc                   	int3
+  6a96f4:	cc                   	int3
+  6a96f5:	cc                   	int3
+  6a96f6:	cc                   	int3
+  6a96f7:	cc                   	int3
+  6a96f8:	cc                   	int3
+  6a96f9:	cc                   	int3
+  6a96fa:	cc                   	int3
+  6a96fb:	cc                   	int3
+  6a96fc:	cc                   	int3
+  6a96fd:	cc                   	int3
+  6a96fe:	cc                   	int3
+  6a96ff:	cc                   	int3

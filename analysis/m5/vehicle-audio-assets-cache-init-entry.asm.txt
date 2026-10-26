@@ -1,0 +1,84 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+004c9cb0 <.text+0xc8cb0>:
+  4c9cb0:	6a ff                	push   $0xffffffff
+  4c9cb2:	68 64 c0 86 00       	push   $0x86c064
+  4c9cb7:	64 a1 00 00 00 00    	mov    %fs:0x0,%eax
+  4c9cbd:	50                   	push   %eax
+  4c9cbe:	64 89 25 00 00 00 00 	mov    %esp,%fs:0x0
+  4c9cc5:	83 ec 44             	sub    $0x44,%esp
+  4c9cc8:	53                   	push   %ebx
+  4c9cc9:	56                   	push   %esi
+  4c9cca:	8b f1                	mov    %ecx,%esi
+  4c9ccc:	57                   	push   %edi
+  4c9ccd:	89 74 24 0c          	mov    %esi,0xc(%esp)
+  4c9cd1:	e8 ba 6d ff ff       	call   0x4c0a90
+  4c9cd6:	68 50 ba 4a 00       	push   $0x4aba50
+  4c9cdb:	33 db                	xor    %ebx,%ebx
+  4c9cdd:	68 00 89 4b 00       	push   $0x4b8900
+  4c9ce2:	89 5e 50             	mov    %ebx,0x50(%esi)
+  4c9ce5:	89 5e 54             	mov    %ebx,0x54(%esi)
+  4c9ce8:	89 5e 58             	mov    %ebx,0x58(%esi)
+  4c9ceb:	6a 04                	push   $0x4
+  4c9ced:	6a 44                	push   $0x44
+  4c9cef:	8d 86 bc 00 00 00    	lea    0xbc(%esi),%eax
+  4c9cf5:	bf 01 00 00 00       	mov    $0x1,%edi
+  4c9cfa:	50                   	push   %eax
+  4c9cfb:	89 5c 24 6c          	mov    %ebx,0x6c(%esp)
+  4c9cff:	89 5e 60             	mov    %ebx,0x60(%esi)
+  4c9d02:	89 9e 80 00 00 00    	mov    %ebx,0x80(%esi)
+  4c9d08:	89 9e a0 00 00 00    	mov    %ebx,0xa0(%esi)
+  4c9d0e:	88 9e b0 00 00 00    	mov    %bl,0xb0(%esi)
+  4c9d14:	89 be b4 00 00 00    	mov    %edi,0xb4(%esi)
+  4c9d1a:	89 9e b8 00 00 00    	mov    %ebx,0xb8(%esi)
+  4c9d20:	e8 7b f3 2f 00       	call   0x7c90a0
+  4c9d25:	8b 4c 24 60          	mov    0x60(%esp),%ecx
+  4c9d29:	66 89 9e cc 01 00 00 	mov    %bx,0x1cc(%esi)
+  4c9d30:	66 89 9e ce 01 00 00 	mov    %bx,0x1ce(%esi)
+  4c9d37:	89 9e d0 01 00 00    	mov    %ebx,0x1d0(%esi)
+  4c9d3d:	89 9e d4 01 00 00    	mov    %ebx,0x1d4(%esi)
+  4c9d43:	89 9e d8 01 00 00    	mov    %ebx,0x1d8(%esi)
+  4c9d49:	89 9e dc 01 00 00    	mov    %ebx,0x1dc(%esi)
+  4c9d4f:	89 9e e0 01 00 00    	mov    %ebx,0x1e0(%esi)
+  4c9d55:	89 9e e4 01 00 00    	mov    %ebx,0x1e4(%esi)
+  4c9d5b:	89 9e e8 01 00 00    	mov    %ebx,0x1e8(%esi)
+  4c9d61:	53                   	push   %ebx
+  4c9d62:	89 be f0 01 00 00    	mov    %edi,0x1f0(%esi)
+  4c9d68:	53                   	push   %ebx
+  4c9d69:	89 9e ec 01 00 00    	mov    %ebx,0x1ec(%esi)
+  4c9d6f:	8d be 00 02 00 00    	lea    0x200(%esi),%edi
+  4c9d75:	51                   	push   %ecx
+  4c9d76:	8b cf                	mov    %edi,%ecx
+  4c9d78:	c6 44 24 64 01       	movb   $0x1,0x64(%esp)
+  4c9d7d:	c7 86 f4 01 00 00 ff 	movl   $0xffffffff,0x1f4(%esi)
+  4c9d84:	ff ff ff 
+  4c9d87:	88 9e f8 01 00 00    	mov    %bl,0x1f8(%esi)
+  4c9d8d:	e8 2e 14 fe ff       	call   0x4ab1c0
+  4c9d92:	53                   	push   %ebx
+  4c9d93:	53                   	push   %ebx
+  4c9d94:	8d 8e 14 02 00 00    	lea    0x214(%esi),%ecx
+  4c9d9a:	53                   	push   %ebx
+  4c9d9b:	c6 44 24 64 02       	movb   $0x2,0x64(%esp)
+  4c9da0:	e8 cb 15 fe ff       	call   0x4ab370
+  4c9da5:	8b 54 24 64          	mov    0x64(%esp),%edx
+  4c9da9:	8b 44 24 68          	mov    0x68(%esp),%eax
+  4c9dad:	8b 4c 24 6c          	mov    0x6c(%esp),%ecx
+  4c9db1:	89 86 30 02 00 00    	mov    %eax,0x230(%esi)
+  4c9db7:	89 96 28 02 00 00    	mov    %edx,0x228(%esi)
+  4c9dbd:	c6 86 2c 02 00 00 01 	movb   $0x1,0x22c(%esi)
+  4c9dc4:	88 9e 2d 02 00 00    	mov    %bl,0x22d(%esi)
+  4c9dca:	89 8e 34 02 00 00    	mov    %ecx,0x234(%esi)
+  4c9dd0:	89 9e 38 02 00 00    	mov    %ebx,0x238(%esi)
+  4c9dd6:	89 9e 3c 02 00 00    	mov    %ebx,0x23c(%esi)
+  4c9ddc:	89 9e 40 02 00 00    	mov    %ebx,0x240(%esi)
+  4c9de2:	89 9e 44 02 00 00    	mov    %ebx,0x244(%esi)
+  4c9de8:	89 9e 48 02 00 00    	mov    %ebx,0x248(%esi)
+  4c9dee:	c7 86 50 02 00 00 ff 	movl   $0xffffffff,0x250(%esi)
+  4c9df5:	ff ff ff 
+  4c9df8:	89 9e 54 02 00 00    	mov    %ebx,0x254(%esi)
+  4c9dfe:	c7 86      	movl   $0x2,0x258(%esi)
+  4c9e05:	   

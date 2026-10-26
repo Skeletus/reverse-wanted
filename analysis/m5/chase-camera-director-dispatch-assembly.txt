@@ -1,0 +1,67 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+004307f0 <.text+0x2f7f0>:
+  4307f0:	cc                   	int3
+  4307f1:	00 fe                	add    %bh,%dh
+  4307f3:	ff 8b 8f a4 03 00    	decl   0x3a48f(%ebx)
+  4307f9:	00 33                	add    %dh,(%ebx)
+  4307fb:	c0 85 c9 0f 95 c0 5f 	rolb   $0x5f,-0x3f6af037(%ebp)
+  430802:	83 c4 60             	add    $0x60,%esp
+  430805:	c3                   	ret
+  430806:	a1 b4 2f 8a 00       	mov    0x8a2fb4,%eax
+  43080b:	8b 0d b8 2f 8a 00    	mov    0x8a2fb8,%ecx
+  430811:	8b 15 bc 2f 8a 00    	mov    0x8a2fbc,%edx
+  430817:	56                   	push   %esi
+  430818:	8b 35 24 fe 92 00    	mov    0x92fe24,%esi
+  43081e:	89 44 24 10          	mov    %eax,0x10(%esp)
+  430822:	a1 2c fe 92 00       	mov    0x92fe2c,%eax
+  430827:	89 4c 24 14          	mov    %ecx,0x14(%esp)
+  43082b:	8d 0c 86             	lea    (%esi,%eax,4),%ecx
+  43082e:	3b f1                	cmp    %ecx,%esi
+  430830:	89 54 24 18          	mov    %edx,0x18(%esp)
+  430834:	c7 44 24 08 00 00 00 	movl   $0x0,0x8(%esp)
+  43083b:	00 
+  43083c:	0f 84 bb 00 00 00    	je     0x4308fd
+  430842:	8b 0e                	mov    (%esi),%ecx
+  430844:	8b 11                	mov    (%ecx),%edx
+  430846:	8d 44 24 1c          	lea    0x1c(%esp),%eax
+  43084a:	50                   	push   %eax
+  43084b:	8d 44 24 2c          	lea    0x2c(%esp),%eax
+  43084f:	50                   	push   %eax
+  430850:	ff 12                	call   *(%edx)
+  430852:	84 c0                	test   %al,%al
+  430854:	74 32                	je     0x430888
+  430856:	d9 44 24 58          	flds   0x58(%esp)
+  43085a:	d8 44 24 10          	fadds  0x10(%esp)
+  43085e:	d9 5c 24 10          	fstps  0x10(%esp)
+  430862:	d9 44 24 14          	flds   0x14(%esp)
+  430866:	d8 44 24 5c          	fadds  0x5c(%esp)
+  43086a:	d9 5c 24 14          	fstps  0x14(%esp)
+  43086e:	d9 44 24 60          	flds   0x60(%esp)
+  430872:	d8 44 24 18          	fadds  0x18(%esp)
+  430876:	d9 5c 24 18          	fstps  0x18(%esp)
+  43087a:	d9 44 24 08          	flds   0x8(%esp)
+  43087e:	d8 05 6c 09 89 00    	fadds  0x89096c
+  430884:	d9 5c 24 08          	fstps  0x8(%esp)
+  430888:	8b 0d 24 fe 92 00    	mov    0x92fe24,%ecx
+  43088e:	8b 15 2c fe 92 00    	mov    0x92fe2c,%edx
+  430894:	83 c6 04             	add    $0x4,%esi
+  430897:	8d 04 91             	lea    (%ecx,%edx,4),%eax
+  43089a:	3b f0                	cmp    %eax,%esi
+  43089c:	75 a4                	jne    0x430842
+  43089e:	d9 44 24 08          	flds   0x8(%esp)
+  4308a2:	d8 1d 68 09 89 00    	fcomps 0x890968
+  4308a8:	df e0                	fnstsw %ax
+  4308aa:	f6 c4 41             	test   $0x41,%ah
+  4308ad:	75 4e                	jne    0x4308fd
+  4308af:	d9 05 6c 09 89 00    	flds   0x89096c
+  4308b5:	6a 00                	push   $0x0
+  4308b7:	d8 74 24 0c          	fdivs  0xc(%esp)
+  4308bb:	6a 09                	push   $0x9
+  4308bd:	8d                   	.byte 0x8d
+  4308be:	4c                   	dec    %esp
+  4308bf:	24                   	.byte 0x24

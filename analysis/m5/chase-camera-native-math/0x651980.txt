@@ -1,0 +1,55 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00651980
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00651980, 006519b6]]
+Type provenance: Assembly-supported ECX auto-this / stack argument counts and float widths from camera constructor and callers; semantics remain analyst inferences.
+
+
+void __thiscall M5_0x651980(void *this,float arg1,float arg2,float arg3)
+
+{
+  M5_0x6513c0(this,arg1,arg2,arg3);
+  M5_0x6513c0((void *)((int)this + 0x2c),arg1,arg2,arg3);
+  M5_0x6513c0((void *)((int)this + 0x58),arg1,arg2,arg3);
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+00651980 PUSH EBX
+00651981 MOV EBX,dword ptr [ESP + 0xc]
+00651985 PUSH EBP
+00651986 MOV EBP,dword ptr [ESP + 0xc]
+0065198a PUSH ESI
+0065198b PUSH EDI
+0065198c MOV EDI,dword ptr [ESP + 0x1c]
+00651990 PUSH EDI
+00651991 PUSH EBX
+00651992 PUSH EBP
+00651993 MOV ESI,ECX
+00651995 CALL 0x006513c0
+  UNCONDITIONAL_CALL -> 006513c0
+0065199a PUSH EDI
+0065199b PUSH EBX
+0065199c PUSH EBP
+0065199d LEA ECX,[ESI + 0x2c]
+006519a0 CALL 0x006513c0
+  UNCONDITIONAL_CALL -> 006513c0
+006519a5 PUSH EDI
+006519a6 PUSH EBX
+006519a7 PUSH EBP
+006519a8 LEA ECX,[ESI + 0x58]
+006519ab CALL 0x006513c0
+  UNCONDITIONAL_CALL -> 006513c0
+006519b0 POP EDI
+006519b1 POP ESI
+006519b2 POP EBP
+006519b3 POP EBX
+006519b4 RET 0xc
+
+ENTRY XREFS (bounded to decoded seeds)
+0047d6db UNCONDITIONAL_CALL
+0047d6fb UNCONDITIONAL_CALL
+0047d70b UNCONDITIONAL_CALL
+0047d71b UNCONDITIONAL_CALL

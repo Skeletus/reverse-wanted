@@ -1,0 +1,83 @@
+Source: D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe; SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c; bounded objdump range only.
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+004cbf20 <.text+0xcaf20>:
+  4cbf20:	5c                   	pop    esp
+  4cbf21:	81 f9 ff 83 c4 04    	cmp    ecx,0x4c483ff
+  4cbf27:	83 f8 1c             	cmp    eax,0x1c
+  4cbf2a:	7c 1a                	jl     0x4cbf46
+  4cbf2c:	a1 58 e5 8e 00       	mov    eax,ds:0x8ee558
+  4cbf31:	83 e0 0f             	and    eax,0xf
+  4cbf34:	05 00 10 00 00       	add    eax,0x1000
+  4cbf39:	50                   	push   eax
+  4cbf3a:	6a 1c                	push   0x1c
+  4cbf3c:	e8 2f 9b f9 ff       	call   0x465a70
+  4cbf41:	83 c4 08             	add    esp,0x8
+  4cbf44:	eb 21                	jmp    0x4cbf67
+  4cbf46:	8b 0d 58 e5 8e 00    	mov    ecx,DWORD PTR ds:0x8ee558
+  4cbf4c:	68 ff ff ff 7f       	push   0x7fffffff
+  4cbf51:	57                   	push   edi
+  4cbf52:	51                   	push   ecx
+  4cbf53:	e8 f8 8a f9 ff       	call   0x464a50
+  4cbf58:	68 00 10 00 00       	push   0x1000
+  4cbf5d:	6a 1c                	push   0x1c
+  4cbf5f:	e8 0c 9b f9 ff       	call   0x465a70
+  4cbf64:	83 c4 14             	add    esp,0x14
+  4cbf67:	89 44 24 0c          	mov    DWORD PTR [esp+0xc],eax
+  4cbf6b:	3b c7                	cmp    eax,edi
+  4cbf6d:	c7 44 24 18 04 00 00 	mov    DWORD PTR [esp+0x18],0x4
+  4cbf74:	00 
+  4cbf75:	74 09                	je     0x4cbf80
+  4cbf77:	8b c8                	mov    ecx,eax
+  4cbf79:	e8 c2 d7 00 00       	call   0x4d9740
+  4cbf7e:	eb 02                	jmp    0x4cbf82
+  4cbf80:	33 c0                	xor    eax,eax
+  4cbf82:	a3 68 1f 91 00       	mov    ds:0x911f68,eax
+  4cbf87:	8b 10                	mov    edx,DWORD PTR [eax]
+  4cbf89:	6a 02                	push   0x2
+  4cbf8b:	8b c8                	mov    ecx,eax
+  4cbf8d:	89 5c 24 1c          	mov    DWORD PTR [esp+0x1c],ebx
+  4cbf91:	ff 52 04             	call   DWORD PTR [edx+0x4]
+  4cbf94:	a1 58 e5 8e 00       	mov    eax,ds:0x8ee558
+  4cbf99:	50                   	push   eax
+  4cbf9a:	e8 e1 80 f9 ff       	call   0x464080
+  4cbf9f:	83 c4 04             	add    esp,0x4
+  4cbfa2:	83 f8 24             	cmp    eax,0x24
+  4cbfa5:	7c 1a                	jl     0x4cbfc1
+  4cbfa7:	a1 58 e5 8e 00       	mov    eax,ds:0x8ee558
+  4cbfac:	83 e0 0f             	and    eax,0xf
+  4cbfaf:	05 00 10 00 00       	add    eax,0x1000
+  4cbfb4:	50                   	push   eax
+  4cbfb5:	6a 24                	push   0x24
+  4cbfb7:	e8 b4 9a f9 ff       	call   0x465a70
+  4cbfbc:	83 c4 08             	add    esp,0x8
+  4cbfbf:	eb 21                	jmp    0x4cbfe2
+  4cbfc1:	8b 0d 58 e5 8e 00    	mov    ecx,DWORD PTR ds:0x8ee558
+  4cbfc7:	68 ff ff ff 7f       	push   0x7fffffff
+  4cbfcc:	57                   	push   edi
+  4cbfcd:	51                   	push   ecx
+  4cbfce:	e8 7d 8a f9 ff       	call   0x464a50
+  4cbfd3:	68 00 10 00 00       	push   0x1000
+  4cbfd8:	6a 24                	push   0x24
+  4cbfda:	e8 91 9a f9 ff       	call   0x465a70
+  4cbfdf:	83 c4 14             	add    esp,0x14
+  4cbfe2:	89 44 24 0c          	mov    DWORD PTR [esp+0xc],eax
+  4cbfe6:	3b c7                	cmp    eax,edi
+  4cbfe8:	c7 44 24 18 05 00 00 	mov    DWORD PTR [esp+0x18],0x5
+  4cbfef:	00 
+  4cbff0:	74 09                	je     0x4cbffb
+  4cbff2:	8b c8                	mov    ecx,eax
+  4cbff4:	e8 37 9c 01 00       	call   0x4e5c30
+  4cbff9:	eb 02                	jmp    0x4cbffd
+  4cbffb:	33 c0                	xor    eax,eax
+  4cbffd:	a3 6c 1f 91 00       	mov    ds:0x911f6c,eax
+  4cc002:	8b 10                	mov    edx,DWORD PTR [eax]
+  4cc004:	6a 03                	push   0x3
+  4cc006:	8b c8                	mov    ecx,eax
+  4cc008:	89 5c 24 1c          	mov    DWORD PTR [esp+0x1c],ebx
+  4cc00c:	ff 52 04             	call   DWORD PTR [edx+0x4]
+  4cc00f:	a1 58 e5 8e        	mov    eax,ds:0x8ee558

@@ -1,0 +1,50 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00692eb0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00692eb0, 00692edd]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+float10 __fastcall M5_0x692eb0(int param_1)
+
+{
+  char cVar1;
+  int iVar2;
+  
+  cVar1 = (**(code **)(*(int *)(param_1 + 0x78) + 4))();
+  if ((cVar1 == '\0') && (*(int **)(param_1 + 0x110) != (int *)0x0)) {
+    iVar2 = (**(code **)(**(int **)(param_1 + 0x110) + 8))();
+    return (float10)*(float *)(iVar2 + 0x14);
+  }
+  return (float10)_DAT_00890968;
+}
+
+
+ASSEMBLY AND REFERENCES
+00692eb0 PUSH ESI
+00692eb1 MOV ESI,ECX
+00692eb3 MOV EAX,dword ptr [ESI + 0x78]
+00692eb6 LEA ECX,[ESI + 0x78]
+00692eb9 CALL dword ptr [EAX + 0x4]
+00692ebc TEST AL,AL
+00692ebe JNZ 0x00692ed6
+  CONDITIONAL_JUMP -> 00692ed6
+00692ec0 MOV EAX,dword ptr [ESI + 0x110]
+00692ec6 TEST EAX,EAX
+00692ec8 JZ 0x00692ed6
+  CONDITIONAL_JUMP -> 00692ed6
+00692eca MOV ECX,EAX
+00692ecc MOV EDX,dword ptr [ECX]
+00692ece CALL dword ptr [EDX + 0x8]
+00692ed1 FLD float ptr [EAX + 0x14]
+00692ed4 POP ESI
+00692ed5 RET
+00692ed6 FLD float ptr [0x00890968]
+  READ -> 00890968
+00692edc POP ESI
+00692edd RET
+
+ENTRY XREFS (bounded to decoded seeds)

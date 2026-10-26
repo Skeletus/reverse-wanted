@@ -1,0 +1,154 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 004bd010
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[004bd010, 004bd122]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 __thiscall M5_0x4bd010(undefined4 param_1,int param_2)
+
+{
+  int iVar1;
+  undefined4 uVar2;
+  undefined4 *unaff_FS_OFFSET;
+  undefined4 uStack_c;
+  undefined *puStack_8;
+  undefined4 uStack_4;
+  
+  uStack_4 = 0xffffffff;
+  puStack_8 = &UNK_0086ba56;
+  uStack_c = *unaff_FS_OFFSET;
+  *unaff_FS_OFFSET = &uStack_c;
+  if (param_2 == 0) {
+    iVar1 = func_0x00464080(_DAT_008ee558,param_1);
+    if (iVar1 < 0xd8) {
+      func_0x00464a50(_DAT_008ee558,0,0x7fffffff);
+      iVar1 = func_0x00465a70(0xd8,0x1000);
+    }
+    else {
+      iVar1 = func_0x00465a70(0xd8,(_DAT_008ee558 & 0xf) + 0x1000);
+    }
+    uStack_4 = 0;
+  }
+  else {
+    iVar1 = func_0x00464080(_DAT_008ee558,param_1);
+    if (iVar1 < 0xd8) {
+      func_0x00464a50(_DAT_008ee558,0,0x7fffffff);
+      iVar1 = func_0x00465a70(0xd8,0x1040);
+    }
+    else {
+      iVar1 = func_0x00465a70(0xd8,(_DAT_008ee558 & 0xf) + 0x1040);
+    }
+    uStack_4 = 1;
+  }
+  if (iVar1 != 0) {
+    uVar2 = func_0x004b4a20(iVar1);
+    *unaff_FS_OFFSET = uStack_c;
+    return uVar2;
+  }
+  *unaff_FS_OFFSET = uStack_c;
+  return 0;
+}
+
+
+ASSEMBLY AND REFERENCES
+004bd010 PUSH -0x1
+004bd012 PUSH 0x86ba56
+004bd017 MOV EAX,FS:[0x0]
+004bd01d PUSH EAX
+004bd01e MOV dword ptr FS:[0x0],ESP
+004bd025 PUSH ECX
+004bd026 MOV EAX,dword ptr [ESP + 0x14]
+004bd02a MOV ECX,dword ptr [0x008ee558]
+  READ -> 008ee558
+004bd030 TEST EAX,EAX
+004bd032 MOV EAX,[0x008ee718]
+  READ -> 008ee718
+004bd037 PUSH ECX
+004bd038 MOV dword ptr [ESP + 0x18],EAX
+004bd03c JNZ 0x004bd09c
+  CONDITIONAL_JUMP -> 004bd09c
+004bd03e CALL 0x00464080
+  UNCONDITIONAL_CALL -> 00464080
+004bd043 ADD ESP,0x4
+004bd046 CMP EAX,0xd8
+004bd04b JL 0x004bd06a
+  CONDITIONAL_JUMP -> 004bd06a
+004bd04d MOV EAX,[0x008ee558]
+  READ -> 008ee558
+004bd052 AND EAX,0xf
+004bd055 ADD EAX,0x1000
+004bd05a PUSH EAX
+004bd05b PUSH 0xd8
+004bd060 CALL 0x00465a70
+  UNCONDITIONAL_CALL -> 00465a70
+004bd065 ADD ESP,0x8
+004bd068 JMP 0x004bd08f
+  UNCONDITIONAL_JUMP -> 004bd08f
+004bd06a MOV EDX,dword ptr [0x008ee558]
+  READ -> 008ee558
+004bd070 PUSH 0x7fffffff
+004bd075 PUSH 0x0
+004bd077 PUSH EDX
+004bd078 CALL 0x00464a50
+  UNCONDITIONAL_CALL -> 00464a50
+004bd07d PUSH 0x1000
+004bd082 PUSH 0xd8
+004bd087 CALL 0x00465a70
+  UNCONDITIONAL_CALL -> 00465a70
+004bd08c ADD ESP,0x14
+004bd08f MOV dword ptr [ESP],EAX
+004bd092 MOV dword ptr [ESP + 0xc],0x0
+004bd09a JMP 0x004bd0f8
+  UNCONDITIONAL_JUMP -> 004bd0f8
+004bd09c CALL 0x00464080
+  UNCONDITIONAL_CALL -> 00464080
+004bd0a1 ADD ESP,0x4
+004bd0a4 CMP EAX,0xd8
+004bd0a9 JL 0x004bd0c8
+  CONDITIONAL_JUMP -> 004bd0c8
+004bd0ab MOV EAX,[0x008ee558]
+  READ -> 008ee558
+004bd0b0 AND EAX,0xf
+004bd0b3 ADD EAX,0x1040
+004bd0b8 PUSH EAX
+004bd0b9 PUSH 0xd8
+004bd0be CALL 0x00465a70
+  UNCONDITIONAL_CALL -> 00465a70
+004bd0c3 ADD ESP,0x8
+004bd0c6 JMP 0x004bd0ed
+  UNCONDITIONAL_JUMP -> 004bd0ed
+004bd0c8 MOV EDX,dword ptr [0x008ee558]
+  READ -> 008ee558
+004bd0ce PUSH 0x7fffffff
+004bd0d3 PUSH 0x0
+004bd0d5 PUSH EDX
+004bd0d6 CALL 0x00464a50
+  UNCONDITIONAL_CALL -> 00464a50
+004bd0db PUSH 0x1040
+004bd0e0 PUSH 0xd8
+004bd0e5 CALL 0x00465a70
+  UNCONDITIONAL_CALL -> 00465a70
+004bd0ea ADD ESP,0x14
+004bd0ed MOV dword ptr [ESP],EAX
+004bd0f0 MOV dword ptr [ESP + 0xc],0x1
+004bd0f8 TEST EAX,EAX
+004bd0fa JZ 0x004bd112
+  CONDITIONAL_JUMP -> 004bd112
+004bd0fc MOV ECX,EAX
+004bd0fe CALL 0x004b4a20
+  UNCONDITIONAL_CALL -> 004b4a20
+004bd103 MOV ECX,dword ptr [ESP + 0x4]
+004bd107 MOV dword ptr FS:[0x0],ECX
+004bd10e ADD ESP,0x10
+004bd111 RET
+004bd112 MOV ECX,dword ptr [ESP + 0x4]
+004bd116 XOR EAX,EAX
+004bd118 MOV dword ptr FS:[0x0],ECX
+004bd11f ADD ESP,0x10
+004bd122 RET
+
+ENTRY XREFS (bounded to decoded seeds)

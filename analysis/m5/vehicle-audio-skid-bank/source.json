@@ -1,0 +1,13 @@
+{
+  "source": "D:\\NFS MW\\Need for Speed Most Wanted 2005\\SOUND\\SKIDS\\SKID_BIG_MB.abk",
+  "sha256": "cf1f35f31b732cbce6eaed4bef81a792aeb53e14c1f8e3dcd3011772d32d7402",
+  "bytes": 163956,
+  "entry_file_offset": "0xb4",
+  "code_end_exclusive": "0xc30",
+  "method": "Raw x86-32 import. Ghidra in-memory E8 indices replaced with analyst stubs; original installation untouched.",
+  "limitation": "Patched call targets are analyst-only; original one-pointer cdecl primitives independently verified against native table90bc40 / loader81ab36. All imports used by this bank are recovered in vehicle-audio-skid-primitives.",
+  "calls": 141,
+  "native_primitive_table": "0x90bc40",
+  "native_loader": "0x81ab36",
+  "executable_sha256": "80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c"
+}

@@ -1,0 +1,41 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 004b34d0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[004b34d0, 004b3506]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void __thiscall M5_0x4b34d0(int param_1,float param_2)
+
+{
+  float fVar1;
+  float fVar2;
+  
+  fVar1 = *(float *)(param_1 + 0x120) * _DAT_00896b58;
+  *(undefined4 *)(param_1 + 0x11c) = *(undefined4 *)(param_1 + 0x118);
+  fVar2 = param_2 * _DAT_00890ea8;
+  *(float *)(param_1 + 0x118) = param_2;
+  *(float *)(param_1 + 0x120) = fVar2 + fVar1;
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+004b34d0 FLD float ptr [ECX + 0x120]
+004b34d6 MOV EAX,dword ptr [ECX + 0x118]
+004b34dc FMUL float ptr [0x00896b58]
+  READ -> 00896b58
+004b34e2 MOV EDX,dword ptr [ESP + 0x4]
+004b34e6 FLD float ptr [ESP + 0x4]
+004b34ea MOV dword ptr [ECX + 0x11c],EAX
+004b34f0 FMUL float ptr [0x00890ea8]
+  READ -> 00890ea8
+004b34f6 MOV dword ptr [ECX + 0x118],EDX
+004b34fc FADDP
+004b34fe FSTP float ptr [ECX + 0x120]
+004b3504 RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)

@@ -1,0 +1,482 @@
+{
+  "stage1": "D:\\Repositorios Github\\reverse-most-wanted\\analysis\\m5\\vehicle-audio-mp3-stage1-decoder",
+  "stage2": "D:\\Repositorios Github\\reverse-most-wanted\\analysis\\m5\\vehicle-audio-mp3-stage2-startup",
+  "scenarios": {
+    "automatic_accel_coast_brake": {
+      "rows": 1200,
+      "shared_fields": 232,
+      "required_unchanged_fields": 222,
+      "changed_fields": {
+        "engine_bank_voice2_gain": 2,
+        "engine_bank_voice3_gain": 2,
+        "engine_bank_voice4_gain": 2,
+        "engine_bank_voice5_gain": 4,
+        "engine_bank_voice6_gain": 5,
+        "engine_bank_voice7_gain": 4,
+        "pcm_peak": 10
+      },
+      "unexpected_changes": {},
+      "before": {
+        "frames": 480000,
+        "seconds": 10.0,
+        "rms_fs": 0.327332661118353,
+        "rms_dbfs": -9.700213176101691,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 3518
+      },
+      "after": {
+        "frames": 480000,
+        "seconds": 10.0,
+        "rms_fs": 0.3273360847315758,
+        "rms_dbfs": -9.700122329771222,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 3518
+      },
+      "clips_before": 3516,
+      "clips_after": 3516
+    },
+    "brake_wheel_lock_handbrake": {
+      "rows": 600,
+      "shared_fields": 232,
+      "required_unchanged_fields": 222,
+      "changed_fields": {
+        "engine_bank_voice2_gain": 2,
+        "engine_bank_voice3_gain": 4,
+        "engine_bank_voice4_gain": 4,
+        "engine_bank_voice5_gain": 2,
+        "engine_bank_voice6_gain": 4,
+        "engine_bank_voice7_gain": 2,
+        "pcm_peak": 144
+      },
+      "unexpected_changes": {},
+      "before": {
+        "frames": 240000,
+        "seconds": 5.0,
+        "rms_fs": 0.26452379524425296,
+        "rms_dbfs": -11.550705098023425,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 616
+      },
+      "after": {
+        "frames": 240000,
+        "seconds": 5.0,
+        "rms_fs": 0.2645301040119953,
+        "rms_dbfs": -11.550497946122864,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 616
+      },
+      "clips_before": 616,
+      "clips_after": 616
+    },
+    "corner_100_kmh": {
+      "rows": 300,
+      "shared_fields": 232,
+      "required_unchanged_fields": 222,
+      "changed_fields": {
+        "engine_bank_voice2_gain": 3,
+        "engine_bank_voice3_gain": 2,
+        "engine_bank_voice4_gain": 2,
+        "pcm_peak": 238
+      },
+      "unexpected_changes": {},
+      "before": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.20067373674116865,
+        "rms_dbfs": -13.95018924529129,
+        "peak_fs": 0.866851806640625,
+        "full_scale_pcm_samples": 0
+      },
+      "after": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.20065797986075157,
+        "rms_dbfs": -13.950871287197034,
+        "peak_fs": 0.866851806640625,
+        "full_scale_pcm_samples": 0
+      },
+      "clips_before": 0,
+      "clips_after": 0
+    },
+    "corner_160_kmh": {
+      "rows": 300,
+      "shared_fields": 232,
+      "required_unchanged_fields": 222,
+      "changed_fields": {
+        "engine_bank_voice2_gain": 3,
+        "engine_bank_voice3_gain": 2,
+        "engine_bank_voice4_gain": 2,
+        "pcm_peak": 298
+      },
+      "unexpected_changes": {},
+      "before": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.18945798735589273,
+        "rms_dbfs": -14.449741611794932,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 2
+      },
+      "after": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.1894605914384631,
+        "rms_dbfs": -14.449622225863068,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 2
+      },
+      "clips_before": 2,
+      "clips_after": 2
+    },
+    "corner_40_kmh": {
+      "rows": 300,
+      "shared_fields": 232,
+      "required_unchanged_fields": 222,
+      "changed_fields": {
+        "engine_bank_voice1_gain": 2,
+        "engine_bank_voice2_gain": 2,
+        "engine_bank_voice3_gain": 3,
+        "engine_bank_voice4_gain": 3
+      },
+      "unexpected_changes": {},
+      "before": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.24299193895765991,
+        "rms_dbfs": -12.288162669949402,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 82
+      },
+      "after": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.2429964995277142,
+        "rms_dbfs": -12.287999651222856,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 82
+      },
+      "clips_before": 82,
+      "clips_after": 82
+    },
+    "first_gear_high_rpm": {
+      "rows": 720,
+      "shared_fields": 232,
+      "required_unchanged_fields": 222,
+      "changed_fields": {
+        "engine_bank_voice5_gain": 2,
+        "engine_bank_voice6_gain": 2,
+        "engine_bank_voice7_gain": 2,
+        "pcm_peak": 10
+      },
+      "unexpected_changes": {},
+      "before": {
+        "frames": 288000,
+        "seconds": 6.0,
+        "rms_fs": 0.35646529353582335,
+        "rms_dbfs": -8.959654957735768,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 1318
+      },
+      "after": {
+        "frames": 288000,
+        "seconds": 6.0,
+        "rms_fs": 0.3564695339059201,
+        "rms_dbfs": -8.959551634443743,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 1318
+      },
+      "clips_before": 1316,
+      "clips_after": 1316
+    },
+    "gentle_acceleration": {
+      "rows": 600,
+      "shared_fields": 232,
+      "required_unchanged_fields": 222,
+      "changed_fields": {
+        "engine_bank_voice7_gain": 2,
+        "pcm_peak": 1
+      },
+      "unexpected_changes": {},
+      "before": {
+        "frames": 240000,
+        "seconds": 5.0,
+        "rms_fs": 0.24527262593257879,
+        "rms_dbfs": -12.207018385225442,
+        "peak_fs": 0.70947265625,
+        "full_scale_pcm_samples": 0
+      },
+      "after": {
+        "frames": 240000,
+        "seconds": 5.0,
+        "rms_fs": 0.24527502336124093,
+        "rms_dbfs": -12.206933485009106,
+        "peak_fs": 0.70947265625,
+        "full_scale_pcm_samples": 0
+      },
+      "clips_before": 0,
+      "clips_after": 0
+    },
+    "idle": {
+      "rows": 360,
+      "shared_fields": 232,
+      "required_unchanged_fields": 222,
+      "changed_fields": {},
+      "unexpected_changes": {},
+      "before": {
+        "frames": 144000,
+        "seconds": 3.0,
+        "rms_fs": 0.1876903526732267,
+        "rms_dbfs": -14.531160992800432,
+        "peak_fs": 0.42578125,
+        "full_scale_pcm_samples": 0
+      },
+      "after": {
+        "frames": 144000,
+        "seconds": 3.0,
+        "rms_fs": 0.1876903526732267,
+        "rms_dbfs": -14.531160992800432,
+        "peak_fs": 0.42578125,
+        "full_scale_pcm_samples": 0
+      },
+      "clips_before": 0,
+      "clips_after": 0
+    },
+    "manual_79_128_kmh_shifts": {
+      "rows": 960,
+      "shared_fields": 232,
+      "required_unchanged_fields": 222,
+      "changed_fields": {
+        "engine_bank_voice5_gain": 2,
+        "engine_bank_voice6_gain": 2,
+        "engine_bank_voice7_gain": 2,
+        "pcm_peak": 10
+      },
+      "unexpected_changes": {},
+      "before": {
+        "frames": 384000,
+        "seconds": 8.0,
+        "rms_fs": 0.3690554018273914,
+        "rms_dbfs": -8.65816867129785,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 2430
+      },
+      "after": {
+        "frames": 384000,
+        "seconds": 8.0,
+        "rms_fs": 0.36905847361714883,
+        "rms_dbfs": -8.658096375605512,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 2430
+      },
+      "clips_before": 2426,
+      "clips_after": 2426
+    },
+    "stationary_steering": {
+      "rows": 360,
+      "shared_fields": 232,
+      "required_unchanged_fields": 222,
+      "changed_fields": {},
+      "unexpected_changes": {},
+      "before": {
+        "frames": 144000,
+        "seconds": 3.0,
+        "rms_fs": 0.1876903526732267,
+        "rms_dbfs": -14.531160992800432,
+        "peak_fs": 0.42578125,
+        "full_scale_pcm_samples": 0
+      },
+      "after": {
+        "frames": 144000,
+        "seconds": 3.0,
+        "rms_fs": 0.1876903526732267,
+        "rms_dbfs": -14.531160992800432,
+        "peak_fs": 0.42578125,
+        "full_scale_pcm_samples": 0
+      },
+      "clips_before": 0,
+      "clips_after": 0
+    },
+    "stop_pause_reset_resume": {
+      "rows": 720,
+      "shared_fields": 232,
+      "required_unchanged_fields": 222,
+      "changed_fields": {
+        "clipped_samples": 82,
+        "engine_bank_voice1_gain": 2,
+        "engine_bank_voice2_gain": 6,
+        "engine_bank_voice3_gain": 4,
+        "engine_bank_voice4_gain": 2,
+        "engine_bank_voice5_gain": 6,
+        "engine_bank_voice6_gain": 7,
+        "engine_bank_voice7_gain": 4,
+        "pcm_peak": 10
+      },
+      "unexpected_changes": {},
+      "before": {
+        "frames": 288000,
+        "seconds": 6.0,
+        "rms_fs": 0.2924302568824479,
+        "rms_dbfs": -10.679553884812647,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 1158
+      },
+      "after": {
+        "frames": 288000,
+        "seconds": 6.0,
+        "rms_fs": 0.29243548915736356,
+        "rms_dbfs": -10.679398474916333,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 1156
+      },
+      "clips_before": 1158,
+      "clips_after": 1156
+    }
+  },
+  "final_csv_header_count": 249,
+  "final_manual_shift_transitions": [
+    {
+      "time_s": "0.008333333",
+      "gear": "1",
+      "crank_rpm": "836.682922363",
+      "audio_control_rpm": "1029.248535156",
+      "audio_engine_rpm": "1029.248535156",
+      "mapped_rpm": "1520.421997070",
+      "audio_shift_state": "0",
+      "audio_shift_active": "0",
+      "audio_shift_transition": "0",
+      "audio_shift_scheduled_event": "0"
+    },
+    {
+      "time_s": "2.075000000",
+      "gear": "2",
+      "crank_rpm": "8355.769531250",
+      "audio_control_rpm": "9925.209960938",
+      "audio_engine_rpm": "9965.287109375",
+      "mapped_rpm": "7759.762695312",
+      "audio_shift_state": "1",
+      "audio_shift_active": "1",
+      "audio_shift_transition": "1",
+      "audio_shift_scheduled_event": "0"
+    },
+    {
+      "time_s": "2.291666667",
+      "gear": "2",
+      "crank_rpm": "6800.254394531",
+      "audio_control_rpm": "8180.527832031",
+      "audio_engine_rpm": "9329.174804688",
+      "mapped_rpm": "7315.614746094",
+      "audio_shift_state": "2",
+      "audio_shift_active": "1",
+      "audio_shift_transition": "2",
+      "audio_shift_scheduled_event": "0"
+    },
+    {
+      "time_s": "2.741666667",
+      "gear": "2",
+      "crank_rpm": "7471.766601562",
+      "audio_control_rpm": "8878.657226562",
+      "audio_engine_rpm": "8878.657226562",
+      "mapped_rpm": "7001.053710938",
+      "audio_shift_state": "0",
+      "audio_shift_active": "0",
+      "audio_shift_transition": "0",
+      "audio_shift_scheduled_event": "0"
+    },
+    {
+      "time_s": "3.391666667",
+      "gear": "3",
+      "crank_rpm": "8368.330078125",
+      "audio_control_rpm": "9925.118164062",
+      "audio_engine_rpm": "9965.287109375",
+      "mapped_rpm": "7759.762695312",
+      "audio_shift_state": "1",
+      "audio_shift_active": "1",
+      "audio_shift_transition": "1",
+      "audio_shift_scheduled_event": "0"
+    },
+    {
+      "time_s": "3.608333333",
+      "gear": "3",
+      "crank_rpm": "6601.184082031",
+      "audio_control_rpm": "8020.309570312",
+      "audio_engine_rpm": "8966.534179688",
+      "mapped_rpm": "7062.411132812",
+      "audio_shift_state": "2",
+      "audio_shift_active": "1",
+      "audio_shift_transition": "2",
+      "audio_shift_scheduled_event": "0"
+    },
+    {
+      "time_s": "4.058333333",
+      "gear": "3",
+      "crank_rpm": "6722.175781250",
+      "audio_control_rpm": "8088.734863281",
+      "audio_engine_rpm": "8088.734863281",
+      "mapped_rpm": "6449.512207031",
+      "audio_shift_state": "0",
+      "audio_shift_active": "0",
+      "audio_shift_transition": "0",
+      "audio_shift_scheduled_event": "0"
+    },
+    {
+      "time_s": "6.508333333",
+      "gear": "2",
+      "crank_rpm": "8500.000000000",
+      "audio_control_rpm": "9979.553710938",
+      "audio_engine_rpm": "9957.581054688",
+      "mapped_rpm": "7754.382324219",
+      "audio_shift_state": "4",
+      "audio_shift_active": "1",
+      "audio_shift_transition": "4",
+      "audio_shift_scheduled_event": "0"
+    },
+    {
+      "time_s": "6.608333333",
+      "gear": "2",
+      "crank_rpm": "8500.000000000",
+      "audio_control_rpm": "9999.999023438",
+      "audio_engine_rpm": "9874.248046875",
+      "mapped_rpm": "7696.197265625",
+      "audio_shift_state": "5",
+      "audio_shift_active": "1",
+      "audio_shift_transition": "5",
+      "audio_shift_scheduled_event": "0"
+    },
+    {
+      "time_s": "6.658333333",
+      "gear": "2",
+      "crank_rpm": "8500.000000000",
+      "audio_control_rpm": "10000.000000000",
+      "audio_engine_rpm": "9968.595703125",
+      "mapped_rpm": "7762.072753906",
+      "audio_shift_state": "6",
+      "audio_shift_active": "1",
+      "audio_shift_transition": "6",
+      "audio_shift_scheduled_event": "0"
+    },
+    {
+      "time_s": "6.708333333",
+      "gear": "2",
+      "crank_rpm": "8500.000000000",
+      "audio_control_rpm": "10000.000000000",
+      "audio_engine_rpm": "9768.595703125",
+      "mapped_rpm": "7622.428222656",
+      "audio_shift_state": "7",
+      "audio_shift_active": "1",
+      "audio_shift_transition": "7",
+      "audio_shift_scheduled_event": "0"
+    },
+    {
+      "time_s": "6.725000000",
+      "gear": "2",
+      "crank_rpm": "8500.000000000",
+      "audio_control_rpm": "10000.000000000",
+      "audio_engine_rpm": "10000.000000000",
+      "mapped_rpm": "7784.000000000",
+      "audio_shift_state": "0",
+      "audio_shift_active": "0",
+      "audio_shift_transition": "0",
+      "audio_shift_scheduled_event": "0"
+    }
+  ]
+}

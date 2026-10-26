@@ -1,0 +1,7618 @@
+{
+  "path": "D:\\NFS MW\\Need for Speed Most Wanted 2005\\scripts\\NFSMostWanted.WidescreenFix.asi",
+  "size": 358400,
+  "sha256": "7d0c4df27985f958683e3e639b76355483a0d248489be69c09b220351ebaecac",
+  "machine": "0x14c",
+  "coff_timestamp_raw": 1589636351,
+  "image_base": "0x10000000",
+  "entry_point": "0x10019fb2",
+  "subsystem": 2,
+  "characteristics": "0x2102",
+  "sections": [
+    {
+      "name": ".text",
+      "virtual_size": 250520,
+      "rva": 4096,
+      "raw_size": 250880,
+      "raw_offset": 1024,
+      "characteristics": "0x60000020"
+    },
+    {
+      "name": ".rdata",
+      "virtual_size": 86466,
+      "rva": 258048,
+      "raw_size": 86528,
+      "raw_offset": 251904,
+      "characteristics": "0x40000040"
+    },
+    {
+      "name": ".data",
+      "virtual_size": 8740,
+      "rva": 348160,
+      "raw_size": 5120,
+      "raw_offset": 338432,
+      "characteristics": "0xc0000040"
+    },
+    {
+      "name": ".rsrc",
+      "virtual_size": 1496,
+      "rva": 360448,
+      "raw_size": 1536,
+      "raw_offset": 343552,
+      "characteristics": "0x40000040"
+    },
+    {
+      "name": ".reloc",
+      "virtual_size": 13008,
+      "rva": 364544,
+      "raw_size": 13312,
+      "raw_offset": 345088,
+      "characteristics": "0x42000040"
+    }
+  ],
+  "imports": [
+    {
+      "dll": "KERNEL32.dll",
+      "functions": [
+        {
+          "name": "LoadLibraryW",
+          "iat_va": "0x1003f018"
+        },
+        {
+          "name": "CreateDirectoryA",
+          "iat_va": "0x1003f01c"
+        },
+        {
+          "name": "WaitForSingleObject",
+          "iat_va": "0x1003f020"
+        },
+        {
+          "name": "SetWaitableTimer",
+          "iat_va": "0x1003f024"
+        },
+        {
+          "name": "Sleep",
+          "iat_va": "0x1003f028"
+        },
+        {
+          "name": "CreateWaitableTimerW",
+          "iat_va": "0x1003f02c"
+        },
+        {
+          "name": "VirtualProtect",
+          "iat_va": "0x1003f030"
+        },
+        {
+          "name": "GetModuleHandleA",
+          "iat_va": "0x1003f034"
+        },
+        {
+          "name": "GetModuleHandleExW",
+          "iat_va": "0x1003f038"
+        },
+        {
+          "name": "WritePrivateProfileStringA",
+          "iat_va": "0x1003f03c"
+        },
+        {
+          "name": "GetProcAddress",
+          "iat_va": "0x1003f040"
+        },
+        {
+          "name": "HeapSize",
+          "iat_va": "0x1003f044"
+        },
+        {
+          "name": "SetStdHandle",
+          "iat_va": "0x1003f048"
+        },
+        {
+          "name": "GetProcessHeap",
+          "iat_va": "0x1003f04c"
+        },
+        {
+          "name": "FreeEnvironmentStringsW",
+          "iat_va": "0x1003f050"
+        },
+        {
+          "name": "GetEnvironmentStringsW",
+          "iat_va": "0x1003f054"
+        },
+        {
+          "name": "GetCommandLineW",
+          "iat_va": "0x1003f058"
+        },
+        {
+          "name": "GetCommandLineA",
+          "iat_va": "0x1003f05c"
+        },
+        {
+          "name": "GetOEMCP",
+          "iat_va": "0x1003f060"
+        },
+        {
+          "name": "GetACP",
+          "iat_va": "0x1003f064"
+        },
+        {
+          "name": "GetModuleHandleExA",
+          "iat_va": "0x1003f068"
+        },
+        {
+          "name": "GetModuleFileNameA",
+          "iat_va": "0x1003f06c"
+        },
+        {
+          "name": "GetModuleFileNameW",
+          "iat_va": "0x1003f070"
+        },
+        {
+          "name": "FreeLibrary",
+          "iat_va": "0x1003f074"
+        },
+        {
+          "name": "CreateThread",
+          "iat_va": "0x1003f078"
+        },
+        {
+          "name": "GetCurrentProcess",
+          "iat_va": "0x1003f07c"
+        },
+        {
+          "name": "CloseHandle",
+          "iat_va": "0x1003f080"
+        },
+        {
+          "name": "WriteConsoleW",
+          "iat_va": "0x1003f084"
+        },
+        {
+          "name": "GetModuleHandleW",
+          "iat_va": "0x1003f088"
+        },
+        {
+          "name": "GetLastError",
+          "iat_va": "0x1003f08c"
+        },
+        {
+          "name": "FormatMessageW",
+          "iat_va": "0x1003f090"
+        },
+        {
+          "name": "WideCharToMultiByte",
+          "iat_va": "0x1003f094"
+        },
+        {
+          "name": "RaiseException",
+          "iat_va": "0x1003f098"
+        },
+        {
+          "name": "CreateDirectoryW",
+          "iat_va": "0x1003f09c"
+        },
+        {
+          "name": "CreateFileW",
+          "iat_va": "0x1003f0a0"
+        },
+        {
+          "name": "FindClose",
+          "iat_va": "0x1003f0a4"
+        },
+        {
+          "name": "FindFirstFileExW",
+          "iat_va": "0x1003f0a8"
+        },
+        {
+          "name": "FindNextFileW",
+          "iat_va": "0x1003f0ac"
+        },
+        {
+          "name": "GetFileAttributesExW",
+          "iat_va": "0x1003f0b0"
+        },
+        {
+          "name": "GetFileInformationByHandle",
+          "iat_va": "0x1003f0b4"
+        },
+        {
+          "name": "SetEndOfFile",
+          "iat_va": "0x1003f0b8"
+        },
+        {
+          "name": "SetFilePointerEx",
+          "iat_va": "0x1003f0bc"
+        },
+        {
+          "name": "AreFileApisANSI",
+          "iat_va": "0x1003f0c0"
+        },
+        {
+          "name": "SetLastError",
+          "iat_va": "0x1003f0c4"
+        },
+        {
+          "name": "MultiByteToWideChar",
+          "iat_va": "0x1003f0c8"
+        },
+        {
+          "name": "EncodePointer",
+          "iat_va": "0x1003f0cc"
+        },
+        {
+          "name": "DecodePointer",
+          "iat_va": "0x1003f0d0"
+        },
+        {
+          "name": "EnterCriticalSection",
+          "iat_va": "0x1003f0d4"
+        },
+        {
+          "name": "LeaveCriticalSection",
+          "iat_va": "0x1003f0d8"
+        },
+        {
+          "name": "DeleteCriticalSection",
+          "iat_va": "0x1003f0dc"
+        },
+        {
+          "name": "InitializeCriticalSectionAndSpinCount",
+          "iat_va": "0x1003f0e0"
+        },
+        {
+          "name": "CreateEventW",
+          "iat_va": "0x1003f0e4"
+        },
+        {
+          "name": "SwitchToThread",
+          "iat_va": "0x1003f0e8"
+        },
+        {
+          "name": "TlsAlloc",
+          "iat_va": "0x1003f0ec"
+        },
+        {
+          "name": "TlsGetValue",
+          "iat_va": "0x1003f0f0"
+        },
+        {
+          "name": "TlsSetValue",
+          "iat_va": "0x1003f0f4"
+        },
+        {
+          "name": "TlsFree",
+          "iat_va": "0x1003f0f8"
+        },
+        {
+          "name": "GetSystemTimeAsFileTime",
+          "iat_va": "0x1003f0fc"
+        },
+        {
+          "name": "LCMapStringW",
+          "iat_va": "0x1003f100"
+        },
+        {
+          "name": "GetLocaleInfoW",
+          "iat_va": "0x1003f104"
+        },
+        {
+          "name": "GetStringTypeW",
+          "iat_va": "0x1003f108"
+        },
+        {
+          "name": "GetCPInfo",
+          "iat_va": "0x1003f10c"
+        },
+        {
+          "name": "SetEvent",
+          "iat_va": "0x1003f110"
+        },
+        {
+          "name": "ResetEvent",
+          "iat_va": "0x1003f114"
+        },
+        {
+          "name": "WaitForSingleObjectEx",
+          "iat_va": "0x1003f118"
+        },
+        {
+          "name": "UnhandledExceptionFilter",
+          "iat_va": "0x1003f11c"
+        },
+        {
+          "name": "SetUnhandledExceptionFilter",
+          "iat_va": "0x1003f120"
+        },
+        {
+          "name": "TerminateProcess",
+          "iat_va": "0x1003f124"
+        },
+        {
+          "name": "IsProcessorFeaturePresent",
+          "iat_va": "0x1003f128"
+        },
+        {
+          "name": "IsDebuggerPresent",
+          "iat_va": "0x1003f12c"
+        },
+        {
+          "name": "GetStartupInfoW",
+          "iat_va": "0x1003f130"
+        },
+        {
+          "name": "QueryPerformanceCounter",
+          "iat_va": "0x1003f134"
+        },
+        {
+          "name": "GetCurrentProcessId",
+          "iat_va": "0x1003f138"
+        },
+        {
+          "name": "GetCurrentThreadId",
+          "iat_va": "0x1003f13c"
+        },
+        {
+          "name": "InitializeSListHead",
+          "iat_va": "0x1003f140"
+        },
+        {
+          "name": "RtlUnwind",
+          "iat_va": "0x1003f144"
+        },
+        {
+          "name": "InterlockedFlushSList",
+          "iat_va": "0x1003f148"
+        },
+        {
+          "name": "LoadLibraryExW",
+          "iat_va": "0x1003f14c"
+        },
+        {
+          "name": "ExitProcess",
+          "iat_va": "0x1003f150"
+        },
+        {
+          "name": "HeapFree",
+          "iat_va": "0x1003f154"
+        },
+        {
+          "name": "HeapAlloc",
+          "iat_va": "0x1003f158"
+        },
+        {
+          "name": "HeapReAlloc",
+          "iat_va": "0x1003f15c"
+        },
+        {
+          "name": "IsValidLocale",
+          "iat_va": "0x1003f160"
+        },
+        {
+          "name": "GetUserDefaultLCID",
+          "iat_va": "0x1003f164"
+        },
+        {
+          "name": "EnumSystemLocalesW",
+          "iat_va": "0x1003f168"
+        },
+        {
+          "name": "GetStdHandle",
+          "iat_va": "0x1003f16c"
+        },
+        {
+          "name": "GetFileType",
+          "iat_va": "0x1003f170"
+        },
+        {
+          "name": "FlushFileBuffers",
+          "iat_va": "0x1003f174"
+        },
+        {
+          "name": "WriteFile",
+          "iat_va": "0x1003f178"
+        },
+        {
+          "name": "GetConsoleCP",
+          "iat_va": "0x1003f17c"
+        },
+        {
+          "name": "GetConsoleMode",
+          "iat_va": "0x1003f180"
+        },
+        {
+          "name": "ReadFile",
+          "iat_va": "0x1003f184"
+        },
+        {
+          "name": "GetFileSizeEx",
+          "iat_va": "0x1003f188"
+        },
+        {
+          "name": "ReadConsoleW",
+          "iat_va": "0x1003f18c"
+        },
+        {
+          "name": "IsValidCodePage",
+          "iat_va": "0x1003f190"
+        }
+      ]
+    },
+    {
+      "dll": "USER32.dll",
+      "functions": [
+        {
+          "name": "VkKeyScanW",
+          "iat_va": "0x1003f198"
+        },
+        {
+          "name": "GetMonitorInfoW",
+          "iat_va": "0x1003f19c"
+        },
+        {
+          "name": "MonitorFromWindow",
+          "iat_va": "0x1003f1a0"
+        },
+        {
+          "name": "keybd_event",
+          "iat_va": "0x1003f1a4"
+        },
+        {
+          "name": "EnumDisplaySettingsW",
+          "iat_va": "0x1003f1a8"
+        },
+        {
+          "name": "GetDesktopWindow",
+          "iat_va": "0x1003f1ac"
+        },
+        {
+          "name": "EnumDisplayDevicesW",
+          "iat_va": "0x1003f1b0"
+        }
+      ]
+    },
+    {
+      "dll": "ADVAPI32.dll",
+      "functions": [
+        {
+          "name": "RegQueryValueExA",
+          "iat_va": "0x1003f000"
+        },
+        {
+          "name": "RegOpenKeyExA",
+          "iat_va": "0x1003f004"
+        },
+        {
+          "name": "RegCreateKeyA",
+          "iat_va": "0x1003f008"
+        },
+        {
+          "name": "RegCloseKey",
+          "iat_va": "0x1003f00c"
+        },
+        {
+          "name": "RegSetValueExA",
+          "iat_va": "0x1003f010"
+        }
+      ]
+    }
+  ],
+  "ascii_strings": [
+    {
+      "file_offset": 77,
+      "va": null,
+      "text": "!This program cannot be run in DOS mode."
+    },
+    {
+      "file_offset": 246,
+      "va": null,
+      "text": "5&Rich"
+    },
+    {
+      "file_offset": 528,
+      "va": null,
+      "text": ".text"
+    },
+    {
+      "file_offset": 567,
+      "va": null,
+      "text": "`.rdata"
+    },
+    {
+      "file_offset": 607,
+      "va": null,
+      "text": "@.data"
+    },
+    {
+      "file_offset": 648,
+      "va": null,
+      "text": ".rsrc"
+    },
+    {
+      "file_offset": 687,
+      "va": null,
+      "text": "@.reloc"
+    },
+    {
+      "file_offset": 2993,
+      "va": "0x100017b1",
+      "text": "G4+G0"
+    },
+    {
+      "file_offset": 4500,
+      "va": "0x10001d94",
+      "text": "t%QPR"
+    },
+    {
+      "file_offset": 6051,
+      "va": "0x100023a3",
+      "text": "O8_^["
+    },
+    {
+      "file_offset": 6275,
+      "va": "0x10002483",
+      "text": "O _^["
+    },
+    {
+      "file_offset": 11932,
+      "va": "0x10003a9c",
+      "text": "S VRQP"
+    },
+    {
+      "file_offset": 32619,
+      "va": "0x10008b6b",
+      "text": "t1Vj:W"
+    },
+    {
+      "file_offset": 40244,
+      "va": "0x1000a934",
+      "text": "t6Vj;W"
+    },
+    {
+      "file_offset": 45778,
+      "va": "0x1000bed2",
+      "text": "Qj@PV"
+    },
+    {
+      "file_offset": 45883,
+      "va": "0x1000bf3b",
+      "text": "Qj@PV"
+    },
+    {
+      "file_offset": 45998,
+      "va": "0x1000bfae",
+      "text": "Qj@PV"
+    },
+    {
+      "file_offset": 46112,
+      "va": "0x1000c020",
+      "text": "Qj@PV"
+    },
+    {
+      "file_offset": 47323,
+      "va": "0x1000c4db",
+      "text": "6RPQV"
+    },
+    {
+      "file_offset": 49173,
+      "va": "0x1000cc15",
+      "text": "VVWSP"
+    },
+    {
+      "file_offset": 50789,
+      "va": "0x1000d265",
+      "text": "Qj@RP"
+    },
+    {
+      "file_offset": 54124,
+      "va": "0x1000df6c",
+      "text": "whtW="
+    },
+    {
+      "file_offset": 54244,
+      "va": "0x1000dfe4",
+      "text": "t9=pE"
+    },
+    {
+      "file_offset": 54473,
+      "va": "0x1000e0c9",
+      "text": "wOt8="
+    },
+    {
+      "file_offset": 54640,
+      "va": "0x1000e170",
+      "text": "Rj@QP"
+    },
+    {
+      "file_offset": 54773,
+      "va": "0x1000e1f5",
+      "text": "Qj@PV"
+    },
+    {
+      "file_offset": 54859,
+      "va": "0x1000e24b",
+      "text": "Qj@PV"
+    },
+    {
+      "file_offset": 72491,
+      "va": "0x1001272b",
+      "text": "Qj@PV"
+    },
+    {
+      "file_offset": 72633,
+      "va": "0x100127b9",
+      "text": "Qj@PV"
+    },
+    {
+      "file_offset": 72796,
+      "va": "0x1001285c",
+      "text": "Rj@QP"
+    },
+    {
+      "file_offset": 72891,
+      "va": "0x100128bb",
+      "text": "Qj@PV"
+    },
+    {
+      "file_offset": 72984,
+      "va": "0x10012918",
+      "text": "Qj@PV"
+    },
+    {
+      "file_offset": 73386,
+      "va": "0x10012aaa",
+      "text": "p(;p(t"
+    },
+    {
+      "file_offset": 75918,
+      "va": "0x1001348e",
+      "text": "y(;y(t"
+    },
+    {
+      "file_offset": 83445,
+      "va": "0x100151f5",
+      "text": "Rj@QP"
+    },
+    {
+      "file_offset": 88116,
+      "va": "0x10016434",
+      "text": "u:hhc"
+    },
+    {
+      "file_offset": 88297,
+      "va": "0x100164e9",
+      "text": "6RPQV"
+    },
+    {
+      "file_offset": 89467,
+      "va": "0x1001697b",
+      "text": "F4+F0"
+    },
+    {
+      "file_offset": 91563,
+      "va": "0x100171ab",
+      "text": "QQSWj"
+    },
+    {
+      "file_offset": 93603,
+      "va": "0x100179a3",
+      "text": "PQSVW"
+    },
+    {
+      "file_offset": 93715,
+      "va": "0x10017a13",
+      "text": "PQSVW"
+    },
+    {
+      "file_offset": 94183,
+      "va": "0x10017be7",
+      "text": "PQQVW"
+    },
+    {
+      "file_offset": 97771,
+      "va": "0x100189eb",
+      "text": "QQQPQ"
+    },
+    {
+      "file_offset": 103391,
+      "va": "0x10019fdf",
+      "text": "Y__^["
+    },
+    {
+      "file_offset": 104400,
+      "va": "0x1001a3d0",
+      "text": "Y__^["
+    },
+    {
+      "file_offset": 104497,
+      "va": "0x1001a431",
+      "text": "5ineI"
+    },
+    {
+      "file_offset": 104508,
+      "va": "0x1001a43c",
+      "text": "5Genu"
+    },
+    {
+      "file_offset": 106079,
+      "va": "0x1001aa5f",
+      "text": "t/hT<"
+    },
+    {
+      "file_offset": 108722,
+      "va": "0x1001b4b2",
+      "text": "QQSVWd"
+    },
+    {
+      "file_offset": 116175,
+      "va": "0x1001d1cf",
+      "text": "URPQQhP"
+    },
+    {
+      "file_offset": 116775,
+      "va": "0x1001d427",
+      "text": "BVj(j"
+    },
+    {
+      "file_offset": 118448,
+      "va": "0x1001dab0",
+      "text": "uo_^["
+    },
+    {
+      "file_offset": 119013,
+      "va": "0x1001dce5",
+      "text": "@_^[]"
+    },
+    {
+      "file_offset": 119057,
+      "va": "0x1001dd11",
+      "text": "9p u\""
+    },
+    {
+      "file_offset": 119099,
+      "va": "0x1001dd3b",
+      "text": "ft&9q"
+    },
+    {
+      "file_offset": 119271,
+      "va": "0x1001dde7",
+      "text": "@_^[]"
+    },
+    {
+      "file_offset": 120819,
+      "va": "0x1001e3f3",
+      "text": "SVWUj"
+    },
+    {
+      "file_offset": 120981,
+      "va": "0x1001e495",
+      "text": ";t$,v-"
+    },
+    {
+      "file_offset": 121120,
+      "va": "0x1001e520",
+      "text": "UQPXY]Y["
+    },
+    {
+      "file_offset": 122173,
+      "va": "0x1001e93d",
+      "text": "PPPPP"
+    },
+    {
+      "file_offset": 122192,
+      "va": "0x1001e950",
+      "text": "VVVVV"
+    },
+    {
+      "file_offset": 122205,
+      "va": "0x1001e95d",
+      "text": "VVVVV"
+    },
+    {
+      "file_offset": 124469,
+      "va": "0x1001f235",
+      "text": "~1WPQ"
+    },
+    {
+      "file_offset": 130002,
+      "va": "0x100207d2",
+      "text": "F4_^[]"
+    },
+    {
+      "file_offset": 130144,
+      "va": "0x10020860",
+      "text": "F4_^["
+    },
+    {
+      "file_offset": 132382,
+      "va": "0x1002111e",
+      "text": "A1<Fu"
+    },
+    {
+      "file_offset": 132476,
+      "va": "0x1002117c",
+      "text": "<ItC<Lt3<Tt#<h"
+    },
+    {
+      "file_offset": 132646,
+      "va": "0x10021226",
+      "text": "A<lt'<tt"
+    },
+    {
+      "file_offset": 132716,
+      "va": "0x1002126c",
+      "text": "A1<Fu"
+    },
+    {
+      "file_offset": 132810,
+      "va": "0x100212ca",
+      "text": "<ItC<Lt3<Tt#<h"
+    },
+    {
+      "file_offset": 132980,
+      "va": "0x10021374",
+      "text": "A<lt'<tt"
+    },
+    {
+      "file_offset": 133485,
+      "va": "0x1002156d",
+      "text": "SWj P"
+    },
+    {
+      "file_offset": 134047,
+      "va": "0x1002179f",
+      "text": "SWj P"
+    },
+    {
+      "file_offset": 134416,
+      "va": "0x10021910",
+      "text": "F1<at"
+    },
+    {
+      "file_offset": 134628,
+      "va": "0x100219e4",
+      "text": "F1<gt"
+    },
+    {
+      "file_offset": 135948,
+      "va": "0x10021f0c",
+      "text": "C;^8u"
+    },
+    {
+      "file_offset": 136115,
+      "va": "0x10021fb3",
+      "text": "C;^8u"
+    },
+    {
+      "file_offset": 136312,
+      "va": "0x10022078",
+      "text": "0^_[]"
+    },
+    {
+      "file_offset": 140799,
+      "va": "0x100231ff",
+      "text": "W8^.u<"
+    },
+    {
+      "file_offset": 141148,
+      "va": "0x1002335c",
+      "text": "W8^.u<"
+    },
+    {
+      "file_offset": 152053,
+      "va": "0x10025df5",
+      "text": "wIPS3"
+    },
+    {
+      "file_offset": 153688,
+      "va": "0x10026458",
+      "text": "pwJt8"
+    },
+    {
+      "file_offset": 154032,
+      "va": "0x100265b0",
+      "text": "<ItM<Lt:<Tt'<h"
+    },
+    {
+      "file_offset": 154212,
+      "va": "0x10026664",
+      "text": "?<lt <tt"
+    },
+    {
+      "file_offset": 156202,
+      "va": "0x10026e2a",
+      "text": "f- 8f="
+    },
+    {
+      "file_offset": 158516,
+      "va": "0x10027734",
+      "text": "X[_^]"
+    },
+    {
+      "file_offset": 160420,
+      "va": "0x10027ea4",
+      "text": "rqf;u"
+    },
+    {
+      "file_offset": 160438,
+      "va": "0x10027eb6",
+      "text": "r_f;u"
+    },
+    {
+      "file_offset": 160456,
+      "va": "0x10027ec8",
+      "text": "rMf;u"
+    },
+    {
+      "file_offset": 160474,
+      "va": "0x10027eda",
+      "text": "r;f;u"
+    },
+    {
+      "file_offset": 160661,
+      "va": "0x10027f95",
+      "text": "j0Yf;"
+    },
+    {
+      "file_offset": 160673,
+      "va": "0x10027fa1",
+      "text": "j:Xf;"
+    },
+    {
+      "file_offset": 160911,
+      "va": "0x1002808f",
+      "text": "r}f;u"
+    },
+    {
+      "file_offset": 160929,
+      "va": "0x100280a1",
+      "text": "rkf;u"
+    },
+    {
+      "file_offset": 160947,
+      "va": "0x100280b3",
+      "text": "rYf;u"
+    },
+    {
+      "file_offset": 160965,
+      "va": "0x100280c5",
+      "text": "rGf;u"
+    },
+    {
+      "file_offset": 160983,
+      "va": "0x100280d7",
+      "text": "r5f;u"
+    },
+    {
+      "file_offset": 162767,
+      "va": "0x100287cf",
+      "text": "SSSSS"
+    },
+    {
+      "file_offset": 162922,
+      "va": "0x1002886a",
+      "text": "WWWWW"
+    },
+    {
+      "file_offset": 163292,
+      "va": "0x100289dc",
+      "text": "PPPPP"
+    },
+    {
+      "file_offset": 163797,
+      "va": "0x10028bd5",
+      "text": "ARPRQh"
+    },
+    {
+      "file_offset": 164582,
+      "va": "0x10028ee6",
+      "text": "PPPPPPPP"
+    },
+    {
+      "file_offset": 168289,
+      "va": "0x10029d61",
+      "text": "< t3<"
+    },
+    {
+      "file_offset": 168749,
+      "va": "0x10029f2d",
+      "text": "PPPPP"
+    },
+    {
+      "file_offset": 173912,
+      "va": "0x1002b358",
+      "text": "f9<H}"
+    },
+    {
+      "file_offset": 174450,
+      "va": "0x1002b572",
+      "text": "SSSSS"
+    },
+    {
+      "file_offset": 174498,
+      "va": "0x1002b5a2",
+      "text": "PPPPP"
+    },
+    {
+      "file_offset": 174692,
+      "va": "0x1002b664",
+      "text": "Af;:u"
+    },
+    {
+      "file_offset": 174926,
+      "va": "0x1002b74e",
+      "text": "PPPPP"
+    },
+    {
+      "file_offset": 174979,
+      "va": "0x1002b783",
+      "text": "PPPPP"
+    },
+    {
+      "file_offset": 174999,
+      "va": "0x1002b797",
+      "text": "SWt@jU"
+    },
+    {
+      "file_offset": 175075,
+      "va": "0x1002b7e3",
+      "text": "PPPPP"
+    },
+    {
+      "file_offset": 175237,
+      "va": "0x1002b885",
+      "text": "VVVVV"
+    },
+    {
+      "file_offset": 175253,
+      "va": "0x1002b895",
+      "text": "QQSVW"
+    },
+    {
+      "file_offset": 175296,
+      "va": "0x1002b8c0",
+      "text": "j.Yf;"
+    },
+    {
+      "file_offset": 175401,
+      "va": "0x1002b929",
+      "text": "PVj@W"
+    },
+    {
+      "file_offset": 175422,
+      "va": "0x1002b93e",
+      "text": "j.Xf;"
+    },
+    {
+      "file_offset": 175447,
+      "va": "0x1002b957",
+      "text": "_tqPVj@"
+    },
+    {
+      "file_offset": 175480,
+      "va": "0x1002b978",
+      "text": "uQPVj"
+    },
+    {
+      "file_offset": 175508,
+      "va": "0x1002b994",
+      "text": "j,Yf;"
+    },
+    {
+      "file_offset": 175550,
+      "va": "0x1002b9be",
+      "text": "YYj,Z"
+    },
+    {
+      "file_offset": 175573,
+      "va": "0x1002b9d5",
+      "text": "SSSSS"
+    },
+    {
+      "file_offset": 175699,
+      "va": "0x1002ba53",
+      "text": "u,f9F"
+    },
+    {
+      "file_offset": 175705,
+      "va": "0x1002ba59",
+      "text": "u&htc"
+    },
+    {
+      "file_offset": 176586,
+      "va": "0x1002bdca",
+      "text": "PPPPP"
+    },
+    {
+      "file_offset": 176651,
+      "va": "0x1002be0b",
+      "text": "SSSSS"
+    },
+    {
+      "file_offset": 177108,
+      "va": "0x1002bfd4",
+      "text": "F _^["
+    },
+    {
+      "file_offset": 177193,
+      "va": "0x1002c029",
+      "text": "PPPPP"
+    },
+    {
+      "file_offset": 177391,
+      "va": "0x1002c0ef",
+      "text": "j;Xf9"
+    },
+    {
+      "file_offset": 177519,
+      "va": "0x1002c16f",
+      "text": "j;Xf9"
+    },
+    {
+      "file_offset": 177945,
+      "va": "0x1002c319",
+      "text": "PPPPP"
+    },
+    {
+      "file_offset": 178912,
+      "va": "0x1002c6e0",
+      "text": "PPPPP"
+    },
+    {
+      "file_offset": 179512,
+      "va": "0x1002c938",
+      "text": "PPPPP"
+    },
+    {
+      "file_offset": 179626,
+      "va": "0x1002c9aa",
+      "text": "SSSSS"
+    },
+    {
+      "file_offset": 179811,
+      "va": "0x1002ca63",
+      "text": "SSSSS"
+    },
+    {
+      "file_offset": 179923,
+      "va": "0x1002cad3",
+      "text": "SSSSS"
+    },
+    {
+      "file_offset": 180271,
+      "va": "0x1002cc2f",
+      "text": "PPPPPWS"
+    },
+    {
+      "file_offset": 180461,
+      "va": "0x1002cced",
+      "text": "PP9E u:PPVWP"
+    },
+    {
+      "file_offset": 186938,
+      "va": "0x1002e63a",
+      "text": "D:( t"
+    },
+    {
+      "file_offset": 190059,
+      "va": "0x1002f26b",
+      "text": "D8(Ht'"
+    },
+    {
+      "file_offset": 190265,
+      "va": "0x1002f339",
+      "text": "^f93u"
+    },
+    {
+      "file_offset": 190463,
+      "va": "0x1002f3ff",
+      "text": "(HtMf"
+    },
+    {
+      "file_offset": 190846,
+      "va": "0x1002f57e",
+      "text": "(Ht5F"
+    },
+    {
+      "file_offset": 194472,
+      "va": "0x100303a8",
+      "text": "Wj0XPV"
+    },
+    {
+      "file_offset": 194599,
+      "va": "0x10030427",
+      "text": "SPSVQ"
+    },
+    {
+      "file_offset": 194643,
+      "va": "0x10030453",
+      "text": "SPjdVQ"
+    },
+    {
+      "file_offset": 195136,
+      "va": "0x10030640",
+      "text": "-jd_;"
+    },
+    {
+      "file_offset": 195221,
+      "va": "0x10030695",
+      "text": "PPPPP"
+    },
+    {
+      "file_offset": 195911,
+      "va": "0x10030947",
+      "text": "PPPPP"
+    },
+    {
+      "file_offset": 197883,
+      "va": "0x100310fb",
+      "text": "<$t6f"
+    },
+    {
+      "file_offset": 198107,
+      "va": "0x100311db",
+      "text": "<$tMf"
+    },
+    {
+      "file_offset": 198284,
+      "va": "0x1003128c",
+      "text": "<at.<rt!<wt"
+    },
+    {
+      "file_offset": 198661,
+      "va": "0x10031405",
+      "text": "<=upG8"
+    },
+    {
+      "file_offset": 198836,
+      "va": "0x100314b4",
+      "text": "_^tWh"
+    },
+    {
+      "file_offset": 200149,
+      "va": "0x100319d5",
+      "text": "PVSWS"
+    },
+    {
+      "file_offset": 200207,
+      "va": "0x10031a0f",
+      "text": "PVSWj"
+    },
+    {
+      "file_offset": 200502,
+      "va": "0x10031b36",
+      "text": "PVVVj"
+    },
+    {
+      "file_offset": 201421,
+      "va": "0x10031ecd",
+      "text": "WWWWW"
+    },
+    {
+      "file_offset": 201481,
+      "va": "0x10031f09",
+      "text": "9E WW"
+    },
+    {
+      "file_offset": 201597,
+      "va": "0x10031f7d",
+      "text": "t1RWV"
+    },
+    {
+      "file_offset": 201975,
+      "va": "0x100320f7",
+      "text": "j(hP6"
+    },
+    {
+      "file_offset": 208084,
+      "va": "0x100338d4",
+      "text": "*t`=+"
+    },
+    {
+      "file_offset": 208938,
+      "va": "0x10033c2a",
+      "text": "SSSSj"
+    },
+    {
+      "file_offset": 209548,
+      "va": "0x10033e8c",
+      "text": "SSSSS"
+    },
+    {
+      "file_offset": 209725,
+      "va": "0x10033f3d",
+      "text": "WWWWW"
+    },
+    {
+      "file_offset": 210676,
+      "va": "0x100342f4",
+      "text": "zSSSSj"
+    },
+    {
+      "file_offset": 211881,
+      "va": "0x100347a9",
+      "text": "SVWh "
+    },
+    {
+      "file_offset": 213011,
+      "va": "0x10034c13",
+      "text": "f9:t!V"
+    },
+    {
+      "file_offset": 213133,
+      "va": "0x10034c8d",
+      "text": "WSVPP"
+    },
+    {
+      "file_offset": 215058,
+      "va": "0x10035412",
+      "text": " PjPW"
+    },
+    {
+      "file_offset": 215081,
+      "va": "0x10035429",
+      "text": "$PjQW"
+    },
+    {
+      "file_offset": 215153,
+      "va": "0x10035471",
+      "text": "*PjTW"
+    },
+    {
+      "file_offset": 215176,
+      "va": "0x10035488",
+      "text": "+PjUW"
+    },
+    {
+      "file_offset": 215199,
+      "va": "0x1003549f",
+      "text": ",PjVW"
+    },
+    {
+      "file_offset": 215225,
+      "va": "0x100354b9",
+      "text": "-PjWW"
+    },
+    {
+      "file_offset": 215248,
+      "va": "0x100354d0",
+      "text": ".PjRW"
+    },
+    {
+      "file_offset": 215271,
+      "va": "0x100354e7",
+      "text": "/PjSW"
+    },
+    {
+      "file_offset": 215389,
+      "va": "0x1003555d",
+      "text": "HPjPW"
+    },
+    {
+      "file_offset": 215415,
+      "va": "0x10035577",
+      "text": "LPjQW"
+    },
+    {
+      "file_offset": 217361,
+      "va": "0x10035d11",
+      "text": "Y_^[]"
+    },
+    {
+      "file_offset": 218039,
+      "va": "0x10035fb7",
+      "text": "SVWf9"
+    },
+    {
+      "file_offset": 218231,
+      "va": "0x10036077",
+      "text": "WWWWW"
+    },
+    {
+      "file_offset": 218750,
+      "va": "0x1003627e",
+      "text": "uX9^\\"
+    },
+    {
+      "file_offset": 218985,
+      "va": "0x10036369",
+      "text": "NX9^`t1"
+    },
+    {
+      "file_offset": 219041,
+      "va": "0x100363a1",
+      "text": "9^\\ty"
+    },
+    {
+      "file_offset": 219071,
+      "va": "0x100363bf",
+      "text": ";V\\uYW"
+    },
+    {
+      "file_offset": 219214,
+      "va": "0x1003644e",
+      "text": "PWjUR"
+    },
+    {
+      "file_offset": 219261,
+      "va": "0x1003647d",
+      "text": "SSSSS"
+    },
+    {
+      "file_offset": 219452,
+      "va": "0x1003653c",
+      "text": "SSSSS"
+    },
+    {
+      "file_offset": 220009,
+      "va": "0x10036769",
+      "text": "u2Vj@hH"
+    },
+    {
+      "file_offset": 220274,
+      "va": "0x10036872",
+      "text": "tjj_S"
+    },
+    {
+      "file_offset": 220391,
+      "va": "0x100368e7",
+      "text": "PPPPP"
+    },
+    {
+      "file_offset": 221437,
+      "va": "0x10036cfd",
+      "text": "9C`u99C\\t4"
+    },
+    {
+      "file_offset": 221667,
+      "va": "0x10036de3",
+      "text": "u29K\\t-"
+    },
+    {
+      "file_offset": 221866,
+      "va": "0x10036eaa",
+      "text": ":f;>u"
+    },
+    {
+      "file_offset": 221920,
+      "va": "0x10036ee0",
+      "text": ":f;>u"
+    },
+    {
+      "file_offset": 222394,
+      "va": "0x100370ba",
+      "text": "WHPhX"
+    },
+    {
+      "file_offset": 222693,
+      "va": "0x100371e5",
+      "text": "t^WjU"
+    },
+    {
+      "file_offset": 224521,
+      "va": "0x10037909",
+      "text": "PPPPP"
+    },
+    {
+      "file_offset": 224581,
+      "va": "0x10037945",
+      "text": "QQSVj8j@"
+    },
+    {
+      "file_offset": 224746,
+      "va": "0x100379ea",
+      "text": "Y_[^]"
+    },
+    {
+      "file_offset": 231479,
+      "va": "0x10039437",
+      "text": "PPPPP"
+    },
+    {
+      "file_offset": 232551,
+      "va": "0x10039867",
+      "text": "f- 8f="
+    },
+    {
+      "file_offset": 234357,
+      "va": "0x10039f75",
+      "text": "t~SSS"
+    },
+    {
+      "file_offset": 234573,
+      "va": "0x1003a04d",
+      "text": "SSSSS"
+    },
+    {
+      "file_offset": 235100,
+      "va": "0x1003a25c",
+      "text": "PPPPP"
+    },
+    {
+      "file_offset": 236339,
+      "va": "0x1003a733",
+      "text": "r1SPV"
+    },
+    {
+      "file_offset": 238038,
+      "va": "0x1003add6",
+      "text": "PPPPPPPP"
+    },
+    {
+      "file_offset": 241042,
+      "va": "0x1003b992",
+      "text": "F95tj"
+    },
+    {
+      "file_offset": 243434,
+      "va": "0x1003c2ea",
+      "text": ">@s5f"
+    },
+    {
+      "file_offset": 243658,
+      "va": "0x1003c3ca",
+      "text": "?@s-f"
+    },
+    {
+      "file_offset": 252476,
+      "va": "0x1003f23c",
+      "text": "Unknown exception"
+    },
+    {
+      "file_offset": 252520,
+      "va": "0x1003f268",
+      "text": "bad array new length"
+    },
+    {
+      "file_offset": 252544,
+      "va": "0x1003f280",
+      "text": "vector too long"
+    },
+    {
+      "file_offset": 252560,
+      "va": "0x1003f290",
+      "text": "string too long"
+    },
+    {
+      "file_offset": 252664,
+      "va": "0x1003f2f8",
+      "text": "map/set too long"
+    },
+    {
+      "file_offset": 252684,
+      "va": "0x1003f30c",
+      "text": "ios_base::badbit set"
+    },
+    {
+      "file_offset": 252708,
+      "va": "0x1003f324",
+      "text": "ios_base::failbit set"
+    },
+    {
+      "file_offset": 252732,
+      "va": "0x1003f33c",
+      "text": "ios_base::eofbit set"
+    },
+    {
+      "file_offset": 252784,
+      "va": "0x1003f370",
+      "text": "invalid string position"
+    },
+    {
+      "file_offset": 253116,
+      "va": "0x1003f4bc",
+      "text": "generic"
+    },
+    {
+      "file_offset": 253152,
+      "va": "0x1003f4e0",
+      "text": "iostream"
+    },
+    {
+      "file_offset": 253164,
+      "va": "0x1003f4ec",
+      "text": "iostream stream error"
+    },
+    {
+      "file_offset": 253212,
+      "va": "0x1003f51c",
+      "text": "bad locale name"
+    },
+    {
+      "file_offset": 253308,
+      "va": "0x1003f57c",
+      "text": "K32EnumProcessModules"
+    },
+    {
+      "file_offset": 253344,
+      "va": "0x1003f5a0",
+      "text": "EnumProcessModules"
+    },
+    {
+      "file_offset": 253376,
+      "va": "0x1003f5c0",
+      "text": "DirectInput8Create"
+    },
+    {
+      "file_offset": 253396,
+      "va": "0x1003f5d4",
+      "text": "DirectSoundCreate8"
+    },
+    {
+      "file_offset": 253416,
+      "va": "0x1003f5e8",
+      "text": "InternetOpenA"
+    },
+    {
+      "file_offset": 253432,
+      "va": "0x1003f5f8",
+      "text": "%dx%d"
+    },
+    {
+      "file_offset": 253440,
+      "va": "0x1003f600",
+      "text": "160x120"
+    },
+    {
+      "file_offset": 253448,
+      "va": "0x1003f608",
+      "text": "240x160"
+    },
+    {
+      "file_offset": 253456,
+      "va": "0x1003f610",
+      "text": "320x240"
+    },
+    {
+      "file_offset": 253464,
+      "va": "0x1003f618",
+      "text": "400x240"
+    },
+    {
+      "file_offset": 253472,
+      "va": "0x1003f620",
+      "text": "480x320"
+    },
+    {
+      "file_offset": 253480,
+      "va": "0x1003f628",
+      "text": "640x360"
+    },
+    {
+      "file_offset": 253488,
+      "va": "0x1003f630",
+      "text": "640x480"
+    },
+    {
+      "file_offset": 253496,
+      "va": "0x1003f638",
+      "text": "768x480"
+    },
+    {
+      "file_offset": 253504,
+      "va": "0x1003f640",
+      "text": "800x600"
+    },
+    {
+      "file_offset": 253512,
+      "va": "0x1003f648",
+      "text": "854x480"
+    },
+    {
+      "file_offset": 253520,
+      "va": "0x1003f650",
+      "text": "960x540"
+    },
+    {
+      "file_offset": 253528,
+      "va": "0x1003f658",
+      "text": "960x640"
+    },
+    {
+      "file_offset": 253536,
+      "va": "0x1003f660",
+      "text": "1024x576"
+    },
+    {
+      "file_offset": 253548,
+      "va": "0x1003f66c",
+      "text": "1024x768"
+    },
+    {
+      "file_offset": 253560,
+      "va": "0x1003f678",
+      "text": "1152x864"
+    },
+    {
+      "file_offset": 253572,
+      "va": "0x1003f684",
+      "text": "1280x720"
+    },
+    {
+      "file_offset": 253584,
+      "va": "0x1003f690",
+      "text": "1280x800"
+    },
+    {
+      "file_offset": 253596,
+      "va": "0x1003f69c",
+      "text": "1280x1024"
+    },
+    {
+      "file_offset": 253608,
+      "va": "0x1003f6a8",
+      "text": "1280x1080"
+    },
+    {
+      "file_offset": 253620,
+      "va": "0x1003f6b4",
+      "text": "1360x768"
+    },
+    {
+      "file_offset": 253632,
+      "va": "0x1003f6c0",
+      "text": "1366x768"
+    },
+    {
+      "file_offset": 253644,
+      "va": "0x1003f6cc",
+      "text": "1400x1050"
+    },
+    {
+      "file_offset": 253656,
+      "va": "0x1003f6d8",
+      "text": "1440x900"
+    },
+    {
+      "file_offset": 253668,
+      "va": "0x1003f6e4",
+      "text": "1600x900"
+    },
+    {
+      "file_offset": 253680,
+      "va": "0x1003f6f0",
+      "text": "1600x1200"
+    },
+    {
+      "file_offset": 253692,
+      "va": "0x1003f6fc",
+      "text": "1680x1050"
+    },
+    {
+      "file_offset": 253704,
+      "va": "0x1003f708",
+      "text": "1920x1080"
+    },
+    {
+      "file_offset": 253716,
+      "va": "0x1003f714",
+      "text": "1920x1200"
+    },
+    {
+      "file_offset": 253728,
+      "va": "0x1003f720",
+      "text": "2048x1080"
+    },
+    {
+      "file_offset": 253740,
+      "va": "0x1003f72c",
+      "text": "2048x1152"
+    },
+    {
+      "file_offset": 253752,
+      "va": "0x1003f738",
+      "text": "2048x1536"
+    },
+    {
+      "file_offset": 253764,
+      "va": "0x1003f744",
+      "text": "2560x1080"
+    },
+    {
+      "file_offset": 253776,
+      "va": "0x1003f750",
+      "text": "2560x1440"
+    },
+    {
+      "file_offset": 253788,
+      "va": "0x1003f75c",
+      "text": "2560x1600"
+    },
+    {
+      "file_offset": 253800,
+      "va": "0x1003f768",
+      "text": "2560x2048"
+    },
+    {
+      "file_offset": 253812,
+      "va": "0x1003f774",
+      "text": "3200x1800"
+    },
+    {
+      "file_offset": 253824,
+      "va": "0x1003f780",
+      "text": "3200x2048"
+    },
+    {
+      "file_offset": 253836,
+      "va": "0x1003f78c",
+      "text": "3200x2400"
+    },
+    {
+      "file_offset": 253848,
+      "va": "0x1003f798",
+      "text": "3440x1440"
+    },
+    {
+      "file_offset": 253860,
+      "va": "0x1003f7a4",
+      "text": "3840x1080"
+    },
+    {
+      "file_offset": 253872,
+      "va": "0x1003f7b0",
+      "text": "3840x1600"
+    },
+    {
+      "file_offset": 253884,
+      "va": "0x1003f7bc",
+      "text": "3840x2160"
+    },
+    {
+      "file_offset": 253896,
+      "va": "0x1003f7c8",
+      "text": "3840x2400"
+    },
+    {
+      "file_offset": 253908,
+      "va": "0x1003f7d4",
+      "text": "4096x2160"
+    },
+    {
+      "file_offset": 253920,
+      "va": "0x1003f7e0",
+      "text": "4096x3072"
+    },
+    {
+      "file_offset": 253932,
+      "va": "0x1003f7ec",
+      "text": "5120x2160"
+    },
+    {
+      "file_offset": 253944,
+      "va": "0x1003f7f8",
+      "text": "5120x2880"
+    },
+    {
+      "file_offset": 253956,
+      "va": "0x1003f804",
+      "text": "5120x3200"
+    },
+    {
+      "file_offset": 253968,
+      "va": "0x1003f810",
+      "text": "5120x4096"
+    },
+    {
+      "file_offset": 253980,
+      "va": "0x1003f81c",
+      "text": "6400x4096"
+    },
+    {
+      "file_offset": 253992,
+      "va": "0x1003f828",
+      "text": "6400x4800"
+    },
+    {
+      "file_offset": 254004,
+      "va": "0x1003f834",
+      "text": "7680x4320"
+    },
+    {
+      "file_offset": 254016,
+      "va": "0x1003f840",
+      "text": "7680x4800"
+    },
+    {
+      "file_offset": 254068,
+      "va": "0x1003f874",
+      "text": "system"
+    },
+    {
+      "file_offset": 254076,
+      "va": "0x1003f87c",
+      "text": "unknown error"
+    },
+    {
+      "file_offset": 254092,
+      "va": "0x1003f88c",
+      "text": "false"
+    },
+    {
+      "file_offset": 254100,
+      "va": "0x1003f894",
+      "text": "invalid stoi argument"
+    },
+    {
+      "file_offset": 254124,
+      "va": "0x1003f8ac",
+      "text": "stoi argument out of range"
+    },
+    {
+      "file_offset": 254152,
+      "va": "0x1003f8c8",
+      "text": "invalid stoul argument"
+    },
+    {
+      "file_offset": 254176,
+      "va": "0x1003f8e0",
+      "text": "stoul argument out of range"
+    },
+    {
+      "file_offset": 254232,
+      "va": "0x1003f918",
+      "text": "False"
+    },
+    {
+      "file_offset": 254248,
+      "va": "0x1003f928",
+      "text": "Unknown Plugin Name"
+    },
+    {
+      "file_offset": 254296,
+      "va": "0x1003f958",
+      "text": "create_directories"
+    },
+    {
+      "file_offset": 254336,
+      "va": "0x1003f980",
+      "text": "INSERTDWORDHERE"
+    },
+    {
+      "file_offset": 254360,
+      "va": "0x1003f998",
+      "text": "INSERTSTRINGDATAHERE"
+    },
+    {
+      "file_offset": 254395,
+      "va": "0x1003f9bb",
+      "text": "<ResX"
+    },
+    {
+      "file_offset": 254412,
+      "va": "0x1003f9cc",
+      "text": "FixHUD"
+    },
+    {
+      "file_offset": 254420,
+      "va": "0x1003f9d4",
+      "text": "FixFOV"
+    },
+    {
+      "file_offset": 254428,
+      "va": "0x1003f9dc",
+      "text": "HUDWidescreenMode"
+    },
+    {
+      "file_offset": 254448,
+      "va": "0x1003f9f0",
+      "text": "FMVWidescreenMode"
+    },
+    {
+      "file_offset": 254468,
+      "va": "0x1003fa04",
+      "text": "Scaling"
+    },
+    {
+      "file_offset": 254476,
+      "va": "0x1003fa0c",
+      "text": "ShadowsRes"
+    },
+    {
+      "file_offset": 254496,
+      "va": "0x1003fa20",
+      "text": "ShadowsFix"
+    },
+    {
+      "file_offset": 254508,
+      "va": "0x1003fa2c",
+      "text": "ImproveShadowLOD"
+    },
+    {
+      "file_offset": 254528,
+      "va": "0x1003fa40",
+      "text": "RearviewMirrorFix"
+    },
+    {
+      "file_offset": 254548,
+      "va": "0x1003fa54",
+      "text": "CustomUserFilesDirectoryInGameDir"
+    },
+    {
+      "file_offset": 254584,
+      "va": "0x1003fa78",
+      "text": "WriteSettingsToFile"
+    },
+    {
+      "file_offset": 254604,
+      "va": "0x1003fa8c",
+      "text": "ImproveGamepadSupport"
+    },
+    {
+      "file_offset": 254628,
+      "va": "0x1003faa4",
+      "text": "DisableMotionBlur"
+    },
+    {
+      "file_offset": 254648,
+      "va": "0x1003fab8",
+      "text": "LeftStickDeadzone"
+    },
+    {
+      "file_offset": 254668,
+      "va": "0x1003facc",
+      "text": "RainDropletsScale"
+    },
+    {
+      "file_offset": 254692,
+      "va": "0x1003fae4",
+      "text": "C7 00 80 02 00 00 C7 01 E0 01 00 00 C2 08 00"
+    },
+    {
+      "file_offset": 254740,
+      "va": "0x1003fb14",
+      "text": "C7 02 20 03 00 00 C7 00 58 02 00 00 C2 08 00"
+    },
+    {
+      "file_offset": 254788,
+      "va": "0x1003fb44",
+      "text": "C7 01 00 04 00 00 C7 02 00 03 00 00 C2 08 00"
+    },
+    {
+      "file_offset": 254836,
+      "va": "0x1003fb74",
+      "text": "C7 00 00 05 00 00 C7 01 C0 03 00 00 C2 08 00"
+    },
+    {
+      "file_offset": 254884,
+      "va": "0x1003fba4",
+      "text": "C7 02 00 05 00 00 C7 00 00 04 00 00 C2 08 00"
+    },
+    {
+      "file_offset": 254932,
+      "va": "0x1003fbd4",
+      "text": "C7 01 40 06 00 00 C7 02 B0 04 00 00 C2 08 00"
+    },
+    {
+      "file_offset": 254980,
+      "va": "0x1003fc04",
+      "text": "D8 0D ? ? ? ? DA 74 24 18 E8 ? ? ? ? 89 46 04 EB 03"
+    },
+    {
+      "file_offset": 255032,
+      "va": "0x1003fc38",
+      "text": "D8 0D ? ? ? ? 8B 4C 24 18 8B 54 24 1C"
+    },
+    {
+      "file_offset": 255072,
+      "va": "0x1003fc60",
+      "text": "D9 44 24 0C D8 44 24 10 8B 4C 24 08 8B 44 24 10 8B D1"
+    },
+    {
+      "file_offset": 255128,
+      "va": "0x1003fc98",
+      "text": "8B 14 85 ? ? ? ? 0F AF 56 5C C1 FA 0F 89 56 5C"
+    },
+    {
+      "file_offset": 255176,
+      "va": "0x1003fcc8",
+      "text": "B8 00 04 00 00 C3"
+    },
+    {
+      "file_offset": 255196,
+      "va": "0x1003fcdc",
+      "text": "68 00 04 00 00 68 00 04 00 00 50 FF 51 5C 85 C0 7C 32"
+    },
+    {
+      "file_offset": 255252,
+      "va": "0x1003fd14",
+      "text": "68 00 04 00 00 68 00 04 00 00 50 FF 52 5C 85 C0 7D 36"
+    },
+    {
+      "file_offset": 255308,
+      "va": "0x1003fd4c",
+      "text": "A1 ? ? ? ? 49 3D 02 10 00 00 89 0D"
+    },
+    {
+      "file_offset": 255344,
+      "va": "0x1003fd70",
+      "text": "8B 15 ? ? ? ? A1 ? ? ? ? 8B 08 52 68"
+    },
+    {
+      "file_offset": 255384,
+      "va": "0x1003fd98",
+      "text": "68 ? ? ? ? EB ? A1 ? ? ? ? 0D"
+    },
+    {
+      "file_offset": 255416,
+      "va": "0x1003fdb8",
+      "text": "68 ? ? ? ? 50 41 68"
+    },
+    {
+      "file_offset": 255436,
+      "va": "0x1003fdcc",
+      "text": "D8 0D ? ? ? ? D8 25 ? ? ? ? D9 5C 24 20 D9 46 04"
+    },
+    {
+      "file_offset": 255488,
+      "va": "0x1003fe00",
+      "text": "C7 ? ? ? ? 00 00 00 00 A0 43 C7 ? ? ? ? 00 00 00 00 70 43"
+    },
+    {
+      "file_offset": 255548,
+      "va": "0x1003fe3c",
+      "text": "C7 ? ? ? 00 00 A0 43 C7 ? ? ? 00 00 70 43"
+    },
+    {
+      "file_offset": 255592,
+      "va": "0x1003fe68",
+      "text": "D8 25 ? ? ? ? D9 5C 24 14 DB 05 ? ? ? ? D8 25 ? ? ? ? D9 5C 24 1C 74 20"
+    },
+    {
+      "file_offset": 255664,
+      "va": "0x1003feb0",
+      "text": "C7 44 24 70 00 00 E1 43 C7 44 24 74 00 00 98 41 C7 84 24 80 00 00 00 00 00 3E 43"
+    },
+    {
+      "file_offset": 255748,
+      "va": "0x1003ff04",
+      "text": "DB 40 18 DA 70 14"
+    },
+    {
+      "file_offset": 255768,
+      "va": "0x1003ff18",
+      "text": "D8 3D ? ? ? ? D9 5C 24 20 DB 44 24 30 D8 4C 24 2C"
+    },
+    {
+      "file_offset": 255820,
+      "va": "0x1003ff4c",
+      "text": "D8 0D ? ? ? ? E8 ? ? ? ? 8B F8 57 E8"
+    },
+    {
+      "file_offset": 255860,
+      "va": "0x1003ff74",
+      "text": "D8 3D ? ? ? ? D9 44 24 20 D8 64 24 24"
+    },
+    {
+      "file_offset": 255900,
+      "va": "0x1003ff9c",
+      "text": "66 8B 15 ? ? ? ? 66 89 93 C4 00 00 00"
+    },
+    {
+      "file_offset": 255940,
+      "va": "0x1003ffc4",
+      "text": "D8 0D ? ? ? ? D9 5C 24 ? E8 ? ? ? ? 8A"
+    },
+    {
+      "file_offset": 255980,
+      "va": "0x1003ffec",
+      "text": "0F B7 ? C4 00 00 00"
+    },
+    {
+      "file_offset": 256000,
+      "va": "0x10040000",
+      "text": "3A 55 34 0F 85 0B 02 00 00 A1"
+    },
+    {
+      "file_offset": 256032,
+      "va": "0x10040020",
+      "text": "8A 41 34 38 86 30 03 00 00 74 52 84 C0"
+    },
+    {
+      "file_offset": 256072,
+      "va": "0x10040048",
+      "text": "8A 40 34 5F 5E 5D 3B CB 5B 75 12"
+    },
+    {
+      "file_offset": 256108,
+      "va": "0x1004006c",
+      "text": "38 48 34 74 31 8B 4E 38 68 7E 78 8E 90"
+    },
+    {
+      "file_offset": 256148,
+      "va": "0x10040094",
+      "text": "8B 46 10 8B 3D ? ? ? ? 53 50"
+    },
+    {
+      "file_offset": 256180,
+      "va": "0x100400b4",
+      "text": "E8 ? ? ? ? 84 C0 B8 ? ? ? ? 75 ? B8 ? ? ? ? C3"
+    },
+    {
+      "file_offset": 256228,
+      "va": "0x100400e4",
+      "text": "68 ? ? ? ? 68 ? ? ? ? 51 E8 ? ? ? ? 83 C4 ? 3B FB"
+    },
+    {
+      "file_offset": 256280,
+      "va": "0x10040118",
+      "text": "E8 ? ? ? ? 83 C4 0C E8 ? ? ? ? 85 C0 75 ? 8B 46"
+    },
+    {
+      "file_offset": 256328,
+      "va": "0x10040148",
+      "text": "E8 ? ? ? ? 8B 46 10 68 6D 44 CF 13"
+    },
+    {
+      "file_offset": 256368,
+      "va": "0x10040170",
+      "text": "68 00 00 80 3F 68 00 00 00 3F 68 00 00 00 3F 68 00 00 00 BF 68 00 00 00 BF 8B CB E8 ? ? ? ? 8B 4C 24 18"
+    },
+    {
+      "file_offset": 256472,
+      "va": "0x100401d8",
+      "text": "75 3B C7 05 ? ? ? ? 00 00 80 3F"
+    },
+    {
+      "file_offset": 256504,
+      "va": "0x100401f8",
+      "text": "D9 05 ? ? ? ? 8B 54 24 70 D9 1A E9 D1"
+    },
+    {
+      "file_offset": 256544,
+      "va": "0x10040220",
+      "text": "75 66 53 E8 ? ? ? ? 83 C4 04 84 C0 74 59"
+    },
+    {
+      "file_offset": 256588,
+      "va": "0x1004024c",
+      "text": "75 0D 53 E8 ? ? ? ? 83 C4 04 84 C0 75 06 89 1D"
+    },
+    {
+      "file_offset": 256640,
+      "va": "0x10040280",
+      "text": "83 F8 02 74 2D 83 F8 03 74 28 83 F8 04 74 23 83 F8 05 74 1E 83 F8 06 74 19"
+    },
+    {
+      "file_offset": 256716,
+      "va": "0x100402cc",
+      "text": "50 6A 00 6A 00 68 ? 80 00 00 6A 00"
+    },
+    {
+      "file_offset": 256752,
+      "va": "0x100402f0",
+      "text": "6A FF 68 ? ? ? ? 64 A1 ? ? ? ? 50 64 89 25 ? ? ? ? 51 A1 ? ? ? ? 50 E8 ? ? ? ? 83 C4 04 89 04 24 85 C0 C7 44 24 ? ? ? ? ? 74 22 8B 4C 24 24 8B 54 24 20 51"
+    },
+    {
+      "file_offset": 256912,
+      "va": "0x10040390",
+      "text": "8B 44 24 04 56 8B F1 8B 4C 24 0C 89 46 34 89 4E 38 FF 05 ? ? ? ? 8B 46 3C 85 C0 75 14 8B 56 10 C1 EA 03 81 E2 ? ? ? ? 52 8B CE"
+    },
+    {
+      "file_offset": 257040,
+      "va": "0x10040410",
+      "text": "buttons-xbox.tpk"
+    },
+    {
+      "file_offset": 257060,
+      "va": "0x10040424",
+      "text": "buttons-playstation.tpk"
+    },
+    {
+      "file_offset": 257088,
+      "va": "0x10040440",
+      "text": "E8 ? ? ? ? E8 ? ? ? ? E8 ? ? ? ? E8 ? ? ? ? 56 57 B9 ? ? ? ? E8"
+    },
+    {
+      "file_offset": 257152,
+      "va": "0x10040480",
+      "text": "C7 45 E0 01 00 00 00 89 5D E4"
+    },
+    {
+      "file_offset": 257184,
+      "va": "0x100404a0",
+      "text": "0F B6 54 24 04 33 C0 B9"
+    },
+    {
+      "file_offset": 257208,
+      "va": "0x100404b8",
+      "text": "83 3D ? ? ? ? 06 ? ? A1"
+    },
+    {
+      "file_offset": 257276,
+      "va": "0x100404fc",
+      "text": " Down"
+    },
+    {
+      "file_offset": 257284,
+      "va": "0x10040504",
+      "text": " Left"
+    },
+    {
+      "file_offset": 257292,
+      "va": "0x1004050c",
+      "text": " Right"
+    },
+    {
+      "file_offset": 257300,
+      "va": "0x10040514",
+      "text": "X Rotation"
+    },
+    {
+      "file_offset": 257312,
+      "va": "0x10040520",
+      "text": "Y Rotation"
+    },
+    {
+      "file_offset": 257324,
+      "va": "0x1004052c",
+      "text": "X Axis"
+    },
+    {
+      "file_offset": 257332,
+      "va": "0x10040534",
+      "text": "Y Axis"
+    },
+    {
+      "file_offset": 257340,
+      "va": "0x1004053c",
+      "text": "Z Axis"
+    },
+    {
+      "file_offset": 257348,
+      "va": "0x10040544",
+      "text": "Hat Switch"
+    },
+    {
+      "file_offset": 257380,
+      "va": "0x10040564",
+      "text": "View (Select)"
+    },
+    {
+      "file_offset": 257396,
+      "va": "0x10040574",
+      "text": "Menu (Start)"
+    },
+    {
+      "file_offset": 257412,
+      "va": "0x10040584",
+      "text": "Left stick"
+    },
+    {
+      "file_offset": 257424,
+      "va": "0x10040590",
+      "text": "Right stick"
+    },
+    {
+      "file_offset": 257440,
+      "va": "0x100405a0",
+      "text": "D-pad Up"
+    },
+    {
+      "file_offset": 257452,
+      "va": "0x100405ac",
+      "text": "D-pad Down"
+    },
+    {
+      "file_offset": 257464,
+      "va": "0x100405b8",
+      "text": "D-pad Left"
+    },
+    {
+      "file_offset": 257476,
+      "va": "0x100405c4",
+      "text": "D-pad Right"
+    },
+    {
+      "file_offset": 257488,
+      "va": "0x100405d0",
+      "text": "Right stick Left/Right"
+    },
+    {
+      "file_offset": 257512,
+      "va": "0x100405e8",
+      "text": "Right stick Up/Down"
+    },
+    {
+      "file_offset": 257532,
+      "va": "0x100405fc",
+      "text": "Left stick Left/Right"
+    },
+    {
+      "file_offset": 257556,
+      "va": "0x10040614",
+      "text": "Left stick Up/Down"
+    },
+    {
+      "file_offset": 257576,
+      "va": "0x10040628",
+      "text": "LT / RT"
+    },
+    {
+      "file_offset": 257584,
+      "va": "0x10040630",
+      "text": "D-pad"
+    },
+    {
+      "file_offset": 257592,
+      "va": "0x10040638",
+      "text": "Circle"
+    },
+    {
+      "file_offset": 257600,
+      "va": "0x10040640",
+      "text": "Square"
+    },
+    {
+      "file_offset": 257608,
+      "va": "0x10040648",
+      "text": "Triangle"
+    },
+    {
+      "file_offset": 257628,
+      "va": "0x1004065c",
+      "text": "Select"
+    },
+    {
+      "file_offset": 257636,
+      "va": "0x10040664",
+      "text": "Start"
+    },
+    {
+      "file_offset": 257652,
+      "va": "0x10040674",
+      "text": "Cross"
+    },
+    {
+      "file_offset": 257660,
+      "va": "0x1004067c",
+      "text": "L2 / R2"
+    },
+    {
+      "file_offset": 257668,
+      "va": "0x10040684",
+      "text": "8B 44 24 1C 50 E8 ? ? ? ? 83 C4 10 5F 5E 5B C3"
+    },
+    {
+      "file_offset": 257716,
+      "va": "0x100406b4",
+      "text": "5E D8 0D ? ? ? ? 59 C2 08 00"
+    },
+    {
+      "file_offset": 257748,
+      "va": "0x100406d4",
+      "text": "3D ? ? ? ? 89 7C 24 14 0F 8C ? ? ? ? 5F"
+    },
+    {
+      "file_offset": 257788,
+      "va": "0x100406fc",
+      "text": "FF 91 ? ? ? ? 89 1D ? ? ? ? 39 1D ? ? ? ? ? ? 39 1D"
+    },
+    {
+      "file_offset": 257840,
+      "va": "0x10040730",
+      "text": "89 86 34 02 00 00 8D 45 D4"
+    },
+    {
+      "file_offset": 257868,
+      "va": "0x1004074c",
+      "text": "\\NFS Most Wanted"
+    },
+    {
+      "file_offset": 257888,
+      "va": "0x10040760",
+      "text": "\\Settings.ini"
+    },
+    {
+      "file_offset": 257904,
+      "va": "0x10040770",
+      "text": "Need for Speed"
+    },
+    {
+      "file_offset": 257920,
+      "va": "0x10040780",
+      "text": "FF 15 ? ? ? ? 8D 54 24 04 52"
+    },
+    {
+      "file_offset": 257960,
+      "va": "0x100407a8",
+      "text": "InstallDir"
+    },
+    {
+      "file_offset": 257972,
+      "va": "0x100407b4",
+      "text": "Install Dir"
+    },
+    {
+      "file_offset": 257984,
+      "va": "0x100407c0",
+      "text": "INSERTYOURCDKEYHERE"
+    },
+    {
+      "file_offset": 258008,
+      "va": "0x100407d8",
+      "text": "CD Drive"
+    },
+    {
+      "file_offset": 258020,
+      "va": "0x100407e4",
+      "text": "2936691712"
+    },
+    {
+      "file_offset": 258032,
+      "va": "0x100407f0",
+      "text": "CacheSize"
+    },
+    {
+      "file_offset": 258044,
+      "va": "0x100407fc",
+      "text": "73400320"
+    },
+    {
+      "file_offset": 258056,
+      "va": "0x10040808",
+      "text": "SwapSize"
+    },
+    {
+      "file_offset": 258068,
+      "va": "0x10040814",
+      "text": "English"
+    },
+    {
+      "file_offset": 258076,
+      "va": "0x1004081c",
+      "text": "Language"
+    },
+    {
+      "file_offset": 258088,
+      "va": "0x10040828",
+      "text": "StreamingInstall"
+    },
+    {
+      "file_offset": 258108,
+      "va": "0x1004083c",
+      "text": "VTMode"
+    },
+    {
+      "file_offset": 258116,
+      "va": "0x10040844",
+      "text": "VERSION"
+    },
+    {
+      "file_offset": 258136,
+      "va": "0x10040858",
+      "text": "g_CarEnvironmentMapEnable"
+    },
+    {
+      "file_offset": 258168,
+      "va": "0x10040878",
+      "text": "g_CarEnvironmentMapUpdateData"
+    },
+    {
+      "file_offset": 258200,
+      "va": "0x10040898",
+      "text": "g_RoadReflectionEnable"
+    },
+    {
+      "file_offset": 258224,
+      "va": "0x100408b0",
+      "text": "g_MotionBlurEnable"
+    },
+    {
+      "file_offset": 258244,
+      "va": "0x100408c4",
+      "text": "g_ParticleSystemEnable"
+    },
+    {
+      "file_offset": 258268,
+      "va": "0x100408dc",
+      "text": "g_WorldLodLevel"
+    },
+    {
+      "file_offset": 258284,
+      "va": "0x100408ec",
+      "text": "g_CarLodLevel"
+    },
+    {
+      "file_offset": 258300,
+      "va": "0x100408fc",
+      "text": "g_OverBrightEnable"
+    },
+    {
+      "file_offset": 258324,
+      "va": "0x10040914",
+      "text": "g_FSAALevel"
+    },
+    {
+      "file_offset": 258336,
+      "va": "0x10040920",
+      "text": "g_RainEnable"
+    },
+    {
+      "file_offset": 258356,
+      "va": "0x10040934",
+      "text": "g_TextureFiltering"
+    },
+    {
+      "file_offset": 258376,
+      "va": "0x10040948",
+      "text": "g_RacingResolution"
+    },
+    {
+      "file_offset": 258400,
+      "va": "0x10040960",
+      "text": "g_PerformanceLevel"
+    },
+    {
+      "file_offset": 258420,
+      "va": "0x10040974",
+      "text": "g_VSyncOn"
+    },
+    {
+      "file_offset": 258432,
+      "va": "0x10040980",
+      "text": "g_ShadowDetail"
+    },
+    {
+      "file_offset": 258448,
+      "va": "0x10040990",
+      "text": "g_VisualTreatment"
+    },
+    {
+      "file_offset": 258492,
+      "va": "0x100409bc",
+      "text": "%s = %s"
+    },
+    {
+      "file_offset": 258508,
+      "va": "0x100409cc",
+      "text": "%02X "
+    },
+    {
+      "file_offset": 258656,
+      "va": "0x10040a60",
+      "text": "bad allocation"
+    },
+    {
+      "file_offset": 258684,
+      "va": "0x10040a7c",
+      "text": "bad function call"
+    },
+    {
+      "file_offset": 260024,
+      "va": "0x10040fb8",
+      "text": "address family not supported"
+    },
+    {
+      "file_offset": 260056,
+      "va": "0x10040fd8",
+      "text": "address in use"
+    },
+    {
+      "file_offset": 260072,
+      "va": "0x10040fe8",
+      "text": "address not available"
+    },
+    {
+      "file_offset": 260096,
+      "va": "0x10041000",
+      "text": "already connected"
+    },
+    {
+      "file_offset": 260116,
+      "va": "0x10041014",
+      "text": "argument list too long"
+    },
+    {
+      "file_offset": 260140,
+      "va": "0x1004102c",
+      "text": "argument out of domain"
+    },
+    {
+      "file_offset": 260164,
+      "va": "0x10041044",
+      "text": "bad address"
+    },
+    {
+      "file_offset": 260176,
+      "va": "0x10041050",
+      "text": "bad file descriptor"
+    },
+    {
+      "file_offset": 260196,
+      "va": "0x10041064",
+      "text": "bad message"
+    },
+    {
+      "file_offset": 260208,
+      "va": "0x10041070",
+      "text": "broken pipe"
+    },
+    {
+      "file_offset": 260220,
+      "va": "0x1004107c",
+      "text": "connection aborted"
+    },
+    {
+      "file_offset": 260240,
+      "va": "0x10041090",
+      "text": "connection already in progress"
+    },
+    {
+      "file_offset": 260272,
+      "va": "0x100410b0",
+      "text": "connection refused"
+    },
+    {
+      "file_offset": 260292,
+      "va": "0x100410c4",
+      "text": "connection reset"
+    },
+    {
+      "file_offset": 260312,
+      "va": "0x100410d8",
+      "text": "cross device link"
+    },
+    {
+      "file_offset": 260332,
+      "va": "0x100410ec",
+      "text": "destination address required"
+    },
+    {
+      "file_offset": 260364,
+      "va": "0x1004110c",
+      "text": "device or resource busy"
+    },
+    {
+      "file_offset": 260388,
+      "va": "0x10041124",
+      "text": "directory not empty"
+    },
+    {
+      "file_offset": 260408,
+      "va": "0x10041138",
+      "text": "executable format error"
+    },
+    {
+      "file_offset": 260432,
+      "va": "0x10041150",
+      "text": "file exists"
+    },
+    {
+      "file_offset": 260444,
+      "va": "0x1004115c",
+      "text": "file too large"
+    },
+    {
+      "file_offset": 260460,
+      "va": "0x1004116c",
+      "text": "filename too long"
+    },
+    {
+      "file_offset": 260480,
+      "va": "0x10041180",
+      "text": "function not supported"
+    },
+    {
+      "file_offset": 260504,
+      "va": "0x10041198",
+      "text": "host unreachable"
+    },
+    {
+      "file_offset": 260524,
+      "va": "0x100411ac",
+      "text": "identifier removed"
+    },
+    {
+      "file_offset": 260544,
+      "va": "0x100411c0",
+      "text": "illegal byte sequence"
+    },
+    {
+      "file_offset": 260568,
+      "va": "0x100411d8",
+      "text": "inappropriate io control operation"
+    },
+    {
+      "file_offset": 260604,
+      "va": "0x100411fc",
+      "text": "interrupted"
+    },
+    {
+      "file_offset": 260616,
+      "va": "0x10041208",
+      "text": "invalid argument"
+    },
+    {
+      "file_offset": 260636,
+      "va": "0x1004121c",
+      "text": "invalid seek"
+    },
+    {
+      "file_offset": 260652,
+      "va": "0x1004122c",
+      "text": "io error"
+    },
+    {
+      "file_offset": 260664,
+      "va": "0x10041238",
+      "text": "is a directory"
+    },
+    {
+      "file_offset": 260680,
+      "va": "0x10041248",
+      "text": "message size"
+    },
+    {
+      "file_offset": 260696,
+      "va": "0x10041258",
+      "text": "network down"
+    },
+    {
+      "file_offset": 260712,
+      "va": "0x10041268",
+      "text": "network reset"
+    },
+    {
+      "file_offset": 260728,
+      "va": "0x10041278",
+      "text": "network unreachable"
+    },
+    {
+      "file_offset": 260748,
+      "va": "0x1004128c",
+      "text": "no buffer space"
+    },
+    {
+      "file_offset": 260764,
+      "va": "0x1004129c",
+      "text": "no child process"
+    },
+    {
+      "file_offset": 260784,
+      "va": "0x100412b0",
+      "text": "no link"
+    },
+    {
+      "file_offset": 260792,
+      "va": "0x100412b8",
+      "text": "no lock available"
+    },
+    {
+      "file_offset": 260812,
+      "va": "0x100412cc",
+      "text": "no message available"
+    },
+    {
+      "file_offset": 260836,
+      "va": "0x100412e4",
+      "text": "no message"
+    },
+    {
+      "file_offset": 260848,
+      "va": "0x100412f0",
+      "text": "no protocol option"
+    },
+    {
+      "file_offset": 260868,
+      "va": "0x10041304",
+      "text": "no space on device"
+    },
+    {
+      "file_offset": 260888,
+      "va": "0x10041318",
+      "text": "no stream resources"
+    },
+    {
+      "file_offset": 260908,
+      "va": "0x1004132c",
+      "text": "no such device or address"
+    },
+    {
+      "file_offset": 260936,
+      "va": "0x10041348",
+      "text": "no such device"
+    },
+    {
+      "file_offset": 260952,
+      "va": "0x10041358",
+      "text": "no such file or directory"
+    },
+    {
+      "file_offset": 260980,
+      "va": "0x10041374",
+      "text": "no such process"
+    },
+    {
+      "file_offset": 260996,
+      "va": "0x10041384",
+      "text": "not a directory"
+    },
+    {
+      "file_offset": 261012,
+      "va": "0x10041394",
+      "text": "not a socket"
+    },
+    {
+      "file_offset": 261028,
+      "va": "0x100413a4",
+      "text": "not a stream"
+    },
+    {
+      "file_offset": 261044,
+      "va": "0x100413b4",
+      "text": "not connected"
+    },
+    {
+      "file_offset": 261060,
+      "va": "0x100413c4",
+      "text": "not enough memory"
+    },
+    {
+      "file_offset": 261080,
+      "va": "0x100413d8",
+      "text": "not supported"
+    },
+    {
+      "file_offset": 261096,
+      "va": "0x100413e8",
+      "text": "operation canceled"
+    },
+    {
+      "file_offset": 261116,
+      "va": "0x100413fc",
+      "text": "operation in progress"
+    },
+    {
+      "file_offset": 261140,
+      "va": "0x10041414",
+      "text": "operation not permitted"
+    },
+    {
+      "file_offset": 261164,
+      "va": "0x1004142c",
+      "text": "operation not supported"
+    },
+    {
+      "file_offset": 261188,
+      "va": "0x10041444",
+      "text": "operation would block"
+    },
+    {
+      "file_offset": 261212,
+      "va": "0x1004145c",
+      "text": "owner dead"
+    },
+    {
+      "file_offset": 261224,
+      "va": "0x10041468",
+      "text": "permission denied"
+    },
+    {
+      "file_offset": 261244,
+      "va": "0x1004147c",
+      "text": "protocol error"
+    },
+    {
+      "file_offset": 261260,
+      "va": "0x1004148c",
+      "text": "protocol not supported"
+    },
+    {
+      "file_offset": 261284,
+      "va": "0x100414a4",
+      "text": "read only file system"
+    },
+    {
+      "file_offset": 261308,
+      "va": "0x100414bc",
+      "text": "resource deadlock would occur"
+    },
+    {
+      "file_offset": 261340,
+      "va": "0x100414dc",
+      "text": "resource unavailable try again"
+    },
+    {
+      "file_offset": 261372,
+      "va": "0x100414fc",
+      "text": "result out of range"
+    },
+    {
+      "file_offset": 261392,
+      "va": "0x10041510",
+      "text": "state not recoverable"
+    },
+    {
+      "file_offset": 261416,
+      "va": "0x10041528",
+      "text": "stream timeout"
+    },
+    {
+      "file_offset": 261432,
+      "va": "0x10041538",
+      "text": "text file busy"
+    },
+    {
+      "file_offset": 261448,
+      "va": "0x10041548",
+      "text": "timed out"
+    },
+    {
+      "file_offset": 261460,
+      "va": "0x10041554",
+      "text": "too many files open in system"
+    },
+    {
+      "file_offset": 261492,
+      "va": "0x10041574",
+      "text": "too many files open"
+    },
+    {
+      "file_offset": 261512,
+      "va": "0x10041588",
+      "text": "too many links"
+    },
+    {
+      "file_offset": 261528,
+      "va": "0x10041598",
+      "text": "too many symbolic link levels"
+    },
+    {
+      "file_offset": 261560,
+      "va": "0x100415b8",
+      "text": "value too large"
+    },
+    {
+      "file_offset": 261576,
+      "va": "0x100415c8",
+      "text": "wrong protocol type"
+    },
+    {
+      "file_offset": 261784,
+      "va": "0x10041698",
+      "text": "bad exception"
+    },
+    {
+      "file_offset": 261860,
+      "va": "0x100416e4",
+      "text": "CreateSymbolicLinkW"
+    },
+    {
+      "file_offset": 261908,
+      "va": "0x10041714",
+      "text": "GetFileInformationByHandleEx"
+    },
+    {
+      "file_offset": 261940,
+      "va": "0x10041734",
+      "text": "SetFileInformationByHandle"
+    },
+    {
+      "file_offset": 261968,
+      "va": "0x10041750",
+      "text": "FlsAlloc"
+    },
+    {
+      "file_offset": 261980,
+      "va": "0x1004175c",
+      "text": "FlsFree"
+    },
+    {
+      "file_offset": 261988,
+      "va": "0x10041764",
+      "text": "FlsGetValue"
+    },
+    {
+      "file_offset": 262000,
+      "va": "0x10041770",
+      "text": "FlsSetValue"
+    },
+    {
+      "file_offset": 262012,
+      "va": "0x1004177c",
+      "text": "InitializeCriticalSectionEx"
+    },
+    {
+      "file_offset": 262040,
+      "va": "0x10041798",
+      "text": "InitOnceExecuteOnce"
+    },
+    {
+      "file_offset": 262060,
+      "va": "0x100417ac",
+      "text": "CreateEventExW"
+    },
+    {
+      "file_offset": 262076,
+      "va": "0x100417bc",
+      "text": "CreateSemaphoreW"
+    },
+    {
+      "file_offset": 262096,
+      "va": "0x100417d0",
+      "text": "CreateSemaphoreExW"
+    },
+    {
+      "file_offset": 262116,
+      "va": "0x100417e4",
+      "text": "CreateThreadpoolTimer"
+    },
+    {
+      "file_offset": 262140,
+      "va": "0x100417fc",
+      "text": "SetThreadpoolTimer"
+    },
+    {
+      "file_offset": 262160,
+      "va": "0x10041810",
+      "text": "WaitForThreadpoolTimerCallbacks"
+    },
+    {
+      "file_offset": 262192,
+      "va": "0x10041830",
+      "text": "CloseThreadpoolTimer"
+    },
+    {
+      "file_offset": 262216,
+      "va": "0x10041848",
+      "text": "CreateThreadpoolWait"
+    },
+    {
+      "file_offset": 262240,
+      "va": "0x10041860",
+      "text": "SetThreadpoolWait"
+    },
+    {
+      "file_offset": 262260,
+      "va": "0x10041874",
+      "text": "CloseThreadpoolWait"
+    },
+    {
+      "file_offset": 262280,
+      "va": "0x10041888",
+      "text": "FlushProcessWriteBuffers"
+    },
+    {
+      "file_offset": 262308,
+      "va": "0x100418a4",
+      "text": "FreeLibraryWhenCallbackReturns"
+    },
+    {
+      "file_offset": 262340,
+      "va": "0x100418c4",
+      "text": "GetCurrentProcessorNumber"
+    },
+    {
+      "file_offset": 262368,
+      "va": "0x100418e0",
+      "text": "GetCurrentPackageId"
+    },
+    {
+      "file_offset": 262388,
+      "va": "0x100418f4",
+      "text": "GetTickCount64"
+    },
+    {
+      "file_offset": 262404,
+      "va": "0x10041904",
+      "text": "GetSystemTimePreciseAsFileTime"
+    },
+    {
+      "file_offset": 262436,
+      "va": "0x10041924",
+      "text": "InitializeConditionVariable"
+    },
+    {
+      "file_offset": 262464,
+      "va": "0x10041940",
+      "text": "WakeConditionVariable"
+    },
+    {
+      "file_offset": 262488,
+      "va": "0x10041958",
+      "text": "WakeAllConditionVariable"
+    },
+    {
+      "file_offset": 262516,
+      "va": "0x10041974",
+      "text": "SleepConditionVariableCS"
+    },
+    {
+      "file_offset": 262544,
+      "va": "0x10041990",
+      "text": "InitializeSRWLock"
+    },
+    {
+      "file_offset": 262564,
+      "va": "0x100419a4",
+      "text": "AcquireSRWLockExclusive"
+    },
+    {
+      "file_offset": 262588,
+      "va": "0x100419bc",
+      "text": "TryAcquireSRWLockExclusive"
+    },
+    {
+      "file_offset": 262616,
+      "va": "0x100419d8",
+      "text": "ReleaseSRWLockExclusive"
+    },
+    {
+      "file_offset": 262640,
+      "va": "0x100419f0",
+      "text": "SleepConditionVariableSRW"
+    },
+    {
+      "file_offset": 262668,
+      "va": "0x10041a0c",
+      "text": "CreateThreadpoolWork"
+    },
+    {
+      "file_offset": 262692,
+      "va": "0x10041a24",
+      "text": "SubmitThreadpoolWork"
+    },
+    {
+      "file_offset": 262716,
+      "va": "0x10041a3c",
+      "text": "CloseThreadpoolWork"
+    },
+    {
+      "file_offset": 262736,
+      "va": "0x10041a50",
+      "text": "CompareStringEx"
+    },
+    {
+      "file_offset": 262752,
+      "va": "0x10041a60",
+      "text": "GetLocaleInfoEx"
+    },
+    {
+      "file_offset": 262768,
+      "va": "0x10041a70",
+      "text": "LCMapStringEx"
+    },
+    {
+      "file_offset": 262792,
+      "va": "0x10041a88",
+      "text": "0123456789abcdefghijklmnopqrstuvwxyz"
+    },
+    {
+      "file_offset": 262872,
+      "va": "0x10041ad8",
+      "text": "0123456789abcdefghijklmnopqrstuvwxyz"
+    },
+    {
+      "file_offset": 272344,
+      "va": "0x10043fd8",
+      "text": "__based("
+    },
+    {
+      "file_offset": 272356,
+      "va": "0x10043fe4",
+      "text": "__cdecl"
+    },
+    {
+      "file_offset": 272364,
+      "va": "0x10043fec",
+      "text": "__pascal"
+    },
+    {
+      "file_offset": 272376,
+      "va": "0x10043ff8",
+      "text": "__stdcall"
+    },
+    {
+      "file_offset": 272388,
+      "va": "0x10044004",
+      "text": "__thiscall"
+    },
+    {
+      "file_offset": 272400,
+      "va": "0x10044010",
+      "text": "__fastcall"
+    },
+    {
+      "file_offset": 272412,
+      "va": "0x1004401c",
+      "text": "__vectorcall"
+    },
+    {
+      "file_offset": 272428,
+      "va": "0x1004402c",
+      "text": "__clrcall"
+    },
+    {
+      "file_offset": 272440,
+      "va": "0x10044038",
+      "text": "__eabi"
+    },
+    {
+      "file_offset": 272448,
+      "va": "0x10044040",
+      "text": "__swift_1"
+    },
+    {
+      "file_offset": 272460,
+      "va": "0x1004404c",
+      "text": "__swift_2"
+    },
+    {
+      "file_offset": 272472,
+      "va": "0x10044058",
+      "text": "__ptr64"
+    },
+    {
+      "file_offset": 272480,
+      "va": "0x10044060",
+      "text": "__restrict"
+    },
+    {
+      "file_offset": 272492,
+      "va": "0x1004406c",
+      "text": "__unaligned"
+    },
+    {
+      "file_offset": 272504,
+      "va": "0x10044078",
+      "text": "restrict("
+    },
+    {
+      "file_offset": 272524,
+      "va": "0x1004408c",
+      "text": " delete"
+    },
+    {
+      "file_offset": 272560,
+      "va": "0x100440b0",
+      "text": "operator"
+    },
+    {
+      "file_offset": 272688,
+      "va": "0x10044130",
+      "text": "`vftable'"
+    },
+    {
+      "file_offset": 272700,
+      "va": "0x1004413c",
+      "text": "`vbtable'"
+    },
+    {
+      "file_offset": 272712,
+      "va": "0x10044148",
+      "text": "`vcall'"
+    },
+    {
+      "file_offset": 272720,
+      "va": "0x10044150",
+      "text": "`typeof'"
+    },
+    {
+      "file_offset": 272732,
+      "va": "0x1004415c",
+      "text": "`local static guard'"
+    },
+    {
+      "file_offset": 272756,
+      "va": "0x10044174",
+      "text": "`string'"
+    },
+    {
+      "file_offset": 272768,
+      "va": "0x10044180",
+      "text": "`vbase destructor'"
+    },
+    {
+      "file_offset": 272788,
+      "va": "0x10044194",
+      "text": "`vector deleting destructor'"
+    },
+    {
+      "file_offset": 272820,
+      "va": "0x100441b4",
+      "text": "`default constructor closure'"
+    },
+    {
+      "file_offset": 272852,
+      "va": "0x100441d4",
+      "text": "`scalar deleting destructor'"
+    },
+    {
+      "file_offset": 272884,
+      "va": "0x100441f4",
+      "text": "`vector constructor iterator'"
+    },
+    {
+      "file_offset": 272916,
+      "va": "0x10044214",
+      "text": "`vector destructor iterator'"
+    },
+    {
+      "file_offset": 272948,
+      "va": "0x10044234",
+      "text": "`vector vbase constructor iterator'"
+    },
+    {
+      "file_offset": 272984,
+      "va": "0x10044258",
+      "text": "`virtual displacement map'"
+    },
+    {
+      "file_offset": 273012,
+      "va": "0x10044274",
+      "text": "`eh vector constructor iterator'"
+    },
+    {
+      "file_offset": 273048,
+      "va": "0x10044298",
+      "text": "`eh vector destructor iterator'"
+    },
+    {
+      "file_offset": 273080,
+      "va": "0x100442b8",
+      "text": "`eh vector vbase constructor iterator'"
+    },
+    {
+      "file_offset": 273120,
+      "va": "0x100442e0",
+      "text": "`copy constructor closure'"
+    },
+    {
+      "file_offset": 273148,
+      "va": "0x100442fc",
+      "text": "`udt returning'"
+    },
+    {
+      "file_offset": 273168,
+      "va": "0x10044310",
+      "text": "`RTTI"
+    },
+    {
+      "file_offset": 273176,
+      "va": "0x10044318",
+      "text": "`local vftable'"
+    },
+    {
+      "file_offset": 273192,
+      "va": "0x10044328",
+      "text": "`local vftable constructor closure'"
+    },
+    {
+      "file_offset": 273228,
+      "va": "0x1004434c",
+      "text": " new[]"
+    },
+    {
+      "file_offset": 273236,
+      "va": "0x10044354",
+      "text": " delete[]"
+    },
+    {
+      "file_offset": 273248,
+      "va": "0x10044360",
+      "text": "`omni callsig'"
+    },
+    {
+      "file_offset": 273264,
+      "va": "0x10044370",
+      "text": "`placement delete closure'"
+    },
+    {
+      "file_offset": 273292,
+      "va": "0x1004438c",
+      "text": "`placement delete[] closure'"
+    },
+    {
+      "file_offset": 273324,
+      "va": "0x100443ac",
+      "text": "`managed vector constructor iterator'"
+    },
+    {
+      "file_offset": 273364,
+      "va": "0x100443d4",
+      "text": "`managed vector destructor iterator'"
+    },
+    {
+      "file_offset": 273404,
+      "va": "0x100443fc",
+      "text": "`eh vector copy constructor iterator'"
+    },
+    {
+      "file_offset": 273444,
+      "va": "0x10044424",
+      "text": "`eh vector vbase copy constructor iterator'"
+    },
+    {
+      "file_offset": 273488,
+      "va": "0x10044450",
+      "text": "`dynamic initializer for '"
+    },
+    {
+      "file_offset": 273516,
+      "va": "0x1004446c",
+      "text": "`dynamic atexit destructor for '"
+    },
+    {
+      "file_offset": 273552,
+      "va": "0x10044490",
+      "text": "`vector copy constructor iterator'"
+    },
+    {
+      "file_offset": 273588,
+      "va": "0x100444b4",
+      "text": "`vector vbase copy constructor iterator'"
+    },
+    {
+      "file_offset": 273632,
+      "va": "0x100444e0",
+      "text": "`managed vector copy constructor iterator'"
+    },
+    {
+      "file_offset": 273676,
+      "va": "0x1004450c",
+      "text": "`local static thread guard'"
+    },
+    {
+      "file_offset": 273704,
+      "va": "0x10044528",
+      "text": "operator \"\" "
+    },
+    {
+      "file_offset": 273720,
+      "va": "0x10044538",
+      "text": "operator co_await"
+    },
+    {
+      "file_offset": 273740,
+      "va": "0x1004454c",
+      "text": "operator<=>"
+    },
+    {
+      "file_offset": 273752,
+      "va": "0x10044558",
+      "text": " Type Descriptor'"
+    },
+    {
+      "file_offset": 273772,
+      "va": "0x1004456c",
+      "text": " Base Class Descriptor at ("
+    },
+    {
+      "file_offset": 273800,
+      "va": "0x10044588",
+      "text": " Base Class Array'"
+    },
+    {
+      "file_offset": 273820,
+      "va": "0x1004459c",
+      "text": " Class Hierarchy Descriptor'"
+    },
+    {
+      "file_offset": 273852,
+      "va": "0x100445bc",
+      "text": " Complete Object Locator'"
+    },
+    {
+      "file_offset": 273880,
+      "va": "0x100445d8",
+      "text": "`anonymous namespace'"
+    },
+    {
+      "file_offset": 274129,
+      "va": "0x100446d1",
+      "text": "( 8PX"
+    },
+    {
+      "file_offset": 274137,
+      "va": "0x100446d9",
+      "text": "700WP"
+    },
+    {
+      "file_offset": 274153,
+      "va": "0x100446e9",
+      "text": "`h````"
+    },
+    {
+      "file_offset": 274161,
+      "va": "0x100446f1",
+      "text": "xpxxxx"
+    },
+    {
+      "file_offset": 274229,
+      "va": "0x10044735",
+      "text": "('8PW"
+    },
+    {
+      "file_offset": 274238,
+      "va": "0x1004473e",
+      "text": "700PP"
+    },
+    {
+      "file_offset": 274256,
+      "va": "0x10044750",
+      "text": "`h`hhh"
+    },
+    {
+      "file_offset": 274265,
+      "va": "0x10044759",
+      "text": "xwpwpp"
+    },
+    {
+      "file_offset": 274300,
+      "va": "0x1004477c",
+      "text": "(null)"
+    },
+    {
+      "file_offset": 274644,
+      "va": "0x100448d4",
+      "text": "[aOni*{"
+    },
+    {
+      "file_offset": 274859,
+      "va": "0x100449ab",
+      "text": "eLK(w"
+    },
+    {
+      "file_offset": 275125,
+      "va": "0x10044ab5",
+      "text": "~ $s%r"
+    },
+    {
+      "file_offset": 275140,
+      "va": "0x10044ac4",
+      "text": "@b;zO]"
+    },
+    {
+      "file_offset": 275420,
+      "va": "0x10044bdc",
+      "text": "iu+-,"
+    },
+    {
+      "file_offset": 275533,
+      "va": "0x10044c4d",
+      "text": "obwQ4"
+    },
+    {
+      "file_offset": 276127,
+      "va": "0x10044e9f",
+      "text": "v2!L.2"
+    },
+    {
+      "file_offset": 276514,
+      "va": "0x10045022",
+      "text": "^<V7w"
+    },
+    {
+      "file_offset": 277288,
+      "va": "0x10045328",
+      "text": "INITY"
+    },
+    {
+      "file_offset": 277296,
+      "va": "0x10045330",
+      "text": "inity"
+    },
+    {
+      "file_offset": 277312,
+      "va": "0x10045340",
+      "text": "SNAN)"
+    },
+    {
+      "file_offset": 277320,
+      "va": "0x10045348",
+      "text": "snan)"
+    },
+    {
+      "file_offset": 277328,
+      "va": "0x10045350",
+      "text": "IND)ind)"
+    },
+    {
+      "file_offset": 277392,
+      "va": "0x10045390",
+      "text": "RUUUUU"
+    },
+    {
+      "file_offset": 277521,
+      "va": "0x10045411",
+      "text": "TUUUU"
+    },
+    {
+      "file_offset": 277699,
+      "va": "0x100454c3",
+      "text": "m0_$@"
+    },
+    {
+      "file_offset": 277707,
+      "va": "0x100454cb",
+      "text": "m0_$@"
+    },
+    {
+      "file_offset": 278224,
+      "va": "0x100456d0",
+      "text": "INITY"
+    },
+    {
+      "file_offset": 278232,
+      "va": "0x100456d8",
+      "text": "inity"
+    },
+    {
+      "file_offset": 278248,
+      "va": "0x100456e8",
+      "text": "SNAN)"
+    },
+    {
+      "file_offset": 278256,
+      "va": "0x100456f0",
+      "text": "snan)"
+    },
+    {
+      "file_offset": 278264,
+      "va": "0x100456f8",
+      "text": "IND)ind)"
+    },
+    {
+      "file_offset": 279200,
+      "va": "0x10045aa0",
+      "text": " !\"#$%&'()*+,-./0123456789:;<=>?@abcdefghijklmnopqrstuvwxyz[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+    },
+    {
+      "file_offset": 279584,
+      "va": "0x10045c20",
+      "text": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`ABCDEFGHIJKLMNOPQRSTUVWXYZ{|}~"
+    },
+    {
+      "file_offset": 280532,
+      "va": "0x10045fd4",
+      "text": "CorExitProcess"
+    },
+    {
+      "file_offset": 280924,
+      "va": "0x1004615c",
+      "text": "log10"
+    },
+    {
+      "file_offset": 280980,
+      "va": "0x10046194",
+      "text": "atan2"
+    },
+    {
+      "file_offset": 281016,
+      "va": "0x100461b8",
+      "text": "floor"
+    },
+    {
+      "file_offset": 281040,
+      "va": "0x100461d0",
+      "text": "ldexp"
+    },
+    {
+      "file_offset": 281048,
+      "va": "0x100461d8",
+      "text": "_cabs"
+    },
+    {
+      "file_offset": 281056,
+      "va": "0x100461e0",
+      "text": "_hypot"
+    },
+    {
+      "file_offset": 281072,
+      "va": "0x100461f0",
+      "text": "frexp"
+    },
+    {
+      "file_offset": 281092,
+      "va": "0x10046204",
+      "text": "_logb"
+    },
+    {
+      "file_offset": 281100,
+      "va": "0x1004620c",
+      "text": "_nextafter"
+    },
+    {
+      "file_offset": 281143,
+      "va": "0x10046237",
+      "text": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+    },
+    {
+      "file_offset": 281864,
+      "va": "0x10046508",
+      "text": "Sunday"
+    },
+    {
+      "file_offset": 281872,
+      "va": "0x10046510",
+      "text": "Monday"
+    },
+    {
+      "file_offset": 281880,
+      "va": "0x10046518",
+      "text": "Tuesday"
+    },
+    {
+      "file_offset": 281888,
+      "va": "0x10046520",
+      "text": "Wednesday"
+    },
+    {
+      "file_offset": 281900,
+      "va": "0x1004652c",
+      "text": "Thursday"
+    },
+    {
+      "file_offset": 281912,
+      "va": "0x10046538",
+      "text": "Friday"
+    },
+    {
+      "file_offset": 281920,
+      "va": "0x10046540",
+      "text": "Saturday"
+    },
+    {
+      "file_offset": 281980,
+      "va": "0x1004657c",
+      "text": "January"
+    },
+    {
+      "file_offset": 281988,
+      "va": "0x10046584",
+      "text": "February"
+    },
+    {
+      "file_offset": 282000,
+      "va": "0x10046590",
+      "text": "March"
+    },
+    {
+      "file_offset": 282008,
+      "va": "0x10046598",
+      "text": "April"
+    },
+    {
+      "file_offset": 282032,
+      "va": "0x100465b0",
+      "text": "August"
+    },
+    {
+      "file_offset": 282040,
+      "va": "0x100465b8",
+      "text": "September"
+    },
+    {
+      "file_offset": 282052,
+      "va": "0x100465c4",
+      "text": "October"
+    },
+    {
+      "file_offset": 282060,
+      "va": "0x100465cc",
+      "text": "November"
+    },
+    {
+      "file_offset": 282072,
+      "va": "0x100465d8",
+      "text": "December"
+    },
+    {
+      "file_offset": 282092,
+      "va": "0x100465ec",
+      "text": "MM/dd/yy"
+    },
+    {
+      "file_offset": 282104,
+      "va": "0x100465f8",
+      "text": "dddd, MMMM dd, yyyy"
+    },
+    {
+      "file_offset": 282124,
+      "va": "0x1004660c",
+      "text": "HH:mm:ss"
+    },
+    {
+      "file_offset": 283836,
+      "va": "0x10046cbc",
+      "text": "AreFileApisANSI"
+    },
+    {
+      "file_offset": 283868,
+      "va": "0x10046cdc",
+      "text": "EnumSystemLocalesEx"
+    },
+    {
+      "file_offset": 283928,
+      "va": "0x10046d18",
+      "text": "GetDateFormatEx"
+    },
+    {
+      "file_offset": 283960,
+      "va": "0x10046d38",
+      "text": "GetTimeFormatEx"
+    },
+    {
+      "file_offset": 283984,
+      "va": "0x10046d50",
+      "text": "GetUserDefaultLocaleName"
+    },
+    {
+      "file_offset": 284028,
+      "va": "0x10046d7c",
+      "text": "IsValidLocaleName"
+    },
+    {
+      "file_offset": 284064,
+      "va": "0x10046da0",
+      "text": "LCIDToLocaleName"
+    },
+    {
+      "file_offset": 284092,
+      "va": "0x10046dbc",
+      "text": "LocaleNameToLCID"
+    },
+    {
+      "file_offset": 284116,
+      "va": "0x10046dd4",
+      "text": "AppPolicyGetProcessTerminationMethod"
+    },
+    {
+      "file_offset": 284240,
+      "va": "0x10046e50",
+      "text": "NAN(SNAN)"
+    },
+    {
+      "file_offset": 284252,
+      "va": "0x10046e5c",
+      "text": "nan(snan)"
+    },
+    {
+      "file_offset": 284264,
+      "va": "0x10046e68",
+      "text": "NAN(IND)"
+    },
+    {
+      "file_offset": 284276,
+      "va": "0x10046e74",
+      "text": "nan(ind)"
+    },
+    {
+      "file_offset": 284288,
+      "va": "0x10046e80",
+      "text": "e+000"
+    },
+    {
+      "file_offset": 284305,
+      "va": "0x10046e91",
+      "text": "atan2"
+    },
+    {
+      "file_offset": 284666,
+      "va": "0x10046ffa",
+      "text": "i^^?(>"
+    },
+    {
+      "file_offset": 285241,
+      "va": "0x10047239",
+      "text": "Y:/(A6>"
+    },
+    {
+      "file_offset": 285435,
+      "va": "0x100472fb",
+      "text": "MVx:>"
+    },
+    {
+      "file_offset": 286539,
+      "va": "0x1004774b",
+      "text": "[j&,>"
+    },
+    {
+      "file_offset": 287231,
+      "va": "0x100479ff",
+      "text": "?6FID"
+    },
+    {
+      "file_offset": 287975,
+      "va": "0x10047ce7",
+      "text": "?5L$."
+    },
+    {
+      "file_offset": 288459,
+      "va": "0x10047ecb",
+      "text": "F\\IE>"
+    },
+    {
+      "file_offset": 288839,
+      "va": "0x10048047",
+      "text": "?A%My"
+    },
+    {
+      "file_offset": 289011,
+      "va": "0x100480f3",
+      "text": "B'=>>"
+    },
+    {
+      "file_offset": 289275,
+      "va": "0x100481fb",
+      "text": "in]D>"
+    },
+    {
+      "file_offset": 289323,
+      "va": "0x1004822b",
+      "text": "F\"VM>"
+    },
+    {
+      "file_offset": 289347,
+      "va": "0x10048243",
+      "text": "30}->"
+    },
+    {
+      "file_offset": 289659,
+      "va": "0x1004837b",
+      "text": "0)LK>"
+    },
+    {
+      "file_offset": 290519,
+      "va": "0x100486d7",
+      "text": "?43-s"
+    },
+    {
+      "file_offset": 290543,
+      "va": "0x100486ef",
+      "text": "?P`E5"
+    },
+    {
+      "file_offset": 290679,
+      "va": "0x10048777",
+      "text": "?UUUUUU"
+    },
+    {
+      "file_offset": 290869,
+      "va": "0x10048835",
+      "text": "|u?!u$"
+    },
+    {
+      "file_offset": 290885,
+      "va": "0x10048845",
+      "text": "Nu?-HF"
+    },
+    {
+      "file_offset": 290902,
+      "va": "0x10048856",
+      "text": "d? cf>"
+    },
+    {
+      "file_offset": 292085,
+      "va": "0x10048cf5",
+      "text": "&2@UUUUUU"
+    },
+    {
+      "file_offset": 292522,
+      "va": "0x10048eaa",
+      "text": "#wi#:"
+    },
+    {
+      "file_offset": 292768,
+      "va": "0x10048fa0",
+      "text": "+*tsJ"
+    },
+    {
+      "file_offset": 293009,
+      "va": "0x10049091",
+      "text": "s{c|H"
+    },
+    {
+      "file_offset": 293592,
+      "va": "0x100492d8",
+      "text": "UUUUUU"
+    },
+    {
+      "file_offset": 293863,
+      "va": "0x100493e7",
+      "text": ">o3fW"
+    },
+    {
+      "file_offset": 294065,
+      "va": "0x100494b1",
+      "text": "s{c|H"
+    },
+    {
+      "file_offset": 294176,
+      "va": "0x10049520",
+      "text": "+*tsJ"
+    },
+    {
+      "file_offset": 294395,
+      "va": "0x100495fb",
+      "text": "?c3y?"
+    },
+    {
+      "file_offset": 294634,
+      "va": "0x100496ea",
+      "text": "#wi#:="
+    },
+    {
+      "file_offset": 294719,
+      "va": "0x1004973f",
+      "text": "?.\"S-"
+    },
+    {
+      "file_offset": 294781,
+      "va": "0x1004977d",
+      "text": "A]?VJ"
+    },
+    {
+      "file_offset": 294901,
+      "va": "0x100497f5",
+      "text": "&2@UUUUUU"
+    },
+    {
+      "file_offset": 296165,
+      "va": "0x10049ce5",
+      "text": "Nu?-HF"
+    },
+    {
+      "file_offset": 296260,
+      "va": "0x10049d44",
+      "text": "UTF-8"
+    },
+    {
+      "file_offset": 296268,
+      "va": "0x10049d4c",
+      "text": "UTF-16LEUNICODE"
+    },
+    {
+      "file_offset": 304104,
+      "va": "0x1004bbe8",
+      "text": "1#INF"
+    },
+    {
+      "file_offset": 304112,
+      "va": "0x1004bbf0",
+      "text": "1#QNAN"
+    },
+    {
+      "file_offset": 304120,
+      "va": "0x1004bbf8",
+      "text": "1#SNAN"
+    },
+    {
+      "file_offset": 304128,
+      "va": "0x1004bc00",
+      "text": "1#IND"
+    },
+    {
+      "file_offset": 304192,
+      "va": "0x1004bc40",
+      "text": "RUUUUU"
+    },
+    {
+      "file_offset": 304321,
+      "va": "0x1004bcc1",
+      "text": "TUUUU"
+    },
+    {
+      "file_offset": 304483,
+      "va": "0x1004bd63",
+      "text": "m0_$@"
+    },
+    {
+      "file_offset": 304491,
+      "va": "0x1004bd6b",
+      "text": "m0_$@"
+    },
+    {
+      "file_offset": 305847,
+      "va": "0x1004c2b7",
+      "text": "?X&eB"
+    },
+    {
+      "file_offset": 305943,
+      "va": "0x1004c317",
+      "text": "?h6_~"
+    },
+    {
+      "file_offset": 306071,
+      "va": "0x1004c397",
+      "text": "?7Tf("
+    },
+    {
+      "file_offset": 306235,
+      "va": "0x1004c43b",
+      "text": "=\\uI="
+    },
+    {
+      "file_offset": 307577,
+      "va": "0x1004c979",
+      "text": "]vQ<)8"
+    },
+    {
+      "file_offset": 308803,
+      "va": "0x1004ce43",
+      "text": "|)P!?Ua0"
+    },
+    {
+      "file_offset": 308970,
+      "va": "0x1004ceea",
+      "text": "Eb2]A="
+    },
+    {
+      "file_offset": 308997,
+      "va": "0x1004cf05",
+      "text": "hb?O2"
+    },
+    {
+      "file_offset": 309067,
+      "va": "0x1004cf4b",
+      "text": "2ieO="
+    },
+    {
+      "file_offset": 309131,
+      "va": "0x1004cf8b",
+      "text": "|W8A="
+    },
+    {
+      "file_offset": 309157,
+      "va": "0x1004cfa5",
+      "text": "np?z "
+    },
+    {
+      "file_offset": 309270,
+      "va": "0x1004d016",
+      "text": "u?^p?o4"
+    },
+    {
+      "file_offset": 309332,
+      "va": "0x1004d054",
+      "text": "Pex?0"
+    },
+    {
+      "file_offset": 309460,
+      "va": "0x1004d0d4",
+      "text": "y1~?|\""
+    },
+    {
+      "file_offset": 309547,
+      "va": "0x1004d12b",
+      "text": "V%A+="
+    },
+    {
+      "file_offset": 313815,
+      "va": "0x1004e1d7",
+      "text": "?|I7Z#"
+    },
+    {
+      "file_offset": 313850,
+      "va": "0x1004e1fa",
+      "text": ">,'1D="
+    },
+    {
+      "file_offset": 313959,
+      "va": "0x1004e267",
+      "text": "?g)([|X>="
+    },
+    {
+      "file_offset": 314215,
+      "va": "0x1004e367",
+      "text": "?IT$7"
+    },
+    {
+      "file_offset": 314548,
+      "va": "0x1004e4b4",
+      "text": ":h\"?bC"
+    },
+    {
+      "file_offset": 314628,
+      "va": "0x1004e504",
+      "text": "@H#?43"
+    },
+    {
+      "file_offset": 314644,
+      "va": "0x1004e514",
+      "text": "Ax#?uN}*"
+    },
+    {
+      "file_offset": 314666,
+      "va": "0x1004e52a",
+      "text": "r7Yr7="
+    },
+    {
+      "file_offset": 314683,
+      "va": "0x1004e53b",
+      "text": ".K=\"="
+    },
+    {
+      "file_offset": 314708,
+      "va": "0x1004e554",
+      "text": "F0$?3=1"
+    },
+    {
+      "file_offset": 314724,
+      "va": "0x1004e564",
+      "text": "H`$?h|"
+    },
+    {
+      "file_offset": 314870,
+      "va": "0x1004e5f6",
+      "text": "&?~YK|"
+    },
+    {
+      "file_offset": 314883,
+      "va": "0x1004e603",
+      "text": "sU0&?W"
+    },
+    {
+      "file_offset": 315290,
+      "va": "0x1004e79a",
+      "text": ":]=O>"
+    },
+    {
+      "file_offset": 316938,
+      "va": "0x1004ee0a",
+      "text": "CqTR;"
+    },
+    {
+      "file_offset": 317049,
+      "va": "0x1004ee79",
+      "text": "AiFC."
+    },
+    {
+      "file_offset": 317311,
+      "va": "0x1004ef7f",
+      "text": "<{Q}<"
+    },
+    {
+      "file_offset": 317353,
+      "va": "0x1004efa9",
+      "text": "hI{L["
+    },
+    {
+      "file_offset": 317439,
+      "va": "0x1004efff",
+      "text": "<8bunz8"
+    },
+    {
+      "file_offset": 317623,
+      "va": "0x1004f0b7",
+      "text": "?(FN\\"
+    },
+    {
+      "file_offset": 317981,
+      "va": "0x1004f21d",
+      "text": "K<<H!"
+    },
+    {
+      "file_offset": 318185,
+      "va": "0x1004f2e9",
+      "text": "m1WY$"
+    },
+    {
+      "file_offset": 318391,
+      "va": "0x1004f3b7",
+      "text": "?#%X.y"
+    },
+    {
+      "file_offset": 318476,
+      "va": "0x1004f40c",
+      "text": "F||<##"
+    },
+    {
+      "file_offset": 318666,
+      "va": "0x1004f4ca",
+      "text": "T~OXu"
+    },
+    {
+      "file_offset": 319039,
+      "va": "0x1004f63f",
+      "text": "<@En[vP"
+    },
+    {
+      "file_offset": 319120,
+      "va": "0x1004f690",
+      "text": "log10"
+    },
+    {
+      "file_offset": 319751,
+      "va": "0x1004f907",
+      "text": "?5Wg4p"
+    },
+    {
+      "file_offset": 319947,
+      "va": "0x1004f9cb",
+      "text": "BC .="
+    },
+    {
+      "file_offset": 320281,
+      "va": "0x1004fb19",
+      "text": "%S#[k"
+    },
+    {
+      "file_offset": 320362,
+      "va": "0x1004fb6a",
+      "text": "\"B <1="
+    },
+    {
+      "file_offset": 320411,
+      "va": "0x1004fb9b",
+      "text": "#.X'="
+    },
+    {
+      "file_offset": 325968,
+      "va": "0x10051150",
+      "text": "C:\\projects\\widescreenfixespack\\data\\NFSMostWanted.WidescreenFix\\scripts\\NFSMostWanted.WidescreenFix.pdb"
+    },
+    {
+      "file_offset": 326108,
+      "va": "0x100511dc",
+      "text": ".text$di"
+    },
+    {
+      "file_offset": 326128,
+      "va": "0x100511f0",
+      "text": ".text$mn"
+    },
+    {
+      "file_offset": 326148,
+      "va": "0x10051204",
+      "text": ".text$x"
+    },
+    {
+      "file_offset": 326164,
+      "va": "0x10051214",
+      "text": ".text$yd"
+    },
+    {
+      "file_offset": 326184,
+      "va": "0x10051228",
+      "text": ".idata$5"
+    },
+    {
+      "file_offset": 326204,
+      "va": "0x1005123c",
+      "text": ".00cfg"
+    },
+    {
+      "file_offset": 326220,
+      "va": "0x1005124c",
+      "text": ".CRT$XCA"
+    },
+    {
+      "file_offset": 326240,
+      "va": "0x10051260",
+      "text": ".CRT$XCC"
+    },
+    {
+      "file_offset": 326260,
+      "va": "0x10051274",
+      "text": ".CRT$XCL"
+    },
+    {
+      "file_offset": 326280,
+      "va": "0x10051288",
+      "text": ".CRT$XCU"
+    },
+    {
+      "file_offset": 326300,
+      "va": "0x1005129c",
+      "text": ".CRT$XCZ"
+    },
+    {
+      "file_offset": 326320,
+      "va": "0x100512b0",
+      "text": ".CRT$XIA"
+    },
+    {
+      "file_offset": 326340,
+      "va": "0x100512c4",
+      "text": ".CRT$XIC"
+    },
+    {
+      "file_offset": 326360,
+      "va": "0x100512d8",
+      "text": ".CRT$XIZ"
+    },
+    {
+      "file_offset": 326380,
+      "va": "0x100512ec",
+      "text": ".CRT$XLA"
+    },
+    {
+      "file_offset": 326400,
+      "va": "0x10051300",
+      "text": ".CRT$XLZ"
+    },
+    {
+      "file_offset": 326420,
+      "va": "0x10051314",
+      "text": ".CRT$XPA"
+    },
+    {
+      "file_offset": 326440,
+      "va": "0x10051328",
+      "text": ".CRT$XPX"
+    },
+    {
+      "file_offset": 326460,
+      "va": "0x1005133c",
+      "text": ".CRT$XPXA"
+    },
+    {
+      "file_offset": 326480,
+      "va": "0x10051350",
+      "text": ".CRT$XPZ"
+    },
+    {
+      "file_offset": 326500,
+      "va": "0x10051364",
+      "text": ".CRT$XTA"
+    },
+    {
+      "file_offset": 326520,
+      "va": "0x10051378",
+      "text": ".CRT$XTZ"
+    },
+    {
+      "file_offset": 326540,
+      "va": "0x1005138c",
+      "text": ".rdata"
+    },
+    {
+      "file_offset": 326556,
+      "va": "0x1005139c",
+      "text": ".rdata$T"
+    },
+    {
+      "file_offset": 326576,
+      "va": "0x100513b0",
+      "text": ".rdata$r"
+    },
+    {
+      "file_offset": 326596,
+      "va": "0x100513c4",
+      "text": ".rdata$sxdata"
+    },
+    {
+      "file_offset": 326620,
+      "va": "0x100513dc",
+      "text": ".rdata$zzzdbg"
+    },
+    {
+      "file_offset": 326644,
+      "va": "0x100513f4",
+      "text": ".rtc$IAA"
+    },
+    {
+      "file_offset": 326664,
+      "va": "0x10051408",
+      "text": ".rtc$IZZ"
+    },
+    {
+      "file_offset": 326684,
+      "va": "0x1005141c",
+      "text": ".rtc$TAA"
+    },
+    {
+      "file_offset": 326704,
+      "va": "0x10051430",
+      "text": ".rtc$TZZ"
+    },
+    {
+      "file_offset": 326740,
+      "va": "0x10051454",
+      "text": ".tls$"
+    },
+    {
+      "file_offset": 326756,
+      "va": "0x10051464",
+      "text": ".tls$ZZZ"
+    },
+    {
+      "file_offset": 326776,
+      "va": "0x10051478",
+      "text": ".xdata$x"
+    },
+    {
+      "file_offset": 326796,
+      "va": "0x1005148c",
+      "text": ".edata"
+    },
+    {
+      "file_offset": 326812,
+      "va": "0x1005149c",
+      "text": ".idata$2"
+    },
+    {
+      "file_offset": 326832,
+      "va": "0x100514b0",
+      "text": ".idata$3"
+    },
+    {
+      "file_offset": 326852,
+      "va": "0x100514c4",
+      "text": ".idata$4"
+    },
+    {
+      "file_offset": 326872,
+      "va": "0x100514d8",
+      "text": ".idata$6"
+    },
+    {
+      "file_offset": 326892,
+      "va": "0x100514ec",
+      "text": ".data"
+    },
+    {
+      "file_offset": 326908,
+      "va": "0x100514fc",
+      "text": ".data$r"
+    },
+    {
+      "file_offset": 326940,
+      "va": "0x1005151c",
+      "text": ".rsrc$01"
+    },
+    {
+      "file_offset": 326960,
+      "va": "0x10051530",
+      "text": ".rsrc$02"
+    },
+    {
+      "file_offset": 335778,
+      "va": "0x100537a2",
+      "text": "NFSMostWanted.WidescreenFix.asi"
+    },
+    {
+      "file_offset": 335810,
+      "va": "0x100537c2",
+      "text": "InitializeASI"
+    },
+    {
+      "file_offset": 336346,
+      "va": "0x100539da",
+      "text": "GetModuleHandleW"
+    },
+    {
+      "file_offset": 336366,
+      "va": "0x100539ee",
+      "text": "CloseHandle"
+    },
+    {
+      "file_offset": 336380,
+      "va": "0x100539fc",
+      "text": "GetCurrentProcess"
+    },
+    {
+      "file_offset": 336400,
+      "va": "0x10053a10",
+      "text": "CreateThread"
+    },
+    {
+      "file_offset": 336416,
+      "va": "0x10053a20",
+      "text": "FreeLibrary"
+    },
+    {
+      "file_offset": 336430,
+      "va": "0x10053a2e",
+      "text": "GetModuleFileNameA"
+    },
+    {
+      "file_offset": 336452,
+      "va": "0x10053a44",
+      "text": "GetModuleFileNameW"
+    },
+    {
+      "file_offset": 336474,
+      "va": "0x10053a5a",
+      "text": "GetModuleHandleExA"
+    },
+    {
+      "file_offset": 336496,
+      "va": "0x10053a70",
+      "text": "GetProcAddress"
+    },
+    {
+      "file_offset": 336514,
+      "va": "0x10053a82",
+      "text": "LoadLibraryW"
+    },
+    {
+      "file_offset": 336530,
+      "va": "0x10053a92",
+      "text": "CreateDirectoryA"
+    },
+    {
+      "file_offset": 336550,
+      "va": "0x10053aa6",
+      "text": "WaitForSingleObject"
+    },
+    {
+      "file_offset": 336572,
+      "va": "0x10053abc",
+      "text": "SetWaitableTimer"
+    },
+    {
+      "file_offset": 336592,
+      "va": "0x10053ad0",
+      "text": "Sleep"
+    },
+    {
+      "file_offset": 336600,
+      "va": "0x10053ad8",
+      "text": "CreateWaitableTimerW"
+    },
+    {
+      "file_offset": 336624,
+      "va": "0x10053af0",
+      "text": "VirtualProtect"
+    },
+    {
+      "file_offset": 336642,
+      "va": "0x10053b02",
+      "text": "GetModuleHandleA"
+    },
+    {
+      "file_offset": 336662,
+      "va": "0x10053b16",
+      "text": "GetModuleHandleExW"
+    },
+    {
+      "file_offset": 336684,
+      "va": "0x10053b2c",
+      "text": "WritePrivateProfileStringA"
+    },
+    {
+      "file_offset": 336712,
+      "va": "0x10053b48",
+      "text": "KERNEL32.dll"
+    },
+    {
+      "file_offset": 336728,
+      "va": "0x10053b58",
+      "text": "GetDesktopWindow"
+    },
+    {
+      "file_offset": 336748,
+      "va": "0x10053b6c",
+      "text": "EnumDisplaySettingsW"
+    },
+    {
+      "file_offset": 336772,
+      "va": "0x10053b84",
+      "text": "EnumDisplayDevicesW"
+    },
+    {
+      "file_offset": 336794,
+      "va": "0x10053b9a",
+      "text": "MonitorFromWindow"
+    },
+    {
+      "file_offset": 336814,
+      "va": "0x10053bae",
+      "text": "GetMonitorInfoW"
+    },
+    {
+      "file_offset": 336832,
+      "va": "0x10053bc0",
+      "text": "VkKeyScanW"
+    },
+    {
+      "file_offset": 336846,
+      "va": "0x10053bce",
+      "text": "keybd_event"
+    },
+    {
+      "file_offset": 336858,
+      "va": "0x10053bda",
+      "text": "USER32.dll"
+    },
+    {
+      "file_offset": 336872,
+      "va": "0x10053be8",
+      "text": "RegCloseKey"
+    },
+    {
+      "file_offset": 336886,
+      "va": "0x10053bf6",
+      "text": "RegCreateKeyA"
+    },
+    {
+      "file_offset": 336902,
+      "va": "0x10053c06",
+      "text": "RegOpenKeyExA"
+    },
+    {
+      "file_offset": 336918,
+      "va": "0x10053c16",
+      "text": "RegQueryValueExA"
+    },
+    {
+      "file_offset": 336938,
+      "va": "0x10053c2a",
+      "text": "RegSetValueExA"
+    },
+    {
+      "file_offset": 336954,
+      "va": "0x10053c3a",
+      "text": "ADVAPI32.dll"
+    },
+    {
+      "file_offset": 336970,
+      "va": "0x10053c4a",
+      "text": "GetLastError"
+    },
+    {
+      "file_offset": 336986,
+      "va": "0x10053c5a",
+      "text": "FormatMessageW"
+    },
+    {
+      "file_offset": 337004,
+      "va": "0x10053c6c",
+      "text": "WideCharToMultiByte"
+    },
+    {
+      "file_offset": 337026,
+      "va": "0x10053c82",
+      "text": "RaiseException"
+    },
+    {
+      "file_offset": 337044,
+      "va": "0x10053c94",
+      "text": "CreateDirectoryW"
+    },
+    {
+      "file_offset": 337064,
+      "va": "0x10053ca8",
+      "text": "CreateFileW"
+    },
+    {
+      "file_offset": 337078,
+      "va": "0x10053cb6",
+      "text": "FindClose"
+    },
+    {
+      "file_offset": 337090,
+      "va": "0x10053cc2",
+      "text": "FindFirstFileExW"
+    },
+    {
+      "file_offset": 337110,
+      "va": "0x10053cd6",
+      "text": "FindNextFileW"
+    },
+    {
+      "file_offset": 337126,
+      "va": "0x10053ce6",
+      "text": "GetFileAttributesExW"
+    },
+    {
+      "file_offset": 337150,
+      "va": "0x10053cfe",
+      "text": "GetFileInformationByHandle"
+    },
+    {
+      "file_offset": 337180,
+      "va": "0x10053d1c",
+      "text": "SetEndOfFile"
+    },
+    {
+      "file_offset": 337196,
+      "va": "0x10053d2c",
+      "text": "SetFilePointerEx"
+    },
+    {
+      "file_offset": 337216,
+      "va": "0x10053d40",
+      "text": "AreFileApisANSI"
+    },
+    {
+      "file_offset": 337234,
+      "va": "0x10053d52",
+      "text": "SetLastError"
+    },
+    {
+      "file_offset": 337250,
+      "va": "0x10053d62",
+      "text": "MultiByteToWideChar"
+    },
+    {
+      "file_offset": 337272,
+      "va": "0x10053d78",
+      "text": "EncodePointer"
+    },
+    {
+      "file_offset": 337288,
+      "va": "0x10053d88",
+      "text": "DecodePointer"
+    },
+    {
+      "file_offset": 337304,
+      "va": "0x10053d98",
+      "text": "EnterCriticalSection"
+    },
+    {
+      "file_offset": 337328,
+      "va": "0x10053db0",
+      "text": "LeaveCriticalSection"
+    },
+    {
+      "file_offset": 337352,
+      "va": "0x10053dc8",
+      "text": "DeleteCriticalSection"
+    },
+    {
+      "file_offset": 337376,
+      "va": "0x10053de0",
+      "text": "InitializeCriticalSectionAndSpinCount"
+    },
+    {
+      "file_offset": 337416,
+      "va": "0x10053e08",
+      "text": "CreateEventW"
+    },
+    {
+      "file_offset": 337432,
+      "va": "0x10053e18",
+      "text": "SwitchToThread"
+    },
+    {
+      "file_offset": 337450,
+      "va": "0x10053e2a",
+      "text": "TlsAlloc"
+    },
+    {
+      "file_offset": 337462,
+      "va": "0x10053e36",
+      "text": "TlsGetValue"
+    },
+    {
+      "file_offset": 337476,
+      "va": "0x10053e44",
+      "text": "TlsSetValue"
+    },
+    {
+      "file_offset": 337490,
+      "va": "0x10053e52",
+      "text": "TlsFree"
+    },
+    {
+      "file_offset": 337500,
+      "va": "0x10053e5c",
+      "text": "GetSystemTimeAsFileTime"
+    },
+    {
+      "file_offset": 337526,
+      "va": "0x10053e76",
+      "text": "LCMapStringW"
+    },
+    {
+      "file_offset": 337542,
+      "va": "0x10053e86",
+      "text": "GetLocaleInfoW"
+    },
+    {
+      "file_offset": 337560,
+      "va": "0x10053e98",
+      "text": "GetStringTypeW"
+    },
+    {
+      "file_offset": 337578,
+      "va": "0x10053eaa",
+      "text": "GetCPInfo"
+    },
+    {
+      "file_offset": 337590,
+      "va": "0x10053eb6",
+      "text": "SetEvent"
+    },
+    {
+      "file_offset": 337602,
+      "va": "0x10053ec2",
+      "text": "ResetEvent"
+    },
+    {
+      "file_offset": 337616,
+      "va": "0x10053ed0",
+      "text": "WaitForSingleObjectEx"
+    },
+    {
+      "file_offset": 337640,
+      "va": "0x10053ee8",
+      "text": "UnhandledExceptionFilter"
+    },
+    {
+      "file_offset": 337668,
+      "va": "0x10053f04",
+      "text": "SetUnhandledExceptionFilter"
+    },
+    {
+      "file_offset": 337698,
+      "va": "0x10053f22",
+      "text": "TerminateProcess"
+    },
+    {
+      "file_offset": 337718,
+      "va": "0x10053f36",
+      "text": "IsProcessorFeaturePresent"
+    },
+    {
+      "file_offset": 337746,
+      "va": "0x10053f52",
+      "text": "IsDebuggerPresent"
+    },
+    {
+      "file_offset": 337766,
+      "va": "0x10053f66",
+      "text": "GetStartupInfoW"
+    },
+    {
+      "file_offset": 337784,
+      "va": "0x10053f78",
+      "text": "QueryPerformanceCounter"
+    },
+    {
+      "file_offset": 337810,
+      "va": "0x10053f92",
+      "text": "GetCurrentProcessId"
+    },
+    {
+      "file_offset": 337832,
+      "va": "0x10053fa8",
+      "text": "GetCurrentThreadId"
+    },
+    {
+      "file_offset": 337854,
+      "va": "0x10053fbe",
+      "text": "InitializeSListHead"
+    },
+    {
+      "file_offset": 337876,
+      "va": "0x10053fd4",
+      "text": "RtlUnwind"
+    },
+    {
+      "file_offset": 337888,
+      "va": "0x10053fe0",
+      "text": "InterlockedFlushSList"
+    },
+    {
+      "file_offset": 337912,
+      "va": "0x10053ff8",
+      "text": "LoadLibraryExW"
+    },
+    {
+      "file_offset": 337930,
+      "va": "0x1005400a",
+      "text": "ExitProcess"
+    },
+    {
+      "file_offset": 337944,
+      "va": "0x10054018",
+      "text": "HeapFree"
+    },
+    {
+      "file_offset": 337956,
+      "va": "0x10054024",
+      "text": "HeapAlloc"
+    },
+    {
+      "file_offset": 337968,
+      "va": "0x10054030",
+      "text": "HeapReAlloc"
+    },
+    {
+      "file_offset": 337982,
+      "va": "0x1005403e",
+      "text": "IsValidLocale"
+    },
+    {
+      "file_offset": 337998,
+      "va": "0x1005404e",
+      "text": "GetUserDefaultLCID"
+    },
+    {
+      "file_offset": 338020,
+      "va": "0x10054064",
+      "text": "EnumSystemLocalesW"
+    },
+    {
+      "file_offset": 338042,
+      "va": "0x1005407a",
+      "text": "GetStdHandle"
+    },
+    {
+      "file_offset": 338058,
+      "va": "0x1005408a",
+      "text": "GetFileType"
+    },
+    {
+      "file_offset": 338072,
+      "va": "0x10054098",
+      "text": "FlushFileBuffers"
+    },
+    {
+      "file_offset": 338092,
+      "va": "0x100540ac",
+      "text": "WriteFile"
+    },
+    {
+      "file_offset": 338104,
+      "va": "0x100540b8",
+      "text": "GetConsoleCP"
+    },
+    {
+      "file_offset": 338120,
+      "va": "0x100540c8",
+      "text": "GetConsoleMode"
+    },
+    {
+      "file_offset": 338138,
+      "va": "0x100540da",
+      "text": "ReadFile"
+    },
+    {
+      "file_offset": 338150,
+      "va": "0x100540e6",
+      "text": "GetFileSizeEx"
+    },
+    {
+      "file_offset": 338166,
+      "va": "0x100540f6",
+      "text": "ReadConsoleW"
+    },
+    {
+      "file_offset": 338182,
+      "va": "0x10054106",
+      "text": "IsValidCodePage"
+    },
+    {
+      "file_offset": 338200,
+      "va": "0x10054118",
+      "text": "GetACP"
+    },
+    {
+      "file_offset": 338210,
+      "va": "0x10054122",
+      "text": "GetOEMCP"
+    },
+    {
+      "file_offset": 338222,
+      "va": "0x1005412e",
+      "text": "GetCommandLineA"
+    },
+    {
+      "file_offset": 338240,
+      "va": "0x10054140",
+      "text": "GetCommandLineW"
+    },
+    {
+      "file_offset": 338258,
+      "va": "0x10054152",
+      "text": "GetEnvironmentStringsW"
+    },
+    {
+      "file_offset": 338284,
+      "va": "0x1005416c",
+      "text": "FreeEnvironmentStringsW"
+    },
+    {
+      "file_offset": 338310,
+      "va": "0x10054186",
+      "text": "GetProcessHeap"
+    },
+    {
+      "file_offset": 338328,
+      "va": "0x10054198",
+      "text": "SetStdHandle"
+    },
+    {
+      "file_offset": 338344,
+      "va": "0x100541a8",
+      "text": "HeapSize"
+    },
+    {
+      "file_offset": 338356,
+      "va": "0x100541b4",
+      "text": "WriteConsoleW"
+    },
+    {
+      "file_offset": 339730,
+      "va": "0x10055512",
+      "text": "                          "
+    },
+    {
+      "file_offset": 339954,
+      "va": "0x100555f2",
+      "text": "abcdefghijklmnopqrstuvwxyz"
+    },
+    {
+      "file_offset": 339986,
+      "va": "0x10055612",
+      "text": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    },
+    {
+      "file_offset": 340250,
+      "va": "0x1005571a",
+      "text": "                          "
+    },
+    {
+      "file_offset": 340481,
+      "va": "0x10055801",
+      "text": "abcdefghijklmnopqrstuvwxyz"
+    },
+    {
+      "file_offset": 340513,
+      "va": "0x10055821",
+      "text": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    },
+    {
+      "file_offset": 340952,
+      "va": "0x100559d8",
+      "text": ".?AVbad_array_new_length@std@@"
+    },
+    {
+      "file_offset": 340992,
+      "va": "0x10055a00",
+      "text": ".?AVbad_alloc@std@@"
+    },
+    {
+      "file_offset": 341020,
+      "va": "0x10055a1c",
+      "text": ".?AVexception@std@@"
+    },
+    {
+      "file_offset": 341048,
+      "va": "0x10055a38",
+      "text": ".?AVfailure@ios_base@std@@"
+    },
+    {
+      "file_offset": 341084,
+      "va": "0x10055a5c",
+      "text": ".P6AHH@Z"
+    },
+    {
+      "file_offset": 341104,
+      "va": "0x10055a70",
+      "text": ".?AVruntime_error@std@@"
+    },
+    {
+      "file_offset": 341136,
+      "va": "0x10055a90",
+      "text": ".?AVsystem_error@std@@"
+    },
+    {
+      "file_offset": 341168,
+      "va": "0x10055ab0",
+      "text": ".?AV_System_error@std@@"
+    },
+    {
+      "file_offset": 341200,
+      "va": "0x10055ad0",
+      "text": ".?AVios_base@std@@"
+    },
+    {
+      "file_offset": 341228,
+      "va": "0x10055aec",
+      "text": ".?AV?$_Iosb@H@std@@"
+    },
+    {
+      "file_offset": 341256,
+      "va": "0x10055b08",
+      "text": ".?AV?$basic_ios@DU?$char_traits@D@std@@@std@@"
+    },
+    {
+      "file_offset": 341312,
+      "va": "0x10055b40",
+      "text": ".?AV?$basic_streambuf@DU?$char_traits@D@std@@@std@@"
+    },
+    {
+      "file_offset": 341372,
+      "va": "0x10055b7c",
+      "text": ".?AV?$basic_istream@DU?$char_traits@D@std@@@std@@"
+    },
+    {
+      "file_offset": 341432,
+      "va": "0x10055bb8",
+      "text": ".?AV?$basic_ostream@DU?$char_traits@D@std@@@std@@"
+    },
+    {
+      "file_offset": 341492,
+      "va": "0x10055bf4",
+      "text": ".?AV?$basic_iostream@DU?$char_traits@D@std@@@std@@"
+    },
+    {
+      "file_offset": 341552,
+      "va": "0x10055c30",
+      "text": ".?AV?$basic_stringbuf@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@"
+    },
+    {
+      "file_offset": 341632,
+      "va": "0x10055c80",
+      "text": ".?AV?$basic_stringstream@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@"
+    },
+    {
+      "file_offset": 341712,
+      "va": "0x10055cd0",
+      "text": ".?AV?$basic_filebuf@DU?$char_traits@D@std@@@std@@"
+    },
+    {
+      "file_offset": 341772,
+      "va": "0x10055d0c",
+      "text": ".?AV?$basic_ifstream@DU?$char_traits@D@std@@@std@@"
+    },
+    {
+      "file_offset": 341832,
+      "va": "0x10055d48",
+      "text": ".?AVerror_category@std@@"
+    },
+    {
+      "file_offset": 341868,
+      "va": "0x10055d6c",
+      "text": ".?AV_Generic_error_category@std@@"
+    },
+    {
+      "file_offset": 341912,
+      "va": "0x10055d98",
+      "text": ".?AV_Iostream_error_category@std@@"
+    },
+    {
+      "file_offset": 341956,
+      "va": "0x10055dc4",
+      "text": ".?AV_Facet_base@std@@"
+    },
+    {
+      "file_offset": 341988,
+      "va": "0x10055de4",
+      "text": ".?AVfacet@locale@std@@"
+    },
+    {
+      "file_offset": 342020,
+      "va": "0x10055e04",
+      "text": ".?AU_Crt_new_delete@std@@"
+    },
+    {
+      "file_offset": 342056,
+      "va": "0x10055e28",
+      "text": ".?AVcodecvt_base@std@@"
+    },
+    {
+      "file_offset": 342088,
+      "va": "0x10055e48",
+      "text": ".?AUctype_base@std@@"
+    },
+    {
+      "file_offset": 342120,
+      "va": "0x10055e68",
+      "text": ".?AV?$ctype@D@std@@"
+    },
+    {
+      "file_offset": 342148,
+      "va": "0x10055e84",
+      "text": ".?AV?$_Func_base@HH@std@@"
+    },
+    {
+      "file_offset": 342184,
+      "va": "0x10055ea8",
+      "text": ".?AV?$codecvt@DDU_Mbstatet@@@std@@"
+    },
+    {
+      "file_offset": 342228,
+      "va": "0x10055ed4",
+      "text": ".?AV?$_Func_impl_no_alloc@P6AHH@ZHH@std@@"
+    },
+    {
+      "file_offset": 342280,
+      "va": "0x10055f08",
+      "text": ".?AVfilesystem_error@filesystem@std@@"
+    },
+    {
+      "file_offset": 342328,
+      "va": "0x10055f38",
+      "text": ".?AVinvalid_argument@std@@"
+    },
+    {
+      "file_offset": 342364,
+      "va": "0x10055f5c",
+      "text": ".P6AXXZ"
+    },
+    {
+      "file_offset": 342384,
+      "va": "0x10055f70",
+      "text": ".?AV?$basic_istringstream@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@"
+    },
+    {
+      "file_offset": 342468,
+      "va": "0x10055fc4",
+      "text": ".?AV_System_error_category@std@@"
+    },
+    {
+      "file_offset": 342512,
+      "va": "0x10055ff0",
+      "text": ".?AV?$_Func_base@X$$V@std@@"
+    },
+    {
+      "file_offset": 342548,
+      "va": "0x10056014",
+      "text": ".?AV?$_Func_impl_no_alloc@P6AXXZX$$V@std@@"
+    },
+    {
+      "file_offset": 342600,
+      "va": "0x10056048",
+      "text": ".?AVlogic_error@std@@"
+    },
+    {
+      "file_offset": 342632,
+      "va": "0x10056068",
+      "text": ".?AVlength_error@std@@"
+    },
+    {
+      "file_offset": 342664,
+      "va": "0x10056088",
+      "text": ".?AVout_of_range@std@@"
+    },
+    {
+      "file_offset": 342696,
+      "va": "0x100560a8",
+      "text": ".?AVbad_function_call@std@@"
+    },
+    {
+      "file_offset": 342732,
+      "va": "0x100560cc",
+      "text": ".?AV_Locimp@locale@std@@"
+    },
+    {
+      "file_offset": 342768,
+      "va": "0x100560f0",
+      "text": ".?AVbad_exception@std@@"
+    },
+    {
+      "file_offset": 342800,
+      "va": "0x10056110",
+      "text": ".?AV_Ref_count_base@std@@"
+    },
+    {
+      "file_offset": 342836,
+      "va": "0x10056134",
+      "text": ".?AV_ExceptionPtr_normal@?A0xad9d8a20@@"
+    },
+    {
+      "file_offset": 342888,
+      "va": "0x10056168",
+      "text": ".?AV?$_ExceptionPtr_static@Vbad_alloc@std@@@?A0xad9d8a20@@"
+    },
+    {
+      "file_offset": 342960,
+      "va": "0x100561b0",
+      "text": ".?AV?$_ExceptionPtr_static@Vbad_exception@std@@@?A0xad9d8a20@@"
+    },
+    {
+      "file_offset": 343032,
+      "va": "0x100561f8",
+      "text": ".?AVtype_info@@"
+    },
+    {
+      "file_offset": 344664,
+      "va": "0x10058458",
+      "text": "<?xml version='1.0' encoding='UTF-8' standalone='yes'?>"
+    },
+    {
+      "file_offset": 344721,
+      "va": "0x10058491",
+      "text": "<assembly xmlns='urn:schemas-microsoft-com:asm.v1' manifestVersion='1.0'>"
+    },
+    {
+      "file_offset": 344796,
+      "va": "0x100584dc",
+      "text": "  <trustInfo xmlns=\"urn:schemas-microsoft-com:asm.v3\">"
+    },
+    {
+      "file_offset": 344852,
+      "va": "0x10058514",
+      "text": "    <security>"
+    },
+    {
+      "file_offset": 344868,
+      "va": "0x10058524",
+      "text": "      <requestedPrivileges>"
+    },
+    {
+      "file_offset": 344897,
+      "va": "0x10058541",
+      "text": "        <requestedExecutionLevel level='asInvoker' uiAccess='false' />"
+    },
+    {
+      "file_offset": 344969,
+      "va": "0x10058589",
+      "text": "      </requestedPrivileges>"
+    },
+    {
+      "file_offset": 344999,
+      "va": "0x100585a7",
+      "text": "    </security>"
+    },
+    {
+      "file_offset": 345016,
+      "va": "0x100585b8",
+      "text": "  </trustInfo>"
+    },
+    {
+      "file_offset": 345032,
+      "va": "0x100585c8",
+      "text": "</assembly>"
+    },
+    {
+      "file_offset": 345099,
+      "va": "0x1005900b",
+      "text": "0;0N0f0s0"
+    },
+    {
+      "file_offset": 345123,
+      "va": "0x10059023",
+      "text": "1%1/1;1E1Q1"
+    },
+    {
+      "file_offset": 345147,
+      "va": "0x1005903b",
+      "text": "5E5k5"
+    },
+    {
+      "file_offset": 345167,
+      "va": "0x1005904f",
+      "text": ":4:V>c>"
+    },
+    {
+      "file_offset": 345181,
+      "va": "0x1005905d",
+      "text": ">!?f?s?"
+    },
+    {
+      "file_offset": 345211,
+      "va": "0x1005907b",
+      "text": "8+9c9v9"
+    },
+    {
+      "file_offset": 345221,
+      "va": "0x10059085",
+      "text": "9!:j:s:|:"
+    },
+    {
+      "file_offset": 345259,
+      "va": "0x100590ab",
+      "text": "5f8x8"
+    },
+    {
+      "file_offset": 345284,
+      "va": "0x100590c4",
+      "text": "K0k0C3c3"
+    },
+    {
+      "file_offset": 345295,
+      "va": "0x100590cf",
+      "text": "3#4C4"
+    },
+    {
+      "file_offset": 345305,
+      "va": "0x100590d9",
+      "text": "5#5d5"
+    },
+    {
+      "file_offset": 345313,
+      "va": "0x100590e1",
+      "text": "6(6o6"
+    },
+    {
+      "file_offset": 345319,
+      "va": "0x100590e7",
+      "text": "6\\8}8"
+    },
+    {
+      "file_offset": 345327,
+      "va": "0x100590ef",
+      "text": "9W;v?"
+    },
+    {
+      "file_offset": 345345,
+      "va": "0x10059101",
+      "text": "0+14191Y1"
+    },
+    {
+      "file_offset": 345361,
+      "va": "0x10059111",
+      "text": "2&2-23282F2"
+    },
+    {
+      "file_offset": 345377,
+      "va": "0x10059121",
+      "text": "3F3W3z3"
+    },
+    {
+      "file_offset": 345395,
+      "va": "0x10059133",
+      "text": "3C4d4"
+    },
+    {
+      "file_offset": 345409,
+      "va": "0x10059141",
+      "text": "5F5h5"
+    },
+    {
+      "file_offset": 345433,
+      "va": "0x10059159",
+      "text": "7/7j8t8y8"
+    },
+    {
+      "file_offset": 345465,
+      "va": "0x10059179",
+      "text": ";&<f<u<"
+    },
+    {
+      "file_offset": 345473,
+      "va": "0x10059181",
+      "text": "=F=U="
+    },
+    {
+      "file_offset": 345485,
+      "va": "0x1005918d",
+      "text": ">V?b?|?"
+    },
+    {
+      "file_offset": 345515,
+      "va": "0x100591ab",
+      "text": "1&434"
+    },
+    {
+      "file_offset": 345523,
+      "va": "0x100591b3",
+      "text": "5f5r5"
+    },
+    {
+      "file_offset": 345543,
+      "va": "0x100591c7",
+      "text": "9#9f9x9"
+    },
+    {
+      "file_offset": 345559,
+      "va": "0x100591d7",
+      "text": "<;<v<"
+    },
+    {
+      "file_offset": 345569,
+      "va": "0x100591e1",
+      "text": "=r>y>F?S?o?"
+    },
+    {
+      "file_offset": 345597,
+      "va": "0x100591fd",
+      "text": "020M0h0"
+    },
+    {
+      "file_offset": 345613,
+      "va": "0x1005920d",
+      "text": "181S1"
+    },
+    {
+      "file_offset": 345627,
+      "va": "0x1005921b",
+      "text": "2#2@2Z2"
+    },
+    {
+      "file_offset": 345655,
+      "va": "0x10059237",
+      "text": ":F:X:x:"
+    },
+    {
+      "file_offset": 345669,
+      "va": "0x10059245",
+      "text": ";(<5<A<g<t<"
+    },
+    {
+      "file_offset": 345693,
+      "va": "0x1005925d",
+      "text": "=+=8=D=j=w="
+    },
+    {
+      "file_offset": 345717,
+      "va": "0x10059275",
+      "text": ">'>4>@>f>s>"
+    },
+    {
+      "file_offset": 345741,
+      "va": "0x1005928d",
+      "text": ">%?V?"
+    },
+    {
+      "file_offset": 345763,
+      "va": "0x100592a3",
+      "text": "0K0|0"
+    },
+    {
+      "file_offset": 345773,
+      "va": "0x100592ad",
+      "text": "1@1q1"
+    },
+    {
+      "file_offset": 345783,
+      "va": "0x100592b7",
+      "text": "252f2"
+    },
+    {
+      "file_offset": 345793,
+      "va": "0x100592c1",
+      "text": "2*3z3"
+    },
+    {
+      "file_offset": 345813,
+      "va": "0x100592d5",
+      "text": "435E5v5"
+    },
+    {
+      "file_offset": 345825,
+      "va": "0x100592e1",
+      "text": "6:6e6"
+    },
+    {
+      "file_offset": 345843,
+      "va": "0x100592f3",
+      "text": "9 9%9<9A9G9W9k9"
+    },
+    {
+      "file_offset": 345875,
+      "va": "0x10059313",
+      "text": ";!<7?"
+    },
+    {
+      "file_offset": 345895,
+      "va": "0x10059327",
+      "text": "315`5j5o5"
+    },
+    {
+      "file_offset": 345917,
+      "va": "0x1005933d",
+      "text": "5S6p6z6"
+    },
+    {
+      "file_offset": 345927,
+      "va": "0x10059347",
+      "text": "6Q7a7u>"
+    },
+    {
+      "file_offset": 345939,
+      "va": "0x10059353",
+      "text": ">k?u?"
+    },
+    {
+      "file_offset": 345971,
+      "va": "0x10059373",
+      "text": "2V4j4"
+    },
+    {
+      "file_offset": 345983,
+      "va": "0x1005937f",
+      "text": "5'5U5}526<6A6d6"
+    },
+    {
+      "file_offset": 346039,
+      "va": "0x100593b7",
+      "text": "2$2+21272A2f2x2V4h4"
+    },
+    {
+      "file_offset": 346061,
+      "va": "0x100593cd",
+      "text": "5)5?5E5\\5"
+    },
+    {
+      "file_offset": 346079,
+      "va": "0x100593df",
+      "text": "606@6o6J7"
+    },
+    {
+      "file_offset": 346095,
+      "va": "0x100593ef",
+      "text": "8&959k9&:5:j:v;"
+    },
+    {
+      "file_offset": 346139,
+      "va": "0x1005941b",
+      "text": "?E?j?"
+    },
+    {
+      "file_offset": 346156,
+      "va": "0x1005942c",
+      "text": "*0V0f0x0"
+    },
+    {
+      "file_offset": 346177,
+      "va": "0x10059441",
+      "text": "2a5f5k5"
+    },
+    {
+      "file_offset": 346191,
+      "va": "0x1005944f",
+      "text": "7%7v;"
+    },
+    {
+      "file_offset": 346211,
+      "va": "0x10059463",
+      "text": ">V>e>"
+    },
+    {
+      "file_offset": 346263,
+      "va": "0x10059497",
+      "text": "7'969B9"
+    },
+    {
+      "file_offset": 346277,
+      "va": "0x100594a5",
+      "text": ":%;b;g;"
+    },
+    {
+      "file_offset": 346289,
+      "va": "0x100594b1",
+      "text": "<2<M<"
+    },
+    {
+      "file_offset": 346325,
+      "va": "0x100594d5",
+      "text": "2%3Q3`3q3"
+    },
+    {
+      "file_offset": 346347,
+      "va": "0x100594eb",
+      "text": "4(4@4l4{4"
+    },
+    {
+      "file_offset": 346365,
+      "va": "0x100594fd",
+      "text": "5'5R5a5"
+    },
+    {
+      "file_offset": 346385,
+      "va": "0x10059511",
+      "text": "686G6Z6r6"
+    },
+    {
+      "file_offset": 346417,
+      "va": "0x10059531",
+      "text": "7'777B7J7R7b7n7s7{7"
+    },
+    {
+      "file_offset": 346481,
+      "va": "0x10059571",
+      "text": "2?3t4"
+    },
+    {
+      "file_offset": 346505,
+      "va": "0x10059589",
+      "text": "9$9?9b9"
+    },
+    {
+      "file_offset": 346569,
+      "va": "0x100595c9",
+      "text": "4A5c5"
+    },
+    {
+      "file_offset": 346589,
+      "va": "0x100595dd",
+      "text": "6)6I6T6_6"
+    },
+    {
+      "file_offset": 346615,
+      "va": "0x100595f7",
+      "text": "7(737>7k7"
+    },
+    {
+      "file_offset": 346645,
+      "va": "0x10059615",
+      "text": "8I9a9"
+    },
+    {
+      "file_offset": 346655,
+      "va": "0x1005961f",
+      "text": ":%:=:K:Y:a:"
+    },
+    {
+      "file_offset": 346707,
+      "va": "0x10059653",
+      "text": "3&3P3"
+    },
+    {
+      "file_offset": 346715,
+      "va": "0x1005965b",
+      "text": "4\"4N4d4"
+    },
+    {
+      "file_offset": 346737,
+      "va": "0x10059671",
+      "text": "5>5C5o5"
+    },
+    {
+      "file_offset": 346763,
+      "va": "0x1005968b",
+      "text": "6#6-676A6K6U6_6i6s6}6"
+    },
+    {
+      "file_offset": 346815,
+      "va": "0x100596bf",
+      "text": "7'717;7E7O7Y7c7m7w7"
+    },
+    {
+      "file_offset": 346865,
+      "va": "0x100596f1",
+      "text": "8!828C8Y8"
+    },
+    {
+      "file_offset": 346885,
+      "va": "0x10059705",
+      "text": ":%:7:A:I:"
+    },
+    {
+      "file_offset": 346917,
+      "va": "0x10059725",
+      "text": "<S<n<"
+    },
+    {
+      "file_offset": 346941,
+      "va": "0x1005973d",
+      "text": "=1=@=T=c=w="
+    },
+    {
+      "file_offset": 346969,
+      "va": "0x10059759",
+      "text": ">&>5>I>X>l>{>"
+    },
+    {
+      "file_offset": 346999,
+      "va": "0x10059777",
+      "text": "?*?>?M?a?p?"
+    },
+    {
+      "file_offset": 347039,
+      "va": "0x1005979f",
+      "text": "030B0"
+    },
+    {
+      "file_offset": 347061,
+      "va": "0x100597b5",
+      "text": "1#1D1S1d1i1"
+    },
+    {
+      "file_offset": 347087,
+      "va": "0x100597cf",
+      "text": "252D2c2k2"
+    },
+    {
+      "file_offset": 347123,
+      "va": "0x100597f3",
+      "text": "3+3:3B3G3O3[3m3{3"
+    },
+    {
+      "file_offset": 347155,
+      "va": "0x10059813",
+      "text": "4C4c4m4"
+    },
+    {
+      "file_offset": 347175,
+      "va": "0x10059827",
+      "text": "5(5g5q5"
+    },
+    {
+      "file_offset": 347197,
+      "va": "0x1005983d",
+      "text": "6!6+6A6O6l6~6"
+    },
+    {
+      "file_offset": 347221,
+      "va": "0x10059855",
+      "text": "657[7"
+    },
+    {
+      "file_offset": 347231,
+      "va": "0x1005985f",
+      "text": "8V9h9i;t;V<e<"
+    },
+    {
+      "file_offset": 347247,
+      "va": "0x1005986f",
+      "text": "<&?8?"
+    },
+    {
+      "file_offset": 347285,
+      "va": "0x10059895",
+      "text": "7'7,727C7"
+    },
+    {
+      "file_offset": 347297,
+      "va": "0x100598a1",
+      "text": "7#8}8"
+    },
+    {
+      "file_offset": 347325,
+      "va": "0x100598bd",
+      "text": ":':f:"
+    },
+    {
+      "file_offset": 347331,
+      "va": "0x100598c3",
+      "text": ":N<~<"
+    },
+    {
+      "file_offset": 347349,
+      "va": "0x100598d5",
+      "text": "<P=h="
+    },
+    {
+      "file_offset": 347367,
+      "va": "0x100598e7",
+      "text": ">=>N>V>_>h>"
+    },
+    {
+      "file_offset": 347412,
+      "va": "0x10059914",
+      "text": "-0d0j0v0}0"
+    },
+    {
+      "file_offset": 347427,
+      "va": "0x10059923",
+      "text": "0?1M1|1"
+    },
+    {
+      "file_offset": 347451,
+      "va": "0x1005993b",
+      "text": "3!3(3-3"
+    },
+    {
+      "file_offset": 347463,
+      "va": "0x10059947",
+      "text": "4$4(4,4044484<4@4V4e4"
+    },
+    {
+      "file_offset": 347507,
+      "va": "0x10059973",
+      "text": "717+:0:::G:"
+    },
+    {
+      "file_offset": 347529,
+      "va": "0x10059989",
+      "text": ":=;h;l;p;t;x;|;"
+    },
+    {
+      "file_offset": 347551,
+      "va": "0x1005999f",
+      "text": ";N<f<l<r<"
+    },
+    {
+      "file_offset": 347573,
+      "va": "0x100599b5",
+      "text": "?@?v?"
+    },
+    {
+      "file_offset": 347595,
+      "va": "0x100599cb",
+      "text": "262F2U2"
+    },
+    {
+      "file_offset": 347609,
+      "va": "0x100599d9",
+      "text": "4B5V5"
+    },
+    {
+      "file_offset": 347625,
+      "va": "0x100599e9",
+      "text": "5r7{7"
+    },
+    {
+      "file_offset": 347633,
+      "va": "0x100599f1",
+      "text": "7a9v9"
+    },
+    {
+      "file_offset": 347643,
+      "va": "0x100599fb",
+      "text": ":C:2>m>"
+    },
+    {
+      "file_offset": 347667,
+      "va": "0x10059a13",
+      "text": ">'?3?;?U?g?"
+    },
+    {
+      "file_offset": 347699,
+      "va": "0x10059a33",
+      "text": "0%0-050=0E0R0[0"
+    },
+    {
+      "file_offset": 347721,
+      "va": "0x10059a49",
+      "text": "1I1y1"
+    },
+    {
+      "file_offset": 347737,
+      "va": "0x10059a59",
+      "text": "1u3z3"
+    },
+    {
+      "file_offset": 347749,
+      "va": "0x10059a65",
+      "text": "474<4A4Y4q4v4{4"
+    },
+    {
+      "file_offset": 347773,
+      "va": "0x10059a7d",
+      "text": "6+63696=6C6M6[6"
+    },
+    {
+      "file_offset": 347807,
+      "va": "0x10059a9f",
+      "text": "8!969B9"
+    },
+    {
+      "file_offset": 347821,
+      "va": "0x10059aad",
+      "text": ";2;G;"
+    },
+    {
+      "file_offset": 347833,
+      "va": "0x10059ab9",
+      "text": "<k=q="
+    },
+    {
+      "file_offset": 347847,
+      "va": "0x10059ac7",
+      "text": ">!>@>[>v>"
+    },
+    {
+      "file_offset": 347865,
+      "va": "0x10059ad9",
+      "text": "?8?X?x?"
+    },
+    {
+      "file_offset": 347893,
+      "va": "0x10059af5",
+      "text": "0&0;0K0j0"
+    },
+    {
+      "file_offset": 347909,
+      "va": "0x10059b05",
+      "text": "111M1b1o1x1}1"
+    },
+    {
+      "file_offset": 347927,
+      "va": "0x10059b17",
+      "text": "1+2S2"
+    },
+    {
+      "file_offset": 347947,
+      "va": "0x10059b2b",
+      "text": "373?3O3y3"
+    },
+    {
+      "file_offset": 347965,
+      "va": "0x10059b3d",
+      "text": "4/4I4U4\\4n4z4"
+    },
+    {
+      "file_offset": 347993,
+      "va": "0x10059b59",
+      "text": "8>8L8"
+    },
+    {
+      "file_offset": 348015,
+      "va": "0x10059b6f",
+      "text": ":<:M:"
+    },
+    {
+      "file_offset": 348027,
+      "va": "0x10059b7b",
+      "text": ";6;C;Z;d;m;"
+    },
+    {
+      "file_offset": 348047,
+      "va": "0x10059b8f",
+      "text": ";S<b<"
+    },
+    {
+      "file_offset": 348091,
+      "va": "0x10059bbb",
+      "text": "1%111[1h1"
+    },
+    {
+      "file_offset": 348105,
+      "va": "0x10059bc9",
+      "text": "2%2+202X2^2"
+    },
+    {
+      "file_offset": 348137,
+      "va": "0x10059be9",
+      "text": "4'5b5p5"
+    },
+    {
+      "file_offset": 348153,
+      "va": "0x10059bf9",
+      "text": "5>6j6v6"
+    },
+    {
+      "file_offset": 348167,
+      "va": "0x10059c07",
+      "text": "607C7"
+    },
+    {
+      "file_offset": 348175,
+      "va": "0x10059c0f",
+      "text": "7b8g8l8q8~8"
+    },
+    {
+      "file_offset": 348227,
+      "va": "0x10059c43",
+      "text": ";);N;\\;d;j;q;x;};"
+    },
+    {
+      "file_offset": 348299,
+      "va": "0x10059c8b",
+      "text": "<\"<'<-<3<8<><D<I<O<U<Z<`<f<k<q<w<|<"
+    },
+    {
+      "file_offset": 348389,
+      "va": "0x10059ce5",
+      "text": "=!=&=,=2=7===C=H=N=T=Y=_=e=j=p=v={="
+    },
+    {
+      "file_offset": 348477,
+      "va": "0x10059d3d",
+      "text": ">\">:>a>"
+    },
+    {
+      "file_offset": 348511,
+      "va": "0x10059d5f",
+      "text": "0(1T1d1"
+    },
+    {
+      "file_offset": 348521,
+      "va": "0x10059d69",
+      "text": "1Y2t2"
+    },
+    {
+      "file_offset": 348541,
+      "va": "0x10059d7d",
+      "text": "4+5Q5`5w5}5"
+    },
+    {
+      "file_offset": 348573,
+      "va": "0x10059d9d",
+      "text": "5V6c6"
+    },
+    {
+      "file_offset": 348595,
+      "va": "0x10059db3",
+      "text": "7$7+70797G7L7\\7a7r7x7}7"
+    },
+    {
+      "file_offset": 348643,
+      "va": "0x10059de3",
+      "text": "80888E8P8Y8a8k8q8w8}8"
+    },
+    {
+      "file_offset": 348695,
+      "va": "0x10059e17",
+      "text": ":Q:q:{:"
+    },
+    {
+      "file_offset": 348719,
+      "va": "0x10059e2f",
+      "text": "<2<_<h<"
+    },
+    {
+      "file_offset": 348731,
+      "va": "0x10059e3b",
+      "text": "=!=&=?=D=Q="
+    },
+    {
+      "file_offset": 348777,
+      "va": "0x10059e69",
+      "text": "0G0~0"
+    },
+    {
+      "file_offset": 348819,
+      "va": "0x10059e93",
+      "text": "2&222;2@2F2P2Z2j2z2"
+    },
+    {
+      "file_offset": 348869,
+      "va": "0x10059ec5",
+      "text": "3#3+363;3A3K3U3h3m3"
+    },
+    {
+      "file_offset": 348913,
+      "va": "0x10059ef1",
+      "text": "5N5W5`5n5w5"
+    },
+    {
+      "file_offset": 348945,
+      "va": "0x10059f11",
+      "text": "7,7f7o7v7|7"
+    },
+    {
+      "file_offset": 348977,
+      "va": "0x10059f31",
+      "text": "9#:Z:b:t:"
+    },
+    {
+      "file_offset": 348991,
+      "va": "0x10059f3f",
+      "text": ";';E;S;"
+    },
+    {
+      "file_offset": 348999,
+      "va": "0x10059f47",
+      "text": "=8=?=D=H=L=P="
+    },
+    {
+      "file_offset": 349032,
+      "va": "0x10059f68",
+      "text": "U0j0y0"
+    },
+    {
+      "file_offset": 349039,
+      "va": "0x10059f6f",
+      "text": "1/2B3b3"
+    },
+    {
+      "file_offset": 349057,
+      "va": "0x10059f81",
+      "text": "4d7w7"
+    },
+    {
+      "file_offset": 349081,
+      "va": "0x10059f99",
+      "text": "9;:@:D:H:L:"
+    },
+    {
+      "file_offset": 349193,
+      "va": "0x1005a009",
+      "text": "3+303[3`3"
+    },
+    {
+      "file_offset": 349215,
+      "va": "0x1005a01f",
+      "text": "4=4Q4m4x4"
+    },
+    {
+      "file_offset": 349241,
+      "va": "0x1005a039",
+      "text": "4M5\\5<6n8"
+    },
+    {
+      "file_offset": 349268,
+      "va": "0x1005a054",
+      "text": "o0R2~3"
+    },
+    {
+      "file_offset": 349287,
+      "va": "0x1005a067",
+      "text": "4b4n4"
+    },
+    {
+      "file_offset": 349297,
+      "va": "0x1005a071",
+      "text": "5?5S5d5p5"
+    },
+    {
+      "file_offset": 349319,
+      "va": "0x1005a087",
+      "text": "6 6;6H6Q6V6[6v6"
+    },
+    {
+      "file_offset": 349361,
+      "va": "0x1005a0b1",
+      "text": "707@7X7"
+    },
+    {
+      "file_offset": 349395,
+      "va": "0x1005a0d3",
+      "text": "9N;j;"
+    },
+    {
+      "file_offset": 349409,
+      "va": "0x1005a0e1",
+      "text": "<@=Z=i=w="
+    },
+    {
+      "file_offset": 349433,
+      "va": "0x1005a0f9",
+      "text": ">'>4>B>P>[>"
+    },
+    {
+      "file_offset": 349460,
+      "va": "0x1005a114",
+      "text": "[0u0z0"
+    },
+    {
+      "file_offset": 349481,
+      "va": "0x1005a129",
+      "text": "4F5K5R5x5"
+    },
+    {
+      "file_offset": 349537,
+      "va": "0x1005a161",
+      "text": "; ;g<"
+    },
+    {
+      "file_offset": 349567,
+      "va": "0x1005a17f",
+      "text": ">#>'>+>/>"
+    },
+    {
+      "file_offset": 349577,
+      "va": "0x1005a189",
+      "text": ">'?+?/?3?7?;???C?"
+    },
+    {
+      "file_offset": 349604,
+      "va": "0x1005a1a4",
+      "text": "X8_8|8"
+    },
+    {
+      "file_offset": 349657,
+      "va": "0x1005a1d9",
+      "text": "9k:s:v;~;"
+    },
+    {
+      "file_offset": 349675,
+      "va": "0x1005a1eb",
+      "text": "=#='=+=/=3=7=;=?=W=?>C>G>K>O>S>W>[>_>c>"
+    },
+    {
+      "file_offset": 349725,
+      "va": "0x1005a21d",
+      "text": "7d7i7n7"
+    },
+    {
+      "file_offset": 349743,
+      "va": "0x1005a22f",
+      "text": "?;?B?"
+    },
+    {
+      "file_offset": 349757,
+      "va": "0x1005a23d",
+      "text": "284@4w4~4"
+    },
+    {
+      "file_offset": 349849,
+      "va": "0x1005a299",
+      "text": ":B;J;^;h;"
+    },
+    {
+      "file_offset": 349877,
+      "va": "0x1005a2b5",
+      "text": "<)<5<A<n<x<"
+    },
+    {
+      "file_offset": 349905,
+      "va": "0x1005a2d1",
+      "text": "=&=W=j="
+    },
+    {
+      "file_offset": 349921,
+      "va": "0x1005a2e1",
+      "text": "=@>P>\\>h>v>"
+    },
+    {
+      "file_offset": 349955,
+      "va": "0x1005a303",
+      "text": "0+0m0"
+    },
+    {
+      "file_offset": 349965,
+      "va": "0x1005a30d",
+      "text": "0,1l2"
+    },
+    {
+      "file_offset": 350019,
+      "va": "0x1005a343",
+      "text": "9%9@9G9G:L;n>x>"
+    },
+    {
+      "file_offset": 350061,
+      "va": "0x1005a36d",
+      "text": "0C1a1"
+    },
+    {
+      "file_offset": 350071,
+      "va": "0x1005a377",
+      "text": "4V6t6"
+    },
+    {
+      "file_offset": 350081,
+      "va": "0x1005a381",
+      "text": "6.8D8`8"
+    },
+    {
+      "file_offset": 350103,
+      "va": "0x1005a397",
+      "text": "9&9+979<9P9"
+    },
+    {
+      "file_offset": 350115,
+      "va": "0x1005a3a3",
+      "text": ":&:8:A:"
+    },
+    {
+      "file_offset": 350137,
+      "va": "0x1005a3b9",
+      "text": ";R;`;i;"
+    },
+    {
+      "file_offset": 350153,
+      "va": "0x1005a3c9",
+      "text": ">I>P>{?"
+    },
+    {
+      "file_offset": 350195,
+      "va": "0x1005a3f3",
+      "text": "1!2p2{2"
+    },
+    {
+      "file_offset": 350205,
+      "va": "0x1005a3fd",
+      "text": "263{3"
+    },
+    {
+      "file_offset": 350229,
+      "va": "0x1005a415",
+      "text": "4*404>4\\4u4z4"
+    },
+    {
+      "file_offset": 350247,
+      "va": "0x1005a427",
+      "text": "4-5g6"
+    },
+    {
+      "file_offset": 350261,
+      "va": "0x1005a435",
+      "text": ":\";3;"
+    },
+    {
+      "file_offset": 350311,
+      "va": "0x1005a467",
+      "text": "1)1;1H1a1z1"
+    },
+    {
+      "file_offset": 350333,
+      "va": "0x1005a47d",
+      "text": "2!2B2k2"
+    },
+    {
+      "file_offset": 350365,
+      "va": "0x1005a49d",
+      "text": "464{4"
+    },
+    {
+      "file_offset": 350395,
+      "va": "0x1005a4bb",
+      "text": "7L8m8"
+    },
+    {
+      "file_offset": 350433,
+      "va": "0x1005a4e1",
+      "text": "1G1W103z5"
+    },
+    {
+      "file_offset": 350447,
+      "va": "0x1005a4ef",
+      "text": "6m6#7o7+:"
+    },
+    {
+      "file_offset": 350469,
+      "va": "0x1005a505",
+      "text": "=i>o>"
+    },
+    {
+      "file_offset": 350485,
+      "va": "0x1005a515",
+      "text": "?$?)?g?o?"
+    },
+    {
+      "file_offset": 350539,
+      "va": "0x1005a54b",
+      "text": "0+00050E0J0O0_0d0i0y0~0"
+    },
+    {
+      "file_offset": 350581,
+      "va": "0x1005a575",
+      "text": "1.1T1"
+    },
+    {
+      "file_offset": 350601,
+      "va": "0x1005a589",
+      "text": "2$2H2y2"
+    },
+    {
+      "file_offset": 350625,
+      "va": "0x1005a5a1",
+      "text": "3#3.33383S3b3m3r3w3"
+    },
+    {
+      "file_offset": 350655,
+      "va": "0x1005a5bf",
+      "text": "4*4/444U4e4"
+    },
+    {
+      "file_offset": 350673,
+      "va": "0x1005a5d1",
+      "text": "595]5"
+    },
+    {
+      "file_offset": 350691,
+      "va": "0x1005a5e3",
+      "text": "6:6A6X6n6{6"
+    },
+    {
+      "file_offset": 350707,
+      "va": "0x1005a5f3",
+      "text": "7G7y7"
+    },
+    {
+      "file_offset": 350719,
+      "va": "0x1005a5ff",
+      "text": "8K8n8"
+    },
+    {
+      "file_offset": 350735,
+      "va": "0x1005a60f",
+      "text": "9+:h:r:"
+    },
+    {
+      "file_offset": 350749,
+      "va": "0x1005a61d",
+      "text": ";<<o<"
+    },
+    {
+      "file_offset": 350837,
+      "va": "0x1005a675",
+      "text": "5$5C5"
+    },
+    {
+      "file_offset": 350847,
+      "va": "0x1005a67f",
+      "text": "7 7q7"
+    },
+    {
+      "file_offset": 350855,
+      "va": "0x1005a687",
+      "text": "8=9S:"
+    },
+    {
+      "file_offset": 350869,
+      "va": "0x1005a695",
+      "text": "=g=|="
+    },
+    {
+      "file_offset": 350891,
+      "va": "0x1005a6ab",
+      "text": "0]1l1"
+    },
+    {
+      "file_offset": 350897,
+      "va": "0x1005a6b1",
+      "text": "1R2f2"
+    },
+    {
+      "file_offset": 350911,
+      "va": "0x1005a6bf",
+      "text": "3$414@4"
+    },
+    {
+      "file_offset": 350921,
+      "va": "0x1005a6c9",
+      "text": "5H5W5"
+    },
+    {
+      "file_offset": 350949,
+      "va": "0x1005a6e5",
+      "text": "8(9?9"
+    },
+    {
+      "file_offset": 350963,
+      "va": "0x1005a6f3",
+      "text": ":,:@:b:l:"
+    },
+    {
+      "file_offset": 350991,
+      "va": "0x1005a70f",
+      "text": "<R=d=j="
+    },
+    {
+      "file_offset": 351057,
+      "va": "0x1005a751",
+      "text": "? ?/?B?a?"
+    },
+    {
+      "file_offset": 351087,
+      "va": "0x1005a76f",
+      "text": "060X0|0"
+    },
+    {
+      "file_offset": 351099,
+      "va": "0x1005a77b",
+      "text": "1%1G1]1o1"
+    },
+    {
+      "file_offset": 351117,
+      "va": "0x1005a78d",
+      "text": "2>2I2[2y2"
+    },
+    {
+      "file_offset": 351129,
+      "va": "0x1005a799",
+      "text": "414O4"
+    },
+    {
+      "file_offset": 351139,
+      "va": "0x1005a7a3",
+      "text": "8F:R<4="
+    },
+    {
+      "file_offset": 351165,
+      "va": "0x1005a7bd",
+      "text": "0f0m0t0{0"
+    },
+    {
+      "file_offset": 351187,
+      "va": "0x1005a7d3",
+      "text": "1#2,2D2q2"
+    },
+    {
+      "file_offset": 351215,
+      "va": "0x1005a7ef",
+      "text": "6 6[6q6"
+    },
+    {
+      "file_offset": 351247,
+      "va": "0x1005a80f",
+      "text": "798E8]8e8"
+    },
+    {
+      "file_offset": 351269,
+      "va": "0x1005a825",
+      "text": ":v:~:"
+    },
+    {
+      "file_offset": 351291,
+      "va": "0x1005a83b",
+      "text": ";n<v<"
+    },
+    {
+      "file_offset": 351297,
+      "va": "0x1005a841",
+      "text": "<1=`=->A>Y>a>"
+    },
+    {
+      "file_offset": 351324,
+      "va": "0x1005a85c",
+      "text": "(000=0M1~1"
+    },
+    {
+      "file_offset": 351339,
+      "va": "0x1005a86b",
+      "text": "2(232"
+    },
+    {
+      "file_offset": 351347,
+      "va": "0x1005a873",
+      "text": "3L3~3"
+    },
+    {
+      "file_offset": 351373,
+      "va": "0x1005a88d",
+      "text": "7&7e7"
+    },
+    {
+      "file_offset": 351389,
+      "va": "0x1005a89d",
+      "text": "9=:k:g;s;};"
+    },
+    {
+      "file_offset": 351423,
+      "va": "0x1005a8bf",
+      "text": "1?1u1"
+    },
+    {
+      "file_offset": 351453,
+      "va": "0x1005a8dd",
+      "text": "565E5O5\\5f5v5"
+    },
+    {
+      "file_offset": 351483,
+      "va": "0x1005a8fb",
+      "text": "849=9A9G9K9Q9U9_9r9{9"
+    },
+    {
+      "file_offset": 351531,
+      "va": "0x1005a92b",
+      "text": "<2=9=C=g="
+    },
+    {
+      "file_offset": 351573,
+      "va": "0x1005a955",
+      "text": "0:0j0"
+    },
+    {
+      "file_offset": 351593,
+      "va": "0x1005a969",
+      "text": "2#252G2Y2k2}2"
+    },
+    {
+      "file_offset": 351669,
+      "va": "0x1005a9b5",
+      "text": "5F6:7o7"
+    },
+    {
+      "file_offset": 351689,
+      "va": "0x1005a9c9",
+      "text": "9O:X:"
+    },
+    {
+      "file_offset": 351703,
+      "va": "0x1005a9d7",
+      "text": ";p<i="
+    },
+    {
+      "file_offset": 351715,
+      "va": "0x1005a9e3",
+      "text": "?G?\\?r?"
+    },
+    {
+      "file_offset": 351761,
+      "va": "0x1005aa11",
+      "text": "888a8"
+    },
+    {
+      "file_offset": 351775,
+      "va": "0x1005aa1f",
+      "text": "99:H:V:s:{:"
+    },
+    {
+      "file_offset": 351797,
+      "va": "0x1005aa35",
+      "text": ";Y;`;i;"
+    },
+    {
+      "file_offset": 351815,
+      "va": "0x1005aa47",
+      "text": "<L<X<"
+    },
+    {
+      "file_offset": 351827,
+      "va": "0x1005aa53",
+      "text": "<2=F="
+    },
+    {
+      "file_offset": 351851,
+      "va": "0x1005aa6b",
+      "text": "9K9R9m<b=j="
+    },
+    {
+      "file_offset": 351883,
+      "va": "0x1005aa8b",
+      "text": "4/4U4y4"
+    },
+    {
+      "file_offset": 351905,
+      "va": "0x1005aaa1",
+      "text": "6.6L6X6d6p6|6"
+    },
+    {
+      "file_offset": 351933,
+      "va": "0x1005aabd",
+      "text": "767G7P7h7t7"
+    },
+    {
+      "file_offset": 351961,
+      "va": "0x1005aad9",
+      "text": "8&8-8}8"
+    },
+    {
+      "file_offset": 351985,
+      "va": "0x1005aaf1",
+      "text": "9c:k:{:"
+    },
+    {
+      "file_offset": 352029,
+      "va": "0x1005ab1d",
+      "text": "4V5r5"
+    },
+    {
+      "file_offset": 352037,
+      "va": "0x1005ab25",
+      "text": "5 6H6z6"
+    },
+    {
+      "file_offset": 352057,
+      "va": "0x1005ab39",
+      "text": ";8;e;"
+    },
+    {
+      "file_offset": 352084,
+      "va": "0x1005ab54",
+      "text": "O0]0|0"
+    },
+    {
+      "file_offset": 352099,
+      "va": "0x1005ab63",
+      "text": "2,2:2K2c2i2u2"
+    },
+    {
+      "file_offset": 352123,
+      "va": "0x1005ab7b",
+      "text": "3$4H4S4`4r4"
+    },
+    {
+      "file_offset": 352137,
+      "va": "0x1005ab89",
+      "text": "4W5l5u5~5"
+    },
+    {
+      "file_offset": 352177,
+      "va": "0x1005abb1",
+      "text": ":A;M;a;m;y;"
+    },
+    {
+      "file_offset": 352195,
+      "va": "0x1005abc3",
+      "text": "</<?<K<Z<C="
+    },
+    {
+      "file_offset": 352213,
+      "va": "0x1005abd5",
+      "text": ">;>O>U>"
+    },
+    {
+      "file_offset": 352241,
+      "va": "0x1005abf1",
+      "text": "2>3R3c3"
+    },
+    {
+      "file_offset": 352263,
+      "va": "0x1005ac07",
+      "text": "6\"7a7"
+    },
+    {
+      "file_offset": 352271,
+      "va": "0x1005ac0f",
+      "text": "7F8b8"
+    },
+    {
+      "file_offset": 352279,
+      "va": "0x1005ac17",
+      "text": "9D9j9"
+    },
+    {
+      "file_offset": 352293,
+      "va": "0x1005ac25",
+      "text": ":::z:"
+    },
+    {
+      "file_offset": 352301,
+      "va": "0x1005ac2d",
+      "text": ":\";1;;;V;"
+    },
+    {
+      "file_offset": 352313,
+      "va": "0x1005ac39",
+      "text": "=3>Z>"
+    },
+    {
+      "file_offset": 352323,
+      "va": "0x1005ac43",
+      "text": ">\"?B?j?"
+    },
+    {
+      "file_offset": 352369,
+      "va": "0x1005ac71",
+      "text": "3%4J4"
+    },
+    {
+      "file_offset": 352393,
+      "va": "0x1005ac89",
+      "text": "7!888O8[8g8s8"
+    },
+    {
+      "file_offset": 352415,
+      "va": "0x1005ac9f",
+      "text": "9,;|;"
+    },
+    {
+      "file_offset": 352421,
+      "va": "0x1005aca5",
+      "text": "; <d<"
+    },
+    {
+      "file_offset": 352431,
+      "va": "0x1005acaf",
+      "text": "=K=z="
+    },
+    {
+      "file_offset": 352443,
+      "va": "0x1005acbb",
+      "text": ">/>R>u>"
+    },
+    {
+      "file_offset": 352457,
+      "va": "0x1005acc9",
+      "text": "?2?f?"
+    },
+    {
+      "file_offset": 352489,
+      "va": "0x1005ace9",
+      "text": "0+0A0F0N0[0f0s0"
+    },
+    {
+      "file_offset": 352519,
+      "va": "0x1005ad07",
+      "text": "1\"1,1W1a1k1"
+    },
+    {
+      "file_offset": 352549,
+      "va": "0x1005ad25",
+      "text": "2L2V2`2g2q2{2"
+    },
+    {
+      "file_offset": 352613,
+      "va": "0x1005ad65",
+      "text": "2 2024282P2T2X2\\2`2d2"
+    },
+    {
+      "file_offset": 352673,
+      "va": "0x1005ada1",
+      "text": "2T3X3\\3`3d3h3l3"
+    },
+    {
+      "file_offset": 352759,
+      "va": "0x1005adf7",
+      "text": "4 4$4(4,4044484<4@4D4H4L4P4T4X4\\4`4t4x4|4"
+    },
+    {
+      "file_offset": 352847,
+      "va": "0x1005ae4f",
+      "text": "5,5054585<5@5D5H5L5P5T5X5\\5`5d5X8\\8`8d8h8l8p8@9D9H9l9p9"
+    },
+    {
+      "file_offset": 352925,
+      "va": "0x1005ae9d",
+      "text": "9p:t:x:"
+    },
+    {
+      "file_offset": 352979,
+      "va": "0x1005aed3",
+      "text": ";$;,;4;<;D;L;T;\\;d;l;t;|;"
+    },
+    {
+      "file_offset": 353043,
+      "va": "0x1005af13",
+      "text": "<$<,<4<<<D<L<T<\\<d<l<t<|<"
+    },
+    {
+      "file_offset": 353107,
+      "va": "0x1005af53",
+      "text": "=$=,=4=<=D=L="
+    },
+    {
+      "file_offset": 353191,
+      "va": "0x1005afa7",
+      "text": "6,;4;<;D;L;T;\\;d;l;t;|;"
+    },
+    {
+      "file_offset": 353253,
+      "va": "0x1005afe5",
+      "text": "<$<,<4<<<D<L<T<\\<d<l<t<|<"
+    },
+    {
+      "file_offset": 353317,
+      "va": "0x1005b025",
+      "text": "=$=,=4=<=D=L=T=\\=d=l=t=|="
+    },
+    {
+      "file_offset": 353381,
+      "va": "0x1005b065",
+      "text": ">$>,>4><>D>L>T>\\>d>l>t>|>"
+    },
+    {
+      "file_offset": 353445,
+      "va": "0x1005b0a5",
+      "text": "?$?,?4?<?D?L?T?\\?d?l?t?|?"
+    },
+    {
+      "file_offset": 353519,
+      "va": "0x1005b0ef",
+      "text": "0$0,040<0D0L0T0\\0d0l0t0|0"
+    },
+    {
+      "file_offset": 353583,
+      "va": "0x1005b12f",
+      "text": "1$1,141<1D1L1T1\\1d1l1t1|1"
+    },
+    {
+      "file_offset": 353647,
+      "va": "0x1005b16f",
+      "text": "2$2,242<2D2H2P2X2`2h2p2x2"
+    },
+    {
+      "file_offset": 353711,
+      "va": "0x1005b1af",
+      "text": "3 3(30383@3H3P3X3`3h3p3x3"
+    },
+    {
+      "file_offset": 353775,
+      "va": "0x1005b1ef",
+      "text": "4 4(40484@4H4P4X4`4h4p4x4"
+    },
+    {
+      "file_offset": 353839,
+      "va": "0x1005b22f",
+      "text": "5 5(50585@5H5P5X5`5h5p5x5"
+    },
+    {
+      "file_offset": 353903,
+      "va": "0x1005b26f",
+      "text": "6 6(60686@6H6P6X6`6h6p6x6"
+    },
+    {
+      "file_offset": 353967,
+      "va": "0x1005b2af",
+      "text": "7 7(70787@7H7P7X7`7h7p7x7"
+    },
+    {
+      "file_offset": 354031,
+      "va": "0x1005b2ef",
+      "text": "8 8(80888@8H8P8X8`8h8p8x8"
+    },
+    {
+      "file_offset": 354095,
+      "va": "0x1005b32f",
+      "text": "9 9(90989@9H9P9X9`9"
+    },
+    {
+      "file_offset": 354127,
+      "va": "0x1005b34f",
+      "text": ";L<P<T<X<`<h<p<x<"
+    },
+    {
+      "file_offset": 354183,
+      "va": "0x1005b387",
+      "text": "= =(=0=8=@=H=P=X=`=h=p=x="
+    },
+    {
+      "file_offset": 354247,
+      "va": "0x1005b3c7",
+      "text": "> >(>0>8>@>H>P>X>`>h>p>x>"
+    },
+    {
+      "file_offset": 354311,
+      "va": "0x1005b407",
+      "text": "? ?(?0?8?@?H?P?X?`?h?p?x?"
+    },
+    {
+      "file_offset": 354413,
+      "va": "0x1005b46d",
+      "text": "0 0$0(0,0004080D0L0T0X0\\0`0d0l0t0|0"
+    },
+    {
+      "file_offset": 354487,
+      "va": "0x1005b4b7",
+      "text": "1$1,141<1D1L1"
+    },
+    {
+      "file_offset": 354609,
+      "va": "0x1005b531",
+      "text": "4 4$4(4,404<4@4D4H4L4P4T4X4\\4`4d4h4l4p4t4x4|4"
+    },
+    {
+      "file_offset": 354707,
+      "va": "0x1005b593",
+      "text": "4@8D8H8L8P8T8X8\\8`8d8h8l8p8t8x8|8"
+    },
+    {
+      "file_offset": 354763,
+      "va": "0x1005b5cb",
+      "text": "> >$>(>,>0>4>8><>"
+    },
+    {
+      "file_offset": 354827,
+      "va": "0x1005b60b",
+      "text": ">4?8?<?@?H?T?`?l?x?"
+    },
+    {
+      "file_offset": 354879,
+      "va": "0x1005b63f",
+      "text": "0 0,080D0P0\\0h0t0"
+    },
+    {
+      "file_offset": 354923,
+      "va": "0x1005b66b",
+      "text": "1(141@1L1X1d1p1|1"
+    },
+    {
+      "file_offset": 354965,
+      "va": "0x1005b695",
+      "text": "2$202<2H2X2d2p2|2"
+    },
+    {
+      "file_offset": 355007,
+      "va": "0x1005b6bf",
+      "text": "3$303<3H3T3`3"
+    },
+    {
+      "file_offset": 355023,
+      "va": "0x1005b6cf",
+      "text": "=$=,=4=<=D=L=T=\\=d=l=t=|="
+    },
+    {
+      "file_offset": 355087,
+      "va": "0x1005b70f",
+      "text": ">$>,>4><>D>L>T>\\>d>l>t>|>"
+    },
+    {
+      "file_offset": 355151,
+      "va": "0x1005b74f",
+      "text": "?$?,?4?<?D?L?T?\\?d?l?t?|?"
+    },
+    {
+      "file_offset": 355223,
+      "va": "0x1005b797",
+      "text": "0$0,040<0D0L0T0\\0d0l0t0|0"
+    },
+    {
+      "file_offset": 355287,
+      "va": "0x1005b7d7",
+      "text": "1$1,141<1D1L1T1\\1d1l1t1|1"
+    },
+    {
+      "file_offset": 355351,
+      "va": "0x1005b817",
+      "text": "2$2,242<2D2L2T2\\2d2l2t2|2"
+    },
+    {
+      "file_offset": 355415,
+      "va": "0x1005b857",
+      "text": "3$3,343<3D3L3T3\\3d3l3t3|3"
+    },
+    {
+      "file_offset": 355479,
+      "va": "0x1005b897",
+      "text": "4$4,40484@4H4P4X4`4h4p4x4"
+    },
+    {
+      "file_offset": 355543,
+      "va": "0x1005b8d7",
+      "text": "5 5(50585@5H5P5X5`5h5p5x5"
+    },
+    {
+      "file_offset": 355607,
+      "va": "0x1005b917",
+      "text": "6 6(60686@6H6P6X6`6h6p6x6"
+    },
+    {
+      "file_offset": 355671,
+      "va": "0x1005b957",
+      "text": "7 7(70787@7H7P7X7`7h7p7x7"
+    },
+    {
+      "file_offset": 355735,
+      "va": "0x1005b997",
+      "text": "8 8(80888@8H8P8X8`8h8p8x8"
+    },
+    {
+      "file_offset": 355799,
+      "va": "0x1005b9d7",
+      "text": "9 9(90989@9H9P9X9`9h9p9x9"
+    },
+    {
+      "file_offset": 355863,
+      "va": "0x1005ba17",
+      "text": ": :(:0:8:@:H:P:X:`:h:p:x:"
+    },
+    {
+      "file_offset": 355927,
+      "va": "0x1005ba57",
+      "text": "; ;(;0;8;@;H;"
+    },
+    {
+      "file_offset": 355953,
+      "va": "0x1005ba71",
+      "text": "0(1,10141L1P1`1d1l1"
+    },
+    {
+      "file_offset": 356001,
+      "va": "0x1005baa1",
+      "text": "2 20242D2H2L2T2l2p2"
+    },
+    {
+      "file_offset": 356047,
+      "va": "0x1005bacf",
+      "text": "3 30343<3T3d3h3x3|3"
+    },
+    {
+      "file_offset": 356091,
+      "va": "0x1005bafb",
+      "text": "4 4$4(4,40484P4`4d4t4x4|4"
+    },
+    {
+      "file_offset": 356149,
+      "va": "0x1005bb35",
+      "text": "5 50545D5H5L5P5T5X5\\5`5d5h5l5t5"
+    },
+    {
+      "file_offset": 356213,
+      "va": "0x1005bb75",
+      "text": "606@6D6T6X6\\6d6|6"
+    },
+    {
+      "file_offset": 356257,
+      "va": "0x1005bba1",
+      "text": "7$7(7,70747<7T7d7h7x7|7"
+    },
+    {
+      "file_offset": 356309,
+      "va": "0x1005bbd5",
+      "text": "8 888<8T8d8h8l8p8x8"
+    },
+    {
+      "file_offset": 356357,
+      "va": "0x1005bc05",
+      "text": "9 9$9,9D9T9X9h9l9p9t9x9|9"
+    },
+    {
+      "file_offset": 356411,
+      "va": "0x1005bc3b",
+      "text": ":(:8:<:L:P:T:X:\\:`:h:"
+    },
+    {
+      "file_offset": 356465,
+      "va": "0x1005bc71",
+      "text": ";$;4;8;H;L;P;X;p;"
+    },
+    {
+      "file_offset": 356513,
+      "va": "0x1005bca1",
+      "text": "< <$<(<0<H<X<\\<l<p<t<|<"
+    },
+    {
+      "file_offset": 356565,
+      "va": "0x1005bcd5",
+      "text": "=0=@=D=T=X=\\=`=h="
+    },
+    {
+      "file_offset": 356615,
+      "va": "0x1005bd07",
+      "text": ">$>4>8>H>L>P>X>p>"
+    },
+    {
+      "file_offset": 356663,
+      "va": "0x1005bd37",
+      "text": "?$?<?L?P?`?d?h?p?"
+    },
+    {
+      "file_offset": 356704,
+      "va": "0x1005bd60",
+      "text": "l5p5x5"
+    },
+    {
+      "file_offset": 356745,
+      "va": "0x1005bd89",
+      "text": "6(606D6L6`6h6|6"
+    },
+    {
+      "file_offset": 356775,
+      "va": "0x1005bda7",
+      "text": "7 7(70787@7H7T7t7"
+    },
+    {
+      "file_offset": 356807,
+      "va": "0x1005bdc7",
+      "text": "8,848<8D8L8T8\\8d8l8x8"
+    },
+    {
+      "file_offset": 356851,
+      "va": "0x1005bdf3",
+      "text": "9(9P9d9l9"
+    },
+    {
+      "file_offset": 356875,
+      "va": "0x1005be0b",
+      "text": ":$:,:P:d:l:"
+    },
+    {
+      "file_offset": 356903,
+      "va": "0x1005be27",
+      "text": ";0;8;@;H;P;X;`;h;p;|;"
+    },
+    {
+      "file_offset": 356935,
+      "va": "0x1005be47",
+      "text": "<$<D<L<T<\\<d<l<t<|<"
+    },
+    {
+      "file_offset": 356993,
+      "va": "0x1005be81",
+      "text": "=$=,=4=<=D=L=T=\\=d=l=t=|="
+    },
+    {
+      "file_offset": 357049,
+      "va": "0x1005beb9",
+      "text": ">(><>H>P>h>p>"
+    },
+    {
+      "file_offset": 357079,
+      "va": "0x1005bed7",
+      "text": "?(?L?l?t?|?"
+    },
+    {
+      "file_offset": 357121,
+      "va": "0x1005bf01",
+      "text": "0 0@0L0l0x0"
+    },
+    {
+      "file_offset": 357145,
+      "va": "0x1005bf19",
+      "text": "1$1,141<1D1L1T1\\1h1"
+    },
+    {
+      "file_offset": 357189,
+      "va": "0x1005bf45",
+      "text": "2(20282D2d2l2t2"
+    },
+    {
+      "file_offset": 357221,
+      "va": "0x1005bf65",
+      "text": "343<3D3L3X3x3"
+    },
+    {
+      "file_offset": 357253,
+      "va": "0x1005bf85",
+      "text": "4(4H4P4X4d4"
+    },
+    {
+      "file_offset": 357289,
+      "va": "0x1005bfa9",
+      "text": "5(505T5h5p5x5"
+    },
+    {
+      "file_offset": 357321,
+      "va": "0x1005bfc9",
+      "text": "6 6(60686@6H6T6t6"
+    },
+    {
+      "file_offset": 357365,
+      "va": "0x1005bff5",
+      "text": "7$7,747<7D7L7T7\\7d7l7t7|7"
+    },
+    {
+      "file_offset": 357429,
+      "va": "0x1005c035",
+      "text": "8$8,848<8D8L8T8\\8d8l8t8|8"
+    },
+    {
+      "file_offset": 357493,
+      "va": "0x1005c075",
+      "text": "9$9,949@9`9l9"
+    },
+    {
+      "file_offset": 357529,
+      "va": "0x1005c099",
+      "text": ":$:,:4:@:`:l:"
+    },
+    {
+      "file_offset": 357565,
+      "va": "0x1005c0bd",
+      "text": "; ;$;(;0;8;@;D;H;L;P;X;l;t;|;"
+    },
+    {
+      "file_offset": 357629,
+      "va": "0x1005c0fd",
+      "text": "<$<,<4<8<<<D<X<`<h<p<t<|<"
+    },
+    {
+      "file_offset": 357675,
+      "va": "0x1005c12b",
+      "text": "=8=D=d=p="
+    },
+    {
+      "file_offset": 357693,
+      "va": "0x1005c13d",
+      "text": ">$>0>8>\\>p>x>"
+    },
+    {
+      "file_offset": 357721,
+      "va": "0x1005c159",
+      "text": "?$?D?L?T?X?`?t?|?"
+    },
+    {
+      "file_offset": 357763,
+      "va": "0x1005c183",
+      "text": "000P0\\0t0x0"
+    },
+    {
+      "file_offset": 357791,
+      "va": "0x1005c19f",
+      "text": "0 1,141\\1`1|1"
+    },
+    {
+      "file_offset": 357813,
+      "va": "0x1005c1b5",
+      "text": "2 2@2`2"
+    },
+    {
+      "file_offset": 357831,
+      "va": "0x1005c1c7",
+      "text": "3 3@3`3"
+    },
+    {
+      "file_offset": 357849,
+      "va": "0x1005c1d9",
+      "text": "4 4@4`4"
+    },
+    {
+      "file_offset": 357865,
+      "va": "0x1005c1e9",
+      "text": "5 5@5`5"
+    },
+    {
+      "file_offset": 357881,
+      "va": "0x1005c1f9",
+      "text": "6 6(646h6"
+    },
+    {
+      "file_offset": 357899,
+      "va": "0x1005c20b",
+      "text": "7(7H7d7h7"
+    },
+    {
+      "file_offset": 357961,
+      "va": "0x1005c249",
+      "text": "1(282H2X2h2"
+    },
+    {
+      "file_offset": 357993,
+      "va": "0x1005c269",
+      "text": ":0:T:h:"
+    },
+    {
+      "file_offset": 358009,
+      "va": "0x1005c279",
+      "text": ";8;t;"
+    },
+    {
+      "file_offset": 358017,
+      "va": "0x1005c281",
+      "text": ";(<x<"
+    },
+    {
+      "file_offset": 358025,
+      "va": "0x1005c289",
+      "text": "=@=d="
+    },
+    {
+      "file_offset": 358037,
+      "va": "0x1005c295",
+      "text": "= >@>`>|>"
+    },
+    {
+      "file_offset": 358051,
+      "va": "0x1005c2a3",
+      "text": "?0?T?h?"
+    },
+    {
+      "file_offset": 358073,
+      "va": "0x1005c2b9",
+      "text": "0@0`0"
+    },
+    {
+      "file_offset": 358087,
+      "va": "0x1005c2c7",
+      "text": "1,1`1"
+    }
+  ],
+  "limitations": [
+    "Static PE32 imports and printable ASCII only; no execution, delay-import parsing, RTTI recovery, or version certification."
+  ]
+}

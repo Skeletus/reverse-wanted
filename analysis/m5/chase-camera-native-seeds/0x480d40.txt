@@ -1,0 +1,82 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00480d40
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00480d40, 00480dcc]]
+Type provenance: No analyst type refinements
+
+
+void M5_0x480d40(void)
+
+{
+  undefined4 uVar1;
+  undefined4 *unaff_ESI;
+  undefined4 *unaff_EDI;
+  undefined4 *unaff_FS_OFFSET;
+  undefined8 uVar2;
+  undefined4 unaff_retaddr;
+  undefined4 in_stack_00000020;
+  
+  func_0x0046fb00();
+  *unaff_ESI = &UNK_00895110;
+  *unaff_EDI = in_stack_00000020;
+  uVar2 = func_0x004522f0(&UNK_00894c20);
+  *(undefined8 *)(unaff_ESI + 4) = uVar2;
+  uVar1 = func_0x004519d0(&UNK_00894c20);
+  unaff_ESI[6] = uVar1;
+  unaff_ESI[7] = &UNK_00894c20;
+  unaff_ESI[8] = 0;
+  func_0x00648db0(0,0x98c7a2f5,&UNK_00895104,0);
+  *(undefined1 *)(unaff_ESI + 0xac) = 0;
+  unaff_ESI[0xad] = 0;
+  unaff_ESI[0xae] = 0;
+  *(undefined1 *)(unaff_ESI + 0xaf) = 0;
+  unaff_ESI[0xb0] = 0;
+  *unaff_FS_OFFSET = unaff_retaddr;
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+00480d40 MOV dword ptr [ESP + 0xc],ESI
+00480d44 CALL 0x0046fb00
+  UNCONDITIONAL_CALL -> 0046fb00
+00480d49 MOV EAX,dword ptr [ESP + 0x20]
+00480d4d XOR EBX,EBX
+00480d4f PUSH 0x894c20
+00480d54 MOV dword ptr [ESP + 0x1c],EBX
+00480d58 MOV dword ptr [ESI],0x895110
+00480d5e MOV dword ptr [EDI],EAX
+00480d60 CALL 0x004522f0
+  UNCONDITIONAL_CALL -> 004522f0
+00480d65 PUSH 0x894c20
+00480d6a MOV dword ptr [ESI + 0x10],EAX
+00480d6d MOV dword ptr [ESI + 0x14],EDX
+00480d70 CALL 0x004519d0
+  UNCONDITIONAL_CALL -> 004519d0
+00480d75 ADD ESP,0x8
+00480d78 PUSH EBX
+00480d79 PUSH 0x895104
+00480d7e PUSH 0x98c7a2f5
+00480d83 MOV dword ptr [ESI + 0x18],EAX
+00480d86 MOV dword ptr [ESI + 0x1c],0x894c20
+00480d8d PUSH EBX
+00480d8e LEA ECX,[ESI + 0x24]
+00480d91 MOV dword ptr [ESI + 0x20],EBX
+00480d94 CALL 0x00648db0
+  UNCONDITIONAL_CALL -> 00648db0
+00480d99 MOV ECX,dword ptr [ESP + 0x10]
+00480d9d MOV byte ptr [ESI + 0x2b0],BL
+00480da3 MOV dword ptr [ESI + 0x2b4],EBX
+00480da9 MOV dword ptr [ESI + 0x2b8],EBX
+00480daf MOV byte ptr [ESI + 0x2bc],BL
+00480db5 MOV dword ptr [ESI + 0x2c0],EBX
+00480dbb POP EDI
+00480dbc MOV EAX,ESI
+00480dbe POP ESI
+00480dbf POP EBX
+00480dc0 MOV dword ptr FS:[0x0],ECX
+00480dc7 ADD ESP,0x10
+00480dca RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)

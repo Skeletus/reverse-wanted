@@ -1,0 +1,146 @@
+{
+  "placement_count": 77782,
+  "terrain_placements": 6792,
+  "terrain_outside_authored_aabb_025": 0,
+  "terrain_outside_authored_aabb_2": 0,
+  "bounds_outliers_by_solid": {},
+  "pan_above_road_triangle_centroids": 76381,
+  "pan_above_road_by_section": {
+    "1897": 9299,
+    "193": 2692,
+    "190": 115,
+    "196": 79,
+    "197": 31942,
+    "1593": 2017,
+    "297": 3291,
+    "1894": 1443,
+    "195": 4066,
+    "198": 681,
+    "299": 420,
+    "1887": 1348,
+    "1594": 730,
+    "1595": 2322,
+    "1892": 2217,
+    "1890": 1602,
+    "1599": 256,
+    "1895": 18,
+    "1596": 1048,
+    "1590": 908,
+    "1799": 1497,
+    "1896": 4191,
+    "1591": 273,
+    "1598": 1352,
+    "1898": 1481,
+    "1597": 669,
+    "191": 424
+  },
+  "collision_samples": 243368,
+  "collision_matched_named_road": 200479,
+  "collision_by_material": {
+    "19db2f1e": {
+      "samples": 103704,
+      "within_025": 97063,
+      "no_named_road_at_xy": 6531,
+      "over_1": 88,
+      "within_1": 22
+    },
+    "6ca26f9b": {
+      "samples": 34095,
+      "within_025": 27096,
+      "no_named_road_at_xy": 6950,
+      "within_1": 36,
+      "over_1": 13
+    },
+    "35187254": {
+      "samples": 27538,
+      "within_025": 23879,
+      "no_named_road_at_xy": 3540,
+      "over_1": 113,
+      "within_1": 6
+    },
+    "772fb736": {
+      "samples": 25033,
+      "within_025": 14005,
+      "no_named_road_at_xy": 10807,
+      "over_1": 207,
+      "within_1": 14
+    },
+    "c1c577d6": {
+      "samples": 4949,
+      "no_named_road_at_xy": 4104,
+      "within_025": 835,
+      "over_1": 10
+    },
+    "3830babb": {
+      "samples": 9934,
+      "no_named_road_at_xy": 3813,
+      "within_025": 6077,
+      "over_1": 42,
+      "within_1": 2
+    },
+    "00000000": {
+      "samples": 6418,
+      "no_named_road_at_xy": 4630,
+      "within_025": 1476,
+      "over_1": 277,
+      "within_1": 35
+    },
+    "02fc0fc9": {
+      "samples": 1019,
+      "no_named_road_at_xy": 385,
+      "within_025": 338,
+      "within_1": 1,
+      "over_1": 295
+    },
+    "58ec09dd": {
+      "samples": 12525,
+      "within_025": 12524,
+      "no_named_road_at_xy": 1
+    },
+    "ba404853": {
+      "samples": 1124,
+      "within_025": 834,
+      "no_named_road_at_xy": 289,
+      "within_1": 1
+    },
+    "d929e923": {
+      "samples": 1200,
+      "no_named_road_at_xy": 562,
+      "within_025": 638
+    },
+    "33199393": {
+      "samples": 14,
+      "within_025": 14
+    },
+    "a3840311": {
+      "samples": 1157,
+      "within_025": 1156,
+      "no_named_road_at_xy": 1
+    },
+    "52e42012": {
+      "samples": 1526,
+      "within_025": 891,
+      "no_named_road_at_xy": 607,
+      "over_1": 28
+    },
+    "1a20e734": {
+      "samples": 4260,
+      "within_025": 4260
+    },
+    "3e25caab": {
+      "samples": 5989,
+      "within_025": 5989
+    },
+    "999acd78": {
+      "samples": 2299,
+      "within_025": 2111,
+      "no_named_road_at_xy": 188
+    },
+    "121453e7": {
+      "samples": 584,
+      "no_named_road_at_xy": 481,
+      "within_025": 103
+    }
+  },
+  "limitation": "Static geometry comparisons are not native runtime rendering parity. PAN above a road establishes overlapping stored surfaces; native LOD/visibility activation still requires executable evidence. Collision samples include non-road surfaces, and nearest-height matching does not establish wheel contact priority."
+}

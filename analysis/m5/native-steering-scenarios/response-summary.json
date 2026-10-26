@@ -1,0 +1,91 @@
+{
+  "authority": "Rust-only original-asset scenarios; no matched original-game steering measurements",
+  "protocol": "Low/medium/high: actual throttle warmup, immediate 0.5s steering pulse, 3s trace; existing steering.csv keeps historical 1..3s pulse. Coasting speed changes are reported.",
+  "scenarios": {
+    "steering_low": {
+      "source": "analysis\\m5\\native-steering-scenarios\\steering_low.csv",
+      "initial_speed_kmh": 10.073933316,
+      "pulse_start_s": 0.0,
+      "pulse_last_sample_s": 0.491666667,
+      "pulse_speed_range_kmh": [
+        4.9135099428,
+        10.883666898
+      ],
+      "center_angle_at_100ms_deg": 19.795911665675934,
+      "speed_at_100ms_kmh": 10.033641813600001,
+      "center_angle_at_250ms_deg": 40.50000286148281,
+      "peak_center_during_input_deg": 40.50000286148281,
+      "time_to90_percent_observed_peak_s": 0.191666667,
+      "yaw_change_first250ms_rad": 0.038787365,
+      "peak_yaw_rate_during_input_radps": 0.33930856
+    },
+    "steering_medium": {
+      "source": "analysis\\m5\\native-steering-scenarios\\steering_medium.csv",
+      "initial_speed_kmh": 60.013243101600004,
+      "pulse_start_s": 0.0,
+      "pulse_last_sample_s": 0.491666667,
+      "pulse_speed_range_kmh": [
+        34.736548233600004,
+        60.3991035468
+      ],
+      "center_angle_at_100ms_deg": 19.795911665675934,
+      "speed_at_100ms_kmh": 57.5595016488,
+      "center_angle_at_250ms_deg": 40.50000286148281,
+      "peak_center_during_input_deg": 40.50000286148281,
+      "time_to90_percent_observed_peak_s": 0.191666667,
+      "yaw_change_first250ms_rad": 0.073215246,
+      "peak_yaw_rate_during_input_radps": 1.154317021
+    },
+    "steering_high": {
+      "source": "analysis\\m5\\native-steering-scenarios\\steering_high.csv",
+      "initial_speed_kmh": 160.0818557724,
+      "pulse_start_s": 0.0,
+      "pulse_last_sample_s": 0.491666667,
+      "pulse_speed_range_kmh": [
+        137.6125625628,
+        160.31243133720002
+      ],
+      "center_angle_at_100ms_deg": 12.131004207834584,
+      "speed_at_100ms_kmh": 156.6384384168,
+      "center_angle_at_250ms_deg": 15.93176460443026,
+      "peak_center_during_input_deg": 18.999392098716587,
+      "time_to90_percent_observed_peak_s": 0.3,
+      "yaw_change_first250ms_rad": 0.088076115,
+      "peak_yaw_rate_during_input_radps": 1.172824144
+    },
+    "steering": {
+      "source": "analysis\\m5\\native-steering-scenarios\\steering.csv",
+      "initial_speed_kmh": 60.013243101600004,
+      "pulse_start_s": 1.0,
+      "pulse_last_sample_s": 2.991666667,
+      "pulse_speed_range_kmh": [
+        7.3707309720000005,
+        38.3651916516
+      ],
+      "center_angle_at_100ms_deg": 19.795911665675934,
+      "speed_at_100ms_kmh": 36.2750804892,
+      "center_angle_at_250ms_deg": 40.50000286148281,
+      "peak_center_during_input_deg": 40.50000286148281,
+      "time_to90_percent_observed_peak_s": 0.191666667,
+      "yaw_change_first250ms_rad": 0.062300444,
+      "peak_yaw_rate_during_input_radps": 1.130176187
+    }
+  },
+  "historical_rust_steering": {
+    "source": "analysis\\m5\\native-launch-scenarios\\steering.csv",
+    "initial_speed_kmh": 60.013243101600004,
+    "pulse_start_s": 1.0,
+    "pulse_last_sample_s": 2.991666667,
+    "pulse_speed_range_kmh": [
+      8.3132257464,
+      38.3646526344
+    ],
+    "center_angle_at_100ms_deg": 14.038497591215302,
+    "speed_at_100ms_kmh": 36.2314167012,
+    "center_angle_at_250ms_deg": 21.319800294117165,
+    "peak_center_during_input_deg": 29.08461887176628,
+    "time_to90_percent_observed_peak_s": 0.6583333330000001,
+    "yaw_change_first250ms_rad": 0.062318563,
+    "peak_yaw_rate_during_input_radps": 0.912118793
+  }
+}

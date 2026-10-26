@@ -1,0 +1,218 @@
+{
+  "original": {
+    "path": "D:\\Repositorios Github\\reverse-most-wanted\\analysis\\m5\\vehicle-audio-video\\spawn-launch-026-036.wav",
+    "sha256": "1312ac2922f63fc16fe1b2e362f911ffaae650178437ac2d0fa495bfe388c21f",
+    "recording_start": 26,
+    "recording_end": 36,
+    "frames": 480000,
+    "seconds": 10.0,
+    "rms_fs": 0.08039987103219205,
+    "rms_dbfs": -21.894892957879794,
+    "peak_fs": 0.436065673828125,
+    "full_scale_pcm_samples": 0
+  },
+  "rust": {
+    "path": "D:\\Repositorios Github\\reverse-most-wanted\\analysis\\m5\\vehicle-audio-current\\manual_79_128_kmh_shifts.wav",
+    "sha256": "ca102f105e781e1c2db9f8e9b947dfc3b9420fd5c639acda356718bd089f94cf",
+    "frames": 384000,
+    "seconds": 8.0,
+    "rms_fs": 0.245066691747283,
+    "rms_dbfs": -12.214314237900755,
+    "peak_fs": 1.0,
+    "full_scale_pcm_samples": 12,
+    "pre_saturation_clipped_channel_samples": 12,
+    "gear_transitions": [
+      {
+        "seconds": 2.075,
+        "before": 1,
+        "after": 2,
+        "crank_rpm": 8355.76953125,
+        "filtered_rpm": 8431.206054688,
+        "mapped_rpm": 7727.856933594,
+        "minimum_mapped_rpm_in_following_750ms": {
+          "seconds": 2.358333333,
+          "mapped_rpm": 6298.88671875,
+          "crank_rpm": 6673.087402344,
+          "filtered_rpm": 6680.239746094
+        }
+      },
+      {
+        "seconds": 3.391666667,
+        "before": 2,
+        "after": 3,
+        "crank_rpm": 8368.330078125,
+        "filtered_rpm": 8431.122070312,
+        "mapped_rpm": 7727.788574219,
+        "minimum_mapped_rpm_in_following_750ms": {
+          "seconds": 3.691666667,
+          "mapped_rpm": 6056.049804688,
+          "crank_rpm": 6378.217773438,
+          "filtered_rpm": 6382.683105469
+        }
+      },
+      {
+        "seconds": 6.508333333,
+        "before": 3,
+        "after": 2,
+        "crank_rpm": 8500.0,
+        "filtered_rpm": 8481.206054688,
+        "mapped_rpm": 7768.662109375,
+        "minimum_mapped_rpm_in_following_750ms": {
+          "seconds": 6.508333333,
+          "mapped_rpm": 7768.662109375,
+          "crank_rpm": 8500.0,
+          "filtered_rpm": 8481.206054688
+        }
+      }
+    ]
+  },
+  "original_visual_shift_bounds": [
+    {
+      "before": 1,
+      "after": 2,
+      "last_before": 32.3,
+      "first_after": 32.4
+    },
+    {
+      "before": 2,
+      "after": 3,
+      "last_before": 33.9,
+      "first_after": 34.0
+    }
+  ],
+  "analysis": {
+    "sample_rate": 48000,
+    "fft_frames": 4096,
+    "hop_frames": 1024,
+    "window": "Hann",
+    "power": "One-sided PSD; unchanged amplitude",
+    "frequency_plot_max_hz": 5000,
+    "plot_db_min": -90,
+    "plot_db_max": -35
+  },
+  "limits": [
+    "Different roads, driving inputs, launch timing and source mixer/capture gains.",
+    "Original source is a complete recorded mix; Rust includes implemented engine/tire output.",
+    "Original shifts are manualQ/E; no original RPM/input/physics telemetry.",
+    "Original visual shift bounds indicate displayed gear, not key latency/clutch release or exact audible shift timing.",
+    "No audio time warping or amplitude normalization; no exact pitch/parity inference."
+  ],
+  "shift_mix_windows": [
+    {
+      "source": "original",
+      "event": {
+        "before": 1,
+        "after": 2,
+        "last_before": 32.3,
+        "first_after": 32.4
+      },
+      "before": {
+        "start": 5.999999999999993,
+        "end": 6.299999999999997,
+        "mix_rms_dbfs": -20.414043576959283,
+        "mix_centroid_hz": 469.8223479735744,
+        "note": "Whole-mix descriptor; not an engine RPM or pitch estimate",
+        "recording_start": 31.999999999999993,
+        "recording_end": 32.3
+      },
+      "after": {
+        "start": 6.499999999999993,
+        "end": 6.799999999999997,
+        "mix_rms_dbfs": -21.806446056718038,
+        "mix_centroid_hz": 525.5718129328794,
+        "note": "Whole-mix descriptor; not an engine RPM or pitch estimate",
+        "recording_start": 32.49999999999999,
+        "recording_end": 32.8
+      }
+    },
+    {
+      "source": "original",
+      "event": {
+        "before": 2,
+        "after": 3,
+        "last_before": 33.9,
+        "first_after": 34.0
+      },
+      "before": {
+        "start": 7.600000000000001,
+        "end": 7.900000000000006,
+        "mix_rms_dbfs": -22.07591550611661,
+        "mix_centroid_hz": 801.8920136069114,
+        "note": "Whole-mix descriptor; not an engine RPM or pitch estimate",
+        "recording_start": 33.6,
+        "recording_end": 33.900000000000006
+      },
+      "after": {
+        "start": 8.100000000000001,
+        "end": 8.400000000000006,
+        "mix_rms_dbfs": -22.811747095879305,
+        "mix_centroid_hz": 520.0101397788693,
+        "note": "Whole-mix descriptor; not an engine RPM or pitch estimate",
+        "recording_start": 34.1,
+        "recording_end": 34.400000000000006
+      }
+    },
+    {
+      "source": "rust",
+      "event": {
+        "seconds": 2.075,
+        "before": 1,
+        "after": 2,
+        "crank_rpm": 8355.76953125,
+        "filtered_rpm": 8431.206054688,
+        "mapped_rpm": 7727.856933594,
+        "minimum_mapped_rpm_in_following_750ms": {
+          "seconds": 2.358333333,
+          "mapped_rpm": 6298.88671875,
+          "crank_rpm": 6673.087402344,
+          "filtered_rpm": 6680.239746094
+        }
+      },
+      "before": {
+        "start": 1.725,
+        "end": 2.0250000000000004,
+        "mix_rms_dbfs": -10.776869988301254,
+        "mix_centroid_hz": 884.3118605460132,
+        "note": "Whole-mix descriptor; not an engine RPM or pitch estimate"
+      },
+      "after": {
+        "start": 2.225,
+        "end": 2.5250000000000004,
+        "mix_rms_dbfs": -11.453432625195411,
+        "mix_centroid_hz": 718.9483500859542,
+        "note": "Whole-mix descriptor; not an engine RPM or pitch estimate"
+      }
+    },
+    {
+      "source": "rust",
+      "event": {
+        "seconds": 3.391666667,
+        "before": 2,
+        "after": 3,
+        "crank_rpm": 8368.330078125,
+        "filtered_rpm": 8431.122070312,
+        "mapped_rpm": 7727.788574219,
+        "minimum_mapped_rpm_in_following_750ms": {
+          "seconds": 3.691666667,
+          "mapped_rpm": 6056.049804688,
+          "crank_rpm": 6378.217773438,
+          "filtered_rpm": 6382.683105469
+        }
+      },
+      "before": {
+        "start": 3.041666667,
+        "end": 3.341666667,
+        "mix_rms_dbfs": -13.386906399033204,
+        "mix_centroid_hz": 763.1559561949457,
+        "note": "Whole-mix descriptor; not an engine RPM or pitch estimate"
+      },
+      "after": {
+        "start": 3.541666667,
+        "end": 3.841666667,
+        "mix_rms_dbfs": -11.599141783797325,
+        "mix_centroid_hz": 721.717621467479,
+        "note": "Whole-mix descriptor; not an engine RPM or pitch estimate"
+      }
+    }
+  ]
+}

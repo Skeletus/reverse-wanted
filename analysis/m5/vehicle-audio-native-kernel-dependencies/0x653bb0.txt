@@ -1,0 +1,58 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00653bb0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00653bb0, 00653bf3]]
+Type provenance: No analyst type refinements
+
+
+void __thiscall M5_0x653bb0(int param_1,float param_2)
+
+{
+  int iVar1;
+  
+  iVar1 = 0;
+  if (*(char *)(param_1 + 5) != '\0') {
+    do {
+      *(float *)(*(int *)(param_1 + 0x10) + iVar1 * 4) = param_2;
+      iVar1 = iVar1 + 1;
+    } while (iVar1 < (int)(uint)*(byte *)(param_1 + 5));
+  }
+  *(byte *)(param_1 + 6) = *(byte *)(param_1 + 5);
+  *(float *)(param_1 + 0xc) = param_2;
+  *(float *)(param_1 + 8) = (float)*(byte *)(param_1 + 5) * param_2;
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+00653bb0 PUSH ECX
+00653bb1 MOV DL,byte ptr [ECX + 0x5]
+00653bb4 XOR EAX,EAX
+00653bb6 TEST DL,DL
+00653bb8 JBE 0x00653bd3
+  CONDITIONAL_JUMP -> 00653bd3
+00653bba LEA EBX,[EBX]
+00653bc0 MOV EDX,dword ptr [ECX + 0x10]
+00653bc3 FLD float ptr [ESP + 0x8]
+00653bc7 FSTP float ptr [EDX + EAX*0x4]
+00653bca MOVZX EDX,byte ptr [ECX + 0x5]
+00653bce INC EAX
+00653bcf CMP EAX,EDX
+00653bd1 JL 0x00653bc0
+  CONDITIONAL_JUMP -> 00653bc0
+00653bd3 MOV AL,byte ptr [ECX + 0x5]
+00653bd6 MOVZX EDX,AL
+00653bd9 MOV dword ptr [ESP],EDX
+00653bdc MOV byte ptr [ECX + 0x6],AL
+00653bdf MOV EAX,dword ptr [ESP + 0x8]
+00653be3 FILD dword ptr [ESP]
+00653be6 MOV dword ptr [ECX + 0xc],EAX
+00653be9 FMUL float ptr [ESP + 0x8]
+00653bed FSTP float ptr [ECX + 0x8]
+00653bf0 POP ECX
+00653bf1 RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)
+004b40a3 UNCONDITIONAL_CALL
+004b40c0 UNCONDITIONAL_CALL

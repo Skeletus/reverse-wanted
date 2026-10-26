@@ -1,0 +1,90 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"evidence_id\":\"ev_05cd2f7116e82257fefd6282879f5edd3188d3cec139c19484c5f4bb653769e9\",\"subject\":{\"name\":\"D:\\\\NFS MW\\\\Need for Speed Most Wanted 2005\\\\speed.exe\",\"digest\":{\"sha256\":\"80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c\"},\"format\":\"pe\",\"architecture\":\"x86\",\"local_path\":\"D:\\\\NFS MW\\\\Need for Speed Most Wanted 2005\\\\speed.exe\"},\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"analysis_profile\":{\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"parameters\":{\"target_kind\":\"executable\",\"target_format\":\"pe\",\"architecture\":\"x86\",\"available_architectures\":[\"x86\"],\"import_mode\":\"ephemeral-source-immutable\",\"annotation_policy\":\"atomic-function-entry-metadata-v1\",\"load_image_observations\":\"source-mappings-entry-context-v2\",\"function_body_evidence\":\"complete-inclusive-ranges-v1\",\"function_references\":\"complete-body-and-entry-reference-manager-v2\",\"location_resolution\":\"explicit-address-exact-entry-symbol-first-v3\",\"instruction_flow_evidence\":\"decoded-return-pcode-v1\",\"process_launch\":\"official-headless-script-v1\",\"jump_table_evidence\":\"typed-case-default-blocks-v1\",\"decompiler_jump_loads\":true,\"loader\":\"auto-from-header\",\"language_id\":\"auto-from-header\",\"compiler_spec_id\":\"auto-default\",\"analyzer_preset\":\"ghidra-default\"},\"digest\":\"147197ae9bfae42dc35826e4b23e5989fee5d5139aab74b13dcab0515e145825\"},\"predicate_type\":\"rea.analysis\",\"operation\":\"read_bytes\",\"parameters\":{\"address\":\"0x7311f0\",\"length\":1024},\"raw_result\":{\"address\":\"0x7311f0\",\"requested_bytes\":1024,\"returned_bytes\":1024,\"bytes_hex\":\"64a1000000006aff68e6068800506489250000000083ec0c558b6c24208b45003d0841030075338d4508a3643a9a00b8abaaaaaaf76504c1ea028915683a9a00e8bb29ffffb8010000005d8b4c240c64890d0000000083c418c33d004103805356570f85240300008b4d048d7d088d6c290833f63bfd896c24180f84ad0100008b073d0141030075688d771783e6f08b560c52b9503b9a00e85387ffff8970048b4e0cb81f85eb51f7e9c1fa058bc2c1e81f03c204403c5a751ca178a49a00893578a49a00897004c7460478a49a008906e944010000a17ca49a00893089357ca49a00894604c70678a49a00e9290100003d02410300757b8d4f08894e188b4f04b8398ee338f7e1c1ea0485d289561cc744242c000000000f8efc00000033db8b6e188b441d4003eb85c0742e8d54241489442414528d44241450b9c4a49a00e84bd1ffff8b4424103b05c8a49a0074058b4010eb0233c08945448b44242c8b4e1c4083c3483bc18944242c7cb2e9a70000003d0341030075228d47178bc883e1f083e0f0894e208b57042bd08d443a08c1e806894624e97e0000003d0541030075188d4f08894e288b4f04b8398ee338f7e1c1ea0389562ceb5f3d0641030075428b4704c1e8028bd833ed85db7e4a0fb744af088d1440a1643a9a008d0c500fb754af0a0fbf41023bc275100fbf118b460c3bd0750656e86374ffff453beb7cceeb163d07410300750f8d47088946308b4704c1e8078946348b4f048b4424188d7c0f083bf80f8553feffff8b0d6058920033c03bc80f853401000039461c894424100f8e18010000894424148bff8b6e18036c24148d551833db8954242c8b44242c8b3885ff0f849e00000081ffbbed43be0f849200000081ff7401f7900f848600000033c985db7e218d5528908b0285c07405397808740a4183c2043bcb7cedeb088b7c8d2885ff75588b0db45f910051e8974ed3ff8bf883c404897c241885ffc74424240000000074188b54242c8b0233c9894f08894f0c508bcfe81c56ddffeb0233ffa1383a9a0085c0c7442424ffffffff740c8b4c2410575156ffd083c40c8b54242c897a108b4c242c4383c10483fb04894c242c0f8c3fffffff8b453085c0750a8b452c85c074038945308b452885c0750a8b452c85c074038945288b4424108b5424148b4e1c4083c2483bc189442410895424140f8ceefeffffa1403a9a0085c0740656ffd083c4045fb8010000008946085e5b5d8b4c240c64890d0000000083c418c33d0b4103800f85eb0000008b45048d44280883c5083be8894424180f83bd0000008d49000fb64d0c8d5d0833c085c98d7308760a8bd64083c2103bc172f853b9c4a49a00e87bf9ffff89188a430484c0c744242c0000000076738d7e048da42400000000833f00744b8b0db45f910051e84f4dd3\",\"complete\":true},\"normalized_result\":{\"address\":\"0x7311f0\",\"requested_bytes\":1024,\"returned_bytes\":1024,\"bytes_hex\":\"64a1000000006aff68e6068800506489250000000083ec0c558b6c24208b45003d0841030075338d4508a3643a9a00b8abaaaaaaf76504c1ea028915683a9a00e8bb29ffffb8010000005d8b4c240c64890d0000000083c418c33d004103805356570f85240300008b4d048d7d088d6c290833f63bfd896c24180f84ad0100008b073d0141030075688d771783e6f08b560c52b9503b9a00e85387ffff8970048b4e0cb81f85eb51f7e9c1fa058bc2c1e81f03c204403c5a751ca178a49a00893578a49a00897004c7460478a49a008906e944010000a17ca49a00893089357ca49a00894604c70678a49a00e9290100003d02410300757b8d4f08894e188b4f04b8398ee338f7e1c1ea0485d289561cc744242c000000000f8efc00000033db8b6e188b441d4003eb85c0742e8d54241489442414528d44241450b9c4a49a00e84bd1ffff8b4424103b05c8a49a0074058b4010eb0233c08945448b44242c8b4e1c4083c3483bc18944242c7cb2e9a70000003d0341030075228d47178bc883e1f083e0f0894e208b57042bd08d443a08c1e806894624e97e0000003d0541030075188d4f08894e288b4f04b8398ee338f7e1c1ea0389562ceb5f3d0641030075428b4704c1e8028bd833ed85db7e4a0fb744af088d1440a1643a9a008d0c500fb754af0a0fbf41023bc275100fbf118b460c3bd0750656e86374ffff453beb7cceeb163d07410300750f8d47088946308b4704c1e8078946348b4f048b4424188d7c0f083bf80f8553feffff8b0d6058920033c03bc80f853401000039461c894424100f8e18010000894424148bff8b6e18036c24148d551833db8954242c8b44242c8b3885ff0f849e00000081ffbbed43be0f849200000081ff7401f7900f848600000033c985db7e218d5528908b0285c07405397808740a4183c2043bcb7cedeb088b7c8d2885ff75588b0db45f910051e8974ed3ff8bf883c404897c241885ffc74424240000000074188b54242c8b0233c9894f08894f0c508bcfe81c56ddffeb0233ffa1383a9a0085c0c7442424ffffffff740c8b4c2410575156ffd083c40c8b54242c897a108b4c242c4383c10483fb04894c242c0f8c3fffffff8b453085c0750a8b452c85c074038945308b452885c0750a8b452c85c074038945288b4424108b5424148b4e1c4083c2483bc189442410895424140f8ceefeffffa1403a9a0085c0740656ffd083c4045fb8010000008946085e5b5d8b4c240c64890d0000000083c418c33d0b4103800f85eb0000008b45048d44280883c5083be8894424180f83bd0000008d49000fb64d0c8d5d0833c085c98d7308760a8bd64083c2103bc172f853b9c4a49a00e87bf9ffff89188a430484c0c744242c0000000076738d7e048da42400000000833f00744b8b0db45f910051e84f4dd3\",\"complete\":true},\"confidence\":\"observed\",\"authority\":\"shipped-artifact\",\"environment\":null,\"limitations\":[\"The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.\",\"The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.\",\"Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.\",\"Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.\",\"Bytes reflect Ghidra's initialized memory, including loader fixups. Reads stop at an unmapped or uninitialized byte and report completeness explicitly.\",\"Windows Ghidra P0 accepts approved native x86 and x86-64 PE applications only; DLL, managed, hostile, sensitive, and mutable-path targets are unsupported.\",\"The Windows bridge uses authenticated IPv4 loopback because Node path-based IPC does not expose Java AF_UNIX sockets; the endpoint file contains no bearer token.\",\"Windows sessions require the matching packaged Windows x64 native addon, local NTFS targets and runtimes, and Windows 10 or later. Native handles enforce path admission, private DACLs, and Job Object ownership automatically.\"],\"locations\":[],\"evidence_links\":[]}"
+    }
+  ],
+  "structuredContent": {
+    "evidence_id": "ev_05cd2f7116e82257fefd6282879f5edd3188d3cec139c19484c5f4bb653769e9",
+    "subject": {
+      "name": "D:\\NFS MW\\Need for Speed Most Wanted 2005\\speed.exe",
+      "digest": {
+        "sha256": "80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c"
+      },
+      "format": "pe",
+      "architecture": "x86",
+      "local_path": "D:\\NFS MW\\Need for Speed Most Wanted 2005\\speed.exe"
+    },
+    "provider": {
+      "id": "ghidra",
+      "name": "Ghidra",
+      "version": "12.1.4"
+    },
+    "analysis_profile": {
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.4"
+      },
+      "parameters": {
+        "target_kind": "executable",
+        "target_format": "pe",
+        "architecture": "x86",
+        "available_architectures": [
+          "x86"
+        ],
+        "import_mode": "ephemeral-source-immutable",
+        "annotation_policy": "atomic-function-entry-metadata-v1",
+        "load_image_observations": "source-mappings-entry-context-v2",
+        "function_body_evidence": "complete-inclusive-ranges-v1",
+        "function_references": "complete-body-and-entry-reference-manager-v2",
+        "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+        "instruction_flow_evidence": "decoded-return-pcode-v1",
+        "process_launch": "official-headless-script-v1",
+        "jump_table_evidence": "typed-case-default-blocks-v1",
+        "decompiler_jump_loads": true,
+        "loader": "auto-from-header",
+        "language_id": "auto-from-header",
+        "compiler_spec_id": "auto-default",
+        "analyzer_preset": "ghidra-default"
+      },
+      "digest": "147197ae9bfae42dc35826e4b23e5989fee5d5139aab74b13dcab0515e145825"
+    },
+    "predicate_type": "rea.analysis",
+    "operation": "read_bytes",
+    "parameters": {
+      "address": "0x7311f0",
+      "length": 1024
+    },
+    "raw_result": {
+      "address": "0x7311f0",
+      "requested_bytes": 1024,
+      "returned_bytes": 1024,
+      "bytes_hex": "64a1000000006aff68e6068800506489250000000083ec0c558b6c24208b45003d0841030075338d4508a3643a9a00b8abaaaaaaf76504c1ea028915683a9a00e8bb29ffffb8010000005d8b4c240c64890d0000000083c418c33d004103805356570f85240300008b4d048d7d088d6c290833f63bfd896c24180f84ad0100008b073d0141030075688d771783e6f08b560c52b9503b9a00e85387ffff8970048b4e0cb81f85eb51f7e9c1fa058bc2c1e81f03c204403c5a751ca178a49a00893578a49a00897004c7460478a49a008906e944010000a17ca49a00893089357ca49a00894604c70678a49a00e9290100003d02410300757b8d4f08894e188b4f04b8398ee338f7e1c1ea0485d289561cc744242c000000000f8efc00000033db8b6e188b441d4003eb85c0742e8d54241489442414528d44241450b9c4a49a00e84bd1ffff8b4424103b05c8a49a0074058b4010eb0233c08945448b44242c8b4e1c4083c3483bc18944242c7cb2e9a70000003d0341030075228d47178bc883e1f083e0f0894e208b57042bd08d443a08c1e806894624e97e0000003d0541030075188d4f08894e288b4f04b8398ee338f7e1c1ea0389562ceb5f3d0641030075428b4704c1e8028bd833ed85db7e4a0fb744af088d1440a1643a9a008d0c500fb754af0a0fbf41023bc275100fbf118b460c3bd0750656e86374ffff453beb7cceeb163d07410300750f8d47088946308b4704c1e8078946348b4f048b4424188d7c0f083bf80f8553feffff8b0d6058920033c03bc80f853401000039461c894424100f8e18010000894424148bff8b6e18036c24148d551833db8954242c8b44242c8b3885ff0f849e00000081ffbbed43be0f849200000081ff7401f7900f848600000033c985db7e218d5528908b0285c07405397808740a4183c2043bcb7cedeb088b7c8d2885ff75588b0db45f910051e8974ed3ff8bf883c404897c241885ffc74424240000000074188b54242c8b0233c9894f08894f0c508bcfe81c56ddffeb0233ffa1383a9a0085c0c7442424ffffffff740c8b4c2410575156ffd083c40c8b54242c897a108b4c242c4383c10483fb04894c242c0f8c3fffffff8b453085c0750a8b452c85c074038945308b452885c0750a8b452c85c074038945288b4424108b5424148b4e1c4083c2483bc189442410895424140f8ceefeffffa1403a9a0085c0740656ffd083c4045fb8010000008946085e5b5d8b4c240c64890d0000000083c418c33d0b4103800f85eb0000008b45048d44280883c5083be8894424180f83bd0000008d49000fb64d0c8d5d0833c085c98d7308760a8bd64083c2103bc172f853b9c4a49a00e87bf9ffff89188a430484c0c744242c0000000076738d7e048da42400000000833f00744b8b0db45f910051e84f4dd3",
+      "complete": true
+    },
+    "normalized_result": {
+      "address": "0x7311f0",
+      "requested_bytes": 1024,
+      "returned_bytes": 1024,
+      "bytes_hex": "64a1000000006aff68e6068800506489250000000083ec0c558b6c24208b45003d0841030075338d4508a3643a9a00b8abaaaaaaf76504c1ea028915683a9a00e8bb29ffffb8010000005d8b4c240c64890d0000000083c418c33d004103805356570f85240300008b4d048d7d088d6c290833f63bfd896c24180f84ad0100008b073d0141030075688d771783e6f08b560c52b9503b9a00e85387ffff8970048b4e0cb81f85eb51f7e9c1fa058bc2c1e81f03c204403c5a751ca178a49a00893578a49a00897004c7460478a49a008906e944010000a17ca49a00893089357ca49a00894604c70678a49a00e9290100003d02410300757b8d4f08894e188b4f04b8398ee338f7e1c1ea0485d289561cc744242c000000000f8efc00000033db8b6e188b441d4003eb85c0742e8d54241489442414528d44241450b9c4a49a00e84bd1ffff8b4424103b05c8a49a0074058b4010eb0233c08945448b44242c8b4e1c4083c3483bc18944242c7cb2e9a70000003d0341030075228d47178bc883e1f083e0f0894e208b57042bd08d443a08c1e806894624e97e0000003d0541030075188d4f08894e288b4f04b8398ee338f7e1c1ea0389562ceb5f3d0641030075428b4704c1e8028bd833ed85db7e4a0fb744af088d1440a1643a9a008d0c500fb754af0a0fbf41023bc275100fbf118b460c3bd0750656e86374ffff453beb7cceeb163d07410300750f8d47088946308b4704c1e8078946348b4f048b4424188d7c0f083bf80f8553feffff8b0d6058920033c03bc80f853401000039461c894424100f8e18010000894424148bff8b6e18036c24148d551833db8954242c8b44242c8b3885ff0f849e00000081ffbbed43be0f849200000081ff7401f7900f848600000033c985db7e218d5528908b0285c07405397808740a4183c2043bcb7cedeb088b7c8d2885ff75588b0db45f910051e8974ed3ff8bf883c404897c241885ffc74424240000000074188b54242c8b0233c9894f08894f0c508bcfe81c56ddffeb0233ffa1383a9a0085c0c7442424ffffffff740c8b4c2410575156ffd083c40c8b54242c897a108b4c242c4383c10483fb04894c242c0f8c3fffffff8b453085c0750a8b452c85c074038945308b452885c0750a8b452c85c074038945288b4424108b5424148b4e1c4083c2483bc189442410895424140f8ceefeffffa1403a9a0085c0740656ffd083c4045fb8010000008946085e5b5d8b4c240c64890d0000000083c418c33d0b4103800f85eb0000008b45048d44280883c5083be8894424180f83bd0000008d49000fb64d0c8d5d0833c085c98d7308760a8bd64083c2103bc172f853b9c4a49a00e87bf9ffff89188a430484c0c744242c0000000076738d7e048da42400000000833f00744b8b0db45f910051e84f4dd3",
+      "complete": true
+    },
+    "confidence": "observed",
+    "authority": "shipped-artifact",
+    "environment": null,
+    "limitations": [
+      "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+      "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+      "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+      "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+      "Bytes reflect Ghidra's initialized memory, including loader fixups. Reads stop at an unmapped or uninitialized byte and report completeness explicitly.",
+      "Windows Ghidra P0 accepts approved native x86 and x86-64 PE applications only; DLL, managed, hostile, sensitive, and mutable-path targets are unsupported.",
+      "The Windows bridge uses authenticated IPv4 loopback because Node path-based IPC does not expose Java AF_UNIX sockets; the endpoint file contains no bearer token.",
+      "Windows sessions require the matching packaged Windows x64 native addon, local NTFS targets and runtimes, and Windows 10 or later. Native handles enforce path admission, private DACLs, and Job Object ownership automatically."
+    ],
+    "locations": [],
+    "evidence_links": []
+  }
+}

@@ -1,0 +1,72 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00481370
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00481370, 004813e5]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined * M5_0x481370(void)
+
+{
+  uint uVar1;
+  undefined4 *unaff_FS_OFFSET;
+  undefined4 uStack_c;
+  undefined *puStack_8;
+  undefined4 uStack_4;
+  
+  uStack_c = *unaff_FS_OFFSET;
+  puStack_8 = &UNK_0086a6ee;
+  uVar1 = _DAT_009112b0 & 1;
+  *unaff_FS_OFFSET = &uStack_c;
+  if (uVar1 == 0) {
+    _DAT_009112b0 = _DAT_009112b0 | 1;
+    uStack_4 = 0;
+    _DAT_009112a0 = func_0x004522f0(&UNK_00894fe8);
+    _DAT_009112a8 = func_0x004519d0(&UNK_00894fe8);
+    _DAT_009112ac = &UNK_00894fe8;
+  }
+  *unaff_FS_OFFSET = uStack_c;
+  return &DAT_009112a0;
+}
+
+
+ASSEMBLY AND REFERENCES
+00481370 MOV EAX,FS:[0x0]
+00481376 MOV CL,byte ptr [0x009112b0]
+  READ -> 009112b0
+0048137c PUSH -0x1
+0048137e PUSH 0x86a6ee
+00481383 PUSH EAX
+00481384 MOV EAX,0x1
+00481389 TEST AL,CL
+0048138b MOV dword ptr FS:[0x0],ESP
+00481392 JNZ 0x004813d3
+  CONDITIONAL_JUMP -> 004813d3
+00481394 OR dword ptr [0x009112b0],EAX
+  READ_WRITE -> 009112b0
+0048139a PUSH 0x894fe8
+0048139f MOV dword ptr [ESP + 0xc],0x0
+004813a7 CALL 0x004522f0
+  UNCONDITIONAL_CALL -> 004522f0
+004813ac PUSH 0x894fe8
+004813b1 MOV [0x009112a0],EAX
+  WRITE -> 009112a0
+004813b6 MOV dword ptr [0x009112a4],EDX
+  WRITE -> 009112a4
+004813bc CALL 0x004519d0
+  UNCONDITIONAL_CALL -> 004519d0
+004813c1 ADD ESP,0x8
+004813c4 MOV [0x009112a8],EAX
+  WRITE -> 009112a8
+004813c9 MOV dword ptr [0x009112ac],0x894fe8
+  WRITE -> 009112ac
+004813d3 MOV ECX,dword ptr [ESP]
+004813d6 MOV EAX,0x9112a0
+004813db MOV dword ptr FS:[0x0],ECX
+004813e2 ADD ESP,0xc
+004813e5 RET
+
+ENTRY XREFS (bounded to decoded seeds)

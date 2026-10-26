@@ -1,0 +1,59 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00819b13
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00819b13, 00819b48]]
+Type provenance: No analyst type refinements
+
+
+undefined4 M5_0x819b13(int *param_1)
+
+{
+  int iVar1;
+  
+  iVar1 = param_1[5];
+  if ((iVar1 < *param_1) || (param_1[1] < iVar1)) {
+    if ((param_1[2] <= iVar1) && (iVar1 <= param_1[3])) {
+      *(undefined1 *)(param_1 + 4) = 0;
+    }
+  }
+  else if ((char)param_1[4] == '\0') {
+    *(undefined1 *)(param_1 + 4) = 1;
+    *(undefined1 *)((int)param_1 + 0x11) = 1;
+    return 1;
+  }
+  *(undefined1 *)((int)param_1 + 0x11) = 0;
+  return 0;
+}
+
+
+ASSEMBLY AND REFERENCES
+00819b13 MOV EAX,dword ptr [ESP + 0x4]
+00819b17 MOV ECX,dword ptr [EAX + 0x14]
+00819b1a XOR DL,DL
+00819b1c CMP ECX,dword ptr [EAX]
+00819b1e JL 0x00819b36
+  CONDITIONAL_JUMP -> 00819b36
+00819b20 CMP ECX,dword ptr [EAX + 0x4]
+00819b23 JG 0x00819b36
+  CONDITIONAL_JUMP -> 00819b36
+00819b25 CMP byte ptr [EAX + 0x10],DL
+00819b28 JNZ 0x00819b43
+  CONDITIONAL_JUMP -> 00819b43
+00819b2a MOV byte ptr [EAX + 0x10],0x1
+00819b2e MOV byte ptr [EAX + 0x11],0x1
+00819b32 XOR EAX,EAX
+00819b34 INC EAX
+00819b35 RET
+00819b36 CMP ECX,dword ptr [EAX + 0x8]
+00819b39 JL 0x00819b43
+  CONDITIONAL_JUMP -> 00819b43
+00819b3b CMP ECX,dword ptr [EAX + 0xc]
+00819b3e JG 0x00819b43
+  CONDITIONAL_JUMP -> 00819b43
+00819b40 MOV byte ptr [EAX + 0x10],DL
+00819b43 MOV byte ptr [EAX + 0x11],DL
+00819b46 XOR EAX,EAX
+00819b48 RET
+
+ENTRY XREFS (bounded to decoded seeds)

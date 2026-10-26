@@ -1,0 +1,210 @@
+{
+  "polygons": 515,
+  "linked_regions": 435,
+  "counts": {
+    "excluded": 91184,
+    "multiple_containing": 0,
+    "allowed_in_any_containing": 0
+  },
+  "per_pan": {
+    "1593": {
+      "excluded": 2018
+    },
+    "197": {
+      "excluded": 31951
+    },
+    "190": {
+      "excluded": 115
+    },
+    "198": {
+      "excluded": 681
+    },
+    "1897": {
+      "excluded": 9299
+    },
+    "196": {
+      "excluded": 108
+    },
+    "1896": {
+      "excluded": 4263
+    },
+    "299": {
+      "excluded": 420
+    },
+    "1894": {
+      "excluded": 1443
+    },
+    "193": {
+      "excluded": 2692
+    },
+    "191": {
+      "excluded": 12221
+    },
+    "195": {
+      "excluded": 4094
+    },
+    "297": {
+      "excluded": 3297
+    },
+    "1590": {
+      "excluded": 991
+    },
+    "1886": {
+      "excluded": 991
+    },
+    "1898": {
+      "excluded": 1482
+    },
+    "1892": {
+      "excluded": 2226
+    },
+    "1887": {
+      "excluded": 1371
+    },
+    "1591": {
+      "excluded": 356
+    },
+    "1595": {
+      "excluded": 2349
+    },
+    "1594": {
+      "excluded": 896
+    },
+    "1599": {
+      "excluded": 256
+    },
+    "1890": {
+      "excluded": 1602
+    },
+    "1598": {
+      "excluded": 1462
+    },
+    "1895": {
+      "excluded": 1380
+    },
+    "1596": {
+      "excluded": 1049
+    },
+    "1597": {
+      "excluded": 669
+    },
+    "1799": {
+      "excluded": 1502
+    }
+  },
+  "examples": [
+    {
+      "road_section": "649",
+      "road_name": "TRN_CT_ROAD_HIGHLANDS_01_CHOP_F9_R6",
+      "road_offset": "238442548",
+      "x": "5.6403174",
+      "y": "4348.766",
+      "road_z": "228.94928",
+      "pan_section": "197",
+      "pan_name": "PAN_CT_TERRAINA_01",
+      "pan_offset": "463626604",
+      "pan_z": "457.28925",
+      "delta_z": "228.33997",
+      "pan_scene_ids": "197",
+      "selector": 609,
+      "pan_allowed": false,
+      "containing_selectors": "609",
+      "allowed_in_any_containing": false,
+      "selected_visible_ids": [
+        185,
+        198,
+        199,
+        601,
+        602,
+        606,
+        609,
+        610,
+        641,
+        642,
+        646,
+        649,
+        650,
+        703,
+        704,
+        723,
+        726,
+        743,
+        744,
+        763,
+        766,
+        901,
+        914,
+        941,
+        954,
+        2251,
+        2425,
+        2450,
+        2459,
+        2525,
+        2550,
+        2559
+      ]
+    },
+    {
+      "road_section": "1653",
+      "road_name": "TRN_CT_ROAD_HIGHWAY1_01_CHOP_P13_R2",
+      "road_offset": "358434772",
+      "x": "2346.917",
+      "y": "3080.1155",
+      "road_z": "171.44148",
+      "pan_section": "297",
+      "pan_name": "PAN_CT_TERRAINA_02",
+      "pan_offset": "466790712",
+      "pan_z": "171.94176",
+      "delta_z": "0.50027466",
+      "pan_scene_ids": "297",
+      "selector": 1613,
+      "pan_allowed": false,
+      "containing_selectors": "1613",
+      "allowed_in_any_containing": false,
+      "selected_visible_ids": [
+        113,
+        114,
+        132,
+        153,
+        154,
+        172,
+        190,
+        192,
+        195,
+        196,
+        299,
+        705,
+        715,
+        716,
+        723,
+        724,
+        725,
+        727,
+        745,
+        755,
+        756,
+        763,
+        764,
+        765,
+        767,
+        781,
+        1607,
+        1613,
+        1616,
+        1647,
+        1653,
+        1656,
+        1894,
+        1981,
+        2251,
+        2257,
+        2417,
+        2464,
+        2517,
+        2564
+      ]
+    }
+  ],
+  "limitations": "First containing polygon uses stored list order with no prior region; any-containing count conservatively identifies prior-region ambiguity. Tests observed source PAN scene IDs, not filename-based exclusion. Does not claim original runtime camera equivalence."
+}

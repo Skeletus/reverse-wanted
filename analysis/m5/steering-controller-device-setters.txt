@@ -1,0 +1,50 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+006f9040 <.text+0x2f8040>:
+  6f9040:	c2 04 00             	ret    0x4
+  6f9043:	32 c0                	xor    al,al
+  6f9045:	c2 04 00             	ret    0x4
+  6f9048:	cc                   	int3
+  6f9049:	cc                   	int3
+  6f904a:	cc                   	int3
+  6f904b:	cc                   	int3
+  6f904c:	cc                   	int3
+  6f904d:	cc                   	int3
+  6f904e:	cc                   	int3
+  6f904f:	cc                   	int3
+  6f9050:	83 e9 20             	sub    ecx,0x20
+  6f9053:	e9 a8 ff ff ff       	jmp    0x6f9000
+  6f9058:	cc                   	int3
+  6f9059:	cc                   	int3
+  6f905a:	cc                   	int3
+  6f905b:	cc                   	int3
+  6f905c:	cc                   	int3
+  6f905d:	cc                   	int3
+  6f905e:	cc                   	int3
+  6f905f:	cc                   	int3
+  6f9060:	83 e9 20             	sub    ecx,0x20
+  6f9063:	e9 b8 ff ff ff       	jmp    0x6f9020
+  6f9068:	cc                   	int3
+  6f9069:	cc                   	int3
+  6f906a:	cc                   	int3
+  6f906b:	cc                   	int3
+  6f906c:	cc                   	int3
+  6f906d:	cc                   	int3
+  6f906e:	cc                   	int3
+  6f906f:	cc                   	int3
+  6f9070:	6a ff                	push   0xffffffff
+  6f9072:	68 d8 f1 87 00       	push   0x87f1d8
+  6f9077:	64 a1 00 00 00 00    	mov    eax,fs:0x0
+  6f907d:	50                   	push   eax
+  6f907e:	64 89 25 00 00 00 00 	mov    DWORD PTR fs:0x0,esp
+  6f9085:	51                   	push   ecx
+  6f9086:	56                   	push   esi
+  6f9087:	8b f1                	mov    esi,ecx
+  6f9089:	8d 96 8c 00 00 00    	lea    edx,[esi+0x8c]
+  6f908f:	89 74 24 04          	mov    DWORD PTR [esp+0x4],esi
+  6f9093:	c7 06 70 0c 8b 00    	mov    DWORD PTR [esi],0x8b0c70
+  6f9099:	c7 46 08 68 0c 8b 00 	mov    DWORD PTR [esi+0x8],0x8b0c68

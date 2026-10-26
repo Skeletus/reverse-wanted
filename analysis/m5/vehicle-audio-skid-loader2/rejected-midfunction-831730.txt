@@ -1,0 +1,81 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00831730
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00831730, 00831781]]
+Type provenance: No analyst type refinements
+
+
+undefined4 M5_0x831730(void)
+
+{
+  undefined4 *puVar1;
+  undefined4 uVar2;
+  int unaff_EBP;
+  undefined4 *unaff_EDI;
+  undefined4 *puVar3;
+  
+  puVar1 = (undefined4 *)func_0x00830fba(0x10);
+  if (puVar1 == (undefined4 *)0x0) {
+    uVar2 = 0xffffffff;
+  }
+  else {
+    puVar1[2] = 0;
+    puVar1[3] = 0;
+    puVar1[1] = 1;
+    puVar3 = (undefined4 *)*unaff_EDI;
+    *puVar1 = puVar3;
+    for (puVar3 = (undefined4 *)*puVar3; puVar3 != (undefined4 *)0x0; puVar3 = (undefined4 *)*puVar3
+        ) {
+      (*(code *)puVar3[2])(puVar1,*(undefined4 *)(unaff_EBP + 0xc),puVar3[3]);
+    }
+    func_0x00830f0b(*(undefined4 *)(unaff_EBP + 0xc));
+    **(undefined4 **)(unaff_EBP + 0x10) = puVar1;
+    uVar2 = 0;
+  }
+  return uVar2;
+}
+
+
+ASSEMBLY AND REFERENCES
+00831730 PUSH 0x10
+00831732 CALL 0x00830fba
+  UNCONDITIONAL_CALL -> 00830fba
+00831737 MOV ESI,EAX
+00831739 TEST ESI,ESI
+0083173b POP ECX
+0083173c JNZ 0x00831743
+  CONDITIONAL_JUMP -> 00831743
+0083173e OR EAX,0xffffffff
+00831741 JMP 0x0083177e
+  UNCONDITIONAL_JUMP -> 0083177e
+00831743 AND dword ptr [ESI + 0x8],0x0
+00831747 AND dword ptr [ESI + 0xc],0x0
+0083174b MOV dword ptr [ESI + 0x4],0x1
+00831752 MOV EAX,dword ptr [EDI]
+00831754 MOV dword ptr [ESI],EAX
+00831756 MOV EDI,dword ptr [EAX]
+00831758 JMP 0x00831769
+  UNCONDITIONAL_JUMP -> 00831769
+0083175a PUSH dword ptr [EDI + 0xc]
+0083175d PUSH dword ptr [EBP + 0xc]
+00831760 PUSH ESI
+00831761 CALL dword ptr [EDI + 0x8]
+00831764 MOV EDI,dword ptr [EDI]
+00831766 ADD ESP,0xc
+00831769 TEST EDI,EDI
+0083176b JNZ 0x0083175a
+  CONDITIONAL_JUMP -> 0083175a
+0083176d PUSH dword ptr [EBP + 0xc]
+00831770 MOV ECX,ESI
+00831772 CALL 0x00830f0b
+  UNCONDITIONAL_CALL -> 00830f0b
+00831777 MOV EAX,dword ptr [EBP + 0x10]
+0083177a MOV dword ptr [EAX],ESI
+0083177c XOR EAX,EAX
+0083177e POP ESI
+0083177f POP EDI
+00831780 POP EBP
+00831781 RET
+
+ENTRY XREFS (bounded to decoded seeds)

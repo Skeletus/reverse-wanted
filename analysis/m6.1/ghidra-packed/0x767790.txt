@@ -1,0 +1,48 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00767790
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00767790, 007677c9]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+float10 M5_0x767790(float *param_1,float *param_2,float *param_3)
+
+{
+  if (param_1[1] == _DAT_00890968) {
+    return (float10)param_2[1];
+  }
+  return (float10)param_2[1] -
+         (((float10)*param_3 - (float10)*param_2) * (float10)*param_1 +
+         ((float10)param_3[2] - (float10)param_2[2]) * (float10)param_1[2]) / (float10)param_1[1];
+}
+
+
+ASSEMBLY AND REFERENCES
+00767790 MOV ECX,dword ptr [ESP + 0x4]
+00767794 FLD float ptr [0x00890968]
+  READ -> 00890968
+0076779a FLD float ptr [ECX + 0x4]
+0076779d FUCOMPP
+0076779f FNSTSW AX
+007677a1 TEST AH,0x44
+007677a4 MOV EAX,dword ptr [ESP + 0x8]
+007677a8 JP 0x007677ae
+  CONDITIONAL_JUMP -> 007677ae
+007677aa FLD float ptr [EAX + 0x4]
+007677ad RET
+007677ae MOV EDX,dword ptr [ESP + 0xc]
+007677b2 FLD float ptr [EDX + 0x8]
+007677b5 FSUB float ptr [EAX + 0x8]
+007677b8 FMUL float ptr [ECX + 0x8]
+007677bb FLD float ptr [EDX]
+007677bd FSUB float ptr [EAX]
+007677bf FMUL float ptr [ECX]
+007677c1 FADDP
+007677c3 FDIV float ptr [ECX + 0x4]
+007677c6 FSUBR float ptr [EAX + 0x4]
+007677c9 RET
+
+ENTRY XREFS (bounded to decoded seeds)

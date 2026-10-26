@@ -1,0 +1,1370 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/SOUND/ENGINE/CAR_66_ENG_MB_EE.abk:     file format binary
+
+
+Disassembly of section .data:
+
+000000b8 <.data+0xb8>:
+      b8:	56                   	push   %esi
+      b9:	8b 74 24 08          	mov    0x8(%esp),%esi
+      bd:	56                   	push   %esi
+      be:	e8 00 00 00 00       	call   0xc3
+      c3:	89 86 fc 02 00 00    	mov    %eax,0x2fc(%esi)
+      c9:	83 c6 14             	add    $0x14,%esi
+      cc:	56                   	push   %esi
+      cd:	e8 01 00 00 00       	call   0xd3
+      d2:	89 86 84 00 00 00    	mov    %eax,0x84(%esi)
+      d8:	8b 46 18             	mov    0x18(%esi),%eax
+      db:	89 86 04 01 00 00    	mov    %eax,0x104(%esi)
+      e1:	8b 46 20             	mov    0x20(%esi),%eax
+      e4:	89 86 f8 00 00 00    	mov    %eax,0xf8(%esi)
+      ea:	8b 46 28             	mov    0x28(%esi),%eax
+      ed:	89 86 88 02 00 00    	mov    %eax,0x288(%esi)
+      f3:	8b 46 2c             	mov    0x2c(%esi),%eax
+      f6:	89 86 f0 00 00 00    	mov    %eax,0xf0(%esi)
+      fc:	8b 46 30             	mov    0x30(%esi),%eax
+      ff:	89 86 ec 00 00 00    	mov    %eax,0xec(%esi)
+     105:	8b 46 34             	mov    0x34(%esi),%eax
+     108:	89 86 e0 00 00 00    	mov    %eax,0xe0(%esi)
+     10e:	8b 46 38             	mov    0x38(%esi),%eax
+     111:	89 86 dc 00 00 00    	mov    %eax,0xdc(%esi)
+     117:	8b 46 3c             	mov    0x3c(%esi),%eax
+     11a:	89 86 d0 00 00 00    	mov    %eax,0xd0(%esi)
+     120:	8b 46 40             	mov    0x40(%esi),%eax
+     123:	89 86 cc 00 00 00    	mov    %eax,0xcc(%esi)
+     129:	8b 46 44             	mov    0x44(%esi),%eax
+     12c:	89 86 90 00 00 00    	mov    %eax,0x90(%esi)
+     132:	8b 46 48             	mov    0x48(%esi),%eax
+     135:	89 86 a4 02 00 00    	mov    %eax,0x2a4(%esi)
+     13b:	8b 46 4c             	mov    0x4c(%esi),%eax
+     13e:	89 86 ac 02 00 00    	mov    %eax,0x2ac(%esi)
+     144:	8b 46 50             	mov    0x50(%esi),%eax
+     147:	89 86 50 0e 00 00    	mov    %eax,0xe50(%esi)
+     14d:	89 86 bc 0e 00 00    	mov    %eax,0xebc(%esi)
+     153:	89 86 28 0f 00 00    	mov    %eax,0xf28(%esi)
+     159:	89 86 94 0f 00 00    	mov    %eax,0xf94(%esi)
+     15f:	89 86 e4 0d 00 00    	mov    %eax,0xde4(%esi)
+     165:	89 86 08 10 00 00    	mov    %eax,0x1008(%esi)
+     16b:	89 86 74 10 00 00    	mov    %eax,0x1074(%esi)
+     171:	89 86 e0 10 00 00    	mov    %eax,0x10e0(%esi)
+     177:	8b 46 54             	mov    0x54(%esi),%eax
+     17a:	89 86 64 0d 00 00    	mov    %eax,0xd64(%esi)
+     180:	8b 46 5c             	mov    0x5c(%esi),%eax
+     183:	89 86 c4 07 00 00    	mov    %eax,0x7c4(%esi)
+     189:	89 86 00 08 00 00    	mov    %eax,0x800(%esi)
+     18f:	89 86 a4 04 00 00    	mov    %eax,0x4a4(%esi)
+     195:	89 86 e0 04 00 00    	mov    %eax,0x4e0(%esi)
+     19b:	8b 46 60             	mov    0x60(%esi),%eax
+     19e:	89 86 bc 08 00 00    	mov    %eax,0x8bc(%esi)
+     1a4:	89 86 fc 08 00 00    	mov    %eax,0x8fc(%esi)
+     1aa:	89 86 9c 05 00 00    	mov    %eax,0x59c(%esi)
+     1b0:	89 86 dc 05 00 00    	mov    %eax,0x5dc(%esi)
+     1b6:	8b 46 64             	mov    0x64(%esi),%eax
+     1b9:	89 86 8c 08 00 00    	mov    %eax,0x88c(%esi)
+     1bf:	89 86 40 08 00 00    	mov    %eax,0x840(%esi)
+     1c5:	89 86 6c 05 00 00    	mov    %eax,0x56c(%esi)
+     1cb:	89 86 20 05 00 00    	mov    %eax,0x520(%esi)
+     1d1:	8b 46 68             	mov    0x68(%esi),%eax
+     1d4:	89 86 54 02 00 00    	mov    %eax,0x254(%esi)
+     1da:	8b 46 6c             	mov    0x6c(%esi),%eax
+     1dd:	89 86 2c 02 00 00    	mov    %eax,0x22c(%esi)
+     1e3:	8b 46 78             	mov    0x78(%esi),%eax
+     1e6:	89 86 80 01 00 00    	mov    %eax,0x180(%esi)
+     1ec:	83 c6 7c             	add    $0x7c,%esi
+     1ef:	83 c6 00             	add    $0x0,%esi
+     1f2:	56                   	push   %esi
+     1f3:	e8 1f 00 00 00       	call   0x217
+     1f8:	89 86 64 02 00 00    	mov    %eax,0x264(%esi)
+     1fe:	89 86 4c 02 00 00    	mov    %eax,0x24c(%esi)
+     204:	83 c6 0c             	add    $0xc,%esi
+     207:	56                   	push   %esi
+     208:	e8 1f 00 00 00       	call   0x22c
+     20d:	89 46 20             	mov    %eax,0x20(%esi)
+     210:	89 46 38             	mov    %eax,0x38(%esi)
+     213:	83 c6 0c             	add    $0xc,%esi
+     216:	56                   	push   %esi
+     217:	e8 0a 00 00 00       	call   0x226
+     21c:	89 86 64 02 00 00    	mov    %eax,0x264(%esi)
+     222:	83 c6 18             	add    $0x18,%esi
+     225:	56                   	push   %esi
+     226:	e8 0a 00 00 00       	call   0x235
+     22b:	89 86 48 02 00 00    	mov    %eax,0x248(%esi)
+     231:	83 c6 18             	add    $0x18,%esi
+     234:	56                   	push   %esi
+     235:	e8 1c 00 00 00       	call   0x256
+     23a:	89 86 d4 01 00 00    	mov    %eax,0x1d4(%esi)
+     240:	83 c6 10             	add    $0x10,%esi
+     243:	56                   	push   %esi
+     244:	e8 1c 00 00 00       	call   0x265
+     249:	89 46 34             	mov    %eax,0x34(%esi)
+     24c:	83 c6 10             	add    $0x10,%esi
+     24f:	56                   	push   %esi
+     250:	e8 1c 00 00 00       	call   0x271
+     255:	89 46 18             	mov    %eax,0x18(%esi)
+     258:	83 c6 10             	add    $0x10,%esi
+     25b:	56                   	push   %esi
+     25c:	e8 1f 00 00 00       	call   0x280
+     261:	89 46 24             	mov    %eax,0x24(%esi)
+     264:	89 46 40             	mov    %eax,0x40(%esi)
+     267:	89 46 5c             	mov    %eax,0x5c(%esi)
+     26a:	89 46 78             	mov    %eax,0x78(%esi)
+     26d:	83 c6 0c             	add    $0xc,%esi
+     270:	56                   	push   %esi
+     271:	e8 1f 00 00 00       	call   0x295
+     276:	89 86 00 08 00 00    	mov    %eax,0x800(%esi)
+     27c:	89 86 00 06 00 00    	mov    %eax,0x600(%esi)
+     282:	89 86 f4 05 00 00    	mov    %eax,0x5f4(%esi)
+     288:	89 86 08 07 00 00    	mov    %eax,0x708(%esi)
+     28e:	89 86 ac 05 00 00    	mov    %eax,0x5ac(%esi)
+     294:	89 86 a0 05 00 00    	mov    %eax,0x5a0(%esi)
+     29a:	89 86 1c 05 00 00    	mov    %eax,0x51c(%esi)
+     2a0:	89 86 40 05 00 00    	mov    %eax,0x540(%esi)
+     2a6:	89 86 28 05 00 00    	mov    %eax,0x528(%esi)
+     2ac:	89 86 44 07 00 00    	mov    %eax,0x744(%esi)
+     2b2:	89 86 5c 06 00 00    	mov    %eax,0x65c(%esi)
+     2b8:	89 86 50 06 00 00    	mov    %eax,0x650(%esi)
+     2be:	89 86 e0 04 00 00    	mov    %eax,0x4e0(%esi)
+     2c4:	89 86 e0 02 00 00    	mov    %eax,0x2e0(%esi)
+     2ca:	89 86 d4 02 00 00    	mov    %eax,0x2d4(%esi)
+     2d0:	89 86 e8 03 00 00    	mov    %eax,0x3e8(%esi)
+     2d6:	89 86 8c 02 00 00    	mov    %eax,0x28c(%esi)
+     2dc:	89 86 80 02 00 00    	mov    %eax,0x280(%esi)
+     2e2:	89 86 fc 01 00 00    	mov    %eax,0x1fc(%esi)
+     2e8:	89 86 20 02 00 00    	mov    %eax,0x220(%esi)
+     2ee:	89 86 08 02 00 00    	mov    %eax,0x208(%esi)
+     2f4:	89 86 24 04 00 00    	mov    %eax,0x424(%esi)
+     2fa:	89 86 3c 03 00 00    	mov    %eax,0x33c(%esi)
+     300:	89 86 30 03 00 00    	mov    %eax,0x330(%esi)
+     306:	89 86 6c 0c 00 00    	mov    %eax,0xc6c(%esi)
+     30c:	83 c6 0c             	add    $0xc,%esi
+     30f:	56                   	push   %esi
+     310:	e8 0f 00 00 00       	call   0x324
+     315:	89 86 48 08 00 00    	mov    %eax,0x848(%esi)
+     31b:	89 46 18             	mov    %eax,0x18(%esi)
+     31e:	83 c6 10             	add    $0x10,%esi
+     321:	56                   	push   %esi
+     322:	e8 1f 00 00 00       	call   0x346
+     327:	89 86 88 0a 00 00    	mov    %eax,0xa88(%esi)
+     32d:	83 c6 0c             	add    $0xc,%esi
+     330:	56                   	push   %esi
+     331:	e8 0f 00 00 00       	call   0x345
+     336:	89 86 c0 08 00 00    	mov    %eax,0x8c0(%esi)
+     33c:	89 46 18             	mov    %eax,0x18(%esi)
+     33f:	83 c6 10             	add    $0x10,%esi
+     342:	56                   	push   %esi
+     343:	e8 1f 00 00 00       	call   0x367
+     348:	89 86 00 0b 00 00    	mov    %eax,0xb00(%esi)
+     34e:	83 c6 0c             	add    $0xc,%esi
+     351:	56                   	push   %esi
+     352:	e8 0f 00 00 00       	call   0x366
+     357:	89 86 38 09 00 00    	mov    %eax,0x938(%esi)
+     35d:	89 46 18             	mov    %eax,0x18(%esi)
+     360:	83 c6 10             	add    $0x10,%esi
+     363:	56                   	push   %esi
+     364:	e8 1f 00 00 00       	call   0x388
+     369:	89 86 78 0b 00 00    	mov    %eax,0xb78(%esi)
+     36f:	83 c6 0c             	add    $0xc,%esi
+     372:	56                   	push   %esi
+     373:	e8 0f 00 00 00       	call   0x387
+     378:	89 86 b0 09 00 00    	mov    %eax,0x9b0(%esi)
+     37e:	89 46 18             	mov    %eax,0x18(%esi)
+     381:	83 c6 10             	add    $0x10,%esi
+     384:	56                   	push   %esi
+     385:	e8 1f 00 00 00       	call   0x3a9
+     38a:	89 86 f0 0b 00 00    	mov    %eax,0xbf0(%esi)
+     390:	83 c6 0c             	add    $0xc,%esi
+     393:	56                   	push   %esi
+     394:	e8 23 00 00 00       	call   0x3bc
+     399:	89 46 18             	mov    %eax,0x18(%esi)
+     39c:	89 46 54             	mov    %eax,0x54(%esi)
+     39f:	83 c6 0c             	add    $0xc,%esi
+     3a2:	56                   	push   %esi
+     3a3:	e8 0f 00 00 00       	call   0x3b7
+     3a8:	89 46 10             	mov    %eax,0x10(%esi)
+     3ab:	83 c6 10             	add    $0x10,%esi
+     3ae:	8b 06                	mov    (%esi),%eax
+     3b0:	03 46 04             	add    0x4(%esi),%eax
+     3b3:	89 46 0c             	mov    %eax,0xc(%esi)
+     3b6:	83 c6 08             	add    $0x8,%esi
+     3b9:	56                   	push   %esi
+     3ba:	e8 11 00 00 00       	call   0x3d0
+     3bf:	89 46 28             	mov    %eax,0x28(%esi)
+     3c2:	83 c6 10             	add    $0x10,%esi
+     3c5:	56                   	push   %esi
+     3c6:	e8 1d 00 00 00       	call   0x3e8
+     3cb:	89 46 24             	mov    %eax,0x24(%esi)
+     3ce:	89 46 34             	mov    %eax,0x34(%esi)
+     3d1:	83 c6 1c             	add    $0x1c,%esi
+     3d4:	56                   	push   %esi
+     3d5:	e8 23 00 00 00       	call   0x3fd
+     3da:	89 86 0c 0c 00 00    	mov    %eax,0xc0c(%esi)
+     3e0:	83 c6 0c             	add    $0xc,%esi
+     3e3:	56                   	push   %esi
+     3e4:	e8 0f 00 00 00       	call   0x3f8
+     3e9:	89 86 e8 0b 00 00    	mov    %eax,0xbe8(%esi)
+     3ef:	83 c6 10             	add    $0x10,%esi
+     3f2:	56                   	push   %esi
+     3f3:	e8 1c 00 00 00       	call   0x414
+     3f8:	89 46 24             	mov    %eax,0x24(%esi)
+     3fb:	83 c6 10             	add    $0x10,%esi
+     3fe:	56                   	push   %esi
+     3ff:	e8 0a 00 00 00       	call   0x40e
+     404:	89 46 24             	mov    %eax,0x24(%esi)
+     407:	83 c6 18             	add    $0x18,%esi
+     40a:	56                   	push   %esi
+     40b:	e8 07 00 00 00       	call   0x417
+     410:	89 46 18             	mov    %eax,0x18(%esi)
+     413:	83 c6 10             	add    $0x10,%esi
+     416:	56                   	push   %esi
+     417:	e8 1c 00 00 00       	call   0x438
+     41c:	89 46 18             	mov    %eax,0x18(%esi)
+     41f:	83 c6 10             	add    $0x10,%esi
+     422:	56                   	push   %esi
+     423:	e8 1f 00 00 00       	call   0x447
+     428:	89 46 18             	mov    %eax,0x18(%esi)
+     42b:	83 c6 0c             	add    $0xc,%esi
+     42e:	56                   	push   %esi
+     42f:	e8 0f 00 00 00       	call   0x443
+     434:	89 46 20             	mov    %eax,0x20(%esi)
+     437:	83 c6 10             	add    $0x10,%esi
+     43a:	83 c4 7c             	add    $0x7c,%esp
+     43d:	56                   	push   %esi
+     43e:	e8 15 00 00 00       	call   0x458
+     443:	89 46 30             	mov    %eax,0x30(%esi)
+     446:	83 c6 18             	add    $0x18,%esi
+     449:	56                   	push   %esi
+     44a:	e8 1d 00 00 00       	call   0x46c
+     44f:	89 86 04 0c 00 00    	mov    %eax,0xc04(%esi)
+     455:	89 86 94 0e 00 00    	mov    %eax,0xe94(%esi)
+     45b:	89 86 70 0c 00 00    	mov    %eax,0xc70(%esi)
+     461:	89 86 28 0e 00 00    	mov    %eax,0xe28(%esi)
+     467:	89 86 bc 0d 00 00    	mov    %eax,0xdbc(%esi)
+     46d:	89 86 dc 0c 00 00    	mov    %eax,0xcdc(%esi)
+     473:	89 86 48 0d 00 00    	mov    %eax,0xd48(%esi)
+     479:	89 86 98 0b 00 00    	mov    %eax,0xb98(%esi)
+     47f:	83 c6 1c             	add    $0x1c,%esi
+     482:	56                   	push   %esi
+     483:	e8 1e 00 00 00       	call   0x4a6
+     488:	89 46 14             	mov    %eax,0x14(%esi)
+     48b:	83 c6 10             	add    $0x10,%esi
+     48e:	56                   	push   %esi
+     48f:	e8 1f 00 00 00       	call   0x4b3
+     494:	89 86 d0 06 00 00    	mov    %eax,0x6d0(%esi)
+     49a:	89 86 64 07 00 00    	mov    %eax,0x764(%esi)
+     4a0:	89 86 f8 07 00 00    	mov    %eax,0x7f8(%esi)
+     4a6:	89 86 8c 08 00 00    	mov    %eax,0x88c(%esi)
+     4ac:	89 86 20 09 00 00    	mov    %eax,0x920(%esi)
+     4b2:	89 86 b4 09 00 00    	mov    %eax,0x9b4(%esi)
+     4b8:	89 86 48 0a 00 00    	mov    %eax,0xa48(%esi)
+     4be:	83 c6 0c             	add    $0xc,%esi
+     4c1:	56                   	push   %esi
+     4c2:	e8 1e 00 00 00       	call   0x4e5
+     4c7:	89 86 6c 0b 00 00    	mov    %eax,0xb6c(%esi)
+     4cd:	89 86 90 0d 00 00    	mov    %eax,0xd90(%esi)
+     4d3:	89 86 fc 0d 00 00    	mov    %eax,0xdfc(%esi)
+     4d9:	89 86 68 0e 00 00    	mov    %eax,0xe68(%esi)
+     4df:	89 86 1c 0d 00 00    	mov    %eax,0xd1c(%esi)
+     4e5:	89 86 b0 0c 00 00    	mov    %eax,0xcb0(%esi)
+     4eb:	89 86 44 0c 00 00    	mov    %eax,0xc44(%esi)
+     4f1:	89 86 d8 0b 00 00    	mov    %eax,0xbd8(%esi)
+     4f7:	83 c6 10             	add    $0x10,%esi
+     4fa:	8b 06                	mov    (%esi),%eax
+     4fc:	03 46 04             	add    0x4(%esi),%eax
+     4ff:	89 86 44 0b 00 00    	mov    %eax,0xb44(%esi)
+     505:	89 86 68 0d 00 00    	mov    %eax,0xd68(%esi)
+     50b:	89 86 d4 0d 00 00    	mov    %eax,0xdd4(%esi)
+     511:	89 86 40 0e 00 00    	mov    %eax,0xe40(%esi)
+     517:	89 86 b0 0b 00 00    	mov    %eax,0xbb0(%esi)
+     51d:	89 86 1c 0c 00 00    	mov    %eax,0xc1c(%esi)
+     523:	89 86 88 0c 00 00    	mov    %eax,0xc88(%esi)
+     529:	89 86 f4 0c 00 00    	mov    %eax,0xcf4(%esi)
+     52f:	83 c6 08             	add    $0x8,%esi
+     532:	56                   	push   %esi
+     533:	e8 0a 00 00 00       	call   0x542
+     538:	89 46 3c             	mov    %eax,0x3c(%esi)
+     53b:	83 c6 18             	add    $0x18,%esi
+     53e:	56                   	push   %esi
+     53f:	e8 0a 00 00 00       	call   0x54e
+     544:	89 46 20             	mov    %eax,0x20(%esi)
+     547:	83 c6 18             	add    $0x18,%esi
+     54a:	56                   	push   %esi
+     54b:	e8 0d 00 00 00       	call   0x55d
+     550:	89 86 30 0e 00 00    	mov    %eax,0xe30(%esi)
+     556:	83 c6 18             	add    $0x18,%esi
+     559:	8b 06                	mov    (%esi),%eax
+     55b:	2b 46 04             	sub    0x4(%esi),%eax
+     55e:	89 46 60             	mov    %eax,0x60(%esi)
+     561:	83 c6 08             	add    $0x8,%esi
+     564:	56                   	push   %esi
+     565:	e8 1f 00 00 00       	call   0x589
+     56a:	89 46 68             	mov    %eax,0x68(%esi)
+     56d:	83 c6 0c             	add    $0xc,%esi
+     570:	56                   	push   %esi
+     571:	e8 1f 00 00 00       	call   0x595
+     576:	89 46 58             	mov    %eax,0x58(%esi)
+     579:	83 c6 0c             	add    $0xc,%esi
+     57c:	8b 06                	mov    (%esi),%eax
+     57e:	8b 4e 04             	mov    0x4(%esi),%ecx
+     581:	3b c1                	cmp    %ecx,%eax
+     583:	7c 02                	jl     0x587
+     585:	8b c1                	mov    %ecx,%eax
+     587:	89 46 10             	mov    %eax,0x10(%esi)
+     58a:	83 c6 08             	add    $0x8,%esi
+     58d:	56                   	push   %esi
+     58e:	e8 1f 00 00 00       	call   0x5b2
+     593:	89 46 14             	mov    %eax,0x14(%esi)
+     596:	83 c6 0c             	add    $0xc,%esi
+     599:	56                   	push   %esi
+     59a:	e8 1e 00 00 00       	call   0x5bd
+     59f:	89 46 14             	mov    %eax,0x14(%esi)
+     5a2:	83 c6 10             	add    $0x10,%esi
+     5a5:	56                   	push   %esi
+     5a6:	e8 11 00 00 00       	call   0x5bc
+     5ab:	89 46 14             	mov    %eax,0x14(%esi)
+     5ae:	83 c6 14             	add    $0x14,%esi
+     5b1:	8b 06                	mov    (%esi),%eax
+     5b3:	03 46 04             	add    0x4(%esi),%eax
+     5b6:	89 86 78 01 00 00    	mov    %eax,0x178(%esi)
+     5bc:	83 c6 08             	add    $0x8,%esi
+     5bf:	8b 06                	mov    (%esi),%eax
+     5c1:	0f af 46 04          	imul   0x4(%esi),%eax
+     5c5:	89 46 08             	mov    %eax,0x8(%esi)
+     5c8:	83 c6 08             	add    $0x8,%esi
+     5cb:	56                   	push   %esi
+     5cc:	e8 19 00 00 00       	call   0x5ea
+     5d1:	89 46 10             	mov    %eax,0x10(%esi)
+     5d4:	83 c6 08             	add    $0x8,%esi
+     5d7:	8b 06                	mov    (%esi),%eax
+     5d9:	0f af 46 04          	imul   0x4(%esi),%eax
+     5dd:	89 86 44 01 00 00    	mov    %eax,0x144(%esi)
+     5e3:	83 c6 08             	add    $0x8,%esi
+     5e6:	8b 06                	mov    (%esi),%eax
+     5e8:	8b 4e 04             	mov    0x4(%esi),%ecx
+     5eb:	3b c1                	cmp    %ecx,%eax
+     5ed:	7f 02                	jg     0x5f1
+     5ef:	8b c1                	mov    %ecx,%eax
+     5f1:	89 86 5c 01 00 00    	mov    %eax,0x15c(%esi)
+     5f7:	83 c6 08             	add    $0x8,%esi
+     5fa:	56                   	push   %esi
+     5fb:	e8 1f 00 00 00       	call   0x61f
+     600:	89 46 4c             	mov    %eax,0x4c(%esi)
+     603:	83 c6 0c             	add    $0xc,%esi
+     606:	8b 06                	mov    (%esi),%eax
+     608:	8b 4e 04             	mov    0x4(%esi),%ecx
+     60b:	3b c1                	cmp    %ecx,%eax
+     60d:	7c 02                	jl     0x611
+     60f:	8b c1                	mov    %ecx,%eax
+     611:	89 46 10             	mov    %eax,0x10(%esi)
+     614:	83 c6 08             	add    $0x8,%esi
+     617:	56                   	push   %esi
+     618:	e8 1f 00 00 00       	call   0x63c
+     61d:	89 46 14             	mov    %eax,0x14(%esi)
+     620:	83 c6 0c             	add    $0xc,%esi
+     623:	56                   	push   %esi
+     624:	e8 1e 00 00 00       	call   0x647
+     629:	89 46 14             	mov    %eax,0x14(%esi)
+     62c:	83 c6 10             	add    $0x10,%esi
+     62f:	56                   	push   %esi
+     630:	e8 11 00 00 00       	call   0x646
+     635:	89 46 14             	mov    %eax,0x14(%esi)
+     638:	83 c6 14             	add    $0x14,%esi
+     63b:	8b 06                	mov    (%esi),%eax
+     63d:	03 46 04             	add    0x4(%esi),%eax
+     640:	89 86 04 02 00 00    	mov    %eax,0x204(%esi)
+     646:	83 c6 08             	add    $0x8,%esi
+     649:	8b 06                	mov    (%esi),%eax
+     64b:	0f af 46 04          	imul   0x4(%esi),%eax
+     64f:	89 86 e0 01 00 00    	mov    %eax,0x1e0(%esi)
+     655:	83 c6 08             	add    $0x8,%esi
+     658:	56                   	push   %esi
+     659:	e8 1f 00 00 00       	call   0x67d
+     65e:	89 46 4c             	mov    %eax,0x4c(%esi)
+     661:	83 c6 0c             	add    $0xc,%esi
+     664:	8b 06                	mov    (%esi),%eax
+     666:	8b 4e 04             	mov    0x4(%esi),%ecx
+     669:	3b c1                	cmp    %ecx,%eax
+     66b:	7c 02                	jl     0x66f
+     66d:	8b c1                	mov    %ecx,%eax
+     66f:	89 46 10             	mov    %eax,0x10(%esi)
+     672:	83 c6 08             	add    $0x8,%esi
+     675:	56                   	push   %esi
+     676:	e8 1f 00 00 00       	call   0x69a
+     67b:	89 46 14             	mov    %eax,0x14(%esi)
+     67e:	83 c6 0c             	add    $0xc,%esi
+     681:	56                   	push   %esi
+     682:	e8 1e 00 00 00       	call   0x6a5
+     687:	89 46 14             	mov    %eax,0x14(%esi)
+     68a:	83 c6 10             	add    $0x10,%esi
+     68d:	56                   	push   %esi
+     68e:	e8 11 00 00 00       	call   0x6a4
+     693:	89 46 14             	mov    %eax,0x14(%esi)
+     696:	83 c6 14             	add    $0x14,%esi
+     699:	8b 06                	mov    (%esi),%eax
+     69b:	03 46 04             	add    0x4(%esi),%eax
+     69e:	89 86 fc 01 00 00    	mov    %eax,0x1fc(%esi)
+     6a4:	83 c6 08             	add    $0x8,%esi
+     6a7:	8b 06                	mov    (%esi),%eax
+     6a9:	0f af 46 04          	imul   0x4(%esi),%eax
+     6ad:	89 86 5c 01 00 00    	mov    %eax,0x15c(%esi)
+     6b3:	83 c6 08             	add    $0x8,%esi
+     6b6:	8b 06                	mov    (%esi),%eax
+     6b8:	2b 46 04             	sub    0x4(%esi),%eax
+     6bb:	89 46 60             	mov    %eax,0x60(%esi)
+     6be:	83 c6 08             	add    $0x8,%esi
+     6c1:	56                   	push   %esi
+     6c2:	e8 1f 00 00 00       	call   0x6e6
+     6c7:	89 46 4c             	mov    %eax,0x4c(%esi)
+     6ca:	83 c6 0c             	add    $0xc,%esi
+     6cd:	8b 06                	mov    (%esi),%eax
+     6cf:	8b 4e 04             	mov    0x4(%esi),%ecx
+     6d2:	3b c1                	cmp    %ecx,%eax
+     6d4:	7c 02                	jl     0x6d8
+     6d6:	8b c1                	mov    %ecx,%eax
+     6d8:	89 46 10             	mov    %eax,0x10(%esi)
+     6db:	83 c6 08             	add    $0x8,%esi
+     6de:	56                   	push   %esi
+     6df:	e8 1f 00 00 00       	call   0x703
+     6e4:	89 46 14             	mov    %eax,0x14(%esi)
+     6e7:	83 c6 0c             	add    $0xc,%esi
+     6ea:	56                   	push   %esi
+     6eb:	e8 1e 00 00 00       	call   0x70e
+     6f0:	89 46 14             	mov    %eax,0x14(%esi)
+     6f3:	83 c6 10             	add    $0x10,%esi
+     6f6:	56                   	push   %esi
+     6f7:	e8 11 00 00 00       	call   0x70d
+     6fc:	89 46 14             	mov    %eax,0x14(%esi)
+     6ff:	83 c6 14             	add    $0x14,%esi
+     702:	8b 06                	mov    (%esi),%eax
+     704:	03 46 04             	add    0x4(%esi),%eax
+     707:	89 86 e4 00 00 00    	mov    %eax,0xe4(%esi)
+     70d:	83 c6 08             	add    $0x8,%esi
+     710:	8b 06                	mov    (%esi),%eax
+     712:	0f af 46 04          	imul   0x4(%esi),%eax
+     716:	89 46 08             	mov    %eax,0x8(%esi)
+     719:	83 c6 08             	add    $0x8,%esi
+     71c:	56                   	push   %esi
+     71d:	e8 19 00 00 00       	call   0x73b
+     722:	89 46 0c             	mov    %eax,0xc(%esi)
+     725:	83 c6 08             	add    $0x8,%esi
+     728:	8b 06                	mov    (%esi),%eax
+     72a:	2b 46 04             	sub    0x4(%esi),%eax
+     72d:	89 46 08             	mov    %eax,0x8(%esi)
+     730:	83 c6 08             	add    $0x8,%esi
+     733:	8b 06                	mov    (%esi),%eax
+     735:	8b 4e 04             	mov    0x4(%esi),%ecx
+     738:	3b c1                	cmp    %ecx,%eax
+     73a:	7f 02                	jg     0x73e
+     73c:	8b c1                	mov    %ecx,%eax
+     73e:	89 86 cc 00 00 00    	mov    %eax,0xcc(%esi)
+     744:	83 c6 08             	add    $0x8,%esi
+     747:	56                   	push   %esi
+     748:	e8 1e 00 00 00       	call   0x76b
+     74d:	89 46 10             	mov    %eax,0x10(%esi)
+     750:	83 c6 10             	add    $0x10,%esi
+     753:	8b 06                	mov    (%esi),%eax
+     755:	2b 46 04             	sub    0x4(%esi),%eax
+     758:	89 46 0c             	mov    %eax,0xc(%esi)
+     75b:	83 c6 08             	add    $0x8,%esi
+     75e:	56                   	push   %esi
+     75f:	e8 19 00 00 00       	call   0x77d
+     764:	89 46 0c             	mov    %eax,0xc(%esi)
+     767:	83 c6 08             	add    $0x8,%esi
+     76a:	8b 06                	mov    (%esi),%eax
+     76c:	2b 46 04             	sub    0x4(%esi),%eax
+     76f:	89 46 08             	mov    %eax,0x8(%esi)
+     772:	83 c6 08             	add    $0x8,%esi
+     775:	8b 06                	mov    (%esi),%eax
+     777:	8b 4e 04             	mov    0x4(%esi),%ecx
+     77a:	3b c1                	cmp    %ecx,%eax
+     77c:	7f 02                	jg     0x780
+     77e:	8b c1                	mov    %ecx,%eax
+     780:	89 46 14             	mov    %eax,0x14(%esi)
+     783:	83 c6 08             	add    $0x8,%esi
+     786:	56                   	push   %esi
+     787:	e8 11 00 00 00       	call   0x79d
+     78c:	89 86 80 04 00 00    	mov    %eax,0x480(%esi)
+     792:	83 c6 10             	add    $0x10,%esi
+     795:	56                   	push   %esi
+     796:	e8 1e 00 00 00       	call   0x7b9
+     79b:	89 46 14             	mov    %eax,0x14(%esi)
+     79e:	89 46 20             	mov    %eax,0x20(%esi)
+     7a1:	83 c6 10             	add    $0x10,%esi
+     7a4:	83 c4 7c             	add    $0x7c,%esp
+     7a7:	8b 06                	mov    (%esi),%eax
+     7a9:	2b 46 04             	sub    0x4(%esi),%eax
+     7ac:	89 46 14             	mov    %eax,0x14(%esi)
+     7af:	83 c6 08             	add    $0x8,%esi
+     7b2:	56                   	push   %esi
+     7b3:	e8 1f 00 00 00       	call   0x7d7
+     7b8:	89 46 18             	mov    %eax,0x18(%esi)
+     7bb:	83 c6 0c             	add    $0xc,%esi
+     7be:	8b 06                	mov    (%esi),%eax
+     7c0:	0f af 46 04          	imul   0x4(%esi),%eax
+     7c4:	89 46 08             	mov    %eax,0x8(%esi)
+     7c7:	83 c6 08             	add    $0x8,%esi
+     7ca:	56                   	push   %esi
+     7cb:	e8 19 00 00 00       	call   0x7e9
+     7d0:	89 46 08             	mov    %eax,0x8(%esi)
+     7d3:	83 c6 08             	add    $0x8,%esi
+     7d6:	8b 06                	mov    (%esi),%eax
+     7d8:	8b 4e 04             	mov    0x4(%esi),%ecx
+     7db:	3b c1                	cmp    %ecx,%eax
+     7dd:	7f 02                	jg     0x7e1
+     7df:	8b c1                	mov    %ecx,%eax
+     7e1:	89 86 bc 00 00 00    	mov    %eax,0xbc(%esi)
+     7e7:	83 c6 08             	add    $0x8,%esi
+     7ea:	56                   	push   %esi
+     7eb:	e8 1e 00 00 00       	call   0x80e
+     7f0:	89 46 14             	mov    %eax,0x14(%esi)
+     7f3:	89 46 20             	mov    %eax,0x20(%esi)
+     7f6:	83 c6 10             	add    $0x10,%esi
+     7f9:	8b 06                	mov    (%esi),%eax
+     7fb:	2b 46 04             	sub    0x4(%esi),%eax
+     7fe:	89 46 14             	mov    %eax,0x14(%esi)
+     801:	83 c6 08             	add    $0x8,%esi
+     804:	56                   	push   %esi
+     805:	e8 1f 00 00 00       	call   0x829
+     80a:	89 46 18             	mov    %eax,0x18(%esi)
+     80d:	83 c6 0c             	add    $0xc,%esi
+     810:	8b 06                	mov    (%esi),%eax
+     812:	0f af 46 04          	imul   0x4(%esi),%eax
+     816:	89 46 08             	mov    %eax,0x8(%esi)
+     819:	83 c6 08             	add    $0x8,%esi
+     81c:	56                   	push   %esi
+     81d:	e8 19 00 00 00       	call   0x83b
+     822:	89 46 08             	mov    %eax,0x8(%esi)
+     825:	83 c6 08             	add    $0x8,%esi
+     828:	8b 06                	mov    (%esi),%eax
+     82a:	8b 4e 04             	mov    0x4(%esi),%ecx
+     82d:	3b c1                	cmp    %ecx,%eax
+     82f:	7f 02                	jg     0x833
+     831:	8b c1                	mov    %ecx,%eax
+     833:	89 46 10             	mov    %eax,0x10(%esi)
+     836:	83 c6 08             	add    $0x8,%esi
+     839:	56                   	push   %esi
+     83a:	e8 11 00 00 00       	call   0x850
+     83f:	89 86 b4 05 00 00    	mov    %eax,0x5b4(%esi)
+     845:	83 c6 10             	add    $0x10,%esi
+     848:	56                   	push   %esi
+     849:	e8 1e 00 00 00       	call   0x86c
+     84e:	89 46 10             	mov    %eax,0x10(%esi)
+     851:	83 c6 10             	add    $0x10,%esi
+     854:	8b 06                	mov    (%esi),%eax
+     856:	2b 46 04             	sub    0x4(%esi),%eax
+     859:	89 46 0c             	mov    %eax,0xc(%esi)
+     85c:	83 c6 08             	add    $0x8,%esi
+     85f:	56                   	push   %esi
+     860:	e8 19 00 00 00       	call   0x87e
+     865:	89 46 0c             	mov    %eax,0xc(%esi)
+     868:	83 c6 08             	add    $0x8,%esi
+     86b:	8b 06                	mov    (%esi),%eax
+     86d:	2b 46 04             	sub    0x4(%esi),%eax
+     870:	89 46 08             	mov    %eax,0x8(%esi)
+     873:	83 c6 08             	add    $0x8,%esi
+     876:	8b 06                	mov    (%esi),%eax
+     878:	8b 4e 04             	mov    0x4(%esi),%ecx
+     87b:	3b c1                	cmp    %ecx,%eax
+     87d:	7f 02                	jg     0x881
+     87f:	8b c1                	mov    %ecx,%eax
+     881:	89 86 90 00 00 00    	mov    %eax,0x90(%esi)
+     887:	83 c6 08             	add    $0x8,%esi
+     88a:	56                   	push   %esi
+     88b:	e8 1e 00 00 00       	call   0x8ae
+     890:	89 46 10             	mov    %eax,0x10(%esi)
+     893:	83 c6 10             	add    $0x10,%esi
+     896:	8b 06                	mov    (%esi),%eax
+     898:	2b 46 04             	sub    0x4(%esi),%eax
+     89b:	89 46 0c             	mov    %eax,0xc(%esi)
+     89e:	83 c6 08             	add    $0x8,%esi
+     8a1:	56                   	push   %esi
+     8a2:	e8 19 00 00 00       	call   0x8c0
+     8a7:	89 46 0c             	mov    %eax,0xc(%esi)
+     8aa:	83 c6 08             	add    $0x8,%esi
+     8ad:	8b 06                	mov    (%esi),%eax
+     8af:	2b 46 04             	sub    0x4(%esi),%eax
+     8b2:	89 46 08             	mov    %eax,0x8(%esi)
+     8b5:	83 c6 08             	add    $0x8,%esi
+     8b8:	8b 06                	mov    (%esi),%eax
+     8ba:	8b 4e 04             	mov    0x4(%esi),%ecx
+     8bd:	3b c1                	cmp    %ecx,%eax
+     8bf:	7f 02                	jg     0x8c3
+     8c1:	8b c1                	mov    %ecx,%eax
+     8c3:	89 46 14             	mov    %eax,0x14(%esi)
+     8c6:	83 c6 08             	add    $0x8,%esi
+     8c9:	56                   	push   %esi
+     8ca:	e8 11 00 00 00       	call   0x8e0
+     8cf:	89 86 1c 04 00 00    	mov    %eax,0x41c(%esi)
+     8d5:	83 c6 10             	add    $0x10,%esi
+     8d8:	56                   	push   %esi
+     8d9:	e8 1e 00 00 00       	call   0x8fc
+     8de:	89 46 14             	mov    %eax,0x14(%esi)
+     8e1:	89 46 20             	mov    %eax,0x20(%esi)
+     8e4:	83 c6 10             	add    $0x10,%esi
+     8e7:	8b 06                	mov    (%esi),%eax
+     8e9:	2b 46 04             	sub    0x4(%esi),%eax
+     8ec:	89 46 14             	mov    %eax,0x14(%esi)
+     8ef:	83 c6 08             	add    $0x8,%esi
+     8f2:	56                   	push   %esi
+     8f3:	e8 1f 00 00 00       	call   0x917
+     8f8:	89 46 18             	mov    %eax,0x18(%esi)
+     8fb:	83 c6 0c             	add    $0xc,%esi
+     8fe:	8b 06                	mov    (%esi),%eax
+     900:	0f af 46 04          	imul   0x4(%esi),%eax
+     904:	89 46 08             	mov    %eax,0x8(%esi)
+     907:	83 c6 08             	add    $0x8,%esi
+     90a:	56                   	push   %esi
+     90b:	e8 19 00 00 00       	call   0x929
+     910:	89 46 08             	mov    %eax,0x8(%esi)
+     913:	83 c6 08             	add    $0x8,%esi
+     916:	8b 06                	mov    (%esi),%eax
+     918:	8b 4e 04             	mov    0x4(%esi),%ecx
+     91b:	3b c1                	cmp    %ecx,%eax
+     91d:	7f 02                	jg     0x921
+     91f:	8b c1                	mov    %ecx,%eax
+     921:	89 46 10             	mov    %eax,0x10(%esi)
+     924:	83 c6 08             	add    $0x8,%esi
+     927:	56                   	push   %esi
+     928:	e8 11 00 00 00       	call   0x93e
+     92d:	89 86 64 04 00 00    	mov    %eax,0x464(%esi)
+     933:	83 c6 10             	add    $0x10,%esi
+     936:	8b 06                	mov    (%esi),%eax
+     938:	2b 46 04             	sub    0x4(%esi),%eax
+     93b:	89 46 60             	mov    %eax,0x60(%esi)
+     93e:	83 c6 08             	add    $0x8,%esi
+     941:	56                   	push   %esi
+     942:	e8 1f 00 00 00       	call   0x966
+     947:	89 46 68             	mov    %eax,0x68(%esi)
+     94a:	83 c6 0c             	add    $0xc,%esi
+     94d:	56                   	push   %esi
+     94e:	e8 1f 00 00 00       	call   0x972
+     953:	89 46 58             	mov    %eax,0x58(%esi)
+     956:	83 c6 0c             	add    $0xc,%esi
+     959:	8b 06                	mov    (%esi),%eax
+     95b:	8b 4e 04             	mov    0x4(%esi),%ecx
+     95e:	3b c1                	cmp    %ecx,%eax
+     960:	7c 02                	jl     0x964
+     962:	8b c1                	mov    %ecx,%eax
+     964:	89 46 10             	mov    %eax,0x10(%esi)
+     967:	83 c6 08             	add    $0x8,%esi
+     96a:	56                   	push   %esi
+     96b:	e8 1f 00 00 00       	call   0x98f
+     970:	89 46 14             	mov    %eax,0x14(%esi)
+     973:	83 c6 0c             	add    $0xc,%esi
+     976:	56                   	push   %esi
+     977:	e8 1e 00 00 00       	call   0x99a
+     97c:	89 46 14             	mov    %eax,0x14(%esi)
+     97f:	83 c6 10             	add    $0x10,%esi
+     982:	56                   	push   %esi
+     983:	e8 11 00 00 00       	call   0x999
+     988:	89 46 14             	mov    %eax,0x14(%esi)
+     98b:	83 c6 14             	add    $0x14,%esi
+     98e:	8b 06                	mov    (%esi),%eax
+     990:	03 46 04             	add    0x4(%esi),%eax
+     993:	89 86 78 01 00 00    	mov    %eax,0x178(%esi)
+     999:	83 c6 08             	add    $0x8,%esi
+     99c:	8b 06                	mov    (%esi),%eax
+     99e:	0f af 46 04          	imul   0x4(%esi),%eax
+     9a2:	89 46 08             	mov    %eax,0x8(%esi)
+     9a5:	83 c6 08             	add    $0x8,%esi
+     9a8:	56                   	push   %esi
+     9a9:	e8 19 00 00 00       	call   0x9c7
+     9ae:	89 46 10             	mov    %eax,0x10(%esi)
+     9b1:	83 c6 08             	add    $0x8,%esi
+     9b4:	8b 06                	mov    (%esi),%eax
+     9b6:	0f af 46 04          	imul   0x4(%esi),%eax
+     9ba:	89 86 44 01 00 00    	mov    %eax,0x144(%esi)
+     9c0:	83 c6 08             	add    $0x8,%esi
+     9c3:	8b 06                	mov    (%esi),%eax
+     9c5:	8b 4e 04             	mov    0x4(%esi),%ecx
+     9c8:	3b c1                	cmp    %ecx,%eax
+     9ca:	7f 02                	jg     0x9ce
+     9cc:	8b c1                	mov    %ecx,%eax
+     9ce:	89 86 5c 01 00 00    	mov    %eax,0x15c(%esi)
+     9d4:	83 c6 08             	add    $0x8,%esi
+     9d7:	56                   	push   %esi
+     9d8:	e8 1f 00 00 00       	call   0x9fc
+     9dd:	89 46 4c             	mov    %eax,0x4c(%esi)
+     9e0:	83 c6 0c             	add    $0xc,%esi
+     9e3:	8b 06                	mov    (%esi),%eax
+     9e5:	8b 4e 04             	mov    0x4(%esi),%ecx
+     9e8:	3b c1                	cmp    %ecx,%eax
+     9ea:	7c 02                	jl     0x9ee
+     9ec:	8b c1                	mov    %ecx,%eax
+     9ee:	89 46 10             	mov    %eax,0x10(%esi)
+     9f1:	83 c6 08             	add    $0x8,%esi
+     9f4:	56                   	push   %esi
+     9f5:	e8 1f 00 00 00       	call   0xa19
+     9fa:	89 46 14             	mov    %eax,0x14(%esi)
+     9fd:	83 c6 0c             	add    $0xc,%esi
+     a00:	56                   	push   %esi
+     a01:	e8 1e 00 00 00       	call   0xa24
+     a06:	89 46 14             	mov    %eax,0x14(%esi)
+     a09:	83 c6 10             	add    $0x10,%esi
+     a0c:	56                   	push   %esi
+     a0d:	e8 11 00 00 00       	call   0xa23
+     a12:	89 46 14             	mov    %eax,0x14(%esi)
+     a15:	83 c6 14             	add    $0x14,%esi
+     a18:	8b 06                	mov    (%esi),%eax
+     a1a:	03 46 04             	add    0x4(%esi),%eax
+     a1d:	89 86 04 02 00 00    	mov    %eax,0x204(%esi)
+     a23:	83 c6 08             	add    $0x8,%esi
+     a26:	8b 06                	mov    (%esi),%eax
+     a28:	0f af 46 04          	imul   0x4(%esi),%eax
+     a2c:	89 86 e0 01 00 00    	mov    %eax,0x1e0(%esi)
+     a32:	83 c6 08             	add    $0x8,%esi
+     a35:	56                   	push   %esi
+     a36:	e8 1f 00 00 00       	call   0xa5a
+     a3b:	89 46 4c             	mov    %eax,0x4c(%esi)
+     a3e:	83 c6 0c             	add    $0xc,%esi
+     a41:	8b 06                	mov    (%esi),%eax
+     a43:	8b 4e 04             	mov    0x4(%esi),%ecx
+     a46:	3b c1                	cmp    %ecx,%eax
+     a48:	7c 02                	jl     0xa4c
+     a4a:	8b c1                	mov    %ecx,%eax
+     a4c:	89 46 10             	mov    %eax,0x10(%esi)
+     a4f:	83 c6 08             	add    $0x8,%esi
+     a52:	56                   	push   %esi
+     a53:	e8 1f 00 00 00       	call   0xa77
+     a58:	89 46 14             	mov    %eax,0x14(%esi)
+     a5b:	83 c6 0c             	add    $0xc,%esi
+     a5e:	56                   	push   %esi
+     a5f:	e8 1e 00 00 00       	call   0xa82
+     a64:	89 46 14             	mov    %eax,0x14(%esi)
+     a67:	83 c6 10             	add    $0x10,%esi
+     a6a:	56                   	push   %esi
+     a6b:	e8 11 00 00 00       	call   0xa81
+     a70:	89 46 14             	mov    %eax,0x14(%esi)
+     a73:	83 c6 14             	add    $0x14,%esi
+     a76:	8b 06                	mov    (%esi),%eax
+     a78:	03 46 04             	add    0x4(%esi),%eax
+     a7b:	89 86 fc 01 00 00    	mov    %eax,0x1fc(%esi)
+     a81:	83 c6 08             	add    $0x8,%esi
+     a84:	8b 06                	mov    (%esi),%eax
+     a86:	0f af 46 04          	imul   0x4(%esi),%eax
+     a8a:	89 86 5c 01 00 00    	mov    %eax,0x15c(%esi)
+     a90:	83 c6 08             	add    $0x8,%esi
+     a93:	8b 06                	mov    (%esi),%eax
+     a95:	2b 46 04             	sub    0x4(%esi),%eax
+     a98:	89 46 60             	mov    %eax,0x60(%esi)
+     a9b:	83 c6 08             	add    $0x8,%esi
+     a9e:	56                   	push   %esi
+     a9f:	e8 1f 00 00 00       	call   0xac3
+     aa4:	89 46 4c             	mov    %eax,0x4c(%esi)
+     aa7:	83 c6 0c             	add    $0xc,%esi
+     aaa:	8b 06                	mov    (%esi),%eax
+     aac:	8b 4e 04             	mov    0x4(%esi),%ecx
+     aaf:	3b c1                	cmp    %ecx,%eax
+     ab1:	7c 02                	jl     0xab5
+     ab3:	8b c1                	mov    %ecx,%eax
+     ab5:	89 46 10             	mov    %eax,0x10(%esi)
+     ab8:	83 c6 08             	add    $0x8,%esi
+     abb:	56                   	push   %esi
+     abc:	e8 1f 00 00 00       	call   0xae0
+     ac1:	89 46 14             	mov    %eax,0x14(%esi)
+     ac4:	83 c6 0c             	add    $0xc,%esi
+     ac7:	83 c4 7c             	add    $0x7c,%esp
+     aca:	56                   	push   %esi
+     acb:	e8 1e 00 00 00       	call   0xaee
+     ad0:	89 46 14             	mov    %eax,0x14(%esi)
+     ad3:	83 c6 10             	add    $0x10,%esi
+     ad6:	56                   	push   %esi
+     ad7:	e8 11 00 00 00       	call   0xaed
+     adc:	89 46 14             	mov    %eax,0x14(%esi)
+     adf:	83 c6 14             	add    $0x14,%esi
+     ae2:	8b 06                	mov    (%esi),%eax
+     ae4:	03 46 04             	add    0x4(%esi),%eax
+     ae7:	89 86 e4 00 00 00    	mov    %eax,0xe4(%esi)
+     aed:	83 c6 08             	add    $0x8,%esi
+     af0:	8b 06                	mov    (%esi),%eax
+     af2:	0f af 46 04          	imul   0x4(%esi),%eax
+     af6:	89 46 08             	mov    %eax,0x8(%esi)
+     af9:	83 c6 08             	add    $0x8,%esi
+     afc:	56                   	push   %esi
+     afd:	e8 19 00 00 00       	call   0xb1b
+     b02:	89 46 0c             	mov    %eax,0xc(%esi)
+     b05:	83 c6 08             	add    $0x8,%esi
+     b08:	8b 06                	mov    (%esi),%eax
+     b0a:	2b 46 04             	sub    0x4(%esi),%eax
+     b0d:	89 46 08             	mov    %eax,0x8(%esi)
+     b10:	83 c6 08             	add    $0x8,%esi
+     b13:	8b 06                	mov    (%esi),%eax
+     b15:	8b 4e 04             	mov    0x4(%esi),%ecx
+     b18:	3b c1                	cmp    %ecx,%eax
+     b1a:	7f 02                	jg     0xb1e
+     b1c:	8b c1                	mov    %ecx,%eax
+     b1e:	89 86 cc 00 00 00    	mov    %eax,0xcc(%esi)
+     b24:	83 c6 08             	add    $0x8,%esi
+     b27:	56                   	push   %esi
+     b28:	e8 1e 00 00 00       	call   0xb4b
+     b2d:	89 46 10             	mov    %eax,0x10(%esi)
+     b30:	83 c6 10             	add    $0x10,%esi
+     b33:	8b 06                	mov    (%esi),%eax
+     b35:	2b 46 04             	sub    0x4(%esi),%eax
+     b38:	89 46 0c             	mov    %eax,0xc(%esi)
+     b3b:	83 c6 08             	add    $0x8,%esi
+     b3e:	56                   	push   %esi
+     b3f:	e8 19 00 00 00       	call   0xb5d
+     b44:	89 46 0c             	mov    %eax,0xc(%esi)
+     b47:	83 c6 08             	add    $0x8,%esi
+     b4a:	8b 06                	mov    (%esi),%eax
+     b4c:	2b 46 04             	sub    0x4(%esi),%eax
+     b4f:	89 46 08             	mov    %eax,0x8(%esi)
+     b52:	83 c6 08             	add    $0x8,%esi
+     b55:	8b 06                	mov    (%esi),%eax
+     b57:	8b 4e 04             	mov    0x4(%esi),%ecx
+     b5a:	3b c1                	cmp    %ecx,%eax
+     b5c:	7f 02                	jg     0xb60
+     b5e:	8b c1                	mov    %ecx,%eax
+     b60:	89 46 14             	mov    %eax,0x14(%esi)
+     b63:	83 c6 08             	add    $0x8,%esi
+     b66:	56                   	push   %esi
+     b67:	e8 11 00 00 00       	call   0xb7d
+     b6c:	89 86 b0 03 00 00    	mov    %eax,0x3b0(%esi)
+     b72:	83 c6 10             	add    $0x10,%esi
+     b75:	56                   	push   %esi
+     b76:	e8 1e 00 00 00       	call   0xb99
+     b7b:	89 46 14             	mov    %eax,0x14(%esi)
+     b7e:	89 46 20             	mov    %eax,0x20(%esi)
+     b81:	83 c6 10             	add    $0x10,%esi
+     b84:	8b 06                	mov    (%esi),%eax
+     b86:	2b 46 04             	sub    0x4(%esi),%eax
+     b89:	89 46 14             	mov    %eax,0x14(%esi)
+     b8c:	83 c6 08             	add    $0x8,%esi
+     b8f:	56                   	push   %esi
+     b90:	e8 1f 00 00 00       	call   0xbb4
+     b95:	89 46 18             	mov    %eax,0x18(%esi)
+     b98:	83 c6 0c             	add    $0xc,%esi
+     b9b:	8b 06                	mov    (%esi),%eax
+     b9d:	0f af 46 04          	imul   0x4(%esi),%eax
+     ba1:	89 46 08             	mov    %eax,0x8(%esi)
+     ba4:	83 c6 08             	add    $0x8,%esi
+     ba7:	56                   	push   %esi
+     ba8:	e8 19 00 00 00       	call   0xbc6
+     bad:	89 46 08             	mov    %eax,0x8(%esi)
+     bb0:	83 c6 08             	add    $0x8,%esi
+     bb3:	8b 06                	mov    (%esi),%eax
+     bb5:	8b 4e 04             	mov    0x4(%esi),%ecx
+     bb8:	3b c1                	cmp    %ecx,%eax
+     bba:	7f 02                	jg     0xbbe
+     bbc:	8b c1                	mov    %ecx,%eax
+     bbe:	89 86 bc 00 00 00    	mov    %eax,0xbc(%esi)
+     bc4:	83 c6 08             	add    $0x8,%esi
+     bc7:	56                   	push   %esi
+     bc8:	e8 1e 00 00 00       	call   0xbeb
+     bcd:	89 46 14             	mov    %eax,0x14(%esi)
+     bd0:	89 46 20             	mov    %eax,0x20(%esi)
+     bd3:	83 c6 10             	add    $0x10,%esi
+     bd6:	8b 06                	mov    (%esi),%eax
+     bd8:	2b 46 04             	sub    0x4(%esi),%eax
+     bdb:	89 46 14             	mov    %eax,0x14(%esi)
+     bde:	83 c6 08             	add    $0x8,%esi
+     be1:	56                   	push   %esi
+     be2:	e8 1f 00 00 00       	call   0xc06
+     be7:	89 46 18             	mov    %eax,0x18(%esi)
+     bea:	83 c6 0c             	add    $0xc,%esi
+     bed:	8b 06                	mov    (%esi),%eax
+     bef:	0f af 46 04          	imul   0x4(%esi),%eax
+     bf3:	89 46 08             	mov    %eax,0x8(%esi)
+     bf6:	83 c6 08             	add    $0x8,%esi
+     bf9:	56                   	push   %esi
+     bfa:	e8 19 00 00 00       	call   0xc18
+     bff:	89 46 08             	mov    %eax,0x8(%esi)
+     c02:	83 c6 08             	add    $0x8,%esi
+     c05:	8b 06                	mov    (%esi),%eax
+     c07:	8b 4e 04             	mov    0x4(%esi),%ecx
+     c0a:	3b c1                	cmp    %ecx,%eax
+     c0c:	7f 02                	jg     0xc10
+     c0e:	8b c1                	mov    %ecx,%eax
+     c10:	89 46 10             	mov    %eax,0x10(%esi)
+     c13:	83 c6 08             	add    $0x8,%esi
+     c16:	56                   	push   %esi
+     c17:	e8 11 00 00 00       	call   0xc2d
+     c1c:	89 86 e4 04 00 00    	mov    %eax,0x4e4(%esi)
+     c22:	83 c6 10             	add    $0x10,%esi
+     c25:	56                   	push   %esi
+     c26:	e8 1e 00 00 00       	call   0xc49
+     c2b:	89 46 10             	mov    %eax,0x10(%esi)
+     c2e:	83 c6 10             	add    $0x10,%esi
+     c31:	8b 06                	mov    (%esi),%eax
+     c33:	2b 46 04             	sub    0x4(%esi),%eax
+     c36:	89 46 0c             	mov    %eax,0xc(%esi)
+     c39:	83 c6 08             	add    $0x8,%esi
+     c3c:	56                   	push   %esi
+     c3d:	e8 19 00 00 00       	call   0xc5b
+     c42:	89 46 0c             	mov    %eax,0xc(%esi)
+     c45:	83 c6 08             	add    $0x8,%esi
+     c48:	8b 06                	mov    (%esi),%eax
+     c4a:	2b 46 04             	sub    0x4(%esi),%eax
+     c4d:	89 46 08             	mov    %eax,0x8(%esi)
+     c50:	83 c6 08             	add    $0x8,%esi
+     c53:	8b 06                	mov    (%esi),%eax
+     c55:	8b 4e 04             	mov    0x4(%esi),%ecx
+     c58:	3b c1                	cmp    %ecx,%eax
+     c5a:	7f 02                	jg     0xc5e
+     c5c:	8b c1                	mov    %ecx,%eax
+     c5e:	89 86 90 00 00 00    	mov    %eax,0x90(%esi)
+     c64:	83 c6 08             	add    $0x8,%esi
+     c67:	56                   	push   %esi
+     c68:	e8 1e 00 00 00       	call   0xc8b
+     c6d:	89 46 10             	mov    %eax,0x10(%esi)
+     c70:	83 c6 10             	add    $0x10,%esi
+     c73:	8b 06                	mov    (%esi),%eax
+     c75:	2b 46 04             	sub    0x4(%esi),%eax
+     c78:	89 46 0c             	mov    %eax,0xc(%esi)
+     c7b:	83 c6 08             	add    $0x8,%esi
+     c7e:	56                   	push   %esi
+     c7f:	e8 19 00 00 00       	call   0xc9d
+     c84:	89 46 0c             	mov    %eax,0xc(%esi)
+     c87:	83 c6 08             	add    $0x8,%esi
+     c8a:	8b 06                	mov    (%esi),%eax
+     c8c:	2b 46 04             	sub    0x4(%esi),%eax
+     c8f:	89 46 08             	mov    %eax,0x8(%esi)
+     c92:	83 c6 08             	add    $0x8,%esi
+     c95:	8b 06                	mov    (%esi),%eax
+     c97:	8b 4e 04             	mov    0x4(%esi),%ecx
+     c9a:	3b c1                	cmp    %ecx,%eax
+     c9c:	7f 02                	jg     0xca0
+     c9e:	8b c1                	mov    %ecx,%eax
+     ca0:	89 46 14             	mov    %eax,0x14(%esi)
+     ca3:	83 c6 08             	add    $0x8,%esi
+     ca6:	56                   	push   %esi
+     ca7:	e8 11 00 00 00       	call   0xcbd
+     cac:	89 86 4c 03 00 00    	mov    %eax,0x34c(%esi)
+     cb2:	83 c6 10             	add    $0x10,%esi
+     cb5:	56                   	push   %esi
+     cb6:	e8 1e 00 00 00       	call   0xcd9
+     cbb:	89 46 14             	mov    %eax,0x14(%esi)
+     cbe:	89 46 20             	mov    %eax,0x20(%esi)
+     cc1:	83 c6 10             	add    $0x10,%esi
+     cc4:	8b 06                	mov    (%esi),%eax
+     cc6:	2b 46 04             	sub    0x4(%esi),%eax
+     cc9:	89 46 14             	mov    %eax,0x14(%esi)
+     ccc:	83 c6 08             	add    $0x8,%esi
+     ccf:	56                   	push   %esi
+     cd0:	e8 1f 00 00 00       	call   0xcf4
+     cd5:	89 46 18             	mov    %eax,0x18(%esi)
+     cd8:	83 c6 0c             	add    $0xc,%esi
+     cdb:	8b 06                	mov    (%esi),%eax
+     cdd:	0f af 46 04          	imul   0x4(%esi),%eax
+     ce1:	89 46 08             	mov    %eax,0x8(%esi)
+     ce4:	83 c6 08             	add    $0x8,%esi
+     ce7:	56                   	push   %esi
+     ce8:	e8 19 00 00 00       	call   0xd06
+     ced:	89 46 08             	mov    %eax,0x8(%esi)
+     cf0:	83 c6 08             	add    $0x8,%esi
+     cf3:	8b 06                	mov    (%esi),%eax
+     cf5:	8b 4e 04             	mov    0x4(%esi),%ecx
+     cf8:	3b c1                	cmp    %ecx,%eax
+     cfa:	7f 02                	jg     0xcfe
+     cfc:	8b c1                	mov    %ecx,%eax
+     cfe:	89 46 10             	mov    %eax,0x10(%esi)
+     d01:	83 c6 08             	add    $0x8,%esi
+     d04:	56                   	push   %esi
+     d05:	e8 11 00 00 00       	call   0xd1b
+     d0a:	89 86 94 03 00 00    	mov    %eax,0x394(%esi)
+     d10:	83 c6 10             	add    $0x10,%esi
+     d13:	56                   	push   %esi
+     d14:	e8 0f 00 00 00       	call   0xd28
+     d19:	89 46 14             	mov    %eax,0x14(%esi)
+     d1c:	83 c6 10             	add    $0x10,%esi
+     d1f:	56                   	push   %esi
+     d20:	e8 23 00 00 00       	call   0xd48
+     d25:	89 46 10             	mov    %eax,0x10(%esi)
+     d28:	83 c6 0c             	add    $0xc,%esi
+     d2b:	56                   	push   %esi
+     d2c:	e8 23 00 00 00       	call   0xd54
+     d31:	89 46 10             	mov    %eax,0x10(%esi)
+     d34:	83 c6 0c             	add    $0xc,%esi
+     d37:	56                   	push   %esi
+     d38:	e8 23 00 00 00       	call   0xd60
+     d3d:	89 46 18             	mov    %eax,0x18(%esi)
+     d40:	89 46 54             	mov    %eax,0x54(%esi)
+     d43:	83 c6 0c             	add    $0xc,%esi
+     d46:	56                   	push   %esi
+     d47:	e8 0f 00 00 00       	call   0xd5b
+     d4c:	89 46 10             	mov    %eax,0x10(%esi)
+     d4f:	83 c6 10             	add    $0x10,%esi
+     d52:	8b 06                	mov    (%esi),%eax
+     d54:	03 46 04             	add    0x4(%esi),%eax
+     d57:	89 46 0c             	mov    %eax,0xc(%esi)
+     d5a:	83 c6 08             	add    $0x8,%esi
+     d5d:	56                   	push   %esi
+     d5e:	e8 11 00 00 00       	call   0xd74
+     d63:	89 46 28             	mov    %eax,0x28(%esi)
+     d66:	83 c6 10             	add    $0x10,%esi
+     d69:	56                   	push   %esi
+     d6a:	e8 1d 00 00 00       	call   0xd8c
+     d6f:	89 46 24             	mov    %eax,0x24(%esi)
+     d72:	89 46 34             	mov    %eax,0x34(%esi)
+     d75:	83 c6 1c             	add    $0x1c,%esi
+     d78:	56                   	push   %esi
+     d79:	e8 23 00 00 00       	call   0xda1
+     d7e:	89 86 90 04 00 00    	mov    %eax,0x490(%esi)
+     d84:	83 c6 0c             	add    $0xc,%esi
+     d87:	56                   	push   %esi
+     d88:	e8 0f 00 00 00       	call   0xd9c
+     d8d:	89 86 6c 04 00 00    	mov    %eax,0x46c(%esi)
+     d93:	83 c6 10             	add    $0x10,%esi
+     d96:	83 c4 7c             	add    $0x7c,%esp
+     d99:	56                   	push   %esi
+     d9a:	e8 0f 00 00 00       	call   0xdae
+     d9f:	89 46 14             	mov    %eax,0x14(%esi)
+     da2:	83 c6 10             	add    $0x10,%esi
+     da5:	56                   	push   %esi
+     da6:	e8 23 00 00 00       	call   0xdce
+     dab:	89 46 10             	mov    %eax,0x10(%esi)
+     dae:	83 c6 0c             	add    $0xc,%esi
+     db1:	56                   	push   %esi
+     db2:	e8 23 00 00 00       	call   0xdda
+     db7:	89 46 10             	mov    %eax,0x10(%esi)
+     dba:	83 c6 0c             	add    $0xc,%esi
+     dbd:	56                   	push   %esi
+     dbe:	e8 23 00 00 00       	call   0xde6
+     dc3:	89 46 18             	mov    %eax,0x18(%esi)
+     dc6:	89 46 54             	mov    %eax,0x54(%esi)
+     dc9:	83 c6 0c             	add    $0xc,%esi
+     dcc:	56                   	push   %esi
+     dcd:	e8 0f 00 00 00       	call   0xde1
+     dd2:	89 46 10             	mov    %eax,0x10(%esi)
+     dd5:	83 c6 10             	add    $0x10,%esi
+     dd8:	8b 06                	mov    (%esi),%eax
+     dda:	03 46 04             	add    0x4(%esi),%eax
+     ddd:	89 46 0c             	mov    %eax,0xc(%esi)
+     de0:	83 c6 08             	add    $0x8,%esi
+     de3:	56                   	push   %esi
+     de4:	e8 11 00 00 00       	call   0xdfa
+     de9:	89 46 28             	mov    %eax,0x28(%esi)
+     dec:	83 c6 10             	add    $0x10,%esi
+     def:	56                   	push   %esi
+     df0:	e8 1d 00 00 00       	call   0xe12
+     df5:	89 46 24             	mov    %eax,0x24(%esi)
+     df8:	89 46 34             	mov    %eax,0x34(%esi)
+     dfb:	83 c6 1c             	add    $0x1c,%esi
+     dfe:	56                   	push   %esi
+     dff:	e8 23 00 00 00       	call   0xe27
+     e04:	89 86 68 04 00 00    	mov    %eax,0x468(%esi)
+     e0a:	83 c6 0c             	add    $0xc,%esi
+     e0d:	56                   	push   %esi
+     e0e:	e8 0f 00 00 00       	call   0xe22
+     e13:	89 86 44 04 00 00    	mov    %eax,0x444(%esi)
+     e19:	83 c6 10             	add    $0x10,%esi
+     e1c:	56                   	push   %esi
+     e1d:	e8 0f 00 00 00       	call   0xe31
+     e22:	89 46 14             	mov    %eax,0x14(%esi)
+     e25:	83 c6 10             	add    $0x10,%esi
+     e28:	56                   	push   %esi
+     e29:	e8 23 00 00 00       	call   0xe51
+     e2e:	89 46 10             	mov    %eax,0x10(%esi)
+     e31:	83 c6 0c             	add    $0xc,%esi
+     e34:	56                   	push   %esi
+     e35:	e8 23 00 00 00       	call   0xe5d
+     e3a:	89 46 10             	mov    %eax,0x10(%esi)
+     e3d:	83 c6 0c             	add    $0xc,%esi
+     e40:	56                   	push   %esi
+     e41:	e8 23 00 00 00       	call   0xe69
+     e46:	89 46 18             	mov    %eax,0x18(%esi)
+     e49:	89 46 54             	mov    %eax,0x54(%esi)
+     e4c:	83 c6 0c             	add    $0xc,%esi
+     e4f:	56                   	push   %esi
+     e50:	e8 0f 00 00 00       	call   0xe64
+     e55:	89 46 10             	mov    %eax,0x10(%esi)
+     e58:	83 c6 10             	add    $0x10,%esi
+     e5b:	8b 06                	mov    (%esi),%eax
+     e5d:	03 46 04             	add    0x4(%esi),%eax
+     e60:	89 46 0c             	mov    %eax,0xc(%esi)
+     e63:	83 c6 08             	add    $0x8,%esi
+     e66:	56                   	push   %esi
+     e67:	e8 11 00 00 00       	call   0xe7d
+     e6c:	89 46 28             	mov    %eax,0x28(%esi)
+     e6f:	83 c6 10             	add    $0x10,%esi
+     e72:	56                   	push   %esi
+     e73:	e8 1d 00 00 00       	call   0xe95
+     e78:	89 46 24             	mov    %eax,0x24(%esi)
+     e7b:	89 46 34             	mov    %eax,0x34(%esi)
+     e7e:	83 c6 1c             	add    $0x1c,%esi
+     e81:	56                   	push   %esi
+     e82:	e8 23 00 00 00       	call   0xeaa
+     e87:	89 86 40 04 00 00    	mov    %eax,0x440(%esi)
+     e8d:	83 c6 0c             	add    $0xc,%esi
+     e90:	56                   	push   %esi
+     e91:	e8 0f 00 00 00       	call   0xea5
+     e96:	89 86 1c 04 00 00    	mov    %eax,0x41c(%esi)
+     e9c:	83 c6 10             	add    $0x10,%esi
+     e9f:	56                   	push   %esi
+     ea0:	e8 0f 00 00 00       	call   0xeb4
+     ea5:	89 46 14             	mov    %eax,0x14(%esi)
+     ea8:	83 c6 10             	add    $0x10,%esi
+     eab:	56                   	push   %esi
+     eac:	e8 23 00 00 00       	call   0xed4
+     eb1:	89 46 10             	mov    %eax,0x10(%esi)
+     eb4:	83 c6 0c             	add    $0xc,%esi
+     eb7:	56                   	push   %esi
+     eb8:	e8 23 00 00 00       	call   0xee0
+     ebd:	89 46 10             	mov    %eax,0x10(%esi)
+     ec0:	83 c6 0c             	add    $0xc,%esi
+     ec3:	56                   	push   %esi
+     ec4:	e8 23 00 00 00       	call   0xeec
+     ec9:	89 46 18             	mov    %eax,0x18(%esi)
+     ecc:	89 46 64             	mov    %eax,0x64(%esi)
+     ecf:	83 c6 0c             	add    $0xc,%esi
+     ed2:	56                   	push   %esi
+     ed3:	e8 0f 00 00 00       	call   0xee7
+     ed8:	89 46 10             	mov    %eax,0x10(%esi)
+     edb:	83 c6 10             	add    $0x10,%esi
+     ede:	8b 06                	mov    (%esi),%eax
+     ee0:	03 46 04             	add    0x4(%esi),%eax
+     ee3:	89 46 0c             	mov    %eax,0xc(%esi)
+     ee6:	83 c6 08             	add    $0x8,%esi
+     ee9:	56                   	push   %esi
+     eea:	e8 11 00 00 00       	call   0xf00
+     eef:	89 46 28             	mov    %eax,0x28(%esi)
+     ef2:	83 c6 10             	add    $0x10,%esi
+     ef5:	56                   	push   %esi
+     ef6:	e8 1d 00 00 00       	call   0xf18
+     efb:	89 46 34             	mov    %eax,0x34(%esi)
+     efe:	89 46 28             	mov    %eax,0x28(%esi)
+     f01:	83 c6 1c             	add    $0x1c,%esi
+     f04:	56                   	push   %esi
+     f05:	e8 0f 00 00 00       	call   0xf19
+     f0a:	89 86 00 04 00 00    	mov    %eax,0x400(%esi)
+     f10:	83 c6 10             	add    $0x10,%esi
+     f13:	56                   	push   %esi
+     f14:	e8 23 00 00 00       	call   0xf3c
+     f19:	89 86 08 04 00 00    	mov    %eax,0x408(%esi)
+     f1f:	83 c6 0c             	add    $0xc,%esi
+     f22:	56                   	push   %esi
+     f23:	e8 0f 00 00 00       	call   0xf37
+     f28:	89 46 14             	mov    %eax,0x14(%esi)
+     f2b:	83 c6 10             	add    $0x10,%esi
+     f2e:	56                   	push   %esi
+     f2f:	e8 23 00 00 00       	call   0xf57
+     f34:	89 46 10             	mov    %eax,0x10(%esi)
+     f37:	83 c6 0c             	add    $0xc,%esi
+     f3a:	56                   	push   %esi
+     f3b:	e8 23 00 00 00       	call   0xf63
+     f40:	89 46 10             	mov    %eax,0x10(%esi)
+     f43:	83 c6 0c             	add    $0xc,%esi
+     f46:	56                   	push   %esi
+     f47:	e8 23 00 00 00       	call   0xf6f
+     f4c:	89 46 18             	mov    %eax,0x18(%esi)
+     f4f:	89 46 64             	mov    %eax,0x64(%esi)
+     f52:	83 c6 0c             	add    $0xc,%esi
+     f55:	83 c4 7c             	add    $0x7c,%esp
+     f58:	56                   	push   %esi
+     f59:	e8 0f 00 00 00       	call   0xf6d
+     f5e:	89 46 10             	mov    %eax,0x10(%esi)
+     f61:	83 c6 10             	add    $0x10,%esi
+     f64:	8b 06                	mov    (%esi),%eax
+     f66:	03 46 04             	add    0x4(%esi),%eax
+     f69:	89 46 0c             	mov    %eax,0xc(%esi)
+     f6c:	83 c6 08             	add    $0x8,%esi
+     f6f:	56                   	push   %esi
+     f70:	e8 11 00 00 00       	call   0xf86
+     f75:	89 46 28             	mov    %eax,0x28(%esi)
+     f78:	83 c6 10             	add    $0x10,%esi
+     f7b:	56                   	push   %esi
+     f7c:	e8 1d 00 00 00       	call   0xf9e
+     f81:	89 46 34             	mov    %eax,0x34(%esi)
+     f84:	89 46 28             	mov    %eax,0x28(%esi)
+     f87:	83 c6 1c             	add    $0x1c,%esi
+     f8a:	56                   	push   %esi
+     f8b:	e8 0f 00 00 00       	call   0xf9f
+     f90:	89 86 b8 04 00 00    	mov    %eax,0x4b8(%esi)
+     f96:	83 c6 10             	add    $0x10,%esi
+     f99:	56                   	push   %esi
+     f9a:	e8 23 00 00 00       	call   0xfc2
+     f9f:	89 86 c0 04 00 00    	mov    %eax,0x4c0(%esi)
+     fa5:	83 c6 0c             	add    $0xc,%esi
+     fa8:	56                   	push   %esi
+     fa9:	e8 0f 00 00 00       	call   0xfbd
+     fae:	89 46 14             	mov    %eax,0x14(%esi)
+     fb1:	83 c6 10             	add    $0x10,%esi
+     fb4:	56                   	push   %esi
+     fb5:	e8 23 00 00 00       	call   0xfdd
+     fba:	89 46 10             	mov    %eax,0x10(%esi)
+     fbd:	83 c6 0c             	add    $0xc,%esi
+     fc0:	56                   	push   %esi
+     fc1:	e8 23 00 00 00       	call   0xfe9
+     fc6:	89 46 10             	mov    %eax,0x10(%esi)
+     fc9:	83 c6 0c             	add    $0xc,%esi
+     fcc:	56                   	push   %esi
+     fcd:	e8 23 00 00 00       	call   0xff5
+     fd2:	89 46 18             	mov    %eax,0x18(%esi)
+     fd5:	89 46 54             	mov    %eax,0x54(%esi)
+     fd8:	83 c6 0c             	add    $0xc,%esi
+     fdb:	56                   	push   %esi
+     fdc:	e8 0f 00 00 00       	call   0xff0
+     fe1:	89 46 10             	mov    %eax,0x10(%esi)
+     fe4:	83 c6 10             	add    $0x10,%esi
+     fe7:	8b 06                	mov    (%esi),%eax
+     fe9:	03 46 04             	add    0x4(%esi),%eax
+     fec:	89 46 0c             	mov    %eax,0xc(%esi)
+     fef:	83 c6 08             	add    $0x8,%esi
+     ff2:	56                   	push   %esi
+     ff3:	e8 11 00 00 00       	call   0x1009
+     ff8:	89 46 28             	mov    %eax,0x28(%esi)
+     ffb:	83 c6 10             	add    $0x10,%esi
+     ffe:	56                   	push   %esi
+     fff:	e8 1d 00 00 00       	call   0x1021
+    1004:	89 46 24             	mov    %eax,0x24(%esi)
+    1007:	89 46 34             	mov    %eax,0x34(%esi)
+    100a:	83 c6 1c             	add    $0x1c,%esi
+    100d:	56                   	push   %esi
+    100e:	e8 23 00 00 00       	call   0x1036
+    1013:	89 86 d0 03 00 00    	mov    %eax,0x3d0(%esi)
+    1019:	83 c6 0c             	add    $0xc,%esi
+    101c:	56                   	push   %esi
+    101d:	e8 0f 00 00 00       	call   0x1031
+    1022:	89 86 ac 03 00 00    	mov    %eax,0x3ac(%esi)
+    1028:	83 c6 10             	add    $0x10,%esi
+    102b:	56                   	push   %esi
+    102c:	e8 0f 00 00 00       	call   0x1040
+    1031:	89 46 14             	mov    %eax,0x14(%esi)
+    1034:	83 c6 10             	add    $0x10,%esi
+    1037:	56                   	push   %esi
+    1038:	e8 23 00 00 00       	call   0x1060
+    103d:	89 46 10             	mov    %eax,0x10(%esi)
+    1040:	83 c6 0c             	add    $0xc,%esi
+    1043:	56                   	push   %esi
+    1044:	e8 23 00 00 00       	call   0x106c
+    1049:	89 46 10             	mov    %eax,0x10(%esi)
+    104c:	83 c6 0c             	add    $0xc,%esi
+    104f:	56                   	push   %esi
+    1050:	e8 23 00 00 00       	call   0x1078
+    1055:	89 46 18             	mov    %eax,0x18(%esi)
+    1058:	89 46 54             	mov    %eax,0x54(%esi)
+    105b:	83 c6 0c             	add    $0xc,%esi
+    105e:	56                   	push   %esi
+    105f:	e8 0f 00 00 00       	call   0x1073
+    1064:	89 46 10             	mov    %eax,0x10(%esi)
+    1067:	83 c6 10             	add    $0x10,%esi
+    106a:	8b 06                	mov    (%esi),%eax
+    106c:	03 46 04             	add    0x4(%esi),%eax
+    106f:	89 46 0c             	mov    %eax,0xc(%esi)
+    1072:	83 c6 08             	add    $0x8,%esi
+    1075:	56                   	push   %esi
+    1076:	e8 11 00 00 00       	call   0x108c
+    107b:	89 46 28             	mov    %eax,0x28(%esi)
+    107e:	83 c6 10             	add    $0x10,%esi
+    1081:	56                   	push   %esi
+    1082:	e8 1d 00 00 00       	call   0x10a4
+    1087:	89 46 24             	mov    %eax,0x24(%esi)
+    108a:	89 46 34             	mov    %eax,0x34(%esi)
+    108d:	83 c6 1c             	add    $0x1c,%esi
+    1090:	56                   	push   %esi
+    1091:	e8 23 00 00 00       	call   0x10b9
+    1096:	89 86 d0 02 00 00    	mov    %eax,0x2d0(%esi)
+    109c:	83 c6 0c             	add    $0xc,%esi
+    109f:	56                   	push   %esi
+    10a0:	e8 0f 00 00 00       	call   0x10b4
+    10a5:	89 86 ac 02 00 00    	mov    %eax,0x2ac(%esi)
+    10ab:	83 c6 10             	add    $0x10,%esi
+    10ae:	56                   	push   %esi
+    10af:	e8 0f 00 00 00       	call   0x10c3
+    10b4:	89 46 14             	mov    %eax,0x14(%esi)
+    10b7:	83 c6 10             	add    $0x10,%esi
+    10ba:	56                   	push   %esi
+    10bb:	e8 23 00 00 00       	call   0x10e3
+    10c0:	83 c6 0c             	add    $0xc,%esi
+    10c3:	8b 06                	mov    (%esi),%eax
+    10c5:	03 46 04             	add    0x4(%esi),%eax
+    10c8:	89 46 1c             	mov    %eax,0x1c(%esi)
+    10cb:	83 c6 08             	add    $0x8,%esi
+    10ce:	8b 06                	mov    (%esi),%eax
+    10d0:	0f af 46 04          	imul   0x4(%esi),%eax
+    10d4:	89 46 08             	mov    %eax,0x8(%esi)
+    10d7:	83 c6 08             	add    $0x8,%esi
+    10da:	56                   	push   %esi
+    10db:	e8 19 00 00 00       	call   0x10f9
+    10e0:	89 46 10             	mov    %eax,0x10(%esi)
+    10e3:	83 c6 08             	add    $0x8,%esi
+    10e6:	56                   	push   %esi
+    10e7:	e8 23 00 00 00       	call   0x110f
+    10ec:	89 46 14             	mov    %eax,0x14(%esi)
+    10ef:	83 c6 0c             	add    $0xc,%esi
+    10f2:	56                   	push   %esi
+    10f3:	e8 1e 00 00 00       	call   0x1116
+    10f8:	89 46 10             	mov    %eax,0x10(%esi)
+    10fb:	83 c6 10             	add    $0x10,%esi
+    10fe:	8b 06                	mov    (%esi),%eax
+    1100:	0f af 46 04          	imul   0x4(%esi),%eax
+    1104:	89 46 74             	mov    %eax,0x74(%esi)
+    1107:	89 86 e0 00 00 00    	mov    %eax,0xe0(%esi)
+    110d:	89 86 4c 01 00 00    	mov    %eax,0x14c(%esi)
+    1113:	89 86 b8 01 00 00    	mov    %eax,0x1b8(%esi)
+    1119:	89 86 04 03 00 00    	mov    %eax,0x304(%esi)
+    111f:	89 86 98 02 00 00    	mov    %eax,0x298(%esi)
+    1125:	89 86 2c 02 00 00    	mov    %eax,0x22c(%esi)
+    112b:	89 86 24 02 00 00    	mov    %eax,0x224(%esi)
+    1131:	89 46 08             	mov    %eax,0x8(%esi)
+    1134:	83 c6 08             	add    $0x8,%esi
+    1137:	56                   	push   %esi
+    1138:	e8 19 00 00 00       	call   0x1156
+    113d:	89 46 2c             	mov    %eax,0x2c(%esi)
+    1140:	83 c6 08             	add    $0x8,%esi
+    1143:	56                   	push   %esi
+    1144:	e8 1b 00 00 00       	call   0x1164
+    1149:	83 c6 64             	add    $0x64,%esi
+    114c:	56                   	push   %esi
+    114d:	e8 19 00 00 00       	call   0x116b
+    1152:	89 46 2c             	mov    %eax,0x2c(%esi)
+    1155:	83 c6 08             	add    $0x8,%esi
+    1158:	83 c4 7c             	add    $0x7c,%esp
+    115b:	56                   	push   %esi
+    115c:	e8 1b 00 00 00       	call   0x117c
+    1161:	83 c6 64             	add    $0x64,%esi
+    1164:	56                   	push   %esi
+    1165:	e8 19 00 00 00       	call   0x1183
+    116a:	89 46 2c             	mov    %eax,0x2c(%esi)
+    116d:	83 c6 08             	add    $0x8,%esi
+    1170:	56                   	push   %esi
+    1171:	e8 1b 00 00 00       	call   0x1191
+    1176:	83 c6 64             	add    $0x64,%esi
+    1179:	56                   	push   %esi
+    117a:	e8 19 00 00 00       	call   0x1198
+    117f:	89 46 2c             	mov    %eax,0x2c(%esi)
+    1182:	83 c6 08             	add    $0x8,%esi
+    1185:	56                   	push   %esi
+    1186:	e8 1b 00 00 00       	call   0x11a6
+    118b:	83 c6 64             	add    $0x64,%esi
+    118e:	56                   	push   %esi
+    118f:	e8 19 00 00 00       	call   0x11ad
+    1194:	89 46 2c             	mov    %eax,0x2c(%esi)
+    1197:	83 c6 08             	add    $0x8,%esi
+    119a:	56                   	push   %esi
+    119b:	e8 1b 00 00 00       	call   0x11bb
+    11a0:	83 c6 64             	add    $0x64,%esi
+    11a3:	56                   	push   %esi
+    11a4:	e8 19 00 00 00       	call   0x11c2
+    11a9:	83 c6 08             	add    $0x8,%esi
+    11ac:	56                   	push   %esi
+    11ad:	e8 19 00 00 00       	call   0x11cb
+    11b2:	89 46 2c             	mov    %eax,0x2c(%esi)
+    11b5:	83 c6 08             	add    $0x8,%esi
+    11b8:	56                   	push   %esi
+    11b9:	e8 1b 00 00 00       	call   0x11d9
+    11be:	83 c6 64             	add    $0x64,%esi
+    11c1:	56                   	push   %esi
+    11c2:	e8 19 00 00 00       	call   0x11e0
+    11c7:	89 46 2c             	mov    %eax,0x2c(%esi)
+    11ca:	83 c6 08             	add    $0x8,%esi
+    11cd:	56                   	push   %esi
+    11ce:	e8 1b 00 00 00       	call   0x11ee
+    11d3:	83 c6 64             	add    $0x64,%esi
+    11d6:	56                   	push   %esi
+    11d7:	e8 19 00 00 00       	call   0x11f5
+    11dc:	89 46 2c             	mov    %eax,0x2c(%esi)
+    11df:	83 c6 08             	add    $0x8,%esi
+    11e2:	56                   	push   %esi
+    11e3:	e8 1b 00 00 00       	call   0x1203
+    11e8:	83 c6 64             	add    $0x64,%esi
+    11eb:	56                   	push   %esi
+    11ec:	e8 04 00 00 00       	call   0x11f5
+    11f1:	83 c6 10             	add    $0x10,%esi
+    11f4:	83 c4 3c             	add    $0x3c,%esp
+    11f7:	5e                   	pop    %esi
+    11f8:	c3                   	ret
+    11f9:	00 00                	add    %al,(%eax)
+    11fb:	00 00                	add    %al,(%eax)
+    11fd:	00 00                	add    %al,(%eax)
+	...

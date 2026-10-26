@@ -1,0 +1,497 @@
+{
+  "measurement_source": "Rust reconstruction only; actual throttle warmup and coasting digital pulse",
+  "cases": {
+    "high_left": {
+      "rows": 480,
+      "initial_speed_kmh": 160.264526367,
+      "turn_final_speed_kmh": 137.618270874,
+      "turn_speed_range_kmh": [
+        137.618270874,
+        160.264526367
+      ],
+      "turn_applied_brake_range": [
+        0.0,
+        0.0
+      ],
+      "turn_applied_throttle_range": [
+        0.0,
+        0.0
+      ],
+      "initial_roll_deg": 0.0002484344999687249,
+      "peak_roll_deg": -1.0790911215450818,
+      "peak_roll_time_s": 0.550000012,
+      "final_roll_deg": -0.006207596639785878,
+      "peak_abs_lateral_accel_mps2": 43.13602066,
+      "peak_abs_roll_omega_world_z_radps": 0.183510438,
+      "max_render_quaternion_error": 1.19e-07,
+      "min_contacts": 4,
+      "max_contacts": 4,
+      "safety_guard_ticks": 0,
+      "compression_min_m": 0.035734341,
+      "compression_max_m": 0.07088612,
+      "peak_roll_compression_m": [
+        0.07052321,
+        0.045045249,
+        0.06819582,
+        0.042812087
+      ],
+      "peak_roll_load_n": [
+        12905.01953125,
+        5703.973632812,
+        11664.994140625,
+        4996.155761719
+      ]
+    },
+    "high_left_powered": {
+      "rows": 480,
+      "initial_speed_kmh": 160.264526367,
+      "turn_final_speed_kmh": 167.540786743,
+      "turn_speed_range_kmh": [
+        160.264526367,
+        167.540786743
+      ],
+      "turn_applied_brake_range": [
+        0.0,
+        0.0
+      ],
+      "turn_applied_throttle_range": [
+        1.0,
+        1.0
+      ],
+      "initial_roll_deg": 0.0002484344999687249,
+      "peak_roll_deg": -1.049261219857186,
+      "peak_roll_time_s": 0.525000036,
+      "final_roll_deg": -0.00031231929412581174,
+      "peak_abs_lateral_accel_mps2": 44.210006714,
+      "peak_abs_roll_omega_world_z_radps": 0.159600109,
+      "max_render_quaternion_error": 1.19e-07,
+      "min_contacts": 4,
+      "max_contacts": 4,
+      "safety_guard_ticks": 0,
+      "compression_min_m": 0.044489257,
+      "compression_max_m": 0.0776999,
+      "peak_roll_compression_m": [
+        0.072598509,
+        0.047824822,
+        0.077508427,
+        0.052826285
+      ],
+      "peak_roll_load_n": [
+        13847.08984375,
+        6699.014160156,
+        13468.935546875,
+        6550.083007812
+      ]
+    },
+    "high_right": {
+      "rows": 480,
+      "initial_speed_kmh": 160.264526367,
+      "turn_final_speed_kmh": 137.617660522,
+      "turn_speed_range_kmh": [
+        137.617660522,
+        160.264526367
+      ],
+      "turn_applied_brake_range": [
+        0.0,
+        0.0
+      ],
+      "turn_applied_throttle_range": [
+        0.0,
+        0.0
+      ],
+      "initial_roll_deg": 0.0002484344999687249,
+      "peak_roll_deg": 1.0788504792711269,
+      "peak_roll_time_s": 0.550000012,
+      "final_roll_deg": -0.006229712810677928,
+      "peak_abs_lateral_accel_mps2": 43.123420715,
+      "peak_abs_roll_omega_world_z_radps": 0.183530614,
+      "max_render_quaternion_error": 1.19e-07,
+      "min_contacts": 4,
+      "max_contacts": 4,
+      "safety_guard_ticks": 0,
+      "compression_min_m": 0.035734817,
+      "compression_max_m": 0.070882618,
+      "peak_roll_compression_m": [
+        0.045048349,
+        0.070520587,
+        0.042815246,
+        0.068193316
+      ],
+      "peak_roll_load_n": [
+        5703.835449219,
+        12904.716796875,
+        4996.230957031,
+        11664.978515625
+      ]
+    },
+    "high_right_powered": {
+      "rows": 480,
+      "initial_speed_kmh": 160.264526367,
+      "turn_final_speed_kmh": 167.54006958,
+      "turn_speed_range_kmh": [
+        160.264526367,
+        167.54006958
+      ],
+      "turn_applied_brake_range": [
+        0.0,
+        0.0
+      ],
+      "turn_applied_throttle_range": [
+        1.0,
+        1.0
+      ],
+      "initial_roll_deg": 0.0002484344999687249,
+      "peak_roll_deg": 1.0493889894455,
+      "peak_roll_time_s": 0.525000036,
+      "final_roll_deg": -0.00038525682144596556,
+      "peak_abs_lateral_accel_mps2": 44.219032288,
+      "peak_abs_roll_omega_world_z_radps": 0.159903452,
+      "max_render_quaternion_error": 1.19e-07,
+      "min_contacts": 4,
+      "max_contacts": 4,
+      "safety_guard_ticks": 0,
+      "compression_min_m": 0.044488244,
+      "compression_max_m": 0.077701613,
+      "peak_roll_compression_m": [
+        0.047823034,
+        0.072599761,
+        0.052824259,
+        0.077509381
+      ],
+      "peak_roll_load_n": [
+        6699.008789062,
+        13847.106445312,
+        6550.181640625,
+        13468.73828125
+      ]
+    },
+    "low_left": {
+      "rows": 480,
+      "initial_speed_kmh": 10.300683022,
+      "turn_final_speed_kmh": 0.0,
+      "turn_speed_range_kmh": [
+        -8.29e-07,
+        10.321810722
+      ],
+      "turn_applied_brake_range": [
+        0.731202841,
+        1.0
+      ],
+      "turn_applied_throttle_range": [
+        0.0,
+        0.0
+      ],
+      "initial_roll_deg": -0.0005984544170141449,
+      "peak_roll_deg": -0.14830731777641745,
+      "peak_roll_time_s": 0.091666669,
+      "final_roll_deg": 0.01560800059293827,
+      "peak_abs_lateral_accel_mps2": 18.309738159,
+      "peak_abs_roll_omega_world_z_radps": 0.050989058,
+      "max_render_quaternion_error": 1.19e-07,
+      "min_contacts": 4,
+      "max_contacts": 4,
+      "safety_guard_ticks": 0,
+      "compression_min_m": 0.021816984,
+      "compression_max_m": 0.0321953,
+      "peak_roll_compression_m": [
+        0.031720698,
+        0.028218918,
+        0.02639395,
+        0.022905096
+      ],
+      "peak_roll_load_n": [
+        5117.857421875,
+        4239.604980469,
+        2850.622070312,
+        2032.315551758
+      ]
+    },
+    "low_left_powered": {
+      "rows": 480,
+      "initial_speed_kmh": 10.300683022,
+      "turn_final_speed_kmh": 14.889047623,
+      "turn_speed_range_kmh": [
+        10.300683022,
+        14.889047623
+      ],
+      "turn_applied_brake_range": [
+        0.0,
+        0.0
+      ],
+      "turn_applied_throttle_range": [
+        1.0,
+        1.0
+      ],
+      "initial_roll_deg": -0.0005984544170141449,
+      "peak_roll_deg": 0.39899170841506215,
+      "peak_roll_time_s": 0.64166671,
+      "final_roll_deg": -0.047238937814048546,
+      "peak_abs_lateral_accel_mps2": 12.379367828,
+      "peak_abs_roll_omega_world_z_radps": 0.138339698,
+      "max_render_quaternion_error": 1.19e-07,
+      "min_contacts": 4,
+      "max_contacts": 4,
+      "safety_guard_ticks": 0,
+      "compression_min_m": 0.019530877,
+      "compression_max_m": 0.035199337,
+      "peak_roll_compression_m": [
+        0.0249888,
+        0.034409687,
+        0.024125397,
+        0.033511475
+      ],
+      "peak_roll_load_n": [
+        3064.055419922,
+        5382.846191406,
+        2389.134277344,
+        4600.6484375
+      ]
+    },
+    "low_right": {
+      "rows": 480,
+      "initial_speed_kmh": 10.300683022,
+      "turn_final_speed_kmh": 0.0,
+      "turn_speed_range_kmh": [
+        -8.4e-07,
+        10.321562767
+      ],
+      "turn_applied_brake_range": [
+        0.731209278,
+        1.0
+      ],
+      "turn_applied_throttle_range": [
+        0.0,
+        0.0
+      ],
+      "initial_roll_deg": -0.0005984544170141449,
+      "peak_roll_deg": 0.1491051042103576,
+      "peak_roll_time_s": 0.091666669,
+      "final_roll_deg": -0.01780535103304449,
+      "peak_abs_lateral_accel_mps2": 18.705802917,
+      "peak_abs_roll_omega_world_z_radps": 0.052543249,
+      "max_render_quaternion_error": 1.19e-07,
+      "min_contacts": 4,
+      "max_contacts": 4,
+      "safety_guard_ticks": 0,
+      "compression_min_m": 0.02179113,
+      "compression_max_m": 0.032194942,
+      "peak_roll_compression_m": [
+        0.028212123,
+        0.031732798,
+        0.022892639,
+        0.026400328
+      ],
+      "peak_roll_load_n": [
+        4243.145996094,
+        5116.568847656,
+        2035.239013672,
+        2845.477294922
+      ]
+    },
+    "low_right_powered": {
+      "rows": 480,
+      "initial_speed_kmh": 10.300683022,
+      "turn_final_speed_kmh": 15.598913193,
+      "turn_speed_range_kmh": [
+        10.300683022,
+        15.598913193
+      ],
+      "turn_applied_brake_range": [
+        0.0,
+        0.0
+      ],
+      "turn_applied_throttle_range": [
+        1.0,
+        1.0
+      ],
+      "initial_roll_deg": -0.0005984544170141449,
+      "peak_roll_deg": -0.4632429663779146,
+      "peak_roll_time_s": 0.64166671,
+      "final_roll_deg": 0.007196750977299731,
+      "peak_abs_lateral_accel_mps2": 14.80196476,
+      "peak_abs_roll_omega_world_z_radps": 0.133195564,
+      "max_render_quaternion_error": 1.19e-07,
+      "min_contacts": 4,
+      "max_contacts": 4,
+      "safety_guard_ticks": 0,
+      "compression_min_m": 0.019351378,
+      "compression_max_m": 0.036763668,
+      "peak_roll_compression_m": [
+        0.036723278,
+        0.025785312,
+        0.032425433,
+        0.021527871
+      ],
+      "peak_roll_load_n": [
+        5856.658203125,
+        3197.763671875,
+        4279.033203125,
+        1823.584838867
+      ]
+    },
+    "medium_left": {
+      "rows": 480,
+      "initial_speed_kmh": 60.961662292,
+      "turn_final_speed_kmh": 31.722723007,
+      "turn_speed_range_kmh": [
+        31.722723007,
+        61.455486298
+      ],
+      "turn_applied_brake_range": [
+        0.0,
+        0.0
+      ],
+      "turn_applied_throttle_range": [
+        0.0,
+        0.0
+      ],
+      "initial_roll_deg": -0.002190417650785137,
+      "peak_roll_deg": -0.41535773217095845,
+      "peak_roll_time_s": 0.466666669,
+      "final_roll_deg": -0.0012867486163048029,
+      "peak_abs_lateral_accel_mps2": 15.055989265,
+      "peak_abs_roll_omega_world_z_radps": 0.135290146,
+      "max_render_quaternion_error": 1.19e-07,
+      "min_contacts": 4,
+      "max_contacts": 4,
+      "safety_guard_ticks": 0,
+      "compression_min_m": 0.019743174,
+      "compression_max_m": 0.047276743,
+      "peak_roll_compression_m": [
+        0.04547026,
+        0.035663001,
+        0.033647671,
+        0.023876652
+      ],
+      "peak_roll_load_n": [
+        7134.783691406,
+        4610.807128906,
+        4465.296386719,
+        2268.738769531
+      ]
+    },
+    "medium_left_powered": {
+      "rows": 480,
+      "initial_speed_kmh": 60.961662292,
+      "turn_final_speed_kmh": 74.280723572,
+      "turn_speed_range_kmh": [
+        60.961662292,
+        74.280723572
+      ],
+      "turn_applied_brake_range": [
+        0.0,
+        0.0
+      ],
+      "turn_applied_throttle_range": [
+        1.0,
+        1.0
+      ],
+      "initial_roll_deg": -0.002190417650785137,
+      "peak_roll_deg": -0.7452256922375962,
+      "peak_roll_time_s": 0.541666687,
+      "final_roll_deg": -0.0008168659285180146,
+      "peak_abs_lateral_accel_mps2": 25.008749008,
+      "peak_abs_roll_omega_world_z_radps": 0.231240615,
+      "max_render_quaternion_error": 1.19e-07,
+      "min_contacts": 4,
+      "max_contacts": 4,
+      "safety_guard_ticks": 0,
+      "compression_min_m": 0.020263776,
+      "compression_max_m": 0.053740576,
+      "peak_roll_compression_m": [
+        0.050944537,
+        0.033348799,
+        0.052567706,
+        0.035036989
+      ],
+      "peak_roll_load_n": [
+        9339.48046875,
+        4819.390136719,
+        7483.6015625,
+        3178.149902344
+      ]
+    },
+    "medium_right": {
+      "rows": 480,
+      "initial_speed_kmh": 60.961662292,
+      "turn_final_speed_kmh": 31.925489426,
+      "turn_speed_range_kmh": [
+        31.925489426,
+        61.455307007
+      ],
+      "turn_applied_brake_range": [
+        0.0,
+        0.0
+      ],
+      "turn_applied_throttle_range": [
+        0.0,
+        0.0
+      ],
+      "initial_roll_deg": -0.002190417650785137,
+      "peak_roll_deg": 0.41912017412424407,
+      "peak_roll_time_s": 0.466666669,
+      "final_roll_deg": 0.0013349916626548182,
+      "peak_abs_lateral_accel_mps2": 14.91544342,
+      "peak_abs_roll_omega_world_z_radps": 0.137557521,
+      "max_render_quaternion_error": 1.19e-07,
+      "min_contacts": 4,
+      "max_contacts": 4,
+      "safety_guard_ticks": 0,
+      "compression_min_m": 0.019698933,
+      "compression_max_m": 0.047130696,
+      "peak_roll_compression_m": [
+        0.035715759,
+        0.045611821,
+        0.023861647,
+        0.033721112
+      ],
+      "peak_roll_load_n": [
+        4623.5078125,
+        7145.137207031,
+        2276.952636719,
+        4466.1640625
+      ]
+    },
+    "medium_right_powered": {
+      "rows": 480,
+      "initial_speed_kmh": 60.961662292,
+      "turn_final_speed_kmh": 75.00289917,
+      "turn_speed_range_kmh": [
+        60.961662292,
+        75.00289917
+      ],
+      "turn_applied_brake_range": [
+        0.0,
+        0.0
+      ],
+      "turn_applied_throttle_range": [
+        1.0,
+        1.0
+      ],
+      "initial_roll_deg": -0.002190417650785137,
+      "peak_roll_deg": 0.7560068098854548,
+      "peak_roll_time_s": 0.541666687,
+      "final_roll_deg": 0.0005497530044280249,
+      "peak_abs_lateral_accel_mps2": 26.148042679,
+      "peak_abs_roll_omega_world_z_radps": 0.236069873,
+      "max_render_quaternion_error": 1.19e-07,
+      "min_contacts": 4,
+      "max_contacts": 4,
+      "safety_guard_ticks": 0,
+      "compression_min_m": 0.020228058,
+      "compression_max_m": 0.053896233,
+      "peak_roll_compression_m": [
+        0.033412911,
+        0.051263131,
+        0.035054617,
+        0.052838922
+      ],
+      "peak_roll_load_n": [
+        4515.012207031,
+        9331.700195312,
+        3320.347900391,
+        7984.141601562
+      ]
+    }
+  }
+}

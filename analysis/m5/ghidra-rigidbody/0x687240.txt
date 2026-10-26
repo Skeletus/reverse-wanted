@@ -1,0 +1,97 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00687240
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00687240, 006872c9]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 M5_0x687240(int *param_1)
+
+{
+  undefined4 *puVar1;
+  int iVar2;
+  int *piVar3;
+  undefined4 *unaff_FS_OFFSET;
+  undefined4 uStack_c;
+  undefined *puStack_8;
+  int iStack_4;
+  
+  uStack_c = *unaff_FS_OFFSET;
+  iStack_4 = 0xffffffff;
+  puStack_8 = &UNK_0087ba3f;
+  *unaff_FS_OFFSET = &uStack_c;
+  if (*param_1 != -0x7ffc4700) {
+    *unaff_FS_OFFSET = uStack_c;
+    return 0;
+  }
+  iStack_4 = func_0x005d29d0(0x1c);
+  uStack_c = 0;
+  if (iStack_4 == 0) {
+    piVar3 = (int *)0x0;
+  }
+  else {
+    piVar3 = (int *)func_0x006870e0(param_1);
+  }
+  iVar2 = (int)_DAT_0092c5b8;
+  puVar1 = (undefined4 *)((int)_DAT_0092c5b8 + 4);
+  _DAT_0092c5b8 = piVar3;
+  *puVar1 = piVar3;
+  *piVar3 = iVar2;
+  piVar3[1] = (int)&DAT_0092c5b8;
+  *unaff_FS_OFFSET = 0;
+  return 1;
+}
+
+
+ASSEMBLY AND REFERENCES
+00687240 MOV EAX,FS:[0x0]
+00687246 PUSH -0x1
+00687248 PUSH 0x87ba3f
+0068724d PUSH EAX
+0068724e MOV dword ptr FS:[0x0],ESP
+00687255 PUSH ESI
+00687256 MOV ESI,dword ptr [ESP + 0x14]
+0068725a CMP dword ptr [ESI],0x8003b900
+00687260 JZ 0x00687274
+  CONDITIONAL_JUMP -> 00687274
+00687262 XOR EAX,EAX
+00687264 MOV ECX,dword ptr [ESP + 0x4]
+00687268 MOV dword ptr FS:[0x0],ECX
+0068726f POP ESI
+00687270 ADD ESP,0xc
+00687273 RET
+00687274 PUSH 0x0
+00687276 PUSH 0x1c
+00687278 MOV ECX,0x925b30
+0068727d CALL 0x005d29d0
+  UNCONDITIONAL_CALL -> 005d29d0
+00687282 MOV dword ptr [ESP + 0x14],EAX
+00687286 TEST EAX,EAX
+00687288 MOV dword ptr [ESP + 0xc],0x0
+00687290 JZ 0x0068729c
+  CONDITIONAL_JUMP -> 0068729c
+00687292 PUSH ESI
+00687293 MOV ECX,EAX
+00687295 CALL 0x006870e0
+  UNCONDITIONAL_CALL -> 006870e0
+0068729a JMP 0x0068729e
+  UNCONDITIONAL_JUMP -> 0068729e
+0068729c XOR EAX,EAX
+0068729e MOV ECX,dword ptr [0x0092c5b8]
+  READ -> 0092c5b8
+006872a4 MOV [0x0092c5b8],EAX
+  WRITE -> 0092c5b8
+006872a9 MOV dword ptr [ECX + 0x4],EAX
+006872ac MOV dword ptr [EAX],ECX
+006872ae MOV ECX,dword ptr [ESP + 0x4]
+006872b2 MOV dword ptr [EAX + 0x4],0x92c5b8
+006872b9 MOV EAX,0x1
+006872be MOV dword ptr FS:[0x0],ECX
+006872c5 POP ESI
+006872c6 ADD ESP,0xc
+006872c9 RET
+
+ENTRY XREFS (bounded to decoded seeds)

@@ -1,0 +1,57 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 004da260
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[004da260, 004da2a6]]
+Type provenance: No analyst type refinements
+
+
+void __thiscall M5_0x4da260(int param_1,int param_2)
+
+{
+  int iVar1;
+  
+  iVar1 = *(int *)(param_2 + 0x14);
+  if ((((iVar1 == 2) || (iVar1 == 3)) || (iVar1 == 4)) || ((iVar1 == 0xc || (iVar1 == 5)))) {
+    *(int *)(param_1 + 0x18) = param_2;
+  }
+  else {
+    *(undefined4 *)(param_1 + 0x18) = 0;
+  }
+  *(int *)(param_1 + 0x14) = param_2;
+  *(int *)(param_1 + 0x58) = *(int *)(param_1 + 0x18) + 0xf8;
+  *(undefined4 *)(param_1 + 0xf8) = 0;
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+004da260 MOV EDX,dword ptr [ESP + 0x4]
+004da264 MOV EAX,dword ptr [EDX + 0x14]
+004da267 CMP EAX,0x2
+004da26a JZ 0x004da289
+  CONDITIONAL_JUMP -> 004da289
+004da26c CMP EAX,0x3
+004da26f JZ 0x004da289
+  CONDITIONAL_JUMP -> 004da289
+004da271 CMP EAX,0x4
+004da274 JZ 0x004da289
+  CONDITIONAL_JUMP -> 004da289
+004da276 CMP EAX,0xc
+004da279 JZ 0x004da289
+  CONDITIONAL_JUMP -> 004da289
+004da27b CMP EAX,0x5
+004da27e JZ 0x004da289
+  CONDITIONAL_JUMP -> 004da289
+004da280 MOV dword ptr [ECX + 0x18],0x0
+004da287 JMP 0x004da28c
+  UNCONDITIONAL_JUMP -> 004da28c
+004da289 MOV dword ptr [ECX + 0x18],EDX
+004da28c MOV EAX,dword ptr [ECX + 0x18]
+004da28f ADD EAX,0xf8
+004da294 MOV dword ptr [ECX + 0x14],EDX
+004da297 MOV dword ptr [ECX + 0x58],EAX
+004da29a MOV dword ptr [ECX + 0xf8],0x0
+004da2a4 RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)

@@ -1,0 +1,57 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+00686c40 <.text+0x285c40>:
+  686c40:	89 74 24 20          	mov    DWORD PTR [esp+0x20],esi
+  686c44:	c7 06 b0 a5 8a 00    	mov    DWORD PTR [esi],0x8aa5b0
+  686c4a:	c7 46 08 a8 a5 8a 00 	mov    DWORD PTR [esi+0x8],0x8aa5a8
+  686c51:	c7 45 00 18 a5 8a 00 	mov    DWORD PTR [ebp+0x0],0x8aa518
+  686c58:	c7 46 38 f8 a4 8a 00 	mov    DWORD PTR [esi+0x38],0x8aa4f8
+  686c5f:	c7 46 40 dc a4 8a 00 	mov    DWORD PTR [esi+0x40],0x8aa4dc
+  686c66:	c7 44 24 30 08 00 00 	mov    DWORD PTR [esp+0x30],0x8
+  686c6d:	00 
+  686c6e:	e8 7d 9d ff ff       	call   0x6809f0
+  686c73:	8b 46 7c             	mov    eax,DWORD PTR [esi+0x7c]
+  686c76:	50                   	push   eax
+  686c77:	8b ce                	mov    ecx,esi
+  686c79:	e8 12 30 06 00       	call   0x6e9c90
+  686c7e:	8b 45 54             	mov    eax,DWORD PTR [ebp+0x54]
+  686c81:	33 db                	xor    ebx,ebx
+  686c83:	3b c3                	cmp    eax,ebx
+  686c85:	74 0f                	je     0x686c96
+  686c87:	8b 55 00             	mov    edx,DWORD PTR [ebp+0x0]
+  686c8a:	50                   	push   eax
+  686c8b:	8b cd                	mov    ecx,ebp
+  686c8d:	ff 52 10             	call   DWORD PTR [edx+0x10]
+  686c90:	89 5d 58             	mov    DWORD PTR [ebp+0x58],ebx
+  686c93:	89 5d 54             	mov    DWORD PTR [ebp+0x54],ebx
+  686c96:	8b 8e a8 00 00 00    	mov    ecx,DWORD PTR [esi+0xa8]
+  686c9c:	3b cb                	cmp    ecx,ebx
+  686c9e:	74 0c                	je     0x686cac
+  686ca0:	8b 01                	mov    eax,DWORD PTR [ecx]
+  686ca2:	6a 01                	push   0x1
+  686ca4:	ff 10                	call   DWORD PTR [eax]
+  686ca6:	89 9e a8 00 00 00    	mov    DWORD PTR [esi+0xa8],ebx
+  686cac:	8b 86 88 00 00 00    	mov    eax,DWORD PTR [esi+0x88]
+  686cb2:	3b c3                	cmp    eax,ebx
+  686cb4:	74 0e                	je     0x686cc4
+  686cb6:	50                   	push   eax
+  686cb7:	8b ce                	mov    ecx,esi
+  686cb9:	e8 52 7d 06 00       	call   0x6eea10
+  686cbe:	89 9e 88 00 00 00    	mov    DWORD PTR [esi+0x88],ebx
+  686cc4:	8b 46 58             	mov    eax,DWORD PTR [esi+0x58]
+  686cc7:	3b c3                	cmp    eax,ebx
+  686cc9:	74 0e                	je     0x686cd9
+  686ccb:	53                   	push   ebx
+  686ccc:	6a 3c                	push   0x3c
+  686cce:	50                   	push   eax
+  686ccf:	b9 30 5b 92 00       	mov    ecx,0x925b30
+  686cd4:	e8 97 96 f4 ff       	call   0x5d0370
+  686cd9:	8b 46 34             	mov    eax,DWORD PTR [esi+0x34]
+  686cdc:	57                   	push   edi
+  686cdd:	50                   	push   eax
+  686cde:	e8                   	.byte 0xe8
+  686cdf:	bd                   	.byte 0xbd

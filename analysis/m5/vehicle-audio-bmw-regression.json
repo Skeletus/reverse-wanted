@@ -1,0 +1,150 @@
+{
+  "tests": {
+    "workspace-tests": 208,
+    "installed-tests": 38
+  },
+  "roll": [
+    {
+      "file": "high_left.csv",
+      "baseline_exists": true,
+      "identical": true,
+      "sha256": "6b2880e02b1a9250e004771c944ac0f467a19bb4ff2f41ce164c40d45403d34f"
+    },
+    {
+      "file": "high_left_powered.csv",
+      "baseline_exists": true,
+      "identical": true,
+      "sha256": "0659b8d21185fc828397c3b565d9e0113c0a6835727ab4fc5829d3bd504ec5e3"
+    },
+    {
+      "file": "high_right.csv",
+      "baseline_exists": true,
+      "identical": true,
+      "sha256": "0fddca6d05196d5435fae07fb51ce274a7941b4c6ab3149f95e42f586b0bb08f"
+    },
+    {
+      "file": "high_right_powered.csv",
+      "baseline_exists": true,
+      "identical": true,
+      "sha256": "c8652433966a859b79ac6c0b75cc7828a3a073bad4c9704237d63b85b05e2495"
+    },
+    {
+      "file": "low_left.csv",
+      "baseline_exists": true,
+      "identical": true,
+      "sha256": "ba78253c5c6227cb32835cac565b1b8d27c258771a287f692794e9c491225dcd"
+    },
+    {
+      "file": "low_left_powered.csv",
+      "baseline_exists": true,
+      "identical": true,
+      "sha256": "b097ea4585f5fbb6486da927de74a98f2e5b73895847af5faaf2b8e8f94cf1c2"
+    },
+    {
+      "file": "low_right.csv",
+      "baseline_exists": true,
+      "identical": true,
+      "sha256": "b7cf4dbbe92efc3efe7118c49bf52e8b4e2e60ee0a570d11bdb7fcd4a4ade119"
+    },
+    {
+      "file": "low_right_powered.csv",
+      "baseline_exists": true,
+      "identical": true,
+      "sha256": "2a863008180cb1492588af80d5da6a6af446a7ec45fdf30309f52bbc67d5b694"
+    },
+    {
+      "file": "medium_left.csv",
+      "baseline_exists": true,
+      "identical": true,
+      "sha256": "ebc0def3a4ff450f01fe2b32f5f13dc0515c3005e8510bb1db61a0ee37a52666"
+    },
+    {
+      "file": "medium_left_powered.csv",
+      "baseline_exists": true,
+      "identical": true,
+      "sha256": "bab10dbc957f89d26ec5113997e61917bce35907540cd8ef29352316f9457006"
+    },
+    {
+      "file": "medium_right.csv",
+      "baseline_exists": true,
+      "identical": true,
+      "sha256": "c59c37dcb1fbc0e6b2d7a5d9b2a15a3f661aa4f95b60acb42fdd0c3f0d4265ca"
+    },
+    {
+      "file": "medium_right_powered.csv",
+      "baseline_exists": true,
+      "identical": true,
+      "sha256": "8334acd8b622fbe34ae2f50562950bb61afb6143f0a8a3b74deb1ea255f187ef"
+    }
+  ],
+  "gpu_vehicle": [
+    {
+      "file": "01-initial-vehicle.txt",
+      "vehicle_pose_identical": true,
+      "whole_file_identical": true
+    },
+    {
+      "file": "02-accelerate-vehicle.txt",
+      "vehicle_pose_identical": true,
+      "whole_file_identical": false
+    },
+    {
+      "file": "03-brake-vehicle.txt",
+      "vehicle_pose_identical": true,
+      "whole_file_identical": false
+    },
+    {
+      "file": "04-steer-vehicle.txt",
+      "vehicle_pose_identical": true,
+      "whole_file_identical": false
+    },
+    {
+      "file": "05-handbrake-vehicle.txt",
+      "vehicle_pose_identical": true,
+      "whole_file_identical": false
+    },
+    {
+      "file": "06-reverse-vehicle.txt",
+      "vehicle_pose_identical": true,
+      "whole_file_identical": false
+    },
+    {
+      "file": "07-reset-vehicle.txt",
+      "vehicle_pose_identical": true,
+      "whole_file_identical": false
+    }
+  ],
+  "gpu_trace_rows": 1561,
+  "gpu_trace_pose_identical": true,
+  "gpu_png": [
+    {
+      "file": "01-initial.png",
+      "identical": true
+    },
+    {
+      "file": "02-accelerate.png",
+      "identical": false
+    },
+    {
+      "file": "03-brake.png",
+      "identical": false
+    },
+    {
+      "file": "04-steer.png",
+      "identical": true
+    },
+    {
+      "file": "05-handbrake.png",
+      "identical": true
+    },
+    {
+      "file": "06-reverse.png",
+      "identical": false
+    },
+    {
+      "file": "07-reset.png",
+      "identical": true
+    }
+  ],
+  "gpu_limitation": "Vehicle/camera fields before resident= agree exactly. Asynchronous sector readiness differs; PNG identity is not required."
+}

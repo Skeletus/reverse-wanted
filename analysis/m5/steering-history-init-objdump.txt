@@ -1,0 +1,51 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+0068df60 <.text+0x28cf60>:
+  68df60:	56                   	push   %esi
+  68df61:	8b f1                	mov    %ecx,%esi
+  68df63:	57                   	push   %edi
+  68df64:	33 ff                	xor    %edi,%edi
+  68df66:	b8 00 00 34 42       	mov    $0x42340000,%eax
+  68df6b:	57                   	push   %edi
+  68df6c:	8d 4e 18             	lea    0x18(%esi),%ecx
+  68df6f:	89 3e                	mov    %edi,(%esi)
+  68df71:	89 7e 08             	mov    %edi,0x8(%esi)
+  68df74:	89 7e 04             	mov    %edi,0x4(%esi)
+  68df77:	89 46 0c             	mov    %eax,0xc(%esi)
+  68df7a:	89 46 10             	mov    %eax,0x10(%esi)
+  68df7d:	89 7e 14             	mov    %edi,0x14(%esi)
+  68df80:	e8 1b 5d fc ff       	call   0x653ca0
+  68df85:	57                   	push   %edi
+  68df86:	8d 4e 50             	lea    0x50(%esi),%ecx
+  68df89:	e8 12 5d fc ff       	call   0x653ca0
+  68df8e:	89 be 88 00 00 00    	mov    %edi,0x88(%esi)
+  68df94:	89 be 8c 00 00 00    	mov    %edi,0x8c(%esi)
+  68df9a:	89 be 90 00 00 00    	mov    %edi,0x90(%esi)
+  68dfa0:	5f                   	pop    %edi
+  68dfa1:	c7 86 94 00 00 00 00 	movl   $0x3f800000,0x94(%esi)
+  68dfa8:	00 80 3f 
+  68dfab:	5e                   	pop    %esi
+  68dfac:	c3                   	ret
+  68dfad:	cc                   	int3
+  68dfae:	cc                   	int3
+  68dfaf:	cc                   	int3
+  68dfb0:	8b c1                	mov    %ecx,%eax
+  68dfb2:	c7 00 00 00 00 00    	movl   $0x0,(%eax)
+  68dfb8:	c7 40 04 00 00 00 00 	movl   $0x0,0x4(%eax)
+  68dfbf:	c3                   	ret
+  68dfc0:	c7 01 00 00 00 00    	movl   $0x0,(%ecx)
+  68dfc6:	c7 41 04 00 00 00 00 	movl   $0x0,0x4(%ecx)
+  68dfcd:	c3                   	ret
+  68dfce:	cc                   	int3
+  68dfcf:	cc                   	int3
+  68dfd0:	81 c1 9c 00 00 00    	add    $0x9c,%ecx
+  68dfd6:	e9 55 c4 dc ff       	jmp    0x45a430
+  68dfdb:	cc                   	int3
+  68dfdc:	cc                   	int3
+  68dfdd:	cc                   	int3
+  68dfde:	cc                   	int3
+  68dfdf:	cc                   	int3

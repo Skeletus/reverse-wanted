@@ -1,0 +1,84 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 006e62a0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[006e62a0, 006e6303]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void M5_0x6e62a0(undefined4 param_1,undefined4 param_2)
+
+{
+  code *pcVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  
+  uVar3 = _DAT_008fbea0;
+  uVar2 = _DAT_008fbe9c;
+  pcVar1 = _DAT_008fbe14;
+  if ((_DAT_008fbe14 == (code *)0x0) && (_DAT_008fbe18 == 0)) {
+    M5_0x6e5bb0(param_1);
+    return;
+  }
+  func_0x006e1e90(&param_1,&param_2);
+  (*pcVar1)(uVar2,uVar3,&stack0xffffffd8,(int)&stack0xffffffd8 >> 0x1f);
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+006e62a0 SUB ESP,0x20
+006e62a3 PUSH ESI
+006e62a4 MOV ESI,dword ptr [0x008fbe14]
+  READ -> 008fbe14
+006e62aa TEST ESI,ESI
+006e62ac JNZ 0x006e62b7
+  CONDITIONAL_JUMP -> 006e62b7
+006e62ae MOV EAX,[0x008fbe18]
+  READ -> 008fbe18
+006e62b3 TEST EAX,EAX
+006e62b5 JZ 0x006e62ed
+  CONDITIONAL_JUMP -> 006e62ed
+006e62b7 PUSH EBX
+006e62b8 MOV EBX,dword ptr [0x008fbea0]
+  READ -> 008fbea0
+006e62be PUSH EDI
+006e62bf MOV EDI,dword ptr [0x008fbe9c]
+  READ -> 008fbe9c
+006e62c5 LEA EAX,[ESP + 0x34]
+006e62c9 PUSH EAX
+006e62ca LEA ECX,[ESP + 0x34]
+006e62ce PUSH ECX
+006e62cf LEA ECX,[ESP + 0x14]
+006e62d3 CALL 0x006e1e90
+  UNCONDITIONAL_CALL -> 006e1e90
+006e62d8 LEA EAX,[ESP + 0xc]
+006e62dc CDQ
+006e62dd PUSH EDX
+006e62de PUSH EAX
+006e62df PUSH EBX
+006e62e0 PUSH EDI
+006e62e1 CALL ESI
+006e62e3 ADD ESP,0x10
+006e62e6 POP EDI
+006e62e7 POP EBX
+006e62e8 POP ESI
+006e62e9 ADD ESP,0x20
+006e62ec RET
+006e62ed MOV EDX,dword ptr [ESP + 0x2c]
+006e62f1 MOV EAX,dword ptr [ESP + 0x28]
+006e62f5 PUSH EDX
+006e62f6 PUSH EAX
+006e62f7 CALL 0x006e5bb0
+  UNCONDITIONAL_CALL -> 006e5bb0
+006e62fc ADD ESP,0x8
+006e62ff POP ESI
+006e6300 ADD ESP,0x20
+006e6303 RET
+
+ENTRY XREFS (bounded to decoded seeds)
+006e6c19 UNCONDITIONAL_CALL
+006e6c4f UNCONDITIONAL_CALL
+006e6d55 UNCONDITIONAL_CALL

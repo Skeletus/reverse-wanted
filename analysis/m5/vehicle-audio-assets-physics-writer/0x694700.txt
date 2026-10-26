@@ -1,0 +1,59 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00694700
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00694700, 0069474a]]
+Type provenance: No analyst type refinements
+
+
+void __thiscall M5_0x694700(int param_1,int param_2)
+
+{
+  char cVar1;
+  
+  func_0x00694160(param_2);
+  if (*(int **)(param_1 + 0x98) != (int *)0x0) {
+    cVar1 = (**(code **)(**(int **)(param_1 + 0x98) + 4))();
+    if (cVar1 != '\0') {
+      *(undefined4 *)(param_2 + 0xdc) = 1;
+    }
+    cVar1 = (**(code **)(**(int **)(param_1 + 0x98) + 0x10))();
+    if (cVar1 != '\0') {
+      *(undefined4 *)(param_2 + 0xdc) = 2;
+    }
+  }
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+00694700 PUSH ESI
+00694701 PUSH EDI
+00694702 MOV EDI,dword ptr [ESP + 0xc]
+00694706 PUSH EDI
+00694707 MOV ESI,ECX
+00694709 CALL 0x00694160
+  UNCONDITIONAL_CALL -> 00694160
+0069470e MOV EAX,dword ptr [ESI + 0x98]
+00694714 TEST EAX,EAX
+00694716 JZ 0x00694746
+  CONDITIONAL_JUMP -> 00694746
+00694718 MOV ECX,EAX
+0069471a MOV EAX,dword ptr [ECX]
+0069471c CALL dword ptr [EAX + 0x4]
+0069471f TEST AL,AL
+00694721 JZ 0x0069472d
+  CONDITIONAL_JUMP -> 0069472d
+00694723 MOV dword ptr [EDI + 0xdc],0x1
+0069472d MOV ECX,dword ptr [ESI + 0x98]
+00694733 MOV EDX,dword ptr [ECX]
+00694735 CALL dword ptr [EDX + 0x10]
+00694738 TEST AL,AL
+0069473a JZ 0x00694746
+  CONDITIONAL_JUMP -> 00694746
+0069473c MOV dword ptr [EDI + 0xdc],0x2
+00694746 POP EDI
+00694747 POP ESI
+00694748 RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)

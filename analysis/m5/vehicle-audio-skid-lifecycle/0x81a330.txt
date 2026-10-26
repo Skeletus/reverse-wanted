@@ -1,0 +1,83 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 0081a330
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[0081a330, 0081a393]]
+Type provenance: No analyst type refinements
+
+
+void M5_0x81a330(int *param_1,int param_2)
+
+{
+  int iVar1;
+  byte *pbVar2;
+  undefined1 auStack_1c [5];
+  undefined1 uStack_17;
+  
+  func_0x0081d582(auStack_1c);
+  iVar1 = 0;
+  uStack_17 = 0;
+  pbVar2 = (byte *)(param_1 + 7);
+  if (*(char *)((int)param_1 + 0xe) != '\0') {
+    do {
+      (**(code **)((uint)*pbVar2 * 4 + 0x90bbc0))(auStack_1c,*(undefined4 *)(pbVar2 + 8));
+      *(undefined4 *)(pbVar2 + 4) = *(undefined4 *)(pbVar2 + 8);
+      pbVar2 = pbVar2 + 0xc;
+      iVar1 = iVar1 + 1;
+    } while (iVar1 < (int)(uint)*(byte *)((int)param_1 + 0xe));
+  }
+  func_0x0081f337(*(undefined4 *)(*param_1 + 0x40),*(undefined4 *)(param_2 + 4),auStack_1c);
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+0081a330 PUSH EBP
+0081a331 MOV EBP,ESP
+0081a333 SUB ESP,0x18
+0081a336 PUSH EBX
+0081a337 PUSH ESI
+0081a338 LEA EAX,[EBP + -0x18]
+0081a33b PUSH EDI
+0081a33c PUSH EAX
+0081a33d CALL 0x0081d582
+  UNCONDITIONAL_CALL -> 0081d582
+0081a342 MOV EDI,dword ptr [EBP + 0x8]
+0081a345 XOR EBX,EBX
+0081a347 CMP byte ptr [EDI + 0xe],BL
+0081a34a POP ECX
+0081a34b MOV byte ptr [EBP + -0x13],BL
+0081a34e LEA ESI,[EDI + 0x1c]
+0081a351 JBE 0x0081a378
+  CONDITIONAL_JUMP -> 0081a378
+0081a353 PUSH dword ptr [ESI + 0x8]
+0081a356 MOVZX EAX,byte ptr [ESI]
+0081a359 LEA ECX,[EBP + -0x18]
+0081a35c PUSH ECX
+0081a35d CALL dword ptr [EAX*0x4 + 0x90bbc0]
+0081a364 MOV EAX,dword ptr [ESI + 0x8]
+0081a367 MOV dword ptr [ESI + 0x4],EAX
+0081a36a MOVZX EAX,byte ptr [EDI + 0xe]
+0081a36e ADD ESI,0xc
+0081a371 INC EBX
+0081a372 CMP EBX,EAX
+0081a374 POP ECX
+0081a375 POP ECX
+0081a376 JL 0x0081a353
+  CONDITIONAL_JUMP -> 0081a353
+0081a378 LEA EAX,[EBP + -0x18]
+0081a37b PUSH EAX
+0081a37c MOV EAX,dword ptr [EBP + 0xc]
+0081a37f PUSH dword ptr [EAX + 0x4]
+0081a382 MOV EAX,dword ptr [EDI]
+0081a384 PUSH dword ptr [EAX + 0x40]
+0081a387 CALL 0x0081f337
+  UNCONDITIONAL_CALL -> 0081f337
+0081a38c ADD ESP,0xc
+0081a38f POP EDI
+0081a390 POP ESI
+0081a391 POP EBX
+0081a392 LEAVE
+0081a393 RET
+
+ENTRY XREFS (bounded to decoded seeds)

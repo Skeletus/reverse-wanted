@@ -1,0 +1,141 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+00671330 <.text+0x270330>:
+  671330:	56                   	push   %esi
+  671331:	68 cd cc cc 3c       	push   $0x3ccccccd
+  671336:	8b f1                	mov    %ecx,%esi
+  671338:	e8 e3 7f dd ff       	call   0x449320
+  67133d:	8b 0d c0 2f 8a 00    	mov    0x8a2fc0,%ecx
+  671343:	8d 46 3c             	lea    0x3c(%esi),%eax
+  671346:	89 08                	mov    %ecx,(%eax)
+  671348:	8b 15 c4 2f 8a 00    	mov    0x8a2fc4,%edx
+  67134e:	89 50 04             	mov    %edx,0x4(%eax)
+  671351:	8b 0d c8 2f 8a 00    	mov    0x8a2fc8,%ecx
+  671357:	89 48 08             	mov    %ecx,0x8(%eax)
+  67135a:	8b 15 cc 2f 8a 00    	mov    0x8a2fcc,%edx
+  671360:	89 50 0c             	mov    %edx,0xc(%eax)
+  671363:	8b 0d b4 2f 8a 00    	mov    0x8a2fb4,%ecx
+  671369:	8d 46 4c             	lea    0x4c(%esi),%eax
+  67136c:	89 08                	mov    %ecx,(%eax)
+  67136e:	8b 15 b8 2f 8a 00    	mov    0x8a2fb8,%edx
+  671374:	89 50 04             	mov    %edx,0x4(%eax)
+  671377:	8b 0d bc 2f 8a 00    	mov    0x8a2fbc,%ecx
+  67137d:	8b 54 24 08          	mov    0x8(%esp),%edx
+  671381:	89 48 08             	mov    %ecx,0x8(%eax)
+  671384:	89 56 58             	mov    %edx,0x58(%esi)
+  671387:	8b 0d b4 2f 8a 00    	mov    0x8a2fb4,%ecx
+  67138d:	8d 46 5c             	lea    0x5c(%esi),%eax
+  671390:	89 08                	mov    %ecx,(%eax)
+  671392:	8b 15 b8 2f 8a 00    	mov    0x8a2fb8,%edx
+  671398:	89 50 04             	mov    %edx,0x4(%eax)
+  67139b:	8b 0d bc 2f 8a 00    	mov    0x8a2fbc,%ecx
+  6713a1:	89 48 08             	mov    %ecx,0x8(%eax)
+  6713a4:	c7 46 68 00 00 00 00 	movl   $0x0,0x68(%esi)
+  6713ab:	a1 b4 2f 8a 00       	mov    0x8a2fb4,%eax
+  6713b0:	8d 56 6c             	lea    0x6c(%esi),%edx
+  6713b3:	89 02                	mov    %eax,(%edx)
+  6713b5:	8b 0d b8 2f 8a 00    	mov    0x8a2fb8,%ecx
+  6713bb:	89 4a 04             	mov    %ecx,0x4(%edx)
+  6713be:	a1 bc 2f 8a 00       	mov    0x8a2fbc,%eax
+  6713c3:	89 42 08             	mov    %eax,0x8(%edx)
+  6713c6:	c7 46 78 00 00 00 00 	movl   $0x0,0x78(%esi)
+  6713cd:	8b 15 b4 2f 8a 00    	mov    0x8a2fb4,%edx
+  6713d3:	8d 4e 7c             	lea    0x7c(%esi),%ecx
+  6713d6:	89 11                	mov    %edx,(%ecx)
+  6713d8:	a1 b8 2f 8a 00       	mov    0x8a2fb8,%eax
+  6713dd:	89 41 04             	mov    %eax,0x4(%ecx)
+  6713e0:	8b 15 bc 2f 8a 00    	mov    0x8a2fbc,%edx
+  6713e6:	89 51 08             	mov    %edx,0x8(%ecx)
+  6713e9:	8b 0d b4 2f 8a 00    	mov    0x8a2fb4,%ecx
+  6713ef:	8d 86 8c 00 00 00    	lea    0x8c(%esi),%eax
+  6713f5:	89 08                	mov    %ecx,(%eax)
+  6713f7:	8b 15 b8 2f 8a 00    	mov    0x8a2fb8,%edx
+  6713fd:	89 50 04             	mov    %edx,0x4(%eax)
+  671400:	8b 0d bc 2f 8a 00    	mov    0x8a2fbc,%ecx
+  671406:	6a 00                	push   $0x0
+  671408:	89 48 08             	mov    %ecx,0x8(%eax)
+  67140b:	8b 15 84 8e 98 00    	mov    0x988e84,%edx
+  671411:	6a 00                	push   $0x0
+  671413:	52                   	push   %edx
+  671414:	8d 8e 9c 00 00 00    	lea    0x9c(%esi),%ecx
+  67141a:	e8 11 68 df ff       	call   0x467c30
+  67141f:	c7 86 b0 00 00 00 00 	movl   $0x0,0xb0(%esi)
+  671426:	00 00 00 
+  671429:	8b 0d c0 2f 8a 00    	mov    0x8a2fc0,%ecx
+  67142f:	8d 86 b4 00 00 00    	lea    0xb4(%esi),%eax
+  671435:	89 08                	mov    %ecx,(%eax)
+  671437:	8b 15 c4 2f 8a 00    	mov    0x8a2fc4,%edx
+  67143d:	89 50 04             	mov    %edx,0x4(%eax)
+  671440:	8b 0d c8 2f 8a 00    	mov    0x8a2fc8,%ecx
+  671446:	89 48 08             	mov    %ecx,0x8(%eax)
+  671449:	8b 15 cc 2f 8a 00    	mov    0x8a2fcc,%edx
+  67144f:	89 50 0c             	mov    %edx,0xc(%eax)
+  671452:	8b c6                	mov    %esi,%eax
+  671454:	5e                   	pop    %esi
+  671455:	c2 04 00             	ret    $0x4
+  671458:	cc                   	int3
+  671459:	cc                   	int3
+  67145a:	cc                   	int3
+  67145b:	cc                   	int3
+  67145c:	cc                   	int3
+  67145d:	cc                   	int3
+  67145e:	cc                   	int3
+  67145f:	cc                   	int3
+  671460:	83 ec 3c             	sub    $0x3c,%esp
+  671463:	56                   	push   %esi
+  671464:	57                   	push   %edi
+  671465:	8b f9                	mov    %ecx,%edi
+  671467:	8b 0d c0 2f 8a 00    	mov    0x8a2fc0,%ecx
+  67146d:	8d 87 b4 00 00 00    	lea    0xb4(%edi),%eax
+  671473:	89 08                	mov    %ecx,(%eax)
+  671475:	8b 15 c4 2f 8a 00    	mov    0x8a2fc4,%edx
+  67147b:	89 50 04             	mov    %edx,0x4(%eax)
+  67147e:	8b 0d c8 2f 8a 00    	mov    0x8a2fc8,%ecx
+  671484:	89 48 08             	mov    %ecx,0x8(%eax)
+  671487:	8b 15 cc 2f 8a 00    	mov    0x8a2fcc,%edx
+  67148d:	89 50 0c             	mov    %edx,0xc(%eax)
+  671490:	33 c0                	xor    %eax,%eax
+  671492:	89 87 b0 00 00 00    	mov    %eax,0xb0(%edi)
+  671498:	89 47 68             	mov    %eax,0x68(%edi)
+  67149b:	8b 15 b4 2f 8a 00    	mov    0x8a2fb4,%edx
+  6714a1:	8d 8f 8c 00 00 00    	lea    0x8c(%edi),%ecx
+  6714a7:	89 11                	mov    %edx,(%ecx)
+  6714a9:	8b 15 b8 2f 8a 00    	mov    0x8a2fb8,%edx
+  6714af:	89 51 04             	mov    %edx,0x4(%ecx)
+  6714b2:	8b 15 bc 2f 8a 00    	mov    0x8a2fbc,%edx
+  6714b8:	89 47 78             	mov    %eax,0x78(%edi)
+  6714bb:	89 51 08             	mov    %edx,0x8(%ecx)
+  6714be:	8b 0d c0 2f 8a 00    	mov    0x8a2fc0,%ecx
+  6714c4:	8d 47 3c             	lea    0x3c(%edi),%eax
+  6714c7:	89 08                	mov    %ecx,(%eax)
+  6714c9:	8b 15 c4 2f 8a 00    	mov    0x8a2fc4,%edx
+  6714cf:	89 50 04             	mov    %edx,0x4(%eax)
+  6714d2:	8b 0d c8 2f 8a 00    	mov    0x8a2fc8,%ecx
+  6714d8:	89 48 08             	mov    %ecx,0x8(%eax)
+  6714db:	8b 15 cc 2f 8a 00    	mov    0x8a2fcc,%edx
+  6714e1:	89 50 0c             	mov    %edx,0xc(%eax)
+  6714e4:	8b 0d b4 2f 8a 00    	mov    0x8a2fb4,%ecx
+  6714ea:	8d 47 5c             	lea    0x5c(%edi),%eax
+  6714ed:	89 08                	mov    %ecx,(%eax)
+  6714ef:	8b 15 b8 2f 8a 00    	mov    0x8a2fb8,%edx
+  6714f5:	89 50 04             	mov    %edx,0x4(%eax)
+  6714f8:	8b 0d bc 2f 8a 00    	mov    0x8a2fbc,%ecx
+  6714fe:	89 48 08             	mov    %ecx,0x8(%eax)
+  671501:	8b 15 84 8e 98 00    	mov    0x988e84,%edx
+  671507:	52                   	push   %edx
+  671508:	8d 8f 9c 00 00 00    	lea    0x9c(%edi),%ecx
+  67150e:	e8 4d 92 de ff       	call   0x45a760
+  671513:	68 cd cc cc 3c       	push   $0x3ccccccd
+  671518:	8d 4c 24 0c          	lea    0xc(%esp),%ecx
+  67151c:	e8 ff 7d dd ff       	call   0x449320
+  671521:	b9 0f 00 00 00       	mov    $0xf,%ecx
+  671526:	8b f0                	mov    %eax,%esi
+  671528:	f3 a5                	rep movsl %ds:(%esi),%es:(%edi)
+  67152a:	5f                   	pop    %edi
+  67152b:	5e                   	pop    %esi
+  67152c:	83 c4 3c             	add    $0x3c,%esp
+  67152f:	c3                   	ret

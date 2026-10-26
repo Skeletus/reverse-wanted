@@ -1,0 +1,54 @@
+{
+  "checkpoints": 26,
+  "loads_end": 272,
+  "unloads_end": 252,
+  "max_resident": 20,
+  "max_visual_source_payload_bytes": 242235548,
+  "max_working_set_bytes": 477929472,
+  "min_working_set_bytes": 260665344,
+  "settle_ms_median": 925.0,
+  "settle_ms_max": 2136,
+  "pass_endpoints": [
+    {
+      "pass": 0,
+      "row": {
+        "pass": "0",
+        "waypoint_sector": "141",
+        "x": "335.78003",
+        "y": "169.51688",
+        "z": "-2465.6982",
+        "settled": "true",
+        "wall_ms": "949",
+        "resident_sectors": "20",
+        "visual_source_bytes": "242235548",
+        "collision_triangles": "164141",
+        "loads": "146",
+        "unloads": "126",
+        "active_bounds": "141;198;199",
+        "process_working_set_bytes": "322457600",
+        "stream_error": ""
+      }
+    },
+    {
+      "pass": 1,
+      "row": {
+        "pass": "1",
+        "waypoint_sector": "141",
+        "x": "335.78003",
+        "y": "169.51688",
+        "z": "-2465.6982",
+        "settled": "true",
+        "wall_ms": "1187",
+        "resident_sectors": "20",
+        "visual_source_bytes": "242235548",
+        "collision_triangles": "164141",
+        "loads": "272",
+        "unloads": "252",
+        "active_bounds": "141;198;199",
+        "process_working_set_bytes": "316674048",
+        "stream_error": ""
+      }
+    }
+  ],
+  "scope": "CPU-prepared residency with simulated GPU publication, discrete checkpoint memory; not continuous driving or GPU performance"
+}

@@ -1,0 +1,75 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 004c5510
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[004c5510, 004c5576]]
+Type provenance: No analyst type refinements
+
+
+void __thiscall M5_0x4c5510(int param_1,undefined4 param_2)
+
+{
+  int iVar1;
+  
+  *(undefined1 *)(param_1 + 0x30) = 0;
+  *(undefined1 *)(param_1 + 0x2f) = 0;
+  *(undefined1 *)(param_1 + 0x2c) = 0;
+  *(undefined1 *)(param_1 + 0x2d) = 0;
+  *(undefined1 *)(param_1 + 0x2e) = 0;
+  iVar1 = *(int *)(*(int *)(param_1 + 0x28) + 0x30);
+  if (*(int *)(iVar1 + 0x90) < *(int *)(iVar1 + 0x8c)) {
+    M5_0x4bbc10();
+    M5_0x4c4db0(param_2);
+    return;
+  }
+  iVar1 = *(int *)(*(int *)(param_1 + 0x28) + 0x30);
+  if (*(int *)(iVar1 + 0x8c) < *(int *)(iVar1 + 0x90)) {
+    M5_0x4bbf10();
+  }
+  M5_0x4c4db0(param_2);
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+004c5510 XOR AL,AL
+004c5512 PUSH ESI
+004c5513 MOV ESI,ECX
+004c5515 MOV ECX,dword ptr [ESI + 0x28]
+004c5518 MOV byte ptr [ESI + 0x30],AL
+004c551b MOV byte ptr [ESI + 0x2f],AL
+004c551e MOV byte ptr [ESI + 0x2c],AL
+004c5521 MOV byte ptr [ESI + 0x2d],AL
+004c5524 MOV byte ptr [ESI + 0x2e],AL
+004c5527 MOV EAX,dword ptr [ECX + 0x30]
+004c552a MOV EDX,dword ptr [EAX + 0x8c]
+004c5530 CMP EDX,dword ptr [EAX + 0x90]
+004c5536 JLE 0x004c554f
+  CONDITIONAL_JUMP -> 004c554f
+004c5538 MOV ECX,ESI
+004c553a CALL 0x004bbc10
+  UNCONDITIONAL_CALL -> 004bbc10
+004c553f MOV ECX,dword ptr [ESP + 0x8]
+004c5543 PUSH ECX
+004c5544 MOV ECX,ESI
+004c5546 CALL 0x004c4db0
+  UNCONDITIONAL_CALL -> 004c4db0
+004c554b POP ESI
+004c554c RET 0x4
+004c554f MOV ECX,dword ptr [ECX + 0x30]
+004c5552 MOV EAX,dword ptr [ECX + 0x8c]
+004c5558 CMP EAX,dword ptr [ECX + 0x90]
+004c555e JGE 0x004c5567
+  CONDITIONAL_JUMP -> 004c5567
+004c5560 MOV ECX,ESI
+004c5562 CALL 0x004bbf10
+  UNCONDITIONAL_CALL -> 004bbf10
+004c5567 MOV ECX,dword ptr [ESP + 0x8]
+004c556b PUSH ECX
+004c556c MOV ECX,ESI
+004c556e CALL 0x004c4db0
+  UNCONDITIONAL_CALL -> 004c4db0
+004c5573 POP ESI
+004c5574 RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)

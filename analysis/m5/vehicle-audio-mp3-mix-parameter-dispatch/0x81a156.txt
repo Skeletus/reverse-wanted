@@ -1,0 +1,21 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 0081a156
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[0081a156, 0081a156]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Control flow encountered bad instruction data */
+
+void M5_0x81a156(void)
+
+{
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+ASSEMBLY AND REFERENCES
+
+ENTRY XREFS (bounded to decoded seeds)

@@ -1,0 +1,146 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00727c40
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00723940, 00723956] [00723960, 007239a0] [00727c40, 00727cfe]]
+Type provenance: No analyst type refinements
+
+
+void __fastcall M5_0x727c40(int param_1)
+
+{
+  int *piVar1;
+  uint uVar2;
+  uint uVar3;
+  int iVar4;
+  undefined4 *puVar5;
+  
+  *(undefined2 *)(param_1 + 0xde) = 0;
+  *(undefined4 *)(param_1 + 0xf0) = 0;
+  *(undefined4 *)(param_1 + 0xe8) = 0;
+  *(undefined4 *)(param_1 + 0xec) = 0;
+  *(undefined4 *)(param_1 + 0xf4) = 0;
+  *(undefined4 *)(param_1 + 0xf8) = 0;
+  *(undefined4 *)(param_1 + 0xfc) = 0;
+  *(undefined4 *)(param_1 + 0x100) = 0;
+  *(undefined2 *)(param_1 + 0x142) = 0;
+  *(undefined4 *)(param_1 + 0x154) = 0;
+  *(undefined4 *)(param_1 + 0x14c) = 0;
+  *(undefined4 *)(param_1 + 0x150) = 0;
+  *(undefined4 *)(param_1 + 0x158) = 0;
+  *(undefined4 *)(param_1 + 0x15c) = 0;
+  *(undefined4 *)(param_1 + 0x160) = 0;
+  *(undefined4 *)(param_1 + 0x164) = 0;
+  *(undefined4 *)(param_1 + 0x188) = 0;
+  *(undefined4 *)(param_1 + 0x18c) = 0;
+  *(undefined1 *)(param_1 + 0x191) = 0;
+  *(undefined1 *)(param_1 + 400) = 0;
+  *(undefined1 *)(param_1 + 0x192) = 0;
+  *(undefined1 *)(param_1 + 0x193) = 1;
+  *(undefined1 *)(param_1 + 0x194) = 0;
+  *(undefined4 *)(param_1 + 0x19c) = 0;
+  *(undefined4 *)(param_1 + 0x1a0) = 0;
+  *(undefined4 *)(param_1 + 0x1a8) = 0;
+  *(undefined4 *)(param_1 + 0x1ac) = 0;
+  puVar5 = (undefined4 *)(param_1 + 0x1b0);
+  for (iVar4 = 0x40; iVar4 != 0; iVar4 = iVar4 + -1) {
+    *puVar5 = 0;
+    puVar5 = puVar5 + 1;
+  }
+  iVar4 = 0;
+  if (0 < *(int *)(param_1 + 0x2c0)) {
+    piVar1 = (int *)(param_1 + 0x2c4);
+    do {
+      *(undefined1 *)(*piVar1 + 0xb) = 0;
+      iVar4 = iVar4 + 1;
+      piVar1 = piVar1 + 1;
+    } while (iVar4 < *(int *)(param_1 + 0x2c0));
+  }
+  *(undefined4 *)(param_1 + 0x2c0) = 0;
+  uVar2 = *(int *)(param_1 + 0x848) >> 3;
+  puVar5 = *(undefined4 **)(param_1 + 0x84c);
+  for (uVar3 = uVar2 >> 2; uVar3 != 0; uVar3 = uVar3 - 1) {
+    *puVar5 = 0;
+    puVar5 = puVar5 + 1;
+  }
+  for (uVar2 = uVar2 & 3; uVar2 != 0; uVar2 = uVar2 - 1) {
+    *(undefined1 *)puVar5 = 0;
+    puVar5 = (undefined4 *)((int)puVar5 + 1);
+  }
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+00723940 MOV EDX,ECX
+00723942 MOV ECX,dword ptr [EDX + 0x2c0]
+00723948 XOR EAX,EAX
+0072394a TEST ECX,ECX
+0072394c JLE 0x00723975
+  CONDITIONAL_JUMP -> 00723975
+0072394e LEA ECX,[EDX + 0x2c4]
+00723954 PUSH ESI
+00723955 JMP 0x00723960
+  UNCONDITIONAL_JUMP -> 00723960
+00723960 MOV ESI,dword ptr [ECX]
+00723962 MOV byte ptr [ESI + 0xb],0x0
+00723966 MOV ESI,dword ptr [EDX + 0x2c0]
+0072396c INC EAX
+0072396d ADD ECX,0x4
+00723970 CMP EAX,ESI
+00723972 JL 0x00723960
+  CONDITIONAL_JUMP -> 00723960
+00723974 POP ESI
+00723975 MOV dword ptr [EDX + 0x2c0],0x0
+0072397f MOV ECX,dword ptr [EDX + 0x848]
+00723985 SAR ECX,0x3
+00723988 PUSH EDI
+00723989 MOV EDI,dword ptr [EDX + 0x84c]
+0072398f MOV EDX,ECX
+00723991 SHR ECX,0x2
+00723994 XOR EAX,EAX
+00723996 STOSD.REP ES:EDI
+00723998 MOV ECX,EDX
+0072399a AND ECX,0x3
+0072399d STOSB.REP ES:EDI
+0072399f POP EDI
+007239a0 RET
+00727c40 MOV EDX,ECX
+00727c42 XOR EAX,EAX
+00727c44 MOV word ptr [EDX + 0xde],AX
+00727c4b MOV dword ptr [EDX + 0xf0],EAX
+00727c51 MOV dword ptr [EDX + 0xe8],EAX
+00727c57 MOV dword ptr [EDX + 0xec],EAX
+00727c5d MOV dword ptr [EDX + 0xf4],EAX
+00727c63 MOV dword ptr [EDX + 0xf8],EAX
+00727c69 MOV dword ptr [EDX + 0xfc],EAX
+00727c6f MOV dword ptr [EDX + 0x100],EAX
+00727c75 MOV word ptr [EDX + 0x142],AX
+00727c7c MOV dword ptr [EDX + 0x154],EAX
+00727c82 MOV dword ptr [EDX + 0x14c],EAX
+00727c88 MOV dword ptr [EDX + 0x150],EAX
+00727c8e MOV dword ptr [EDX + 0x158],EAX
+00727c94 MOV dword ptr [EDX + 0x15c],EAX
+00727c9a MOV dword ptr [EDX + 0x160],EAX
+00727ca0 MOV dword ptr [EDX + 0x164],EAX
+00727ca6 PUSH EDI
+00727ca7 MOV ECX,0x40
+00727cac LEA EDI,[EDX + 0x1b0]
+00727cb2 MOV dword ptr [EDX + 0x188],EAX
+00727cb8 MOV dword ptr [EDX + 0x18c],EAX
+00727cbe MOV byte ptr [EDX + 0x191],AL
+00727cc4 MOV byte ptr [EDX + 0x190],AL
+00727cca MOV byte ptr [EDX + 0x192],AL
+00727cd0 MOV byte ptr [EDX + 0x193],0x1
+00727cd7 MOV byte ptr [EDX + 0x194],AL
+00727cdd MOV dword ptr [EDX + 0x19c],EAX
+00727ce3 MOV dword ptr [EDX + 0x1a0],EAX
+00727ce9 MOV dword ptr [EDX + 0x1a8],EAX
+00727cef MOV dword ptr [EDX + 0x1ac],EAX
+00727cf5 STOSD.REP ES:EDI
+00727cf7 MOV ECX,EDX
+00727cf9 POP EDI
+00727cfa JMP 0x00723940
+  UNCONDITIONAL_JUMP -> 00723940
+
+ENTRY XREFS (bounded to decoded seeds)

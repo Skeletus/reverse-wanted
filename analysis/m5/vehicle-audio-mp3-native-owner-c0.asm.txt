@@ -1,0 +1,135 @@
+Source speed.exe SHA25680774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c; bounded constructor and ordinary player dispatch ranges.
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+004eb6e0 <.text+0xea6e0>:
+  4eb6e0:	00 00                	add    BYTE PTR [eax],al
+  4eb6e2:	89 5e 44             	mov    DWORD PTR [esi+0x44],ebx
+  4eb6e5:	89 5e 78             	mov    DWORD PTR [esi+0x78],ebx
+  4eb6e8:	89 5e 7c             	mov    DWORD PTR [esi+0x7c],ebx
+  4eb6eb:	89 9e c8 00 00 00    	mov    DWORD PTR [esi+0xc8],ebx
+  4eb6f1:	89 5e 5c             	mov    DWORD PTR [esi+0x5c],ebx
+  4eb6f4:	89 5e 74             	mov    DWORD PTR [esi+0x74],ebx
+  4eb6f7:	89 9e b4 00 00 00    	mov    DWORD PTR [esi+0xb4],ebx
+  4eb6fd:	89 9e b8 00 00 00    	mov    DWORD PTR [esi+0xb8],ebx
+  4eb703:	89 9e bc 00 00 00    	mov    DWORD PTR [esi+0xbc],ebx
+  4eb709:	89 9e c0 00 00 00    	mov    DWORD PTR [esi+0xc0],ebx
+  4eb70f:	8b c6                	mov    eax,esi
+  4eb711:	5e                   	pop    esi
+  4eb712:	5b                   	pop    ebx
+  4eb713:	64 89 0d 00 00 00 00 	mov    DWORD PTR fs:0x0,ecx
+  4eb71a:	83 c4              	add    esp,0x10
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+004afc60 <.text+0xaec60>:
+  4afc60:	56                   	push   esi
+  4afc61:	8b 74 24 08          	mov    esi,DWORD PTR [esp+0x8]
+  4afc65:	8b c6                	mov    eax,esi
+  4afc67:	48                   	dec    eax
+  4afc68:	74 4d                	je     0x4afcb7
+  4afc6a:	83 e8 04             	sub    eax,0x4
+  4afc6d:	8b 54 24 0c          	mov    edx,DWORD PTR [esp+0xc]
+  4afc71:	74 22                	je     0x4afc95
+  4afc73:	48                   	dec    eax
+  4afc74:	75 31                	jne    0x4afca7
+  4afc76:	8b c2                	mov    eax,edx
+  4afc78:	89 81 34 01 00 00    	mov    DWORD PTR [ecx+0x134],eax
+  4afc7e:	8b 44 24 10          	mov    eax,DWORD PTR [esp+0x10]
+  4afc82:	50                   	push   eax
+  4afc83:	52                   	push   edx
+  4afc84:	56                   	push   esi
+  4afc85:	c6 81 30 01 00 00 01 	mov    BYTE PTR [ecx+0x130],0x1
+  4afc8c:	e8 df 5f 02 00       	call   0x4d5c70
+  4afc91:	5e                   	pop    esi
+  4afc92:	c2 0c 00             	ret    0xc
+  4afc95:	8b c2                	mov    eax,edx
+  4afc97:	c1 e8 08             	shr    eax,0x8
+  4afc9a:	c6 81 28 01 00 00 01 	mov    BYTE PTR [ecx+0x128],0x1
+  4afca1:	89 81 2c 01 00 00    	mov    DWORD PTR [ecx+0x12c],eax
+  4afca7:	8b 44 24 10          	mov    eax,DWORD PTR [esp+0x10]
+  4afcab:	50                   	push   eax
+  4afcac:	52                   	push   edx
+  4afcad:	56                   	push   esi
+  4afcae:	e8 bd 5f 02 00       	call   0x4d5c70
+  4afcb3:	5e                   	pop    esi
+  4afcb4:	c2 0c 00             	ret    0xc
+  4afcb7:	33 c0                	xor    eax,eax
+  4afcb9:	5e                   	pop    esi
+  4afcba:	c2 0c 00             	ret    0xc
+  4afcbd:	cc                   	int3
+  4afcbe:	cc                   	int3
+  4afcbf:	cc                   	int3
+  4afcc0:	c3                   	ret
+  4afcc1:	cc                   	int3
+  4afcc2:	cc                   	int3
+  4afcc3:	cc                   	int3
+  4afcc4:	cc                   	int3
+  4afcc5:	cc                   	int3
+  4afcc6:	cc                   	int3
+  4afcc7:	cc                   	int3
+  4afcc8:	cc                   	int3
+  4afcc9:	cc                   	int3
+  4afcca:	cc                   	int3
+  4afccb:	cc                   	int3
+  4afccc:	cc                   	int3
+  4afccd:	cc                   	int3
+  4afcce:	cc                   	int3
+  4afccf:	cc                   	int3
+  4afcd0:	c3                   	ret
+  4afcd1:	cc                   	int3
+  4afcd2:	cc                   	int3
+  4afcd3:	cc                   	int3
+  4afcd4:	cc                   	int3
+  4afcd5:	cc                   	int3
+  4afcd6:	cc                   	int3
+  4afcd7:	cc                   	int3
+  4afcd8:	cc                   	int3
+  4afcd9:	cc                   	int3
+  4afcda:	cc                   	int3
+  4afcdb:	cc                   	int3
+  4afcdc:	cc                   	int3
+  4afcdd:	cc                   	int3
+  4afcde:	cc                   	int3
+  4afcdf:	cc                   	int3
+  4afce0:	c7 81 cc 00 00 00 00 	mov    DWORD PTR [ecx+0xcc],0x0
+  4afce7:	00 00 00 
+  4afcea:	33 c0                	xor    eax,eax
+  4afcec:	c3                   	ret
+  4afced:	cc                   	int3
+  4afcee:	cc                   	int3
+  4afcef:	cc                   	int3
+  4afcf0:	c6 81 39 01 00 00 00 	mov    BYTE PTR [ecx+0x139],0x0
+  4afcf7:	c2 04 00             	ret    0x4
+  4afcfa:	cc                   	int3
+  4afcfb:	cc                   	int3
+  4afcfc:	cc                   	int3
+  4afcfd:	cc                   	int3
+  4afcfe:	cc                   	int3
+  4afcff:	cc                   	int3
+  4afd00:	8b 44 24 04          	mov    eax,DWORD PTR [esp+0x4]
+  4afd04:	56                   	push   esi
+  4afd05:	50                   	push   eax
+  4afd06:	8b f1                	mov    esi,ecx
+  4afd08:	e8 93 55 03 00       	call   0x4e52a0
+  4afd0d:	8b 46 34             	mov    eax,DWORD PTR [esi+0x34]
+  4afd10:	85 c0                	test   eax,eax
+  4afd12:	74 1f                	je     0x4afd33
+  4afd14:	8a 86 39 01 00 00    	mov    al,BYTE PTR [esi+0x139]
+  4afd1a:	84 c0                	test   al,al
+  4afd1c:	74 07                	je     0x4afd25
+  4afd1e:	c6 86 39 01 00 00 00 	mov    BYTE PTR [esi+0x139],0x0
+  4afd25:	8b 16                	mov    edx,DWORD PTR [esi]
+  4afd27:	8b ce                	mov    ecx,esi
+  4afd29:	ff 52 48             	call   DWORD PTR [edx+0x48]
+  4afd2c:	8b 06                	mov    eax,DWORD PTR [esi]
+  4afd2e:	8b ce                	mov    ecx,esi
+  4afd30:	ff 50 4c             	call   DWORD PTR [eax+0x4c]
+  4afd33:	5e                   	pop    esi
+  4afd34:	c2               	ret    0x4

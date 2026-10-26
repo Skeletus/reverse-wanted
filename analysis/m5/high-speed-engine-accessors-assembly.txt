@@ -1,0 +1,320 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+006a1140 <.text+0x2a0140>:
+  6a1140:	08 d8                	or     %bl,%al
+  6a1142:	0d 90 93 8a 00       	or     $0x8a9390,%eax
+  6a1147:	83 c4 0c             	add    $0xc,%esp
+  6a114a:	c3                   	ret
+  6a114b:	cc                   	int3
+  6a114c:	cc                   	int3
+  6a114d:	cc                   	int3
+  6a114e:	cc                   	int3
+  6a114f:	cc                   	int3
+  6a1150:	d9 81 e8 00 00 00    	flds   0xe8(%ecx)
+  6a1156:	c3                   	ret
+  6a1157:	cc                   	int3
+  6a1158:	cc                   	int3
+  6a1159:	cc                   	int3
+  6a115a:	cc                   	int3
+  6a115b:	cc                   	int3
+  6a115c:	cc                   	int3
+  6a115d:	cc                   	int3
+  6a115e:	cc                   	int3
+  6a115f:	cc                   	int3
+  6a1160:	d9 81 04 01 00 00    	flds   0x104(%ecx)
+  6a1166:	c3                   	ret
+  6a1167:	cc                   	int3
+  6a1168:	cc                   	int3
+  6a1169:	cc                   	int3
+  6a116a:	cc                   	int3
+  6a116b:	cc                   	int3
+  6a116c:	cc                   	int3
+  6a116d:	cc                   	int3
+  6a116e:	cc                   	int3
+  6a116f:	cc                   	int3
+  6a1170:	d9 81 fc 00 00 00    	flds   0xfc(%ecx)
+  6a1176:	c3                   	ret
+  6a1177:	cc                   	int3
+  6a1178:	cc                   	int3
+  6a1179:	cc                   	int3
+  6a117a:	cc                   	int3
+  6a117b:	cc                   	int3
+  6a117c:	cc                   	int3
+  6a117d:	cc                   	int3
+  6a117e:	cc                   	int3
+  6a117f:	cc                   	int3
+  6a1180:	8a 81 f8 00 00 00    	mov    0xf8(%ecx),%al
+  6a1186:	c3                   	ret
+  6a1187:	cc                   	int3
+  6a1188:	cc                   	int3
+  6a1189:	cc                   	int3
+  6a118a:	cc                   	int3
+  6a118b:	cc                   	int3
+  6a118c:	cc                   	int3
+  6a118d:	cc                   	int3
+  6a118e:	cc                   	int3
+  6a118f:	cc                   	int3
+  6a1190:	8b 81 dc 00 00 00    	mov    0xdc(%ecx),%eax
+  6a1196:	d9 40 10             	flds   0x10(%eax)
+  6a1199:	d8 1d 68 09 89 00    	fcomps 0x890968
+  6a119f:	df e0                	fnstsw %ax
+  6a11a1:	f6 c4 41             	test   $0x41,%ah
+  6a11a4:	75 06                	jne    0x6a11ac
+  6a11a6:	b8 01 00 00 00       	mov    $0x1,%eax
+  6a11ab:	c3                   	ret
+  6a11ac:	33 c0                	xor    %eax,%eax
+  6a11ae:	c3                   	ret
+  6a11af:	cc                   	int3
+  6a11b0:	8b 81 dc 00 00 00    	mov    0xdc(%ecx),%eax
+  6a11b6:	d9 40 08             	flds   0x8(%eax)
+  6a11b9:	c3                   	ret
+  6a11ba:	cc                   	int3
+  6a11bb:	cc                   	int3
+  6a11bc:	cc                   	int3
+  6a11bd:	cc                   	int3
+  6a11be:	cc                   	int3
+  6a11bf:	cc                   	int3
+  6a11c0:	d9 44 24 04          	flds   0x4(%esp)
+  6a11c4:	d8 81 fc 00 00 00    	fadds  0xfc(%ecx)
+  6a11ca:	d9 54 24 04          	fsts   0x4(%esp)
+  6a11ce:	d8 1d 6c 09 89 00    	fcomps 0x89096c
+  6a11d4:	df e0                	fnstsw %ax
+  6a11d6:	f6 c4 05             	test   $0x5,%ah
+  6a11d9:	7a 24                	jp     0x6a11ff
+  6a11db:	d9 44 24 04          	flds   0x4(%esp)
+  6a11df:	d9 05 68 09 89 00    	flds   0x890968
+  6a11e5:	d8 5c 24 04          	fcomps 0x4(%esp)
+  6a11e9:	df e0                	fnstsw %ax
+  6a11eb:	f6 c4 41             	test   $0x41,%ah
+  6a11ee:	75 15                	jne    0x6a1205
+  6a11f0:	dd d8                	fstp   %st(0)
+  6a11f2:	c7 81 fc 00 00 00 00 	movl   $0x0,0xfc(%ecx)
+  6a11f9:	00 00 00 
+  6a11fc:	c2 04 00             	ret    $0x4
+  6a11ff:	d9 05 6c 09 89 00    	flds   0x89096c
+  6a1205:	d9 99 fc 00 00 00    	fstps  0xfc(%ecx)
+  6a120b:	c2 04 00             	ret    $0x4
+  6a120e:	cc                   	int3
+  6a120f:	cc                   	int3
+  6a1210:	d9 05 6c 09 89 00    	flds   0x89096c
+  6a1216:	c3                   	ret
+  6a1217:	cc                   	int3
+  6a1218:	cc                   	int3
+  6a1219:	cc                   	int3
+  6a121a:	cc                   	int3
+  6a121b:	cc                   	int3
+  6a121c:	cc                   	int3
+  6a121d:	cc                   	int3
+  6a121e:	cc                   	int3
+  6a121f:	cc                   	int3
+  6a1220:	8a 81 cc 00 00 00    	mov    0xcc(%ecx),%al
+  6a1226:	c3                   	ret
+  6a1227:	cc                   	int3
+  6a1228:	cc                   	int3
+  6a1229:	cc                   	int3
+  6a122a:	cc                   	int3
+  6a122b:	cc                   	int3
+  6a122c:	cc                   	int3
+  6a122d:	cc                   	int3
+  6a122e:	cc                   	int3
+  6a122f:	cc                   	int3
+  6a1230:	d9 41 70             	flds   0x70(%ecx)
+  6a1233:	d8 1d 68 09 89 00    	fcomps 0x890968
+  6a1239:	df e0                	fnstsw %ax
+  6a123b:	f6 c4 41             	test   $0x41,%ah
+  6a123e:	75 06                	jne    0x6a1246
+  6a1240:	b8 01 00 00 00       	mov    $0x1,%eax
+  6a1245:	c3                   	ret
+  6a1246:	33 c0                	xor    %eax,%eax
+  6a1248:	c3                   	ret
+  6a1249:	cc                   	int3
+  6a124a:	cc                   	int3
+  6a124b:	cc                   	int3
+  6a124c:	cc                   	int3
+  6a124d:	cc                   	int3
+  6a124e:	cc                   	int3
+  6a124f:	cc                   	int3
+  6a1250:	8b 51 1c             	mov    0x1c(%ecx),%edx
+  6a1253:	33 c0                	xor    %eax,%eax
+  6a1255:	85 d2                	test   %edx,%edx
+  6a1257:	0f 94 c0             	sete   %al
+  6a125a:	c3                   	ret
+  6a125b:	cc                   	int3
+  6a125c:	cc                   	int3
+  6a125d:	cc                   	int3
+  6a125e:	cc                   	int3
+  6a125f:	cc                   	int3
+  6a1260:	8b 41 1c             	mov    0x1c(%ecx),%eax
+  6a1263:	c3                   	ret
+  6a1264:	cc                   	int3
+  6a1265:	cc                   	int3
+  6a1266:	cc                   	int3
+  6a1267:	cc                   	int3
+  6a1268:	cc                   	int3
+  6a1269:	cc                   	int3
+  6a126a:	cc                   	int3
+  6a126b:	cc                   	int3
+  6a126c:	cc                   	int3
+  6a126d:	cc                   	int3
+  6a126e:	cc                   	int3
+  6a126f:	cc                   	int3
+  6a1270:	d9 41 24             	flds   0x24(%ecx)
+  6a1273:	d8 1d 68 09 89 00    	fcomps 0x890968
+  6a1279:	df e0                	fnstsw %ax
+  6a127b:	f6 c4 41             	test   $0x41,%ah
+  6a127e:	75 03                	jne    0x6a1283
+  6a1280:	b0 01                	mov    $0x1,%al
+  6a1282:	c3                   	ret
+  6a1283:	32 c0                	xor    %al,%al
+  6a1285:	c3                   	ret
+  6a1286:	cc                   	int3
+  6a1287:	cc                   	int3
+  6a1288:	cc                   	int3
+  6a1289:	cc                   	int3
+  6a128a:	cc                   	int3
+  6a128b:	cc                   	int3
+  6a128c:	cc                   	int3
+  6a128d:	cc                   	int3
+  6a128e:	cc                   	int3
+  6a128f:	cc                   	int3
+  6a1290:	b8 01 00 00 00       	mov    $0x1,%eax
+  6a1295:	c3                   	ret
+  6a1296:	cc                   	int3
+  6a1297:	cc                   	int3
+  6a1298:	cc                   	int3
+  6a1299:	cc                   	int3
+  6a129a:	cc                   	int3
+  6a129b:	cc                   	int3
+  6a129c:	cc                   	int3
+  6a129d:	cc                   	int3
+  6a129e:	cc                   	int3
+  6a129f:	cc                   	int3
+  6a12a0:	33 c0                	xor    %eax,%eax
+  6a12a2:	c2 08 00             	ret    $0x8
+  6a12a5:	cc                   	int3
+  6a12a6:	cc                   	int3
+  6a12a7:	cc                   	int3
+  6a12a8:	cc                   	int3
+  6a12a9:	cc                   	int3
+  6a12aa:	cc                   	int3
+  6a12ab:	cc                   	int3
+  6a12ac:	cc                   	int3
+  6a12ad:	cc                   	int3
+  6a12ae:	cc                   	int3
+  6a12af:	cc                   	int3
+  6a12b0:	33 c0                	xor    %eax,%eax
+  6a12b2:	c3                   	ret
+  6a12b3:	cc                   	int3
+  6a12b4:	cc                   	int3
+  6a12b5:	cc                   	int3
+  6a12b6:	cc                   	int3
+  6a12b7:	cc                   	int3
+  6a12b8:	cc                   	int3
+  6a12b9:	cc                   	int3
+  6a12ba:	cc                   	int3
+  6a12bb:	cc                   	int3
+  6a12bc:	cc                   	int3
+  6a12bd:	cc                   	int3
+  6a12be:	cc                   	int3
+  6a12bf:	cc                   	int3
+  6a12c0:	8a 44 24 04          	mov    0x4(%esp),%al
+  6a12c4:	88 81 ec 00 00 00    	mov    %al,0xec(%ecx)
+  6a12ca:	c2 04 00             	ret    $0x4
+  6a12cd:	cc                   	int3
+  6a12ce:	cc                   	int3
+  6a12cf:	cc                   	int3
+  6a12d0:	8a 44 24 04          	mov    0x4(%esp),%al
+  6a12d4:	8b 54 24 0c          	mov    0xc(%esp),%edx
+  6a12d8:	88 81 e0 00 00 00    	mov    %al,0xe0(%ecx)
+  6a12de:	8b 81 80 00 00 00    	mov    0x80(%ecx),%eax
+  6a12e4:	d9 40 58             	flds   0x58(%eax)
+  6a12e7:	d8 60 5c             	fsubs  0x5c(%eax)
+  6a12ea:	d8 4c 24 08          	fmuls  0x8(%esp)
+  6a12ee:	d8 40 5c             	fadds  0x5c(%eax)
+  6a12f1:	89 91 e8 00 00 00    	mov    %edx,0xe8(%ecx)
+  6a12f7:	d9 99 e4 00 00 00    	fstps  0xe4(%ecx)
+  6a12fd:	c2 0c 00             	ret    $0xc
+  6a1300:	83 e9 08             	sub    $0x8,%ecx
+  6a1303:	e9 28 ef 00 00       	jmp    0x6b0230
+  6a1308:	cc                   	int3
+  6a1309:	cc                   	int3
+  6a130a:	cc                   	int3
+  6a130b:	cc                   	int3
+  6a130c:	cc                   	int3
+  6a130d:	cc                   	int3
+  6a130e:	cc                   	int3
+  6a130f:	cc                   	int3
+  6a1310:	83 e9 4c             	sub    $0x4c,%ecx
+  6a1313:	e9 18 ef 00 00       	jmp    0x6b0230
+  6a1318:	cc                   	int3
+  6a1319:	cc                   	int3
+  6a131a:	cc                   	int3
+  6a131b:	cc                   	int3
+  6a131c:	cc                   	int3
+  6a131d:	cc                   	int3
+  6a131e:	cc                   	int3
+  6a131f:	cc                   	int3
+  6a1320:	83 e9 54             	sub    $0x54,%ecx
+  6a1323:	e9 08 ef 00 00       	jmp    0x6b0230
+  6a1328:	cc                   	int3
+  6a1329:	cc                   	int3
+  6a132a:	cc                   	int3
+  6a132b:	cc                   	int3
+  6a132c:	cc                   	int3
+  6a132d:	cc                   	int3
+  6a132e:	cc                   	int3
+  6a132f:	cc                   	int3
+  6a1330:	83 e9 60             	sub    $0x60,%ecx
+  6a1333:	e9 f8 ee 00 00       	jmp    0x6b0230
+  6a1338:	cc                   	int3
+  6a1339:	cc                   	int3
+  6a133a:	cc                   	int3
+  6a133b:	cc                   	int3
+  6a133c:	cc                   	int3
+  6a133d:	cc                   	int3
+  6a133e:	cc                   	int3
+  6a133f:	cc                   	int3
+  6a1340:	8b 81 8c 00 00 00    	mov    0x8c(%ecx),%eax
+  6a1346:	d9 40 54             	flds   0x54(%eax)
+  6a1349:	c3                   	ret
+  6a134a:	cc                   	int3
+  6a134b:	cc                   	int3
+  6a134c:	cc                   	int3
+  6a134d:	cc                   	int3
+  6a134e:	cc                   	int3
+  6a134f:	cc                   	int3
+  6a1350:	8b 81 8c 00 00 00    	mov    0x8c(%ecx),%eax
+  6a1356:	d9 40 58             	flds   0x58(%eax)
+  6a1359:	c3                   	ret
+  6a135a:	cc                   	int3
+  6a135b:	cc                   	int3
+  6a135c:	cc                   	int3
+  6a135d:	cc                   	int3
+  6a135e:	cc                   	int3
+  6a135f:	cc                   	int3
+  6a1360:	8b 81 8c 00 00 00    	mov    0x8c(%ecx),%eax
+  6a1366:	d9 40 5c             	flds   0x5c(%eax)
+  6a1369:	c3                   	ret
+  6a136a:	cc                   	int3
+  6a136b:	cc                   	int3
+  6a136c:	cc                   	int3
+  6a136d:	cc                   	int3
+  6a136e:	cc                   	int3
+  6a136f:	cc                   	int3
+  6a1370:	51                   	push   %ecx
+  6a1371:	53                   	push   %ebx
+  6a1372:	56                   	push   %esi
+  6a1373:	8b f1                	mov    %ecx,%esi
+  6a1375:	8b 86 e8 00 00 00    	mov    0xe8(%esi),%eax
+  6a137b:	57                   	push   %edi
+  6a137c:	8b d8                	mov    %eax,%ebx
+  6a137e:	8d be 84 00 00 00    	lea    0x84(%esi),%edi
+  6a1384:	53                   	push   %ebx
+  6a1385:	57                   	push   %edi
+  6a1386:	89 44 24 14          	mov    %eax,0x14(%esp)
+  6a138a:	e8 51 1c fd ff       	call   0x672fe0
+  6a138f:	d9                   	.byte 0xd9

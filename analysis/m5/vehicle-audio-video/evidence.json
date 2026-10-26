@@ -1,0 +1,64 @@
+{
+  "metadata": {
+    "channels": 2,
+    "sample_rate": 48000,
+    "bits_per_sample": 16,
+    "decoder": "Windows Media Foundation installed audio decoder",
+    "first_sample_100ns": 0,
+    "last_sample_100ns": 2903039999,
+    "packets": 13609,
+    "max_pcm_timestamp_error_100ns": 1,
+    "source": "D:\\Repositorios Github\\reverse-most-wanted\\video-gameplay\\gameplay-video.mp4",
+    "source_sha256": "04cf05f9a613f525165af122560e360d3b3e593bef2c7421bc1b68b05b4c8a8a",
+    "container": {
+      "sample_entry": "mp4a",
+      "channels": 2,
+      "sample_size_bits": 16,
+      "sample_rate": 48000.0,
+      "esds_hex": "000000000380808025000200048080801740150000000002f0ea0002f0ea0580808005119056e500068080800102",
+      "limitation": "mp4a/ESDS describe recorded mix encoding, not original game sample encoding"
+    },
+    "sample_frames": 13935616,
+    "duration_seconds": 290.32533333333333,
+    "peak": 0.92816162109375,
+    "clipping_samples": 0,
+    "original_transmission": "manual throughout; Q downshift / E upshift, user confirmed",
+    "limitations": [
+      "Recorded mix includes environmental/UI sounds and encoding artifacts; music isolation is not established.",
+      "Spectral peaks are not engine RPM or isolated engine harmonics.",
+      "Video does not include synchronized keyboard/physics telemetry."
+    ]
+  },
+  "clips": [
+    {
+      "file": "spawn-launch-026-036.wav",
+      "start": 26,
+      "end": 36,
+      "sha256": "1312ac2922f63fc16fe1b2e362f911ffaae650178437ac2d0fa495bfe388c21f"
+    },
+    {
+      "file": "early-turn-brake-036-044.wav",
+      "start": 36,
+      "end": 44,
+      "sha256": "481a080117b25352af7c2bd6ebb10ae981a7ba812f1d141da32df930bd299032"
+    },
+    {
+      "file": "high-speed-123-136.wav",
+      "start": 123,
+      "end": 136,
+      "sha256": "754e2635e9bde71eb5f14b4e73efbfd769d683d7168d9894ad0da2ea2a23f1a0"
+    },
+    {
+      "file": "road-bend-150-155.wav",
+      "start": 150,
+      "end": 155,
+      "sha256": "40ecc5b9b396a455ccf4e61651540f8cf4cbee0bc79ad977d054e77c99bcab9b"
+    },
+    {
+      "file": "late-stop-restart-274-283.wav",
+      "start": 274,
+      "end": 283,
+      "sha256": "154f3b1cd6c00c524a665511b2a630d6d758ad36696ae2624eeedd4391eb9f41"
+    }
+  ]
+}

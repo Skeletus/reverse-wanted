@@ -1,0 +1,79 @@
+{
+  "source": "D:\\NFS MW\\Need for Speed Most Wanted 2005\\GLOBAL\\GLOBALB.BUN",
+  "sha256": "a5c9a3d5365117637ab815fb16a28dfc65d6e44857b008fded219f298052e58c",
+  "authority": "original static asset plus decoded consumer; runtime equivalence not measured",
+  "parent_chunk": {
+    "offset": "0x22d008",
+    "id": "0x8003b900",
+    "payload_size": "0x131e0"
+  },
+  "child_chunk": {
+    "offset": "0x234090",
+    "id": "0x3b901",
+    "payload_size": "0x318",
+    "alignment_padding_bytes": 8
+  },
+  "key_file_offset": "0x2340a0",
+  "key": "0xcae3e635",
+  "count": 10,
+  "first_record_file_offset": "0x2340b0",
+  "half_extents_file_offset": "0x2340c0",
+  "half_extents_i16": [
+    938,
+    621,
+    2284
+  ],
+  "scale_f32": 0.0010000000474974513,
+  "half_extents_f32": [
+    0.9380000233650208,
+    0.6210000514984131,
+    2.2840001583099365
+  ],
+  "pvehicle_layout_file_offset": "0x2eb00",
+  "mass_layout_offset": "0x38",
+  "mass": 1300.0,
+  "inertia_scale_layout_offsets": [
+    "0x0",
+    "0x4",
+    "0x8"
+  ],
+  "inertia_scale": [
+    1.0,
+    2.0,
+    1.0
+  ],
+  "inertia_coefficient_f32": 0.0833333358168602,
+  "inertia_diagonal_f32_estimate": [
+    2427.662353515625,
+    5283.63427734375,
+    548.3768920898438
+  ],
+  "rounding_note": "f64 stands in for native x87 extended precision; native observed f32 spills modeled; no bit parity claim",
+  "attributes_sha256": "3d0362f2c052b2f93576852f504cb7806b14eefbf83b8531d45dc1d430ec6337",
+  "initial_local_com": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "com_layout_class": "rigidbodyspecs",
+  "com_layout_class_hash": "0x7c90bb38",
+  "com_layout_name": "racers",
+  "com_layout_name_hash": "0xa6abc921",
+  "com_layout_file_offset": "0x119e0",
+  "com_offset": "0x90",
+  "com_provenance": [
+    "BMW pvehicle parent hash0xa6abc921 (racers)",
+    "pvehicle racers rigidbodyspecs reference7c90bb38/a6abc921",
+    "rigidbodyspecs racers layout+0x90 vector",
+    "6b59f0 copies layout+0x90 to body+0xf0"
+  ],
+  "bounds_loader_provenance": [
+    "687240 accepts8003b900 and registers92c5b8",
+    "6870e0 aligns child payload(child+0x17)&~15 and indexeskey/pointer",
+    "66a7d0 preservesECX alignedrecordbase while relocating otherrecordlinks",
+    "681340 binarysearchkey returns pointer",
+    "689820 lookup pvehicle+0x18 then firstrecord+0x10",
+    "689020 stores model pointer+0x178",
+    "685240 signedshortmodel+0x10,+0x12,+0x14 scale0.001"
+  ]
+}

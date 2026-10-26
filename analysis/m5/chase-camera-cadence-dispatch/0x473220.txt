@@ -1,0 +1,51 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00473220
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00473220, 0047325c]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void __thiscall M5_0x473220(int param_1,int param_2)
+
+{
+  int iVar1;
+  
+  if ((*(int *)(param_1 + 0x30) != 0) &&
+     (*(int *)(param_2 + 0x10) == *(int *)(*(int *)(param_1 + 0x30) + 0x94))) {
+    iVar1 = *(int *)(param_1 + 0x28);
+    if (*(float *)(iVar1 + 0xb4) < _DAT_00890968 != (*(float *)(iVar1 + 0xb4) == _DAT_00890968)) {
+      *(undefined1 *)(iVar1 + 0xa2) = 1;
+    }
+    *(undefined1 *)(iVar1 + 0xa4) = 1;
+  }
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+00473220 MOV EAX,dword ptr [ECX + 0x30]
+00473223 TEST EAX,EAX
+00473225 JZ 0x0047325a
+  CONDITIONAL_JUMP -> 0047325a
+00473227 MOV EDX,dword ptr [ESP + 0x4]
+0047322b MOV EDX,dword ptr [EDX + 0x10]
+0047322e CMP EDX,dword ptr [EAX + 0x94]
+00473234 JNZ 0x0047325a
+  CONDITIONAL_JUMP -> 0047325a
+00473236 MOV ECX,dword ptr [ECX + 0x28]
+00473239 FLD float ptr [ECX + 0xb4]
+0047323f MOV DL,0x1
+00473241 FCOMP float ptr [0x00890968]
+  READ -> 00890968
+00473247 FNSTSW AX
+00473249 TEST AH,0x41
+0047324c JP 0x00473254
+  CONDITIONAL_JUMP -> 00473254
+0047324e MOV byte ptr [ECX + 0xa2],DL
+00473254 MOV byte ptr [ECX + 0xa4],DL
+0047325a RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)

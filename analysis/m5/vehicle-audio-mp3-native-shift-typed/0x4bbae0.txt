@@ -1,0 +1,77 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 004bbae0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[004bbae0, 004bbb40]]
+Type provenance: Original jump-table blocks plus ECX this/RET purge/x87 float helper signatures refined in M5AudioShiftTyped.java; indirect virtual calls remain unresolved and assembly is authoritative.
+
+
+void __thiscall M5_0x4bbae0(void *this,float arg1)
+
+{
+  float10 fVar1;
+  
+  switch(*(undefined4 *)((int)this + 0x38)) {
+  case 1:
+  case 4:
+  case 5:
+  case 6:
+    M5_0x4b0320((void *)((int)this + 0x6c),arg1);
+    return;
+  case 2:
+  case 3:
+  case 7:
+    fVar1 = (float10)(**(code **)(**(int **)(*(int *)((int)this + 0x28) + 0x30) + 0x34))();
+    *(float *)((int)this + 0x78) = (float)fVar1;
+    M5_0x4b0320((void *)((int)this + 0x6c),arg1);
+    if (*(char *)((int)this + 0x84) != '\0') {
+      *(float *)((int)this + 0x80) = (float)fVar1;
+    }
+  }
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+004bbae0 PUSH ECX
+004bbae1 PUSH ESI
+004bbae2 MOV ESI,ECX
+004bbae4 MOV EAX,dword ptr [ESI + 0x38]
+004bbae7 DEC EAX
+004bbae8 CMP EAX,0x6
+004bbaeb JA 0x004bbb3c
+  CONDITIONAL_JUMP -> 004bbb3c
+004bbaed MOVZX EAX,byte ptr [EAX + 0x4bbb4c]
+004bbaf4 JMP dword ptr [EAX*0x4 + 0x4bbb44]
+004bbafb MOV ECX,dword ptr [ESP + 0xc]
+004bbaff PUSH ECX
+004bbb00 LEA ECX,[ESI + 0x6c]
+004bbb03 CALL 0x004b0320
+  UNCONDITIONAL_CALL -> 004b0320
+004bbb08 POP ESI
+004bbb09 POP ECX
+004bbb0a RET 0x4
+004bbb0d MOV EDX,dword ptr [ESI + 0x28]
+004bbb10 MOV ECX,dword ptr [EDX + 0x30]
+004bbb13 MOV EAX,dword ptr [ECX]
+004bbb15 CALL dword ptr [EAX + 0x34]
+004bbb18 FST float ptr [ESP + 0x4]
+004bbb1c MOV ECX,dword ptr [ESP + 0xc]
+004bbb20 FSTP float ptr [ESI + 0x78]
+004bbb23 ADD ESI,0x6c
+004bbb26 PUSH ECX
+004bbb27 MOV ECX,ESI
+004bbb29 CALL 0x004b0320
+  UNCONDITIONAL_CALL -> 004b0320
+004bbb2e MOV AL,byte ptr [ESI + 0x18]
+004bbb31 TEST AL,AL
+004bbb33 JZ 0x004bbb3c
+  CONDITIONAL_JUMP -> 004bbb3c
+004bbb35 MOV EDX,dword ptr [ESP + 0x4]
+004bbb39 MOV dword ptr [ESI + 0x14],EDX
+004bbb3c POP ESI
+004bbb3d POP ECX
+004bbb3e RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)
+004c4ee8 UNCONDITIONAL_CALL

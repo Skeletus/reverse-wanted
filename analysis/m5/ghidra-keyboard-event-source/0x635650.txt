@@ -1,0 +1,67 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00635650
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00635650, 0063569c]]
+Type provenance: Assembly-supported ECX auto-this and x87 return signatures from tools/M5SteeringTyped.java; semantic parameter names inferred.
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 __fastcall M5_0x635650(undefined4 param_1)
+
+{
+  undefined4 *puVar1;
+  undefined4 uVar2;
+  
+  if (_DAT_00920e50 <= _DAT_00920e54) {
+    uVar2 = (**(code **)(_DAT_00920e48 + 0xc))(_DAT_00920e54 + 1);
+    func_0x00635080(uVar2);
+  }
+  puVar1 = (undefined4 *)(_DAT_00920e4c + _DAT_00920e54 * 4);
+  if (puVar1 != (undefined4 *)0x0) {
+    *puVar1 = param_1;
+  }
+  _DAT_00920e54 = _DAT_00920e54 + 1;
+  return param_1;
+}
+
+
+ASSEMBLY AND REFERENCES
+00635650 MOV EAX,[0x00920e54]
+  READ -> 00920e54
+00635655 PUSH ESI
+00635656 MOV ESI,ECX
+00635658 CMP EAX,dword ptr [0x00920e50]
+  READ -> 00920e50
+0063565e JC 0x0063567f
+  CONDITIONAL_JUMP -> 0063567f
+00635660 INC EAX
+00635661 PUSH EAX
+00635662 MOV EAX,[0x00920e48]
+  READ -> 00920e48
+00635667 MOV ECX,0x920e48
+0063566c CALL dword ptr [EAX + 0xc]
+0063566f PUSH EAX
+00635670 MOV ECX,0x920e48
+00635675 CALL 0x00635080
+  UNCONDITIONAL_CALL -> 00635080
+0063567a MOV EAX,[0x00920e54]
+  READ -> 00920e54
+0063567f MOV ECX,dword ptr [0x00920e4c]
+  READ -> 00920e4c
+00635685 LEA ECX,[ECX + EAX*0x4]
+00635688 TEST ECX,ECX
+0063568a JZ 0x00635693
+  CONDITIONAL_JUMP -> 00635693
+0063568c MOV dword ptr [ECX],ESI
+0063568e MOV EAX,[0x00920e54]
+  READ -> 00920e54
+00635693 INC EAX
+00635694 MOV [0x00920e54],EAX
+  WRITE -> 00920e54
+00635699 MOV EAX,ESI
+0063569b POP ESI
+0063569c RET
+
+ENTRY XREFS (bounded to decoded seeds)

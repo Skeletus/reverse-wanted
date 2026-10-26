@@ -1,0 +1,120 @@
+{
+  "scope": "M1 initial independently testable asset ingestion",
+  "milestone": "M1",
+  "status": "incomplete",
+  "questions": [
+    {
+      "question": "Were prior geometry/texture findings enough for M1 rendering?",
+      "status": "answered",
+      "conclusion": "No: geometry vertex semantics, materials, transforms and part selection were missing; seven of ten textures decoded.",
+      "sources": [
+        "../../MILESTONES.md",
+        "../asset-formats/texture-findings.txt"
+      ]
+    },
+    {
+      "question": "What is the native mesh loading layout?",
+      "status": "answered-for-sampled-profile",
+      "conclusion": "Aligned header/material/index/vertex regions and format-4 vertex declaration established.",
+      "sources": [
+        "rea/008-mesh-loader.json",
+        "rea/020-format-config.json",
+        "rea/022-format4-declaration.json",
+        "rea/023-declaration-maps.json",
+        "mesh-layout-validation.json"
+      ]
+    },
+    {
+      "question": "Does independent Rust ingestion work on the original BMW?",
+      "status": "answered",
+      "conclusion": "97 solids/meshes,31691 vertices,75636 indices,238 material records; seven decoded textures and three explicit HUFF unsupported.",
+      "sources": [
+        "rust-solids.txt",
+        "rust-meshes.txt",
+        "rust-textures.txt",
+        "validation.txt"
+      ]
+    },
+    {
+      "question": "Can the stock car be assembled and drawn faithfully?",
+      "status": "unresolved",
+      "conclusion": "Draw partitions, texture bindings, part/LOD selection and transforms need targeted consumer analysis.",
+      "sources": [
+        "geometry-findings.md"
+      ]
+    },
+    {
+      "question": "Is the M1 standalone interactive viewer complete?",
+      "status": "no",
+      "conclusion": "No renderer/window/camera or comparison with original game yet.",
+      "sources": [
+        "../../RUST.md"
+      ]
+    },
+    {
+      "question": "Were the original inputs changed?",
+      "status": "answered",
+      "conclusion": "Nine inspected game input hashes still match previous investigation.",
+      "sources": [
+        "input-integrity.json"
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "address": "0x64a8b0",
+      "evidence_id": "ev_64c190737c15a3680cad3b392295f2875288e03d522b0b5f0ab3fc1e8a0b73e0",
+      "response": "rea/002-chunk-handler.json"
+    },
+    {
+      "address": "0x5070e0",
+      "evidence_id": "ev_d92de46ffed39f18a0d07dfba0062641e1f2c1b534e7aec77b9768f8ab5dd8c5",
+      "response": "rea/007-solid-loader.json"
+    },
+    {
+      "address": "0x6e3ee0",
+      "evidence_id": "ev_066389a2c0bdd8068fc59f3cebe1297ddc48bea62d00554667bda30e74c9d765",
+      "response": "rea/008-mesh-loader.json"
+    },
+    {
+      "address": "0x501760",
+      "evidence_id": "ev_0453e20e70f1191de7c78b85191af77f684a8026f9831b5f41c109ea8717cf17",
+      "response": "rea/009-directory-loader.json"
+    },
+    {
+      "address": "0x5018f0",
+      "evidence_id": "ev_725deb7c6c5430e0facd97b570b3cb5aa018bdddcd0b795e175da5641a9dd261",
+      "response": "rea/013-solid-lookup.json"
+    },
+    {
+      "address": "0x501870",
+      "evidence_id": "ev_ec103be6a5ce0ad6fb568d7b9b2869f1400b7c64efd2e8c00602187889ec5f3f",
+      "response": "rea/016-directory-caller.json"
+    },
+    {
+      "address": "0x507680",
+      "evidence_id": "ev_39b17190e36685a127ab1798e8d5e4b96e810d5506b0b22e0f08993f63caa2ad",
+      "response": "rea/017-solid-caller.json"
+    },
+    {
+      "address": "0x6c5d20",
+      "evidence_id": "ev_2634a28d84aca446ad54b1c4bee86013bddd6da94c22ad450981ef9026da6d91",
+      "response": "rea/018-format-table-function.json"
+    },
+    {
+      "address": "0x6d6000",
+      "evidence_id": "ev_71cb939036e8b5117d3b2034dfe97049e6b5fbeed67fc047898c8126cdbcd6a0",
+      "response": "rea/019-format-init-function.json"
+    },
+    {
+      "address": "0x6d5c10",
+      "evidence_id": "ev_95279efcd445a34b4c746532124d66930a3e6904c706aca834ee3ed17fa49af3",
+      "response": "rea/020-format-config.json"
+    }
+  ],
+  "next_blocker": "Consumers of 104-byte material records: draw ranges and material/texture binding",
+  "limitations": [
+    "Static evidence and local-asset checks; no original runtime execution or behavior equivalence.",
+    "File directory24/name offsets empirical; vertex declaration and alignment native-derived."
+  ]
+}

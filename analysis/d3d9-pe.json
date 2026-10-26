@@ -1,0 +1,2790 @@
+{
+  "path": "D:\\NFS MW\\Need for Speed Most Wanted 2005\\d3d9.dll",
+  "size": 94720,
+  "sha256": "93f9da46317315c521cee4a2f48717442ca95c4ec751a225cca993b5ff46d337",
+  "machine": "0x14c",
+  "coff_timestamp_raw": 1589636671,
+  "image_base": "0x10000000",
+  "entry_point": "0x10002fd5",
+  "subsystem": 2,
+  "characteristics": "0x2102",
+  "sections": [
+    {
+      "name": ".text",
+      "virtual_size": 57637,
+      "rva": 4096,
+      "raw_size": 57856,
+      "raw_offset": 1024,
+      "characteristics": "0x60000020"
+    },
+    {
+      "name": ".rdata",
+      "virtual_size": 26602,
+      "rva": 65536,
+      "raw_size": 26624,
+      "raw_offset": 58880,
+      "characteristics": "0x40000040"
+    },
+    {
+      "name": ".data",
+      "virtual_size": 5228,
+      "rva": 94208,
+      "raw_size": 2560,
+      "raw_offset": 85504,
+      "characteristics": "0xc0000040"
+    },
+    {
+      "name": ".rsrc",
+      "virtual_size": 1384,
+      "rva": 102400,
+      "raw_size": 1536,
+      "raw_offset": 88064,
+      "characteristics": "0x40000040"
+    },
+    {
+      "name": ".reloc",
+      "virtual_size": 4612,
+      "rva": 106496,
+      "raw_size": 5120,
+      "raw_offset": 89600,
+      "characteristics": "0x42000040"
+    }
+  ],
+  "imports": [
+    {
+      "dll": "KERNEL32.dll",
+      "functions": [
+        {
+          "name": "QueryPerformanceCounter",
+          "iat_va": "0x10010000"
+        },
+        {
+          "name": "QueryPerformanceFrequency",
+          "iat_va": "0x10010004"
+        },
+        {
+          "name": "SleepEx",
+          "iat_va": "0x10010008"
+        },
+        {
+          "name": "GetSystemDirectoryA",
+          "iat_va": "0x1001000c"
+        },
+        {
+          "name": "FreeLibrary",
+          "iat_va": "0x10010010"
+        },
+        {
+          "name": "GetModuleFileNameA",
+          "iat_va": "0x10010014"
+        },
+        {
+          "name": "GetModuleHandleExA",
+          "iat_va": "0x10010018"
+        },
+        {
+          "name": "GetProcAddress",
+          "iat_va": "0x1001001c"
+        },
+        {
+          "name": "LoadLibraryA",
+          "iat_va": "0x10010020"
+        },
+        {
+          "name": "GetPrivateProfileIntA",
+          "iat_va": "0x10010024"
+        },
+        {
+          "name": "WriteConsoleW",
+          "iat_va": "0x10010028"
+        },
+        {
+          "name": "CreateFileW",
+          "iat_va": "0x1001002c"
+        },
+        {
+          "name": "SetFilePointerEx",
+          "iat_va": "0x10010030"
+        },
+        {
+          "name": "CloseHandle",
+          "iat_va": "0x10010034"
+        },
+        {
+          "name": "EnterCriticalSection",
+          "iat_va": "0x10010038"
+        },
+        {
+          "name": "LeaveCriticalSection",
+          "iat_va": "0x1001003c"
+        },
+        {
+          "name": "InitializeCriticalSectionAndSpinCount",
+          "iat_va": "0x10010040"
+        },
+        {
+          "name": "DeleteCriticalSection",
+          "iat_va": "0x10010044"
+        },
+        {
+          "name": "SetEvent",
+          "iat_va": "0x10010048"
+        },
+        {
+          "name": "ResetEvent",
+          "iat_va": "0x1001004c"
+        },
+        {
+          "name": "WaitForSingleObjectEx",
+          "iat_va": "0x10010050"
+        },
+        {
+          "name": "CreateEventW",
+          "iat_va": "0x10010054"
+        },
+        {
+          "name": "GetModuleHandleW",
+          "iat_va": "0x10010058"
+        },
+        {
+          "name": "IsDebuggerPresent",
+          "iat_va": "0x1001005c"
+        },
+        {
+          "name": "UnhandledExceptionFilter",
+          "iat_va": "0x10010060"
+        },
+        {
+          "name": "SetUnhandledExceptionFilter",
+          "iat_va": "0x10010064"
+        },
+        {
+          "name": "GetStartupInfoW",
+          "iat_va": "0x10010068"
+        },
+        {
+          "name": "IsProcessorFeaturePresent",
+          "iat_va": "0x1001006c"
+        },
+        {
+          "name": "GetCurrentProcess",
+          "iat_va": "0x10010070"
+        },
+        {
+          "name": "TerminateProcess",
+          "iat_va": "0x10010074"
+        },
+        {
+          "name": "GetCurrentProcessId",
+          "iat_va": "0x10010078"
+        },
+        {
+          "name": "GetCurrentThreadId",
+          "iat_va": "0x1001007c"
+        },
+        {
+          "name": "GetSystemTimeAsFileTime",
+          "iat_va": "0x10010080"
+        },
+        {
+          "name": "InitializeSListHead",
+          "iat_va": "0x10010084"
+        },
+        {
+          "name": "RtlUnwind",
+          "iat_va": "0x10010088"
+        },
+        {
+          "name": "RaiseException",
+          "iat_va": "0x1001008c"
+        },
+        {
+          "name": "InterlockedFlushSList",
+          "iat_va": "0x10010090"
+        },
+        {
+          "name": "GetLastError",
+          "iat_va": "0x10010094"
+        },
+        {
+          "name": "SetLastError",
+          "iat_va": "0x10010098"
+        },
+        {
+          "name": "EncodePointer",
+          "iat_va": "0x1001009c"
+        },
+        {
+          "name": "TlsAlloc",
+          "iat_va": "0x100100a0"
+        },
+        {
+          "name": "TlsGetValue",
+          "iat_va": "0x100100a4"
+        },
+        {
+          "name": "TlsSetValue",
+          "iat_va": "0x100100a8"
+        },
+        {
+          "name": "TlsFree",
+          "iat_va": "0x100100ac"
+        },
+        {
+          "name": "LoadLibraryExW",
+          "iat_va": "0x100100b0"
+        },
+        {
+          "name": "ExitProcess",
+          "iat_va": "0x100100b4"
+        },
+        {
+          "name": "GetModuleHandleExW",
+          "iat_va": "0x100100b8"
+        },
+        {
+          "name": "GetModuleFileNameW",
+          "iat_va": "0x100100bc"
+        },
+        {
+          "name": "HeapAlloc",
+          "iat_va": "0x100100c0"
+        },
+        {
+          "name": "HeapFree",
+          "iat_va": "0x100100c4"
+        },
+        {
+          "name": "FindClose",
+          "iat_va": "0x100100c8"
+        },
+        {
+          "name": "FindFirstFileExW",
+          "iat_va": "0x100100cc"
+        },
+        {
+          "name": "FindNextFileW",
+          "iat_va": "0x100100d0"
+        },
+        {
+          "name": "IsValidCodePage",
+          "iat_va": "0x100100d4"
+        },
+        {
+          "name": "GetACP",
+          "iat_va": "0x100100d8"
+        },
+        {
+          "name": "GetOEMCP",
+          "iat_va": "0x100100dc"
+        },
+        {
+          "name": "GetCPInfo",
+          "iat_va": "0x100100e0"
+        },
+        {
+          "name": "GetCommandLineA",
+          "iat_va": "0x100100e4"
+        },
+        {
+          "name": "GetCommandLineW",
+          "iat_va": "0x100100e8"
+        },
+        {
+          "name": "MultiByteToWideChar",
+          "iat_va": "0x100100ec"
+        },
+        {
+          "name": "WideCharToMultiByte",
+          "iat_va": "0x100100f0"
+        },
+        {
+          "name": "GetEnvironmentStringsW",
+          "iat_va": "0x100100f4"
+        },
+        {
+          "name": "FreeEnvironmentStringsW",
+          "iat_va": "0x100100f8"
+        },
+        {
+          "name": "LCMapStringW",
+          "iat_va": "0x100100fc"
+        },
+        {
+          "name": "GetProcessHeap",
+          "iat_va": "0x10010100"
+        },
+        {
+          "name": "GetStdHandle",
+          "iat_va": "0x10010104"
+        },
+        {
+          "name": "GetFileType",
+          "iat_va": "0x10010108"
+        },
+        {
+          "name": "GetStringTypeW",
+          "iat_va": "0x1001010c"
+        },
+        {
+          "name": "HeapSize",
+          "iat_va": "0x10010110"
+        },
+        {
+          "name": "HeapReAlloc",
+          "iat_va": "0x10010114"
+        },
+        {
+          "name": "SetStdHandle",
+          "iat_va": "0x10010118"
+        },
+        {
+          "name": "FlushFileBuffers",
+          "iat_va": "0x1001011c"
+        },
+        {
+          "name": "WriteFile",
+          "iat_va": "0x10010120"
+        },
+        {
+          "name": "GetConsoleCP",
+          "iat_va": "0x10010124"
+        },
+        {
+          "name": "GetConsoleMode",
+          "iat_va": "0x10010128"
+        },
+        {
+          "name": "DecodePointer",
+          "iat_va": "0x1001012c"
+        }
+      ]
+    },
+    {
+      "dll": "USER32.dll",
+      "functions": [
+        {
+          "name": "GetDesktopWindow",
+          "iat_va": "0x10010134"
+        },
+        {
+          "name": "SetWindowPos",
+          "iat_va": "0x10010138"
+        },
+        {
+          "name": "MonitorFromWindow",
+          "iat_va": "0x1001013c"
+        },
+        {
+          "name": "GetMonitorInfoA",
+          "iat_va": "0x10010140"
+        }
+      ]
+    }
+  ],
+  "ascii_strings": [
+    {
+      "file_offset": 77,
+      "va": null,
+      "text": "!This program cannot be run in DOS mode."
+    },
+    {
+      "file_offset": 520,
+      "va": null,
+      "text": ".text"
+    },
+    {
+      "file_offset": 559,
+      "va": null,
+      "text": "`.rdata"
+    },
+    {
+      "file_offset": 599,
+      "va": null,
+      "text": "@.data"
+    },
+    {
+      "file_offset": 640,
+      "va": null,
+      "text": ".rsrc"
+    },
+    {
+      "file_offset": 679,
+      "va": null,
+      "text": "@.reloc"
+    },
+    {
+      "file_offset": 1514,
+      "va": "0x100011ea",
+      "text": "Q@_^]"
+    },
+    {
+      "file_offset": 9908,
+      "va": "0x100032b4",
+      "text": "u\"hTz"
+    },
+    {
+      "file_offset": 10952,
+      "va": "0x100036c8",
+      "text": "5ineI"
+    },
+    {
+      "file_offset": 10963,
+      "va": "0x100036d3",
+      "text": "5Genu"
+    },
+    {
+      "file_offset": 11728,
+      "va": "0x100039d0",
+      "text": "Y__^["
+    },
+    {
+      "file_offset": 12558,
+      "va": "0x10003d0e",
+      "text": "QQSVWd"
+    },
+    {
+      "file_offset": 14780,
+      "va": "0x100045bc",
+      "text": "BVj(j"
+    },
+    {
+      "file_offset": 16398,
+      "va": "0x10004c0e",
+      "text": "uo_^["
+    },
+    {
+      "file_offset": 16963,
+      "va": "0x10004e43",
+      "text": "@_^[]"
+    },
+    {
+      "file_offset": 17007,
+      "va": "0x10004e6f",
+      "text": "9p u\""
+    },
+    {
+      "file_offset": 17049,
+      "va": "0x10004e99",
+      "text": "ft&9q"
+    },
+    {
+      "file_offset": 17221,
+      "va": "0x10004f45",
+      "text": "@_^[]"
+    },
+    {
+      "file_offset": 17309,
+      "va": "0x10004f9d",
+      "text": "j<hPZ"
+    },
+    {
+      "file_offset": 18543,
+      "va": "0x1000546f",
+      "text": "URPQQh"
+    },
+    {
+      "file_offset": 21027,
+      "va": "0x10005e23",
+      "text": "SVWUj"
+    },
+    {
+      "file_offset": 21189,
+      "va": "0x10005ec5",
+      "text": ";t$,v-"
+    },
+    {
+      "file_offset": 21328,
+      "va": "0x10005f50",
+      "text": "UQPXY]Y["
+    },
+    {
+      "file_offset": 26559,
+      "va": "0x100073bf",
+      "text": "< t3<"
+    },
+    {
+      "file_offset": 27019,
+      "va": "0x1000758b",
+      "text": "PPPPP"
+    },
+    {
+      "file_offset": 29488,
+      "va": "0x10007f30",
+      "text": "PPPPP"
+    },
+    {
+      "file_offset": 32485,
+      "va": "0x10008ae5",
+      "text": "SSSSj"
+    },
+    {
+      "file_offset": 33124,
+      "va": "0x10008d64",
+      "text": "SSSSS"
+    },
+    {
+      "file_offset": 33301,
+      "va": "0x10008e15",
+      "text": "WWWWW"
+    },
+    {
+      "file_offset": 34372,
+      "va": "0x10009244",
+      "text": "zSSSSj"
+    },
+    {
+      "file_offset": 35636,
+      "va": "0x10009734",
+      "text": "SVWh "
+    },
+    {
+      "file_offset": 36905,
+      "va": "0x10009c29",
+      "text": "*t`=+"
+    },
+    {
+      "file_offset": 37192,
+      "va": "0x10009d48",
+      "text": "f9:t!V"
+    },
+    {
+      "file_offset": 37314,
+      "va": "0x10009dc2",
+      "text": "WSVPP"
+    },
+    {
+      "file_offset": 40162,
+      "va": "0x1000a8e2",
+      "text": "j,hH]"
+    },
+    {
+      "file_offset": 40543,
+      "va": "0x1000aa5f",
+      "text": "~1WPQ"
+    },
+    {
+      "file_offset": 43974,
+      "va": "0x1000b7c6",
+      "text": "PPPPPPPP"
+    },
+    {
+      "file_offset": 44245,
+      "va": "0x1000b8d5",
+      "text": "9E WW"
+    },
+    {
+      "file_offset": 44361,
+      "va": "0x1000b949",
+      "text": "t1RWV"
+    },
+    {
+      "file_offset": 44705,
+      "va": "0x1000baa1",
+      "text": "PPPPPWS"
+    },
+    {
+      "file_offset": 44895,
+      "va": "0x1000bb5f",
+      "text": "PP9E u:PPVWP"
+    },
+    {
+      "file_offset": 45350,
+      "va": "0x1000bd26",
+      "text": "QQSVj8j@"
+    },
+    {
+      "file_offset": 45515,
+      "va": "0x1000bdcb",
+      "text": "Y_[^]"
+    },
+    {
+      "file_offset": 48561,
+      "va": "0x1000c9b1",
+      "text": "D:( t"
+    },
+    {
+      "file_offset": 57866,
+      "va": "0x1000ee0a",
+      "text": ">@s5f"
+    },
+    {
+      "file_offset": 58090,
+      "va": "0x1000eeea",
+      "text": "?@s-f"
+    },
+    {
+      "file_offset": 59832,
+      "va": "0x100103b8",
+      "text": "\\d3d9.ini"
+    },
+    {
+      "file_offset": 59844,
+      "va": "0x100103c4",
+      "text": "ForceWindowedMode"
+    },
+    {
+      "file_offset": 59872,
+      "va": "0x100103e0",
+      "text": "FPSLimit"
+    },
+    {
+      "file_offset": 59884,
+      "va": "0x100103ec",
+      "text": "\\d3d9.dll"
+    },
+    {
+      "file_offset": 59896,
+      "va": "0x100103f8",
+      "text": "D3DPERF_BeginEvent"
+    },
+    {
+      "file_offset": 59916,
+      "va": "0x1001040c",
+      "text": "D3DPERF_EndEvent"
+    },
+    {
+      "file_offset": 59936,
+      "va": "0x10010420",
+      "text": "D3DPERF_GetStatus"
+    },
+    {
+      "file_offset": 59956,
+      "va": "0x10010434",
+      "text": "D3DPERF_QueryRepeatFrame"
+    },
+    {
+      "file_offset": 59984,
+      "va": "0x10010450",
+      "text": "D3DPERF_SetMarker"
+    },
+    {
+      "file_offset": 60004,
+      "va": "0x10010464",
+      "text": "D3DPERF_SetOptions"
+    },
+    {
+      "file_offset": 60024,
+      "va": "0x10010478",
+      "text": "D3DPERF_SetRegion"
+    },
+    {
+      "file_offset": 60044,
+      "va": "0x1001048c",
+      "text": "DebugSetLevel"
+    },
+    {
+      "file_offset": 60060,
+      "va": "0x1001049c",
+      "text": "DebugSetMute"
+    },
+    {
+      "file_offset": 60076,
+      "va": "0x100104ac",
+      "text": "Direct3D9EnableMaximizedWindowedModeShim"
+    },
+    {
+      "file_offset": 60120,
+      "va": "0x100104d8",
+      "text": "Direct3DCreate9"
+    },
+    {
+      "file_offset": 60136,
+      "va": "0x100104e8",
+      "text": "Direct3DCreate9Ex"
+    },
+    {
+      "file_offset": 60156,
+      "va": "0x100104fc",
+      "text": "Direct3DShaderValidatorCreate9"
+    },
+    {
+      "file_offset": 60188,
+      "va": "0x1001051c",
+      "text": "PSGPError"
+    },
+    {
+      "file_offset": 60200,
+      "va": "0x10010528",
+      "text": "PSGPSampleTexture"
+    },
+    {
+      "file_offset": 60384,
+      "va": "0x100105e0",
+      "text": "SleepConditionVariableCS"
+    },
+    {
+      "file_offset": 60412,
+      "va": "0x100105fc",
+      "text": "WakeAllConditionVariable"
+    },
+    {
+      "file_offset": 60496,
+      "va": "0x10010650",
+      "text": "Unknown exception"
+    },
+    {
+      "file_offset": 60528,
+      "va": "0x10010670",
+      "text": "bad allocation"
+    },
+    {
+      "file_offset": 60556,
+      "va": "0x1001068c",
+      "text": "bad array new length"
+    },
+    {
+      "file_offset": 60604,
+      "va": "0x100106bc",
+      "text": "bad exception"
+    },
+    {
+      "file_offset": 61520,
+      "va": "0x10010a50",
+      "text": "__based("
+    },
+    {
+      "file_offset": 61532,
+      "va": "0x10010a5c",
+      "text": "__cdecl"
+    },
+    {
+      "file_offset": 61540,
+      "va": "0x10010a64",
+      "text": "__pascal"
+    },
+    {
+      "file_offset": 61552,
+      "va": "0x10010a70",
+      "text": "__stdcall"
+    },
+    {
+      "file_offset": 61564,
+      "va": "0x10010a7c",
+      "text": "__thiscall"
+    },
+    {
+      "file_offset": 61576,
+      "va": "0x10010a88",
+      "text": "__fastcall"
+    },
+    {
+      "file_offset": 61588,
+      "va": "0x10010a94",
+      "text": "__vectorcall"
+    },
+    {
+      "file_offset": 61604,
+      "va": "0x10010aa4",
+      "text": "__clrcall"
+    },
+    {
+      "file_offset": 61616,
+      "va": "0x10010ab0",
+      "text": "__eabi"
+    },
+    {
+      "file_offset": 61624,
+      "va": "0x10010ab8",
+      "text": "__swift_1"
+    },
+    {
+      "file_offset": 61636,
+      "va": "0x10010ac4",
+      "text": "__swift_2"
+    },
+    {
+      "file_offset": 61648,
+      "va": "0x10010ad0",
+      "text": "__ptr64"
+    },
+    {
+      "file_offset": 61656,
+      "va": "0x10010ad8",
+      "text": "__restrict"
+    },
+    {
+      "file_offset": 61668,
+      "va": "0x10010ae4",
+      "text": "__unaligned"
+    },
+    {
+      "file_offset": 61680,
+      "va": "0x10010af0",
+      "text": "restrict("
+    },
+    {
+      "file_offset": 61700,
+      "va": "0x10010b04",
+      "text": " delete"
+    },
+    {
+      "file_offset": 61736,
+      "va": "0x10010b28",
+      "text": "operator"
+    },
+    {
+      "file_offset": 61872,
+      "va": "0x10010bb0",
+      "text": "`vftable'"
+    },
+    {
+      "file_offset": 61884,
+      "va": "0x10010bbc",
+      "text": "`vbtable'"
+    },
+    {
+      "file_offset": 61896,
+      "va": "0x10010bc8",
+      "text": "`vcall'"
+    },
+    {
+      "file_offset": 61904,
+      "va": "0x10010bd0",
+      "text": "`typeof'"
+    },
+    {
+      "file_offset": 61916,
+      "va": "0x10010bdc",
+      "text": "`local static guard'"
+    },
+    {
+      "file_offset": 61940,
+      "va": "0x10010bf4",
+      "text": "`string'"
+    },
+    {
+      "file_offset": 61952,
+      "va": "0x10010c00",
+      "text": "`vbase destructor'"
+    },
+    {
+      "file_offset": 61972,
+      "va": "0x10010c14",
+      "text": "`vector deleting destructor'"
+    },
+    {
+      "file_offset": 62004,
+      "va": "0x10010c34",
+      "text": "`default constructor closure'"
+    },
+    {
+      "file_offset": 62036,
+      "va": "0x10010c54",
+      "text": "`scalar deleting destructor'"
+    },
+    {
+      "file_offset": 62068,
+      "va": "0x10010c74",
+      "text": "`vector constructor iterator'"
+    },
+    {
+      "file_offset": 62100,
+      "va": "0x10010c94",
+      "text": "`vector destructor iterator'"
+    },
+    {
+      "file_offset": 62132,
+      "va": "0x10010cb4",
+      "text": "`vector vbase constructor iterator'"
+    },
+    {
+      "file_offset": 62168,
+      "va": "0x10010cd8",
+      "text": "`virtual displacement map'"
+    },
+    {
+      "file_offset": 62196,
+      "va": "0x10010cf4",
+      "text": "`eh vector constructor iterator'"
+    },
+    {
+      "file_offset": 62232,
+      "va": "0x10010d18",
+      "text": "`eh vector destructor iterator'"
+    },
+    {
+      "file_offset": 62264,
+      "va": "0x10010d38",
+      "text": "`eh vector vbase constructor iterator'"
+    },
+    {
+      "file_offset": 62304,
+      "va": "0x10010d60",
+      "text": "`copy constructor closure'"
+    },
+    {
+      "file_offset": 62332,
+      "va": "0x10010d7c",
+      "text": "`udt returning'"
+    },
+    {
+      "file_offset": 62352,
+      "va": "0x10010d90",
+      "text": "`RTTI"
+    },
+    {
+      "file_offset": 62360,
+      "va": "0x10010d98",
+      "text": "`local vftable'"
+    },
+    {
+      "file_offset": 62376,
+      "va": "0x10010da8",
+      "text": "`local vftable constructor closure'"
+    },
+    {
+      "file_offset": 62412,
+      "va": "0x10010dcc",
+      "text": " new[]"
+    },
+    {
+      "file_offset": 62420,
+      "va": "0x10010dd4",
+      "text": " delete[]"
+    },
+    {
+      "file_offset": 62432,
+      "va": "0x10010de0",
+      "text": "`omni callsig'"
+    },
+    {
+      "file_offset": 62448,
+      "va": "0x10010df0",
+      "text": "`placement delete closure'"
+    },
+    {
+      "file_offset": 62476,
+      "va": "0x10010e0c",
+      "text": "`placement delete[] closure'"
+    },
+    {
+      "file_offset": 62508,
+      "va": "0x10010e2c",
+      "text": "`managed vector constructor iterator'"
+    },
+    {
+      "file_offset": 62548,
+      "va": "0x10010e54",
+      "text": "`managed vector destructor iterator'"
+    },
+    {
+      "file_offset": 62588,
+      "va": "0x10010e7c",
+      "text": "`eh vector copy constructor iterator'"
+    },
+    {
+      "file_offset": 62628,
+      "va": "0x10010ea4",
+      "text": "`eh vector vbase copy constructor iterator'"
+    },
+    {
+      "file_offset": 62672,
+      "va": "0x10010ed0",
+      "text": "`dynamic initializer for '"
+    },
+    {
+      "file_offset": 62700,
+      "va": "0x10010eec",
+      "text": "`dynamic atexit destructor for '"
+    },
+    {
+      "file_offset": 62736,
+      "va": "0x10010f10",
+      "text": "`vector copy constructor iterator'"
+    },
+    {
+      "file_offset": 62772,
+      "va": "0x10010f34",
+      "text": "`vector vbase copy constructor iterator'"
+    },
+    {
+      "file_offset": 62816,
+      "va": "0x10010f60",
+      "text": "`managed vector copy constructor iterator'"
+    },
+    {
+      "file_offset": 62860,
+      "va": "0x10010f8c",
+      "text": "`local static thread guard'"
+    },
+    {
+      "file_offset": 62888,
+      "va": "0x10010fa8",
+      "text": "operator \"\" "
+    },
+    {
+      "file_offset": 62904,
+      "va": "0x10010fb8",
+      "text": "operator co_await"
+    },
+    {
+      "file_offset": 62924,
+      "va": "0x10010fcc",
+      "text": "operator<=>"
+    },
+    {
+      "file_offset": 62936,
+      "va": "0x10010fd8",
+      "text": " Type Descriptor'"
+    },
+    {
+      "file_offset": 62956,
+      "va": "0x10010fec",
+      "text": " Base Class Descriptor at ("
+    },
+    {
+      "file_offset": 62984,
+      "va": "0x10011008",
+      "text": " Base Class Array'"
+    },
+    {
+      "file_offset": 63004,
+      "va": "0x1001101c",
+      "text": " Class Hierarchy Descriptor'"
+    },
+    {
+      "file_offset": 63036,
+      "va": "0x1001103c",
+      "text": " Complete Object Locator'"
+    },
+    {
+      "file_offset": 63064,
+      "va": "0x10011058",
+      "text": "`anonymous namespace'"
+    },
+    {
+      "file_offset": 63264,
+      "va": "0x10011120",
+      "text": "FlsAlloc"
+    },
+    {
+      "file_offset": 63284,
+      "va": "0x10011134",
+      "text": "FlsFree"
+    },
+    {
+      "file_offset": 63300,
+      "va": "0x10011144",
+      "text": "FlsGetValue"
+    },
+    {
+      "file_offset": 63320,
+      "va": "0x10011158",
+      "text": "FlsSetValue"
+    },
+    {
+      "file_offset": 63340,
+      "va": "0x1001116c",
+      "text": "InitializeCriticalSectionEx"
+    },
+    {
+      "file_offset": 63612,
+      "va": "0x1001127c",
+      "text": "log10"
+    },
+    {
+      "file_offset": 63668,
+      "va": "0x100112b4",
+      "text": "atan2"
+    },
+    {
+      "file_offset": 63704,
+      "va": "0x100112d8",
+      "text": "floor"
+    },
+    {
+      "file_offset": 63728,
+      "va": "0x100112f0",
+      "text": "ldexp"
+    },
+    {
+      "file_offset": 63736,
+      "va": "0x100112f8",
+      "text": "_cabs"
+    },
+    {
+      "file_offset": 63744,
+      "va": "0x10011300",
+      "text": "_hypot"
+    },
+    {
+      "file_offset": 63760,
+      "va": "0x10011310",
+      "text": "frexp"
+    },
+    {
+      "file_offset": 63780,
+      "va": "0x10011324",
+      "text": "_logb"
+    },
+    {
+      "file_offset": 63788,
+      "va": "0x1001132c",
+      "text": "_nextafter"
+    },
+    {
+      "file_offset": 63980,
+      "va": "0x100113ec",
+      "text": "CorExitProcess"
+    },
+    {
+      "file_offset": 65748,
+      "va": "0x10011ad4",
+      "text": "AreFileApisANSI"
+    },
+    {
+      "file_offset": 65812,
+      "va": "0x10011b14",
+      "text": "LCMapStringEx"
+    },
+    {
+      "file_offset": 65836,
+      "va": "0x10011b2c",
+      "text": "LocaleNameToLCID"
+    },
+    {
+      "file_offset": 65860,
+      "va": "0x10011b44",
+      "text": "AppPolicyGetProcessTerminationMethod"
+    },
+    {
+      "file_offset": 66288,
+      "va": "0x10011cf0",
+      "text": "Sunday"
+    },
+    {
+      "file_offset": 66296,
+      "va": "0x10011cf8",
+      "text": "Monday"
+    },
+    {
+      "file_offset": 66304,
+      "va": "0x10011d00",
+      "text": "Tuesday"
+    },
+    {
+      "file_offset": 66312,
+      "va": "0x10011d08",
+      "text": "Wednesday"
+    },
+    {
+      "file_offset": 66324,
+      "va": "0x10011d14",
+      "text": "Thursday"
+    },
+    {
+      "file_offset": 66336,
+      "va": "0x10011d20",
+      "text": "Friday"
+    },
+    {
+      "file_offset": 66344,
+      "va": "0x10011d28",
+      "text": "Saturday"
+    },
+    {
+      "file_offset": 66404,
+      "va": "0x10011d64",
+      "text": "January"
+    },
+    {
+      "file_offset": 66412,
+      "va": "0x10011d6c",
+      "text": "February"
+    },
+    {
+      "file_offset": 66424,
+      "va": "0x10011d78",
+      "text": "March"
+    },
+    {
+      "file_offset": 66432,
+      "va": "0x10011d80",
+      "text": "April"
+    },
+    {
+      "file_offset": 66456,
+      "va": "0x10011d98",
+      "text": "August"
+    },
+    {
+      "file_offset": 66464,
+      "va": "0x10011da0",
+      "text": "September"
+    },
+    {
+      "file_offset": 66476,
+      "va": "0x10011dac",
+      "text": "October"
+    },
+    {
+      "file_offset": 66484,
+      "va": "0x10011db4",
+      "text": "November"
+    },
+    {
+      "file_offset": 66496,
+      "va": "0x10011dc0",
+      "text": "December"
+    },
+    {
+      "file_offset": 66516,
+      "va": "0x10011dd4",
+      "text": "MM/dd/yy"
+    },
+    {
+      "file_offset": 66528,
+      "va": "0x10011de0",
+      "text": "dddd, MMMM dd, yyyy"
+    },
+    {
+      "file_offset": 66548,
+      "va": "0x10011df4",
+      "text": "HH:mm:ss"
+    },
+    {
+      "file_offset": 68048,
+      "va": "0x100123d0",
+      "text": " !\"#$%&'()*+,-./0123456789:;<=>?@abcdefghijklmnopqrstuvwxyz[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+    },
+    {
+      "file_offset": 68432,
+      "va": "0x10012550",
+      "text": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`ABCDEFGHIJKLMNOPQRSTUVWXYZ{|}~"
+    },
+    {
+      "file_offset": 76976,
+      "va": "0x100146b0",
+      "text": "log10"
+    },
+    {
+      "file_offset": 77863,
+      "va": "0x10014a27",
+      "text": "?5Wg4p"
+    },
+    {
+      "file_offset": 78059,
+      "va": "0x10014aeb",
+      "text": "BC .="
+    },
+    {
+      "file_offset": 78393,
+      "va": "0x10014c39",
+      "text": "%S#[k"
+    },
+    {
+      "file_offset": 78474,
+      "va": "0x10014c8a",
+      "text": "\"B <1="
+    },
+    {
+      "file_offset": 78523,
+      "va": "0x10014cbb",
+      "text": "#.X'="
+    },
+    {
+      "file_offset": 80712,
+      "va": "0x10015548",
+      "text": "RSDS`Fc"
+    },
+    {
+      "file_offset": 80736,
+      "va": "0x10015560",
+      "text": "C:\\projects\\d3d9-wrapper\\data\\d3d9.pdb"
+    },
+    {
+      "file_offset": 80808,
+      "va": "0x100155a8",
+      "text": ".text$mn"
+    },
+    {
+      "file_offset": 80828,
+      "va": "0x100155bc",
+      "text": ".text$x"
+    },
+    {
+      "file_offset": 80844,
+      "va": "0x100155cc",
+      "text": ".idata$5"
+    },
+    {
+      "file_offset": 80864,
+      "va": "0x100155e0",
+      "text": ".00cfg"
+    },
+    {
+      "file_offset": 80880,
+      "va": "0x100155f0",
+      "text": ".CRT$XCA"
+    },
+    {
+      "file_offset": 80900,
+      "va": "0x10015604",
+      "text": ".CRT$XCZ"
+    },
+    {
+      "file_offset": 80920,
+      "va": "0x10015618",
+      "text": ".CRT$XIA"
+    },
+    {
+      "file_offset": 80940,
+      "va": "0x1001562c",
+      "text": ".CRT$XIC"
+    },
+    {
+      "file_offset": 80960,
+      "va": "0x10015640",
+      "text": ".CRT$XIZ"
+    },
+    {
+      "file_offset": 80980,
+      "va": "0x10015654",
+      "text": ".CRT$XLA"
+    },
+    {
+      "file_offset": 81000,
+      "va": "0x10015668",
+      "text": ".CRT$XLZ"
+    },
+    {
+      "file_offset": 81020,
+      "va": "0x1001567c",
+      "text": ".CRT$XPA"
+    },
+    {
+      "file_offset": 81040,
+      "va": "0x10015690",
+      "text": ".CRT$XPX"
+    },
+    {
+      "file_offset": 81060,
+      "va": "0x100156a4",
+      "text": ".CRT$XPXA"
+    },
+    {
+      "file_offset": 81080,
+      "va": "0x100156b8",
+      "text": ".CRT$XPZ"
+    },
+    {
+      "file_offset": 81100,
+      "va": "0x100156cc",
+      "text": ".CRT$XTA"
+    },
+    {
+      "file_offset": 81120,
+      "va": "0x100156e0",
+      "text": ".CRT$XTZ"
+    },
+    {
+      "file_offset": 81140,
+      "va": "0x100156f4",
+      "text": ".rdata"
+    },
+    {
+      "file_offset": 81156,
+      "va": "0x10015704",
+      "text": ".rdata$T"
+    },
+    {
+      "file_offset": 81176,
+      "va": "0x10015718",
+      "text": ".rdata$r"
+    },
+    {
+      "file_offset": 81196,
+      "va": "0x1001572c",
+      "text": ".rdata$sxdata"
+    },
+    {
+      "file_offset": 81220,
+      "va": "0x10015744",
+      "text": ".rdata$zzzdbg"
+    },
+    {
+      "file_offset": 81244,
+      "va": "0x1001575c",
+      "text": ".rtc$IAA"
+    },
+    {
+      "file_offset": 81264,
+      "va": "0x10015770",
+      "text": ".rtc$IZZ"
+    },
+    {
+      "file_offset": 81284,
+      "va": "0x10015784",
+      "text": ".rtc$TAA"
+    },
+    {
+      "file_offset": 81304,
+      "va": "0x10015798",
+      "text": ".rtc$TZZ"
+    },
+    {
+      "file_offset": 81340,
+      "va": "0x100157bc",
+      "text": ".tls$"
+    },
+    {
+      "file_offset": 81356,
+      "va": "0x100157cc",
+      "text": ".tls$ZZZ"
+    },
+    {
+      "file_offset": 81376,
+      "va": "0x100157e0",
+      "text": ".xdata$x"
+    },
+    {
+      "file_offset": 81396,
+      "va": "0x100157f4",
+      "text": ".edata"
+    },
+    {
+      "file_offset": 81412,
+      "va": "0x10015804",
+      "text": ".idata$2"
+    },
+    {
+      "file_offset": 81432,
+      "va": "0x10015818",
+      "text": ".idata$3"
+    },
+    {
+      "file_offset": 81452,
+      "va": "0x1001582c",
+      "text": ".idata$4"
+    },
+    {
+      "file_offset": 81472,
+      "va": "0x10015840",
+      "text": ".idata$6"
+    },
+    {
+      "file_offset": 81492,
+      "va": "0x10015854",
+      "text": ".data"
+    },
+    {
+      "file_offset": 81508,
+      "va": "0x10015864",
+      "text": ".data$r"
+    },
+    {
+      "file_offset": 81540,
+      "va": "0x10015884",
+      "text": ".rsrc$01"
+    },
+    {
+      "file_offset": 81560,
+      "va": "0x10015898",
+      "text": ".rsrc$02"
+    },
+    {
+      "file_offset": 83278,
+      "va": "0x10015f4e",
+      "text": "d3d9.dll"
+    },
+    {
+      "file_offset": 83287,
+      "va": "0x10015f57",
+      "text": "D3DPERF_BeginEvent"
+    },
+    {
+      "file_offset": 83306,
+      "va": "0x10015f6a",
+      "text": "D3DPERF_EndEvent"
+    },
+    {
+      "file_offset": 83323,
+      "va": "0x10015f7b",
+      "text": "D3DPERF_GetStatus"
+    },
+    {
+      "file_offset": 83341,
+      "va": "0x10015f8d",
+      "text": "D3DPERF_QueryRepeatFrame"
+    },
+    {
+      "file_offset": 83366,
+      "va": "0x10015fa6",
+      "text": "D3DPERF_SetMarker"
+    },
+    {
+      "file_offset": 83384,
+      "va": "0x10015fb8",
+      "text": "D3DPERF_SetOptions"
+    },
+    {
+      "file_offset": 83403,
+      "va": "0x10015fcb",
+      "text": "D3DPERF_SetRegion"
+    },
+    {
+      "file_offset": 83421,
+      "va": "0x10015fdd",
+      "text": "DebugSetLevel"
+    },
+    {
+      "file_offset": 83435,
+      "va": "0x10015feb",
+      "text": "DebugSetMute"
+    },
+    {
+      "file_offset": 83448,
+      "va": "0x10015ff8",
+      "text": "Direct3D9EnableMaximizedWindowedModeShim"
+    },
+    {
+      "file_offset": 83489,
+      "va": "0x10016021",
+      "text": "Direct3DCreate9"
+    },
+    {
+      "file_offset": 83505,
+      "va": "0x10016031",
+      "text": "Direct3DCreate9Ex"
+    },
+    {
+      "file_offset": 83523,
+      "va": "0x10016043",
+      "text": "Direct3DShaderValidatorCreate9"
+    },
+    {
+      "file_offset": 83554,
+      "va": "0x10016062",
+      "text": "PSGPError"
+    },
+    {
+      "file_offset": 83564,
+      "va": "0x1001606c",
+      "text": "PSGPSampleTexture"
+    },
+    {
+      "file_offset": 83974,
+      "va": "0x10016206",
+      "text": "QueryPerformanceCounter"
+    },
+    {
+      "file_offset": 84000,
+      "va": "0x10016220",
+      "text": "QueryPerformanceFrequency"
+    },
+    {
+      "file_offset": 84028,
+      "va": "0x1001623c",
+      "text": "SleepEx"
+    },
+    {
+      "file_offset": 84038,
+      "va": "0x10016246",
+      "text": "GetSystemDirectoryA"
+    },
+    {
+      "file_offset": 84060,
+      "va": "0x1001625c",
+      "text": "FreeLibrary"
+    },
+    {
+      "file_offset": 84074,
+      "va": "0x1001626a",
+      "text": "GetModuleFileNameA"
+    },
+    {
+      "file_offset": 84096,
+      "va": "0x10016280",
+      "text": "GetModuleHandleExA"
+    },
+    {
+      "file_offset": 84118,
+      "va": "0x10016296",
+      "text": "GetProcAddress"
+    },
+    {
+      "file_offset": 84136,
+      "va": "0x100162a8",
+      "text": "LoadLibraryA"
+    },
+    {
+      "file_offset": 84152,
+      "va": "0x100162b8",
+      "text": "GetPrivateProfileIntA"
+    },
+    {
+      "file_offset": 84174,
+      "va": "0x100162ce",
+      "text": "KERNEL32.dll"
+    },
+    {
+      "file_offset": 84190,
+      "va": "0x100162de",
+      "text": "SetWindowPos"
+    },
+    {
+      "file_offset": 84206,
+      "va": "0x100162ee",
+      "text": "GetDesktopWindow"
+    },
+    {
+      "file_offset": 84226,
+      "va": "0x10016302",
+      "text": "MonitorFromWindow"
+    },
+    {
+      "file_offset": 84246,
+      "va": "0x10016316",
+      "text": "GetMonitorInfoA"
+    },
+    {
+      "file_offset": 84262,
+      "va": "0x10016326",
+      "text": "USER32.dll"
+    },
+    {
+      "file_offset": 84276,
+      "va": "0x10016334",
+      "text": "CloseHandle"
+    },
+    {
+      "file_offset": 84290,
+      "va": "0x10016342",
+      "text": "EnterCriticalSection"
+    },
+    {
+      "file_offset": 84314,
+      "va": "0x1001635a",
+      "text": "LeaveCriticalSection"
+    },
+    {
+      "file_offset": 84338,
+      "va": "0x10016372",
+      "text": "InitializeCriticalSectionAndSpinCount"
+    },
+    {
+      "file_offset": 84378,
+      "va": "0x1001639a",
+      "text": "DeleteCriticalSection"
+    },
+    {
+      "file_offset": 84402,
+      "va": "0x100163b2",
+      "text": "SetEvent"
+    },
+    {
+      "file_offset": 84414,
+      "va": "0x100163be",
+      "text": "ResetEvent"
+    },
+    {
+      "file_offset": 84428,
+      "va": "0x100163cc",
+      "text": "WaitForSingleObjectEx"
+    },
+    {
+      "file_offset": 84452,
+      "va": "0x100163e4",
+      "text": "CreateEventW"
+    },
+    {
+      "file_offset": 84468,
+      "va": "0x100163f4",
+      "text": "GetModuleHandleW"
+    },
+    {
+      "file_offset": 84488,
+      "va": "0x10016408",
+      "text": "IsDebuggerPresent"
+    },
+    {
+      "file_offset": 84508,
+      "va": "0x1001641c",
+      "text": "UnhandledExceptionFilter"
+    },
+    {
+      "file_offset": 84536,
+      "va": "0x10016438",
+      "text": "SetUnhandledExceptionFilter"
+    },
+    {
+      "file_offset": 84566,
+      "va": "0x10016456",
+      "text": "GetStartupInfoW"
+    },
+    {
+      "file_offset": 84584,
+      "va": "0x10016468",
+      "text": "IsProcessorFeaturePresent"
+    },
+    {
+      "file_offset": 84612,
+      "va": "0x10016484",
+      "text": "GetCurrentProcess"
+    },
+    {
+      "file_offset": 84632,
+      "va": "0x10016498",
+      "text": "TerminateProcess"
+    },
+    {
+      "file_offset": 84652,
+      "va": "0x100164ac",
+      "text": "GetCurrentProcessId"
+    },
+    {
+      "file_offset": 84674,
+      "va": "0x100164c2",
+      "text": "GetCurrentThreadId"
+    },
+    {
+      "file_offset": 84696,
+      "va": "0x100164d8",
+      "text": "GetSystemTimeAsFileTime"
+    },
+    {
+      "file_offset": 84722,
+      "va": "0x100164f2",
+      "text": "InitializeSListHead"
+    },
+    {
+      "file_offset": 84744,
+      "va": "0x10016508",
+      "text": "RtlUnwind"
+    },
+    {
+      "file_offset": 84756,
+      "va": "0x10016514",
+      "text": "RaiseException"
+    },
+    {
+      "file_offset": 84774,
+      "va": "0x10016526",
+      "text": "InterlockedFlushSList"
+    },
+    {
+      "file_offset": 84798,
+      "va": "0x1001653e",
+      "text": "GetLastError"
+    },
+    {
+      "file_offset": 84814,
+      "va": "0x1001654e",
+      "text": "SetLastError"
+    },
+    {
+      "file_offset": 84830,
+      "va": "0x1001655e",
+      "text": "EncodePointer"
+    },
+    {
+      "file_offset": 84846,
+      "va": "0x1001656e",
+      "text": "TlsAlloc"
+    },
+    {
+      "file_offset": 84858,
+      "va": "0x1001657a",
+      "text": "TlsGetValue"
+    },
+    {
+      "file_offset": 84872,
+      "va": "0x10016588",
+      "text": "TlsSetValue"
+    },
+    {
+      "file_offset": 84886,
+      "va": "0x10016596",
+      "text": "TlsFree"
+    },
+    {
+      "file_offset": 84896,
+      "va": "0x100165a0",
+      "text": "LoadLibraryExW"
+    },
+    {
+      "file_offset": 84914,
+      "va": "0x100165b2",
+      "text": "ExitProcess"
+    },
+    {
+      "file_offset": 84928,
+      "va": "0x100165c0",
+      "text": "GetModuleHandleExW"
+    },
+    {
+      "file_offset": 84950,
+      "va": "0x100165d6",
+      "text": "GetModuleFileNameW"
+    },
+    {
+      "file_offset": 84972,
+      "va": "0x100165ec",
+      "text": "HeapAlloc"
+    },
+    {
+      "file_offset": 84984,
+      "va": "0x100165f8",
+      "text": "HeapFree"
+    },
+    {
+      "file_offset": 84996,
+      "va": "0x10016604",
+      "text": "FindClose"
+    },
+    {
+      "file_offset": 85008,
+      "va": "0x10016610",
+      "text": "FindFirstFileExW"
+    },
+    {
+      "file_offset": 85028,
+      "va": "0x10016624",
+      "text": "FindNextFileW"
+    },
+    {
+      "file_offset": 85044,
+      "va": "0x10016634",
+      "text": "IsValidCodePage"
+    },
+    {
+      "file_offset": 85062,
+      "va": "0x10016646",
+      "text": "GetACP"
+    },
+    {
+      "file_offset": 85072,
+      "va": "0x10016650",
+      "text": "GetOEMCP"
+    },
+    {
+      "file_offset": 85084,
+      "va": "0x1001665c",
+      "text": "GetCPInfo"
+    },
+    {
+      "file_offset": 85096,
+      "va": "0x10016668",
+      "text": "GetCommandLineA"
+    },
+    {
+      "file_offset": 85114,
+      "va": "0x1001667a",
+      "text": "GetCommandLineW"
+    },
+    {
+      "file_offset": 85132,
+      "va": "0x1001668c",
+      "text": "MultiByteToWideChar"
+    },
+    {
+      "file_offset": 85154,
+      "va": "0x100166a2",
+      "text": "WideCharToMultiByte"
+    },
+    {
+      "file_offset": 85176,
+      "va": "0x100166b8",
+      "text": "GetEnvironmentStringsW"
+    },
+    {
+      "file_offset": 85202,
+      "va": "0x100166d2",
+      "text": "FreeEnvironmentStringsW"
+    },
+    {
+      "file_offset": 85228,
+      "va": "0x100166ec",
+      "text": "LCMapStringW"
+    },
+    {
+      "file_offset": 85244,
+      "va": "0x100166fc",
+      "text": "GetProcessHeap"
+    },
+    {
+      "file_offset": 85262,
+      "va": "0x1001670e",
+      "text": "GetStdHandle"
+    },
+    {
+      "file_offset": 85278,
+      "va": "0x1001671e",
+      "text": "GetFileType"
+    },
+    {
+      "file_offset": 85292,
+      "va": "0x1001672c",
+      "text": "GetStringTypeW"
+    },
+    {
+      "file_offset": 85310,
+      "va": "0x1001673e",
+      "text": "HeapSize"
+    },
+    {
+      "file_offset": 85322,
+      "va": "0x1001674a",
+      "text": "HeapReAlloc"
+    },
+    {
+      "file_offset": 85336,
+      "va": "0x10016758",
+      "text": "SetStdHandle"
+    },
+    {
+      "file_offset": 85352,
+      "va": "0x10016768",
+      "text": "FlushFileBuffers"
+    },
+    {
+      "file_offset": 85372,
+      "va": "0x1001677c",
+      "text": "WriteFile"
+    },
+    {
+      "file_offset": 85384,
+      "va": "0x10016788",
+      "text": "GetConsoleCP"
+    },
+    {
+      "file_offset": 85400,
+      "va": "0x10016798",
+      "text": "GetConsoleMode"
+    },
+    {
+      "file_offset": 85418,
+      "va": "0x100167aa",
+      "text": "SetFilePointerEx"
+    },
+    {
+      "file_offset": 85438,
+      "va": "0x100167be",
+      "text": "CreateFileW"
+    },
+    {
+      "file_offset": 85452,
+      "va": "0x100167cc",
+      "text": "WriteConsoleW"
+    },
+    {
+      "file_offset": 85468,
+      "va": "0x100167dc",
+      "text": "DecodePointer"
+    },
+    {
+      "file_offset": 85738,
+      "va": "0x100170ea",
+      "text": "                          "
+    },
+    {
+      "file_offset": 85962,
+      "va": "0x100171ca",
+      "text": "abcdefghijklmnopqrstuvwxyz"
+    },
+    {
+      "file_offset": 85994,
+      "va": "0x100171ea",
+      "text": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    },
+    {
+      "file_offset": 86258,
+      "va": "0x100172f2",
+      "text": "                          "
+    },
+    {
+      "file_offset": 86489,
+      "va": "0x100173d9",
+      "text": "abcdefghijklmnopqrstuvwxyz"
+    },
+    {
+      "file_offset": 86521,
+      "va": "0x100173f9",
+      "text": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    },
+    {
+      "file_offset": 87672,
+      "va": "0x10017878",
+      "text": ".?AUIUnknown@@"
+    },
+    {
+      "file_offset": 87696,
+      "va": "0x10017890",
+      "text": ".?AUIDirect3D9@@"
+    },
+    {
+      "file_offset": 87724,
+      "va": "0x100178ac",
+      "text": ".?AUIDirect3DDevice9@@"
+    },
+    {
+      "file_offset": 87756,
+      "va": "0x100178cc",
+      "text": ".?AVf_iD3D9@@"
+    },
+    {
+      "file_offset": 87780,
+      "va": "0x100178e4",
+      "text": ".?AVf_IDirect3DDevice9@@"
+    },
+    {
+      "file_offset": 87816,
+      "va": "0x10017908",
+      "text": ".?AVtype_info@@"
+    },
+    {
+      "file_offset": 87840,
+      "va": "0x10017920",
+      "text": ".?AVbad_alloc@std@@"
+    },
+    {
+      "file_offset": 87868,
+      "va": "0x1001793c",
+      "text": ".?AVexception@std@@"
+    },
+    {
+      "file_offset": 87896,
+      "va": "0x10017958",
+      "text": ".?AVbad_array_new_length@std@@"
+    },
+    {
+      "file_offset": 87936,
+      "va": "0x10017980",
+      "text": ".?AVbad_exception@std@@"
+    },
+    {
+      "file_offset": 89064,
+      "va": "0x100193e8",
+      "text": "<?xml version='1.0' encoding='UTF-8' standalone='yes'?>"
+    },
+    {
+      "file_offset": 89121,
+      "va": "0x10019421",
+      "text": "<assembly xmlns='urn:schemas-microsoft-com:asm.v1' manifestVersion='1.0'>"
+    },
+    {
+      "file_offset": 89196,
+      "va": "0x1001946c",
+      "text": "  <trustInfo xmlns=\"urn:schemas-microsoft-com:asm.v3\">"
+    },
+    {
+      "file_offset": 89252,
+      "va": "0x100194a4",
+      "text": "    <security>"
+    },
+    {
+      "file_offset": 89268,
+      "va": "0x100194b4",
+      "text": "      <requestedPrivileges>"
+    },
+    {
+      "file_offset": 89297,
+      "va": "0x100194d1",
+      "text": "        <requestedExecutionLevel level='asInvoker' uiAccess='false' />"
+    },
+    {
+      "file_offset": 89369,
+      "va": "0x10019519",
+      "text": "      </requestedPrivileges>"
+    },
+    {
+      "file_offset": 89399,
+      "va": "0x10019537",
+      "text": "    </security>"
+    },
+    {
+      "file_offset": 89416,
+      "va": "0x10019548",
+      "text": "  </trustInfo>"
+    },
+    {
+      "file_offset": 89432,
+      "va": "0x10019558",
+      "text": "</assembly>"
+    },
+    {
+      "file_offset": 89621,
+      "va": "0x1001a015",
+      "text": "5'5R5"
+    },
+    {
+      "file_offset": 89631,
+      "va": "0x1001a01f",
+      "text": ";#;5;>;E;K;S;Y;_;i;o;t;~;"
+    },
+    {
+      "file_offset": 89683,
+      "va": "0x1001a053",
+      "text": "<,<8<C<K<Y<v<|<"
+    },
+    {
+      "file_offset": 89747,
+      "va": "0x1001a093",
+      "text": "3\"363F3T3"
+    },
+    {
+      "file_offset": 89769,
+      "va": "0x1001a0a9",
+      "text": "4:4B4Z4m4"
+    },
+    {
+      "file_offset": 89801,
+      "va": "0x1001a0c9",
+      "text": "5)5/545:5A5G5L5S5Y5^5e5k5p5w5}5"
+    },
+    {
+      "file_offset": 89885,
+      "va": "0x1001a11d",
+      "text": "6$6+61666=6W6"
+    },
+    {
+      "file_offset": 89919,
+      "va": "0x1001a13f",
+      "text": "7*7/7?7D7U7[7`7k7u7|7"
+    },
+    {
+      "file_offset": 89963,
+      "va": "0x1001a16b",
+      "text": "8 8*80868<8H8V8[8a8j8q8|8"
+    },
+    {
+      "file_offset": 90007,
+      "va": "0x1001a197",
+      "text": ":Q:q:{:"
+    },
+    {
+      "file_offset": 90031,
+      "va": "0x1001a1af",
+      "text": "<2<_<h<}<"
+    },
+    {
+      "file_offset": 90043,
+      "va": "0x1001a1bb",
+      "text": "=#=D=I=b=g=t="
+    },
+    {
+      "file_offset": 90065,
+      "va": "0x1001a1d1",
+      "text": ">$><>"
+    },
+    {
+      "file_offset": 90089,
+      "va": "0x1001a1e9",
+      "text": "0 0&0;0S0Y0i0"
+    },
+    {
+      "file_offset": 90115,
+      "va": "0x1001a203",
+      "text": "2-2^2"
+    },
+    {
+      "file_offset": 90141,
+      "va": "0x1001a21d",
+      "text": "3+32383J3T3"
+    },
+    {
+      "file_offset": 90161,
+      "va": "0x1001a231",
+      "text": "5'515J5X5a5l5s5"
+    },
+    {
+      "file_offset": 90215,
+      "va": "0x1001a267",
+      "text": "6$6.6>6N6^6g6w6"
+    },
+    {
+      "file_offset": 90231,
+      "va": "0x1001a277",
+      "text": "60797A7|7"
+    },
+    {
+      "file_offset": 90259,
+      "va": "0x1001a293",
+      "text": "80878V8e8n8{8"
+    },
+    {
+      "file_offset": 90289,
+      "va": "0x1001a2b1",
+      "text": "9$9)9<9P9U9h9"
+    },
+    {
+      "file_offset": 90321,
+      "va": "0x1001a2d1",
+      "text": "< =1=;?"
+    },
+    {
+      "file_offset": 90343,
+      "va": "0x1001a2e7",
+      "text": "0!0C0%1U1"
+    },
+    {
+      "file_offset": 90363,
+      "va": "0x1001a2fb",
+      "text": "4$595S5{5"
+    },
+    {
+      "file_offset": 90387,
+      "va": "0x1001a313",
+      "text": "6$6?6P6\\6"
+    },
+    {
+      "file_offset": 90409,
+      "va": "0x1001a329",
+      "text": "?[?s?y?"
+    },
+    {
+      "file_offset": 90435,
+      "va": "0x1001a343",
+      "text": "40454u4"
+    },
+    {
+      "file_offset": 90457,
+      "va": "0x1001a359",
+      "text": "6!6C6W6h6t6"
+    },
+    {
+      "file_offset": 90481,
+      "va": "0x1001a371",
+      "text": "7$7?7L7U7Z7_7z7"
+    },
+    {
+      "file_offset": 90523,
+      "va": "0x1001a39b",
+      "text": "848D8\\8"
+    },
+    {
+      "file_offset": 90563,
+      "va": "0x1001a3c3",
+      "text": ";,>5>"
+    },
+    {
+      "file_offset": 90573,
+      "va": "0x1001a3cd",
+      "text": "?3???"
+    },
+    {
+      "file_offset": 90609,
+      "va": "0x1001a3f1",
+      "text": "1&2k2p2t2x2|2F5d5|5"
+    },
+    {
+      "file_offset": 90631,
+      "va": "0x1001a407",
+      "text": "526l7"
+    },
+    {
+      "file_offset": 90645,
+      "va": "0x1001a415",
+      "text": ";'<8<"
+    },
+    {
+      "file_offset": 90663,
+      "va": "0x1001a427",
+      "text": "?'?<?F?Y?`?l?"
+    },
+    {
+      "file_offset": 90713,
+      "va": "0x1001a459",
+      "text": "1+1:1f1"
+    },
+    {
+      "file_offset": 90725,
+      "va": "0x1001a465",
+      "text": "192B2{2"
+    },
+    {
+      "file_offset": 90745,
+      "va": "0x1001a479",
+      "text": "6%6*64696D6O6c6"
+    },
+    {
+      "file_offset": 90763,
+      "va": "0x1001a48b",
+      "text": "7/7R7"
+    },
+    {
+      "file_offset": 90791,
+      "va": "0x1001a4a7",
+      "text": ":G:\\:g:o:z:"
+    },
+    {
+      "file_offset": 90821,
+      "va": "0x1001a4c5",
+      "text": ";?;\\;"
+    },
+    {
+      "file_offset": 90829,
+      "va": "0x1001a4cd",
+      "text": ";C<K<R<"
+    },
+    {
+      "file_offset": 90851,
+      "va": "0x1001a4e3",
+      "text": "?B?e?l?"
+    },
+    {
+      "file_offset": 90879,
+      "va": "0x1001a4ff",
+      "text": "0I0P0[0i0p0v0"
+    },
+    {
+      "file_offset": 90907,
+      "va": "0x1001a51b",
+      "text": "1#1;1"
+    },
+    {
+      "file_offset": 90917,
+      "va": "0x1001a525",
+      "text": "3X3^3p3"
+    },
+    {
+      "file_offset": 90953,
+      "va": "0x1001a549",
+      "text": "7B7W7i7v7"
+    },
+    {
+      "file_offset": 90975,
+      "va": "0x1001a55f",
+      "text": "8H8O8p8"
+    },
+    {
+      "file_offset": 90995,
+      "va": "0x1001a573",
+      "text": "9#949"
+    },
+    {
+      "file_offset": 91007,
+      "va": "0x1001a57f",
+      "text": ":D;,>"
+    },
+    {
+      "file_offset": 91025,
+      "va": "0x1001a591",
+      "text": "0M0^2"
+    },
+    {
+      "file_offset": 91033,
+      "va": "0x1001a599",
+      "text": "3%3/3"
+    },
+    {
+      "file_offset": 91041,
+      "va": "0x1001a5a1",
+      "text": "4$4G4"
+    },
+    {
+      "file_offset": 91077,
+      "va": "0x1001a5c5",
+      "text": "8 828s8"
+    },
+    {
+      "file_offset": 91103,
+      "va": "0x1001a5df",
+      "text": "9!9N9x9"
+    },
+    {
+      "file_offset": 91111,
+      "va": "0x1001a5e7",
+      "text": "99:f:"
+    },
+    {
+      "file_offset": 91135,
+      "va": "0x1001a5ff",
+      "text": "=f>k>p>"
+    },
+    {
+      "file_offset": 91165,
+      "va": "0x1001a61d",
+      "text": "?5?[?"
+    },
+    {
+      "file_offset": 91193,
+      "va": "0x1001a639",
+      "text": "0+0O0c0h0m0"
+    },
+    {
+      "file_offset": 91227,
+      "va": "0x1001a65b",
+      "text": "1 1%1*1H1W1b1g1l1"
+    },
+    {
+      "file_offset": 91253,
+      "va": "0x1001a675",
+      "text": "252:2E2l2~2"
+    },
+    {
+      "file_offset": 91275,
+      "va": "0x1001a68b",
+      "text": "2(3C3}3"
+    },
+    {
+      "file_offset": 91297,
+      "va": "0x1001a6a1",
+      "text": "4*5B5`5k5"
+    },
+    {
+      "file_offset": 91315,
+      "va": "0x1001a6b3",
+      "text": "5=6B6G6L6^6"
+    },
+    {
+      "file_offset": 91351,
+      "va": "0x1001a6d7",
+      "text": ";!;-;9;G;W;l;"
+    },
+    {
+      "file_offset": 91381,
+      "va": "0x1001a6f5",
+      "text": "<x<U=\\="
+    },
+    {
+      "file_offset": 91399,
+      "va": "0x1001a707",
+      "text": ">#>,>s>"
+    },
+    {
+      "file_offset": 91439,
+      "va": "0x1001a72f",
+      "text": "2v3;4h4"
+    },
+    {
+      "file_offset": 91463,
+      "va": "0x1001a747",
+      "text": "90<6<"
+    },
+    {
+      "file_offset": 91483,
+      "va": "0x1001a75b",
+      "text": ">)>7>T>\\>"
+    },
+    {
+      "file_offset": 91545,
+      "va": "0x1001a799",
+      "text": "2H2]3"
+    },
+    {
+      "file_offset": 91555,
+      "va": "0x1001a7a3",
+      "text": "404;4I4"
+    },
+    {
+      "file_offset": 91565,
+      "va": "0x1001a7ad",
+      "text": "5$565@5b5"
+    },
+    {
+      "file_offset": 91579,
+      "va": "0x1001a7bb",
+      "text": "6=6^6"
+    },
+    {
+      "file_offset": 91587,
+      "va": "0x1001a7c3",
+      "text": "6&7E7"
+    },
+    {
+      "file_offset": 91593,
+      "va": "0x1001a7c9",
+      "text": "818K8~8"
+    },
+    {
+      "file_offset": 91615,
+      "va": "0x1001a7df",
+      "text": ";@;G;^;t;"
+    },
+    {
+      "file_offset": 91629,
+      "va": "0x1001a7ed",
+      "text": ";'<;<3>E>W>i>{>"
+    },
+    {
+      "file_offset": 91659,
+      "va": "0x1001a80b",
+      "text": "?,?>?P?b?t?"
+    },
+    {
+      "file_offset": 91681,
+      "va": "0x1001a821",
+      "text": "1L1V1"
+    },
+    {
+      "file_offset": 91703,
+      "va": "0x1001a837",
+      "text": "5D5h5s5"
+    },
+    {
+      "file_offset": 91725,
+      "va": "0x1001a84d",
+      "text": "6 7&7+727B7P7a7y7"
+    },
+    {
+      "file_offset": 91759,
+      "va": "0x1001a86f",
+      "text": "8,969Q9"
+    },
+    {
+      "file_offset": 91779,
+      "va": "0x1001a883",
+      "text": ":7:?:"
+    },
+    {
+      "file_offset": 91795,
+      "va": "0x1001a893",
+      "text": ":@;j;r;"
+    },
+    {
+      "file_offset": 91813,
+      "va": "0x1001a8a5",
+      "text": "<@=w="
+    },
+    {
+      "file_offset": 91857,
+      "va": "0x1001a8d1",
+      "text": "2%252F2"
+    },
+    {
+      "file_offset": 91877,
+      "va": "0x1001a8e5",
+      "text": "3+3>3]3"
+    },
+    {
+      "file_offset": 91895,
+      "va": "0x1001a8f7",
+      "text": "424T4x4"
+    },
+    {
+      "file_offset": 91923,
+      "va": "0x1001a913",
+      "text": "9;9O9U9"
+    },
+    {
+      "file_offset": 91937,
+      "va": "0x1001a921",
+      "text": "=#=M="
+    },
+    {
+      "file_offset": 91945,
+      "va": "0x1001a929",
+      "text": "=^>r>"
+    },
+    {
+      "file_offset": 91984,
+      "va": "0x1001a950",
+      "text": "H1X1\\1`1d1x1|1"
+    },
+    {
+      "file_offset": 92071,
+      "va": "0x1001a9a7",
+      "text": "2 2$2(2,2024282<2@2D2H2L2P2T2X2\\2`2d2h2l2p2t2x2|2"
+    },
+    {
+      "file_offset": 92199,
+      "va": "0x1001aa27",
+      "text": "3 3$3(3,3034383<3@3D3H3L3P3T3X3\\3`3d3h3l3p3t3x3|3"
+    },
+    {
+      "file_offset": 92275,
+      "va": "0x1001aa73",
+      "text": "386<6D6H6L6d6h6l6"
+    },
+    {
+      "file_offset": 92329,
+      "va": "0x1001aaa9",
+      "text": "7 7(70787@7H7P7X7`7h7p7x7"
+    },
+    {
+      "file_offset": 92393,
+      "va": "0x1001aae9",
+      "text": "8 8(80888@8H8P8X8`8h8p8x8"
+    },
+    {
+      "file_offset": 92457,
+      "va": "0x1001ab29",
+      "text": "9 9(90989@9H9P9X9`9h9p9x9"
+    },
+    {
+      "file_offset": 92521,
+      "va": "0x1001ab69",
+      "text": ": :(:0:8:@:H:"
+    },
+    {
+      "file_offset": 92544,
+      "va": "0x1001ab80",
+      "text": "p0t0x0"
+    },
+    {
+      "file_offset": 92587,
+      "va": "0x1001abab",
+      "text": "2$2,242<2D2L2T2\\2d2l2"
+    },
+    {
+      "file_offset": 92619,
+      "va": "0x1001abcb",
+      "text": "4 4$4(4,44484<4@4D4H4L4P4\\4d4l4p4t4x4|4"
+    },
+    {
+      "file_offset": 92661,
+      "va": "0x1001abf5",
+      "text": "6 6$6X6\\6`6d6h6l6p6t6x6|6"
+    },
+    {
+      "file_offset": 92705,
+      "va": "0x1001ac21",
+      "text": "6p;t;x;|;"
+    },
+    {
+      "file_offset": 92791,
+      "va": "0x1001ac77",
+      "text": "<$<(<,<0<4<8<<<@<D<H<L<P<T<X<\\<`<d<h<l<p<t<x<|<"
+    },
+    {
+      "file_offset": 92888,
+      "va": "0x1001acd8",
+      "text": "46<6D6L6T6\\6d6l6t6|6"
+    },
+    {
+      "file_offset": 92947,
+      "va": "0x1001ad13",
+      "text": "7$7,747<7D7L7T7\\7d7l7t7|7"
+    },
+    {
+      "file_offset": 93011,
+      "va": "0x1001ad53",
+      "text": "8$8,848<8D8L8T8\\8d8l8t8|8"
+    },
+    {
+      "file_offset": 93075,
+      "va": "0x1001ad93",
+      "text": "9$9,949<9D9L9T9\\9d9l9t9|9"
+    },
+    {
+      "file_offset": 93139,
+      "va": "0x1001add3",
+      "text": ":$:,:4:<:D:L:T:\\:d:l:t:|:"
+    },
+    {
+      "file_offset": 93203,
+      "va": "0x1001ae13",
+      "text": ";$;,;4;<;D;L;T;\\;d;l;t;|;"
+    },
+    {
+      "file_offset": 93267,
+      "va": "0x1001ae53",
+      "text": "<$<,<4<<<D<L<T<\\<d<l<t<|<"
+    },
+    {
+      "file_offset": 93331,
+      "va": "0x1001ae93",
+      "text": "=$=,=4=<=D=L="
+    },
+    {
+      "file_offset": 93352,
+      "va": "0x1001aea8",
+      "text": "X7`7h7p7x7"
+    },
+    {
+      "file_offset": 93401,
+      "va": "0x1001aed9",
+      "text": "8 8(80888@8H8P8X8`8h8p8x8"
+    },
+    {
+      "file_offset": 93465,
+      "va": "0x1001af19",
+      "text": "9 9(90989@9H9P9X9`9h9p9x9"
+    },
+    {
+      "file_offset": 93529,
+      "va": "0x1001af59",
+      "text": ": :(:0:8:@:H:P:X:`:h:p:x:"
+    },
+    {
+      "file_offset": 93593,
+      "va": "0x1001af99",
+      "text": "; ;(;0;8;@;H;P;X;`;h;p;x;"
+    },
+    {
+      "file_offset": 93657,
+      "va": "0x1001afd9",
+      "text": "< <(<0<8<@<H<P<X<`<h<p<x<"
+    },
+    {
+      "file_offset": 93721,
+      "va": "0x1001b019",
+      "text": "= =(=0=8=@=H=P=X=`=h=p=x="
+    },
+    {
+      "file_offset": 93785,
+      "va": "0x1001b059",
+      "text": "> >(>0>8>@>H>P>X>`>h>p>"
+    },
+    {
+      "file_offset": 93816,
+      "va": "0x1001b078",
+      "text": "j8n8r8v8"
+    },
+    {
+      "file_offset": 93837,
+      "va": "0x1001b08d",
+      "text": "1X2\\2`2d2|2"
+    },
+    {
+      "file_offset": 93873,
+      "va": "0x1001b0b1",
+      "text": "3 3$34383<3@3H3`3p3t3"
+    },
+    {
+      "file_offset": 93923,
+      "va": "0x1001b0e3",
+      "text": "4 4(4@4P4T4d4h4l4t4"
+    },
+    {
+      "file_offset": 93979,
+      "va": "0x1001b11b",
+      "text": "9(949L9P9X9`9h9l9t9"
+    },
+    {
+      "file_offset": 94023,
+      "va": "0x1001b147",
+      "text": ": :@:H:L:h:p:t:"
+    },
+    {
+      "file_offset": 94057,
+      "va": "0x1001b169",
+      "text": "; ;$;,;@;`;|;"
+    },
+    {
+      "file_offset": 94081,
+      "va": "0x1001b181",
+      "text": "< <@<`<"
+    },
+    {
+      "file_offset": 94097,
+      "va": "0x1001b191",
+      "text": "= =@=`="
+    },
+    {
+      "file_offset": 94113,
+      "va": "0x1001b1a1",
+      "text": "> >@>`>|>"
+    },
+    {
+      "file_offset": 94145,
+      "va": "0x1001b1c1",
+      "text": "6$6(6,6H6L6"
+    },
+    {
+      "file_offset": 94167,
+      "va": "0x1001b1d7",
+      "text": "7 7$7(7,787<7@7D7H7L7P7T7p8"
+    },
+    {
+      "file_offset": 94205,
+      "va": "0x1001b1fd",
+      "text": "949P9x9"
+    }
+  ],
+  "limitations": [
+    "Static PE32 imports and printable ASCII only; no execution, delay-import parsing, RTTI recovery, or version certification."
+  ]
+}

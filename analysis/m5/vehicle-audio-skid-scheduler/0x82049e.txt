@@ -1,0 +1,155 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 0082049e
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[0082049e, 008205a1]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void M5_0x82049e(int *param_1,uint param_2)
+
+{
+  uint uVar1;
+  uint uVar2;
+  
+  param_1 = (int *)*param_1;
+  for (uVar2 = param_2; 0 < (int)uVar2; uVar2 = uVar2 - uVar1) {
+    if ((int)_DAT_009c22bc < 1) {
+      _DAT_009c22c0 = _DAT_009c22c0 + 1;
+      func_0x0081bb45();
+      _DAT_0090bf50 = _DAT_009c200c + _DAT_0090bf50;
+      _DAT_009c1b58 = (uint)ROUND(_DAT_0090bf50);
+      if (_DAT_00894d58 < _DAT_0090bf50) {
+        _DAT_0090bf50 = _DAT_0090bf50 - _DAT_00894d58;
+      }
+      param_2 = _DAT_009c1b58;
+      M5_0x81bb18();
+      _DAT_009c22bc = (int)((uint)_DAT_009c2046 * _DAT_009c22c0) / 100 - _DAT_009c22c4 & 0xffffff0;
+      _DAT_009c22c4 = _DAT_009c22c4 + _DAT_009c22bc;
+      if (30000 < _DAT_009c22c0) {
+        _DAT_009c22c0 = 0;
+        _DAT_009c22c4 = 0;
+      }
+    }
+    uVar1 = _DAT_009c22bc;
+    if ((int)uVar2 <= (int)_DAT_009c22bc) {
+      uVar1 = uVar2;
+    }
+    _DAT_009c22bc = _DAT_009c22bc - uVar1;
+    func_0x008233bc(&param_1,uVar1);
+    func_0x0081e228();
+    param_1 = (int *)((int)param_1 + ((uint)DAT_009c2060 + (uint)DAT_009c205f) * uVar1 * 2);
+  }
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+0082049e PUSH EBP
+0082049f MOV EBP,ESP
+008204a1 MOV EAX,dword ptr [EBP + 0x8]
+008204a4 MOV EAX,dword ptr [EAX]
+008204a6 PUSH EDI
+008204a7 MOV EDI,dword ptr [EBP + 0xc]
+008204aa TEST EDI,EDI
+008204ac MOV dword ptr [EBP + 0x8],EAX
+008204af JLE 0x0082059f
+  CONDITIONAL_JUMP -> 0082059f
+008204b5 PUSH ESI
+008204b6 MOV EAX,[0x009c22bc]
+  READ -> 009c22bc
+008204bb TEST EAX,EAX
+008204bd JG 0x00820558
+  CONDITIONAL_JUMP -> 00820558
+008204c3 INC dword ptr [0x009c22c0]
+  READ_WRITE -> 009c22c0
+008204c9 CALL 0x0081bb45
+  UNCONDITIONAL_CALL -> 0081bb45
+008204ce FLD float ptr [0x009c200c]
+  READ -> 009c200c
+008204d4 FADD float ptr [0x0090bf50]
+  READ -> 0090bf50
+008204da FSTP float ptr [0x0090bf50]
+  WRITE -> 0090bf50
+008204e0 FLD float ptr [0x0090bf50]
+  READ -> 0090bf50
+008204e6 FISTP dword ptr [EBP + 0xc]
+008204e9 FLD float ptr [0x00894d58]
+  READ -> 00894d58
+008204ef MOV EAX,dword ptr [EBP + 0xc]
+008204f2 FLD float ptr [0x0090bf50]
+  READ -> 0090bf50
+008204f8 MOV [0x009c1b58],EAX
+  WRITE -> 009c1b58
+008204fd FCOMP
+008204ff FNSTSW AX
+00820501 TEST AH,0x41
+00820504 JNZ 0x00820514
+  CONDITIONAL_JUMP -> 00820514
+00820506 FLD float ptr [0x0090bf50]
+  READ -> 0090bf50
+0082050c FSUB ST0,ST1
+0082050e FSTP float ptr [0x0090bf50]
+  WRITE -> 0090bf50
+00820514 FSTP ST0
+00820516 CALL 0x0081bb18
+  UNCONDITIONAL_CALL -> 0081bb18
+0082051b MOVZX EAX,word ptr [0x009c2046]
+  READ -> 009c2046
+00820522 MOV ECX,dword ptr [0x009c22c0]
+  READ -> 009c22c0
+00820528 IMUL EAX,ECX
+0082052b CDQ
+0082052c PUSH 0x64
+0082052e POP ESI
+0082052f IDIV ESI
+00820531 SUB EAX,dword ptr [0x009c22c4]
+  READ -> 009c22c4
+00820537 AND EAX,0xffffff0
+0082053c ADD dword ptr [0x009c22c4],EAX
+  READ_WRITE -> 009c22c4
+00820542 CMP ECX,0x7530
+00820548 JLE 0x00820558
+  CONDITIONAL_JUMP -> 00820558
+0082054a AND dword ptr [0x009c22c0],0x0
+  READ_WRITE -> 009c22c0
+00820551 AND dword ptr [0x009c22c4],0x0
+  READ_WRITE -> 009c22c4
+00820558 CMP EAX,EDI
+0082055a MOV ESI,EAX
+0082055c JL 0x00820560
+  CONDITIONAL_JUMP -> 00820560
+0082055e MOV ESI,EDI
+00820560 SUB EAX,ESI
+00820562 MOV [0x009c22bc],EAX
+  WRITE -> 009c22bc
+00820567 LEA EAX,[EBP + 0x8]
+0082056a PUSH ESI
+0082056b PUSH EAX
+0082056c SUB EDI,ESI
+0082056e CALL 0x008233bc
+  UNCONDITIONAL_CALL -> 008233bc
+00820573 POP ECX
+00820574 POP ECX
+00820575 CALL 0x0081e228
+  UNCONDITIONAL_CALL -> 0081e228
+0082057a MOVZX ECX,byte ptr [0x009c205f]
+  READ -> 009c205f
+00820581 MOVZX EAX,byte ptr [0x009c2060]
+  READ -> 009c2060
+00820588 ADD EAX,ECX
+0082058a MOV ECX,dword ptr [EBP + 0x8]
+0082058d IMUL EAX,ESI
+00820590 TEST EDI,EDI
+00820592 LEA EAX,[ECX + EAX*0x2]
+00820595 MOV dword ptr [EBP + 0x8],EAX
+00820598 JG 0x008204b6
+  CONDITIONAL_JUMP -> 008204b6
+0082059e POP ESI
+0082059f POP EDI
+008205a0 POP EBP
+008205a1 RET
+
+ENTRY XREFS (bounded to decoded seeds)

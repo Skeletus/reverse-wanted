@@ -1,0 +1,43 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+008883e0 <.text+0x4873e0>:
+  8883e0:	68 7c a2 8a 00       	push   0x8aa27c
+  8883e5:	e8 56 3e d4 ff       	call   0x5cc240
+  8883ea:	a3 d4 81 93 00       	mov    ds:0x9381d4,eax
+  8883ef:	a1 60 c6 92 00       	mov    eax,ds:0x92c660
+  8883f4:	83 c4 04             	add    esp,0x4
+  8883f7:	c7 05 d8 81 93 00 20 	mov    DWORD PTR ds:0x9381d8,0x6b8c20
+  8883fe:	8c 6b 00 
+  888401:	a3 dc 81 93 00       	mov    ds:0x9381dc,eax
+  888406:	c7 05 60 c6 92 00 d4 	mov    DWORD PTR ds:0x92c660,0x9381d4
+  88840d:	81 93 00 
+  888410:	c3                   	ret
+  888411:	cc                   	int3
+  888412:	cc                   	int3
+  888413:	cc                   	int3
+  888414:	cc                   	int3
+  888415:	cc                   	int3
+  888416:	cc                   	int3
+  888417:	cc                   	int3
+  888418:	cc                   	int3
+  888419:	cc                   	int3
+  88841a:	cc                   	int3
+  88841b:	cc                   	int3
+  88841c:	cc                   	int3
+  88841d:	cc                   	int3
+  88841e:	cc                   	int3
+  88841f:	cc                   	int3
+  888420:	68 88 a2 8a 00       	push   0x8aa288
+  888425:	e8 16 3e d4 ff       	call   0x5cc240
+  88842a:	a3 40 78 93 00       	mov    ds:0x937840,eax
+  88842f:	a1 60 c6 92 00       	mov    eax,ds:0x92c660
+  888434:	83 c4 04             	add    esp,0x4
+  888437:	c7                   	.byte 0xc7
+  888438:	05 44 78 93 00       	add    eax,0x937844
+  88843d:	c0                   	.byte 0xc0
+  88843e:	8c                   	.byte 0x8c
+  88843f:	6b                   	.byte 0x6b

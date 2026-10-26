@@ -1,0 +1,55 @@
+{
+  "audit_source": "after-priority42\\full-world",
+  "regression_source": "regression-priority42.log",
+  "audited_spatial_sectors": 605,
+  "visual_errors": 0,
+  "ground_build_errors": 0,
+  "original_ground_probes": 47296,
+  "missing_contacts": 0,
+  "height_mismatches": 0,
+  "material_overlap_mismatches": 1240,
+  "listed_spatial_packages": 601,
+  "unlisted_panorama_packages": [
+    191,
+    194,
+    399,
+    1593
+  ],
+  "excluded_event_barrier_instances": {
+    "XO_TRACKBARRIERPLAYER_1B_00": 5771,
+    "XO_TRACKBARRIERTRAFFIC_1B_00": 1151,
+    "XO_TRACKBARRIERLOCKED_1B_00": 32
+  },
+  "unresolved_material_sectors": {
+    "142": 2,
+    "154": 1,
+    "257": 1,
+    "405": 1,
+    "443": 1,
+    "757": 2,
+    "758": 2,
+    "814": 1,
+    "818": 2,
+    "843": 1,
+    "855": 1,
+    "857": 2,
+    "902": 1,
+    "911": 2,
+    "1245": 1,
+    "1551": 1,
+    "1572": 1,
+    "1677": 1,
+    "1756": 1,
+    "1957": 1
+  },
+  "regression": {
+    "passed": 249,
+    "failed": 0,
+    "ignored": 51
+  },
+  "limits": [
+    "Original sky section2600 remains outside605 runtime registry.",
+    "Parser/audit success does not establish full-map visual parity or driveability.",
+    "Materials and secondary bounds anomalies remain documented separately."
+  ]
+}

@@ -1,0 +1,84 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/scripts/NFSMostWanted.WidescreenFix.asi
+SHA256: 7d0c4df27985f958683e3e639b76355483a0d248489be69c09b220351ebaecac
+Entry: 1000bf80
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[1000bf80, 1000bfe6]]
+Type provenance: No analyst type refinements
+
+
+void M5_0x1000bf80(undefined4 *param_1,undefined4 param_2,uint param_3)
+
+{
+  int iVar1;
+  int iVar2;
+  undefined4 uStack_c;
+  undefined1 uStack_8;
+  
+  iVar1 = (param_3 & 0xff) << 2;
+  if ((param_3 & 0xff) == 0) {
+    *param_1 = param_2;
+    return;
+  }
+  iVar2 = VirtualProtect(param_1,iVar1,0x40,&uStack_c);
+  uStack_8 = iVar2 != 0;
+  *param_1 = param_2;
+  if ((bool)uStack_8) {
+    param_3 = uStack_c;
+    VirtualProtect(param_1,iVar1,uStack_c,&param_3);
+  }
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+1000bf80 PUSH EBP
+1000bf81 MOV EBP,ESP
+1000bf83 SUB ESP,0x10
+1000bf86 MOVZX EAX,byte ptr [EBP + 0x10]
+1000bf8a PUSH ESI
+1000bf8b MOV ESI,dword ptr [EBP + 0x8]
+1000bf8e SHL EAX,0x2
+1000bf91 MOV dword ptr [EBP + -0x10],0x0
+1000bf98 PUSH EDI
+1000bf99 MOV EDI,dword ptr [EBP + 0xc]
+1000bf9c TEST EAX,EAX
+1000bf9e JNZ 0x1000bfa8
+  CONDITIONAL_JUMP -> 1000bfa8
+1000bfa0 MOV dword ptr [ESI],EDI
+1000bfa2 POP EDI
+1000bfa3 POP ESI
+1000bfa4 MOV ESP,EBP
+1000bfa6 POP EBP
+1000bfa7 RET
+1000bfa8 LEA ECX,[EBP + -0x8]
+1000bfab MOV dword ptr [EBP + -0xc],EAX
+1000bfae PUSH ECX
+1000bfaf PUSH 0x40
+1000bfb1 PUSH EAX
+1000bfb2 PUSH ESI
+1000bfb3 MOV dword ptr [EBP + -0x10],ESI
+1000bfb6 CALL dword ptr [0x1003f030]
+  READ -> 1003f030
+1000bfbc TEST EAX,EAX
+1000bfbe SETNZ AL
+1000bfc1 MOV byte ptr [EBP + -0x4],AL
+1000bfc4 MOV dword ptr [ESI],EDI
+1000bfc6 TEST AL,AL
+1000bfc8 JZ 0x1000bfe1
+  CONDITIONAL_JUMP -> 1000bfe1
+1000bfca MOV EAX,dword ptr [EBP + -0x8]
+1000bfcd LEA ECX,[EBP + 0x10]
+1000bfd0 PUSH ECX
+1000bfd1 PUSH EAX
+1000bfd2 PUSH dword ptr [EBP + -0xc]
+1000bfd5 MOV dword ptr [EBP + 0x10],EAX
+1000bfd8 PUSH dword ptr [EBP + -0x10]
+1000bfdb CALL dword ptr [0x1003f030]
+  READ -> 1003f030
+1000bfe1 POP EDI
+1000bfe2 POP ESI
+1000bfe3 MOV ESP,EBP
+1000bfe5 POP EBP
+1000bfe6 RET
+
+ENTRY XREFS (bounded to decoded seeds)

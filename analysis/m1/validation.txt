@@ -1,0 +1,45 @@
+   Compiling nfsmw-formats v0.1.0 (D:\Repositorios Github\reverse-most-wanted\crates\nfsmw-formats)
+   Compiling nfsmw-inspect v0.1.0 (D:\Repositorios Github\reverse-most-wanted\crates\nfsmw-inspect)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.30s
+     Running unittests src\lib.rs (target\debug\deps\nfsmw_formats-65af5c750635a30d.exe)
+
+running 9 tests
+test chunk::tests::traversal_caps ... ok
+test chunk::tests::framing_and_bounds ... ok
+test jdlz::tests::far_copy_across_flag_reload ... ok
+test jdlz::tests::literal_and_overlapping_copy ... ok
+test jdlz::tests::rejects_malformed_streams ... ok
+test geometry::tests::named_solid_and_exact_target_bounds ... ok
+test texture::tests::metadata_requires_consistent_key_sizes_dimensions ... ok
+test mesh::tests::alignment_and_vertex_numbers_are_checked ... ok
+test texture::tests::unsupported_is_explicit_and_bounds_checked ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\original_assets.rs (target\debug\deps\original_assets-fb588626c65cc178.exe)
+
+running 4 tests
+test bmw_solid_directory_matches_all_original_records ... ok
+test bmw_texture_keys_dimensions_and_geometry_framing ... ok
+test all_bmw_format4_meshes_have_valid_vertices_and_indices ... ok
+test original_jdlz_pairs_are_byte_identical ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+
+     Running unittests src\main.rs (target\debug\deps\nfsmw_inspect-d1635510318d5e2b.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests nfsmw_formats
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Checking nfsmw-formats v0.1.0 (D:\Repositorios Github\reverse-most-wanted\crates\nfsmw-formats)
+    Checking nfsmw-inspect v0.1.0 (D:\Repositorios Github\reverse-most-wanted\crates\nfsmw-inspect)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.61s
+rustc 1.95.0 (59807616e 2026-04-14)
+cargo 1.95.0 (f2d3ce0bd 2026-03-21)

@@ -1,0 +1,170 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+004bcdc0 <.text+0xbbdc0>:
+  4bcdc0:	55                   	push   ebp
+  4bcdc1:	56                   	push   esi
+  4bcdc2:	8b f1                	mov    esi,ecx
+  4bcdc4:	57                   	push   edi
+  4bcdc5:	8b 7c 24 10          	mov    edi,DWORD PTR [esp+0x10]
+  4bcdc9:	8d 6e 4c             	lea    ebp,[esi+0x4c]
+  4bcdcc:	57                   	push   edi
+  4bcdcd:	8b cd                	mov    ecx,ebp
+  4bcdcf:	e8 4c 35 ff ff       	call   0x4b0320
+  4bcdd4:	57                   	push   edi
+  4bcdd5:	8b ce                	mov    ecx,esi
+  4bcdd7:	e8 f4 fe ff ff       	call   0x4bccd0
+  4bcddc:	57                   	push   edi
+  4bcddd:	8b ce                	mov    ecx,esi
+  4bcddf:	e8 6c ff ff ff       	call   0x4bcd50
+  4bcde4:	8b 86 84 00 00 00    	mov    eax,DWORD PTR [esi+0x84]
+  4bcdea:	85 c0                	test   eax,eax
+  4bcdec:	0f 84 59 01 00 00    	je     0x4bcf4b
+  4bcdf2:	8b 4e 18             	mov    ecx,DWORD PTR [esi+0x18]
+  4bcdf5:	8a 51 68             	mov    dl,BYTE PTR [ecx+0x68]
+  4bcdf8:	84 d2                	test   dl,dl
+  4bcdfa:	bf 04 00 00 00       	mov    edi,0x4
+  4bcdff:	0f 85 82 00 00 00    	jne    0x4bce87
+  4bce05:	3b c7                	cmp    eax,edi
+  4bce07:	74 7e                	je     0x4bce87
+  4bce09:	8b 8e 90 00 00 00    	mov    ecx,DWORD PTR [esi+0x90]
+  4bce0f:	6a 00                	push   0x0
+  4bce11:	68 e5 8c fb 49       	push   0x49fb8ce5
+  4bce16:	e8 f5 79 f9 ff       	call   0x454810
+  4bce1b:	85 c0                	test   eax,eax
+  4bce1d:	75 09                	jne    0x4bce28
+  4bce1f:	57                   	push   edi
+  4bce20:	e8 8b 9b 16 00       	call   0x6269b0
+  4bce25:	83 c4 04             	add    esp,0x4
+  4bce28:	8b 56 18             	mov    edx,DWORD PTR [esi+0x18]
+  4bce2b:	8b 4a 64             	mov    ecx,DWORD PTR [edx+0x64]
+  4bce2e:	8b 10                	mov    edx,DWORD PTR [eax]
+  4bce30:	89 4c 24 10          	mov    DWORD PTR [esp+0x10],ecx
+  4bce34:	8b 4e 28             	mov    ecx,DWORD PTR [esi+0x28]
+  4bce37:	8b 44 24 10          	mov    eax,DWORD PTR [esp+0x10]
+  4bce3b:	6a 05                	push   0x5
+  4bce3d:	52                   	push   edx
+  4bce3e:	8b 11                	mov    edx,DWORD PTR [ecx]
+  4bce40:	50                   	push   eax
+  4bce41:	ff 52 44             	call   DWORD PTR [edx+0x44]
+  4bce44:	51                   	push   ecx
+  4bce45:	8d 4e 30             	lea    ecx,[esi+0x30]
+  4bce48:	d9 1c 24             	fstp   DWORD PTR [esp]
+  4bce4b:	e8 60 34 ff ff       	call   0x4b02b0
+  4bce50:	8b 8e 90 00 00 00    	mov    ecx,DWORD PTR [esi+0x90]
+  4bce56:	6a 00                	push   0x0
+  4bce58:	68 e5 8c fb 49       	push   0x49fb8ce5
+  4bce5d:	89 be 84 00 00 00    	mov    DWORD PTR [esi+0x84],edi
+  4bce63:	e8 a8 79 f9 ff       	call   0x454810
+  4bce68:	85 c0                	test   eax,eax
+  4bce6a:	75 09                	jne    0x4bce75
+  4bce6c:	57                   	push   edi
+  4bce6d:	e8 3e 9b 16 00       	call   0x6269b0
+  4bce72:	83 c4 04             	add    esp,0x4
+  4bce75:	8b 00                	mov    eax,DWORD PTR [eax]
+  4bce77:	8b 4e 60             	mov    ecx,DWORD PTR [esi+0x60]
+  4bce7a:	6a 00                	push   0x0
+  4bce7c:	50                   	push   eax
+  4bce7d:	6a 00                	push   0x0
+  4bce7f:	51                   	push   ecx
+  4bce80:	8b cd                	mov    ecx,ebp
+  4bce82:	e8 29 34 ff ff       	call   0x4b02b0
+  4bce87:	8b 46 18             	mov    eax,DWORD PTR [esi+0x18]
+  4bce8a:	8a 48 68             	mov    cl,BYTE PTR [eax+0x68]
+  4bce8d:	84 c9                	test   cl,cl
+  4bce8f:	75 41                	jne    0x4bced2
+  4bce91:	39 be 84 00 00 00    	cmp    DWORD PTR [esi+0x84],edi
+  4bce97:	74 39                	je     0x4bced2
+  4bce99:	8b 4e 28             	mov    ecx,DWORD PTR [esi+0x28]
+  4bce9c:	89 be 84 00 00 00    	mov    DWORD PTR [esi+0x84],edi
+  4bcea2:	8b 50 64             	mov    edx,DWORD PTR [eax+0x64]
+  4bcea5:	6a 00                	push   0x0
+  4bcea7:	8b c2                	mov    eax,edx
+  4bcea9:	6a 64                	push   0x64
+  4bceab:	89 54 24 18          	mov    DWORD PTR [esp+0x18],edx
+  4bceaf:	8b 11                	mov    edx,DWORD PTR [ecx]
+  4bceb1:	50                   	push   eax
+  4bceb2:	ff 52 44             	call   DWORD PTR [edx+0x44]
+  4bceb5:	51                   	push   ecx
+  4bceb6:	8d 4e 30             	lea    ecx,[esi+0x30]
+  4bceb9:	d9 1c 24             	fstp   DWORD PTR [esp]
+  4bcebc:	e8 ef 33 ff ff       	call   0x4b02b0
+  4bcec1:	8b 46 60             	mov    eax,DWORD PTR [esi+0x60]
+  4bcec4:	6a 00                	push   0x0
+  4bcec6:	6a 64                	push   0x64
+  4bcec8:	6a 00                	push   0x0
+  4bceca:	50                   	push   eax
+  4bcecb:	8b cd                	mov    ecx,ebp
+  4bcecd:	e8 de 33 ff ff       	call   0x4b02b0
+  4bced2:	8b 86 84 00 00 00    	mov    eax,DWORD PTR [esi+0x84]
+  4bced8:	48                   	dec    eax
+  4bced9:	83 f8 03             	cmp    eax,0x3
+  4bcedc:	77 6d                	ja     0x4bcf4b
+  4bcede:	ff 24 85 54 cf 4b 00 	jmp    DWORD PTR [eax*4+0x4bcf54]
+  4bcee5:	8a 46 48             	mov    al,BYTE PTR [esi+0x48]
+  4bcee8:	84 c0                	test   al,al
+  4bceea:	74 5f                	je     0x4bcf4b
+  4bceec:	8b 8e 90 00 00 00    	mov    ecx,DWORD PTR [esi+0x90]
+  4bcef2:	c7 86 84 00 00 00 03 	mov    DWORD PTR [esi+0x84],0x3
+  4bcef9:	00 00 00 
+  4bcefc:	8b 51 08             	mov    edx,DWORD PTR [ecx+0x8]
+  4bceff:	8b 42 04             	mov    eax,DWORD PTR [edx+0x4]
+  4bcf02:	8b 4e 18             	mov    ecx,DWORD PTR [esi+0x18]
+  4bcf05:	8b 51 64             	mov    edx,DWORD PTR [ecx+0x64]
+  4bcf08:	6a 00                	push   0x0
+  4bcf0a:	50                   	push   eax
+  4bcf0b:	8b 46 44             	mov    eax,DWORD PTR [esi+0x44]
+  4bcf0e:	52                   	push   edx
+  4bcf0f:	50                   	push   eax
+  4bcf10:	8d 4e 30             	lea    ecx,[esi+0x30]
+  4bcf13:	e8 98 33 ff ff       	call   0x4b02b0
+  4bcf18:	8b 8e 90 00 00 00    	mov    ecx,DWORD PTR [esi+0x90]
+  4bcf1e:	8b 51 08             	mov    edx,DWORD PTR [ecx+0x8]
+  4bcf21:	8b 42 04             	mov    eax,DWORD PTR [edx+0x4]
+  4bcf24:	8b 4e 60             	mov    ecx,DWORD PTR [esi+0x60]
+  4bcf27:	6a 00                	push   0x0
+  4bcf29:	50                   	push   eax
+  4bcf2a:	6a 00                	push   0x0
+  4bcf2c:	51                   	push   ecx
+  4bcf2d:	8b cd                	mov    ecx,ebp
+  4bcf2f:	e8 7c 33 ff ff       	call   0x4b02b0
+  4bcf34:	5f                   	pop    edi
+  4bcf35:	5e                   	pop    esi
+  4bcf36:	5d                   	pop    ebp
+  4bcf37:	c2 04 00             	ret    0x4
+  4bcf3a:	8a 46 48             	mov    al,BYTE PTR [esi+0x48]
+  4bcf3d:	84 c0                	test   al,al
+  4bcf3f:	74 0a                	je     0x4bcf4b
+  4bcf41:	c7 86 84 00 00 00 00 	mov    DWORD PTR [esi+0x84],0x0
+  4bcf48:	00 00 00 
+  4bcf4b:	5f                   	pop    edi
+  4bcf4c:	5e                   	pop    esi
+  4bcf4d:	5d                   	pop    ebp
+  4bcf4e:	c2 04 00             	ret    0x4
+  4bcf51:	8d 49 00             	lea    ecx,[ecx+0x0]
+  4bcf54:	3a cf                	cmp    cl,bh
+  4bcf56:	4b                   	dec    ebx
+  4bcf57:	00 e5                	add    ch,ah
+  4bcf59:	ce                   	into
+  4bcf5a:	4b                   	dec    ebx
+  4bcf5b:	00 3a                	add    BYTE PTR [edx],bh
+  4bcf5d:	cf                   	iret
+  4bcf5e:	4b                   	dec    ebx
+  4bcf5f:	00 3a                	add    BYTE PTR [edx],bh
+  4bcf61:	cf                   	iret
+  4bcf62:	4b                   	dec    ebx
+  4bcf63:	00 cc                	add    ah,cl
+  4bcf65:	cc                   	int3
+  4bcf66:	cc                   	int3
+  4bcf67:	cc                   	int3
+  4bcf68:	cc                   	int3
+  4bcf69:	cc                   	int3
+  4bcf6a:	cc                   	int3
+  4bcf6b:	cc                   	int3
+  4bcf6c:	cc                   	int3
+  4bcf6d:	cc                   	int3
+  4bcf6e:	cc                   	int3
+  4bcf6f:	cc                   	int3

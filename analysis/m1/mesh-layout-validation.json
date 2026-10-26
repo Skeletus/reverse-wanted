@@ -1,0 +1,2735 @@
+{
+  "source": "D:\\NFS MW\\Need for Speed Most Wanted 2005\\CARS\\BMWM3GTR\\GEOMETRY.BIN",
+  "source_sha256": "3952ffa27724d9b4f4885eae11004dd7bc2822a2c7d93d711d297baa482e048b",
+  "native_evidence": [
+    "ev_2802d0701277cf030c6a613e4e54cadbc7118313c6627c193cd6ad5440af8e4d",
+    "ev_3c2da2c621f7bc80896f8ec5e765bcb193f11f7beb22645b7db6f72fd8853d50"
+  ],
+  "format4_stride": 36,
+  "format4_fields": [
+    {
+      "offset": 0,
+      "bytes": 12,
+      "game_type": 2,
+      "game_usage": 0,
+      "d3d_type": 2,
+      "d3d_usage": 0,
+      "usage_index": 0
+    },
+    {
+      "offset": 12,
+      "bytes": 12,
+      "game_type": 2,
+      "game_usage": 1,
+      "d3d_type": 2,
+      "d3d_usage": 3,
+      "usage_index": 0
+    },
+    {
+      "offset": 24,
+      "bytes": 4,
+      "game_type": 4,
+      "game_usage": 2,
+      "d3d_type": 4,
+      "d3d_usage": 10,
+      "usage_index": 0
+    },
+    {
+      "offset": 28,
+      "bytes": 8,
+      "game_type": 1,
+      "game_usage": 3,
+      "d3d_type": 1,
+      "d3d_usage": 5,
+      "usage_index": 0
+    }
+  ],
+  "sdk_reference": {
+    "path": "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\shared\\d3d9types.h",
+    "sha256": "ce75dc368d5f37506ada4c32062a96ab4d4894fead5d21ad5844fc9f0a2e62c2",
+    "lines": {
+      "usage": 712,
+      "type": 749,
+      "index16": 1444
+    }
+  },
+  "totals": {
+    "meshes": 97,
+    "vertices": 31691,
+    "indices": 75636,
+    "material_records": 238
+  },
+  "unused_index_bytes": {
+    "0": 57,
+    "2": 40
+  },
+  "meshes": [
+    {
+      "offset": 4096,
+      "header_offset": 4112,
+      "material_offset": 4176,
+      "material_count": 7,
+      "format_ids": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "index_offset": 4912,
+      "index_count": 1062,
+      "index_max": 344,
+      "index_unused_tail": "",
+      "vertex_offset": 7168,
+      "vertex_count": 345,
+      "vertex_bytes": 12420,
+      "position_min": [
+        -1.6075600385665894,
+        -0.7569573521614075,
+        0.7373753190040588
+      ],
+      "position_max": [
+        1.1986417770385742,
+        0.7569575309753418,
+        1.1716974973678589
+      ]
+    },
+    {
+      "offset": 20608,
+      "header_offset": 20624,
+      "material_offset": 20688,
+      "material_count": 7,
+      "format_ids": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "index_offset": 21424,
+      "index_count": 606,
+      "index_max": 208,
+      "index_unused_tail": "",
+      "vertex_offset": 22656,
+      "vertex_count": 209,
+      "vertex_bytes": 7524,
+      "position_min": [
+        -1.6075599193572998,
+        -0.7569573521614075,
+        0.7373753786087036
+      ],
+      "position_max": [
+        1.1986416578292847,
+        0.7569575309753418,
+        1.1716976165771484
+      ]
+    },
+    {
+      "offset": 31232,
+      "header_offset": 31248,
+      "material_offset": 31312,
+      "material_count": 7,
+      "format_ids": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "index_offset": 32048,
+      "index_count": 384,
+      "index_max": 139,
+      "index_unused_tail": "",
+      "vertex_offset": 32896,
+      "vertex_count": 140,
+      "vertex_bytes": 5040,
+      "position_min": [
+        -1.5968948602676392,
+        -0.7569573521614075,
+        0.7373753786087036
+      ],
+      "position_max": [
+        1.1932399272918701,
+        0.7569575309753418,
+        1.1716972589492798
+      ]
+    },
+    {
+      "offset": 38912,
+      "header_offset": 38928,
+      "material_offset": 38992,
+      "material_count": 7,
+      "format_ids": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "index_offset": 39728,
+      "index_count": 276,
+      "index_max": 103,
+      "index_unused_tail": "",
+      "vertex_offset": 40320,
+      "vertex_count": 104,
+      "vertex_bytes": 3744,
+      "position_min": [
+        -1.609567642211914,
+        -0.7649478912353516,
+        0.742052435874939
+      ],
+      "position_max": [
+        1.1932399272918701,
+        0.7649480104446411,
+        1.1823569536209106
+      ]
+    },
+    {
+      "offset": 44540,
+      "header_offset": 44560,
+      "material_offset": 44624,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 44736,
+      "index_count": 42,
+      "index_max": 15,
+      "index_unused_tail": "",
+      "vertex_offset": 44928,
+      "vertex_count": 16,
+      "vertex_bytes": 576,
+      "position_min": [
+        0.41972213983535767,
+        -0.49708789587020874,
+        1.0691438913345337
+      ],
+      "position_max": [
+        0.5799533128738403,
+        0.4970880150794983,
+        1.152517557144165
+      ]
+    },
+    {
+      "offset": 45820,
+      "header_offset": 45840,
+      "material_offset": 45904,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 46016,
+      "index_count": 42,
+      "index_max": 15,
+      "index_unused_tail": "",
+      "vertex_offset": 46208,
+      "vertex_count": 16,
+      "vertex_bytes": 576,
+      "position_min": [
+        -1.1482921838760376,
+        -0.46902647614479065,
+        1.0918534994125366
+      ],
+      "position_max": [
+        -0.9686089158058167,
+        0.4690268933773041,
+        1.167117953300476
+      ]
+    },
+    {
+      "offset": 47568,
+      "header_offset": 47584,
+      "material_offset": 47648,
+      "material_count": 15,
+      "format_ids": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "index_offset": 49216,
+      "index_count": 23364,
+      "index_max": 8238,
+      "index_unused_tail": "",
+      "vertex_offset": 96000,
+      "vertex_count": 8239,
+      "vertex_bytes": 296604,
+      "position_min": [
+        -2.1124837398529053,
+        -0.9267551898956299,
+        -0.00607651099562645
+      ],
+      "position_max": [
+        2.4304416179656982,
+        0.9267551898956299,
+        1.2259079217910767
+      ]
+    },
+    {
+      "offset": 516560,
+      "header_offset": 516576,
+      "material_offset": 516640,
+      "material_count": 13,
+      "format_ids": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "index_offset": 518000,
+      "index_count": 10635,
+      "index_max": 4243,
+      "index_unused_tail": "0000",
+      "vertex_offset": 539392,
+      "vertex_count": 4244,
+      "vertex_bytes": 152784,
+      "position_min": [
+        -2.1107566356658936,
+        -0.9260544180870056,
+        -0.006076503079384565
+      ],
+      "position_max": [
+        2.4304416179656982,
+        0.9260544180870056,
+        1.225260615348816
+      ]
+    },
+    {
+      "offset": 740816,
+      "header_offset": 740832,
+      "material_offset": 740896,
+      "material_count": 12,
+      "format_ids": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "index_offset": 742160,
+      "index_count": 6927,
+      "index_max": 3063,
+      "index_unused_tail": "0000",
+      "vertex_offset": 756096,
+      "vertex_count": 3064,
+      "vertex_bytes": 110304,
+      "position_min": [
+        -2.108842611312866,
+        -0.9243759512901306,
+        -0.006076574791222811
+      ],
+      "position_max": [
+        2.4304416179656982,
+        0.9243759512901306,
+        1.2188457250595093
+      ]
+    },
+    {
+      "offset": 900928,
+      "header_offset": 900944,
+      "material_offset": 901008,
+      "material_count": 10,
+      "format_ids": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "index_offset": 902064,
+      "index_count": 3495,
+      "index_max": 1502,
+      "index_unused_tail": "0000",
+      "vertex_offset": 909184,
+      "vertex_count": 1503,
+      "vertex_bytes": 54108,
+      "position_min": [
+        -2.108842611312866,
+        -0.918680727481842,
+        -0.00607649888843298
+      ],
+      "position_max": [
+        2.4304416179656982,
+        0.918680727481842,
+        1.2188456058502197
+      ]
+    },
+    {
+      "offset": 984320,
+      "header_offset": 984336,
+      "material_offset": 984400,
+      "material_count": 6,
+      "format_ids": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "index_offset": 985040,
+      "index_count": 1179,
+      "index_max": 612,
+      "index_unused_tail": "0000",
+      "vertex_offset": 987520,
+      "vertex_count": 613,
+      "vertex_bytes": 22068,
+      "position_min": [
+        -2.108842611312866,
+        -0.9058546423912048,
+        -0.11246048659086227
+      ],
+      "position_max": [
+        2.334216833114624,
+        0.9058547616004944,
+        1.1367666721343994
+      ]
+    },
+    {
+      "offset": 1019644,
+      "header_offset": 1019664,
+      "material_offset": 1019728,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1019840,
+      "index_count": 189,
+      "index_max": 188,
+      "index_unused_tail": "0000",
+      "vertex_offset": 1020288,
+      "vertex_count": 189,
+      "vertex_bytes": 6804,
+      "position_min": [
+        0.19258423149585724,
+        0.7422728538513184,
+        -0.006076469086110592
+      ],
+      "position_max": [
+        2.1774842739105225,
+        0.8904489874839783,
+        0.6645388603210449
+      ]
+    },
+    {
+      "offset": 1027452,
+      "header_offset": 1027472,
+      "material_offset": 1027536,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1027648,
+      "index_count": 189,
+      "index_max": 188,
+      "index_unused_tail": "0000",
+      "vertex_offset": 1028096,
+      "vertex_count": 189,
+      "vertex_bytes": 6804,
+      "position_min": [
+        0.19258423149585724,
+        0.7422728538513184,
+        -0.006076469086110592
+      ],
+      "position_max": [
+        2.1774842739105225,
+        0.8904489874839783,
+        0.6645388603210449
+      ]
+    },
+    {
+      "offset": 1035260,
+      "header_offset": 1035280,
+      "material_offset": 1035344,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1035456,
+      "index_count": 189,
+      "index_max": 188,
+      "index_unused_tail": "0000",
+      "vertex_offset": 1035904,
+      "vertex_count": 189,
+      "vertex_bytes": 6804,
+      "position_min": [
+        0.19258423149585724,
+        0.7422728538513184,
+        -0.006076469086110592
+      ],
+      "position_max": [
+        2.1774842739105225,
+        0.8904489874839783,
+        0.6645388603210449
+      ]
+    },
+    {
+      "offset": 1043068,
+      "header_offset": 1043088,
+      "material_offset": 1043152,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1043264,
+      "index_count": 189,
+      "index_max": 188,
+      "index_unused_tail": "0000",
+      "vertex_offset": 1043712,
+      "vertex_count": 189,
+      "vertex_bytes": 6804,
+      "position_min": [
+        0.19258414208889008,
+        -0.8904491066932678,
+        -0.006076541263610125
+      ],
+      "position_max": [
+        2.1774842739105225,
+        -0.7422730922698975,
+        0.6645388007164001
+      ]
+    },
+    {
+      "offset": 1050876,
+      "header_offset": 1050896,
+      "material_offset": 1050960,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1051072,
+      "index_count": 189,
+      "index_max": 188,
+      "index_unused_tail": "0000",
+      "vertex_offset": 1051520,
+      "vertex_count": 189,
+      "vertex_bytes": 6804,
+      "position_min": [
+        0.19258414208889008,
+        -0.8904491066932678,
+        -0.006076541263610125
+      ],
+      "position_max": [
+        2.1774842739105225,
+        -0.7422730922698975,
+        0.6645388007164001
+      ]
+    },
+    {
+      "offset": 1058684,
+      "header_offset": 1058704,
+      "material_offset": 1058768,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1058880,
+      "index_count": 189,
+      "index_max": 188,
+      "index_unused_tail": "0000",
+      "vertex_offset": 1059328,
+      "vertex_count": 189,
+      "vertex_bytes": 6804,
+      "position_min": [
+        0.19258414208889008,
+        -0.8904491066932678,
+        -0.006076541263610125
+      ],
+      "position_max": [
+        2.1774842739105225,
+        -0.7422730922698975,
+        0.6645388007164001
+      ]
+    },
+    {
+      "offset": 1066488,
+      "header_offset": 1066512,
+      "material_offset": 1066576,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1066688,
+      "index_count": 282,
+      "index_max": 281,
+      "index_unused_tail": "",
+      "vertex_offset": 1067264,
+      "vertex_count": 282,
+      "vertex_bytes": 10152,
+      "position_min": [
+        2.159339666366577,
+        -0.7879301905632019,
+        -0.002658576937392354
+      ],
+      "position_max": [
+        2.4371871948242188,
+        0.7879301905632019,
+        0.35013851523399353
+      ]
+    },
+    {
+      "offset": 1077752,
+      "header_offset": 1077776,
+      "material_offset": 1077840,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1077952,
+      "index_count": 282,
+      "index_max": 281,
+      "index_unused_tail": "",
+      "vertex_offset": 1078528,
+      "vertex_count": 282,
+      "vertex_bytes": 10152,
+      "position_min": [
+        2.159339666366577,
+        -0.7879301905632019,
+        -0.002658576937392354
+      ],
+      "position_max": [
+        2.4371871948242188,
+        0.7879301905632019,
+        0.35013851523399353
+      ]
+    },
+    {
+      "offset": 1089016,
+      "header_offset": 1089040,
+      "material_offset": 1089104,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1089216,
+      "index_count": 282,
+      "index_max": 281,
+      "index_unused_tail": "",
+      "vertex_offset": 1089792,
+      "vertex_count": 282,
+      "vertex_bytes": 10152,
+      "position_min": [
+        2.159339666366577,
+        -0.7879301905632019,
+        -0.002658576937392354
+      ],
+      "position_max": [
+        2.4371871948242188,
+        0.7879301905632019,
+        0.35013851523399353
+      ]
+    },
+    {
+      "offset": 1100284,
+      "header_offset": 1100304,
+      "material_offset": 1100368,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1100480,
+      "index_count": 264,
+      "index_max": 263,
+      "index_unused_tail": "",
+      "vertex_offset": 1101056,
+      "vertex_count": 264,
+      "vertex_bytes": 9504,
+      "position_min": [
+        -1.9951528310775757,
+        0.6883866190910339,
+        0.014263085089623928
+      ],
+      "position_max": [
+        0.1675490140914917,
+        0.8911765813827515,
+        0.7226758599281311
+      ]
+    },
+    {
+      "offset": 1110908,
+      "header_offset": 1110928,
+      "material_offset": 1110992,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1111104,
+      "index_count": 264,
+      "index_max": 263,
+      "index_unused_tail": "",
+      "vertex_offset": 1111680,
+      "vertex_count": 264,
+      "vertex_bytes": 9504,
+      "position_min": [
+        -1.9951528310775757,
+        0.6883866190910339,
+        0.014263085089623928
+      ],
+      "position_max": [
+        0.1675490140914917,
+        0.8911765813827515,
+        0.7226758599281311
+      ]
+    },
+    {
+      "offset": 1121532,
+      "header_offset": 1121552,
+      "material_offset": 1121616,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1121728,
+      "index_count": 264,
+      "index_max": 263,
+      "index_unused_tail": "",
+      "vertex_offset": 1122304,
+      "vertex_count": 264,
+      "vertex_bytes": 9504,
+      "position_min": [
+        -1.9951528310775757,
+        0.6883866190910339,
+        0.014263085089623928
+      ],
+      "position_max": [
+        0.1675490140914917,
+        0.8911765813827515,
+        0.7226758599281311
+      ]
+    },
+    {
+      "offset": 1132156,
+      "header_offset": 1132176,
+      "material_offset": 1132240,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1132352,
+      "index_count": 264,
+      "index_max": 263,
+      "index_unused_tail": "",
+      "vertex_offset": 1132928,
+      "vertex_count": 264,
+      "vertex_bytes": 9504,
+      "position_min": [
+        -1.9951528310775757,
+        -0.8911765217781067,
+        0.014263013377785683
+      ],
+      "position_max": [
+        0.16754893958568573,
+        -0.6883864402770996,
+        0.7226757407188416
+      ]
+    },
+    {
+      "offset": 1142780,
+      "header_offset": 1142800,
+      "material_offset": 1142864,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1142976,
+      "index_count": 264,
+      "index_max": 263,
+      "index_unused_tail": "",
+      "vertex_offset": 1143552,
+      "vertex_count": 264,
+      "vertex_bytes": 9504,
+      "position_min": [
+        -1.9951528310775757,
+        -0.8911765217781067,
+        0.014263013377785683
+      ],
+      "position_max": [
+        0.16754893958568573,
+        -0.6883864402770996,
+        0.7226757407188416
+      ]
+    },
+    {
+      "offset": 1153404,
+      "header_offset": 1153424,
+      "material_offset": 1153488,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1153600,
+      "index_count": 264,
+      "index_max": 263,
+      "index_unused_tail": "",
+      "vertex_offset": 1154176,
+      "vertex_count": 264,
+      "vertex_bytes": 9504,
+      "position_min": [
+        -1.9951528310775757,
+        -0.8911765217781067,
+        0.014263013377785683
+      ],
+      "position_max": [
+        0.16754893958568573,
+        -0.6883864402770996,
+        0.7226757407188416
+      ]
+    },
+    {
+      "offset": 1164024,
+      "header_offset": 1164048,
+      "material_offset": 1164112,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1164224,
+      "index_count": 72,
+      "index_max": 71,
+      "index_unused_tail": "",
+      "vertex_offset": 1164416,
+      "vertex_count": 72,
+      "vertex_bytes": 2592,
+      "position_min": [
+        -2.1091837882995605,
+        -0.7155585885047913,
+        0.19642367959022522
+      ],
+      "position_max": [
+        -1.9592636823654175,
+        0.7155585885047913,
+        0.4755334258079529
+      ]
+    },
+    {
+      "offset": 1167352,
+      "header_offset": 1167376,
+      "material_offset": 1167440,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1167552,
+      "index_count": 72,
+      "index_max": 71,
+      "index_unused_tail": "",
+      "vertex_offset": 1167744,
+      "vertex_count": 72,
+      "vertex_bytes": 2592,
+      "position_min": [
+        -2.1091837882995605,
+        -0.7155585885047913,
+        0.19642367959022522
+      ],
+      "position_max": [
+        -1.9592636823654175,
+        0.7155585885047913,
+        0.4755334258079529
+      ]
+    },
+    {
+      "offset": 1170680,
+      "header_offset": 1170704,
+      "material_offset": 1170768,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1170880,
+      "index_count": 72,
+      "index_max": 71,
+      "index_unused_tail": "",
+      "vertex_offset": 1171072,
+      "vertex_count": 72,
+      "vertex_bytes": 2592,
+      "position_min": [
+        -2.1091837882995605,
+        -0.7155585885047913,
+        0.19642367959022522
+      ],
+      "position_max": [
+        -1.9592636823654175,
+        0.7155585885047913,
+        0.4755334258079529
+      ]
+    },
+    {
+      "offset": 1174072,
+      "header_offset": 1174096,
+      "material_offset": 1174160,
+      "material_count": 8,
+      "format_ids": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "index_offset": 1175008,
+      "index_count": 126,
+      "index_max": 57,
+      "index_unused_tail": "",
+      "vertex_offset": 1175296,
+      "vertex_count": 58,
+      "vertex_bytes": 2088,
+      "position_min": [
+        -0.10694194585084915,
+        0.8408370018005371,
+        0.17825695872306824
+      ],
+      "position_max": [
+        0.7915208339691162,
+        0.8718995451927185,
+        0.6374135613441467
+      ]
+    },
+    {
+      "offset": 1177856,
+      "header_offset": 1177872,
+      "material_offset": 1177936,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1178048,
+      "index_count": 54,
+      "index_max": 15,
+      "index_unused_tail": "",
+      "vertex_offset": 1178240,
+      "vertex_count": 16,
+      "vertex_bytes": 576,
+      "position_min": [
+        -1.5411932468414307,
+        0.7076041102409363,
+        0.7037044167518616
+      ],
+      "position_max": [
+        -1.1810816526412964,
+        0.8133044242858887,
+        0.8177081346511841
+      ]
+    },
+    {
+      "offset": 1179192,
+      "header_offset": 1179216,
+      "material_offset": 1179280,
+      "material_count": 8,
+      "format_ids": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "index_offset": 1180128,
+      "index_count": 102,
+      "index_max": 49,
+      "index_unused_tail": "",
+      "vertex_offset": 1180416,
+      "vertex_count": 50,
+      "vertex_bytes": 1800,
+      "position_min": [
+        -0.10694194585084915,
+        -0.8718990683555603,
+        0.17825695872306824
+      ],
+      "position_max": [
+        0.7915208339691162,
+        -0.8408370018005371,
+        0.6374135613441467
+      ]
+    },
+    {
+      "offset": 1182724,
+      "header_offset": 1182752,
+      "material_offset": 1182816,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1182928,
+      "index_count": 54,
+      "index_max": 15,
+      "index_unused_tail": "",
+      "vertex_offset": 1183104,
+      "vertex_count": 16,
+      "vertex_bytes": 576,
+      "position_min": [
+        -1.5411932468414307,
+        -0.8133043646812439,
+        0.7037044167518616
+      ],
+      "position_max": [
+        -1.1810816526412964,
+        -0.7076042294502258,
+        0.8177081346511841
+      ]
+    },
+    {
+      "offset": 1183976,
+      "header_offset": 1184000,
+      "material_offset": 1184064,
+      "material_count": 2,
+      "format_ids": [
+        4,
+        4
+      ],
+      "index_offset": 1184288,
+      "index_count": 3504,
+      "index_max": 941,
+      "index_unused_tail": "",
+      "vertex_offset": 1191424,
+      "vertex_count": 942,
+      "vertex_bytes": 33912,
+      "position_min": [
+        -0.15990117192268372,
+        0.08166900277137756,
+        0.08324788510799408
+      ],
+      "position_max": [
+        0.9618222713470459,
+        0.6341386437416077,
+        1.105365514755249
+      ]
+    },
+    {
+      "offset": 1225704,
+      "header_offset": 1225728,
+      "material_offset": 1225792,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1225904,
+      "index_count": 12,
+      "index_max": 7,
+      "index_unused_tail": "",
+      "vertex_offset": 1225984,
+      "vertex_count": 8,
+      "vertex_bytes": 288,
+      "position_min": [
+        -0.2223079800605774,
+        0.17588478326797485,
+        0.664256751537323
+      ],
+      "position_max": [
+        0.06532759964466095,
+        0.6302741765975952,
+        1.0613329410552979
+      ]
+    },
+    {
+      "offset": 1226624,
+      "header_offset": 1226640,
+      "material_offset": 1226704,
+      "material_count": 2,
+      "format_ids": [
+        4,
+        4
+      ],
+      "index_offset": 1226928,
+      "index_count": 297,
+      "index_max": 155,
+      "index_unused_tail": "0000",
+      "vertex_offset": 1227648,
+      "vertex_count": 156,
+      "vertex_bytes": 5616,
+      "position_min": [
+        -0.19976367056369781,
+        -0.00015928089851513505,
+        -0.18629029393196106
+      ],
+      "position_max": [
+        0.1891889125108719,
+        0.0672125294804573,
+        0.18627052009105682
+      ]
+    },
+    {
+      "offset": 1233664,
+      "header_offset": 1233680,
+      "material_offset": 1233744,
+      "material_count": 2,
+      "format_ids": [
+        4,
+        4
+      ],
+      "index_offset": 1233968,
+      "index_count": 114,
+      "index_max": 70,
+      "index_unused_tail": "",
+      "vertex_offset": 1234304,
+      "vertex_count": 71,
+      "vertex_bytes": 2556,
+      "position_min": [
+        -0.19976367056369781,
+        0.02525634877383709,
+        -0.18629029393196106
+      ],
+      "position_max": [
+        0.1891889125108719,
+        0.0672125294804573,
+        0.18627052009105682
+      ]
+    },
+    {
+      "offset": 1237248,
+      "header_offset": 1237264,
+      "material_offset": 1237328,
+      "material_count": 2,
+      "format_ids": [
+        4,
+        4
+      ],
+      "index_offset": 1237552,
+      "index_count": 114,
+      "index_max": 70,
+      "index_unused_tail": "",
+      "vertex_offset": 1237888,
+      "vertex_count": 71,
+      "vertex_bytes": 2556,
+      "position_min": [
+        -0.19976367056369781,
+        0.02525634877383709,
+        -0.18629029393196106
+      ],
+      "position_max": [
+        0.1891889125108719,
+        0.0672125294804573,
+        0.18627052009105682
+      ]
+    },
+    {
+      "offset": 1240828,
+      "header_offset": 1240848,
+      "material_offset": 1240912,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1241024,
+      "index_count": 33,
+      "index_max": 12,
+      "index_unused_tail": "0000",
+      "vertex_offset": 1241216,
+      "vertex_count": 13,
+      "vertex_bytes": 468,
+      "position_min": [
+        -0.38986846804618835,
+        0.5467802286148071,
+        0.7539649605751038
+      ],
+      "position_max": [
+        0.6775139570236206,
+        0.7569575309753418,
+        1.1590346097946167
+      ]
+    },
+    {
+      "offset": 1241980,
+      "header_offset": 1242000,
+      "material_offset": 1242064,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1242176,
+      "index_count": 21,
+      "index_max": 8,
+      "index_unused_tail": "0000",
+      "vertex_offset": 1242240,
+      "vertex_count": 9,
+      "vertex_bytes": 324,
+      "position_min": [
+        -0.38986846804618835,
+        0.5478594303131104,
+        0.7539649605751038
+      ],
+      "position_max": [
+        0.6775139570236206,
+        0.7569575309753418,
+        1.158427357673645
+      ]
+    },
+    {
+      "offset": 1242876,
+      "header_offset": 1242896,
+      "material_offset": 1242960,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1243072,
+      "index_count": 18,
+      "index_max": 7,
+      "index_unused_tail": "",
+      "vertex_offset": 1243136,
+      "vertex_count": 8,
+      "vertex_bytes": 288,
+      "position_min": [
+        -0.38986846804618835,
+        0.5483769774436951,
+        0.7539649605751038
+      ],
+      "position_max": [
+        0.6775139570236206,
+        0.7569575309753418,
+        1.158427357673645
+      ]
+    },
+    {
+      "offset": 1243772,
+      "header_offset": 1243792,
+      "material_offset": 1243856,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1243968,
+      "index_count": 15,
+      "index_max": 6,
+      "index_unused_tail": "0000",
+      "vertex_offset": 1244032,
+      "vertex_count": 7,
+      "vertex_bytes": 252,
+      "position_min": [
+        -0.38986846804618835,
+        0.5509348511695862,
+        0.7539649605751038
+      ],
+      "position_max": [
+        0.6775139570236206,
+        0.7569575309753418,
+        1.153635859489441
+      ]
+    },
+    {
+      "offset": 1244668,
+      "header_offset": 1244688,
+      "material_offset": 1244752,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1244864,
+      "index_count": 33,
+      "index_max": 12,
+      "index_unused_tail": "0000",
+      "vertex_offset": 1245056,
+      "vertex_count": 13,
+      "vertex_bytes": 468,
+      "position_min": [
+        -0.3898685872554779,
+        -0.7569573521614075,
+        0.7539650797843933
+      ],
+      "position_max": [
+        0.6775138974189758,
+        -0.5467800498008728,
+        1.1590346097946167
+      ]
+    },
+    {
+      "offset": 1245820,
+      "header_offset": 1245840,
+      "material_offset": 1245904,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1246016,
+      "index_count": 21,
+      "index_max": 8,
+      "index_unused_tail": "0000",
+      "vertex_offset": 1246080,
+      "vertex_count": 9,
+      "vertex_bytes": 324,
+      "position_min": [
+        -0.3898685872554779,
+        -0.7569573521614075,
+        0.7539650797843933
+      ],
+      "position_max": [
+        0.6775137782096863,
+        -0.547859251499176,
+        1.158427357673645
+      ]
+    },
+    {
+      "offset": 1246716,
+      "header_offset": 1246736,
+      "material_offset": 1246800,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1246912,
+      "index_count": 18,
+      "index_max": 7,
+      "index_unused_tail": "",
+      "vertex_offset": 1246976,
+      "vertex_count": 8,
+      "vertex_bytes": 288,
+      "position_min": [
+        -0.3898685872554779,
+        -0.7569573521614075,
+        0.7539650797843933
+      ],
+      "position_max": [
+        0.6775137782096863,
+        -0.5483767986297607,
+        1.158427357673645
+      ]
+    },
+    {
+      "offset": 1247612,
+      "header_offset": 1247632,
+      "material_offset": 1247696,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1247808,
+      "index_count": 15,
+      "index_max": 6,
+      "index_unused_tail": "0000",
+      "vertex_offset": 1247872,
+      "vertex_count": 7,
+      "vertex_bytes": 252,
+      "position_min": [
+        -0.3898685872554779,
+        -0.7569573521614075,
+        0.7539650797843933
+      ],
+      "position_max": [
+        0.6775137782096863,
+        -0.5509347319602966,
+        1.153635859489441
+      ]
+    },
+    {
+      "offset": 1248640,
+      "header_offset": 1248656,
+      "material_offset": 1248720,
+      "material_count": 5,
+      "format_ids": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "index_offset": 1249248,
+      "index_count": 3933,
+      "index_max": 1862,
+      "index_unused_tail": "0000",
+      "vertex_offset": 1257216,
+      "vertex_count": 1863,
+      "vertex_bytes": 67068,
+      "position_min": [
+        -0.3322131931781769,
+        0.0014938452513888478,
+        -0.3289722800254822
+      ],
+      "position_max": [
+        0.33097556233406067,
+        0.22837404906749725,
+        0.32897230982780457
+      ]
+    },
+    {
+      "offset": 1324928,
+      "header_offset": 1324944,
+      "material_offset": 1325008,
+      "material_count": 6,
+      "format_ids": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "index_offset": 1325648,
+      "index_count": 1668,
+      "index_max": 960,
+      "index_unused_tail": "",
+      "vertex_offset": 1329024,
+      "vertex_count": 961,
+      "vertex_bytes": 34596,
+      "position_min": [
+        -0.3294844627380371,
+        0.0014939517714083195,
+        -0.3281238377094269
+      ],
+      "position_max": [
+        0.32958289980888367,
+        0.22550013661384583,
+        0.3292672038078308
+      ]
+    },
+    {
+      "offset": 1364224,
+      "header_offset": 1364240,
+      "material_offset": 1364304,
+      "material_count": 4,
+      "format_ids": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "index_offset": 1364736,
+      "index_count": 834,
+      "index_max": 453,
+      "index_unused_tail": "",
+      "vertex_offset": 1366528,
+      "vertex_count": 454,
+      "vertex_bytes": 16344,
+      "position_min": [
+        -0.329516738653183,
+        0.00014158181147649884,
+        -0.3259516954421997
+      ],
+      "position_max": [
+        0.3295150697231293,
+        0.2259172946214676,
+        0.32789862155914307
+      ]
+    },
+    {
+      "offset": 1383408,
+      "header_offset": 1383424,
+      "material_offset": 1383488,
+      "material_count": 3,
+      "format_ids": [
+        4,
+        4,
+        4
+      ],
+      "index_offset": 1383808,
+      "index_count": 282,
+      "index_max": 197,
+      "index_unused_tail": "",
+      "vertex_offset": 1384448,
+      "vertex_count": 198,
+      "vertex_bytes": 7128,
+      "position_min": [
+        -0.336745947599411,
+        -0.0007474494050256908,
+        -0.33674606680870056
+      ],
+      "position_max": [
+        0.33674633502960205,
+        0.22591735422611237,
+        0.33674612641334534
+      ]
+    },
+    {
+      "offset": 1392000,
+      "header_offset": 1392016,
+      "material_offset": 1392080,
+      "material_count": 2,
+      "format_ids": [
+        4,
+        4
+      ],
+      "index_offset": 1392304,
+      "index_count": 342,
+      "index_max": 101,
+      "index_unused_tail": "",
+      "vertex_offset": 1393024,
+      "vertex_count": 102,
+      "vertex_bytes": 3672,
+      "position_min": [
+        0.37961605191230774,
+        -0.7222299575805664,
+        0.7373753190040588
+      ],
+      "position_max": [
+        1.1986417770385742,
+        0.7222301363945007,
+        1.1648365259170532
+      ]
+    },
+    {
+      "offset": 1397120,
+      "header_offset": 1397136,
+      "material_offset": 1397200,
+      "material_count": 2,
+      "format_ids": [
+        4,
+        4
+      ],
+      "index_offset": 1397424,
+      "index_count": 168,
+      "index_max": 57,
+      "index_unused_tail": "",
+      "vertex_offset": 1397888,
+      "vertex_count": 58,
+      "vertex_bytes": 2088,
+      "position_min": [
+        0.37961599230766296,
+        -0.7222298979759216,
+        0.7373753786087036
+      ],
+      "position_max": [
+        1.1986416578292847,
+        0.722230076789856,
+        1.164689540863037
+      ]
+    },
+    {
+      "offset": 1400320,
+      "header_offset": 1400336,
+      "material_offset": 1400400,
+      "material_count": 2,
+      "format_ids": [
+        4,
+        4
+      ],
+      "index_offset": 1400624,
+      "index_count": 102,
+      "index_max": 35,
+      "index_unused_tail": "",
+      "vertex_offset": 1400960,
+      "vertex_count": 36,
+      "vertex_bytes": 1296,
+      "position_min": [
+        0.38377296924591064,
+        -0.7222298979759216,
+        0.7373753786087036
+      ],
+      "position_max": [
+        1.1932399272918701,
+        0.722230076789856,
+        1.164875864982605
+      ]
+    },
+    {
+      "offset": 1402624,
+      "header_offset": 1402640,
+      "material_offset": 1402704,
+      "material_count": 2,
+      "format_ids": [
+        4,
+        4
+      ],
+      "index_offset": 1402928,
+      "index_count": 54,
+      "index_max": 19,
+      "index_unused_tail": "",
+      "vertex_offset": 1403136,
+      "vertex_count": 20,
+      "vertex_bytes": 720,
+      "position_min": [
+        0.37221580743789673,
+        -0.7319690585136414,
+        0.742052435874939
+      ],
+      "position_max": [
+        1.1932399272918701,
+        0.7319691777229309,
+        1.171176552772522
+      ]
+    },
+    {
+      "offset": 1404268,
+      "header_offset": 1404288,
+      "material_offset": 1404352,
+      "material_count": 2,
+      "format_ids": [
+        4,
+        4
+      ],
+      "index_offset": 1404576,
+      "index_count": 3216,
+      "index_max": 1055,
+      "index_unused_tail": "",
+      "vertex_offset": 1411072,
+      "vertex_count": 1056,
+      "vertex_bytes": 38016,
+      "position_min": [
+        -1.6075608730316162,
+        -0.7569572925567627,
+        0.14304666221141815
+      ],
+      "position_max": [
+        1.1986414194107056,
+        0.7569577097892761,
+        1.171696662902832
+      ]
+    },
+    {
+      "offset": 1449452,
+      "header_offset": 1449472,
+      "material_offset": 1449536,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1449648,
+      "index_count": 1464,
+      "index_max": 562,
+      "index_unused_tail": "",
+      "vertex_offset": 1452672,
+      "vertex_count": 563,
+      "vertex_bytes": 20268,
+      "position_min": [
+        -1.6075611114501953,
+        -0.7569572925567627,
+        0.1430463045835495
+      ],
+      "position_max": [
+        1.198641061782837,
+        0.7569577097892761,
+        1.1716961860656738
+      ]
+    },
+    {
+      "offset": 1473260,
+      "header_offset": 1473280,
+      "material_offset": 1473344,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1473456,
+      "index_count": 330,
+      "index_max": 99,
+      "index_unused_tail": "",
+      "vertex_offset": 1474176,
+      "vertex_count": 100,
+      "vertex_bytes": 3600,
+      "position_min": [
+        -1.5968952178955078,
+        -0.7569575309753418,
+        0.3650834858417511
+      ],
+      "position_max": [
+        1.193239688873291,
+        0.7569575309753418,
+        1.1716969013214111
+      ]
+    },
+    {
+      "offset": 1479404,
+      "header_offset": 1479424,
+      "material_offset": 1479488,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1479600,
+      "index_count": 201,
+      "index_max": 62,
+      "index_unused_tail": "0000",
+      "vertex_offset": 1480064,
+      "vertex_count": 63,
+      "vertex_bytes": 2268,
+      "position_min": [
+        -1.6095682382583618,
+        -0.7569575309753418,
+        0.7420529723167419
+      ],
+      "position_max": [
+        1.1932393312454224,
+        0.7569575309753418,
+        1.182356595993042
+      ]
+    },
+    {
+      "offset": 1483388,
+      "header_offset": 1483408,
+      "material_offset": 1483472,
+      "material_count": 2,
+      "format_ids": [
+        4,
+        4
+      ],
+      "index_offset": 1483696,
+      "index_count": 402,
+      "index_max": 124,
+      "index_unused_tail": "",
+      "vertex_offset": 1484544,
+      "vertex_count": 125,
+      "vertex_bytes": 4500,
+      "position_min": [
+        -2.007072925567627,
+        0.3503815829753876,
+        0.5653185248374939
+      ],
+      "position_max": [
+        -1.7926421165466309,
+        0.7374382615089417,
+        0.7661740183830261
+      ]
+    },
+    {
+      "offset": 1489404,
+      "header_offset": 1489424,
+      "material_offset": 1489488,
+      "material_count": 2,
+      "format_ids": [
+        4,
+        4
+      ],
+      "index_offset": 1489712,
+      "index_count": 240,
+      "index_max": 82,
+      "index_unused_tail": "",
+      "vertex_offset": 1490304,
+      "vertex_count": 83,
+      "vertex_bytes": 2988,
+      "position_min": [
+        -2.007072925567627,
+        0.3503815829753876,
+        0.5653186440467834
+      ],
+      "position_max": [
+        -1.792989730834961,
+        0.7373774647712708,
+        0.7658747434616089
+      ]
+    },
+    {
+      "offset": 1493620,
+      "header_offset": 1493648,
+      "material_offset": 1493712,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1493824,
+      "index_count": 51,
+      "index_max": 20,
+      "index_unused_tail": "0000",
+      "vertex_offset": 1494016,
+      "vertex_count": 21,
+      "vertex_bytes": 756,
+      "position_min": [
+        -2.0070550441741943,
+        0.3503815829753876,
+        0.565790057182312
+      ],
+      "position_max": [
+        -1.7946914434432983,
+        0.7360755205154419,
+        0.765874981880188
+      ]
+    },
+    {
+      "offset": 1495156,
+      "header_offset": 1495184,
+      "material_offset": 1495248,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1495360,
+      "index_count": 39,
+      "index_max": 16,
+      "index_unused_tail": "0000",
+      "vertex_offset": 1495552,
+      "vertex_count": 17,
+      "vertex_bytes": 612,
+      "position_min": [
+        -2.008493661880493,
+        0.35340920090675354,
+        0.5657898783683777
+      ],
+      "position_max": [
+        -1.8052526712417603,
+        0.7335265874862671,
+        0.7658748626708984
+      ]
+    },
+    {
+      "offset": 1496576,
+      "header_offset": 1496592,
+      "material_offset": 1496656,
+      "material_count": 3,
+      "format_ids": [
+        4,
+        4,
+        4
+      ],
+      "index_offset": 1496976,
+      "index_count": 594,
+      "index_max": 221,
+      "index_unused_tail": "",
+      "vertex_offset": 1498240,
+      "vertex_count": 222,
+      "vertex_bytes": 7992,
+      "position_min": [
+        2.0011444091796875,
+        0.32095322012901306,
+        0.4055236279964447
+      ],
+      "position_max": [
+        2.2744739055633545,
+        0.775741457939148,
+        0.5341620445251465
+      ]
+    },
+    {
+      "offset": 1506688,
+      "header_offset": 1506704,
+      "material_offset": 1506768,
+      "material_count": 3,
+      "format_ids": [
+        4,
+        4,
+        4
+      ],
+      "index_offset": 1507088,
+      "index_count": 396,
+      "index_max": 148,
+      "index_unused_tail": "",
+      "vertex_offset": 1507968,
+      "vertex_count": 149,
+      "vertex_bytes": 5364,
+      "position_min": [
+        2.0027084350585938,
+        0.3305530548095703,
+        0.40692365169525146
+      ],
+      "position_max": [
+        2.2744739055633545,
+        0.7754653096199036,
+        0.541265606880188
+      ]
+    },
+    {
+      "offset": 1513720,
+      "header_offset": 1513744,
+      "material_offset": 1513808,
+      "material_count": 2,
+      "format_ids": [
+        4,
+        4
+      ],
+      "index_offset": 1514032,
+      "index_count": 153,
+      "index_max": 72,
+      "index_unused_tail": "0000",
+      "vertex_offset": 1514368,
+      "vertex_count": 73,
+      "vertex_bytes": 2628,
+      "position_min": [
+        2.0027709007263184,
+        0.3165535628795624,
+        0.4044349491596222
+      ],
+      "position_max": [
+        2.2617883682250977,
+        0.77267986536026,
+        0.5393266081809998
+      ]
+    },
+    {
+      "offset": 1517432,
+      "header_offset": 1517456,
+      "material_offset": 1517520,
+      "material_count": 2,
+      "format_ids": [
+        4,
+        4
+      ],
+      "index_offset": 1517744,
+      "index_count": 81,
+      "index_max": 36,
+      "index_unused_tail": "0000",
+      "vertex_offset": 1517952,
+      "vertex_count": 37,
+      "vertex_bytes": 1332,
+      "position_min": [
+        1.6459119319915771,
+        0.3234134912490845,
+        0.40188562870025635
+      ],
+      "position_max": [
+        2.268249034881592,
+        0.7741279602050781,
+        0.5335764288902283
+      ]
+    },
+    {
+      "offset": 1519616,
+      "header_offset": 1519632,
+      "material_offset": 1519696,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1519808,
+      "index_count": 210,
+      "index_max": 52,
+      "index_unused_tail": "",
+      "vertex_offset": 1520256,
+      "vertex_count": 53,
+      "vertex_bytes": 1908,
+      "position_min": [
+        2.0051896572113037,
+        0.325869083404541,
+        0.41206708550453186
+      ],
+      "position_max": [
+        2.268779754638672,
+        0.7717113494873047,
+        0.5303055644035339
+      ]
+    },
+    {
+      "offset": 1523584,
+      "header_offset": 1523600,
+      "material_offset": 1523664,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1523776,
+      "index_count": 93,
+      "index_max": 28,
+      "index_unused_tail": "0000",
+      "vertex_offset": 1524096,
+      "vertex_count": 29,
+      "vertex_bytes": 1044,
+      "position_min": [
+        2.0058796405792236,
+        0.3373357653617859,
+        0.4116428792476654
+      ],
+      "position_max": [
+        2.2677149772644043,
+        0.7732604146003723,
+        0.5298491716384888
+      ]
+    },
+    {
+      "offset": 1526144,
+      "header_offset": 1526160,
+      "material_offset": 1526224,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1526336,
+      "index_count": 57,
+      "index_max": 20,
+      "index_unused_tail": "0000",
+      "vertex_offset": 1526528,
+      "vertex_count": 21,
+      "vertex_bytes": 756,
+      "position_min": [
+        2.0027711391448975,
+        0.33640167117118835,
+        0.40824347734451294
+      ],
+      "position_max": [
+        2.261788845062256,
+        0.7726791501045227,
+        0.5341620445251465
+      ]
+    },
+    {
+      "offset": 1527808,
+      "header_offset": 1527824,
+      "material_offset": 1527888,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1528000,
+      "index_count": 33,
+      "index_max": 12,
+      "index_unused_tail": "0000",
+      "vertex_offset": 1528192,
+      "vertex_count": 13,
+      "vertex_bytes": 468,
+      "position_min": [
+        2.0058951377868652,
+        0.32341262698173523,
+        0.40824347734451294
+      ],
+      "position_max": [
+        2.268249273300171,
+        0.7792996168136597,
+        0.5322980880737305
+      ]
+    },
+    {
+      "offset": 1529212,
+      "header_offset": 1529232,
+      "material_offset": 1529296,
+      "material_count": 2,
+      "format_ids": [
+        4,
+        4
+      ],
+      "index_offset": 1529520,
+      "index_count": 297,
+      "index_max": 155,
+      "index_unused_tail": "0000",
+      "vertex_offset": 1530240,
+      "vertex_count": 156,
+      "vertex_bytes": 5616,
+      "position_min": [
+        -0.19976367056369781,
+        -0.00015928089851513505,
+        -0.18629029393196106
+      ],
+      "position_max": [
+        0.1891889125108719,
+        0.0672125294804573,
+        0.18627052009105682
+      ]
+    },
+    {
+      "offset": 1536236,
+      "header_offset": 1536256,
+      "material_offset": 1536320,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1536432,
+      "index_count": 108,
+      "index_max": 66,
+      "index_unused_tail": "",
+      "vertex_offset": 1536768,
+      "vertex_count": 67,
+      "vertex_bytes": 2412,
+      "position_min": [
+        0.09530919045209885,
+        0.02525629848241806,
+        -0.11666280776262283
+      ],
+      "position_max": [
+        0.1997637003660202,
+        0.06721251457929611,
+        0.13689963519573212
+      ]
+    },
+    {
+      "offset": 1539564,
+      "header_offset": 1539584,
+      "material_offset": 1539648,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1539760,
+      "index_count": 108,
+      "index_max": 66,
+      "index_unused_tail": "",
+      "vertex_offset": 1540096,
+      "vertex_count": 67,
+      "vertex_bytes": 2412,
+      "position_min": [
+        -0.19976367056369781,
+        0.02525634877383709,
+        -0.13689963519573212
+      ],
+      "position_max": [
+        -0.09530917555093765,
+        0.0672125294804573,
+        0.11666280776262283
+      ]
+    },
+    {
+      "offset": 1542924,
+      "header_offset": 1542944,
+      "material_offset": 1543008,
+      "material_count": 2,
+      "format_ids": [
+        4,
+        4
+      ],
+      "index_offset": 1543232,
+      "index_count": 165,
+      "index_max": 56,
+      "index_unused_tail": "0000",
+      "vertex_offset": 1543680,
+      "vertex_count": 57,
+      "vertex_bytes": 2052,
+      "position_min": [
+        -1.1156643629074097,
+        0.5565520524978638,
+        0.7889530062675476
+      ],
+      "position_max": [
+        -0.3217085599899292,
+        0.7550492882728577,
+        1.1545883417129517
+      ]
+    },
+    {
+      "offset": 1546124,
+      "header_offset": 1546144,
+      "material_offset": 1546208,
+      "material_count": 2,
+      "format_ids": [
+        4,
+        4
+      ],
+      "index_offset": 1546432,
+      "index_count": 99,
+      "index_max": 34,
+      "index_unused_tail": "0000",
+      "vertex_offset": 1546752,
+      "vertex_count": 35,
+      "vertex_bytes": 1260,
+      "position_min": [
+        -1.120254397392273,
+        0.5565520524978638,
+        0.7889530062675476
+      ],
+      "position_max": [
+        -0.3217085599899292,
+        0.7550492882728577,
+        1.1545883417129517
+      ]
+    },
+    {
+      "offset": 1548428,
+      "header_offset": 1548448,
+      "material_offset": 1548512,
+      "material_count": 2,
+      "format_ids": [
+        4,
+        4
+      ],
+      "index_offset": 1548736,
+      "index_count": 69,
+      "index_max": 24,
+      "index_unused_tail": "0000",
+      "vertex_offset": 1548928,
+      "vertex_count": 25,
+      "vertex_bytes": 900,
+      "position_min": [
+        -1.1156643629074097,
+        0.5565520524978638,
+        0.7889530062675476
+      ],
+      "position_max": [
+        -0.3217085599899292,
+        0.7550492882728577,
+        1.1545883417129517
+      ]
+    },
+    {
+      "offset": 1550220,
+      "header_offset": 1550240,
+      "material_offset": 1550304,
+      "material_count": 2,
+      "format_ids": [
+        4,
+        4
+      ],
+      "index_offset": 1550528,
+      "index_count": 48,
+      "index_max": 17,
+      "index_unused_tail": "",
+      "vertex_offset": 1550720,
+      "vertex_count": 18,
+      "vertex_bytes": 648,
+      "position_min": [
+        -1.1426509618759155,
+        0.5473964214324951,
+        0.7806647419929504
+      ],
+      "position_max": [
+        -0.3106690049171448,
+        0.7649480104446411,
+        1.1698424816131592
+      ]
+    },
+    {
+      "offset": 1551756,
+      "header_offset": 1551776,
+      "material_offset": 1551840,
+      "material_count": 2,
+      "format_ids": [
+        4,
+        4
+      ],
+      "index_offset": 1552064,
+      "index_count": 165,
+      "index_max": 56,
+      "index_unused_tail": "0000",
+      "vertex_offset": 1552512,
+      "vertex_count": 57,
+      "vertex_bytes": 2052,
+      "position_min": [
+        -1.1156643629074097,
+        -0.7550493478775024,
+        0.7889529466629028
+      ],
+      "position_max": [
+        -0.321708619594574,
+        -0.5565521717071533,
+        1.154588222503662
+      ]
+    },
+    {
+      "offset": 1554956,
+      "header_offset": 1554976,
+      "material_offset": 1555040,
+      "material_count": 2,
+      "format_ids": [
+        4,
+        4
+      ],
+      "index_offset": 1555264,
+      "index_count": 99,
+      "index_max": 34,
+      "index_unused_tail": "0000",
+      "vertex_offset": 1555584,
+      "vertex_count": 35,
+      "vertex_bytes": 1260,
+      "position_min": [
+        -1.1202545166015625,
+        -0.7550493478775024,
+        0.7889529466629028
+      ],
+      "position_max": [
+        -0.321708619594574,
+        -0.5565521717071533,
+        1.154588222503662
+      ]
+    },
+    {
+      "offset": 1557260,
+      "header_offset": 1557280,
+      "material_offset": 1557344,
+      "material_count": 2,
+      "format_ids": [
+        4,
+        4
+      ],
+      "index_offset": 1557568,
+      "index_count": 69,
+      "index_max": 24,
+      "index_unused_tail": "0000",
+      "vertex_offset": 1557760,
+      "vertex_count": 25,
+      "vertex_bytes": 900,
+      "position_min": [
+        -1.1156643629074097,
+        -0.7550491094589233,
+        0.7889530062675476
+      ],
+      "position_max": [
+        -0.321708619594574,
+        -0.5565519332885742,
+        1.154588222503662
+      ]
+    },
+    {
+      "offset": 1559052,
+      "header_offset": 1559072,
+      "material_offset": 1559136,
+      "material_count": 2,
+      "format_ids": [
+        4,
+        4
+      ],
+      "index_offset": 1559360,
+      "index_count": 48,
+      "index_max": 17,
+      "index_unused_tail": "",
+      "vertex_offset": 1559552,
+      "vertex_count": 18,
+      "vertex_bytes": 648,
+      "position_min": [
+        -1.1426512002944946,
+        -0.7649478912353516,
+        0.78066486120224
+      ],
+      "position_max": [
+        -0.3106691241264343,
+        -0.5473962426185608,
+        1.1698426008224487
+      ]
+    },
+    {
+      "offset": 1560576,
+      "header_offset": 1560592,
+      "material_offset": 1560656,
+      "material_count": 2,
+      "format_ids": [
+        4,
+        4
+      ],
+      "index_offset": 1560880,
+      "index_count": 324,
+      "index_max": 102,
+      "index_unused_tail": "",
+      "vertex_offset": 1561600,
+      "vertex_count": 103,
+      "vertex_bytes": 3708,
+      "position_min": [
+        -1.6075600385665894,
+        -0.6181864142417908,
+        0.8862703442573547
+      ],
+      "position_max": [
+        -0.9226291179656982,
+        0.618186891078949,
+        1.1716974973678589
+      ]
+    },
+    {
+      "offset": 1565696,
+      "header_offset": 1565712,
+      "material_offset": 1565776,
+      "material_count": 2,
+      "format_ids": [
+        4,
+        4
+      ],
+      "index_offset": 1566000,
+      "index_count": 198,
+      "index_max": 62,
+      "index_unused_tail": "",
+      "vertex_offset": 1566464,
+      "vertex_count": 63,
+      "vertex_bytes": 2268,
+      "position_min": [
+        -1.6075599193572998,
+        -0.6144534349441528,
+        0.8871937394142151
+      ],
+      "position_max": [
+        -0.9226291179656982,
+        0.6144541501998901,
+        1.1716976165771484
+      ]
+    },
+    {
+      "offset": 1569152,
+      "header_offset": 1569168,
+      "material_offset": 1569232,
+      "material_count": 2,
+      "format_ids": [
+        4,
+        4
+      ],
+      "index_offset": 1569456,
+      "index_count": 108,
+      "index_max": 37,
+      "index_unused_tail": "",
+      "vertex_offset": 1569792,
+      "vertex_count": 38,
+      "vertex_bytes": 1368,
+      "position_min": [
+        -1.5968948602676392,
+        -0.6144533157348633,
+        0.8871937394142151
+      ],
+      "position_max": [
+        -0.9268202781677246,
+        0.6144542694091797,
+        1.1716972589492798
+      ]
+    },
+    {
+      "offset": 1571584,
+      "header_offset": 1571600,
+      "material_offset": 1571664,
+      "material_count": 2,
+      "format_ids": [
+        4,
+        4
+      ],
+      "index_offset": 1571888,
+      "index_count": 96,
+      "index_max": 33,
+      "index_unused_tail": "",
+      "vertex_offset": 1572096,
+      "vertex_count": 34,
+      "vertex_bytes": 1224,
+      "position_min": [
+        -1.609567642211914,
+        -0.634885311126709,
+        0.8882203698158264
+      ],
+      "position_max": [
+        -0.9260918498039246,
+        0.6348860859870911,
+        1.1823569536209106
+      ]
+    },
+    {
+      "offset": 1573628,
+      "header_offset": 1573648,
+      "material_offset": 1573712,
+      "material_count": 2,
+      "format_ids": [
+        4,
+        4
+      ],
+      "index_offset": 1573936,
+      "index_count": 402,
+      "index_max": 120,
+      "index_unused_tail": "",
+      "vertex_offset": 1574784,
+      "vertex_count": 121,
+      "vertex_bytes": 4356,
+      "position_min": [
+        -2.007073163986206,
+        -0.7374382615089417,
+        0.5653184652328491
+      ],
+      "position_max": [
+        -1.7926424741744995,
+        -0.3503815233707428,
+        0.7661738991737366
+      ]
+    },
+    {
+      "offset": 1579516,
+      "header_offset": 1579536,
+      "material_offset": 1579600,
+      "material_count": 2,
+      "format_ids": [
+        4,
+        4
+      ],
+      "index_offset": 1579824,
+      "index_count": 240,
+      "index_max": 82,
+      "index_unused_tail": "",
+      "vertex_offset": 1580416,
+      "vertex_count": 83,
+      "vertex_bytes": 2988,
+      "position_min": [
+        -2.007073163986206,
+        -0.7373777031898499,
+        0.5653184652328491
+      ],
+      "position_max": [
+        -1.7929900884628296,
+        -0.3503817319869995,
+        0.7658745646476746
+      ]
+    },
+    {
+      "offset": 1583732,
+      "header_offset": 1583760,
+      "material_offset": 1583824,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1583936,
+      "index_count": 51,
+      "index_max": 20,
+      "index_unused_tail": "0000",
+      "vertex_offset": 1584128,
+      "vertex_count": 21,
+      "vertex_bytes": 756,
+      "position_min": [
+        -2.0070552825927734,
+        -0.7360753417015076,
+        0.5657894611358643
+      ],
+      "position_max": [
+        -1.7946914434432983,
+        -0.350381463766098,
+        0.765874445438385
+      ]
+    },
+    {
+      "offset": 1585268,
+      "header_offset": 1585296,
+      "material_offset": 1585360,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1585472,
+      "index_count": 39,
+      "index_max": 16,
+      "index_unused_tail": "0000",
+      "vertex_offset": 1585664,
+      "vertex_count": 17,
+      "vertex_bytes": 612,
+      "position_min": [
+        -2.0084939002990723,
+        -0.7335264682769775,
+        0.5657897591590881
+      ],
+      "position_max": [
+        -1.8052526712417603,
+        -0.3534091114997864,
+        0.7658747434616089
+      ]
+    },
+    {
+      "offset": 1586692,
+      "header_offset": 1586720,
+      "material_offset": 1586784,
+      "material_count": 3,
+      "format_ids": [
+        4,
+        4,
+        4
+      ],
+      "index_offset": 1587104,
+      "index_count": 594,
+      "index_max": 223,
+      "index_unused_tail": "",
+      "vertex_offset": 1588352,
+      "vertex_count": 224,
+      "vertex_bytes": 8064,
+      "position_min": [
+        2.0011444091796875,
+        -0.775741457939148,
+        0.4055236279964447
+      ],
+      "position_max": [
+        2.2744739055633545,
+        -0.32095322012901306,
+        0.5341620445251465
+      ]
+    },
+    {
+      "offset": 1596804,
+      "header_offset": 1596832,
+      "material_offset": 1596896,
+      "material_count": 3,
+      "format_ids": [
+        4,
+        4,
+        4
+      ],
+      "index_offset": 1597216,
+      "index_count": 396,
+      "index_max": 148,
+      "index_unused_tail": "",
+      "vertex_offset": 1598080,
+      "vertex_count": 149,
+      "vertex_bytes": 5364,
+      "position_min": [
+        2.0027084350585938,
+        -0.7754653096199036,
+        0.40692365169525146
+      ],
+      "position_max": [
+        2.2744739055633545,
+        -0.3305530548095703,
+        0.541265606880188
+      ]
+    },
+    {
+      "offset": 1603836,
+      "header_offset": 1603856,
+      "material_offset": 1603920,
+      "material_count": 2,
+      "format_ids": [
+        4,
+        4
+      ],
+      "index_offset": 1604144,
+      "index_count": 153,
+      "index_max": 72,
+      "index_unused_tail": "0000",
+      "vertex_offset": 1604480,
+      "vertex_count": 73,
+      "vertex_bytes": 2628,
+      "position_min": [
+        2.0027709007263184,
+        -0.77267986536026,
+        0.4044349193572998
+      ],
+      "position_max": [
+        2.2617883682250977,
+        -0.3165535628795624,
+        0.5393266081809998
+      ]
+    },
+    {
+      "offset": 1607548,
+      "header_offset": 1607568,
+      "material_offset": 1607632,
+      "material_count": 2,
+      "format_ids": [
+        4,
+        4
+      ],
+      "index_offset": 1607856,
+      "index_count": 81,
+      "index_max": 36,
+      "index_unused_tail": "0000",
+      "vertex_offset": 1608064,
+      "vertex_count": 37,
+      "vertex_bytes": 1332,
+      "position_min": [
+        1.6459118127822876,
+        -0.7741279602050781,
+        0.40188559889793396
+      ],
+      "position_max": [
+        2.268249034881592,
+        -0.3234134912490845,
+        0.5335764288902283
+      ]
+    },
+    {
+      "offset": 1609728,
+      "header_offset": 1609744,
+      "material_offset": 1609808,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1609920,
+      "index_count": 210,
+      "index_max": 52,
+      "index_unused_tail": "",
+      "vertex_offset": 1610368,
+      "vertex_count": 53,
+      "vertex_bytes": 1908,
+      "position_min": [
+        2.0051894187927246,
+        -0.7717113494873047,
+        0.41206690669059753
+      ],
+      "position_max": [
+        2.268779754638672,
+        -0.3258691728115082,
+        0.5303053259849548
+      ]
+    },
+    {
+      "offset": 1613696,
+      "header_offset": 1613712,
+      "material_offset": 1613776,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1613888,
+      "index_count": 93,
+      "index_max": 28,
+      "index_unused_tail": "0000",
+      "vertex_offset": 1614208,
+      "vertex_count": 29,
+      "vertex_bytes": 1044,
+      "position_min": [
+        2.0058794021606445,
+        -0.7732604146003723,
+        0.41164281964302063
+      ],
+      "position_max": [
+        2.267714738845825,
+        -0.3373357653617859,
+        0.5298491716384888
+      ]
+    },
+    {
+      "offset": 1616256,
+      "header_offset": 1616272,
+      "material_offset": 1616336,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1616448,
+      "index_count": 57,
+      "index_max": 20,
+      "index_unused_tail": "0000",
+      "vertex_offset": 1616640,
+      "vertex_count": 21,
+      "vertex_bytes": 756,
+      "position_min": [
+        2.0027711391448975,
+        -0.7726791501045227,
+        0.4082431197166443
+      ],
+      "position_max": [
+        2.2617883682250977,
+        -0.33640170097351074,
+        0.5341616868972778
+      ]
+    },
+    {
+      "offset": 1617920,
+      "header_offset": 1617936,
+      "material_offset": 1618000,
+      "material_count": 1,
+      "format_ids": [
+        4
+      ],
+      "index_offset": 1618112,
+      "index_count": 33,
+      "index_max": 12,
+      "index_unused_tail": "0000",
+      "vertex_offset": 1618304,
+      "vertex_count": 13,
+      "vertex_bytes": 468,
+      "position_min": [
+        2.0058951377868652,
+        -0.7792996168136597,
+        0.40824344754219055
+      ],
+      "position_max": [
+        2.268249273300171,
+        -0.32341262698173523,
+        0.5322980880737305
+      ]
+    }
+  ],
+  "limitations": [
+    "Raw stored coordinates, not assembled vehicle transforms.",
+    "No draw ranges, topology, texture bindings, LOD policy or runtime comparison."
+  ]
+}

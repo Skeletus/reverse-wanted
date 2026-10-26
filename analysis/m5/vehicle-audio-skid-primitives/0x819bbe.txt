@@ -1,0 +1,52 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00819bbe
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00819bbe, 00819be1]]
+Type provenance: No analyst type refinements
+
+
+undefined4 M5_0x819bbe(byte *param_1)
+
+{
+  byte bVar1;
+  int iVar2;
+  
+  bVar1 = *param_1;
+  iVar2 = 0;
+  if (bVar1 != 0) {
+    do {
+      param_1 = param_1 + 4;
+      if (*(int *)param_1 != 0) {
+        return 1;
+      }
+      iVar2 = iVar2 + 1;
+    } while (iVar2 < (int)(uint)bVar1);
+  }
+  return 0;
+}
+
+
+ASSEMBLY AND REFERENCES
+00819bbe MOV ECX,dword ptr [ESP + 0x4]
+00819bc2 MOVZX EAX,byte ptr [ECX]
+00819bc5 XOR EDX,EDX
+00819bc7 TEST EAX,EAX
+00819bc9 JLE 0x00819bdb
+  CONDITIONAL_JUMP -> 00819bdb
+00819bcb ADD ECX,0x4
+00819bce CMP dword ptr [ECX],0x0
+00819bd1 JNZ 0x00819bde
+  CONDITIONAL_JUMP -> 00819bde
+00819bd3 INC EDX
+00819bd4 ADD ECX,0x4
+00819bd7 CMP EDX,EAX
+00819bd9 JL 0x00819bce
+  CONDITIONAL_JUMP -> 00819bce
+00819bdb XOR EAX,EAX
+00819bdd RET
+00819bde XOR EAX,EAX
+00819be0 INC EAX
+00819be1 RET
+
+ENTRY XREFS (bounded to decoded seeds)

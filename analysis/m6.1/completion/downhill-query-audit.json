@@ -1,0 +1,5907 @@
+{
+  "method": "Offline quaternion reconstruction from known initial contacts; refheight=.62100005+.1524. XZ reconstructed valid-anchor max error reported; candidate test duplicates barycentric domain. Not native runtime telemetry.",
+  "local_offsets": [
+    [
+      -0.6765216524729045,
+      -0.6209963899542934,
+      1.365024316209476
+    ],
+    [
+      0.6764608284433056,
+      -0.6209976609425005,
+      1.3650233879638143
+    ],
+    [
+      -0.6739691353809502,
+      -0.6209978670128826,
+      -1.3650042630395884
+    ],
+    [
+      0.6738619173964575,
+      -0.6210014484122517,
+      -1.3649331602097856
+    ]
+  ],
+  "max_valid_anchor_xz_error": 0.0005090892864245689,
+  "missing": [
+    {
+      "tick": 225,
+      "time": 1.8750001,
+      "wheel": 0,
+      "anchor": [
+        389.420738740308,
+        164.95507027838843,
+        -2447.8468276269127
+      ],
+      "body": [
+        388.47607,
+        164.84763,
+        -2449.0176
+      ],
+      "candidates": [],
+      "nearest_triangle": 45,
+      "nearest_xz_distance": 0.021753325742929902,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 222,
+          "height": 164.77965336838162,
+          "height_above_anchor": -0.1754169100068168
+        }
+      ]
+    },
+    {
+      "tick": 226,
+      "time": 1.8833334,
+      "wheel": 0,
+      "anchor": [
+        389.4652098422176,
+        164.95338837701354,
+        -2447.8253132383948
+      ],
+      "body": [
+        388.5191,
+        164.84581,
+        -2448.995
+      ],
+      "candidates": [],
+      "nearest_triangle": 45,
+      "nearest_xz_distance": 0.05876167658820933,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 222,
+          "height": 164.77774608405875,
+          "height_above_anchor": -0.17564229295479095
+        }
+      ]
+    },
+    {
+      "tick": 227,
+      "time": 1.8916668,
+      "wheel": 0,
+      "anchor": [
+        389.51009989426547,
+        164.95166224068606,
+        -2447.804119418429
+      ],
+      "body": [
+        388.56253,
+        164.84395,
+        -2448.9727
+      ],
+      "candidates": [],
+      "nearest_triangle": 45,
+      "nearest_xz_distance": 0.09625998469485259,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 222,
+          "height": 164.7758301605848,
+          "height_above_anchor": -0.17583208010125873
+        }
+      ]
+    },
+    {
+      "tick": 228,
+      "time": 1.9000001,
+      "wheel": 0,
+      "anchor": [
+        389.5554005164074,
+        164.9499310212003,
+        -2447.7827481650424
+      ],
+      "body": [
+        388.60635,
+        164.84209,
+        -2448.9502
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.1210732682200233,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 222,
+          "height": 164.77389700636436,
+          "height_above_anchor": -0.17603401483594894
+        }
+      ]
+    },
+    {
+      "tick": 229,
+      "time": 1.9083334,
+      "wheel": 0,
+      "anchor": [
+        389.60115063384865,
+        164.94819413188384,
+        -2447.760899006721
+      ],
+      "body": [
+        388.6506,
+        164.84023,
+        -2448.9272
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.09827303474712112,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 222,
+          "height": 164.77193993069315,
+          "height_above_anchor": -0.17625420119068735
+        }
+      ]
+    },
+    {
+      "tick": 230,
+      "time": 1.9166667,
+      "wheel": 0,
+      "anchor": [
+        389.64731963572484,
+        164.94641132410217,
+        -2447.739171760445
+      ],
+      "body": [
+        388.69525,
+        164.83833,
+        -2448.9043
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.07506694813424199,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 222,
+          "height": 164.76997067633766,
+          "height_above_anchor": -0.17644064776450818
+        }
+      ]
+    },
+    {
+      "tick": 231,
+      "time": 1.9250001,
+      "wheel": 0,
+      "anchor": [
+        389.6939088594271,
+        164.94463193341375,
+        -2447.7173679760144
+      ],
+      "body": [
+        388.7403,
+        164.83644,
+        -2448.8813
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.05157543676768682,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 222,
+          "height": 164.7679856593689,
+          "height_above_anchor": -0.176646274044856
+        }
+      ]
+    },
+    {
+      "tick": 232,
+      "time": 1.9333334,
+      "wheel": 0,
+      "anchor": [
+        389.7409076244575,
+        164.94281540101272,
+        -2447.69548767797
+      ],
+      "body": [
+        388.78574,
+        164.83452,
+        -2448.8582
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.027806930947108937,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 222,
+          "height": 164.76598524616963,
+          "height_above_anchor": -0.1768301548430884
+        }
+      ]
+    },
+    {
+      "tick": 233,
+      "time": 1.9416667,
+      "wheel": 0,
+      "anchor": [
+        389.78834504908417,
+        164.94099110320124,
+        -2447.673230360637
+      ],
+      "body": [
+        388.8316,
+        164.8326,
+        -2448.8347
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.0039223676859705715,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 222,
+          "height": 164.76396308144115,
+          "height_above_anchor": -0.17702802176009413
+        }
+      ]
+    },
+    {
+      "tick": 271,
+      "time": 2.2583334,
+      "wheel": 2,
+      "anchor": [
+        389.43816890403747,
+        164.911222592264,
+        -2447.763992095478
+      ],
+      "body": [
+        390.94498,
+        164.79262,
+        -2447.8262
+      ],
+      "candidates": [],
+      "nearest_triangle": 45,
+      "nearest_xz_distance": 0.016164805447746167,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 222,
+          "height": 164.7775793109663,
+          "height_above_anchor": -0.13364328129770797
+        }
+      ]
+    },
+    {
+      "tick": 272,
+      "time": 2.266667,
+      "wheel": 2,
+      "anchor": [
+        389.5069685308368,
+        164.90764554621356,
+        -2447.733099515293
+      ],
+      "body": [
+        391.0133,
+        164.79007,
+        -2447.7961
+      ],
+      "candidates": [],
+      "nearest_triangle": 45,
+      "nearest_xz_distance": 0.07406495579582456,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 222,
+          "height": 164.77467125882762,
+          "height_above_anchor": -0.13297428738593453
+        }
+      ]
+    },
+    {
+      "tick": 273,
+      "time": 2.275,
+      "wheel": 2,
+      "anchor": [
+        389.57655506927824,
+        164.90394319522153,
+        -2447.7022480560695
+      ],
+      "body": [
+        391.08237,
+        164.78749,
+        -2447.7659
+      ],
+      "candidates": [],
+      "nearest_triangle": 45,
+      "nearest_xz_distance": 0.13273388305140676,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 222,
+          "height": 164.77173697790883,
+          "height_above_anchor": -0.13220621731269944
+        }
+      ]
+    },
+    {
+      "tick": 274,
+      "time": 2.2833335,
+      "wheel": 2,
+      "anchor": [
+        389.64695820544307,
+        164.90013761737916,
+        -2447.670823323067
+      ],
+      "body": [
+        391.15222,
+        164.7849,
+        -2447.735
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.11719382077242388,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 222,
+          "height": 164.76876449722673,
+          "height_above_anchor": -0.13137312015243197
+        }
+      ]
+    },
+    {
+      "tick": 275,
+      "time": 2.2916667,
+      "wheel": 2,
+      "anchor": [
+        389.71810743777115,
+        164.89620166380496,
+        -2447.6394121775274
+      ],
+      "body": [
+        391.22278,
+        164.78227,
+        -2447.704
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.08016349725247847,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 222,
+          "height": 164.76576669533708,
+          "height_above_anchor": -0.13043496846788116
+        }
+      ]
+    },
+    {
+      "tick": 276,
+      "time": 2.3000002,
+      "wheel": 2,
+      "anchor": [
+        389.79011327827203,
+        164.8921659472546,
+        -2447.60800415514
+      ],
+      "body": [
+        391.29416,
+        164.77963,
+        -2447.6729
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.042453921432468136,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 222,
+          "height": 164.7627395992076,
+          "height_above_anchor": -0.12942634804699082
+        }
+      ]
+    },
+    {
+      "tick": 277,
+      "time": 2.3083334,
+      "wheel": 2,
+      "anchor": [
+        389.86285572547956,
+        164.8880310101866,
+        -2447.5758918132206
+      ],
+      "body": [
+        391.36624,
+        164.77698,
+        -2447.641
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.0045930587628021085,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 222,
+          "height": 164.75967470766946,
+          "height_above_anchor": -0.12835630251714747
+        }
+      ]
+    },
+    {
+      "tick": 282,
+      "time": 2.3500001,
+      "wheel": 1,
+      "anchor": [
+        393.27411339011786,
+        164.95495380379384,
+        -2447.635001913889
+      ],
+      "body": [
+        391.74582,
+        164.77264,
+        -2447.4885
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.01405223965507476,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.7806405815386,
+          "height_above_anchor": -0.17431322225525037
+        }
+      ]
+    },
+    {
+      "tick": 283,
+      "time": 2.3583333,
+      "wheel": 1,
+      "anchor": [
+        393.35067849426764,
+        164.9471266194058,
+        -2447.603982217008
+      ],
+      "body": [
+        391.82513,
+        164.77228,
+        -2447.4592
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.07923253739060611,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.77808779083887,
+          "height_above_anchor": -0.16903882856692576
+        }
+      ]
+    },
+    {
+      "tick": 284,
+      "time": 2.3666668,
+      "wheel": 1,
+      "anchor": [
+        393.4277810954455,
+        164.93836512780524,
+        -2447.5726149407915
+      ],
+      "body": [
+        391.90518,
+        164.77142,
+        -2447.4297
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.14483494952267217,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.77551348769816,
+          "height_above_anchor": -0.1628516401070783
+        }
+      ]
+    },
+    {
+      "tick": 285,
+      "time": 2.3750002,
+      "wheel": 1,
+      "anchor": [
+        393.505480686079,
+        164.92886006556222,
+        -2447.541103156864
+      ],
+      "body": [
+        391.98593,
+        164.76996,
+        -2447.4001
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.21097217549414105,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.77292197356138,
+          "height_above_anchor": -0.15593809200083797
+        }
+      ]
+    },
+    {
+      "tick": 286,
+      "time": 2.3833334,
+      "wheel": 1,
+      "anchor": [
+        393.58356600320207,
+        164.91878147515678,
+        -2447.509113153494
+      ],
+      "body": [
+        392.0671,
+        164.76788,
+        -2447.37
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.2773498323975815,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.77030869180146,
+          "height_above_anchor": -0.14847278335531655
+        }
+      ]
+    },
+    {
+      "tick": 287,
+      "time": 2.391667,
+      "wheel": 1,
+      "anchor": [
+        393.6620762824791,
+        164.90828213210636,
+        -2447.4775660305077
+      ],
+      "body": [
+        392.1487,
+        164.76526,
+        -2447.3403
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.34425726425094083,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.7676982571674,
+          "height_above_anchor": -0.14058387493895452
+        }
+      ]
+    },
+    {
+      "tick": 288,
+      "time": 2.4,
+      "wheel": 1,
+      "anchor": [
+        393.7411154921541,
+        164.89742457122438,
+        -2447.445451565267
+      ],
+      "body": [
+        392.23083,
+        164.76216,
+        -2447.31
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.41151854092564893,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.76506041973587,
+          "height_above_anchor": -0.13236415148850256
+        }
+      ]
+    },
+    {
+      "tick": 289,
+      "time": 2.4083335,
+      "wheel": 1,
+      "anchor": [
+        393.8206769617261,
+        164.88631204040496,
+        -2447.4131676737093
+      ],
+      "body": [
+        392.31348,
+        164.75868,
+        -2447.2795
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.47923593721207713,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.76240633588432,
+          "height_above_anchor": -0.12390570452063798
+        }
+      ]
+    },
+    {
+      "tick": 290,
+      "time": 2.4166667,
+      "wheel": 1,
+      "anchor": [
+        393.90087341546035,
+        164.8750248324215,
+        -2447.3807101860707
+      ],
+      "body": [
+        392.39676,
+        164.7549,
+        -2447.2488
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.5475167515844328,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.75973339534892,
+          "height_above_anchor": -0.11529143707258527
+        }
+      ]
+    },
+    {
+      "tick": 291,
+      "time": 2.4250002,
+      "wheel": 1,
+      "anchor": [
+        393.9817375391317,
+        164.86361368924224,
+        -2447.347976334222
+      ],
+      "body": [
+        392.4807,
+        164.75087,
+        -2447.2178
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.616364355463063,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.75703803151933,
+          "height_above_anchor": -0.10657565772291377
+        }
+      ]
+    },
+    {
+      "tick": 292,
+      "time": 2.4333334,
+      "wheel": 1,
+      "anchor": [
+        394.0633710454143,
+        164.8521272369154,
+        -2447.31475747099
+      ],
+      "body": [
+        392.5654,
+        164.74664,
+        -2447.1863
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.6858196010366291,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.75431222077776,
+          "height_above_anchor": -0.09781501613764476
+        }
+      ]
+    },
+    {
+      "tick": 293,
+      "time": 2.4416668,
+      "wheel": 1,
+      "anchor": [
+        394.1457655217203,
+        164.84065239416861,
+        -2447.2812458695307
+      ],
+      "body": [
+        392.65085,
+        164.7423,
+        -2447.1545
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.7559269154783717,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.75156146874673,
+          "height_above_anchor": -0.08909092542188546
+        }
+      ]
+    },
+    {
+      "tick": 294,
+      "time": 2.45,
+      "wheel": 0,
+      "anchor": [
+        393.72813714953094,
+        164.84522638241353,
+        -2445.9908635654806
+      ],
+      "body": [
+        392.7371,
+        164.73788,
+        -2447.1226
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.0017098273503388809,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.72510504100708,
+          "height_above_anchor": -0.12012134140644548
+        }
+      ]
+    },
+    {
+      "tick": 294,
+      "time": 2.45,
+      "wheel": 1,
+      "anchor": [
+        394.22897193430555,
+        164.82921621945937,
+        -2447.2476331591633
+      ],
+      "body": [
+        392.7371,
+        164.73788,
+        -2447.1226
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.8267876708119432,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.74878994901636,
+          "height_above_anchor": -0.08042627044301298
+        }
+      ]
+    },
+    {
+      "tick": 295,
+      "time": 2.4583335,
+      "wheel": 0,
+      "anchor": [
+        393.812793287733,
+        164.8390161612153,
+        -2445.956704745163
+      ],
+      "body": [
+        392.8242,
+        164.73299,
+        -2447.0898
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.07381600529313091,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.72228632611856,
+          "height_above_anchor": -0.1167298350967485
+        }
+      ]
+    },
+    {
+      "tick": 295,
+      "time": 2.4583335,
+      "wheel": 1,
+      "anchor": [
+        394.31302911832336,
+        164.8174923372796,
+        -2447.213630533513
+      ],
+      "body": [
+        392.8242,
+        164.73299,
+        -2447.0898
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.8983603372219688,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.74598881194012,
+          "height_above_anchor": -0.07150352533946602
+        }
+      ]
+    },
+    {
+      "tick": 296,
+      "time": 2.4666667,
+      "wheel": 0,
+      "anchor": [
+        393.8981523021766,
+        164.83124863823895,
+        -2445.9226816014225
+      ],
+      "body": [
+        392.91208,
+        164.72755,
+        -2447.0566
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.1466353900316861,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.71945580824067,
+          "height_above_anchor": -0.11179282999827933
+        }
+      ]
+    },
+    {
+      "tick": 296,
+      "time": 2.4666667,
+      "wheel": 1,
+      "anchor": [
+        394.39786778596215,
+        164.80539326949582,
+        -2447.1797327432764
+      ],
+      "body": [
+        392.91208,
+        164.72755,
+        -2447.0566
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.9707134041013866,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.74317327882187,
+          "height_above_anchor": -0.06221999067395245
+        }
+      ]
+    },
+    {
+      "tick": 297,
+      "time": 2.4750001,
+      "wheel": 0,
+      "anchor": [
+        393.98416806853913,
+        164.82201573946884,
+        -2445.8882755087075
+      ],
+      "body": [
+        393.0007,
+        164.72162,
+        -2447.0225
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.2199819475975076,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.71660015994124,
+          "height_above_anchor": -0.10541557952760172
+        }
+      ]
+    },
+    {
+      "tick": 297,
+      "time": 2.4750001,
+      "wheel": 1,
+      "anchor": [
+        394.48344861073076,
+        164.79297232864445,
+        -2447.1454298386298
+      ],
+      "body": [
+        393.0007,
+        164.72162,
+        -2447.0225
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.043669746591762,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.74033011179702,
+          "height_above_anchor": -0.0526422168474312
+        }
+      ]
+    },
+    {
+      "tick": 298,
+      "time": 2.4833333,
+      "wheel": 0,
+      "anchor": [
+        394.07087947053225,
+        164.81131135132551,
+        -2445.853449996977
+      ],
+      "body": [
+        393.0901,
+        164.71512,
+        -2446.9875
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.293883121114614,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.71371751163497,
+          "height_above_anchor": -0.09759383969054625
+        }
+      ]
+    },
+    {
+      "tick": 298,
+      "time": 2.4833333,
+      "wheel": 1,
+      "anchor": [
+        394.5698121350697,
+        164.78014020115174,
+        -2447.1106914660822
+      ],
+      "body": [
+        393.0901,
+        164.71512,
+        -2446.9875
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.1172600742148662,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.73745757378845,
+          "height_above_anchor": -0.0426826273632912
+        }
+      ]
+    },
+    {
+      "tick": 299,
+      "time": 2.4916668,
+      "wheel": 0,
+      "anchor": [
+        394.1581554605179,
+        164.7991623251884,
+        -2445.818274835343
+      ],
+      "body": [
+        393.18015,
+        164.70801,
+        -2446.9517
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.36823190416554513,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.71081269400457,
+          "height_above_anchor": -0.08834963118383143
+        }
+      ]
+    },
+    {
+      "tick": 299,
+      "time": 2.4916668,
+      "wheel": 1,
+      "anchor": [
+        394.6568290390626,
+        164.76684989485727,
+        -2447.075590226979
+      ],
+      "body": [
+        393.18015,
+        164.70801,
+        -2446.9517
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.1913798162018314,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.7345605355961,
+          "height_above_anchor": -0.0322893592611706
+        }
+      ]
+    },
+    {
+      "tick": 300,
+      "time": 2.5000002,
+      "wheel": 0,
+      "anchor": [
+        394.2458969273489,
+        164.7855874415071,
+        -2445.7831212243605
+      ],
+      "body": [
+        393.27075,
+        164.70024,
+        -2446.9155
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.44303434896989075,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.70789817028998,
+          "height_above_anchor": -0.07768927121711044
+        }
+      ]
+    },
+    {
+      "tick": 300,
+      "time": 2.5000002,
+      "wheel": 1,
+      "anchor": [
+        394.7444003144665,
+        164.75304547402058,
+        -2447.0404983060903
+      ],
+      "body": [
+        393.27075,
+        164.70024,
+        -2446.9155
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.266035392603991,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.73165148541167,
+          "height_above_anchor": -0.02139398860890651
+        }
+      ]
+    },
+    {
+      "tick": 301,
+      "time": 2.5083334,
+      "wheel": 0,
+      "anchor": [
+        394.3341429451217,
+        164.77063149170718,
+        -2445.7477687623714
+      ],
+      "body": [
+        393.36194,
+        164.6918,
+        -2446.8787
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.5182678404687571,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.70496697804077,
+          "height_above_anchor": -0.06566451366640536
+        }
+      ]
+    },
+    {
+      "tick": 301,
+      "time": 2.5083334,
+      "wheel": 1,
+      "anchor": [
+        394.8325665590301,
+        164.73871315809802,
+        -2447.0051934201815
+      ],
+      "body": [
+        393.36194,
+        164.6918,
+        -2446.8787
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.3412051401143825,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.72872337500635,
+          "height_above_anchor": -0.009989783091668869
+        }
+      ]
+    },
+    {
+      "tick": 302,
+      "time": 2.516667,
+      "wheel": 0,
+      "anchor": [
+        394.4228730147265,
+        164.75430670592473,
+        -2445.7122049735062
+      ],
+      "body": [
+        393.4537,
+        164.68266,
+        -2446.8413
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.5939092513049389,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.70201922580225,
+          "height_above_anchor": -0.052287480122487295
+        }
+      ]
+    },
+    {
+      "tick": 302,
+      "time": 2.516667,
+      "wheel": 1,
+      "anchor": [
+        394.9213090827624,
+        164.72382126462549,
+        -2446.969660301504
+      ],
+      "body": [
+        393.4537,
+        164.68266,
+        -2446.8413
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.4168669090874342,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.72577619564444,
+          "height_above_anchor": 0.0019549310189574953
+        }
+      ]
+    },
+    {
+      "tick": 303,
+      "time": 2.525,
+      "wheel": 0,
+      "anchor": [
+        394.51201545848426,
+        164.73662006470877,
+        -2445.676320854114
+      ],
+      "body": [
+        393.54596,
+        164.67279,
+        -2446.8032
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.6698598550544548,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.6990534843073,
+          "height_above_anchor": -0.037566580401460214
+        }
+      ]
+    },
+    {
+      "tick": 303,
+      "time": 2.525,
+      "wheel": 1,
+      "anchor": [
+        395.01055886877054,
+        164.70833927143923,
+        -2446.933785030377
+      ],
+      "body": [
+        393.54596,
+        164.67279,
+        -2446.8032
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.4929231898733912,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.7228083231614,
+          "height_above_anchor": 0.014469051722159065
+        }
+      ]
+    },
+    {
+      "tick": 304,
+      "time": 2.5333335,
+      "wheel": 0,
+      "anchor": [
+        394.6015186394138,
+        164.7175939423216,
+        -2445.640316517426
+      ],
+      "body": [
+        393.63867,
+        164.66219,
+        -2446.7646
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.7461246398191745,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.69607643275867,
+          "height_above_anchor": -0.021517509562926307
+        }
+      ]
+    },
+    {
+      "tick": 304,
+      "time": 2.5333335,
+      "wheel": 1,
+      "anchor": [
+        395.1002675387776,
+        164.69226880632334,
+        -2446.8977621870235
+      ],
+      "body": [
+        393.63867,
+        164.66219,
+        -2446.7646
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.5693805939990941,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.7198262115594,
+          "height_above_anchor": 0.027557405236052546
+        }
+      ]
+    },
+    {
+      "tick": 305,
+      "time": 2.5416667,
+      "wheel": 0,
+      "anchor": [
+        394.6914196059416,
+        164.6972040074297,
+        -2445.604296468342
+      ],
+      "body": [
+        393.73187,
+        164.65082,
+        -2446.7256
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.8227677908484806,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.6930901424031,
+          "height_above_anchor": -0.004113865026596386
+        }
+      ]
+    },
+    {
+      "tick": 305,
+      "time": 2.5416667,
+      "wheel": 1,
+      "anchor": [
+        395.19047660547665,
+        164.67557279652308,
+        -2446.8616889058253
+      ],
+      "body": [
+        393.73187,
+        164.65082,
+        -2446.7256
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.6463055879352526,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.7168316293659,
+          "height_above_anchor": 0.0412588328428285
+        }
+      ]
+    },
+    {
+      "tick": 306,
+      "time": 2.5500002,
+      "wheel": 0,
+      "anchor": [
+        394.7816846733037,
+        164.6754699953405,
+        -2445.567869599375
+      ],
+      "body": [
+        393.82553,
+        164.63869,
+        -2446.6858
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.8996500725084149,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.69008453840053,
+          "height_above_anchor": 0.014614543060019969
+        }
+      ]
+    },
+    {
+      "tick": 306,
+      "time": 2.5500002,
+      "wheel": 1,
+      "anchor": [
+        395.28115761911096,
+        164.65826542666898,
+        -2446.8251651903042
+      ],
+      "body": [
+        393.82553,
+        164.63869,
+        -2446.6858
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.7235615439238594,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.71381413995263,
+          "height_above_anchor": 0.05554871328365607
+        }
+      ]
+    },
+    {
+      "tick": 307,
+      "time": 2.5583334,
+      "wheel": 0,
+      "anchor": [
+        394.87231115255156,
+        164.6523642809088,
+        -2445.5316447409564
+      ],
+      "body": [
+        393.91965,
+        164.62576,
+        -2446.6458
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.9769352014861066,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.68707652416515,
+          "height_above_anchor": 0.034712243256336706
+        }
+      ]
+    },
+    {
+      "tick": 307,
+      "time": 2.5583334,
+      "wheel": 1,
+      "anchor": [
+        395.3723123726858,
+        164.64031112899647,
+        -2446.7887902499665
+      ],
+      "body": [
+        393.91965,
+        164.62576,
+        -2446.6458
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.8013138621844398,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.71079028136316,
+          "height_above_anchor": 0.070479152366687
+        }
+      ]
+    },
+    {
+      "tick": 308,
+      "time": 2.5666668,
+      "wheel": 0,
+      "anchor": [
+        394.9637129107401,
+        164.62817970783732,
+        -2445.4950713763897
+      ],
+      "body": [
+        394.01477,
+        164.61223,
+        -2446.6052
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.0548709309625333,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.68404170906885,
+          "height_above_anchor": 0.05586200123153162
+        }
+      ]
+    },
+    {
+      "tick": 308,
+      "time": 2.5666668,
+      "wheel": 1,
+      "anchor": [
+        395.4642876783431,
+        164.62151895086012,
+        -2446.7520287927578
+      ],
+      "body": [
+        394.01477,
+        164.61223,
+        -2446.6052
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.879749949672298,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.707737568287,
+          "height_above_anchor": 0.08621861742687997
+        }
+      ]
+    },
+    {
+      "tick": 309,
+      "time": 2.575,
+      "wheel": 0,
+      "anchor": [
+        395.0560642382833,
+        164.60300255655852,
+        -2445.45809871489
+      ],
+      "body": [
+        394.1111,
+        164.59813,
+        -2446.564
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.133611049615693,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.68097483039963,
+          "height_above_anchor": 0.07797227384111238
+        }
+      ]
+    },
+    {
+      "tick": 309,
+      "time": 2.575,
+      "wheel": 1,
+      "anchor": [
+        395.55723766288804,
+        164.60181512438908,
+        -2446.7148347606844
+      ],
+      "body": [
+        394.1111,
+        164.59813,
+        -2446.564
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.959005491034657,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 310,
+      "time": 2.5833335,
+      "wheel": 0,
+      "anchor": [
+        395.14906837650494,
+        164.57683321416462,
+        -2445.420989142052
+      ],
+      "body": [
+        394.2084,
+        164.58345,
+        -2446.5225
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.212941755461882,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.6778897154158,
+          "height_above_anchor": 0.10105650125117904
+        }
+      ]
+    },
+    {
+      "tick": 310,
+      "time": 2.5833335,
+      "wheel": 1,
+      "anchor": [
+        395.65086781746277,
+        164.58109397221665,
+        -2446.6774686467675
+      ],
+      "body": [
+        394.2084,
+        164.58345,
+        -2446.5225
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.038868331586381,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 311,
+      "time": 2.5916667,
+      "wheel": 0,
+      "anchor": [
+        395.242822531538,
+        164.54975662686627,
+        -2445.383693323741
+      ],
+      "body": [
+        394.3068,
+        164.56822,
+        -2446.4807
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.2929430822372174,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.67478284779583,
+          "height_above_anchor": 0.12502622092955562
+        }
+      ]
+    },
+    {
+      "tick": 311,
+      "time": 2.5916667,
+      "wheel": 1,
+      "anchor": [
+        395.74525380897643,
+        164.55929338286637,
+        -2446.6398913606854
+      ],
+      "body": [
+        394.3068,
+        164.56822,
+        -2446.4807
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.1194005830792615,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 312,
+      "time": 2.6000001,
+      "wheel": 0,
+      "anchor": [
+        395.3372105749742,
+        164.52183330051523,
+        -2445.3460683768367
+      ],
+      "body": [
+        394.40622,
+        164.55246,
+        -2446.4385
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.3734642889606739,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.67165284478227,
+          "height_above_anchor": 0.14981954426704647
+        }
+      ]
+    },
+    {
+      "tick": 312,
+      "time": 2.6000001,
+      "wheel": 1,
+      "anchor": [
+        395.8402647802806,
+        164.53635424539092,
+        -2446.6019692848663
+      ],
+      "body": [
+        394.40622,
+        164.55246,
+        -2446.4385
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.2004398668188676,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 312,
+      "time": 2.6000001,
+      "wheel": 3,
+      "anchor": [
+        393.3260902270004,
+        164.8989249539802,
+        -2447.602038206818
+      ],
+      "body": [
+        394.40622,
+        164.55246,
+        -2446.4385
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.05504833093619539,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.77857821498338,
+          "height_above_anchor": -0.12034673899682957
+        }
+      ]
+    },
+    {
+      "tick": 313,
+      "time": 2.6083336,
+      "wheel": 0,
+      "anchor": [
+        395.4319682251036,
+        164.49335089040355,
+        -2445.3083888542233
+      ],
+      "body": [
+        394.50635,
+        164.53595,
+        -2446.3965
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.4543261390647035,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.66851315144754,
+          "height_above_anchor": 0.1751622610439938
+        }
+      ]
+    },
+    {
+      "tick": 313,
+      "time": 2.6083336,
+      "wheel": 1,
+      "anchor": [
+        395.93553637139195,
+        164.51192530758408,
+        -2446.564030455985
+      ],
+      "body": [
+        394.50635,
+        164.53595,
+        -2446.3965
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.281725283073777,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 313,
+      "time": 2.6083336,
+      "wheel": 3,
+      "anchor": [
+        393.4239997940315,
+        164.89576043545642,
+        -2447.5627920086977
+      ],
+      "body": [
+        394.50635,
+        164.53595,
+        -2446.3965
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.13851429226892603,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.77532541727413,
+          "height_above_anchor": -0.12043501818229174
+        }
+      ]
+    },
+    {
+      "tick": 314,
+      "time": 2.6166668,
+      "wheel": 0,
+      "anchor": [
+        395.5268352640047,
+        164.4644076098057,
+        -2445.2705825048097
+      ],
+      "body": [
+        394.60703,
+        164.51881,
+        -2446.3547
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.5352585749549126,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.66536752824362,
+          "height_above_anchor": 0.20095991843791694
+        }
+      ]
+    },
+    {
+      "tick": 314,
+      "time": 2.6166668,
+      "wheel": 1,
+      "anchor": [
+        396.03078644265946,
+        164.48592722038958,
+        -2446.5260233134672
+      ],
+      "body": [
+        394.60703,
+        164.51881,
+        -2446.3547
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.3629713378458046,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 314,
+      "time": 2.6166668,
+      "wheel": 3,
+      "anchor": [
+        393.5221365626216,
+        164.8919330521474,
+        -2447.523271628366
+      ],
+      "body": [
+        394.60703,
+        164.51881,
+        -2446.3547
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.2221239213961566,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.77206000543498,
+          "height_above_anchor": -0.11987304671242782
+        }
+      ]
+    },
+    {
+      "tick": 315,
+      "time": 2.6250002,
+      "wheel": 0,
+      "anchor": [
+        395.62207232647603,
+        164.43504080813952,
+        -2445.2327176800527
+      ],
+      "body": [
+        394.70853,
+        164.50105,
+        -2446.3132
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.6165309900555993,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.6622120976046,
+          "height_above_anchor": 0.22717128946507614
+        }
+      ]
+    },
+    {
+      "tick": 315,
+      "time": 2.6250002,
+      "wheel": 1,
+      "anchor": [
+        396.1262437598153,
+        164.45833396165094,
+        -2446.4880384501735
+      ],
+      "body": [
+        394.70853,
+        164.50105,
+        -2446.3132
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.4444228427355843,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 315,
+      "time": 2.6250002,
+      "wheel": 3,
+      "anchor": [
+        393.62075011541344,
+        164.88742938354792,
+        -2447.4835525993917
+      ],
+      "body": [
+        394.70853,
+        164.50105,
+        -2446.3132
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.30613794170018993,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.76877854521547,
+          "height_above_anchor": -0.11865083833245649
+        }
+      ]
+    },
+    {
+      "tick": 316,
+      "time": 2.6333334,
+      "wheel": 0,
+      "anchor": [
+        395.7176169391637,
+        164.40526387954748,
+        -2445.194479263177
+      ],
+      "body": [
+        394.8108,
+        164.48268,
+        -2446.2717
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.6979972119789197,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.6590395242211,
+          "height_above_anchor": 0.2537756446736239
+        }
+      ]
+    },
+    {
+      "tick": 316,
+      "time": 2.6333334,
+      "wheel": 1,
+      "anchor": [
+        396.22182798240806,
+        164.42914811609276,
+        -2446.4497730625862
+      ],
+      "body": [
+        394.8108,
+        164.48268,
+        -2446.2717
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.5259198011226944,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 316,
+      "time": 2.6333334,
+      "wheel": 3,
+      "anchor": [
+        393.7197924219124,
+        164.88226378308346,
+        -2447.443339579541
+      ],
+      "body": [
+        394.8108,
+        164.48268,
+        -2446.2717
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.39042947586232596,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.76547392872766,
+          "height_above_anchor": -0.11678985435580103
+        }
+      ]
+    },
+    {
+      "tick": 317,
+      "time": 2.641667,
+      "wheel": 0,
+      "anchor": [
+        395.8134736408931,
+        164.3750313870273,
+        -2445.1561581494334
+      ],
+      "body": [
+        394.91385,
+        164.46365,
+        -2446.2305
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.7797410656234391,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.65585775554302,
+          "height_above_anchor": 0.28082636851573284
+        }
+      ]
+    },
+    {
+      "tick": 317,
+      "time": 2.641667,
+      "wheel": 1,
+      "anchor": [
+        396.31752559363736,
+        164.39833068689828,
+        -2446.4115267095826
+      ],
+      "body": [
+        394.91385,
+        164.46365,
+        -2446.2305
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.6075310354086447,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 317,
+      "time": 2.641667,
+      "wheel": 3,
+      "anchor": [
+        393.8192820140426,
+        164.8763918716537,
+        -2447.402942585036
+      ],
+      "body": [
+        394.91385,
+        164.46365,
+        -2446.2305
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.47510103266928694,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.76215432271584,
+          "height_above_anchor": -0.11423754893786509
+        }
+      ]
+    },
+    {
+      "tick": 318,
+      "time": 2.65,
+      "wheel": 0,
+      "anchor": [
+        395.9096911992306,
+        164.3443695764777,
+        -2445.1176476882556
+      ],
+      "body": [
+        395.01773,
+        164.44398,
+        -2446.1895
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.861780332127243,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.65266276161364,
+          "height_above_anchor": 0.3082931851359376
+        }
+      ]
+    },
+    {
+      "tick": 318,
+      "time": 2.65,
+      "wheel": 1,
+      "anchor": [
+        396.41336604680475,
+        164.3659219175993,
+        -2446.3731988571826
+      ],
+      "body": [
+        395.01773,
+        164.44398,
+        -2446.1895
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.6892574177316617,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 318,
+      "time": 2.65,
+      "wheel": 3,
+      "anchor": [
+        393.919279729348,
+        164.8698403060932,
+        -2447.362273781788
+      ],
+      "body": [
+        395.01773,
+        164.44398,
+        -2446.1895
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.5601871439882284,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.75881595065746,
+          "height_above_anchor": -0.11102435543574529
+        }
+      ]
+    },
+    {
+      "tick": 319,
+      "time": 2.6583335,
+      "wheel": 0,
+      "anchor": [
+        396.00623343839186,
+        164.3132259880964,
+        -2445.0792459375807
+      ],
+      "body": [
+        395.1224,
+        164.42361,
+        -2446.149
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.9441616266254191,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.64946358917388,
+          "height_above_anchor": 0.336237601077471
+        }
+      ]
+    },
+    {
+      "tick": 319,
+      "time": 2.6583335,
+      "wheel": 1,
+      "anchor": [
+        396.5092943678894,
+        164.33189671398165,
+        -2446.335089402199
+      ],
+      "body": [
+        395.1224,
+        164.42361,
+        -2446.149
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.771127982164664,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 319,
+      "time": 2.6583335,
+      "wheel": 3,
+      "anchor": [
+        394.0197623156946,
+        164.86255645237088,
+        -2447.321649264499
+      ],
+      "body": [
+        395.1224,
+        164.42361,
+        -2446.149
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.6457517839104439,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.755468072262,
+          "height_above_anchor": -0.10708838010887689
+        }
+      ]
+    },
+    {
+      "tick": 320,
+      "time": 2.6666667,
+      "wheel": 0,
+      "anchor": [
+        396.1030454856685,
+        164.28162981447872,
+        -2445.0401511648997
+      ],
+      "body": [
+        395.2278,
+        164.40256,
+        -2446.1082
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.0266131681667083,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.64623927198193,
+          "height_above_anchor": 0.3646094575032066
+        }
+      ]
+    },
+    {
+      "tick": 320,
+      "time": 2.6666667,
+      "wheel": 1,
+      "anchor": [
+        396.6052353615466,
+        164.29631219549785,
+        -2446.296396140109
+      ],
+      "body": [
+        395.2278,
+        164.40256,
+        -2446.1082
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.8528512690413566,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 320,
+      "time": 2.6666667,
+      "wheel": 3,
+      "anchor": [
+        394.1206864785708,
+        164.85456849339113,
+        -2447.280284663465
+      ],
+      "body": [
+        395.2278,
+        164.40256,
+        -2446.1082
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.7315390520614952,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.75208994538906,
+          "height_above_anchor": -0.10247854800206824
+        }
+      ]
+    },
+    {
+      "tick": 321,
+      "time": 2.6750002,
+      "wheel": 0,
+      "anchor": [
+        396.2001565915923,
+        164.249531334529,
+        -2445.0011645921654
+      ],
+      "body": [
+        395.33395,
+        164.38077,
+        -2446.0679
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.1093819504564384,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.64301132924498,
+          "height_above_anchor": 0.3934799947159888
+        }
+      ]
+    },
+    {
+      "tick": 321,
+      "time": 2.6750002,
+      "wheel": 1,
+      "anchor": [
+        396.70119788741795,
+        164.25915440663348,
+        -2446.2579170157137
+      ],
+      "body": [
+        395.33395,
+        164.38077,
+        -2446.0679
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.934653761464322,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 321,
+      "time": 2.6750002,
+      "wheel": 3,
+      "anchor": [
+        394.2220915528778,
+        164.84582507825795,
+        -2447.238997540767
+      ],
+      "body": [
+        395.33395,
+        164.38077,
+        -2446.0679
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.8178101063574392,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.74870331811647,
+          "height_above_anchor": -0.09712176014147644
+        }
+      ]
+    },
+    {
+      "tick": 322,
+      "time": 2.6833334,
+      "wheel": 0,
+      "anchor": [
+        396.2975586110475,
+        164.21692178827476,
+        -2444.9617892241777
+      ],
+      "body": [
+        395.44083,
+        164.35822,
+        -2446.0276
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.192324382793651,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.63976619137006,
+          "height_above_anchor": 0.42284440309529714
+        }
+      ]
+    },
+    {
+      "tick": 322,
+      "time": 2.6833334,
+      "wheel": 1,
+      "anchor": [
+        396.79715318742967,
+        164.2204546105603,
+        -2446.2191492997567
+      ],
+      "body": [
+        395.44083,
+        164.35822,
+        -2446.0276
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.0163704733983994,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 322,
+      "time": 2.6833334,
+      "wheel": 2,
+      "anchor": [
+        393.82622109401007,
+        164.83281438228104,
+        -2445.9447590594223
+      ],
+      "body": [
+        395.44083,
+        164.35822,
+        -2446.0276
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.08347017273157516,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.7216586419174,
+          "height_above_anchor": -0.11115574036364251
+        }
+      ]
+    },
+    {
+      "tick": 322,
+      "time": 2.6833334,
+      "wheel": 3,
+      "anchor": [
+        394.3239782274996,
+        164.8363152487002,
+        -2447.1973061122562
+      ],
+      "body": [
+        395.44083,
+        164.35822,
+        -2446.0276
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.904434009079907,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.745294846159,
+          "height_above_anchor": -0.09102040254120425
+        }
+      ]
+    },
+    {
+      "tick": 323,
+      "time": 2.6916668,
+      "wheel": 0,
+      "anchor": [
+        396.39476347912847,
+        164.18329963964618,
+        -2444.9225880459203
+      ],
+      "body": [
+        395.5476,
+        164.3345,
+        -2445.9875
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.2751247415702918,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.6365302361388,
+          "height_above_anchor": 0.45323059649263087
+        }
+      ]
+    },
+    {
+      "tick": 323,
+      "time": 2.6916668,
+      "wheel": 1,
+      "anchor": [
+        396.89283873747075,
+        164.18075965092999,
+        -2446.1805531047557
+      ],
+      "body": [
+        395.5476,
+        164.3345,
+        -2445.9875
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.0978745450584295,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 323,
+      "time": 2.6916668,
+      "wheel": 2,
+      "anchor": [
+        393.9296779068923,
+        164.8281877194938,
+        -2445.9026567542614
+      ],
+      "body": [
+        395.5476,
+        164.3345,
+        -2445.9875
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.17149227078846907,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.71820405109713,
+          "height_above_anchor": -0.10998366839666573
+        }
+      ]
+    },
+    {
+      "tick": 323,
+      "time": 2.6916668,
+      "wheel": 3,
+      "anchor": [
+        394.4259213152285,
+        164.82563813743425,
+        -2447.155806562542
+      ],
+      "body": [
+        395.5476,
+        164.3345,
+        -2445.9875
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.9911645916828277,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.74189043413972,
+          "height_above_anchor": -0.0837477032945344
+        }
+      ]
+    },
+    {
+      "tick": 324,
+      "time": 2.7,
+      "wheel": 0,
+      "anchor": [
+        396.4915312324993,
+        164.1475709638485,
+        -2444.883473838163
+      ],
+      "body": [
+        395.65405,
+        164.30856,
+        -2445.9475
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.3575283649324317,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.63330636160413,
+          "height_above_anchor": 0.4857353977556329
+        }
+      ]
+    },
+    {
+      "tick": 324,
+      "time": 2.7,
+      "wheel": 1,
+      "anchor": [
+        396.98801470297735,
+        164.1389764434189,
+        -2446.142041236751
+      ],
+      "body": [
+        395.65405,
+        164.30856,
+        -2445.9475
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.178911445368493,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 324,
+      "time": 2.7,
+      "wheel": 2,
+      "anchor": [
+        394.0330427218408,
+        164.82137912485376,
+        -2445.8606531390833
+      ],
+      "body": [
+        395.65405,
+        164.30856,
+        -2445.9475
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.2594528269039659,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.71475422680513,
+          "height_above_anchor": -0.1066248980486364
+        }
+      ]
+    },
+    {
+      "tick": 324,
+      "time": 2.7,
+      "wheel": 3,
+      "anchor": [
+        394.5277002020883,
+        164.81279730631306,
+        -2447.1144030690316
+      ],
+      "body": [
+        395.65405,
+        164.30856,
+        -2445.9475
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.0777634558044962,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.73849231383542,
+          "height_above_anchor": -0.07430499247763578
+        }
+      ]
+    },
+    {
+      "tick": 325,
+      "time": 2.7083335,
+      "wheel": 0,
+      "anchor": [
+        396.5880328260371,
+        164.11087717017054,
+        -2444.8443463114286
+      ],
+      "body": [
+        395.76035,
+        164.28154,
+        -2445.9075
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.4396723121920676,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.63008800944814,
+          "height_above_anchor": 0.5192108392776049
+        }
+      ]
+    },
+    {
+      "tick": 325,
+      "time": 2.7083335,
+      "wheel": 1,
+      "anchor": [
+        397.0828525773241,
+        164.09624724532424,
+        -2446.103513051327
+      ],
+      "body": [
+        395.76035,
+        164.28154,
+        -2445.9075
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.2596186547068062,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 325,
+      "time": 2.7083335,
+      "wheel": 2,
+      "anchor": [
+        394.1364861060436,
+        164.81352587738877,
+        -2445.818648956866
+      ],
+      "body": [
+        395.76035,
+        164.28154,
+        -2445.9075
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.34748880946198973,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.71130264786805,
+          "height_above_anchor": -0.1022232295207175
+        }
+      ]
+    },
+    {
+      "tick": 325,
+      "time": 2.7083335,
+      "wheel": 3,
+      "anchor": [
+        394.6294859917282,
+        164.7989308792522,
+        -2447.0729960210865
+      ],
+      "body": [
+        395.76035,
+        164.28154,
+        -2445.9075
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.1643679892974945,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.73509394241634,
+          "height_above_anchor": -0.06383693683585534
+        }
+      ]
+    },
+    {
+      "tick": 326,
+      "time": 2.7166667,
+      "wheel": 0,
+      "anchor": [
+        396.6843697771765,
+        164.07322958511438,
+        -2444.805405410567
+      ],
+      "body": [
+        395.8666,
+        164.25345,
+        -2445.8677
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.5217088555373333,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.62687846447957,
+          "height_above_anchor": 0.5536488793651984
+        }
+      ]
+    },
+    {
+      "tick": 326,
+      "time": 2.7166667,
+      "wheel": 1,
+      "anchor": [
+        397.17745400209884,
+        164.05258424343933,
+        -2446.065168511191
+      ],
+      "body": [
+        395.8666,
+        164.25345,
+        -2445.8677
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.3401485695715136,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 326,
+      "time": 2.7166667,
+      "wheel": 2,
+      "anchor": [
+        394.2401084044474,
+        164.80463530910677,
+        -2445.7768443288005
+      ],
+      "body": [
+        395.8666,
+        164.25345,
+        -2445.8677
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.43575141091922676,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.7078526299237,
+          "height_above_anchor": -0.0967826791830646
+        }
+      ]
+    },
+    {
+      "tick": 326,
+      "time": 2.7166667,
+      "wheel": 3,
+      "anchor": [
+        394.7313791528102,
+        164.7840470453798,
+        -2447.031785557686
+      ],
+      "body": [
+        395.8666,
+        164.25345,
+        -2445.8677
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.2511295084881002,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.7316986332742,
+          "height_above_anchor": -0.05234841210560148
+        }
+      ]
+    },
+    {
+      "tick": 327,
+      "time": 2.7250001,
+      "wheel": 0,
+      "anchor": [
+        396.7804639098035,
+        164.03460955597856,
+        -2444.766651059767
+      ],
+      "body": [
+        395.97272,
+        164.22427,
+        -2445.8281
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.603562771119081,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.62367945485704,
+          "height_above_anchor": 0.5890698988784777
+        }
+      ]
+    },
+    {
+      "tick": 327,
+      "time": 2.7250001,
+      "wheel": 1,
+      "anchor": [
+        397.27174081655505,
+        164.00796959463415,
+        -2446.0270077741234
+      ],
+      "body": [
+        395.97272,
+        164.22427,
+        -2445.8281
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.420426044702412,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 327,
+      "time": 2.7250001,
+      "wheel": 2,
+      "anchor": [
+        394.3438297626749,
+        164.79468474458918,
+        -2445.735239145295
+      ],
+      "body": [
+        395.97272,
+        164.22427,
+        -2445.8281
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.5241637837590797,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.7044059373408,
+          "height_above_anchor": -0.09027880724838155
+        }
+      ]
+    },
+    {
+      "tick": 327,
+      "time": 2.7250001,
+      "wheel": 3,
+      "anchor": [
+        394.83329984631393,
+        164.76812393587156,
+        -2446.9907718019385
+      ],
+      "body": [
+        395.97272,
+        164.22427,
+        -2445.8281
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.3379712441954426,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.72830815687564,
+          "height_above_anchor": -0.03981577899591571
+        }
+      ]
+    },
+    {
+      "tick": 328,
+      "time": 2.7333336,
+      "wheel": 0,
+      "anchor": [
+        396.876345839375,
+        163.99504847673472,
+        -2444.7276830533974
+      ],
+      "body": [
+        396.07874,
+        164.19403,
+        -2445.7883
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.6851541930613108,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.6204792308875,
+          "height_above_anchor": 0.6254307541527737
+        }
+      ]
+    },
+    {
+      "tick": 328,
+      "time": 2.7333336,
+      "wheel": 1,
+      "anchor": [
+        397.3657443044868,
+        163.9624355890154,
+        -2445.9886299193063
+      ],
+      "body": [
+        396.07874,
+        164.19403,
+        -2445.7883
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.5003716617892953,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 328,
+      "time": 2.7333336,
+      "wheel": 2,
+      "anchor": [
+        394.4476809932282,
+        164.78370136028477,
+        -2445.693434412731
+      ],
+      "body": [
+        396.07874,
+        164.19403,
+        -2445.7883
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.6126465827214367,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.70095084959667,
+          "height_above_anchor": -0.08275051068810058
+        }
+      ]
+    },
+    {
+      "tick": 328,
+      "time": 2.7333336,
+      "wheel": 3,
+      "anchor": [
+        394.9352795505325,
+        164.75118962000963,
+        -2446.9495550477322
+      ],
+      "body": [
+        396.07874,
+        164.19403,
+        -2445.7883
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.4248142970112447,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.72491075825042,
+          "height_above_anchor": -0.02627886175920935
+        }
+      ]
+    },
+    {
+      "tick": 329,
+      "time": 2.7416668,
+      "wheel": 0,
+      "anchor": [
+        396.97198757159305,
+        163.95454758005613,
+        -2444.688701354192
+      ],
+      "body": [
+        396.18463,
+        164.16273,
+        -2445.7485
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.7665108119287227,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.6172839443312,
+          "height_above_anchor": 0.6627363642750765
+        }
+      ]
+    },
+    {
+      "tick": 329,
+      "time": 2.7416668,
+      "wheel": 1,
+      "anchor": [
+        397.4594364133475,
+        163.9159842569531,
+        -2445.950235303953
+      ],
+      "body": [
+        396.18463,
+        164.16273,
+        -2445.7485
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.580013163116627,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 329,
+      "time": 2.7416668,
+      "wheel": 2,
+      "anchor": [
+        394.5516320415569,
+        164.77168257788372,
+        -2445.651629857882
+      ],
+      "body": [
+        396.18463,
+        164.16273,
+        -2445.7485
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.701225452014802,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.69749355752265,
+          "height_above_anchor": -0.07418902036107511
+        }
+      ]
+    },
+    {
+      "tick": 329,
+      "time": 2.7416668,
+      "wheel": 3,
+      "anchor": [
+        395.0372881529469,
+        164.7332423142433,
+        -2446.908335414823
+      ],
+      "body": [
+        396.18463,
+        164.16273,
+        -2445.7485
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.5116843627241425,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.7215126403851,
+          "height_above_anchor": -0.011729673858212664
+        }
+      ]
+    },
+    {
+      "tick": 330,
+      "time": 2.7500002,
+      "wheel": 0,
+      "anchor": [
+        397.0674005225056,
+        163.91310818560692,
+        -2444.650005857608
+      ],
+      "body": [
+        396.2904,
+        164.13037,
+        -2445.709
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.8477255267331367,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.61410163942566,
+          "height_above_anchor": 0.7009934538187395
+        }
+      ]
+    },
+    {
+      "tick": 330,
+      "time": 2.7500002,
+      "wheel": 1,
+      "anchor": [
+        397.5528288651865,
+        163.86861779818233,
+        -2445.912123685592
+      ],
+      "body": [
+        396.2904,
+        164.13037,
+        -2445.709
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.659443704385228,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 330,
+      "time": 2.7500002,
+      "wheel": 2,
+      "anchor": [
+        394.6556932329011,
+        164.75862560310523,
+        -2445.610125821597
+      ],
+      "body": [
+        396.2904,
+        164.13037,
+        -2445.709
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.7899923629856244,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.69404214182103,
+          "height_above_anchor": -0.0645834612842009
+        }
+      ]
+    },
+    {
+      "tick": 330,
+      "time": 2.7500002,
+      "wheel": 3,
+      "anchor": [
+        395.13933628366607,
+        164.7142801011194,
+        -2446.8674131066455
+      ],
+      "body": [
+        396.2904,
+        164.13037,
+        -2445.709
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.5986736684206344,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.7181218734327,
+          "height_above_anchor": 0.0038417723132795345
+        }
+      ]
+    },
+    {
+      "tick": 331,
+      "time": 2.7583334,
+      "wheel": 0,
+      "anchor": [
+        397.16259610384856,
+        163.87072158105371,
+        -2444.6109964169823
+      ],
+      "body": [
+        396.39606,
+        164.09694,
+        -2445.6692
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.9286453838443993,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.610915459942,
+          "height_above_anchor": 0.7401938788882774
+        }
+      ]
+    },
+    {
+      "tick": 331,
+      "time": 2.7583334,
+      "wheel": 1,
+      "anchor": [
+        397.64593336893483,
+        163.82032828701938,
+        -2445.8736948200994
+      ],
+      "body": [
+        396.39606,
+        164.09694,
+        -2445.6692
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.7385105912359866,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 331,
+      "time": 2.7583334,
+      "wheel": 2,
+      "anchor": [
+        394.7598748114377,
+        164.74451776338012,
+        -2445.5683226030487
+      ],
+      "body": [
+        396.39606,
+        164.09694,
+        -2445.6692
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.8787933606269198,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.69057978443885,
+          "height_above_anchor": -0.05393797894126351
+        }
+      ]
+    },
+    {
+      "tick": 331,
+      "time": 2.7583334,
+      "wheel": 3,
+      "anchor": [
+        395.2414344829647,
+        164.69429109182664,
+        -2446.8261883252712
+      ],
+      "body": [
+        396.39606,
+        164.09694,
+        -2445.6692
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.6856285174077033,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.71472163010034,
+          "height_above_anchor": 0.02043053827370045
+        }
+      ]
+    },
+    {
+      "tick": 332,
+      "time": 2.766667,
+      "wheel": 0,
+      "anchor": [
+        397.2575655537472,
+        163.82739906554642,
+        -2444.5719728493523
+      ],
+      "body": [
+        396.5016,
+        164.06245,
+        -2445.6294
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.0093438502808536,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 332,
+      "time": 2.766667,
+      "wheel": 1,
+      "anchor": [
+        397.73874164179205,
+        163.7711278796047,
+        -2445.835248258609
+      ],
+      "body": [
+        396.5016,
+        164.06245,
+        -2445.6294
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.817287678910693,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 332,
+      "time": 2.766667,
+      "wheel": 2,
+      "anchor": [
+        394.8641670981132,
+        164.72936626489656,
+        -2445.5265207671982
+      ],
+      "body": [
+        396.5016,
+        164.06245,
+        -2445.6294
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 0.9677012339551144,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.68711501502963,
+          "height_above_anchor": -0.04225124986692208
+        }
+      ]
+    },
+    {
+      "tick": 332,
+      "time": 2.766667,
+      "wheel": 3,
+      "anchor": [
+        395.3435735490677,
+        164.6732833463876,
+        -2446.7849613707504
+      ],
+      "body": [
+        396.5016,
+        164.06245,
+        -2445.6294
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.7726220854685617,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.71132042214904,
+          "height_above_anchor": 0.03803707576145143
+        }
+      ]
+    },
+    {
+      "tick": 333,
+      "time": 2.775,
+      "wheel": 0,
+      "anchor": [
+        397.352250648595,
+        163.78316182447017,
+        -2444.532935196463
+      ],
+      "body": [
+        396.60696,
+        164.02692,
+        -2445.5896
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.089764928034428,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 333,
+      "time": 2.775,
+      "wheel": 1,
+      "anchor": [
+        397.8311955186606,
+        163.72103861904822,
+        -2445.796784151994
+      ],
+      "body": [
+        396.60696,
+        164.02692,
+        -2445.5896
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.895719055493953,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 333,
+      "time": 2.775,
+      "wheel": 2,
+      "anchor": [
+        394.9685101838912,
+        164.71318841851476,
+        -2445.4847202444935
+      ],
+      "body": [
+        396.60696,
+        164.02692,
+        -2445.5896
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.0566583332263724,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.6836491576237,
+          "height_above_anchor": -0.029539260891056074
+        }
+      ]
+    },
+    {
+      "tick": 333,
+      "time": 2.775,
+      "wheel": 3,
+      "anchor": [
+        395.4456936312729,
+        164.6512750302226,
+        -2446.7437322822457
+      ],
+      "body": [
+        396.60696,
+        164.02692,
+        -2445.5896
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.8595968086712253,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.7079195753257,
+          "height_above_anchor": 0.056644545103097244
+        }
+      ]
+    },
+    {
+      "tick": 334,
+      "time": 2.7833335,
+      "wheel": 0,
+      "anchor": [
+        397.44676280188776,
+        163.73797109143797,
+        -2444.4940832878633
+      ],
+      "body": [
+        396.71225,
+        163.99031,
+        -2445.55
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.1700703775207546,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 334,
+      "time": 2.7833335,
+      "wheel": 1,
+      "anchor": [
+        397.9234068146138,
+        163.67002254384508,
+        -2445.7585022074104
+      ],
+      "body": [
+        396.71225,
+        163.99031,
+        -2445.55
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.9739668342751,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 334,
+      "time": 2.7833335,
+      "wheel": 2,
+      "anchor": [
+        395.07301421201845,
+        164.69594151304057,
+        -2445.4431214313595
+      ],
+      "body": [
+        396.71225,
+        163.99031,
+        -2445.55
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.1458253517574726,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.68018531860963,
+          "height_above_anchor": -0.01575619443093501
+        }
+      ]
+    },
+    {
+      "tick": 334,
+      "time": 2.7833335,
+      "wheel": 3,
+      "anchor": [
+        395.5479052729127,
+        164.62822423405794,
+        -2446.702701334242
+      ],
+      "body": [
+        396.71225,
+        163.99031,
+        -2445.55
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.946713731894509,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.70452218379032,
+          "height_above_anchor": 0.07629794973237836
+        }
+      ]
+    },
+    {
+      "tick": 335,
+      "time": 2.7916667,
+      "wheel": 0,
+      "anchor": [
+        397.5409833842638,
+        163.6918581186108,
+        -2444.455316954132
+      ],
+      "body": [
+        396.81735,
+        163.95265,
+        -2445.5105
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.2501187192558025,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 335,
+      "time": 2.7916667,
+      "wheel": 1,
+      "anchor": [
+        398.0152573064731,
+        163.61811168245228,
+        -2445.7203020709726
+      ],
+      "body": [
+        396.81735,
+        163.95265,
+        -2445.5105
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 4.051889876119714,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 335,
+      "time": 2.7916667,
+      "wheel": 2,
+      "anchor": [
+        395.17755936333907,
+        164.67765282387944,
+        -2445.401624741636
+      ],
+      "body": [
+        396.81735,
+        163.95265,
+        -2445.5105
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.235059824836188,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.67672339477016,
+          "height_above_anchor": -0.00092942910927718
+        }
+      ]
+    },
+    {
+      "tick": 335,
+      "time": 2.7916667,
+      "wheel": 3,
+      "anchor": [
+        395.65008905950293,
+        164.60415900674298,
+        -2446.661768756802
+      ],
+      "body": [
+        396.81735,
+        163.95265,
+        -2445.5105
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.033830729509632,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 336,
+      "time": 2.8000002,
+      "wheel": 0,
+      "anchor": [
+        397.6349542245803,
+        163.64481402737323,
+        -2444.41653622753
+      ],
+      "body": [
+        396.9223,
+        163.91393,
+        -2445.471
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.329922884971117,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 336,
+      "time": 2.8000002,
+      "wheel": 1,
+      "anchor": [
+        398.10678896051434,
+        163.56529804140894,
+        -2445.68208389326
+      ],
+      "body": [
+        396.9223,
+        163.91393,
+        -2445.471
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 4.129501277271119,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 336,
+      "time": 2.8000002,
+      "wheel": 2,
+      "anchor": [
+        395.28218560224025,
+        164.65830962021948,
+        -2445.360130157662
+      ],
+      "body": [
+        396.9223,
+        163.91393,
+        -2445.471
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.324372876991687,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.67325973449337,
+          "height_above_anchor": 0.014950114273887039
+        }
+      ]
+    },
+    {
+      "tick": 336,
+      "time": 2.8000002,
+      "wheel": 3,
+      "anchor": [
+        395.75228509237917,
+        164.57906749935066,
+        -2446.620834650132
+      ],
+      "body": [
+        396.9223,
+        163.91393,
+        -2445.471
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.1209590899821142,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 337,
+      "time": 2.8083334,
+      "wheel": 0,
+      "anchor": [
+        397.72870641980535,
+        163.59685011505007,
+        -2444.3776407540186
+      ],
+      "body": [
+        397.02713,
+        163.87416,
+        -2445.4314
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.409485377115266,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 337,
+      "time": 2.8083334,
+      "wheel": 1,
+      "anchor": [
+        398.19803361856106,
+        163.5115936707042,
+        -2445.643746930285
+      ],
+      "body": [
+        397.02713,
+        163.87416,
+        -2445.4314
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 4.206804150191775,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 337,
+      "time": 2.8083334,
+      "wheel": 2,
+      "anchor": [
+        395.38692311259956,
+        164.63791908901933,
+        -2445.3185385345964
+      ],
+      "body": [
+        397.02713,
+        163.87416,
+        -2445.4314
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.4137664626014819,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.6697909267849,
+          "height_above_anchor": 0.03187183776557845
+        }
+      ]
+    },
+    {
+      "tick": 337,
+      "time": 2.8083334,
+      "wheel": 3,
+      "anchor": [
+        395.8545242974662,
+        164.5529576487451,
+        -2446.5797994808972
+      ],
+      "body": [
+        397.02713,
+        163.87416,
+        -2445.4314
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.208101375398857,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 338,
+      "time": 2.8166668,
+      "wheel": 0,
+      "anchor": [
+        397.8221720559861,
+        163.54796738843822,
+        -2444.3389307402863
+      ],
+      "body": [
+        397.13177,
+        163.83334,
+        -2445.392
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.4888228665673533,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 338,
+      "time": 2.8166668,
+      "wheel": 1,
+      "anchor": [
+        398.28892319218687,
+        163.45700041249106,
+        -2445.6055916827763
+      ],
+      "body": [
+        397.13177,
+        163.83334,
+        -2445.392
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 4.283815078239817,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 338,
+      "time": 2.8166668,
+      "wheel": 2,
+      "anchor": [
+        395.4917017597487,
+        164.6164786572519,
+        -2445.27714941214
+      ],
+      "body": [
+        397.13177,
+        163.83334,
+        -2445.392
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.5032549340918655,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.66632681098528,
+          "height_above_anchor": 0.04984815373339302
+        }
+      ]
+    },
+    {
+      "tick": 338,
+      "time": 2.8166668,
+      "wheel": 3,
+      "anchor": [
+        395.9567363663483,
+        164.52582771416792,
+        -2446.538963081736
+      ],
+      "body": [
+        397.13177,
+        163.83334,
+        -2445.392
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.295271851062922,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 339,
+      "time": 2.825,
+      "wheel": 0,
+      "anchor": [
+        397.9154324775866,
+        163.49819702728203,
+        -2444.300105964662
+      ],
+      "body": [
+        397.2363,
+        163.7915,
+        -2445.3525
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.5679315981158797,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 339,
+      "time": 2.825,
+      "wheel": 1,
+      "anchor": [
+        398.3795396662855,
+        163.40155029475383,
+        -2445.5673176844043
+      ],
+      "body": [
+        397.2363,
+        163.7915,
+        -2445.3525
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 4.360530855449214,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 339,
+      "time": 2.825,
+      "wheel": 2,
+      "anchor": [
+        395.5966015736763,
+        164.59401548191963,
+        -2445.235663447744
+      ],
+      "body": [
+        397.2363,
+        163.7915,
+        -2445.3525
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.592833511898473,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.66285733419727,
+          "height_above_anchor": 0.06884185227764306
+        }
+      ]
+    },
+    {
+      "tick": 339,
+      "time": 2.825,
+      "wheel": 3,
+      "anchor": [
+        396.0590019670439,
+        164.49770569773656,
+        -2446.498025866349
+      ],
+      "body": [
+        397.2363,
+        163.7915,
+        -2445.3525
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.3824662845952136,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 340,
+      "time": 2.8333335,
+      "wheel": 0,
+      "anchor": [
+        398.00840911589466,
+        163.447510225764,
+        -2444.261266204956
+      ],
+      "body": [
+        397.34064,
+        163.74861,
+        -2445.313
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.6467632454809022,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 340,
+      "time": 2.8333335,
+      "wheel": 1,
+      "anchor": [
+        398.4698049586585,
+        163.34521521546674,
+        -2445.5290245389947
+      ],
+      "body": [
+        397.34064,
+        163.74861,
+        -2445.313
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 4.436903576028442,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 340,
+      "time": 2.8333335,
+      "wheel": 2,
+      "anchor": [
+        395.70154254403275,
+        164.57049685330423,
+        -2445.1941810902276
+      ],
+      "body": [
+        397.34064,
+        163.74861,
+        -2445.313
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.6824526662159887,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.65938704629028,
+          "height_above_anchor": 0.0888901929860424
+        }
+      ]
+    },
+    {
+      "tick": 340,
+      "time": 2.8333335,
+      "wheel": 3,
+      "anchor": [
+        396.16124157390635,
+        164.46855959094628,
+        -2446.4570881102172
+      ],
+      "body": [
+        397.34064,
+        163.74861,
+        -2445.313
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.469635565112427,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 341,
+      "time": 2.8416667,
+      "wheel": 0,
+      "anchor": [
+        398.101133854027,
+        163.39591797720308,
+        -2444.2226115783133
+      ],
+      "body": [
+        397.44482,
+        163.70468,
+        -2445.2737
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.725403141731166,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 341,
+      "time": 2.8416667,
+      "wheel": 1,
+      "anchor": [
+        398.5597510455902,
+        163.2880070369456,
+        -2445.4909124703895
+      ],
+      "body": [
+        397.44482,
+        163.70468,
+        -2445.2737
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 4.513018691814867,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 341,
+      "time": 2.8416667,
+      "wheel": 2,
+      "anchor": [
+        395.80655453317405,
+        164.54593009103706,
+        -2445.15290221861
+      ],
+      "body": [
+        397.44482,
+        163.70468,
+        -2445.2737
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.7721957211556123,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.65592081617902,
+          "height_above_anchor": 0.10999072514195518
+        }
+      ]
+    },
+    {
+      "tick": 341,
+      "time": 2.8416667,
+      "wheel": 3,
+      "anchor": [
+        396.26348514216124,
+        164.43839757921208,
+        -2446.4163497986556
+      ],
+      "body": [
+        397.44482,
+        163.70468,
+        -2445.2737
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.5568631350989492,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 342,
+      "time": 2.8500001,
+      "wheel": 0,
+      "anchor": [
+        398.19359815814516,
+        163.34342141780246,
+        -2444.1836418447533
+      ],
+      "body": [
+        397.54883,
+        163.65971,
+        -2445.2341
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.8037064359069728,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 342,
+      "time": 2.8500001,
+      "wheel": 1,
+      "anchor": [
+        398.64936998620084,
+        163.22992764246635,
+        -2445.4524810827425
+      ],
+      "body": [
+        397.54883,
+        163.65971,
+        -2445.2341
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 4.58873187968259,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 342,
+      "time": 2.8500001,
+      "wheel": 2,
+      "anchor": [
+        395.91162740677044,
+        164.52031244082798,
+        -2445.1113273728624
+      ],
+      "body": [
+        397.54883,
+        163.65971,
+        -2445.2341
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.8619164991770567,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.6524450501054,
+          "height_above_anchor": 0.13213260927742
+        }
+      ]
+    },
+    {
+      "tick": 342,
+      "time": 2.8500001,
+      "wheel": 3,
+      "anchor": [
+        396.3657231282259,
+        164.40721765257314,
+        -2446.3753113163434
+      ],
+      "body": [
+        397.54883,
+        163.65971,
+        -2445.2341
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.644003342877313,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 343,
+      "time": 2.8583336,
+      "wheel": 0,
+      "anchor": [
+        398.28578343653703,
+        163.29004164667353,
+        -2444.1447569548486
+      ],
+      "body": [
+        397.65265,
+        163.61372,
+        -2445.1946
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.881764490706269,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 343,
+      "time": 2.8583336,
+      "wheel": 1,
+      "anchor": [
+        398.7386436351519,
+        163.17099896047017,
+        -2445.414130031147
+      ],
+      "body": [
+        397.65265,
+        163.61372,
+        -2445.1946
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 4.664134851017356,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 343,
+      "time": 2.8583336,
+      "wheel": 2,
+      "anchor": [
+        396.01674124166635,
+        164.4936610956338,
+        -2445.069856966005
+      ],
+      "body": [
+        397.65265,
+        163.61372,
+        -2445.1946
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 1.9517052084872908,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.64897126684957,
+          "height_above_anchor": 0.15531017121577406
+        }
+      ]
+    },
+    {
+      "tick": 343,
+      "time": 2.8583336,
+      "wheel": 3,
+      "anchor": [
+        396.46793605365735,
+        164.37503783025994,
+        -2446.334372781935
+      ],
+      "body": [
+        397.65265,
+        163.61372,
+        -2445.1946
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.7311467440485004,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 344,
+      "time": 2.8666668,
+      "wheel": 0,
+      "anchor": [
+        398.3777615546845,
+        163.23576961518586,
+        -2444.1060567913564
+      ],
+      "body": [
+        397.75635,
+        163.5667,
+        -2445.1553
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.9596737218220457,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 344,
+      "time": 2.8666668,
+      "wheel": 1,
+      "anchor": [
+        398.82764422592476,
+        163.11121268703613,
+        -2445.375959393551
+      ],
+      "body": [
+        397.75635,
+        163.5667,
+        -2445.1553
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 4.739324428833445,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 344,
+      "time": 2.8666668,
+      "wheel": 2,
+      "anchor": [
+        396.12196557456497,
+        164.4659634745997,
+        -2445.0285911290116
+      ],
+      "body": [
+        397.75635,
+        163.5667,
+        -2445.1553
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.0416560923629916,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.64550069759295,
+          "height_above_anchor": 0.17953722299324681
+        }
+      ]
+    },
+    {
+      "tick": 344,
+      "time": 2.8666668,
+      "wheel": 3,
+      "anchor": [
+        396.5701938218218,
+        164.34184627338325,
+        -2446.293634520845
+      ],
+      "body": [
+        397.75635,
+        163.5667,
+        -2445.1553
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.818387987720011,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 345,
+      "time": 2.8750002,
+      "wheel": 0,
+      "anchor": [
+        398.46943431774326,
+        163.1806063685953,
+        -2444.06754137893
+      ],
+      "body": [
+        397.85983,
+        163.51865,
+        -2445.1162
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 4.037339675412515,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 345,
+      "time": 2.8750002,
+      "wheel": 1,
+      "anchor": [
+        398.91627379397653,
+        163.05057066724996,
+        -2445.337969148075
+      ],
+      "body": [
+        397.85983,
+        163.51865,
+        -2445.1162
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 4.814206368122259,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 345,
+      "time": 2.8750002,
+      "wheel": 2,
+      "anchor": [
+        396.2272002526284,
+        164.43721679376833,
+        -2444.9875299055607
+      ],
+      "body": [
+        397.85983,
+        163.51865,
+        -2445.1162
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.131672818626601,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.64203556020632,
+          "height_above_anchor": 0.20481876643799524
+        }
+      ]
+    },
+    {
+      "tick": 345,
+      "time": 2.8750002,
+      "wheel": 3,
+      "anchor": [
+        396.6723965093613,
+        164.30764099486953,
+        -2446.253096530396
+      ],
+      "body": [
+        397.85983,
+        163.51865,
+        -2445.1162
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.905630949805497,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 346,
+      "time": 2.8833334,
+      "wheel": 0,
+      "anchor": [
+        398.5608431681219,
+        163.1245529301602,
+        -2444.0289105348493
+      ],
+      "body": [
+        397.96313,
+        163.46957,
+        -2445.077
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 4.114720222292808,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 346,
+      "time": 2.8833334,
+      "wheel": 1,
+      "anchor": [
+        399.00457442139714,
+        162.98907469261437,
+        -2445.2998589102854
+      ],
+      "body": [
+        397.96313,
+        163.46957,
+        -2445.077
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 4.888739099954895,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 346,
+      "time": 2.8833334,
+      "wheel": 2,
+      "anchor": [
+        396.3324850663945,
+        164.407418315724,
+        -2444.94637386384
+      ],
+      "body": [
+        397.96313,
+        163.46957,
+        -2445.077
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.221711874153759,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.63856668993452,
+          "height_above_anchor": 0.2311483742105338
+        }
+      ]
+    },
+    {
+      "tick": 346,
+      "time": 2.8833334,
+      "wheel": 3,
+      "anchor": [
+        396.7745845441065,
+        164.27242002272,
+        -2446.212459177811
+      ],
+      "body": [
+        397.96313,
+        163.46957,
+        -2445.077
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.992832675343306,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 347,
+      "time": 2.891667,
+      "wheel": 0,
+      "anchor": [
+        398.65198989042136,
+        163.0676302845728,
+        -2443.990064254715
+      ],
+      "body": [
+        398.06625,
+        163.41948,
+        -2445.0376
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 4.1917897627740235,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 347,
+      "time": 2.891667,
+      "wheel": 1,
+      "anchor": [
+        399.09254815658437,
+        162.92674650016198,
+        -2445.2615286456503
+      ],
+      "body": [
+        398.06625,
+        163.41948,
+        -2445.0376
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 4.962897270176545,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 347,
+      "time": 2.891667,
+      "wheel": 2,
+      "anchor": [
+        396.4378197748461,
+        164.37658534548063,
+        -2444.905023066225
+      ],
+      "body": [
+        398.06625,
+        163.41948,
+        -2445.0376
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.3117457289097807,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.635091327238,
+          "height_above_anchor": 0.2585059817573665
+        }
+      ]
+    },
+    {
+      "tick": 347,
+      "time": 2.891667,
+      "wheel": 3,
+      "anchor": [
+        396.8767579478895,
+        164.23620141151977,
+        -2446.1716224954457
+      ],
+      "body": [
+        398.06625,
+        163.41948,
+        -2445.0376
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.079965878952233,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 348,
+      "time": 2.9,
+      "wheel": 0,
+      "anchor": [
+        398.74288622628836,
+        163.00983936990903,
+        -2443.951302407586
+      ],
+      "body": [
+        398.1692,
+        163.36838,
+        -2444.9983
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 4.268641501873995,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 348,
+      "time": 2.9,
+      "wheel": 1,
+      "anchor": [
+        399.180207314547,
+        162.8635878234145,
+        -2445.2232782231113
+      ],
+      "body": [
+        398.1692,
+        163.36838,
+        -2444.9983
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 5.036774635330591,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 348,
+      "time": 2.9,
+      "wheel": 2,
+      "anchor": [
+        396.5432139169168,
+        164.34471513181907,
+        -2444.8637778947023
+      ],
+      "body": [
+        398.1692,
+        163.36838,
+        -2444.9983
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.401865609073917,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.6316175713603,
+          "height_above_anchor": 0.2869024395412225
+        }
+      ]
+    },
+    {
+      "tick": 348,
+      "time": 2.9,
+      "wheel": 3,
+      "anchor": [
+        396.97892683088446,
+        164.19898320256223,
+        -2446.130886865156
+      ],
+      "body": [
+        398.1692,
+        163.36838,
+        -2444.9983
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.167122336292898,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 349,
+      "time": 2.9083335,
+      "wheel": 0,
+      "anchor": [
+        398.8334536566012,
+        162.95115116728024,
+        -2443.9125249662857
+      ],
+      "body": [
+        398.2719,
+        163.31624,
+        -2444.959
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 4.345172583843935,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 349,
+      "time": 2.9083335,
+      "wheel": 1,
+      "anchor": [
+        399.2674738015945,
+        162.79957040852824,
+        -2445.1850073333653
+      ],
+      "body": [
+        398.2719,
+        163.31624,
+        -2444.959
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 5.110268671857272,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 349,
+      "time": 2.9083335,
+      "wheel": 2,
+      "anchor": [
+        396.6485874085916,
+        164.31177494459524,
+        -2444.822538673845
+      ],
+      "body": [
+        398.2719,
+        163.31624,
+        -2444.959
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.491967249597121,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.6281444371647,
+          "height_above_anchor": 0.31636949256946423
+        }
+      ]
+    },
+    {
+      "tick": 349,
+      "time": 2.9083335,
+      "wheel": 3,
+      "anchor": [
+        397.08101153293256,
+        164.1607334279316,
+        -2446.0901523304547
+      ],
+      "body": [
+        398.2719,
+        163.31624,
+        -2444.959
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.2541981132808893,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 350,
+      "time": 2.9166667,
+      "wheel": 0,
+      "anchor": [
+        398.9237938892026,
+        162.89162658662568,
+        -2443.874031754875
+      ],
+      "body": [
+        398.37445,
+        163.26312,
+        -2444.92
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 4.421562746266285,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 350,
+      "time": 2.9166667,
+      "wheel": 1,
+      "anchor": [
+        399.3544499210911,
+        162.73475587395052,
+        -2445.1470158037173
+      ],
+      "body": [
+        398.37445,
+        163.26312,
+        -2444.92
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 5.18355969109916,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 350,
+      "time": 2.9166667,
+      "wheel": 2,
+      "anchor": [
+        396.7540397201641,
+        164.2778221317094,
+        -2444.781605801418
+      ],
+      "body": [
+        398.37445,
+        163.26312,
+        -2444.92
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.582228392313182,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.6246780338988,
+          "height_above_anchor": 0.34685590218938955
+        }
+      ]
+    },
+    {
+      "tick": 350,
+      "time": 2.9166667,
+      "wheel": 3,
+      "anchor": [
+        397.1831121176437,
+        164.12151014143058,
+        -2446.0497192923235
+      ],
+      "body": [
+        398.37445,
+        163.26312,
+        -2444.92
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.341371523381763,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 351,
+      "time": 2.9250002,
+      "wheel": 0,
+      "anchor": [
+        399.01385892805735,
+        162.8312264916582,
+        -2443.835122836091
+      ],
+      "body": [
+        398.4768,
+        163.20898,
+        -2444.8806
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 4.497574628945116,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 351,
+      "time": 2.9250002,
+      "wheel": 1,
+      "anchor": [
+        399.4410878247526,
+        162.66910581219457,
+        -2445.1086037982727
+      ],
+      "body": [
+        398.4768,
+        163.20898,
+        -2444.8806
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 5.25641050268174,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 351,
+      "time": 2.9250002,
+      "wheel": 2,
+      "anchor": [
+        396.85952041320206,
+        164.2428140671984,
+        -2444.740279116107
+      ],
+      "body": [
+        398.4768,
+        163.20898,
+        -2444.8806
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.672409266311367,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.62120010724598,
+          "height_above_anchor": 0.37838604004758736
+        }
+      ]
+    },
+    {
+      "tick": 351,
+      "time": 2.9250002,
+      "wheel": 3,
+      "anchor": [
+        397.2851782938419,
+        164.08127144321176,
+        -2446.0088876904356
+      ],
+      "body": [
+        398.4768,
+        163.20898,
+        -2444.8806
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.428402964926076,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 352,
+      "time": 2.9333334,
+      "wheel": 0,
+      "anchor": [
+        399.103680436635,
+        162.7699817406367,
+        -2443.796298081986
+      ],
+      "body": [
+        398.57898,
+        163.15385,
+        -2444.8413
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 4.573375232370077,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 352,
+      "time": 2.9333334,
+      "wheel": 1,
+      "anchor": [
+        399.52741985681365,
+        162.60265186544993,
+        -2445.0702711112485
+      ],
+      "body": [
+        398.57898,
+        163.15385,
+        -2444.8413
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 5.328988740710011,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 352,
+      "time": 2.9333334,
+      "wheel": 2,
+      "anchor": [
+        396.96505895483307,
+        164.20677801144333,
+        -2444.6990591060458
+      ],
+      "body": [
+        398.57898,
+        163.15385,
+        -2444.8413
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.762674927548693,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.61772385151903,
+          "height_above_anchor": 0.4109458400756978
+        }
+      ]
+    },
+    {
+      "tick": 352,
+      "time": 2.9333334,
+      "wheel": 3,
+      "anchor": [
+        397.3872402068891,
+        164.040045374695,
+        -2445.9681579353705
+      ],
+      "body": [
+        398.57898,
+        163.15385,
+        -2444.8413
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.5154581251281636,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 353,
+      "time": 2.9416668,
+      "wheel": 0,
+      "anchor": [
+        399.1932098768624,
+        162.70788334372955,
+        -2443.757657341263
+      ],
+      "body": [
+        398.68094,
+        163.09772,
+        -2444.8022
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 4.648945138224857,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 353,
+      "time": 2.9416668,
+      "wheel": 1,
+      "anchor": [
+        399.61339812817675,
+        162.53538576703335,
+        -2445.0321172216472
+      ],
+      "body": [
+        398.68094,
+        163.09772,
+        -2444.8022
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 5.401275510178627,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 353,
+      "time": 2.9416668,
+      "wheel": 2,
+      "anchor": [
+        397.0706051223885,
+        164.1697011044305,
+        -2444.6580463376677
+      ],
+      "body": [
+        398.68094,
+        163.09772,
+        -2444.8022
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.853004533226576,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.61425316055664,
+          "height_above_anchor": 0.444552056126156
+        }
+      ]
+    },
+    {
+      "tick": 353,
+      "time": 2.9416668,
+      "wheel": 3,
+      "anchor": [
+        397.4892482806693,
+        163.9978197963616,
+        -2445.927630225251
+      ],
+      "body": [
+        398.68094,
+        163.09772,
+        -2444.8022
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.602516682549542,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 354,
+      "time": 2.95,
+      "wheel": 0,
+      "anchor": [
+        399.28241917856906,
+        162.644932022992,
+        -2443.7193006309226
+      ],
+      "body": [
+        398.78265,
+        163.04059,
+        -2444.7634
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 4.72428466368914,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 354,
+      "time": 2.95,
+      "wheel": 1,
+      "anchor": [
+        399.6989948555285,
+        162.46730892795648,
+        -2444.994242300965
+      ],
+      "body": [
+        398.78265,
+        163.04059,
+        -2444.7634
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 5.473271446416199,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 354,
+      "time": 2.95,
+      "wheel": 2,
+      "anchor": [
+        397.1761282824351,
+        164.13158088668504,
+        -2444.6173407674396
+      ],
+      "body": [
+        398.78265,
+        163.04059,
+        -2444.7634
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 2.943395918205769,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": [
+        {
+          "sector": 143,
+          "triangle": 259,
+          "height": 164.61079147775754,
+          "height_above_anchor": 0.4792105910725013
+        }
+      ]
+    },
+    {
+      "tick": 354,
+      "time": 2.95,
+      "wheel": 3,
+      "anchor": [
+        397.5911721675849,
+        163.95459293515205,
+        -2445.8874046704514
+      ],
+      "body": [
+        398.78265,
+        163.04059,
+        -2444.7634
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.689576789056584,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 355,
+      "time": 2.9583335,
+      "wheel": 0,
+      "anchor": [
+        399.37136024199697,
+        162.58113857789132,
+        -2443.680927917003
+      ],
+      "body": [
+        398.88416,
+        162.98247,
+        -2444.7246
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 4.799361780341703,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 355,
+      "time": 2.9583335,
+      "wheel": 1,
+      "anchor": [
+        399.7842624365264,
+        162.39843291386538,
+        -2444.9563463282952
+      ],
+      "body": [
+        398.88416,
+        162.98247,
+        -2444.7246
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 5.544945003066916,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 355,
+      "time": 2.9583335,
+      "wheel": 2,
+      "anchor": [
+        397.28167780262874,
+        164.09242462124715,
+        -2444.5766426028727
+      ],
+      "body": [
+        398.88416,
+        162.98247,
+        -2444.7246
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.0338146837498425,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 355,
+      "time": 2.9583335,
+      "wheel": 3,
+      "anchor": [
+        397.69306173088336,
+        163.9103728174592,
+        -2445.847181491483
+      ],
+      "body": [
+        398.88416,
+        162.98247,
+        -2444.7246
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.7766045262088164,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 356,
+      "time": 2.966667,
+      "wheel": 0,
+      "anchor": [
+        399.46003435397085,
+        162.51651393881525,
+        -2443.642538959498
+      ],
+      "body": [
+        398.98547,
+        162.92337,
+        -2444.6858
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 4.874177660512215,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 356,
+      "time": 2.966667,
+      "wheel": 1,
+      "anchor": [
+        399.86920304527916,
+        162.3287693358422,
+        -2444.9184286452673
+      ],
+      "body": [
+        398.98547,
+        162.92337,
+        -2444.6858
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 5.6162980917246115,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 356,
+      "time": 2.966667,
+      "wheel": 2,
+      "anchor": [
+        397.3872533281529,
+        164.05223953554957,
+        -2444.5359526793095
+      ],
+      "body": [
+        398.98547,
+        162.92337,
+        -2444.6858
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.1242607167117935,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 356,
+      "time": 2.966667,
+      "wheel": 3,
+      "anchor": [
+        397.7949174997008,
+        163.8651673489141,
+        -2445.8069611068877
+      ],
+      "body": [
+        398.98547,
+        162.92337,
+        -2444.6858
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.863600517345511,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 357,
+      "time": 2.9750001,
+      "wheel": 0,
+      "anchor": [
+        399.5484139208903,
+        162.45104873046063,
+        -2443.604133942472
+      ],
+      "body": [
+        399.08655,
+        162.86328,
+        -2444.647
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 4.948705810239836,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 357,
+      "time": 2.9750001,
+      "wheel": 1,
+      "anchor": [
+        399.9537890762903,
+        162.25830955248315,
+        -2444.880489808962
+      ],
+      "body": [
+        399.08655,
+        162.86328,
+        -2444.647
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 5.687304308874768,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 357,
+      "time": 2.9750001,
+      "wheel": 2,
+      "anchor": [
+        397.49282402786656,
+        164.01101311166823,
+        -2444.4952704737384
+      ],
+      "body": [
+        399.08655,
+        162.86328,
+        -2444.647
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.2147042155715035,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 357,
+      "time": 2.9750001,
+      "wheel": 3,
+      "anchor": [
+        397.89670863113366,
+        163.81896474277852,
+        -2445.76674336527
+      ],
+      "body": [
+        399.08655,
+        162.86328,
+        -2444.647
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.9505350511390644,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 358,
+      "time": 2.9833336,
+      "wheel": 0,
+      "anchor": [
+        399.63654038335676,
+        162.3847737822902,
+        -2443.5659127299723
+      ],
+      "body": [
+        399.18744,
+        162.80223,
+        -2444.6084
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 5.023040687480254,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 358,
+      "time": 2.9833336,
+      "wheel": 1,
+      "anchor": [
+        400.0380627856392,
+        162.18708514321926,
+        -2444.8427293405034
+      ],
+      "body": [
+        399.18744,
+        162.80223,
+        -2444.6084
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 5.75805880326901,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 358,
+      "time": 2.9833336,
+      "wheel": 2,
+      "anchor": [
+        397.59842944772004,
+        163.9687725547047,
+        -2444.4547966683594
+      ],
+      "body": [
+        399.18744,
+        162.80223,
+        -2444.6084
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.305238039165698,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 358,
+      "time": 2.9833336,
+      "wheel": 3,
+      "anchor": [
+        397.99847548355854,
+        163.77179295136023,
+        -2445.7267286071924
+      ],
+      "body": [
+        399.18744,
+        162.80223,
+        -2444.6084
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 4.037501674637757,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 359,
+      "time": 2.9916668,
+      "wheel": 0,
+      "anchor": [
+        399.7243356985099,
+        162.3176697944308,
+        -2443.527475320667
+      ],
+      "body": [
+        399.28806,
+        162.7402,
+        -2444.5696
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 5.096997956030876,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 359,
+      "time": 2.9916668,
+      "wheel": 1,
+      "anchor": [
+        400.1219464809256,
+        162.11507747235115,
+        -2444.804747298909
+      ],
+      "body": [
+        399.28806,
+        162.7402,
+        -2444.5696
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 5.828377592321677,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 359,
+      "time": 2.9916668,
+      "wheel": 2,
+      "anchor": [
+        397.70398888163567,
+        163.92549531243293,
+        -2444.4141312720835
+      ],
+      "body": [
+        399.28806,
+        162.7402,
+        -2444.5696
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 3.39567529215239,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    },
+    {
+      "tick": 359,
+      "time": 2.9916668,
+      "wheel": 3,
+      "anchor": [
+        398.10013770009687,
+        163.7236300841618,
+        -2445.6865169016833
+      ],
+      "body": [
+        399.28806,
+        162.7402,
+        -2444.5696
+      ],
+      "candidates": [],
+      "nearest_triangle": 25,
+      "nearest_xz_distance": 4.124313844840081,
+      "lowest_height_above_anchor": null,
+      "neighbor_candidates": []
+    }
+  ]
+}

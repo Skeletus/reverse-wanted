@@ -1,0 +1,47 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00402060
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00402060, 0040208c]]
+Type provenance: Original jump-table blocks plus ECX this/RET purge/x87 float helper signatures refined in M5AudioShiftTyped.java; indirect virtual calls remain unresolved and assembly is authoritative.
+
+
+float __cdecl M5_0x402060(float arg0,float arg1,float arg2)
+
+{
+  if (arg1 < arg0) {
+    arg1 = arg0;
+  }
+  if (arg2 < arg1) {
+    arg1 = arg2;
+  }
+  return arg1;
+}
+
+
+ASSEMBLY AND REFERENCES
+00402060 FLD float ptr [ESP + 0x4]
+00402064 FCOMP float ptr [ESP + 0x8]
+00402068 FNSTSW AX
+0040206a TEST AH,0x41
+0040206d JNZ 0x00402075
+  CONDITIONAL_JUMP -> 00402075
+0040206f FLD float ptr [ESP + 0x4]
+00402073 JMP 0x00402079
+  UNCONDITIONAL_JUMP -> 00402079
+00402075 FLD float ptr [ESP + 0x8]
+00402079 FLD float ptr [ESP + 0xc]
+0040207d FCOMP
+0040207f FNSTSW AX
+00402081 TEST AH,0x5
+00402084 JP 0x0040208c
+  CONDITIONAL_JUMP -> 0040208c
+00402086 FSTP ST0
+00402088 FLD float ptr [ESP + 0xc]
+0040208c RET
+
+ENTRY XREFS (bounded to decoded seeds)
+004c5016 UNCONDITIONAL_CALL
+004c50db UNCONDITIONAL_CALL
+004c52f0 UNCONDITIONAL_CALL
+004c5481 UNCONDITIONAL_CALL

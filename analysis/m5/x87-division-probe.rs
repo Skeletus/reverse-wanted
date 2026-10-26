@@ -1,0 +1,1 @@
+fn main(){let a=100.0_f32;let b=20.0_f32;let mut result=0.0_f32;unsafe{std::arch::asm!("fld dword ptr [{a}]","fld dword ptr [{b}]",".byte 0xde,0xf1","fstp dword ptr [{result}]",a=in(reg)&a,b=in(reg)&b,result=in(reg)&mut result,options(nostack));}println!("DE F1 with ST1=100 ST0=20 => {result}");}

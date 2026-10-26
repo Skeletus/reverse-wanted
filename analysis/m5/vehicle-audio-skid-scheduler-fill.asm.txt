@@ -1,0 +1,82 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+0082049e <.text+0x41f49e>:
+  82049e:	55                   	push   ebp
+  82049f:	8b ec                	mov    ebp,esp
+  8204a1:	8b 45 08             	mov    eax,DWORD PTR [ebp+0x8]
+  8204a4:	8b 00                	mov    eax,DWORD PTR [eax]
+  8204a6:	57                   	push   edi
+  8204a7:	8b 7d 0c             	mov    edi,DWORD PTR [ebp+0xc]
+  8204aa:	85 ff                	test   edi,edi
+  8204ac:	89 45 08             	mov    DWORD PTR [ebp+0x8],eax
+  8204af:	0f 8e ea 00 00 00    	jle    0x82059f
+  8204b5:	56                   	push   esi
+  8204b6:	a1 bc 22 9c 00       	mov    eax,ds:0x9c22bc
+  8204bb:	85 c0                	test   eax,eax
+  8204bd:	0f 8f 95 00 00 00    	jg     0x820558
+  8204c3:	ff 05 c0 22 9c 00    	inc    DWORD PTR ds:0x9c22c0
+  8204c9:	e8 77 b6 ff ff       	call   0x81bb45
+  8204ce:	d9 05 0c 20 9c 00    	fld    DWORD PTR ds:0x9c200c
+  8204d4:	d8 05 50 bf 90 00    	fadd   DWORD PTR ds:0x90bf50
+  8204da:	d9 1d 50 bf 90 00    	fstp   DWORD PTR ds:0x90bf50
+  8204e0:	d9 05 50 bf 90 00    	fld    DWORD PTR ds:0x90bf50
+  8204e6:	db 5d 0c             	fistp  DWORD PTR [ebp+0xc]
+  8204e9:	d9 05 58 4d 89 00    	fld    DWORD PTR ds:0x894d58
+  8204ef:	8b 45 0c             	mov    eax,DWORD PTR [ebp+0xc]
+  8204f2:	d9 05 50 bf 90 00    	fld    DWORD PTR ds:0x90bf50
+  8204f8:	a3 58 1b 9c 00       	mov    ds:0x9c1b58,eax
+  8204fd:	d8 d9                	fcomp  st(1)
+  8204ff:	df e0                	fnstsw ax
+  820501:	f6 c4 41             	test   ah,0x41
+  820504:	75 0e                	jne    0x820514
+  820506:	d9 05 50 bf 90 00    	fld    DWORD PTR ds:0x90bf50
+  82050c:	d8 e1                	fsub   st,st(1)
+  82050e:	d9 1d 50 bf 90 00    	fstp   DWORD PTR ds:0x90bf50
+  820514:	dd d8                	fstp   st(0)
+  820516:	e8 fd b5 ff ff       	call   0x81bb18
+  82051b:	0f b7 05 46 20 9c 00 	movzx  eax,WORD PTR ds:0x9c2046
+  820522:	8b 0d c0 22 9c 00    	mov    ecx,DWORD PTR ds:0x9c22c0
+  820528:	0f af c1             	imul   eax,ecx
+  82052b:	99                   	cdq
+  82052c:	6a 64                	push   0x64
+  82052e:	5e                   	pop    esi
+  82052f:	f7 fe                	idiv   esi
+  820531:	2b 05 c4 22 9c 00    	sub    eax,DWORD PTR ds:0x9c22c4
+  820537:	25 f0 ff ff 0f       	and    eax,0xffffff0
+  82053c:	01 05 c4 22 9c 00    	add    DWORD PTR ds:0x9c22c4,eax
+  820542:	81 f9 30 75 00 00    	cmp    ecx,0x7530
+  820548:	7e 0e                	jle    0x820558
+  82054a:	83 25 c0 22 9c 00 00 	and    DWORD PTR ds:0x9c22c0,0x0
+  820551:	83 25 c4 22 9c 00 00 	and    DWORD PTR ds:0x9c22c4,0x0
+  820558:	3b c7                	cmp    eax,edi
+  82055a:	8b f0                	mov    esi,eax
+  82055c:	7c 02                	jl     0x820560
+  82055e:	8b f7                	mov    esi,edi
+  820560:	2b c6                	sub    eax,esi
+  820562:	a3 bc 22 9c 00       	mov    ds:0x9c22bc,eax
+  820567:	8d 45 08             	lea    eax,[ebp+0x8]
+  82056a:	56                   	push   esi
+  82056b:	50                   	push   eax
+  82056c:	2b fe                	sub    edi,esi
+  82056e:	e8 49 2e 00 00       	call   0x8233bc
+  820573:	59                   	pop    ecx
+  820574:	59                   	pop    ecx
+  820575:	e8 ae dc ff ff       	call   0x81e228
+  82057a:	0f b6 0d 5f 20 9c 00 	movzx  ecx,BYTE PTR ds:0x9c205f
+  820581:	0f b6 05 60 20 9c 00 	movzx  eax,BYTE PTR ds:0x9c2060
+  820588:	03 c1                	add    eax,ecx
+  82058a:	8b 4d 08             	mov    ecx,DWORD PTR [ebp+0x8]
+  82058d:	0f af c6             	imul   eax,esi
+  820590:	85 ff                	test   edi,edi
+  820592:	8d 04 41             	lea    eax,[ecx+eax*2]
+  820595:	89 45 08             	mov    DWORD PTR [ebp+0x8],eax
+  820598:	0f 8f 18 ff ff ff    	jg     0x8204b6
+  82059e:	5e                   	pop    esi
+  82059f:	5f                   	pop    edi
+  8205a0:	5d                   	pop    ebp
+  8205a1:	c3                   	ret
+  8205a2:	ff 74 24           	push   DWORD PTR [esp+0x4]

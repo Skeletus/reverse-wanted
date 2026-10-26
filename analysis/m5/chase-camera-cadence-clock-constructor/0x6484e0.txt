@@ -1,0 +1,79 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 006484e0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[006484e0, 0064854d]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void __thiscall M5_0x6484e0(undefined4 param_1,undefined4 param_2)
+
+{
+  int iVar1;
+  undefined4 *unaff_FS_OFFSET;
+  undefined4 uStack_c;
+  undefined *puStack_8;
+  undefined4 uStack_4;
+  
+  uStack_4 = 0xffffffff;
+  puStack_8 = &UNK_00879f74;
+  uStack_c = *unaff_FS_OFFSET;
+  *unaff_FS_OFFSET = &uStack_c;
+  if (_DAT_009203b0 == 0) {
+    iVar1 = func_0x00652ad0(0x2c,param_1);
+    uStack_4 = 0;
+    if (iVar1 != 0) {
+      _DAT_009203b0 = M5_0x6482d0(param_2);
+      *unaff_FS_OFFSET = uStack_c;
+      return;
+    }
+    _DAT_009203b0 = 0;
+  }
+  *unaff_FS_OFFSET = uStack_c;
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+006484e0 PUSH -0x1
+006484e2 PUSH 0x879f74
+006484e7 MOV EAX,FS:[0x0]
+006484ed PUSH EAX
+006484ee MOV dword ptr FS:[0x0],ESP
+006484f5 PUSH ECX
+006484f6 MOV EAX,[0x009203b0]
+  READ -> 009203b0
+006484fb TEST EAX,EAX
+006484fd JNZ 0x0064853f
+  CONDITIONAL_JUMP -> 0064853f
+006484ff PUSH 0x2c
+00648501 CALL 0x00652ad0
+  UNCONDITIONAL_CALL -> 00652ad0
+00648506 ADD ESP,0x4
+00648509 MOV dword ptr [ESP],EAX
+0064850c TEST EAX,EAX
+0064850e MOV dword ptr [ESP + 0xc],0x0
+00648516 JZ 0x00648538
+  CONDITIONAL_JUMP -> 00648538
+00648518 MOV ECX,dword ptr [ESP + 0x14]
+0064851c PUSH ECX
+0064851d MOV ECX,EAX
+0064851f CALL 0x006482d0
+  UNCONDITIONAL_CALL -> 006482d0
+00648524 MOV [0x009203b0],EAX
+  WRITE -> 009203b0
+00648529 MOV ECX,dword ptr [ESP + 0x4]
+0064852d MOV dword ptr FS:[0x0],ECX
+00648534 ADD ESP,0x10
+00648537 RET
+00648538 XOR EAX,EAX
+0064853a MOV [0x009203b0],EAX
+  WRITE -> 009203b0
+0064853f MOV ECX,dword ptr [ESP + 0x4]
+00648543 MOV dword ptr FS:[0x0],ECX
+0064854a ADD ESP,0x10
+0064854d RET
+
+ENTRY XREFS (bounded to decoded seeds)

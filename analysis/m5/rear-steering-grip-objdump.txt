@@ -1,0 +1,284 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+006a9760 <.text+0x2a8760>:
+  6a9760:	83 ec 14             	sub    $0x14,%esp
+  6a9763:	53                   	push   %ebx
+  6a9764:	56                   	push   %esi
+  6a9765:	8b f1                	mov    %ecx,%esi
+  6a9767:	8b 86 04 01 00 00    	mov    0x104(%esi),%eax
+  6a976d:	33 c9                	xor    %ecx,%ecx
+  6a976f:	3b c1                	cmp    %ecx,%eax
+  6a9771:	57                   	push   %edi
+  6a9772:	8b 7c 24 24          	mov    0x24(%esp),%edi
+  6a9776:	bb 01 00 00 00       	mov    $0x1,%ebx
+  6a977b:	74 26                	je     0x6a97a3
+  6a977d:	84 9f c4 00 00 00    	test   %bl,0xc4(%edi)
+  6a9783:	75 09                	jne    0x6a978e
+  6a9785:	66 39 9f c8 00 00 00 	cmp    %bx,0xc8(%edi)
+  6a978c:	75 15                	jne    0x6a97a3
+  6a978e:	5f                   	pop    %edi
+  6a978f:	89 8e 04 01 00 00    	mov    %ecx,0x104(%esi)
+  6a9795:	89 8e 08 01 00 00    	mov    %ecx,0x108(%esi)
+  6a979b:	5e                   	pop    %esi
+  6a979c:	5b                   	pop    %ebx
+  6a979d:	83 c4 14             	add    $0x14,%esp
+  6a97a0:	c2 04 00             	ret    $0x4
+  6a97a3:	83 f8 03             	cmp    $0x3,%eax
+  6a97a6:	d9 05 68 09 89 00    	flds   0x890968
+  6a97ac:	77 19                	ja     0x6a97c7
+  6a97ae:	ff 24 85 28 9b 6a 00 	jmp    *0x6a9b28(,%eax,4)
+  6a97b5:	dd d8                	fstp   %st(0)
+  6a97b7:	d9 05 1c ac 8a 00    	flds   0x8aac1c
+  6a97bd:	eb 08                	jmp    0x6a97c7
+  6a97bf:	dd d8                	fstp   %st(0)
+  6a97c1:	d9 05 94 0e 89 00    	flds   0x890e94
+  6a97c7:	d8 8f c0 00 00 00    	fmuls  0xc0(%edi)
+  6a97cd:	55                   	push   %ebp
+  6a97ce:	bd 02 00 00 00       	mov    $0x2,%ebp
+  6a97d3:	d8 86 08 01 00 00    	fadds  0x108(%esi)
+  6a97d9:	d8 15 68 09 89 00    	fcoms  0x890968
+  6a97df:	d9 96 08 01 00 00    	fsts   0x108(%esi)
+  6a97e5:	df e0                	fnstsw %ax
+  6a97e7:	f6 c4 41             	test   $0x41,%ah
+  6a97ea:	7a 10                	jp     0x6a97fc
+  6a97ec:	dd d8                	fstp   %st(0)
+  6a97ee:	89 8e 04 01 00 00    	mov    %ecx,0x104(%esi)
+  6a97f4:	89 8e 08 01 00 00    	mov    %ecx,0x108(%esi)
+  6a97fa:	eb 1d                	jmp    0x6a9819
+  6a97fc:	d8 1d 6c 09 89 00    	fcomps 0x89096c
+  6a9802:	df e0                	fnstsw %ax
+  6a9804:	f6 c4 01             	test   $0x1,%ah
+  6a9807:	75 10                	jne    0x6a9819
+  6a9809:	89 ae 04 01 00 00    	mov    %ebp,0x104(%esi)
+  6a980f:	c7 86 08 01 00 00 00 	movl   $0x3f800000,0x108(%esi)
+  6a9816:	00 80 3f 
+  6a9819:	39 9e 04 01 00 00    	cmp    %ebx,0x104(%esi)
+  6a981f:	0f 8e fe 00 00 00    	jle    0x6a9923
+  6a9825:	d9 87 94 00 00 00    	flds   0x94(%edi)
+  6a982b:	8b 86 40 01 00 00    	mov    0x140(%esi),%eax
+  6a9831:	d8 8f 9c 00 00 00    	fmuls  0x9c(%edi)
+  6a9837:	89 44 24 28          	mov    %eax,0x28(%esp)
+  6a983b:	d8 1d 68 09 89 00    	fcomps 0x890968
+  6a9841:	df e0                	fnstsw %ax
+  6a9843:	f6 c4 05             	test   $0x5,%ah
+  6a9846:	7a 73                	jp     0x6a98bb
+  6a9848:	d9 87 9c 00 00 00    	flds   0x9c(%edi)
+  6a984e:	d8 15 68 09 89 00    	fcoms  0x890968
+  6a9854:	df e0                	fnstsw %ax
+  6a9856:	f6 c4 05             	test   $0x5,%ah
+  6a9859:	7a 02                	jp     0x6a985d
+  6a985b:	d9 e0                	fchs
+  6a985d:	d8 1d f0 10 89 00    	fcomps 0x8910f0
+  6a9863:	df e0                	fnstsw %ax
+  6a9865:	f6 c4 41             	test   $0x41,%ah
+  6a9868:	7a 51                	jp     0x6a98bb
+  6a986a:	d9 87 bc 00 00 00    	flds   0xbc(%edi)
+  6a9870:	d8 1d 38 b2 8a 00    	fcomps 0x8ab238
+  6a9876:	df e0                	fnstsw %ax
+  6a9878:	f6 c4 41             	test   $0x41,%ah
+  6a987b:	75 3e                	jne    0x6a98bb
+  6a987d:	d9 44 24 28          	flds   0x28(%esp)
+  6a9881:	d8 8f 9c 00 00 00    	fmuls  0x9c(%edi)
+  6a9887:	d8 1d 68 09 89 00    	fcomps 0x890968
+  6a988d:	df e0                	fnstsw %ax
+  6a988f:	f6 c4 41             	test   $0x41,%ah
+  6a9892:	7a 27                	jp     0x6a98bb
+  6a9894:	8b 8f 9c 00 00 00    	mov    0x9c(%edi),%ecx
+  6a989a:	51                   	push   %ecx
+  6a989b:	e8 70 84 d5 ff       	call   0x401d10
+  6a98a0:	d8 1d e0 34 89 00    	fcomps 0x8934e0
+  6a98a6:	83 c4 04             	add    $0x4,%esp
+  6a98a9:	df e0                	fnstsw %ax
+  6a98ab:	f6 c4 41             	test   $0x41,%ah
+  6a98ae:	75 0b                	jne    0x6a98bb
+  6a98b0:	89 ae 04 01 00 00    	mov    %ebp,0x104(%esi)
+  6a98b6:	e9 ad 00 00 00       	jmp    0x6a9968
+  6a98bb:	d9 87 8c 00 00 00    	flds   0x8c(%edi)
+  6a98c1:	d8 8f 9c 00 00 00    	fmuls  0x9c(%edi)
+  6a98c7:	d8 4f 4c             	fmuls  0x4c(%edi)
+  6a98ca:	d8 1d e0 34 89 00    	fcomps 0x8934e0
+  6a98d0:	df e0                	fnstsw %ax
+  6a98d2:	f6 c4 41             	test   $0x41,%ah
+  6a98d5:	75 1b                	jne    0x6a98f2
+  6a98d7:	d9 87 bc 00 00 00    	flds   0xbc(%edi)
+  6a98dd:	d8 1d 38 b2 8a 00    	fcomps 0x8ab238
+  6a98e3:	df e0                	fnstsw %ax
+  6a98e5:	f6 c4 41             	test   $0x41,%ah
+  6a98e8:	75 08                	jne    0x6a98f2
+  6a98ea:	89 ae 04 01 00 00    	mov    %ebp,0x104(%esi)
+  6a98f0:	eb 76                	jmp    0x6a9968
+  6a98f2:	d9 87 9c 00 00 00    	flds   0x9c(%edi)
+  6a98f8:	d8 15 68 09 89 00    	fcoms  0x890968
+  6a98fe:	df e0                	fnstsw %ax
+  6a9900:	f6 c4 05             	test   $0x5,%ah
+  6a9903:	7a 02                	jp     0x6a9907
+  6a9905:	d9 e0                	fchs
+  6a9907:	d8 4f 4c             	fmuls  0x4c(%edi)
+  6a990a:	d8 1d e0 34 89 00    	fcomps 0x8934e0
+  6a9910:	df e0                	fnstsw %ax
+  6a9912:	f6 c4 41             	test   $0x41,%ah
+  6a9915:	74 4b                	je     0x6a9962
+  6a9917:	c7 86 04 01 00 00 03 	movl   $0x3,0x104(%esi)
+  6a991e:	00 00 00 
+  6a9921:	eb 45                	jmp    0x6a9968
+  6a9923:	d9 87 bc 00 00 00    	flds   0xbc(%edi)
+  6a9929:	d8 1d 38 b2 8a 00    	fcomps 0x8ab238
+  6a992f:	df e0                	fnstsw %ax
+  6a9931:	f6 c4 41             	test   $0x41,%ah
+  6a9934:	75 32                	jne    0x6a9968
+  6a9936:	d9 47 7c             	flds   0x7c(%edi)
+  6a9939:	d8 1d d4 33 89 00    	fcomps 0x8933d4
+  6a993f:	df e0                	fnstsw %ax
+  6a9941:	f6 c4 41             	test   $0x41,%ah
+  6a9944:	74 1c                	je     0x6a9962
+  6a9946:	8b 97 9c 00 00 00    	mov    0x9c(%edi),%edx
+  6a994c:	52                   	push   %edx
+  6a994d:	e8 be 83 d5 ff       	call   0x401d10
+  6a9952:	d8 1d e0 34 89 00    	fcomps 0x8934e0
+  6a9958:	83 c4 04             	add    $0x4,%esp
+  6a995b:	df e0                	fnstsw %ax
+  6a995d:	f6 c4 41             	test   $0x41,%ah
+  6a9960:	75 06                	jne    0x6a9968
+  6a9962:	89 9e 04 01 00 00    	mov    %ebx,0x104(%esi)
+  6a9968:	d9 86 08 01 00 00    	flds   0x108(%esi)
+  6a996e:	d8 1d 68 09 89 00    	fcomps 0x890968
+  6a9974:	df e0                	fnstsw %ax
+  6a9976:	f6 c4 41             	test   $0x41,%ah
+  6a9979:	0f 8b 9e 01 00 00    	jnp    0x6a9b1d
+  6a997f:	d9 87 9c 00 00 00    	flds   0x9c(%edi)
+  6a9985:	8b 87 94 00 00 00    	mov    0x94(%edi),%eax
+  6a998b:	d8 0d d8 ab 8a 00    	fmuls  0x8aabd8
+  6a9991:	89 44 24 10          	mov    %eax,0x10(%esp)
+  6a9995:	d9 5c 24 28          	fstps  0x28(%esp)
+  6a9999:	d9 86 f8 00 00 00    	flds   0xf8(%esi)
+  6a999f:	8b 5c 24 28          	mov    0x28(%esp),%ebx
+  6a99a3:	d8 1d 68 09 89 00    	fcomps 0x890968
+  6a99a9:	df e0                	fnstsw %ax
+  6a99ab:	f6 c4 41             	test   $0x41,%ah
+  6a99ae:	7a 52                	jp     0x6a9a02
+  6a99b0:	d9 87 bc 00 00 00    	flds   0xbc(%edi)
+  6a99b6:	d8 1d 7c bb 8a 00    	fcomps 0x8abb7c
+  6a99bc:	df e0                	fnstsw %ax
+  6a99be:	f6 c4 41             	test   $0x41,%ah
+  6a99c1:	75 3f                	jne    0x6a9a02
+  6a99c3:	53                   	push   %ebx
+  6a99c4:	e8 47 83 d5 ff       	call   0x401d10
+  6a99c9:	d8 1d 78 bb 8a 00    	fcomps 0x8abb78
+  6a99cf:	83 c4 04             	add    $0x4,%esp
+  6a99d2:	df e0                	fnstsw %ax
+  6a99d4:	f6 c4 41             	test   $0x41,%ah
+  6a99d7:	75 29                	jne    0x6a9a02
+  6a99d9:	8b 4e 34             	mov    0x34(%esi),%ecx
+  6a99dc:	8b 11                	mov    (%ecx),%edx
+  6a99de:	ff 52 20             	call   *0x20(%edx)
+  6a99e1:	85 c0                	test   %eax,%eax
+  6a99e3:	74 1d                	je     0x6a9a02
+  6a99e5:	d9 86 08 01 00 00    	flds   0x108(%esi)
+  6a99eb:	8b 10                	mov    (%eax),%edx
+  6a99ed:	d8 8f c0 00 00 00    	fmuls  0xc0(%edi)
+  6a99f3:	51                   	push   %ecx
+  6a99f4:	8b c8                	mov    %eax,%ecx
+  6a99f6:	d8 0d d4 33 89 00    	fmuls  0x8933d4
+  6a99fc:	d9 1c 24             	fstps  (%esp)
+  6a99ff:	ff 52 4c             	call   *0x4c(%edx)
+  6a9a02:	d9 44 24 10          	flds   0x10(%esp)
+  6a9a06:	d8 4c 24 28          	fmuls  0x28(%esp)
+  6a9a0a:	d8 1d 68 09 89 00    	fcomps 0x890968
+  6a9a10:	df e0                	fnstsw %ax
+  6a9a12:	f6 c4 05             	test   $0x5,%ah
+  6a9a15:	7a 62                	jp     0x6a9a79
+  6a9a17:	39 ae fc 00 00 00    	cmp    %ebp,0xfc(%esi)
+  6a9a1d:	72 5a                	jb     0x6a9a79
+  6a9a1f:	53                   	push   %ebx
+  6a9a20:	e8 eb 82 d5 ff       	call   0x401d10
+  6a9a25:	d9 1c 24             	fstps  (%esp)
+  6a9a28:	8d 44 24 18          	lea    0x18(%esp),%eax
+  6a9a2c:	50                   	push   %eax
+  6a9a2d:	b9 10 82 93 00       	mov    $0x938210,%ecx
+  6a9a32:	e8 89 5d dc ff       	call   0x46f7c0
+  6a9a37:	d9 87 a4 00 00 00    	flds   0xa4(%edi)
+  6a9a3d:	d8 8e 08 01 00 00    	fmuls  0x108(%esi)
+  6a9a43:	8d 4c 24 18          	lea    0x18(%esp),%ecx
+  6a9a47:	51                   	push   %ecx
+  6a9a48:	51                   	push   %ecx
+  6a9a49:	d8 4c 24 1c          	fmuls  0x1c(%esp)
+  6a9a4d:	8d 57 10             	lea    0x10(%edi),%edx
+  6a9a50:	d8 4c 24 18          	fmuls  0x18(%esp)
+  6a9a54:	d8 0d 74 bb 8a 00    	fmuls  0x8abb74
+  6a9a5a:	d9 1c 24             	fstps  (%esp)
+  6a9a5d:	52                   	push   %edx
+  6a9a5e:	e8 1d 81 d5 ff       	call   0x401b80
+  6a9a63:	8b 8e e8 00 00 00    	mov    0xe8(%esi),%ecx
+  6a9a69:	8b 01                	mov    (%ecx),%eax
+  6a9a6b:	83 c4 0c             	add    $0xc,%esp
+  6a9a6e:	8d 54 24 18          	lea    0x18(%esp),%edx
+  6a9a72:	52                   	push   %edx
+  6a9a73:	ff 90 94 00 00 00    	call   *0x94(%eax)
+  6a9a79:	d9 05 68 09 89 00    	flds   0x890968
+  6a9a7f:	d9 44 24 28          	flds   0x28(%esp)
+  6a9a83:	d8 8f 8c 00 00 00    	fmuls  0x8c(%edi)
+  6a9a89:	d8 1d 68 09 89 00    	fcomps 0x890968
+  6a9a8f:	df e0                	fnstsw %ax
+  6a9a91:	f6 c4 41             	test   $0x41,%ah
+  6a9a94:	75 17                	jne    0x6a9aad
+  6a9a96:	dd d8                	fstp   %st(0)
+  6a9a98:	d9 87 8c 00 00 00    	flds   0x8c(%edi)
+  6a9a9e:	d8 15 68 09 89 00    	fcoms  0x890968
+  6a9aa4:	df e0                	fnstsw %ax
+  6a9aa6:	f6 c4 05             	test   $0x5,%ah
+  6a9aa9:	7a 02                	jp     0x6a9aad
+  6a9aab:	d9 e0                	fchs
+  6a9aad:	d9 44 24 28          	flds   0x28(%esp)
+  6a9ab1:	d8 1d 68 09 89 00    	fcomps 0x890968
+  6a9ab7:	d9 44 24 28          	flds   0x28(%esp)
+  6a9abb:	df e0                	fnstsw %ax
+  6a9abd:	f6 c4 05             	test   $0x5,%ah
+  6a9ac0:	7a 02                	jp     0x6a9ac4
+  6a9ac2:	d9 e0                	fchs
+  6a9ac4:	d9 44 24 10          	flds   0x10(%esp)
+  6a9ac8:	d8 1d 68 09 89 00    	fcomps 0x890968
+  6a9ace:	d9 44 24 10          	flds   0x10(%esp)
+  6a9ad2:	df e0                	fnstsw %ax
+  6a9ad4:	f6 c4 05             	test   $0x5,%ah
+  6a9ad7:	7a 02                	jp     0x6a9adb
+  6a9ad9:	d9 e0                	fchs
+  6a9adb:	d8 c1                	fadd   %st(1),%st
+  6a9add:	51                   	push   %ecx
+  6a9ade:	b9 b0 8f 8f 00       	mov    $0x8f8fb0,%ecx
+  6a9ae3:	d8 0d d4 33 89 00    	fmuls  0x8933d4
+  6a9ae9:	d9 ca                	fxch   %st(2)
+  6a9aeb:	d8 0d 98 0e 89 00    	fmuls  0x890e98
+  6a9af1:	de c2                	faddp  %st,%st(2)
+  6a9af3:	d9 c9                	fxch   %st(1)
+  6a9af5:	d8 8e 08 01 00 00    	fmuls  0x108(%esi)
+  6a9afb:	d9 1c 24             	fstps  (%esp)
+  6a9afe:	dd d8                	fstp   %st(0)
+  6a9b00:	e8 ab 98 fa ff       	call   0x6533b0
+  6a9b05:	8b 86 bc 01 00 00    	mov    0x1bc(%esi),%eax
+  6a9b0b:	d9 90 2c 01 00 00    	fsts   0x12c(%eax)
+  6a9b11:	8b 8e c0 01 00 00    	mov    0x1c0(%esi),%ecx
+  6a9b17:	d9 99 2c 01 00 00    	fstps  0x12c(%ecx)
+  6a9b1d:	5d                   	pop    %ebp
+  6a9b1e:	5f                   	pop    %edi
+  6a9b1f:	5e                   	pop    %esi
+  6a9b20:	5b                   	pop    %ebx
+  6a9b21:	83 c4 14             	add    $0x14,%esp
+  6a9b24:	c2 04 00             	ret    $0x4
+  6a9b27:	90                   	nop
+  6a9b28:	bf 97 6a 00 b5       	mov    $0xb5006a97,%edi
+  6a9b2d:	97                   	xchg   %eax,%edi
+  6a9b2e:	6a 00                	push   $0x0
+  6a9b30:	b5 97                	mov    $0x97,%ch
+  6a9b32:	6a 00                	push   $0x0
+  6a9b34:	bf 97 6a 00 cc       	mov    $0xcc006a97,%edi
+  6a9b39:	cc                   	int3
+  6a9b3a:	cc                   	int3
+  6a9b3b:	cc                   	int3
+  6a9b3c:	cc                   	int3
+  6a9b3d:	cc                   	int3
+  6a9b3e:	cc                   	int3
+  6a9b3f:	cc                   	int3

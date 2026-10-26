@@ -1,0 +1,110 @@
+{
+  "user_target_seconds": 8,
+  "reference_sha256": "dcd2037a2281cc72c37e06ff3d00e283c408ba021da006c27ec985aaa6a9c07d",
+  "focus": [
+    6,
+    10
+  ],
+  "original_focus": {
+    "seconds": 4.0,
+    "sample_rate": 44100,
+    "channels": 2,
+    "rms_dbfs": -19.22810177798354,
+    "peak": 0.463897705078125,
+    "full_scale_pcm_samples": 0,
+    "band_power_fs2": {
+      "20-250": 0.008035907449579605,
+      "250-1000": 0.0014918516783193273,
+      "1000-4000": 0.001579565994849281,
+      "4000-10000": 0.00028708287184843375,
+      "10000-20000": 4.7022734955705275e-06
+    },
+    "band_fraction": {
+      "20-250": 0.7049591819524099,
+      "250-1000": 0.13087439661806233,
+      "1000-4000": 0.13856923546662395,
+      "4000-10000": 0.02518467363650485,
+      "10000-20000": 0.0004125123263990947
+    },
+    "strong_mix_peaks_hz": [
+      118.4326171875,
+      226.0986328125,
+      75.3662109375,
+      183.0322265625,
+      279.931640625,
+      452.197265625,
+      1022.8271484375,
+      656.7626953125,
+      904.39453125,
+      968.994140625
+    ],
+    "warning": "Mix local spectral maxima, not inferred fundamental/RPM/gear/whine identity"
+  },
+  "target_7_9": {
+    "seconds": 2.0,
+    "sample_rate": 44100,
+    "channels": 2,
+    "rms_dbfs": -18.64008557048319,
+    "peak": 0.460205078125,
+    "full_scale_pcm_samples": 0,
+    "band_power_fs2": {
+      "20-250": 0.009872886259362222,
+      "250-1000": 0.0014771901570517722,
+      "1000-4000": 0.0015342693283673635,
+      "4000-10000": 0.0002864470307561368,
+      "10000-20000": 4.74065562761482e-06
+    },
+    "band_fraction": {
+      "20-250": 0.7493348418067931,
+      "250-1000": 0.1121161556584616,
+      "1000-4000": 0.11644836517497176,
+      "4000-10000": 0.02174082986868535,
+      "10000-20000": 0.0003598074910880936
+    },
+    "strong_mix_peaks_hz": [
+      107.666015625,
+      215.33203125,
+      75.3662109375,
+      183.0322265625,
+      269.1650390625,
+      656.7626953125,
+      441.4306640625,
+      1001.2939453125,
+      872.0947265625,
+      322.998046875
+    ],
+    "warning": "Mix local spectral maxima, not inferred fundamental/RPM/gear/whine identity"
+  },
+  "bands": [
+    {
+      "file": "DIAGNOSTIC-only-300-700Hz-06-10s.wav",
+      "low_hz": 300,
+      "high_hz": 700,
+      "peak": 0.12042721659584688
+    },
+    {
+      "file": "DIAGNOSTIC-only-700-1200Hz-06-10s.wav",
+      "low_hz": 700,
+      "high_hz": 1200,
+      "peak": 0.10914865360756196
+    },
+    {
+      "file": "DIAGNOSTIC-only-1200-2400Hz-06-10s.wav",
+      "low_hz": 1200,
+      "high_hz": 2400,
+      "peak": 0.1299025017230464
+    },
+    {
+      "file": "DIAGNOSTIC-only-2400-4000Hz-06-10s.wav",
+      "low_hz": 2400,
+      "high_hz": 4000,
+      "peak": 0.11285315570498902
+    }
+  ],
+  "limits": [
+    "User-supplied target timing only; no RPM/gear/throttle labels.",
+    "Filters are diagnostic listening aids, applied full-file then cropped, no gain normalization; include every source inside each band.",
+    "Harmonic ridge relationships do not establish CAR_TRANNY, engine, exhaust or whine bank identity.",
+    "Interface does not support subjective audio listening."
+  ]
+}

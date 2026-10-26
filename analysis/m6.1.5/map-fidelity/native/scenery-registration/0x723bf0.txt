@@ -1,0 +1,82 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00723bf0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00723bf0, 00723c3e]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void M5_0x723bf0(void)
+
+{
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  byte *pbVar4;
+  uint uVar5;
+  
+  iVar2 = _DAT_009a3a68;
+  iVar1 = _DAT_009a3a64;
+  iVar3 = 0;
+  uVar5 = 0;
+  do {
+    *(short *)(uVar5 * 2 + 0x9a3740) = (short)iVar3;
+    if (iVar3 < iVar2) {
+      pbVar4 = (byte *)(iVar1 + iVar3 * 6);
+      do {
+        if (*pbVar4 != uVar5) break;
+        iVar3 = iVar3 + 1;
+        pbVar4 = pbVar4 + 6;
+      } while (iVar3 < iVar2);
+    }
+    uVar5 = uVar5 + 1;
+    if (0xff < (int)uVar5) {
+      _DAT_009a3940 = (short)iVar3;
+      return;
+    }
+  } while( true );
+}
+
+
+ASSEMBLY AND REFERENCES
+00723bf0 PUSH EBP
+00723bf1 MOV EBP,dword ptr [0x009a3a64]
+  READ -> 009a3a64
+00723bf7 PUSH ESI
+00723bf8 PUSH EDI
+00723bf9 MOV EDI,dword ptr [0x009a3a68]
+  READ -> 009a3a68
+00723bff XOR EAX,EAX
+00723c01 XOR ESI,ESI
+00723c03 CMP EAX,EDI
+00723c05 MOV word ptr [ESI*0x2 + 0x9a3740],AX
+00723c0d JGE 0x00723c2c
+  CONDITIONAL_JUMP -> 00723c2c
+00723c0f LEA ECX,[EAX + EAX*0x2]
+00723c12 LEA ECX,[EBP + ECX*0x2]
+00723c16 XOR EDX,EDX
+00723c18 MOV DL,byte ptr [ECX]
+00723c1a AND EDX,0xff
+00723c20 CMP EDX,ESI
+00723c22 JNZ 0x00723c2c
+  CONDITIONAL_JUMP -> 00723c2c
+00723c24 INC EAX
+00723c25 ADD ECX,0x6
+00723c28 CMP EAX,EDI
+00723c2a JL 0x00723c16
+  CONDITIONAL_JUMP -> 00723c16
+00723c2c INC ESI
+00723c2d CMP ESI,0x100
+00723c33 JL 0x00723c03
+  CONDITIONAL_JUMP -> 00723c03
+00723c35 POP EDI
+00723c36 POP ESI
+00723c37 MOV [0x009a3940],AX
+  WRITE -> 009a3940
+00723c3d POP EBP
+00723c3e RET
+
+ENTRY XREFS (bounded to decoded seeds)
+00731230 UNCONDITIONAL_CALL

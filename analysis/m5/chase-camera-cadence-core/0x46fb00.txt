@@ -1,0 +1,89 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 0046fb00
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[0046fb00, 0046fb62]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+int __fastcall M5_0x46fb00(int param_1)
+
+{
+  int *piVar1;
+  undefined4 uVar2;
+  int iVar3;
+  
+  if (param_1 == 0) {
+    iVar3 = 0;
+  }
+  else {
+    iVar3 = param_1 + -8;
+  }
+  if (_DAT_00911304 <= _DAT_00911308) {
+    uVar2 = (**(code **)(_DAT_009112fc + 0xc))(_DAT_00911308 + 1);
+    func_0x00478db0(uVar2);
+  }
+  piVar1 = (int *)(_DAT_00911300 + _DAT_00911308 * 4);
+  if (piVar1 != (int *)0x0) {
+    *piVar1 = iVar3;
+    _DAT_00911308 = _DAT_00911308 + 1;
+    return param_1;
+  }
+  _DAT_00911308 = _DAT_00911308 + 1;
+  return param_1;
+}
+
+
+ASSEMBLY AND REFERENCES
+0046fb00 PUSH ESI
+0046fb01 MOV ESI,ECX
+0046fb03 TEST ESI,ESI
+0046fb05 PUSH EDI
+0046fb06 JZ 0x0046fb0d
+  CONDITIONAL_JUMP -> 0046fb0d
+0046fb08 LEA EDI,[ESI + -0x8]
+0046fb0b JMP 0x0046fb0f
+  UNCONDITIONAL_JUMP -> 0046fb0f
+0046fb0d XOR EDI,EDI
+0046fb0f MOV ECX,dword ptr [0x00911308]
+  READ -> 00911308
+0046fb15 CMP ECX,dword ptr [0x00911304]
+  READ -> 00911304
+0046fb1b JC 0x0046fb3d
+  CONDITIONAL_JUMP -> 0046fb3d
+0046fb1d MOV EAX,[0x009112fc]
+  READ -> 009112fc
+0046fb22 INC ECX
+0046fb23 PUSH ECX
+0046fb24 MOV ECX,0x9112fc
+0046fb29 CALL dword ptr [EAX + 0xc]
+0046fb2c PUSH EAX
+0046fb2d MOV ECX,0x9112fc
+0046fb32 CALL 0x00478db0
+  UNCONDITIONAL_CALL -> 00478db0
+0046fb37 MOV ECX,dword ptr [0x00911308]
+  READ -> 00911308
+0046fb3d MOV EDX,dword ptr [0x00911300]
+  READ -> 00911300
+0046fb43 LEA EAX,[EDX + ECX*0x4]
+0046fb46 TEST EAX,EAX
+0046fb48 JZ 0x0046fb57
+  CONDITIONAL_JUMP -> 0046fb57
+0046fb4a MOV dword ptr [EAX],EDI
+0046fb4c INC dword ptr [0x00911308]
+  READ_WRITE -> 00911308
+0046fb52 POP EDI
+0046fb53 MOV EAX,ESI
+0046fb55 POP ESI
+0046fb56 RET
+0046fb57 INC ECX
+0046fb58 POP EDI
+0046fb59 MOV EAX,ESI
+0046fb5b MOV dword ptr [0x00911308],ECX
+  WRITE -> 00911308
+0046fb61 POP ESI
+0046fb62 RET
+
+ENTRY XREFS (bounded to decoded seeds)

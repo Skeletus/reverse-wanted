@@ -1,0 +1,52 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 0045dbf0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[0045dbf0, 0045dc01]]
+Type provenance: Assembly-supported ECX auto-this / stack argument counts and float widths from camera constructor and callers; semantics remain analyst inferences.
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+float __cdecl M5_0x45dbf0(int arg0)
+
+{
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  
+  fVar1 = (float)(arg0 + 0x4000U & 0xffff) * _DAT_008941f4;
+  fVar5 = _DAT_0089096c;
+  if (fVar1 < _DAT_0089421c) {
+    if (_DAT_00891654 <= fVar1) {
+      fVar1 = fVar1 - _DAT_00894214;
+      fVar5 = _DAT_00890da8;
+    }
+  }
+  else {
+    fVar1 = fVar1 - _DAT_00894218;
+  }
+  fVar2 = fVar1 * fVar1;
+  fVar3 = fVar2 * fVar1 * fVar2;
+  fVar4 = fVar3 * fVar2;
+  return (fVar4 * fVar2 * _DAT_00894204 +
+         ((fVar3 * _DAT_0089420c + (fVar1 - fVar2 * fVar1 * _DAT_00894210)) - fVar4 * _DAT_00894208)
+         ) * fVar5;
+}
+
+
+ASSEMBLY AND REFERENCES
+0045dbf0 MOV EAX,dword ptr [ESP + 0x4]
+0045dbf4 ADD EAX,0x4000
+0045dbf9 MOV dword ptr [ESP + 0x4],EAX
+0045dbfd JMP 0x0045db30
+  UNCONDITIONAL_JUMP -> 0045db30
+
+ENTRY XREFS (bounded to decoded seeds)
+0047dc70 UNCONDITIONAL_CALL
+0047d068 UNCONDITIONAL_CALL
+006bdbbe UNCONDITIONAL_CALL
+006bdc6e UNCONDITIONAL_CALL
+006bdb57 UNCONDITIONAL_CALL

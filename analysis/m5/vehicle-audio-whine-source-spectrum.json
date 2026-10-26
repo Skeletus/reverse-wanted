@@ -1,0 +1,3826 @@
+{
+  "source_exe_sha256": "80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c",
+  "tranny_bank": {
+    "source": "D:\\NFS MW\\Need for Speed Most Wanted 2005\\SOUND\\ENGINE\\CAR_TRANNY.abk",
+    "bytes": 40804,
+    "sha256": "fce5bd8ed3ef4ab7d14c52610cd59901f00d6000d87050ef6c10631eca4f8d6c",
+    "container": "ABKC + embedded BNKl v5",
+    "bank_offset": 3072,
+    "samples": [
+      {
+        "index": 1,
+        "header_file_offset": 3104,
+        "sample_rate": 36000,
+        "channels": 1,
+        "platform": 0,
+        "version": 2,
+        "codec2": 10,
+        "encoding": "EA-XA version2 with PCM escape blocks",
+        "samples": 32367,
+        "duration_seconds": 0.8990833333333333,
+        "sample_data_offset": 3204,
+        "loop_half_open": [
+          0,
+          32367
+        ],
+        "patches": {
+          "0x06": 100,
+          "0x13": 127,
+          "0x1a": 0,
+          "0x80": 2,
+          "0x85": 32367,
+          "0x84": 36000,
+          "0x86": 0,
+          "0x87": 32366,
+          "0x8a": 0,
+          "0x88": 132
+        }
+      },
+      {
+        "index": 2,
+        "header_file_offset": 3148,
+        "sample_rate": 36000,
+        "channels": 1,
+        "platform": 0,
+        "version": 2,
+        "codec2": 10,
+        "encoding": "EA-XA version2 with PCM escape blocks",
+        "samples": 36498,
+        "duration_seconds": 1.0138333333333334,
+        "sample_data_offset": 20740,
+        "loop_half_open": [
+          0,
+          36498
+        ],
+        "patches": {
+          "0x06": 100,
+          "0x13": 127,
+          "0x1a": 0,
+          "0x80": 2,
+          "0x85": 36498,
+          "0x84": 36000,
+          "0x86": 0,
+          "0x87": 36497,
+          "0x8a": 0,
+          "0x88": 17668
+        }
+      }
+    ],
+    "modules": [
+      {
+        "index": 0,
+        "table_file_offset": 92,
+        "module_data_offset": 864,
+        "players": 3,
+        "class_controllers": 0,
+        "sound_tables": [
+          {
+            "player_index": 0,
+            "player_relative": 340,
+            "table_file_offset": 1944,
+            "entries": [
+              {
+                "type": 0,
+                "priority": 255,
+                "bank_sample_or_stream_offset": 1,
+                "loop_stream_offset": 0
+              },
+              {
+                "type": 0,
+                "priority": 255,
+                "bank_sample_or_stream_offset": 2,
+                "loop_stream_offset": 0
+              }
+            ]
+          },
+          {
+            "player_index": 1,
+            "player_relative": 844,
+            "table_file_offset": 1944,
+            "entries": [
+              {
+                "type": 0,
+                "priority": 255,
+                "bank_sample_or_stream_offset": 1,
+                "loop_stream_offset": 0
+              },
+              {
+                "type": 0,
+                "priority": 255,
+                "bank_sample_or_stream_offset": 2,
+                "loop_stream_offset": 0
+              }
+            ]
+          },
+          {
+            "player_index": 2,
+            "player_relative": 964,
+            "table_file_offset": 1944,
+            "entries": [
+              {
+                "type": 0,
+                "priority": 255,
+                "bank_sample_or_stream_offset": 1,
+                "loop_stream_offset": 0
+              },
+              {
+                "type": 0,
+                "priority": 255,
+                "bank_sample_or_stream_offset": 2,
+                "loop_stream_offset": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "controller_semantics": "Unresolved here; raw sound tables do not prove event selection."
+  },
+  "method": "Fullsource Hann-window FFT and2048sample/50%overlap dominant400..7000Hz; source playback pitch/gain is not applied.",
+  "limitations": "A source narrowband component is not proof of audible runtimeactivation. GIN sweeps require nativegrainselection andtransposition; harmonicorder andindependentwhine identity are not inferred.",
+  "sources": [
+    {
+      "name": "car-tranny-1-36000",
+      "sample_rate": 36000,
+      "samples": 32367,
+      "decoded_f32_sha256": "43036b727c6860ff883fe8948ca942df57854ede5090fe146963f0b902e388ec",
+      "rms": 0.25462764676978983,
+      "peak": 0.9279172420501709,
+      "whole_source_band_energy_fractions": {
+        "20-250Hz": 0.0012954130939977439,
+        "250-1000Hz": 0.43871553846278777,
+        "1000-4000Hz": 0.5172547113325348,
+        "4000-10000Hz": 0.04246167589497966,
+        "10000-18001.0Hz": 0.0002726612157002885
+      },
+      "dominant_peaks": [
+        {
+          "hz": 677.3565668736677,
+          "local_peak_above_median_db": 12.634429119295055,
+          "narrow_bin_fraction": 0.10171945083091162
+        },
+        {
+          "hz": 451.5710445824451,
+          "local_peak_above_median_db": 21.378797434869764,
+          "narrow_bin_fraction": 0.029463957744704148
+        },
+        {
+          "hz": 1356.9376216516823,
+          "local_peak_above_median_db": 9.125330395027943,
+          "narrow_bin_fraction": 0.03171838466643614
+        },
+        {
+          "hz": 1062.1929743257022,
+          "local_peak_above_median_db": 13.462159139550058,
+          "narrow_bin_fraction": 0.019820506348492948
+        },
+        {
+          "hz": 957.6420428213922,
+          "local_peak_above_median_db": 14.58374693703284,
+          "narrow_bin_fraction": 0.010950684703351499
+        },
+        {
+          "hz": 1336.9172305125592,
+          "local_peak_above_median_db": 14.81364401574063,
+          "narrow_bin_fraction": 0.01736176256090204
+        },
+        {
+          "hz": 566.1321716563167,
+          "local_peak_above_median_db": 11.57649366967872,
+          "narrow_bin_fraction": 0.015691424936954516
+        },
+        {
+          "hz": 900.9176012605432,
+          "local_peak_above_median_db": 8.725317331216067,
+          "narrow_bin_fraction": 0.01466197456545178
+        },
+        {
+          "hz": 1834.0902771341182,
+          "local_peak_above_median_db": 9.773313226981259,
+          "narrow_bin_fraction": 0.006727672945491569
+        },
+        {
+          "hz": 620.6321253128186,
+          "local_peak_above_median_db": 15.098937659740512,
+          "narrow_bin_fraction": 0.009818884960393877
+        },
+        {
+          "hz": 1009.9175085735473,
+          "local_peak_above_median_db": 10.443107729404845,
+          "narrow_bin_fraction": 0.006809825131565857
+        },
+        {
+          "hz": 1128.9276114561128,
+          "local_peak_above_median_db": 10.954153993618338,
+          "narrow_bin_fraction": 0.005308565476111255
+        },
+        {
+          "hz": 1240.1520066734638,
+          "local_peak_above_median_db": 14.180588100198113,
+          "narrow_bin_fraction": 0.005093145763960026
+        },
+        {
+          "hz": 390.3976272129021,
+          "local_peak_above_median_db": 12.94436861613216,
+          "narrow_bin_fraction": 0.008173756251413965
+        },
+        {
+          "hz": 3643.7111873204194,
+          "local_peak_above_median_db": 8.521101999117993,
+          "narrow_bin_fraction": 0.006183831327274631
+        },
+        {
+          "hz": 2018.7227731949208,
+          "local_peak_above_median_db": 8.098577005098917,
+          "narrow_bin_fraction": 0.007934412355718781
+        },
+        {
+          "hz": 3622.5785522291226,
+          "local_peak_above_median_db": 8.47799731160823,
+          "narrow_bin_fraction": 0.006087735873171001
+        },
+        {
+          "hz": 850.8666234127353,
+          "local_peak_above_median_db": 13.56808906987846,
+          "narrow_bin_fraction": 0.005040262599067875
+        },
+        {
+          "hz": 2038.743164334044,
+          "local_peak_above_median_db": 17.57016563291355,
+          "narrow_bin_fraction": 0.003569553471339614
+        },
+        {
+          "hz": 1817.4066178515156,
+          "local_peak_above_median_db": 5.472329157212065,
+          "narrow_bin_fraction": 0.006421413818107716
+        }
+      ],
+      "short_time_dominant": [
+        {
+          "time_seconds": 0.028444444444444446,
+          "dominant_400_7000_hz": 667.96875,
+          "bin_fraction": 0.09992291975988614
+        },
+        {
+          "time_seconds": 0.05688888888888889,
+          "dominant_400_7000_hz": 667.96875,
+          "bin_fraction": 0.07828096725720932
+        },
+        {
+          "time_seconds": 0.08533333333333333,
+          "dominant_400_7000_hz": 1353.515625,
+          "bin_fraction": 0.0576174122288207
+        },
+        {
+          "time_seconds": 0.11377777777777778,
+          "dominant_400_7000_hz": 685.546875,
+          "bin_fraction": 0.08214761821370593
+        },
+        {
+          "time_seconds": 0.14222222222222222,
+          "dominant_400_7000_hz": 667.96875,
+          "bin_fraction": 0.09450094377061174
+        },
+        {
+          "time_seconds": 0.17066666666666666,
+          "dominant_400_7000_hz": 685.546875,
+          "bin_fraction": 0.10985252587634048
+        },
+        {
+          "time_seconds": 0.1991111111111111,
+          "dominant_400_7000_hz": 685.546875,
+          "bin_fraction": 0.14205677873586092
+        },
+        {
+          "time_seconds": 0.22755555555555557,
+          "dominant_400_7000_hz": 1353.515625,
+          "bin_fraction": 0.16449917725488195
+        },
+        {
+          "time_seconds": 0.256,
+          "dominant_400_7000_hz": 685.546875,
+          "bin_fraction": 0.14041718151195112
+        },
+        {
+          "time_seconds": 0.28444444444444444,
+          "dominant_400_7000_hz": 667.96875,
+          "bin_fraction": 0.12491043631373694
+        },
+        {
+          "time_seconds": 0.3128888888888889,
+          "dominant_400_7000_hz": 896.484375,
+          "bin_fraction": 0.052943883072094175
+        },
+        {
+          "time_seconds": 0.3413333333333333,
+          "dominant_400_7000_hz": 667.96875,
+          "bin_fraction": 0.11103254659184278
+        },
+        {
+          "time_seconds": 0.36977777777777776,
+          "dominant_400_7000_hz": 667.96875,
+          "bin_fraction": 0.15296417222430908
+        },
+        {
+          "time_seconds": 0.3982222222222222,
+          "dominant_400_7000_hz": 667.96875,
+          "bin_fraction": 0.08537058021084586
+        },
+        {
+          "time_seconds": 0.4266666666666667,
+          "dominant_400_7000_hz": 667.96875,
+          "bin_fraction": 0.08659935038472355
+        },
+        {
+          "time_seconds": 0.45511111111111113,
+          "dominant_400_7000_hz": 667.96875,
+          "bin_fraction": 0.15223059362463104
+        },
+        {
+          "time_seconds": 0.48355555555555557,
+          "dominant_400_7000_hz": 667.96875,
+          "bin_fraction": 0.1109028290103564
+        },
+        {
+          "time_seconds": 0.512,
+          "dominant_400_7000_hz": 896.484375,
+          "bin_fraction": 0.05371650243775275
+        },
+        {
+          "time_seconds": 0.5404444444444444,
+          "dominant_400_7000_hz": 667.96875,
+          "bin_fraction": 0.12480029570678433
+        },
+        {
+          "time_seconds": 0.5688888888888889,
+          "dominant_400_7000_hz": 685.546875,
+          "bin_fraction": 0.1403728566955136
+        },
+        {
+          "time_seconds": 0.5973333333333334,
+          "dominant_400_7000_hz": 1353.515625,
+          "bin_fraction": 0.15997027501541883
+        },
+        {
+          "time_seconds": 0.6257777777777778,
+          "dominant_400_7000_hz": 685.546875,
+          "bin_fraction": 0.13854776098947325
+        },
+        {
+          "time_seconds": 0.6542222222222223,
+          "dominant_400_7000_hz": 685.546875,
+          "bin_fraction": 0.1104245613870521
+        },
+        {
+          "time_seconds": 0.6826666666666666,
+          "dominant_400_7000_hz": 667.96875,
+          "bin_fraction": 0.09457429432150084
+        },
+        {
+          "time_seconds": 0.7111111111111111,
+          "dominant_400_7000_hz": 685.546875,
+          "bin_fraction": 0.08075611031234964
+        },
+        {
+          "time_seconds": 0.7395555555555555,
+          "dominant_400_7000_hz": 1353.515625,
+          "bin_fraction": 0.05618384589104398
+        },
+        {
+          "time_seconds": 0.768,
+          "dominant_400_7000_hz": 667.96875,
+          "bin_fraction": 0.11283715938645711
+        },
+        {
+          "time_seconds": 0.7964444444444444,
+          "dominant_400_7000_hz": 685.546875,
+          "bin_fraction": 0.20548816552983454
+        },
+        {
+          "time_seconds": 0.8248888888888889,
+          "dominant_400_7000_hz": 685.546875,
+          "bin_fraction": 0.1994425499015981
+        },
+        {
+          "time_seconds": 0.8533333333333334,
+          "dominant_400_7000_hz": 667.96875,
+          "bin_fraction": 0.11697408819235482
+        }
+      ]
+    },
+    {
+      "name": "car-tranny-2-36000",
+      "sample_rate": 36000,
+      "samples": 36498,
+      "decoded_f32_sha256": "106ad41a39b815b37f94273cb9ae4961f822fca154cba070200d56973518beb9",
+      "rms": 0.241806774657413,
+      "peak": 0.9082735180854797,
+      "whole_source_band_energy_fractions": {
+        "20-250Hz": 0.017686473405890666,
+        "250-1000Hz": 0.23443247576706142,
+        "1000-4000Hz": 0.7188847188356204,
+        "4000-10000Hz": 0.028745570404169325,
+        "10000-18001.0Hz": 0.0002507615872581164
+      },
+      "dominant_peaks": [
+        {
+          "hz": 1051.4548742396844,
+          "local_peak_above_median_db": 12.1828926192298,
+          "narrow_bin_fraction": 0.07571861664743651
+        },
+        {
+          "hz": 2092.059838895282,
+          "local_peak_above_median_db": 11.281805514444297,
+          "narrow_bin_fraction": 0.05125515640734989
+        },
+        {
+          "hz": 1024.823277987835,
+          "local_peak_above_median_db": 13.0652028957861,
+          "narrow_bin_fraction": 0.03319855226837655
+        },
+        {
+          "hz": 1147.1313496629953,
+          "local_peak_above_median_db": 15.661786594506353,
+          "narrow_bin_fraction": 0.025678064157111744
+        },
+        {
+          "hz": 241.6570771001151,
+          "local_peak_above_median_db": 19.133728980808556,
+          "narrow_bin_fraction": 0.013157248220882522
+        },
+        {
+          "hz": 909.4196942298208,
+          "local_peak_above_median_db": 12.090170755762228,
+          "narrow_bin_fraction": 0.007206771511529682
+        },
+        {
+          "hz": 2744.040769357225,
+          "local_peak_above_median_db": 8.58344172282358,
+          "narrow_bin_fraction": 0.009354038809436862
+        },
+        {
+          "hz": 843.3338813085649,
+          "local_peak_above_median_db": 11.796713100531644,
+          "narrow_bin_fraction": 0.00784533295140956
+        },
+        {
+          "hz": 727.9302975505507,
+          "local_peak_above_median_db": 13.8919736468537,
+          "narrow_bin_fraction": 0.007399010741824787
+        },
+        {
+          "hz": 3144.5010685517013,
+          "local_peak_above_median_db": 11.37569490283994,
+          "narrow_bin_fraction": 0.006388424405946273
+        },
+        {
+          "hz": 1084.0046029919447,
+          "local_peak_above_median_db": 12.497768484113315,
+          "narrow_bin_fraction": 0.007041479802084753
+        },
+        {
+          "hz": 485.2868650337005,
+          "local_peak_above_median_db": 8.634694653914183,
+          "narrow_bin_fraction": 0.008554643248165126
+        },
+        {
+          "hz": 789.0843333881309,
+          "local_peak_above_median_db": 14.388227347634162,
+          "narrow_bin_fraction": 0.005228281860855314
+        },
+        {
+          "hz": 590.826894624363,
+          "local_peak_above_median_db": 11.907317902711869,
+          "narrow_bin_fraction": 0.005712538920535866
+        },
+        {
+          "hz": 664.8035508795002,
+          "local_peak_above_median_db": 16.42207396480905,
+          "narrow_bin_fraction": 0.005735924949624321
+        },
+        {
+          "hz": 618.4448462929475,
+          "local_peak_above_median_db": 9.695014217065692,
+          "narrow_bin_fraction": 0.006159238416399737
+        },
+        {
+          "hz": 810.7841525563044,
+          "local_peak_above_median_db": 9.852789825390943,
+          "narrow_bin_fraction": 0.003979751780617919
+        },
+        {
+          "hz": 1100.7726450764426,
+          "local_peak_above_median_db": 11.407102846110346,
+          "narrow_bin_fraction": 0.0037715401441272313
+        },
+        {
+          "hz": 2762.7815222751933,
+          "local_peak_above_median_db": 5.340560613462775,
+          "narrow_bin_fraction": 0.005454169351043624
+        },
+        {
+          "hz": 1366.1022521782015,
+          "local_peak_above_median_db": 10.117880011833964,
+          "narrow_bin_fraction": 0.003950368087454645
+        }
+      ],
+      "short_time_dominant": [
+        {
+          "time_seconds": 0.028444444444444446,
+          "dominant_400_7000_hz": 1072.265625,
+          "bin_fraction": 0.08009933767414176
+        },
+        {
+          "time_seconds": 0.05688888888888889,
+          "dominant_400_7000_hz": 1054.6875,
+          "bin_fraction": 0.08056094635662069
+        },
+        {
+          "time_seconds": 0.08533333333333333,
+          "dominant_400_7000_hz": 1054.6875,
+          "bin_fraction": 0.07575440375650105
+        },
+        {
+          "time_seconds": 0.11377777777777778,
+          "dominant_400_7000_hz": 1054.6875,
+          "bin_fraction": 0.14486866580007451
+        },
+        {
+          "time_seconds": 0.14222222222222222,
+          "dominant_400_7000_hz": 1054.6875,
+          "bin_fraction": 0.16831428210966004
+        },
+        {
+          "time_seconds": 0.17066666666666666,
+          "dominant_400_7000_hz": 1054.6875,
+          "bin_fraction": 0.22650315874360366
+        },
+        {
+          "time_seconds": 0.1991111111111111,
+          "dominant_400_7000_hz": 1054.6875,
+          "bin_fraction": 0.1421488973715919
+        },
+        {
+          "time_seconds": 0.22755555555555557,
+          "dominant_400_7000_hz": 1054.6875,
+          "bin_fraction": 0.1314299049930333
+        },
+        {
+          "time_seconds": 0.256,
+          "dominant_400_7000_hz": 1054.6875,
+          "bin_fraction": 0.14643784495614467
+        },
+        {
+          "time_seconds": 0.28444444444444444,
+          "dominant_400_7000_hz": 1054.6875,
+          "bin_fraction": 0.1841599204850201
+        },
+        {
+          "time_seconds": 0.3128888888888889,
+          "dominant_400_7000_hz": 1054.6875,
+          "bin_fraction": 0.25339195958570615
+        },
+        {
+          "time_seconds": 0.3413333333333333,
+          "dominant_400_7000_hz": 1054.6875,
+          "bin_fraction": 0.1363387854325394
+        },
+        {
+          "time_seconds": 0.36977777777777776,
+          "dominant_400_7000_hz": 1037.109375,
+          "bin_fraction": 0.08399202175541765
+        },
+        {
+          "time_seconds": 0.3982222222222222,
+          "dominant_400_7000_hz": 2091.796875,
+          "bin_fraction": 0.12585953895995874
+        },
+        {
+          "time_seconds": 0.4266666666666667,
+          "dominant_400_7000_hz": 1037.109375,
+          "bin_fraction": 0.15536804620737002
+        },
+        {
+          "time_seconds": 0.45511111111111113,
+          "dominant_400_7000_hz": 2091.796875,
+          "bin_fraction": 0.09910278269149143
+        },
+        {
+          "time_seconds": 0.48355555555555557,
+          "dominant_400_7000_hz": 1037.109375,
+          "bin_fraction": 0.09938215913365765
+        },
+        {
+          "time_seconds": 0.512,
+          "dominant_400_7000_hz": 1037.109375,
+          "bin_fraction": 0.11799064466849019
+        },
+        {
+          "time_seconds": 0.5404444444444444,
+          "dominant_400_7000_hz": 2091.796875,
+          "bin_fraction": 0.09227185818604534
+        },
+        {
+          "time_seconds": 0.5688888888888889,
+          "dominant_400_7000_hz": 1037.109375,
+          "bin_fraction": 0.11175445977042432
+        },
+        {
+          "time_seconds": 0.5973333333333334,
+          "dominant_400_7000_hz": 2091.796875,
+          "bin_fraction": 0.10884154453023676
+        },
+        {
+          "time_seconds": 0.6257777777777778,
+          "dominant_400_7000_hz": 1037.109375,
+          "bin_fraction": 0.116154091100779
+        },
+        {
+          "time_seconds": 0.6542222222222223,
+          "dominant_400_7000_hz": 1054.6875,
+          "bin_fraction": 0.16886307819300242
+        },
+        {
+          "time_seconds": 0.6826666666666666,
+          "dominant_400_7000_hz": 1054.6875,
+          "bin_fraction": 0.23005001074455722
+        },
+        {
+          "time_seconds": 0.7111111111111111,
+          "dominant_400_7000_hz": 1054.6875,
+          "bin_fraction": 0.1889316955543927
+        },
+        {
+          "time_seconds": 0.7395555555555555,
+          "dominant_400_7000_hz": 1054.6875,
+          "bin_fraction": 0.13680897952633272
+        },
+        {
+          "time_seconds": 0.768,
+          "dominant_400_7000_hz": 1054.6875,
+          "bin_fraction": 0.148826593952949
+        },
+        {
+          "time_seconds": 0.7964444444444444,
+          "dominant_400_7000_hz": 1054.6875,
+          "bin_fraction": 0.12228283743218088
+        },
+        {
+          "time_seconds": 0.8248888888888889,
+          "dominant_400_7000_hz": 1054.6875,
+          "bin_fraction": 0.2551284895601703
+        },
+        {
+          "time_seconds": 0.8533333333333334,
+          "dominant_400_7000_hz": 1054.6875,
+          "bin_fraction": 0.16876398942158635
+        },
+        {
+          "time_seconds": 0.8817777777777778,
+          "dominant_400_7000_hz": 1054.6875,
+          "bin_fraction": 0.11896723213894612
+        },
+        {
+          "time_seconds": 0.9102222222222223,
+          "dominant_400_7000_hz": 1054.6875,
+          "bin_fraction": 0.09451064375026133
+        },
+        {
+          "time_seconds": 0.9386666666666666,
+          "dominant_400_7000_hz": 1054.6875,
+          "bin_fraction": 0.06203411637567813
+        },
+        {
+          "time_seconds": 0.9671111111111111,
+          "dominant_400_7000_hz": 1054.6875,
+          "bin_fraction": 0.05249069474381877
+        }
+      ]
+    },
+    {
+      "name": "car66-1-22050",
+      "sample_rate": 22050,
+      "samples": 26604,
+      "decoded_f32_sha256": "2bfbfb83c47819a559480696d9147d0eb9c8e507ac03557217ae491139f3fe4c",
+      "rms": 0.6239805875444902,
+      "peak": 0.9194157123565674,
+      "whole_source_band_energy_fractions": {
+        "20-250Hz": 0.9946567923576426,
+        "250-1000Hz": 0.005224425485010816,
+        "1000-4000Hz": 0.00011016686419722232,
+        "4000-10000Hz": 8.310136308972214e-06,
+        "10000-11026.0Hz": 3.051568403858677e-07
+      },
+      "dominant_peaks": [
+        {
+          "hz": 103.60284167794316,
+          "local_peak_above_median_db": 16.435732489265785,
+          "narrow_bin_fraction": 0.1500859733680074
+        },
+        {
+          "hz": 86.19756427604871,
+          "local_peak_above_median_db": 9.909260364402547,
+          "narrow_bin_fraction": 0.13256090692615416
+        },
+        {
+          "hz": 121.00811907983761,
+          "local_peak_above_median_db": 11.154517189705725,
+          "narrow_bin_fraction": 0.03797369535500796
+        },
+        {
+          "hz": 242.01623815967523,
+          "local_peak_above_median_db": 16.37243482507387,
+          "narrow_bin_fraction": 0.003855667146742301
+        },
+        {
+          "hz": 138.41339648173206,
+          "local_peak_above_median_db": 8.702264222710749,
+          "narrow_bin_fraction": 0.0029461595677602826
+        },
+        {
+          "hz": 207.20568335588632,
+          "local_peak_above_median_db": 16.253179325363945,
+          "narrow_bin_fraction": 0.0010391944756201106
+        },
+        {
+          "hz": 276.82679296346413,
+          "local_peak_above_median_db": 11.306224407304628,
+          "narrow_bin_fraction": 0.000837098093436335
+        },
+        {
+          "hz": 224.61096075778076,
+          "local_peak_above_median_db": 7.2473336996927245,
+          "narrow_bin_fraction": 0.0013263968516252487
+        },
+        {
+          "hz": 259.42151556156966,
+          "local_peak_above_median_db": 5.244946356870623,
+          "narrow_bin_fraction": 0.0005497395862121873
+        },
+        {
+          "hz": 157.4763193504736,
+          "local_peak_above_median_db": 4.2254267667775105,
+          "narrow_bin_fraction": 0.0006155681995986126
+        },
+        {
+          "hz": 294.2320703653586,
+          "local_peak_above_median_db": 8.485746943517418,
+          "narrow_bin_fraction": 0.00034199199516372984
+        },
+        {
+          "hz": 310.8085250338295,
+          "local_peak_above_median_db": 10.12070448649272,
+          "narrow_bin_fraction": 0.00016546186044076814
+        },
+        {
+          "hz": 188.97158322056833,
+          "local_peak_above_median_db": 8.04943189521119,
+          "narrow_bin_fraction": 0.0001799380611680392
+        },
+        {
+          "hz": 326.55615696887685,
+          "local_peak_above_median_db": 5.8991999482807325,
+          "narrow_bin_fraction": 9.5665084612124e-05
+        },
+        {
+          "hz": 427.6725304465494,
+          "local_peak_above_median_db": 11.472226128504445,
+          "narrow_bin_fraction": 3.22224618138372e-05
+        },
+        {
+          "hz": 364.6820027063599,
+          "local_peak_above_median_db": 9.036043427634821,
+          "narrow_bin_fraction": 4.5842865179359144e-05
+        },
+        {
+          "hz": 348.10554803788904,
+          "local_peak_above_median_db": 7.067897297099924,
+          "narrow_bin_fraction": 2.602521970525855e-05
+        },
+        {
+          "hz": 400.3213802435724,
+          "local_peak_above_median_db": 7.352241112880446,
+          "narrow_bin_fraction": 1.958535703046464e-05
+        },
+        {
+          "hz": 382.9161028416779,
+          "local_peak_above_median_db": 6.3803014144140455,
+          "narrow_bin_fraction": 1.2522159971463595e-05
+        },
+        {
+          "hz": 468.2848443843031,
+          "local_peak_above_median_db": 9.924901150448633,
+          "narrow_bin_fraction": 1.0270612313013163e-05
+        }
+      ],
+      "short_time_dominant": [
+        {
+          "time_seconds": 0.046439909297052155,
+          "dominant_400_7000_hz": 419.8974609375,
+          "bin_fraction": 0.09394241893896571
+        },
+        {
+          "time_seconds": 0.09287981859410431,
+          "dominant_400_7000_hz": 441.4306640625,
+          "bin_fraction": 0.093926013358012
+        },
+        {
+          "time_seconds": 0.13931972789115646,
+          "dominant_400_7000_hz": 484.4970703125,
+          "bin_fraction": 0.11531303204073855
+        },
+        {
+          "time_seconds": 0.18575963718820862,
+          "dominant_400_7000_hz": 441.4306640625,
+          "bin_fraction": 0.0695600320850102
+        },
+        {
+          "time_seconds": 0.23219954648526078,
+          "dominant_400_7000_hz": 462.9638671875,
+          "bin_fraction": 0.11021790882300624
+        },
+        {
+          "time_seconds": 0.2786394557823129,
+          "dominant_400_7000_hz": 419.8974609375,
+          "bin_fraction": 0.11770113144046955
+        },
+        {
+          "time_seconds": 0.3250793650793651,
+          "dominant_400_7000_hz": 409.130859375,
+          "bin_fraction": 0.19208954575883674
+        },
+        {
+          "time_seconds": 0.37151927437641724,
+          "dominant_400_7000_hz": 516.796875,
+          "bin_fraction": 0.06065961643963664
+        },
+        {
+          "time_seconds": 0.4179591836734694,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.11599064511428844
+        },
+        {
+          "time_seconds": 0.46439909297052157,
+          "dominant_400_7000_hz": 419.8974609375,
+          "bin_fraction": 0.12046301019538992
+        },
+        {
+          "time_seconds": 0.5108390022675737,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.0878914161963505
+        },
+        {
+          "time_seconds": 0.5572789115646258,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.18236809248588212
+        },
+        {
+          "time_seconds": 0.603718820861678,
+          "dominant_400_7000_hz": 441.4306640625,
+          "bin_fraction": 0.08311990264429447
+        },
+        {
+          "time_seconds": 0.6501587301587302,
+          "dominant_400_7000_hz": 602.9296875,
+          "bin_fraction": 0.05882710611551338
+        },
+        {
+          "time_seconds": 0.6965986394557823,
+          "dominant_400_7000_hz": 409.130859375,
+          "bin_fraction": 0.12322370882354548
+        },
+        {
+          "time_seconds": 0.7430385487528345,
+          "dominant_400_7000_hz": 441.4306640625,
+          "bin_fraction": 0.05855574098969407
+        },
+        {
+          "time_seconds": 0.7894784580498866,
+          "dominant_400_7000_hz": 462.9638671875,
+          "bin_fraction": 0.07734243450440602
+        },
+        {
+          "time_seconds": 0.8359183673469388,
+          "dominant_400_7000_hz": 592.1630859375,
+          "bin_fraction": 0.08548658964316422
+        },
+        {
+          "time_seconds": 0.8823582766439909,
+          "dominant_400_7000_hz": 419.8974609375,
+          "bin_fraction": 0.11212985106483003
+        },
+        {
+          "time_seconds": 0.9287981859410431,
+          "dominant_400_7000_hz": 409.130859375,
+          "bin_fraction": 0.1086715828336414
+        },
+        {
+          "time_seconds": 0.9752380952380952,
+          "dominant_400_7000_hz": 419.8974609375,
+          "bin_fraction": 0.12849455989397993
+        },
+        {
+          "time_seconds": 1.0216780045351475,
+          "dominant_400_7000_hz": 409.130859375,
+          "bin_fraction": 0.09158756561868485
+        },
+        {
+          "time_seconds": 1.0681179138321995,
+          "dominant_400_7000_hz": 419.8974609375,
+          "bin_fraction": 0.07004292021052977
+        },
+        {
+          "time_seconds": 1.1145578231292517,
+          "dominant_400_7000_hz": 419.8974609375,
+          "bin_fraction": 0.08905827300508884
+        }
+      ]
+    },
+    {
+      "name": "car66-2-22050",
+      "sample_rate": 22050,
+      "samples": 22041,
+      "decoded_f32_sha256": "37c76135c613340f27415e64f88de06305c194fa8f6ed5d82e524cc94b4ee17c",
+      "rms": 0.6764445897892043,
+      "peak": 0.980804443359375,
+      "whole_source_band_energy_fractions": {
+        "20-250Hz": 0.9924884362905193,
+        "250-1000Hz": 0.007124726947267961,
+        "1000-4000Hz": 0.0003561391771562072,
+        "4000-10000Hz": 2.9803311391853105e-05,
+        "10000-11026.0Hz": 8.94273664512485e-07
+      },
+      "dominant_peaks": [
+        {
+          "hz": 96.03919967333606,
+          "local_peak_above_median_db": 43.40773821344622,
+          "narrow_bin_fraction": 0.9520349685974051
+        },
+        {
+          "hz": 144.0587995100041,
+          "local_peak_above_median_db": 32.29490475957822,
+          "narrow_bin_fraction": 0.008018300351612662
+        },
+        {
+          "hz": 240.09799918334014,
+          "local_peak_above_median_db": 33.43878825157831,
+          "narrow_bin_fraction": 0.007964111407039245
+        },
+        {
+          "hz": 120.04899959167007,
+          "local_peak_above_median_db": 13.946407107291193,
+          "narrow_bin_fraction": 0.005328831346136843
+        },
+        {
+          "hz": 432.17639853001225,
+          "local_peak_above_median_db": 26.355835982158673,
+          "narrow_bin_fraction": 0.0025977705529968264
+        },
+        {
+          "hz": 336.1371988566762,
+          "local_peak_above_median_db": 27.722964870744487,
+          "narrow_bin_fraction": 0.0012070591777397215
+        },
+        {
+          "hz": 384.15679869334423,
+          "local_peak_above_median_db": 27.460165615215217,
+          "narrow_bin_fraction": 0.0010933639583603464
+        },
+        {
+          "hz": 480.19599836668027,
+          "local_peak_above_median_db": 21.120799910659525,
+          "narrow_bin_fraction": 0.0002725620126383466
+        },
+        {
+          "hz": 168.0685994283381,
+          "local_peak_above_median_db": 17.101979699225545,
+          "narrow_bin_fraction": 0.0003109910859667912
+        },
+        {
+          "hz": 192.07839934667211,
+          "local_peak_above_median_db": 17.655316936039714,
+          "narrow_bin_fraction": 0.00013947834250303793
+        },
+        {
+          "hz": 276.1126990608412,
+          "local_peak_above_median_db": 14.836572983046201,
+          "narrow_bin_fraction": 0.00013407183277298513
+        },
+        {
+          "hz": 312.1273989383422,
+          "local_peak_above_median_db": 16.383450062346434,
+          "narrow_bin_fraction": 0.00012006342103034692
+        },
+        {
+          "hz": 576.2351980400164,
+          "local_peak_above_median_db": 14.877870716232167,
+          "narrow_bin_fraction": 8.804611434860082e-05
+        },
+        {
+          "hz": 216.08819926500612,
+          "local_peak_above_median_db": 11.469096827393862,
+          "narrow_bin_fraction": 7.521642613245963e-05
+        },
+        {
+          "hz": 672.2743977133524,
+          "local_peak_above_median_db": 14.28471367706691,
+          "narrow_bin_fraction": 5.103928777879345e-05
+        },
+        {
+          "hz": 456.18619844834626,
+          "local_peak_above_median_db": 10.036635331844776,
+          "narrow_bin_fraction": 8.52753607957926e-05
+        },
+        {
+          "hz": 743.3033891384239,
+          "local_peak_above_median_db": 9.582289599901747,
+          "narrow_bin_fraction": 2.7883215594887213e-05
+        },
+        {
+          "hz": 600.2449979583504,
+          "local_peak_above_median_db": 11.465568052696733,
+          "narrow_bin_fraction": 3.0510979121624474e-05
+        },
+        {
+          "hz": 561.2290730910576,
+          "local_peak_above_median_db": 4.767344427916461,
+          "narrow_bin_fraction": 1.9650934504716828e-05
+        },
+        {
+          "hz": 528.2155982033483,
+          "local_peak_above_median_db": 10.605884862946258,
+          "narrow_bin_fraction": 1.710251260679155e-05
+        }
+      ],
+      "short_time_dominant": [
+        {
+          "time_seconds": 0.046439909297052155,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.41431156208270714
+        },
+        {
+          "time_seconds": 0.09287981859410431,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.37246966353339533
+        },
+        {
+          "time_seconds": 0.13931972789115646,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.39555963356931007
+        },
+        {
+          "time_seconds": 0.18575963718820862,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.44318350252823563
+        },
+        {
+          "time_seconds": 0.23219954648526078,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.40471770099751875
+        },
+        {
+          "time_seconds": 0.2786394557823129,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.39181426191029667
+        },
+        {
+          "time_seconds": 0.3250793650793651,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.3859738509312502
+        },
+        {
+          "time_seconds": 0.37151927437641724,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.3519540929244511
+        },
+        {
+          "time_seconds": 0.4179591836734694,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.4285077268535032
+        },
+        {
+          "time_seconds": 0.46439909297052157,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.3950560936153146
+        },
+        {
+          "time_seconds": 0.5108390022675737,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.45498228409247593
+        },
+        {
+          "time_seconds": 0.5572789115646258,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.44654747120097077
+        },
+        {
+          "time_seconds": 0.603718820861678,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.3788563716748965
+        },
+        {
+          "time_seconds": 0.6501587301587302,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.3350405148315691
+        },
+        {
+          "time_seconds": 0.6965986394557823,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.3451449228507435
+        },
+        {
+          "time_seconds": 0.7430385487528345,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.3571966062842455
+        },
+        {
+          "time_seconds": 0.7894784580498866,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.3576731957143104
+        },
+        {
+          "time_seconds": 0.8359183673469388,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.35064225730921306
+        },
+        {
+          "time_seconds": 0.8823582766439909,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.36908108629660324
+        },
+        {
+          "time_seconds": 0.9287981859410431,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.33150760586229705
+        }
+      ]
+    },
+    {
+      "name": "car66-3-22050",
+      "sample_rate": 22050,
+      "samples": 24415,
+      "decoded_f32_sha256": "5b89610e081baa7ee2f8bd75791fa16e9f4bf22ae426fd5e3de76cc3f56e37b4",
+      "rms": 0.6029243792756754,
+      "peak": 0.9918212890625,
+      "whole_source_band_energy_fractions": {
+        "20-250Hz": 0.9342100934120016,
+        "250-1000Hz": 0.06119170910354158,
+        "1000-4000Hz": 0.004191552975683809,
+        "4000-10000Hz": 0.00039985717357793083,
+        "10000-11026.0Hz": 6.787335194955279e-06
+      },
+      "dominant_peaks": [
+        {
+          "hz": 111.98853164038499,
+          "local_peak_above_median_db": 51.72311827971103,
+          "narrow_bin_fraction": 0.9217282994070769
+        },
+        {
+          "hz": 447.95412656153997,
+          "local_peak_above_median_db": 39.58193063277676,
+          "narrow_bin_fraction": 0.042066030393728325
+        },
+        {
+          "hz": 223.97706328076998,
+          "local_peak_above_median_db": 36.31258372750771,
+          "narrow_bin_fraction": 0.0066323751141165906
+        },
+        {
+          "hz": 559.9426582019249,
+          "local_peak_above_median_db": 31.966769044378033,
+          "narrow_bin_fraction": 0.004924261998329594
+        },
+        {
+          "hz": 335.965594921155,
+          "local_peak_above_median_db": 34.15538149008807,
+          "narrow_bin_fraction": 0.0042300605536750285
+        },
+        {
+          "hz": 531.9455252918287,
+          "local_peak_above_median_db": 34.63769844171256,
+          "narrow_bin_fraction": 0.0017695677534479539
+        },
+        {
+          "hz": 671.93118984231,
+          "local_peak_above_median_db": 26.213394003244503,
+          "narrow_bin_fraction": 0.0014240186955800965
+        },
+        {
+          "hz": 587.9397911120212,
+          "local_peak_above_median_db": 25.32468464511258,
+          "narrow_bin_fraction": 0.0009291795209449776
+        },
+        {
+          "hz": 279.97132910096246,
+          "local_peak_above_median_db": 26.040037657771997,
+          "narrow_bin_fraction": 0.0005894261665250957
+        },
+        {
+          "hz": 307.9684620110587,
+          "local_peak_above_median_db": 26.54050369981936,
+          "narrow_bin_fraction": 0.0005636054309845963
+        },
+        {
+          "hz": 195.97993037067374,
+          "local_peak_above_median_db": 24.04945614708673,
+          "narrow_bin_fraction": 0.0005840493236569888
+        },
+        {
+          "hz": 1147.8824493139462,
+          "local_peak_above_median_db": 18.838234126455372,
+          "narrow_bin_fraction": 0.00041530614067103173
+        },
+        {
+          "hz": 475.9512594716362,
+          "local_peak_above_median_db": 20.993633901946964,
+          "narrow_bin_fraction": 0.00036931223256599235
+        },
+        {
+          "hz": 839.9139873028874,
+          "local_peak_above_median_db": 25.046471634081033,
+          "narrow_bin_fraction": 0.00036677398662455477
+        },
+        {
+          "hz": 167.9827974605775,
+          "local_peak_above_median_db": 20.46272959638349,
+          "narrow_bin_fraction": 0.00036772120441642763
+        },
+        {
+          "hz": 951.9025189432724,
+          "local_peak_above_median_db": 21.837859459834803,
+          "narrow_bin_fraction": 0.0003514523195450099
+        },
+        {
+          "hz": 83.99139873028875,
+          "local_peak_above_median_db": 13.800908824164575,
+          "narrow_bin_fraction": 0.0003345399392511008
+        },
+        {
+          "hz": 778.5009215646118,
+          "local_peak_above_median_db": 21.149207244519076,
+          "narrow_bin_fraction": 0.000415211980435064
+        },
+        {
+          "hz": 363.96272783125124,
+          "local_peak_above_median_db": 22.008935177720844,
+          "narrow_bin_fraction": 0.0002941350600395653
+        },
+        {
+          "hz": 643.9340569322137,
+          "local_peak_above_median_db": 19.518585411787207,
+          "narrow_bin_fraction": 0.0002453074370347062
+        }
+      ],
+      "short_time_dominant": [
+        {
+          "time_seconds": 0.046439909297052155,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.3988858703134532
+        },
+        {
+          "time_seconds": 0.09287981859410431,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.38660981013430573
+        },
+        {
+          "time_seconds": 0.13931972789115646,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.38441834706305456
+        },
+        {
+          "time_seconds": 0.18575963718820862,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.3922651603948724
+        },
+        {
+          "time_seconds": 0.23219954648526078,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.3931684307900736
+        },
+        {
+          "time_seconds": 0.2786394557823129,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.3874397050793963
+        },
+        {
+          "time_seconds": 0.3250793650793651,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.3639890550121051
+        },
+        {
+          "time_seconds": 0.37151927437641724,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.37918846428900066
+        },
+        {
+          "time_seconds": 0.4179591836734694,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.3713609381991031
+        },
+        {
+          "time_seconds": 0.46439909297052157,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.3913234157568841
+        },
+        {
+          "time_seconds": 0.5108390022675737,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.3907046397592392
+        },
+        {
+          "time_seconds": 0.5572789115646258,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.3855592471220501
+        },
+        {
+          "time_seconds": 0.603718820861678,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.3829248785127176
+        },
+        {
+          "time_seconds": 0.6501587301587302,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.3801007456721603
+        },
+        {
+          "time_seconds": 0.6965986394557823,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.38293202654832026
+        },
+        {
+          "time_seconds": 0.7430385487528345,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.36960139087500504
+        },
+        {
+          "time_seconds": 0.7894784580498866,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.4027158974670742
+        },
+        {
+          "time_seconds": 0.8359183673469388,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.3848757290487918
+        },
+        {
+          "time_seconds": 0.8823582766439909,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.3743157906814049
+        },
+        {
+          "time_seconds": 0.9287981859410431,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.39808293464688627
+        },
+        {
+          "time_seconds": 0.9752380952380952,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.3699096080590916
+        },
+        {
+          "time_seconds": 1.0216780045351475,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.3835275769257411
+        }
+      ]
+    },
+    {
+      "name": "car66-4-22050",
+      "sample_rate": 22050,
+      "samples": 25438,
+      "decoded_f32_sha256": "4e59e5d0f7d68678c352a2426bf5a0f3629e3f4886ff421011ae7f3529b0e109",
+      "rms": 0.5077748258175698,
+      "peak": 0.9988627433776855,
+      "whole_source_band_energy_fractions": {
+        "20-250Hz": 0.713374050641416,
+        "250-1000Hz": 0.16538796348485968,
+        "1000-4000Hz": 0.11582256491992805,
+        "4000-10000Hz": 0.005314324518359586,
+        "10000-11026.0Hz": 0.00010109643543699005
+      },
+      "dominant_peaks": [
+        {
+          "hz": 104.01761144744084,
+          "local_peak_above_median_db": 34.626144057658095,
+          "narrow_bin_fraction": 0.6947497493427525
+        },
+        {
+          "hz": 624.1056686846451,
+          "local_peak_above_median_db": 37.077315045222925,
+          "narrow_bin_fraction": 0.11000550317415667
+        },
+        {
+          "hz": 1352.228948816731,
+          "local_peak_above_median_db": 31.213846965727257,
+          "narrow_bin_fraction": 0.047834829495468856
+        },
+        {
+          "hz": 312.05283434232257,
+          "local_peak_above_median_db": 33.67996799894202,
+          "narrow_bin_fraction": 0.01341181057063487
+        },
+        {
+          "hz": 572.0968629609247,
+          "local_peak_above_median_db": 30.837080018839373,
+          "narrow_bin_fraction": 0.012665309560404266
+        },
+        {
+          "hz": 1144.1937259218494,
+          "local_peak_above_median_db": 26.6238168825755,
+          "narrow_bin_fraction": 0.0083352371837266
+        },
+        {
+          "hz": 520.0880572372042,
+          "local_peak_above_median_db": 33.12007332147352,
+          "narrow_bin_fraction": 0.007081213243157916
+        },
+        {
+          "hz": 1248.2113373692903,
+          "local_peak_above_median_db": 29.210443690967335,
+          "narrow_bin_fraction": 0.007412033957908506
+        },
+        {
+          "hz": 1560.2641717116128,
+          "local_peak_above_median_db": 24.80923076333554,
+          "narrow_bin_fraction": 0.005742363941587915
+        },
+        {
+          "hz": 416.07044578976337,
+          "local_peak_above_median_db": 26.92449060038055,
+          "narrow_bin_fraction": 0.004201366098593828
+        },
+        {
+          "hz": 1872.3170060539353,
+          "local_peak_above_median_db": 27.733578308247107,
+          "narrow_bin_fraction": 0.004656374219809604
+        },
+        {
+          "hz": 260.0440286186021,
+          "local_peak_above_median_db": 25.665199493593672,
+          "narrow_bin_fraction": 0.002671769691200792
+        },
+        {
+          "hz": 676.1144744083655,
+          "local_peak_above_median_db": 24.71717031126984,
+          "narrow_bin_fraction": 0.0023081119101261245
+        },
+        {
+          "hz": 1612.2729774353331,
+          "local_peak_above_median_db": 22.33390625959121,
+          "narrow_bin_fraction": 0.0026081552876324725
+        },
+        {
+          "hz": 728.1232801320859,
+          "local_peak_above_median_db": 22.072197843057516,
+          "narrow_bin_fraction": 0.002410677592516706
+        },
+        {
+          "hz": 884.1496973032472,
+          "local_peak_above_median_db": 27.434745429361648,
+          "narrow_bin_fraction": 0.0021643278470129387
+        },
+        {
+          "hz": 2080.352228948817,
+          "local_peak_above_median_db": 16.618147331772704,
+          "narrow_bin_fraction": 0.0024768190599746545
+        },
+        {
+          "hz": 2340.396257567419,
+          "local_peak_above_median_db": 20.02634681382097,
+          "narrow_bin_fraction": 0.0020172652901657194
+        },
+        {
+          "hz": 1404.2377545404515,
+          "local_peak_above_median_db": 24.097724476983196,
+          "narrow_bin_fraction": 0.0016039183124974415
+        },
+        {
+          "hz": 936.1585030269677,
+          "local_peak_above_median_db": 24.981625983211217,
+          "narrow_bin_fraction": 0.0015249998390983645
+        }
+      ],
+      "short_time_dominant": [
+        {
+          "time_seconds": 0.046439909297052155,
+          "dominant_400_7000_hz": 624.462890625,
+          "bin_fraction": 0.2705980630035133
+        },
+        {
+          "time_seconds": 0.09287981859410431,
+          "dominant_400_7000_hz": 624.462890625,
+          "bin_fraction": 0.2773861737802532
+        },
+        {
+          "time_seconds": 0.13931972789115646,
+          "dominant_400_7000_hz": 624.462890625,
+          "bin_fraction": 0.28128072712709584
+        },
+        {
+          "time_seconds": 0.18575963718820862,
+          "dominant_400_7000_hz": 624.462890625,
+          "bin_fraction": 0.27858787805554847
+        },
+        {
+          "time_seconds": 0.23219954648526078,
+          "dominant_400_7000_hz": 624.462890625,
+          "bin_fraction": 0.2770245133820267
+        },
+        {
+          "time_seconds": 0.2786394557823129,
+          "dominant_400_7000_hz": 624.462890625,
+          "bin_fraction": 0.25774644643244365
+        },
+        {
+          "time_seconds": 0.3250793650793651,
+          "dominant_400_7000_hz": 624.462890625,
+          "bin_fraction": 0.2728000328895743
+        },
+        {
+          "time_seconds": 0.37151927437641724,
+          "dominant_400_7000_hz": 624.462890625,
+          "bin_fraction": 0.27221653747419977
+        },
+        {
+          "time_seconds": 0.4179591836734694,
+          "dominant_400_7000_hz": 624.462890625,
+          "bin_fraction": 0.284499051528855
+        },
+        {
+          "time_seconds": 0.46439909297052157,
+          "dominant_400_7000_hz": 624.462890625,
+          "bin_fraction": 0.2840165609063147
+        },
+        {
+          "time_seconds": 0.5108390022675737,
+          "dominant_400_7000_hz": 624.462890625,
+          "bin_fraction": 0.26270421748762496
+        },
+        {
+          "time_seconds": 0.5572789115646258,
+          "dominant_400_7000_hz": 624.462890625,
+          "bin_fraction": 0.2580274716887707
+        },
+        {
+          "time_seconds": 0.603718820861678,
+          "dominant_400_7000_hz": 624.462890625,
+          "bin_fraction": 0.2813501661252432
+        },
+        {
+          "time_seconds": 0.6501587301587302,
+          "dominant_400_7000_hz": 624.462890625,
+          "bin_fraction": 0.26352574091747494
+        },
+        {
+          "time_seconds": 0.6965986394557823,
+          "dominant_400_7000_hz": 624.462890625,
+          "bin_fraction": 0.28156869044091354
+        },
+        {
+          "time_seconds": 0.7430385487528345,
+          "dominant_400_7000_hz": 624.462890625,
+          "bin_fraction": 0.2812378018447993
+        },
+        {
+          "time_seconds": 0.7894784580498866,
+          "dominant_400_7000_hz": 624.462890625,
+          "bin_fraction": 0.2960496256958546
+        },
+        {
+          "time_seconds": 0.8359183673469388,
+          "dominant_400_7000_hz": 624.462890625,
+          "bin_fraction": 0.2721699258676232
+        },
+        {
+          "time_seconds": 0.8823582766439909,
+          "dominant_400_7000_hz": 624.462890625,
+          "bin_fraction": 0.28167937909755586
+        },
+        {
+          "time_seconds": 0.9287981859410431,
+          "dominant_400_7000_hz": 624.462890625,
+          "bin_fraction": 0.2725612940259639
+        },
+        {
+          "time_seconds": 0.9752380952380952,
+          "dominant_400_7000_hz": 624.462890625,
+          "bin_fraction": 0.2876080098533183
+        },
+        {
+          "time_seconds": 1.0216780045351475,
+          "dominant_400_7000_hz": 624.462890625,
+          "bin_fraction": 0.2835431817126318
+        },
+        {
+          "time_seconds": 1.0681179138321995,
+          "dominant_400_7000_hz": 624.462890625,
+          "bin_fraction": 0.29857528020111807
+        }
+      ]
+    },
+    {
+      "name": "car66-5-22050",
+      "sample_rate": 22050,
+      "samples": 22972,
+      "decoded_f32_sha256": "ddebdc84a9c2f9c758c6eca6918db9c1db3f75b45bdce337b8b3ef9642ff784f",
+      "rms": 0.6717908485991115,
+      "peak": 0.988800048828125,
+      "whole_source_band_energy_fractions": {
+        "20-250Hz": 0.9924684428218097,
+        "250-1000Hz": 0.007022351105386121,
+        "1000-4000Hz": 0.00046016126387759816,
+        "4000-10000Hz": 4.732434711227729e-05,
+        "10000-11026.0Hz": 1.7204618143660528e-06
+      },
+      "dominant_peaks": [
+        {
+          "hz": 95.98641824830229,
+          "local_peak_above_median_db": 41.915744191627546,
+          "narrow_bin_fraction": 0.9719736677098523
+        },
+        {
+          "hz": 119.98302281037786,
+          "local_peak_above_median_db": 28.82118737449961,
+          "narrow_bin_fraction": 0.0037213439069056905
+        },
+        {
+          "hz": 143.97962737245342,
+          "local_peak_above_median_db": 30.813962501436105,
+          "narrow_bin_fraction": 0.0032967065112610994
+        },
+        {
+          "hz": 431.93888211736027,
+          "local_peak_above_median_db": 27.60957142773268,
+          "narrow_bin_fraction": 0.0026847510314196112
+        },
+        {
+          "hz": 239.96604562075572,
+          "local_peak_above_median_db": 27.834742740322987,
+          "narrow_bin_fraction": 0.0011281766208363598
+        },
+        {
+          "hz": 335.952463869058,
+          "local_peak_above_median_db": 25.747021750701492,
+          "narrow_bin_fraction": 0.0009372986062940211
+        },
+        {
+          "hz": 383.94567299320914,
+          "local_peak_above_median_db": 27.471069897234813,
+          "narrow_bin_fraction": 0.0008820600782648786
+        },
+        {
+          "hz": 479.93209124151144,
+          "local_peak_above_median_db": 25.35631049465954,
+          "narrow_bin_fraction": 0.0005743841860472011
+        },
+        {
+          "hz": 215.96944105868013,
+          "local_peak_above_median_db": 23.99974179815791,
+          "narrow_bin_fraction": 0.0004779479048831399
+        },
+        {
+          "hz": 191.97283649660457,
+          "local_peak_above_median_db": 21.390076707627653,
+          "narrow_bin_fraction": 0.00037022325943671336
+        },
+        {
+          "hz": 263.9626501828313,
+          "local_peak_above_median_db": 22.063765656493235,
+          "narrow_bin_fraction": 0.00022548796604616208
+        },
+        {
+          "hz": 287.95925474490684,
+          "local_peak_above_median_db": 19.408472552405986,
+          "narrow_bin_fraction": 0.00013138184049985696
+        },
+        {
+          "hz": 407.9422775552847,
+          "local_peak_above_median_db": 14.53154457951143,
+          "narrow_bin_fraction": 0.00011839449597435762
+        },
+        {
+          "hz": 455.9354866794359,
+          "local_peak_above_median_db": 18.035912791090077,
+          "narrow_bin_fraction": 9.812008873554417e-05
+        },
+        {
+          "hz": 167.976231934529,
+          "local_peak_above_median_db": 18.6059791306406,
+          "narrow_bin_fraction": 9.984325204187668e-05
+        },
+        {
+          "hz": 359.9490684311336,
+          "local_peak_above_median_db": 18.927371004650084,
+          "narrow_bin_fraction": 8.784979787646255e-05
+        },
+        {
+          "hz": 575.9185094898137,
+          "local_peak_above_median_db": 15.755453970320257,
+          "narrow_bin_fraction": 6.361650901879408e-05
+        },
+        {
+          "hz": 815.8845551105694,
+          "local_peak_above_median_db": 17.76347898591101,
+          "narrow_bin_fraction": 4.8450786844649887e-05
+        },
+        {
+          "hz": 527.9253003656626,
+          "local_peak_above_median_db": 16.91461038260457,
+          "narrow_bin_fraction": 3.675309570823904e-05
+        },
+        {
+          "hz": 708.3797666724709,
+          "local_peak_above_median_db": 11.951121706085404,
+          "narrow_bin_fraction": 3.147791142013304e-05
+        }
+      ],
+      "short_time_dominant": [
+        {
+          "time_seconds": 0.046439909297052155,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.295371314934113
+        },
+        {
+          "time_seconds": 0.09287981859410431,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.20958415533889127
+        },
+        {
+          "time_seconds": 0.13931972789115646,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.306287289107358
+        },
+        {
+          "time_seconds": 0.18575963718820862,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.44569124139947996
+        },
+        {
+          "time_seconds": 0.23219954648526078,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.3902188859779352
+        },
+        {
+          "time_seconds": 0.2786394557823129,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.373353688618072
+        },
+        {
+          "time_seconds": 0.3250793650793651,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.35744502618775525
+        },
+        {
+          "time_seconds": 0.37151927437641724,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.3372191768421329
+        },
+        {
+          "time_seconds": 0.4179591836734694,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.33620731496153117
+        },
+        {
+          "time_seconds": 0.46439909297052157,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.3372706764277864
+        },
+        {
+          "time_seconds": 0.5108390022675737,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.2793378937931101
+        },
+        {
+          "time_seconds": 0.5572789115646258,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.43945511274301485
+        },
+        {
+          "time_seconds": 0.603718820861678,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.4028003611544876
+        },
+        {
+          "time_seconds": 0.6501587301587302,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.350528351313515
+        },
+        {
+          "time_seconds": 0.6965986394557823,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.39809792317349385
+        },
+        {
+          "time_seconds": 0.7430385487528345,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.3583732241025571
+        },
+        {
+          "time_seconds": 0.7894784580498866,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.31147644692053605
+        },
+        {
+          "time_seconds": 0.8359183673469388,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.334239002084104
+        },
+        {
+          "time_seconds": 0.8823582766439909,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.41393820324282204
+        },
+        {
+          "time_seconds": 0.9287981859410431,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.3653945685050271
+        },
+        {
+          "time_seconds": 0.9752380952380952,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.38707568429174327
+        }
+      ]
+    },
+    {
+      "name": "car66-6-22050",
+      "sample_rate": 22050,
+      "samples": 25981,
+      "decoded_f32_sha256": "9a93befa7d4bf1131594f60a49ea9335660db44e39a1dec20c1e5b9acc815b93",
+      "rms": 0.606812091141882,
+      "peak": 0.98846435546875,
+      "whole_source_band_energy_fractions": {
+        "20-250Hz": 0.9372562058690155,
+        "250-1000Hz": 0.055271765983163565,
+        "1000-4000Hz": 0.006493884606630934,
+        "4000-10000Hz": 0.0009565522895815234,
+        "10000-11026.0Hz": 2.1591251608516367e-05
+      },
+      "dominant_peaks": [
+        {
+          "hz": 112.02802047650205,
+          "local_peak_above_median_db": 48.58541275769571,
+          "narrow_bin_fraction": 0.9089963187344946
+        },
+        {
+          "hz": 448.1120819060082,
+          "local_peak_above_median_db": 40.968256452355085,
+          "narrow_bin_fraction": 0.040906281785938844
+        },
+        {
+          "hz": 224.0560409530041,
+          "local_peak_above_median_db": 37.1226913894718,
+          "narrow_bin_fraction": 0.019388923875782376
+        },
+        {
+          "hz": 560.1401023825102,
+          "local_peak_above_median_db": 31.107966490929112,
+          "narrow_bin_fraction": 0.003879901745879959
+        },
+        {
+          "hz": 336.08406142950616,
+          "local_peak_above_median_db": 31.306065671346634,
+          "narrow_bin_fraction": 0.001743266606782339
+        },
+        {
+          "hz": 84.02101535737654,
+          "local_peak_above_median_db": 20.755177755235636,
+          "narrow_bin_fraction": 0.001784008087300242
+        },
+        {
+          "hz": 532.1330972633847,
+          "local_peak_above_median_db": 33.18028529034399,
+          "narrow_bin_fraction": 0.0012440772821409067
+        },
+        {
+          "hz": 308.0770563103806,
+          "local_peak_above_median_db": 24.95439330744373,
+          "narrow_bin_fraction": 0.0008436970526402065
+        },
+        {
+          "hz": 280.0700511912551,
+          "local_peak_above_median_db": 25.669694125215756,
+          "narrow_bin_fraction": 0.0007717536183428277
+        },
+        {
+          "hz": 588.1471075016358,
+          "local_peak_above_median_db": 22.400349049990602,
+          "narrow_bin_fraction": 0.0007811372035283644
+        },
+        {
+          "hz": 672.1681228590123,
+          "local_peak_above_median_db": 22.646346926513324,
+          "narrow_bin_fraction": 0.0007491141403915078
+        },
+        {
+          "hz": 168.04203071475308,
+          "local_peak_above_median_db": 22.68716216896038,
+          "narrow_bin_fraction": 0.0006348209352915044
+        },
+        {
+          "hz": 1148.287209884146,
+          "local_peak_above_median_db": 24.46982678795991,
+          "narrow_bin_fraction": 0.0006772401931952983
+        },
+        {
+          "hz": 140.03502559562756,
+          "local_peak_above_median_db": 21.01046024976384,
+          "narrow_bin_fraction": 0.000496414605236301
+        },
+        {
+          "hz": 784.1961433355143,
+          "local_peak_above_median_db": 20.356132359447304,
+          "narrow_bin_fraction": 0.00039631989326263304
+        },
+        {
+          "hz": 196.04903583387858,
+          "local_peak_above_median_db": 19.947426968199288,
+          "narrow_bin_fraction": 0.00040116529753225327
+        },
+        {
+          "hz": 952.2381740502674,
+          "local_peak_above_median_db": 23.69391988089657,
+          "narrow_bin_fraction": 0.0003601472589753082
+        },
+        {
+          "hz": 840.2101535737654,
+          "local_peak_above_median_db": 26.30236951768222,
+          "narrow_bin_fraction": 0.00033564395808944735
+        },
+        {
+          "hz": 616.1541126207612,
+          "local_peak_above_median_db": 22.56641425407635,
+          "narrow_bin_fraction": 0.0003338522426253056
+        },
+        {
+          "hz": 364.09106654863166,
+          "local_peak_above_median_db": 24.813719346392624,
+          "narrow_bin_fraction": 0.00031141527369099017
+        }
+      ],
+      "short_time_dominant": [
+        {
+          "time_seconds": 0.046439909297052155,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.3886760527149233
+        },
+        {
+          "time_seconds": 0.09287981859410431,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.37596165948649807
+        },
+        {
+          "time_seconds": 0.13931972789115646,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.37760921844373396
+        },
+        {
+          "time_seconds": 0.18575963718820862,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.36898382434880544
+        },
+        {
+          "time_seconds": 0.23219954648526078,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.37229368504455423
+        },
+        {
+          "time_seconds": 0.2786394557823129,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.3966402190207062
+        },
+        {
+          "time_seconds": 0.3250793650793651,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.3997012388342272
+        },
+        {
+          "time_seconds": 0.37151927437641724,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.3833859720260346
+        },
+        {
+          "time_seconds": 0.4179591836734694,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.3836553749563769
+        },
+        {
+          "time_seconds": 0.46439909297052157,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.36330172361364105
+        },
+        {
+          "time_seconds": 0.5108390022675737,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.3941935252597604
+        },
+        {
+          "time_seconds": 0.5572789115646258,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.3803888438838782
+        },
+        {
+          "time_seconds": 0.603718820861678,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.38242408078911905
+        },
+        {
+          "time_seconds": 0.6501587301587302,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.3789888248316197
+        },
+        {
+          "time_seconds": 0.6965986394557823,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.39362515284342803
+        },
+        {
+          "time_seconds": 0.7430385487528345,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.39201287939817864
+        },
+        {
+          "time_seconds": 0.7894784580498866,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.38881666770776036
+        },
+        {
+          "time_seconds": 0.8359183673469388,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.3828544292781058
+        },
+        {
+          "time_seconds": 0.8823582766439909,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.3851769169163756
+        },
+        {
+          "time_seconds": 0.9287981859410431,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.3704399929419523
+        },
+        {
+          "time_seconds": 0.9752380952380952,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.36720720009908886
+        },
+        {
+          "time_seconds": 1.0216780045351475,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.36712123581906636
+        },
+        {
+          "time_seconds": 1.0681179138321995,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.39096039455403214
+        },
+        {
+          "time_seconds": 1.1145578231292517,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.4028127595039239
+        }
+      ]
+    },
+    {
+      "name": "car66-7-22050",
+      "sample_rate": 22050,
+      "samples": 22090,
+      "decoded_f32_sha256": "705452c9708d6d7ed4946ea16aed8737d610d3744ae903134725368868caddaf",
+      "rms": 0.5858191617423217,
+      "peak": 1.1050541400909424,
+      "whole_source_band_energy_fractions": {
+        "20-250Hz": 0.7950784902988546,
+        "250-1000Hz": 0.0817467737035805,
+        "1000-4000Hz": 0.10649147229886721,
+        "4000-10000Hz": 0.016506698250130552,
+        "10000-11026.0Hz": 0.00017656544856714407
+      },
+      "dominant_peaks": [
+        {
+          "hz": 108.80262562245358,
+          "local_peak_above_median_db": 35.61902924734988,
+          "narrow_bin_fraction": 0.6897459179027595
+        },
+        {
+          "hz": 217.60525124490715,
+          "local_peak_above_median_db": 41.64498155843485,
+          "narrow_bin_fraction": 0.0650716171864176
+        },
+        {
+          "hz": 272.505658669081,
+          "local_peak_above_median_db": 30.249475046310476,
+          "narrow_bin_fraction": 0.02147037311953288
+        },
+        {
+          "hz": 871.4191942055227,
+          "local_peak_above_median_db": 25.994253137242865,
+          "narrow_bin_fraction": 0.015271357141035632
+        },
+        {
+          "hz": 327.4060660932548,
+          "local_peak_above_median_db": 31.69832764045486,
+          "narrow_bin_fraction": 0.011885210587336078
+        },
+        {
+          "hz": 545.011317338162,
+          "local_peak_above_median_db": 30.1516152487479,
+          "narrow_bin_fraction": 0.010521699974089277
+        },
+        {
+          "hz": 1417.4287007695787,
+          "local_peak_above_median_db": 25.772682834228632,
+          "narrow_bin_fraction": 0.007574593818753666
+        },
+        {
+          "hz": 1635.033952014486,
+          "local_peak_above_median_db": 24.03765394336564,
+          "narrow_bin_fraction": 0.006232507227305016
+        },
+        {
+          "hz": 1362.528293345405,
+          "local_peak_above_median_db": 24.65901070638917,
+          "narrow_bin_fraction": 0.004304721434503554
+        },
+        {
+          "hz": 2016.3422363060206,
+          "local_peak_above_median_db": 22.800553790956425,
+          "narrow_bin_fraction": 0.004253971144136915
+        },
+        {
+          "hz": 2397.650520597555,
+          "local_peak_above_median_db": 22.231042079061627,
+          "narrow_bin_fraction": 0.005330264341210899
+        },
+        {
+          "hz": 1035.1222272521502,
+          "local_peak_above_median_db": 23.715040474223454,
+          "narrow_bin_fraction": 0.0046491557400435875
+        },
+        {
+          "hz": 490.11090991398817,
+          "local_peak_above_median_db": 24.66534571216095,
+          "narrow_bin_fraction": 0.004254426726535198
+        },
+        {
+          "hz": 762.6165685830691,
+          "local_peak_above_median_db": 26.21506134931465,
+          "narrow_bin_fraction": 0.002797358743087977
+        },
+        {
+          "hz": 1307.6278859212312,
+          "local_peak_above_median_db": 23.37200848848058,
+          "narrow_bin_fraction": 0.003794603065213317
+        },
+        {
+          "hz": 2833.8592123132635,
+          "local_peak_above_median_db": 19.22966847104908,
+          "narrow_bin_fraction": 0.003434997946344963
+        },
+        {
+          "hz": 2288.8478949751016,
+          "local_peak_above_median_db": 23.13925030805067,
+          "narrow_bin_fraction": 0.0027622541426295336
+        },
+        {
+          "hz": 435.2105024898143,
+          "local_peak_above_median_db": 21.00094534944415,
+          "narrow_bin_fraction": 0.0024981178085854918
+        },
+        {
+          "hz": 2778.9588048890896,
+          "local_peak_above_median_db": 15.810570116762273,
+          "narrow_bin_fraction": 0.0022193809112128755
+        },
+        {
+          "hz": 653.8139429606156,
+          "local_peak_above_median_db": 23.247774645633466,
+          "narrow_bin_fraction": 0.0023201725039623594
+        }
+      ],
+      "short_time_dominant": [
+        {
+          "time_seconds": 0.046439909297052155,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.0796208989732334
+        },
+        {
+          "time_seconds": 0.09287981859410431,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.07138287181468989
+        },
+        {
+          "time_seconds": 0.13931972789115646,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.05476352010322948
+        },
+        {
+          "time_seconds": 0.18575963718820862,
+          "dominant_400_7000_hz": 872.0947265625,
+          "bin_fraction": 0.05165453590543771
+        },
+        {
+          "time_seconds": 0.23219954648526078,
+          "dominant_400_7000_hz": 872.0947265625,
+          "bin_fraction": 0.0596245333566835
+        },
+        {
+          "time_seconds": 0.2786394557823129,
+          "dominant_400_7000_hz": 872.0947265625,
+          "bin_fraction": 0.06136074364183036
+        },
+        {
+          "time_seconds": 0.3250793650793651,
+          "dominant_400_7000_hz": 872.0947265625,
+          "bin_fraction": 0.053349168704385025
+        },
+        {
+          "time_seconds": 0.37151927437641724,
+          "dominant_400_7000_hz": 872.0947265625,
+          "bin_fraction": 0.07070449845882765
+        },
+        {
+          "time_seconds": 0.4179591836734694,
+          "dominant_400_7000_hz": 872.0947265625,
+          "bin_fraction": 0.05781325009980414
+        },
+        {
+          "time_seconds": 0.46439909297052157,
+          "dominant_400_7000_hz": 872.0947265625,
+          "bin_fraction": 0.06402436563827059
+        },
+        {
+          "time_seconds": 0.5108390022675737,
+          "dominant_400_7000_hz": 872.0947265625,
+          "bin_fraction": 0.06847395141606505
+        },
+        {
+          "time_seconds": 0.5572789115646258,
+          "dominant_400_7000_hz": 872.0947265625,
+          "bin_fraction": 0.060231741613058436
+        },
+        {
+          "time_seconds": 0.603718820861678,
+          "dominant_400_7000_hz": 872.0947265625,
+          "bin_fraction": 0.05783165300818308
+        },
+        {
+          "time_seconds": 0.6501587301587302,
+          "dominant_400_7000_hz": 872.0947265625,
+          "bin_fraction": 0.069301795870801
+        },
+        {
+          "time_seconds": 0.6965986394557823,
+          "dominant_400_7000_hz": 872.0947265625,
+          "bin_fraction": 0.05201518318863832
+        },
+        {
+          "time_seconds": 0.7430385487528345,
+          "dominant_400_7000_hz": 872.0947265625,
+          "bin_fraction": 0.06092982158474806
+        },
+        {
+          "time_seconds": 0.7894784580498866,
+          "dominant_400_7000_hz": 872.0947265625,
+          "bin_fraction": 0.055557314520929664
+        },
+        {
+          "time_seconds": 0.8359183673469388,
+          "dominant_400_7000_hz": 872.0947265625,
+          "bin_fraction": 0.04779717249270358
+        },
+        {
+          "time_seconds": 0.8823582766439909,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.05664713228709015
+        },
+        {
+          "time_seconds": 0.9287981859410431,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.07181677666828128
+        }
+      ]
+    },
+    {
+      "name": "car66-8-22050",
+      "sample_rate": 22050,
+      "samples": 14776,
+      "decoded_f32_sha256": "dab4508a37650d9170da4b81ed40d5727383ffda86f9a18739a6be1e04559f9c",
+      "rms": 0.587584804129875,
+      "peak": 1.0,
+      "whole_source_band_energy_fractions": {
+        "20-250Hz": 0.9463853373337953,
+        "250-1000Hz": 0.030557579077080014,
+        "1000-4000Hz": 0.01961197084982454,
+        "4000-10000Hz": 0.003403200262532888,
+        "10000-11026.0Hz": 4.191247676734543e-05
+      },
+      "dominant_peaks": [
+        {
+          "hz": 107.44450460205739,
+          "local_peak_above_median_db": 11.635223571449806,
+          "narrow_bin_fraction": 0.06872164252276704
+        },
+        {
+          "hz": 88.04480238224147,
+          "local_peak_above_median_db": 3.485787201996129,
+          "narrow_bin_fraction": 0.025210070517550975
+        },
+        {
+          "hz": 217.87357877639414,
+          "local_peak_above_median_db": 6.309735994604968,
+          "narrow_bin_fraction": 0.005813207907298358
+        },
+        {
+          "hz": 125.35192203573362,
+          "local_peak_above_median_db": 2.562929804669251,
+          "narrow_bin_fraction": 0.0056962598845110785
+        },
+        {
+          "hz": 195.48930698429885,
+          "local_peak_above_median_db": 4.386574219740005,
+          "narrow_bin_fraction": 0.003429810758994165
+        },
+        {
+          "hz": 326.81036816459124,
+          "local_peak_above_median_db": 10.32986164774097,
+          "narrow_bin_fraction": 0.002959082485618167
+        },
+        {
+          "hz": 179.07417433676233,
+          "local_peak_above_median_db": 4.652336514327603,
+          "narrow_bin_fraction": 0.002945116278955986
+        },
+        {
+          "hz": 141.76705468327017,
+          "local_peak_above_median_db": 3.785357484972431,
+          "narrow_bin_fraction": 0.002138132135958378
+        },
+        {
+          "hz": 256.672983216026,
+          "local_peak_above_median_db": 4.454684386317026,
+          "narrow_bin_fraction": 0.0024657312309729084
+        },
+        {
+          "hz": 289.50324851109906,
+          "local_peak_above_median_db": 5.773754563382674,
+          "narrow_bin_fraction": 0.0019613216577523632
+        },
+        {
+          "hz": 158.1821873308067,
+          "local_peak_above_median_db": 3.1916218283358875,
+          "narrow_bin_fraction": 0.002553579707201707
+        },
+        {
+          "hz": 273.0881158635625,
+          "local_peak_above_median_db": 3.97988074439608,
+          "narrow_bin_fraction": 0.002391469665600969
+        },
+        {
+          "hz": 871.4943151055766,
+          "local_peak_above_median_db": 14.13489077288024,
+          "narrow_bin_fraction": 0.001034409812358801
+        },
+        {
+          "hz": 544.6839469409854,
+          "local_peak_above_median_db": 17.809182460047722,
+          "narrow_bin_fraction": 0.0009579552144149442
+        },
+        {
+          "hz": 305.9183811586356,
+          "local_peak_above_median_db": 6.057682223542152,
+          "narrow_bin_fraction": 0.0014625973189973935
+        },
+        {
+          "hz": 238.76556578234977,
+          "local_peak_above_median_db": 0.0,
+          "narrow_bin_fraction": 0.0014038055842409197
+        },
+        {
+          "hz": 1634.0518408229561,
+          "local_peak_above_median_db": 15.222261552651881,
+          "narrow_bin_fraction": 0.0006417836247716473
+        },
+        {
+          "hz": 2398.1016513264753,
+          "local_peak_above_median_db": 16.642415175897117,
+          "narrow_bin_fraction": 0.0005371693858552111
+        },
+        {
+          "hz": 1362.4560097455333,
+          "local_peak_above_median_db": 15.127024098187569,
+          "narrow_bin_fraction": 0.0004193793510820064
+        },
+        {
+          "hz": 434.2548727666486,
+          "local_peak_above_median_db": 8.906153651797876,
+          "narrow_bin_fraction": 0.0008329395119299187
+        }
+      ],
+      "short_time_dominant": [
+        {
+          "time_seconds": 0.046439909297052155,
+          "dominant_400_7000_hz": 872.0947265625,
+          "bin_fraction": 0.04357984714528334
+        },
+        {
+          "time_seconds": 0.09287981859410431,
+          "dominant_400_7000_hz": 1378.125,
+          "bin_fraction": 0.018615216590676487
+        },
+        {
+          "time_seconds": 0.13931972789115646,
+          "dominant_400_7000_hz": 549.0966796875,
+          "bin_fraction": 0.035146181365484544
+        },
+        {
+          "time_seconds": 0.18575963718820862,
+          "dominant_400_7000_hz": 549.0966796875,
+          "bin_fraction": 0.04745393946667298
+        },
+        {
+          "time_seconds": 0.23219954648526078,
+          "dominant_400_7000_hz": 1636.5234375,
+          "bin_fraction": 0.024164135018159207
+        },
+        {
+          "time_seconds": 0.2786394557823129,
+          "dominant_400_7000_hz": 872.0947265625,
+          "bin_fraction": 0.03485364334282709
+        },
+        {
+          "time_seconds": 0.3250793650793651,
+          "dominant_400_7000_hz": 452.197265625,
+          "bin_fraction": 0.025579101597066806
+        },
+        {
+          "time_seconds": 0.37151927437641724,
+          "dominant_400_7000_hz": 430.6640625,
+          "bin_fraction": 0.03819189502820775
+        },
+        {
+          "time_seconds": 0.4179591836734694,
+          "dominant_400_7000_hz": 872.0947265625,
+          "bin_fraction": 0.02841248929310838
+        },
+        {
+          "time_seconds": 0.46439909297052157,
+          "dominant_400_7000_hz": 872.0947265625,
+          "bin_fraction": 0.0368335985286242
+        },
+        {
+          "time_seconds": 0.5108390022675737,
+          "dominant_400_7000_hz": 549.0966796875,
+          "bin_fraction": 0.026942408851349058
+        },
+        {
+          "time_seconds": 0.5572789115646258,
+          "dominant_400_7000_hz": 441.4306640625,
+          "bin_fraction": 0.04537258073845074
+        },
+        {
+          "time_seconds": 0.603718820861678,
+          "dominant_400_7000_hz": 549.0966796875,
+          "bin_fraction": 0.04923593234850243
+        }
+      ]
+    },
+    {
+      "name": "gin-accel-24000",
+      "sample_rate": 24000,
+      "samples": 162173,
+      "decoded_f32_sha256": "449ca6b236c4e8bfdd0ac7605cee15a8199552aaef1ded9229c9286301689fff",
+      "rms": 0.5024586406121582,
+      "peak": 1.0449422597885132,
+      "whole_source_band_energy_fractions": {
+        "20-250Hz": 0.6676553573984336,
+        "250-1000Hz": 0.21023134775367117,
+        "1000-4000Hz": 0.10769815895601188,
+        "4000-10000Hz": 0.014167079951361412,
+        "10000-12001.0Hz": 0.00024805594052185154
+      },
+      "dominant_peaks": [
+        {
+          "hz": 86.87019417535595,
+          "local_peak_above_median_db": 5.105171669968551,
+          "narrow_bin_fraction": 0.012096667950207586
+        },
+        {
+          "hz": 105.664938059973,
+          "local_peak_above_median_db": 3.132766299963908,
+          "narrow_bin_fraction": 0.007641044435858617
+        },
+        {
+          "hz": 120.9079193207254,
+          "local_peak_above_median_db": 2.021601330818285,
+          "narrow_bin_fraction": 0.004829197256397009
+        },
+        {
+          "hz": 137.63080167475474,
+          "local_peak_above_median_db": 1.031453701016222,
+          "narrow_bin_fraction": 0.003949186485494504
+        },
+        {
+          "hz": 153.4657433728179,
+          "local_peak_above_median_db": 0.5661039709349793,
+          "narrow_bin_fraction": 0.003341251370904367
+        },
+        {
+          "hz": 264.31033525926017,
+          "local_peak_above_median_db": 3.329203172731309,
+          "narrow_bin_fraction": 0.001966679642095869
+        },
+        {
+          "hz": 246.2555419212816,
+          "local_peak_above_median_db": 3.9711383018010338,
+          "narrow_bin_fraction": 0.0015783103694757658
+        },
+        {
+          "hz": 281.773168159928,
+          "local_peak_above_median_db": 4.987297324659745,
+          "narrow_bin_fraction": 0.0011801118023370481
+        },
+        {
+          "hz": 197.56679595247053,
+          "local_peak_above_median_db": 4.5589947257899075,
+          "narrow_bin_fraction": 0.0010464732156212088
+        },
+        {
+          "hz": 573.7576538634668,
+          "local_peak_above_median_db": 9.59745666601119,
+          "narrow_bin_fraction": 0.0007837013097000554
+        },
+        {
+          "hz": 216.21354972775987,
+          "local_peak_above_median_db": 7.8145310047785435,
+          "narrow_bin_fraction": 0.0006842641080910134
+        },
+        {
+          "hz": 169.3006850708811,
+          "local_peak_above_median_db": 3.522094975724797,
+          "narrow_bin_fraction": 0.0007172110601253656
+        },
+        {
+          "hz": 814.389571630296,
+          "local_peak_above_median_db": 7.02821827230089,
+          "narrow_bin_fraction": 0.000659882935683443
+        },
+        {
+          "hz": 343.92901407755915,
+          "local_peak_above_median_db": 5.8938638433721025,
+          "narrow_bin_fraction": 0.0005025887688890771
+        },
+        {
+          "hz": 615.3428745845487,
+          "local_peak_above_median_db": 7.416470491898756,
+          "narrow_bin_fraction": 0.00046261700111872975
+        },
+        {
+          "hz": 555.1109000881775,
+          "local_peak_above_median_db": 7.042959102162454,
+          "narrow_bin_fraction": 0.0003913572045162191
+        },
+        {
+          "hz": 415.70421710149037,
+          "local_peak_above_median_db": 6.690305006575612,
+          "narrow_bin_fraction": 0.0004911852271297534
+        },
+        {
+          "hz": 301.7518329191666,
+          "local_peak_above_median_db": 9.981511412006018,
+          "narrow_bin_fraction": 0.0003863789991156064
+        },
+        {
+          "hz": 796.6307585109729,
+          "local_peak_above_median_db": 7.462819709469613,
+          "narrow_bin_fraction": 0.00041677438711122113
+        },
+        {
+          "hz": 360.05993599427774,
+          "local_peak_above_median_db": 5.356935116616225,
+          "narrow_bin_fraction": 0.00036481755742369794
+        }
+      ],
+      "short_time_dominant": [
+        {
+          "time_seconds": 0.042666666666666665,
+          "dominant_400_7000_hz": 410.15625,
+          "bin_fraction": 0.053659493280323156
+        },
+        {
+          "time_seconds": 0.08533333333333333,
+          "dominant_400_7000_hz": 703.125,
+          "bin_fraction": 0.053127884380385945
+        },
+        {
+          "time_seconds": 0.128,
+          "dominant_400_7000_hz": 691.40625,
+          "bin_fraction": 0.048817471979082136
+        },
+        {
+          "time_seconds": 0.17066666666666666,
+          "dominant_400_7000_hz": 691.40625,
+          "bin_fraction": 0.06375122059050575
+        },
+        {
+          "time_seconds": 0.21333333333333335,
+          "dominant_400_7000_hz": 714.84375,
+          "bin_fraction": 0.09384912020587026
+        },
+        {
+          "time_seconds": 0.256,
+          "dominant_400_7000_hz": 585.9375,
+          "bin_fraction": 0.07798494149651528
+        },
+        {
+          "time_seconds": 0.2986666666666667,
+          "dominant_400_7000_hz": 503.90625,
+          "bin_fraction": 0.043308413794117644
+        },
+        {
+          "time_seconds": 0.3413333333333333,
+          "dominant_400_7000_hz": 738.28125,
+          "bin_fraction": 0.04793084391342752
+        },
+        {
+          "time_seconds": 0.384,
+          "dominant_400_7000_hz": 574.21875,
+          "bin_fraction": 0.054008510306876735
+        },
+        {
+          "time_seconds": 0.4266666666666667,
+          "dominant_400_7000_hz": 585.9375,
+          "bin_fraction": 0.08461659624512448
+        },
+        {
+          "time_seconds": 0.4693333333333333,
+          "dominant_400_7000_hz": 433.59375,
+          "bin_fraction": 0.03338344249508749
+        },
+        {
+          "time_seconds": 0.512,
+          "dominant_400_7000_hz": 421.875,
+          "bin_fraction": 0.0755646597169925
+        },
+        {
+          "time_seconds": 0.5546666666666666,
+          "dominant_400_7000_hz": 445.3125,
+          "bin_fraction": 0.0631623979155027
+        },
+        {
+          "time_seconds": 0.5973333333333334,
+          "dominant_400_7000_hz": 433.59375,
+          "bin_fraction": 0.07374518777203379
+        },
+        {
+          "time_seconds": 0.64,
+          "dominant_400_7000_hz": 679.6875,
+          "bin_fraction": 0.055034434680565035
+        },
+        {
+          "time_seconds": 0.6826666666666666,
+          "dominant_400_7000_hz": 621.09375,
+          "bin_fraction": 0.11386388038971727
+        },
+        {
+          "time_seconds": 0.7253333333333334,
+          "dominant_400_7000_hz": 410.15625,
+          "bin_fraction": 0.0949656960976773
+        },
+        {
+          "time_seconds": 0.768,
+          "dominant_400_7000_hz": 410.15625,
+          "bin_fraction": 0.10879139666794022
+        },
+        {
+          "time_seconds": 0.8106666666666666,
+          "dominant_400_7000_hz": 726.5625,
+          "bin_fraction": 0.07020235404684078
+        },
+        {
+          "time_seconds": 0.8533333333333334,
+          "dominant_400_7000_hz": 421.875,
+          "bin_fraction": 0.09369790722863942
+        },
+        {
+          "time_seconds": 0.896,
+          "dominant_400_7000_hz": 726.5625,
+          "bin_fraction": 0.08802852900447472
+        },
+        {
+          "time_seconds": 0.9386666666666666,
+          "dominant_400_7000_hz": 738.28125,
+          "bin_fraction": 0.10560184076871267
+        },
+        {
+          "time_seconds": 0.9813333333333333,
+          "dominant_400_7000_hz": 750.0,
+          "bin_fraction": 0.05690271551092673
+        },
+        {
+          "time_seconds": 1.024,
+          "dominant_400_7000_hz": 761.71875,
+          "bin_fraction": 0.11701898616628355
+        },
+        {
+          "time_seconds": 1.0666666666666667,
+          "dominant_400_7000_hz": 750.0,
+          "bin_fraction": 0.10151082604581041
+        },
+        {
+          "time_seconds": 1.1093333333333333,
+          "dominant_400_7000_hz": 457.03125,
+          "bin_fraction": 0.07405013503126481
+        },
+        {
+          "time_seconds": 1.152,
+          "dominant_400_7000_hz": 750.0,
+          "bin_fraction": 0.1436778824357651
+        },
+        {
+          "time_seconds": 1.1946666666666668,
+          "dominant_400_7000_hz": 773.4375,
+          "bin_fraction": 0.10796027146049711
+        },
+        {
+          "time_seconds": 1.2373333333333334,
+          "dominant_400_7000_hz": 785.15625,
+          "bin_fraction": 0.09305540139884623
+        },
+        {
+          "time_seconds": 1.28,
+          "dominant_400_7000_hz": 492.1875,
+          "bin_fraction": 0.05650042200205532
+        },
+        {
+          "time_seconds": 1.3226666666666667,
+          "dominant_400_7000_hz": 750.0,
+          "bin_fraction": 0.08094837761610063
+        },
+        {
+          "time_seconds": 1.3653333333333333,
+          "dominant_400_7000_hz": 761.71875,
+          "bin_fraction": 0.08043950255343967
+        },
+        {
+          "time_seconds": 1.408,
+          "dominant_400_7000_hz": 445.3125,
+          "bin_fraction": 0.09978224783349908
+        },
+        {
+          "time_seconds": 1.4506666666666668,
+          "dominant_400_7000_hz": 445.3125,
+          "bin_fraction": 0.10525862744032957
+        },
+        {
+          "time_seconds": 1.4933333333333334,
+          "dominant_400_7000_hz": 457.03125,
+          "bin_fraction": 0.15209673334625168
+        },
+        {
+          "time_seconds": 1.536,
+          "dominant_400_7000_hz": 457.03125,
+          "bin_fraction": 0.09912711223710091
+        },
+        {
+          "time_seconds": 1.5786666666666667,
+          "dominant_400_7000_hz": 785.15625,
+          "bin_fraction": 0.07813027620693445
+        },
+        {
+          "time_seconds": 1.6213333333333333,
+          "dominant_400_7000_hz": 457.03125,
+          "bin_fraction": 0.08369067560718936
+        },
+        {
+          "time_seconds": 1.664,
+          "dominant_400_7000_hz": 457.03125,
+          "bin_fraction": 0.060628454929201686
+        },
+        {
+          "time_seconds": 1.7066666666666668,
+          "dominant_400_7000_hz": 410.15625,
+          "bin_fraction": 0.15912873410921363
+        },
+        {
+          "time_seconds": 1.7493333333333334,
+          "dominant_400_7000_hz": 410.15625,
+          "bin_fraction": 0.14810747849554687
+        },
+        {
+          "time_seconds": 1.792,
+          "dominant_400_7000_hz": 785.15625,
+          "bin_fraction": 0.118127056749963
+        },
+        {
+          "time_seconds": 1.8346666666666667,
+          "dominant_400_7000_hz": 421.875,
+          "bin_fraction": 0.11028815405306919
+        },
+        {
+          "time_seconds": 1.8773333333333333,
+          "dominant_400_7000_hz": 421.875,
+          "bin_fraction": 0.10464267184838187
+        },
+        {
+          "time_seconds": 1.92,
+          "dominant_400_7000_hz": 820.3125,
+          "bin_fraction": 0.06802079589688788
+        },
+        {
+          "time_seconds": 1.9626666666666666,
+          "dominant_400_7000_hz": 621.09375,
+          "bin_fraction": 0.08623413579191226
+        },
+        {
+          "time_seconds": 2.005333333333333,
+          "dominant_400_7000_hz": 621.09375,
+          "bin_fraction": 0.06416096488717221
+        },
+        {
+          "time_seconds": 2.048,
+          "dominant_400_7000_hz": 562.5,
+          "bin_fraction": 0.07553453970328686
+        },
+        {
+          "time_seconds": 2.0906666666666665,
+          "dominant_400_7000_hz": 410.15625,
+          "bin_fraction": 0.06429526231790082
+        },
+        {
+          "time_seconds": 2.1333333333333333,
+          "dominant_400_7000_hz": 421.875,
+          "bin_fraction": 0.06488305820646333
+        },
+        {
+          "time_seconds": 2.176,
+          "dominant_400_7000_hz": 726.5625,
+          "bin_fraction": 0.055718398428336216
+        },
+        {
+          "time_seconds": 2.2186666666666666,
+          "dominant_400_7000_hz": 914.0625,
+          "bin_fraction": 0.0820879914598042
+        },
+        {
+          "time_seconds": 2.2613333333333334,
+          "dominant_400_7000_hz": 820.3125,
+          "bin_fraction": 0.07872905933662623
+        },
+        {
+          "time_seconds": 2.304,
+          "dominant_400_7000_hz": 562.5,
+          "bin_fraction": 0.11360872670226159
+        },
+        {
+          "time_seconds": 2.3466666666666667,
+          "dominant_400_7000_hz": 574.21875,
+          "bin_fraction": 0.1558584216171875
+        },
+        {
+          "time_seconds": 2.3893333333333335,
+          "dominant_400_7000_hz": 585.9375,
+          "bin_fraction": 0.08758525434865126
+        },
+        {
+          "time_seconds": 2.432,
+          "dominant_400_7000_hz": 410.15625,
+          "bin_fraction": 0.12613295019696413
+        },
+        {
+          "time_seconds": 2.474666666666667,
+          "dominant_400_7000_hz": 410.15625,
+          "bin_fraction": 0.13049563427329527
+        },
+        {
+          "time_seconds": 2.517333333333333,
+          "dominant_400_7000_hz": 421.875,
+          "bin_fraction": 0.19967888822832341
+        },
+        {
+          "time_seconds": 2.56,
+          "dominant_400_7000_hz": 421.875,
+          "bin_fraction": 0.2559015311513055
+        },
+        {
+          "time_seconds": 2.6026666666666665,
+          "dominant_400_7000_hz": 421.875,
+          "bin_fraction": 0.22986770006520613
+        },
+        {
+          "time_seconds": 2.6453333333333333,
+          "dominant_400_7000_hz": 433.59375,
+          "bin_fraction": 0.27784455303068395
+        },
+        {
+          "time_seconds": 2.688,
+          "dominant_400_7000_hz": 433.59375,
+          "bin_fraction": 0.1479179306772743
+        },
+        {
+          "time_seconds": 2.7306666666666666,
+          "dominant_400_7000_hz": 445.3125,
+          "bin_fraction": 0.1311396360384788
+        },
+        {
+          "time_seconds": 2.7733333333333334,
+          "dominant_400_7000_hz": 562.5,
+          "bin_fraction": 0.10067831381021966
+        },
+        {
+          "time_seconds": 2.816,
+          "dominant_400_7000_hz": 574.21875,
+          "bin_fraction": 0.1318764694361367
+        },
+        {
+          "time_seconds": 2.8586666666666667,
+          "dominant_400_7000_hz": 574.21875,
+          "bin_fraction": 0.10768285531520766
+        },
+        {
+          "time_seconds": 2.9013333333333335,
+          "dominant_400_7000_hz": 585.9375,
+          "bin_fraction": 0.16795087301225176
+        },
+        {
+          "time_seconds": 2.944,
+          "dominant_400_7000_hz": 585.9375,
+          "bin_fraction": 0.15123436242032623
+        },
+        {
+          "time_seconds": 2.986666666666667,
+          "dominant_400_7000_hz": 597.65625,
+          "bin_fraction": 0.14763648233436966
+        },
+        {
+          "time_seconds": 3.029333333333333,
+          "dominant_400_7000_hz": 609.375,
+          "bin_fraction": 0.11966535090364468
+        },
+        {
+          "time_seconds": 3.072,
+          "dominant_400_7000_hz": 609.375,
+          "bin_fraction": 0.17158700407761762
+        },
+        {
+          "time_seconds": 3.1146666666666665,
+          "dominant_400_7000_hz": 609.375,
+          "bin_fraction": 0.11171758846668964
+        },
+        {
+          "time_seconds": 3.1573333333333333,
+          "dominant_400_7000_hz": 621.09375,
+          "bin_fraction": 0.08969327824970187
+        },
+        {
+          "time_seconds": 3.2,
+          "dominant_400_7000_hz": 1382.8125,
+          "bin_fraction": 0.051611600167974475
+        },
+        {
+          "time_seconds": 3.2426666666666666,
+          "dominant_400_7000_hz": 515.625,
+          "bin_fraction": 0.07997002644724435
+        },
+        {
+          "time_seconds": 3.2853333333333334,
+          "dominant_400_7000_hz": 515.625,
+          "bin_fraction": 0.10823345125128578
+        },
+        {
+          "time_seconds": 3.328,
+          "dominant_400_7000_hz": 656.25,
+          "bin_fraction": 0.08341674346116568
+        },
+        {
+          "time_seconds": 3.3706666666666667,
+          "dominant_400_7000_hz": 667.96875,
+          "bin_fraction": 0.08416298096687075
+        },
+        {
+          "time_seconds": 3.4133333333333336,
+          "dominant_400_7000_hz": 667.96875,
+          "bin_fraction": 0.12305412116561272
+        },
+        {
+          "time_seconds": 3.456,
+          "dominant_400_7000_hz": 679.6875,
+          "bin_fraction": 0.11241960115449119
+        },
+        {
+          "time_seconds": 3.498666666666667,
+          "dominant_400_7000_hz": 1230.46875,
+          "bin_fraction": 0.0767682830084567
+        },
+        {
+          "time_seconds": 3.541333333333333,
+          "dominant_400_7000_hz": 691.40625,
+          "bin_fraction": 0.0871888404752492
+        },
+        {
+          "time_seconds": 3.584,
+          "dominant_400_7000_hz": 703.125,
+          "bin_fraction": 0.08004822594653543
+        },
+        {
+          "time_seconds": 3.6266666666666665,
+          "dominant_400_7000_hz": 562.5,
+          "bin_fraction": 0.12442269748272274
+        },
+        {
+          "time_seconds": 3.6693333333333333,
+          "dominant_400_7000_hz": 574.21875,
+          "bin_fraction": 0.08770607411544984
+        },
+        {
+          "time_seconds": 3.712,
+          "dominant_400_7000_hz": 574.21875,
+          "bin_fraction": 0.12923573063409766
+        },
+        {
+          "time_seconds": 3.7546666666666666,
+          "dominant_400_7000_hz": 585.9375,
+          "bin_fraction": 0.07675970313946806
+        },
+        {
+          "time_seconds": 3.7973333333333334,
+          "dominant_400_7000_hz": 585.9375,
+          "bin_fraction": 0.057779204199842005
+        },
+        {
+          "time_seconds": 3.84,
+          "dominant_400_7000_hz": 738.28125,
+          "bin_fraction": 0.0728952809601501
+        },
+        {
+          "time_seconds": 3.8826666666666667,
+          "dominant_400_7000_hz": 750.0,
+          "bin_fraction": 0.11955088220150227
+        },
+        {
+          "time_seconds": 3.925333333333333,
+          "dominant_400_7000_hz": 750.0,
+          "bin_fraction": 0.10163817603649955
+        },
+        {
+          "time_seconds": 3.968,
+          "dominant_400_7000_hz": 457.03125,
+          "bin_fraction": 0.05309731396006517
+        },
+        {
+          "time_seconds": 4.010666666666666,
+          "dominant_400_7000_hz": 808.59375,
+          "bin_fraction": 0.05398835782111811
+        },
+        {
+          "time_seconds": 4.053333333333334,
+          "dominant_400_7000_hz": 820.3125,
+          "bin_fraction": 0.03478044842147421
+        },
+        {
+          "time_seconds": 4.096,
+          "dominant_400_7000_hz": 1253.90625,
+          "bin_fraction": 0.04281268051327628
+        },
+        {
+          "time_seconds": 4.1386666666666665,
+          "dominant_400_7000_hz": 468.75,
+          "bin_fraction": 0.03178214658106174
+        },
+        {
+          "time_seconds": 4.181333333333333,
+          "dominant_400_7000_hz": 796.875,
+          "bin_fraction": 0.06149459986064229
+        },
+        {
+          "time_seconds": 4.224,
+          "dominant_400_7000_hz": 808.59375,
+          "bin_fraction": 0.11626715683104362
+        },
+        {
+          "time_seconds": 4.266666666666667,
+          "dominant_400_7000_hz": 808.59375,
+          "bin_fraction": 0.15550489794881503
+        },
+        {
+          "time_seconds": 4.309333333333333,
+          "dominant_400_7000_hz": 820.3125,
+          "bin_fraction": 0.21125060254607833
+        },
+        {
+          "time_seconds": 4.352,
+          "dominant_400_7000_hz": 820.3125,
+          "bin_fraction": 0.18816136335567887
+        },
+        {
+          "time_seconds": 4.394666666666667,
+          "dominant_400_7000_hz": 832.03125,
+          "bin_fraction": 0.1221479399251674
+        },
+        {
+          "time_seconds": 4.437333333333333,
+          "dominant_400_7000_hz": 503.90625,
+          "bin_fraction": 0.05479877269674803
+        },
+        {
+          "time_seconds": 4.48,
+          "dominant_400_7000_hz": 515.625,
+          "bin_fraction": 0.05962074665578666
+        },
+        {
+          "time_seconds": 4.522666666666667,
+          "dominant_400_7000_hz": 515.625,
+          "bin_fraction": 0.09245907688308637
+        },
+        {
+          "time_seconds": 4.565333333333333,
+          "dominant_400_7000_hz": 527.34375,
+          "bin_fraction": 0.09404677279318636
+        },
+        {
+          "time_seconds": 4.608,
+          "dominant_400_7000_hz": 527.34375,
+          "bin_fraction": 0.11434829823271037
+        },
+        {
+          "time_seconds": 4.650666666666667,
+          "dominant_400_7000_hz": 539.0625,
+          "bin_fraction": 0.12848302484715643
+        },
+        {
+          "time_seconds": 4.693333333333333,
+          "dominant_400_7000_hz": 539.0625,
+          "bin_fraction": 0.134182548078195
+        },
+        {
+          "time_seconds": 4.736,
+          "dominant_400_7000_hz": 550.78125,
+          "bin_fraction": 0.12170973442957272
+        },
+        {
+          "time_seconds": 4.778666666666667,
+          "dominant_400_7000_hz": 550.78125,
+          "bin_fraction": 0.17205259182278584
+        },
+        {
+          "time_seconds": 4.8213333333333335,
+          "dominant_400_7000_hz": 562.5,
+          "bin_fraction": 0.11116082567353247
+        },
+        {
+          "time_seconds": 4.864,
+          "dominant_400_7000_hz": 562.5,
+          "bin_fraction": 0.07751025832255161
+        },
+        {
+          "time_seconds": 4.906666666666666,
+          "dominant_400_7000_hz": 1136.71875,
+          "bin_fraction": 0.0478412019513978
+        },
+        {
+          "time_seconds": 4.949333333333334,
+          "dominant_400_7000_hz": 1523.4375,
+          "bin_fraction": 0.04096266707401517
+        },
+        {
+          "time_seconds": 4.992,
+          "dominant_400_7000_hz": 714.84375,
+          "bin_fraction": 0.03232467255946469
+        },
+        {
+          "time_seconds": 5.034666666666666,
+          "dominant_400_7000_hz": 726.5625,
+          "bin_fraction": 0.041186907353452436
+        },
+        {
+          "time_seconds": 5.077333333333334,
+          "dominant_400_7000_hz": 585.9375,
+          "bin_fraction": 0.03509666049224193
+        },
+        {
+          "time_seconds": 5.12,
+          "dominant_400_7000_hz": 785.15625,
+          "bin_fraction": 0.07015481596159262
+        },
+        {
+          "time_seconds": 5.1626666666666665,
+          "dominant_400_7000_hz": 597.65625,
+          "bin_fraction": 0.12754708387534264
+        },
+        {
+          "time_seconds": 5.205333333333333,
+          "dominant_400_7000_hz": 597.65625,
+          "bin_fraction": 0.12681924432864902
+        },
+        {
+          "time_seconds": 5.248,
+          "dominant_400_7000_hz": 609.375,
+          "bin_fraction": 0.1397845608146889
+        },
+        {
+          "time_seconds": 5.290666666666667,
+          "dominant_400_7000_hz": 609.375,
+          "bin_fraction": 0.15698910413479877
+        },
+        {
+          "time_seconds": 5.333333333333333,
+          "dominant_400_7000_hz": 621.09375,
+          "bin_fraction": 0.1341267105303313
+        },
+        {
+          "time_seconds": 5.376,
+          "dominant_400_7000_hz": 621.09375,
+          "bin_fraction": 0.20069012552203794
+        },
+        {
+          "time_seconds": 5.418666666666667,
+          "dominant_400_7000_hz": 632.8125,
+          "bin_fraction": 0.10345002561965885
+        },
+        {
+          "time_seconds": 5.461333333333333,
+          "dominant_400_7000_hz": 632.8125,
+          "bin_fraction": 0.12178145844304983
+        },
+        {
+          "time_seconds": 5.504,
+          "dominant_400_7000_hz": 632.8125,
+          "bin_fraction": 0.09205472439156591
+        },
+        {
+          "time_seconds": 5.546666666666667,
+          "dominant_400_7000_hz": 644.53125,
+          "bin_fraction": 0.06433164765048019
+        },
+        {
+          "time_seconds": 5.589333333333333,
+          "dominant_400_7000_hz": 1078.125,
+          "bin_fraction": 0.056079948169337396
+        },
+        {
+          "time_seconds": 5.632,
+          "dominant_400_7000_hz": 656.25,
+          "bin_fraction": 0.062446967347348704
+        },
+        {
+          "time_seconds": 5.674666666666667,
+          "dominant_400_7000_hz": 445.3125,
+          "bin_fraction": 0.08418846796206225
+        },
+        {
+          "time_seconds": 5.717333333333333,
+          "dominant_400_7000_hz": 445.3125,
+          "bin_fraction": 0.10485605906768644
+        },
+        {
+          "time_seconds": 5.76,
+          "dominant_400_7000_hz": 445.3125,
+          "bin_fraction": 0.09221782391219427
+        },
+        {
+          "time_seconds": 5.802666666666667,
+          "dominant_400_7000_hz": 679.6875,
+          "bin_fraction": 0.08412940590583783
+        },
+        {
+          "time_seconds": 5.8453333333333335,
+          "dominant_400_7000_hz": 457.03125,
+          "bin_fraction": 0.09708490478583227
+        },
+        {
+          "time_seconds": 5.888,
+          "dominant_400_7000_hz": 691.40625,
+          "bin_fraction": 0.07775862364045627
+        },
+        {
+          "time_seconds": 5.930666666666666,
+          "dominant_400_7000_hz": 691.40625,
+          "bin_fraction": 0.08453858763966479
+        },
+        {
+          "time_seconds": 5.973333333333334,
+          "dominant_400_7000_hz": 703.125,
+          "bin_fraction": 0.11689366909691597
+        },
+        {
+          "time_seconds": 6.016,
+          "dominant_400_7000_hz": 703.125,
+          "bin_fraction": 0.09746905056114515
+        },
+        {
+          "time_seconds": 6.058666666666666,
+          "dominant_400_7000_hz": 714.84375,
+          "bin_fraction": 0.0969181124695414
+        },
+        {
+          "time_seconds": 6.101333333333334,
+          "dominant_400_7000_hz": 714.84375,
+          "bin_fraction": 0.06564464357318706
+        },
+        {
+          "time_seconds": 6.144,
+          "dominant_400_7000_hz": 726.5625,
+          "bin_fraction": 0.04553068475566241
+        },
+        {
+          "time_seconds": 6.1866666666666665,
+          "dominant_400_7000_hz": 726.5625,
+          "bin_fraction": 0.05127920855319869
+        },
+        {
+          "time_seconds": 6.229333333333333,
+          "dominant_400_7000_hz": 726.5625,
+          "bin_fraction": 0.05263658090064769
+        },
+        {
+          "time_seconds": 6.272,
+          "dominant_400_7000_hz": 492.1875,
+          "bin_fraction": 0.05333824251963291
+        },
+        {
+          "time_seconds": 6.314666666666667,
+          "dominant_400_7000_hz": 738.28125,
+          "bin_fraction": 0.053672209205833425
+        },
+        {
+          "time_seconds": 6.357333333333333,
+          "dominant_400_7000_hz": 738.28125,
+          "bin_fraction": 0.06601337007608539
+        },
+        {
+          "time_seconds": 6.4,
+          "dominant_400_7000_hz": 621.09375,
+          "bin_fraction": 0.052119053034975694
+        },
+        {
+          "time_seconds": 6.442666666666667,
+          "dominant_400_7000_hz": 750.0,
+          "bin_fraction": 0.07037268033728412
+        },
+        {
+          "time_seconds": 6.485333333333333,
+          "dominant_400_7000_hz": 750.0,
+          "bin_fraction": 0.0517449556015879
+        },
+        {
+          "time_seconds": 6.528,
+          "dominant_400_7000_hz": 761.71875,
+          "bin_fraction": 0.042476568974483854
+        },
+        {
+          "time_seconds": 6.570666666666667,
+          "dominant_400_7000_hz": 761.71875,
+          "bin_fraction": 0.0703020811222605
+        },
+        {
+          "time_seconds": 6.613333333333333,
+          "dominant_400_7000_hz": 761.71875,
+          "bin_fraction": 0.06243340661437992
+        },
+        {
+          "time_seconds": 6.656,
+          "dominant_400_7000_hz": 902.34375,
+          "bin_fraction": 0.06349928285757427
+        },
+        {
+          "time_seconds": 6.698666666666667,
+          "dominant_400_7000_hz": 644.53125,
+          "bin_fraction": 0.058840619687970316
+        }
+      ]
+    },
+    {
+      "name": "gin-decel-24000",
+      "sample_rate": 24000,
+      "samples": 66376,
+      "decoded_f32_sha256": "487b593e8e5e54b5314bd4029ff170c8c4b20ca3826fefd2d411f246e760b27b",
+      "rms": 0.543705389551104,
+      "peak": 0.918849527835846,
+      "whole_source_band_energy_fractions": {
+        "20-250Hz": 0.9072424002156726,
+        "250-1000Hz": 0.08066980218653308,
+        "1000-4000Hz": 0.011901752171972325,
+        "4000-10000Hz": 0.0001744808302789538,
+        "10000-12001.0Hz": 1.1564595543322658e-05
+      },
+      "dominant_peaks": [
+        {
+          "hz": 124.38230685790045,
+          "local_peak_above_median_db": 2.2211601603212037,
+          "narrow_bin_fraction": 0.047524578879091894
+        },
+        {
+          "hz": 144.26901289622754,
+          "local_peak_above_median_db": 0.7205363847034205,
+          "narrow_bin_fraction": 0.02307645015040825
+        },
+        {
+          "hz": 101.24141255875617,
+          "local_peak_above_median_db": 1.8068769980536734,
+          "narrow_bin_fraction": 0.0193159796035211
+        },
+        {
+          "hz": 162.70941304085812,
+          "local_peak_above_median_db": 1.5663297149625879,
+          "narrow_bin_fraction": 0.008656183472117772
+        },
+        {
+          "hz": 81.7162829938532,
+          "local_peak_above_median_db": 3.2451751440967262,
+          "narrow_bin_fraction": 0.005409876525211238
+        },
+        {
+          "hz": 178.2572013980957,
+          "local_peak_above_median_db": 1.815724853343289,
+          "narrow_bin_fraction": 0.0037332036483616548
+        },
+        {
+          "hz": 316.379414246113,
+          "local_peak_above_median_db": 5.430519894562246,
+          "narrow_bin_fraction": 0.001778474483239778
+        },
+        {
+          "hz": 193.80498975533325,
+          "local_peak_above_median_db": 3.3748802154659447,
+          "narrow_bin_fraction": 0.0014080484196604794
+        },
+        {
+          "hz": 905.3874894540195,
+          "local_peak_above_median_db": 8.263118399645474,
+          "narrow_bin_fraction": 0.0008421031097275692
+        },
+        {
+          "hz": 938.6525250090393,
+          "local_peak_above_median_db": 6.683097569264672,
+          "narrow_bin_fraction": 0.0005995362923660639
+        },
+        {
+          "hz": 391.2257442449078,
+          "local_peak_above_median_db": 3.2797682984173724,
+          "narrow_bin_fraction": 0.0007424565527675216
+        },
+        {
+          "hz": 496.08292153790524,
+          "local_peak_above_median_db": 4.841038965318986,
+          "narrow_bin_fraction": 0.0008493282828149935
+        },
+        {
+          "hz": 423.04447390623113,
+          "local_peak_above_median_db": 5.755984690514008,
+          "narrow_bin_fraction": 0.0004136101656402823
+        },
+        {
+          "hz": 511.26913342171866,
+          "local_peak_above_median_db": 2.6318614283546227,
+          "narrow_bin_fraction": 0.0005476970901638165
+        },
+        {
+          "hz": 367.0001205254911,
+          "local_peak_above_median_db": 5.962652588820472,
+          "narrow_bin_fraction": 0.0004803683154832266
+        },
+        {
+          "hz": 335.1813908641678,
+          "local_peak_above_median_db": 5.17967627476242,
+          "narrow_bin_fraction": 0.00041478374588698505
+        },
+        {
+          "hz": 922.0200072315295,
+          "local_peak_above_median_db": 3.919169541491266,
+          "narrow_bin_fraction": 0.0005436114136087952
+        },
+        {
+          "hz": 299.02374352175485,
+          "local_peak_above_median_db": 3.669550425444126,
+          "narrow_bin_fraction": 0.00046239573449802544
+        },
+        {
+          "hz": 479.0888272869712,
+          "local_peak_above_median_db": 6.442815073154341,
+          "narrow_bin_fraction": 0.0002925909561665902
+        },
+        {
+          "hz": 406.4119561287212,
+          "local_peak_above_median_db": 4.10771855220287,
+          "narrow_bin_fraction": 0.00033053030954645194
+        }
+      ],
+      "short_time_dominant": [
+        {
+          "time_seconds": 0.042666666666666665,
+          "dominant_400_7000_hz": 984.375,
+          "bin_fraction": 0.12156185303337035
+        },
+        {
+          "time_seconds": 0.08533333333333333,
+          "dominant_400_7000_hz": 972.65625,
+          "bin_fraction": 0.17833229599904651
+        },
+        {
+          "time_seconds": 0.128,
+          "dominant_400_7000_hz": 972.65625,
+          "bin_fraction": 0.20445148059832152
+        },
+        {
+          "time_seconds": 0.17066666666666666,
+          "dominant_400_7000_hz": 949.21875,
+          "bin_fraction": 0.1776570386379233
+        },
+        {
+          "time_seconds": 0.21333333333333335,
+          "dominant_400_7000_hz": 925.78125,
+          "bin_fraction": 0.1725828785241394
+        },
+        {
+          "time_seconds": 0.256,
+          "dominant_400_7000_hz": 902.34375,
+          "bin_fraction": 0.1944755175013333
+        },
+        {
+          "time_seconds": 0.2986666666666667,
+          "dominant_400_7000_hz": 878.90625,
+          "bin_fraction": 0.15154596033137166
+        },
+        {
+          "time_seconds": 0.3413333333333333,
+          "dominant_400_7000_hz": 433.59375,
+          "bin_fraction": 0.1560766640786816
+        },
+        {
+          "time_seconds": 0.384,
+          "dominant_400_7000_hz": 421.875,
+          "bin_fraction": 0.23243782657228104
+        },
+        {
+          "time_seconds": 0.4266666666666667,
+          "dominant_400_7000_hz": 410.15625,
+          "bin_fraction": 0.3399656730360851
+        },
+        {
+          "time_seconds": 0.4693333333333333,
+          "dominant_400_7000_hz": 410.15625,
+          "bin_fraction": 0.15348504290689022
+        },
+        {
+          "time_seconds": 0.512,
+          "dominant_400_7000_hz": 585.9375,
+          "bin_fraction": 0.130032932537495
+        },
+        {
+          "time_seconds": 0.5546666666666666,
+          "dominant_400_7000_hz": 574.21875,
+          "bin_fraction": 0.09930858160898338
+        },
+        {
+          "time_seconds": 0.5973333333333334,
+          "dominant_400_7000_hz": 937.5,
+          "bin_fraction": 0.10273914308541457
+        },
+        {
+          "time_seconds": 0.64,
+          "dominant_400_7000_hz": 914.0625,
+          "bin_fraction": 0.17207535934740326
+        },
+        {
+          "time_seconds": 0.6826666666666666,
+          "dominant_400_7000_hz": 539.0625,
+          "bin_fraction": 0.12560171844815518
+        },
+        {
+          "time_seconds": 0.7253333333333334,
+          "dominant_400_7000_hz": 527.34375,
+          "bin_fraction": 0.15840637528312246
+        },
+        {
+          "time_seconds": 0.768,
+          "dominant_400_7000_hz": 515.625,
+          "bin_fraction": 0.25284623748428003
+        },
+        {
+          "time_seconds": 0.8106666666666666,
+          "dominant_400_7000_hz": 503.90625,
+          "bin_fraction": 0.4335366210379717
+        },
+        {
+          "time_seconds": 0.8533333333333334,
+          "dominant_400_7000_hz": 492.1875,
+          "bin_fraction": 0.3281536550072564
+        },
+        {
+          "time_seconds": 0.896,
+          "dominant_400_7000_hz": 480.46875,
+          "bin_fraction": 0.18691218625254385
+        },
+        {
+          "time_seconds": 0.9386666666666666,
+          "dominant_400_7000_hz": 937.5,
+          "bin_fraction": 0.14066504887954942
+        },
+        {
+          "time_seconds": 0.9813333333333333,
+          "dominant_400_7000_hz": 925.78125,
+          "bin_fraction": 0.2565435699815448
+        },
+        {
+          "time_seconds": 1.024,
+          "dominant_400_7000_hz": 902.34375,
+          "bin_fraction": 0.18241130770679215
+        },
+        {
+          "time_seconds": 1.0666666666666667,
+          "dominant_400_7000_hz": 433.59375,
+          "bin_fraction": 0.13011079248888244
+        },
+        {
+          "time_seconds": 1.1093333333333333,
+          "dominant_400_7000_hz": 433.59375,
+          "bin_fraction": 0.3235991826271587
+        },
+        {
+          "time_seconds": 1.152,
+          "dominant_400_7000_hz": 421.875,
+          "bin_fraction": 0.2817549369759969
+        },
+        {
+          "time_seconds": 1.1946666666666668,
+          "dominant_400_7000_hz": 410.15625,
+          "bin_fraction": 0.20516875266421855
+        },
+        {
+          "time_seconds": 1.2373333333333334,
+          "dominant_400_7000_hz": 410.15625,
+          "bin_fraction": 0.19774217034240546
+        },
+        {
+          "time_seconds": 1.28,
+          "dominant_400_7000_hz": 925.78125,
+          "bin_fraction": 0.2815023872596138
+        },
+        {
+          "time_seconds": 1.3226666666666667,
+          "dominant_400_7000_hz": 914.0625,
+          "bin_fraction": 0.25006553745814236
+        },
+        {
+          "time_seconds": 1.3653333333333333,
+          "dominant_400_7000_hz": 890.625,
+          "bin_fraction": 0.18026824620843523
+        },
+        {
+          "time_seconds": 1.408,
+          "dominant_400_7000_hz": 867.1875,
+          "bin_fraction": 0.12358254779767248
+        },
+        {
+          "time_seconds": 1.4506666666666668,
+          "dominant_400_7000_hz": 492.1875,
+          "bin_fraction": 0.2116189316623286
+        },
+        {
+          "time_seconds": 1.4933333333333334,
+          "dominant_400_7000_hz": 480.46875,
+          "bin_fraction": 0.2604116759958557
+        },
+        {
+          "time_seconds": 1.536,
+          "dominant_400_7000_hz": 585.9375,
+          "bin_fraction": 0.1429762030915
+        },
+        {
+          "time_seconds": 1.5786666666666667,
+          "dominant_400_7000_hz": 914.0625,
+          "bin_fraction": 0.08296841532458984
+        },
+        {
+          "time_seconds": 1.6213333333333333,
+          "dominant_400_7000_hz": 890.625,
+          "bin_fraction": 0.10176730848297647
+        },
+        {
+          "time_seconds": 1.664,
+          "dominant_400_7000_hz": 925.78125,
+          "bin_fraction": 0.08568443137660742
+        },
+        {
+          "time_seconds": 1.7066666666666668,
+          "dominant_400_7000_hz": 914.0625,
+          "bin_fraction": 0.08825051992748781
+        },
+        {
+          "time_seconds": 1.7493333333333334,
+          "dominant_400_7000_hz": 421.875,
+          "bin_fraction": 0.18226200147340704
+        },
+        {
+          "time_seconds": 1.792,
+          "dominant_400_7000_hz": 410.15625,
+          "bin_fraction": 0.2702790173609826
+        },
+        {
+          "time_seconds": 1.8346666666666667,
+          "dominant_400_7000_hz": 410.15625,
+          "bin_fraction": 0.21652374872370173
+        },
+        {
+          "time_seconds": 1.8773333333333333,
+          "dominant_400_7000_hz": 914.0625,
+          "bin_fraction": 0.07513685837599468
+        },
+        {
+          "time_seconds": 1.92,
+          "dominant_400_7000_hz": 773.4375,
+          "bin_fraction": 0.10491240852435925
+        },
+        {
+          "time_seconds": 1.9626666666666666,
+          "dominant_400_7000_hz": 761.71875,
+          "bin_fraction": 0.1807883684573298
+        },
+        {
+          "time_seconds": 2.005333333333333,
+          "dominant_400_7000_hz": 750.0,
+          "bin_fraction": 0.10275092413762162
+        },
+        {
+          "time_seconds": 2.048,
+          "dominant_400_7000_hz": 914.0625,
+          "bin_fraction": 0.1040757963108958
+        },
+        {
+          "time_seconds": 2.0906666666666665,
+          "dominant_400_7000_hz": 445.3125,
+          "bin_fraction": 0.09792085914769386
+        },
+        {
+          "time_seconds": 2.1333333333333333,
+          "dominant_400_7000_hz": 843.75,
+          "bin_fraction": 0.05316403170228449
+        },
+        {
+          "time_seconds": 2.176,
+          "dominant_400_7000_hz": 785.15625,
+          "bin_fraction": 0.05482729256797604
+        },
+        {
+          "time_seconds": 2.2186666666666666,
+          "dominant_400_7000_hz": 925.78125,
+          "bin_fraction": 0.1564592985025325
+        },
+        {
+          "time_seconds": 2.2613333333333334,
+          "dominant_400_7000_hz": 410.15625,
+          "bin_fraction": 0.1165659955790031
+        },
+        {
+          "time_seconds": 2.304,
+          "dominant_400_7000_hz": 808.59375,
+          "bin_fraction": 0.12350081000256781
+        },
+        {
+          "time_seconds": 2.3466666666666667,
+          "dominant_400_7000_hz": 410.15625,
+          "bin_fraction": 0.09490577848508865
+        },
+        {
+          "time_seconds": 2.3893333333333335,
+          "dominant_400_7000_hz": 550.78125,
+          "bin_fraction": 0.10259219160987718
+        },
+        {
+          "time_seconds": 2.432,
+          "dominant_400_7000_hz": 457.03125,
+          "bin_fraction": 0.0931769542525217
+        },
+        {
+          "time_seconds": 2.474666666666667,
+          "dominant_400_7000_hz": 457.03125,
+          "bin_fraction": 0.19741150930449686
+        },
+        {
+          "time_seconds": 2.517333333333333,
+          "dominant_400_7000_hz": 445.3125,
+          "bin_fraction": 0.16875021798550882
+        },
+        {
+          "time_seconds": 2.56,
+          "dominant_400_7000_hz": 445.3125,
+          "bin_fraction": 0.2399151163974019
+        },
+        {
+          "time_seconds": 2.6026666666666665,
+          "dominant_400_7000_hz": 433.59375,
+          "bin_fraction": 0.17222437539906238
+        },
+        {
+          "time_seconds": 2.6453333333333333,
+          "dominant_400_7000_hz": 773.4375,
+          "bin_fraction": 0.09106461267123588
+        },
+        {
+          "time_seconds": 2.688,
+          "dominant_400_7000_hz": 410.15625,
+          "bin_fraction": 0.07880887421959674
+        }
+      ]
+    }
+  ]
+}

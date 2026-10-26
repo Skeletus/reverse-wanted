@@ -1,0 +1,208 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+006b37b0 <.text+0x2b27b0>:
+  6b37b0:	6a ff                	push   0xffffffff
+  6b37b2:	68 c0 d3 87 00       	push   0x87d3c0
+  6b37b7:	64 a1 00 00 00 00    	mov    eax,fs:0x0
+  6b37bd:	50                   	push   eax
+  6b37be:	64 89 25 00 00 00 00 	mov    DWORD PTR fs:0x0,esp
+  6b37c5:	51                   	push   ecx
+  6b37c6:	53                   	push   ebx
+  6b37c7:	55                   	push   ebp
+  6b37c8:	56                   	push   esi
+  6b37c9:	57                   	push   edi
+  6b37ca:	8b 7c 24 24          	mov    edi,DWORD PTR [esp+0x24]
+  6b37ce:	33 db                	xor    ebx,ebx
+  6b37d0:	53                   	push   ebx
+  6b37d1:	8b f1                	mov    esi,ecx
+  6b37d3:	57                   	push   edi
+  6b37d4:	89 74 24 18          	mov    DWORD PTR [esp+0x18],esi
+  6b37d8:	e8 a3 3c fc ff       	call   0x677480
+  6b37dd:	8b 47 04             	mov    eax,DWORD PTR [edi+0x4]
+  6b37e0:	3b c3                	cmp    eax,ebx
+  6b37e2:	89 5c 24 1c          	mov    DWORD PTR [esp+0x1c],ebx
+  6b37e6:	74 05                	je     0x6b37ed
+  6b37e8:	8d 48 10             	lea    ecx,[eax+0x10]
+  6b37eb:	eb 02                	jmp    0x6b37ef
+  6b37ed:	33 c9                	xor    ecx,ecx
+  6b37ef:	8d 6e 4c             	lea    ebp,[esi+0x4c]
+  6b37f2:	55                   	push   ebp
+  6b37f3:	68 10 40 40 00       	push   0x404010
+  6b37f8:	c7 45 00 70 09 89 00 	mov    DWORD PTR [ebp+0x0],0x890970
+  6b37ff:	89 4d 04             	mov    DWORD PTR [ebp+0x4],ecx
+  6b3802:	e8 29 41 f2 ff       	call   0x5d7930
+  6b3807:	c7 45 00 dc ae 8a 00 	mov    DWORD PTR [ebp+0x0],0x8aaedc
+  6b380e:	8b 47 04             	mov    eax,DWORD PTR [edi+0x4]
+  6b3811:	3b c3                	cmp    eax,ebx
+  6b3813:	c6 44 24 1c 01       	mov    BYTE PTR [esp+0x1c],0x1
+  6b3818:	74 05                	je     0x6b381f
+  6b381a:	8d 48 10             	lea    ecx,[eax+0x10]
+  6b381d:	eb 02                	jmp    0x6b3821
+  6b381f:	33 c9                	xor    ecx,ecx
+  6b3821:	8d 6e 54             	lea    ebp,[esi+0x54]
+  6b3824:	55                   	push   ebp
+  6b3825:	68 20 40 40 00       	push   0x404020
+  6b382a:	c7 45 00 70 09 89 00 	mov    DWORD PTR [ebp+0x0],0x890970
+  6b3831:	89 4d 04             	mov    DWORD PTR [ebp+0x4],ecx
+  6b3834:	e8 f7 40 f2 ff       	call   0x5d7930
+  6b3839:	c7 45 00 30 af 8a 00 	mov    DWORD PTR [ebp+0x0],0x8aaf30
+  6b3840:	c7 46 5c b0 94 8a 00 	mov    DWORD PTR [esi+0x5c],0x8a94b0
+  6b3847:	8b 47 04             	mov    eax,DWORD PTR [edi+0x4]
+  6b384a:	3b c3                	cmp    eax,ebx
+  6b384c:	c6 44 24 1c 02       	mov    BYTE PTR [esp+0x1c],0x2
+  6b3851:	74 05                	je     0x6b3858
+  6b3853:	8d 48 10             	lea    ecx,[eax+0x10]
+  6b3856:	eb 02                	jmp    0x6b385a
+  6b3858:	33 c9                	xor    ecx,ecx
+  6b385a:	8d 6e 60             	lea    ebp,[esi+0x60]
+  6b385d:	55                   	push   ebp
+  6b385e:	68 10 a9 68 00       	push   0x68a910
+  6b3863:	c7 45 00 70 09 89 00 	mov    DWORD PTR [ebp+0x0],0x890970
+  6b386a:	89 4d 04             	mov    DWORD PTR [ebp+0x4],ecx
+  6b386d:	e8 be 40 f2 ff       	call   0x5d7930
+  6b3872:	c7 45 00 1c af 8a 00 	mov    DWORD PTR [ebp+0x0],0x8aaf1c
+  6b3879:	8b 47 04             	mov    eax,DWORD PTR [edi+0x4]
+  6b387c:	3b c3                	cmp    eax,ebx
+  6b387e:	c6 44 24 1c 03       	mov    BYTE PTR [esp+0x1c],0x3
+  6b3883:	74 05                	je     0x6b388a
+  6b3885:	8d 48 10             	lea    ecx,[eax+0x10]
+  6b3888:	eb 02                	jmp    0x6b388c
+  6b388a:	33 c9                	xor    ecx,ecx
+  6b388c:	8d 6e 68             	lea    ebp,[esi+0x68]
+  6b388f:	55                   	push   ebp
+  6b3890:	68 a0 a8 68 00       	push   0x68a8a0
+  6b3895:	c7 45 00 70 09 89 00 	mov    DWORD PTR [ebp+0x0],0x890970
+  6b389c:	89 4d 04             	mov    DWORD PTR [ebp+0x4],ecx
+  6b389f:	e8 8c 40 f2 ff       	call   0x5d7930
+  6b38a4:	c7 45 00 14 af 8a 00 	mov    DWORD PTR [ebp+0x0],0x8aaf14
+  6b38ab:	8b 47 04             	mov    eax,DWORD PTR [edi+0x4]
+  6b38ae:	3b c3                	cmp    eax,ebx
+  6b38b0:	c6 44 24 1c 04       	mov    BYTE PTR [esp+0x1c],0x4
+  6b38b5:	74 05                	je     0x6b38bc
+  6b38b7:	8d 48 10             	lea    ecx,[eax+0x10]
+  6b38ba:	eb 02                	jmp    0x6b38be
+  6b38bc:	33 c9                	xor    ecx,ecx
+  6b38be:	8d 6e 70             	lea    ebp,[esi+0x70]
+  6b38c1:	55                   	push   ebp
+  6b38c2:	68 90 83 66 00       	push   0x668390
+  6b38c7:	c7 45 00 70 09 89 00 	mov    DWORD PTR [ebp+0x0],0x890970
+  6b38ce:	89 4d 04             	mov    DWORD PTR [ebp+0x4],ecx
+  6b38d1:	e8 5a 40 f2 ff       	call   0x5d7930
+  6b38d6:	c7 45 00 7c af 8a 00 	mov    DWORD PTR [ebp+0x0],0x8aaf7c
+  6b38dd:	8b 7f 04             	mov    edi,DWORD PTR [edi+0x4]
+  6b38e0:	3b fb                	cmp    edi,ebx
+  6b38e2:	c6 44 24 1c 05       	mov    BYTE PTR [esp+0x1c],0x5
+  6b38e7:	74 05                	je     0x6b38ee
+  6b38e9:	8d 4f 10             	lea    ecx,[edi+0x10]
+  6b38ec:	eb 02                	jmp    0x6b38f0
+  6b38ee:	33 c9                	xor    ecx,ecx
+  6b38f0:	8d 7e 78             	lea    edi,[esi+0x78]
+  6b38f3:	57                   	push   edi
+  6b38f4:	68 50 42 60 00       	push   0x604250
+  6b38f9:	c7 07 70 09 89 00    	mov    DWORD PTR [edi],0x890970
+  6b38ff:	89 4f 04             	mov    DWORD PTR [edi+0x4],ecx
+  6b3902:	e8 29 40 f2 ff       	call   0x5d7930
+  6b3907:	c7 07 c8 b1 8a 00    	mov    DWORD PTR [edi],0x8ab1c8
+  6b390d:	8b 46 34             	mov    eax,DWORD PTR [esi+0x34]
+  6b3910:	c7 07 a0 b6 8a 00    	mov    DWORD PTR [edi],0x8ab6a0
+  6b3916:	c7 45 00 b8 b6 8a 00 	mov    DWORD PTR [ebp+0x0],0x8ab6b8
+  6b391d:	53                   	push   ebx
+  6b391e:	bd 00 00 80 3f       	mov    ebp,0x3f800000
+  6b3923:	8d be 1c 01 00 00    	lea    edi,[esi+0x11c]
+  6b3929:	50                   	push   eax
+  6b392a:	8b cf                	mov    ecx,edi
+  6b392c:	c6 44 24 24 06       	mov    BYTE PTR [esp+0x24],0x6
+  6b3931:	c7 06 58 b7 8a 00    	mov    DWORD PTR [esi],0x8ab758
+  6b3937:	c7 46 08 50 b7 8a 00 	mov    DWORD PTR [esi+0x8],0x8ab750
+  6b393e:	c7 46 4c 20 b7 8a 00 	mov    DWORD PTR [esi+0x4c],0x8ab720
+  6b3945:	c7 46 54 e0 b6 8a 00 	mov    DWORD PTR [esi+0x54],0x8ab6e0
+  6b394c:	c7 46 5c dc b6 8a 00 	mov    DWORD PTR [esi+0x5c],0x8ab6dc
+  6b3953:	c7 46 60 c8 b6 8a 00 	mov    DWORD PTR [esi+0x60],0x8ab6c8
+  6b395a:	c7 46 68 c0 b6 8a 00 	mov    DWORD PTR [esi+0x68],0x8ab6c0
+  6b3961:	89 9e 80 00 00 00    	mov    DWORD PTR [esi+0x80],ebx
+  6b3967:	c7 86 84 00 00 00 01 	mov    DWORD PTR [esi+0x84],0x1
+  6b396e:	00 00 00 
+  6b3971:	89 9e 88 00 00 00    	mov    DWORD PTR [esi+0x88],ebx
+  6b3977:	89 9e 8c 00 00 00    	mov    DWORD PTR [esi+0x8c],ebx
+  6b397d:	89 9e 90 00 00 00    	mov    DWORD PTR [esi+0x90],ebx
+  6b3983:	89 9e 94 00 00 00    	mov    DWORD PTR [esi+0x94],ebx
+  6b3989:	89 9e 98 00 00 00    	mov    DWORD PTR [esi+0x98],ebx
+  6b398f:	89 9e ec 00 00 00    	mov    DWORD PTR [esi+0xec],ebx
+  6b3995:	89 9e f0 00 00 00    	mov    DWORD PTR [esi+0xf0],ebx
+  6b399b:	89 9e f4 00 00 00    	mov    DWORD PTR [esi+0xf4],ebx
+  6b39a1:	89 ae f8 00 00 00    	mov    DWORD PTR [esi+0xf8],ebp
+  6b39a7:	89 ae fc 00 00 00    	mov    DWORD PTR [esi+0xfc],ebp
+  6b39ad:	89 9e 00 01 00 00    	mov    DWORD PTR [esi+0x100],ebx
+  6b39b3:	89 9e 04 01 00 00    	mov    DWORD PTR [esi+0x104],ebx
+  6b39b9:	88 9e 08 01 00 00    	mov    BYTE PTR [esi+0x108],bl
+  6b39bf:	89 9e 0c 01 00 00    	mov    DWORD PTR [esi+0x10c],ebx
+  6b39c5:	89 9e 10 01 00 00    	mov    DWORD PTR [esi+0x110],ebx
+  6b39cb:	89 9e 14 01 00 00    	mov    DWORD PTR [esi+0x114],ebx
+  6b39d1:	e8 aa 21 ff ff       	call   0x6a5b80
+  6b39d6:	50                   	push   eax
+  6b39d7:	8b cf                	mov    ecx,edi
+  6b39d9:	e8 92 1c ff ff       	call   0x6a5670
+  6b39de:	8b 46 34             	mov    eax,DWORD PTR [esi+0x34]
+  6b39e1:	53                   	push   ebx
+  6b39e2:	8d be 30 01 00 00    	lea    edi,[esi+0x130]
+  6b39e8:	50                   	push   eax
+  6b39e9:	8b cf                	mov    ecx,edi
+  6b39eb:	c6 44 24 24 07       	mov    BYTE PTR [esp+0x24],0x7
+  6b39f0:	e8 6b 22 ff ff       	call   0x6a5c60
+  6b39f5:	50                   	push   eax
+  6b39f6:	8b cf                	mov    ecx,edi
+  6b39f8:	e8 03 1c ff ff       	call   0x6a5600
+  6b39fd:	8b 46 34             	mov    eax,DWORD PTR [esi+0x34]
+  6b3a00:	53                   	push   ebx
+  6b3a01:	8d be 44 01 00 00    	lea    edi,[esi+0x144]
+  6b3a07:	50                   	push   eax
+  6b3a08:	8b cf                	mov    ecx,edi
+  6b3a0a:	c6 44 24 24 08       	mov    BYTE PTR [esp+0x24],0x8
+  6b3a0f:	e8 2c 23 ff ff       	call   0x6a5d40
+  6b3a14:	50                   	push   eax
+  6b3a15:	8b cf                	mov    ecx,edi
+  6b3a17:	e8 04 1b ff ff       	call   0x6a5520
+  6b3a1c:	8b 46 34             	mov    eax,DWORD PTR [esi+0x34]
+  6b3a1f:	53                   	push   ebx
+  6b3a20:	8d be 58 01 00 00    	lea    edi,[esi+0x158]
+  6b3a26:	50                   	push   eax
+  6b3a27:	8b cf                	mov    ecx,edi
+  6b3a29:	c6 44 24 24 09       	mov    BYTE PTR [esp+0x24],0x9
+  6b3a2e:	e8 6d 20 ff ff       	call   0x6a5aa0
+  6b3a33:	50                   	push   eax
+  6b3a34:	8b cf                	mov    ecx,edi
+  6b3a36:	e8 55 1b ff ff       	call   0x6a5590
+  6b3a3b:	c6 44 24 1c 0a       	mov    BYTE PTR [esp+0x1c],0xa
+  6b3a40:	8b 46 34             	mov    eax,DWORD PTR [esi+0x34]
+  6b3a43:	53                   	push   ebx
+  6b3a44:	8d be 6c 01 00 00    	lea    edi,[esi+0x16c]
+  6b3a4a:	50                   	push   eax
+  6b3a4b:	8b cf                	mov    ecx,edi
+  6b3a4d:	e8 8e 1e ff ff       	call   0x6a58e0
+  6b3a52:	50                   	push   eax
+  6b3a53:	8b cf                	mov    ecx,edi
+  6b3a55:	e8 76 19 ff ff       	call   0x6a53d0
+  6b3a5a:	89 9e 80 01 00 00    	mov    DWORD PTR [esi+0x180],ebx
+  6b3a60:	89 9e 84 01 00 00    	mov    DWORD PTR [esi+0x184],ebx
+  6b3a66:	89 9e 88 01 00 00    	mov    DWORD PTR [esi+0x188],ebx
+  6b3a6c:	89 9e 8c 01 00 00    	mov    DWORD PTR [esi+0x18c],ebx
+  6b3a72:	89 9e 90 01 00 00    	mov    DWORD PTR [esi+0x190],ebx
+  6b3a78:	89 9e 94 01 00 00    	mov    DWORD PTR [esi+0x194],ebx
+  6b3a7e:	89 9e 98 01 00 00    	mov    DWORD PTR [esi+0x198],ebx
+  6b3a84:	89 9e 9c 01 00 00    	mov    DWORD PTR [esi+0x19c],ebx
+  6b3a8a:	89 9e a0 01 00 00    	mov    DWORD PTR [esi+0x1a0],ebx
+  6b3a90:	8b 46 34             	mov    eax,DWORD PTR [esi+0x34]
+  6b3a93:	88 9e a4 01 00 00    	mov    BYTE PTR [esi+0x1a4],bl
+  6b3a99:	89 9e a8 01 00 00    	mov    DWORD PTR [esi+0x1a8],ebx
+  6b3a9f:	89 5e 44             	mov    DWORD PTR [esi+0x44],ebx
+  6b3aa2:	8b 48 04             	mov    ecx,DWORD PTR [eax+0x4]
+  6b3aa5:	68 90 3f 40 00       	push   0x403f90
+  6b3aaa:	c6 44 24 20 0b       	mov    BYTE PTR [esp+0x20],0xb
+  6b3aaf:	e8 3c 1f f2 ff       	call   0x5d59f0
+  6b3ab4:	89 86 10 01 00 00    	mov    DWORD PTR [esi+0x110],eax
+  6b3aba:	8b 46 34             	mov    eax,DWORD PTR [esi+0x34]
+  6b3abd:	8b 48 04             	mov    ecx,DWORD PTR [eax+0x4]

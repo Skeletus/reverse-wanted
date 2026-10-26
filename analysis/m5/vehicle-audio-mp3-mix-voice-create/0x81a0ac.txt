@@ -1,0 +1,42 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 0081a0ac
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[0081a0ac, 0081a0d2]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void M5_0x81a0ac(int param_1,undefined2 param_2)
+
+{
+  int iVar1;
+  
+  iVar1 = param_1 * 0x90 + _DAT_009c21f4;
+  if (*(char *)(iVar1 + 0x23) == '\x01') {
+    *(undefined2 *)(iVar1 + 0x1c) = param_2;
+    func_0x0081f207(param_1);
+  }
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+0081a0ac MOV ECX,dword ptr [ESP + 0x4]
+0081a0b0 LEA EAX,[ECX + ECX*0x8]
+0081a0b3 SHL EAX,0x4
+0081a0b6 ADD EAX,dword ptr [0x009c21f4]
+  READ -> 009c21f4
+0081a0bc CMP byte ptr [EAX + 0x23],0x1
+0081a0c0 JNZ 0x0081a0d2
+  CONDITIONAL_JUMP -> 0081a0d2
+0081a0c2 MOV DX,word ptr [ESP + 0x8]
+0081a0c7 PUSH ECX
+0081a0c8 MOV word ptr [EAX + 0x1c],DX
+0081a0cc CALL 0x0081f207
+  UNCONDITIONAL_CALL -> 0081f207
+0081a0d1 POP ECX
+0081a0d2 RET
+
+ENTRY XREFS (bounded to decoded seeds)

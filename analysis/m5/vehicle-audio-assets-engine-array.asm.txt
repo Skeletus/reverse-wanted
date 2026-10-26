@@ -1,0 +1,49 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+004d21f0 <.text+0xd11f0>:
+  4d21f0:	6a ff                	push   $0xffffffff
+  4d21f2:	68 68 c8 86 00       	push   $0x86c868
+  4d21f7:	64 a1 00 00 00 00    	mov    %fs:0x0,%eax
+  4d21fd:	50                   	push   %eax
+  4d21fe:	64 89 25 00 00 00 00 	mov    %esp,%fs:0x0
+  4d2205:	83 ec 10             	sub    $0x10,%esp
+  4d2208:	56                   	push   %esi
+  4d2209:	68 e6 b0 ea 50       	push   $0x50eab0e6
+  4d220e:	8d 44 24 08          	lea    0x8(%esp),%eax
+  4d2212:	50                   	push   %eax
+  4d2213:	e8 a8 24 f8 ff       	call   0x4546c0
+  4d2218:	8b c8                	mov    %eax,%ecx
+  4d221a:	c7 44 24 1c 00 00 00 	movl   $0x0,0x1c(%esp)
+  4d2221:	00 
+  4d2222:	e8 19 0b f8 ff       	call   0x452d40
+  4d2227:	8d 4c 24 04          	lea    0x4(%esp),%ecx
+  4d222b:	8b f0                	mov    %eax,%esi
+  4d222d:	c7 44 24 1c ff ff ff 	movl   $0xffffffff,0x1c(%esp)
+  4d2234:	ff 
+  4d2235:	e8 96 09 f8 ff       	call   0x452bd0
+  4d223a:	8b 4c 24 14          	mov    0x14(%esp),%ecx
+  4d223e:	8b c6                	mov    %esi,%eax
+  4d2240:	5e                   	pop    %esi
+  4d2241:	64 89 0d 00 00 00 00 	mov    %ecx,%fs:0x0
+  4d2248:	83 c4 1c             	add    $0x1c,%esp
+  4d224b:	c3                   	ret
+  4d224c:	cc                   	int3
+  4d224d:	cc                   	int3
+  4d224e:	cc                   	int3
+  4d224f:	cc                   	int3
+  4d2250:	8b 41 08             	mov    0x8(%ecx),%eax
+  4d2253:	83 c0 4c             	add    $0x4c,%eax
+  4d2256:	c3                   	ret
+  4d2257:	cc                   	int3
+  4d2258:	cc                   	int3
+  4d2259:	cc                   	int3
+  4d225a:	cc                   	int3
+  4d225b:	cc                   	int3
+  4d225c:	cc                   	int3
+  4d225d:	cc                   	int3
+  4d225e:	cc                   	int3
+  4d225f:	cc                   	int3

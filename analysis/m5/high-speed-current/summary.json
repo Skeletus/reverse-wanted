@@ -1,0 +1,158 @@
+{
+  "authority": "Controlled Rust flat strip; original-game maximum is user feedback, not matched telemetry",
+  "original_comparison": {
+    "source": "User confirmation, 2026-10-17",
+    "settled_speed_kmh_approx": 350,
+    "conditions": "Flat straight, W held, nitrous off; keyboard, no handling tuning"
+  },
+  "gears": {
+    "5": {
+      "hold_samples": 7200,
+      "coast_samples": 1200,
+      "peak_kmh": 328.590637207,
+      "final_hold_kmh": 324.83493042,
+      "hold_first_time_s": 7.483333333,
+      "crossing_times_s": {
+        "250": 9.575,
+        "280": 11.825,
+        "300": 13.558333333,
+        "320": 15.541666667,
+        "330": null,
+        "340": null,
+        "350": null,
+        "360": null,
+        "370": null,
+        "380": null,
+        "390": null,
+        "400": null
+      },
+      "coast_final_kmh": 125.327674866,
+      "final_position_m": [
+        -11.027769089,
+        -0.054767311,
+        -6182.760742188
+      ],
+      "force_samples": [
+        {
+          "target_kmh": 250,
+          "time_s": 9.575,
+          "speed_kmh": 250.016189575,
+          "acceleration_mps2": 3.960571051,
+          "rpm": 6782.184570312,
+          "shaft_torque_nm": 2310.636474609,
+          "net_engine_torque_nm": 693.372314453,
+          "rear_longitudinal_force_n": 6730.5031738279995,
+          "horizontal_drag_power_w": 107189.55469151118
+        },
+        {
+          "target_kmh": 300,
+          "time_s": 13.558333333,
+          "speed_kmh": 300.088134766,
+          "acceleration_mps2": 3.008422613,
+          "rpm": 7974.268554688,
+          "shaft_torque_nm": 2119.371826172,
+          "net_engine_torque_nm": 633.828063965,
+          "rear_longitudinal_force_n": 6173.7409667970005,
+          "horizontal_drag_power_w": 185351.37084931272
+        },
+        {
+          "target_kmh": 320,
+          "time_s": 15.541666667,
+          "speed_kmh": 320.039733887,
+          "acceleration_mps2": 2.592773199,
+          "rpm": 8449.287109375,
+          "shaft_torque_nm": 2039.195068359,
+          "net_engine_torque_nm": 608.803466797,
+          "rear_longitudinal_force_n": 5940.140869141,
+          "horizontal_drag_power_w": 224833.5968904573
+        }
+      ],
+      "seconds_350_to_360": null
+    },
+    "6": {
+      "hold_samples": 7200,
+      "coast_samples": 1200,
+      "peak_kmh": 394.877532959,
+      "final_hold_kmh": 390.590667725,
+      "hold_first_time_s": 11.833333333,
+      "crossing_times_s": {
+        "250": 11.833333333,
+        "280": 11.833333333,
+        "300": 13.908333333,
+        "320": 16.166666667,
+        "330": 17.441666667,
+        "340": 18.841666667,
+        "350": 20.4,
+        "360": 22.141666667,
+        "370": 24.133333333,
+        "380": 26.475,
+        "390": 31.816666667,
+        "400": null
+      },
+      "coast_final_kmh": 174.696792603,
+      "final_position_m": [
+        70.575775146,
+        -0.064707041,
+        -7629.645019531
+      ],
+      "force_samples": [
+        {
+          "target_kmh": 250,
+          "time_s": 11.833333333,
+          "speed_kmh": 280.169403076,
+          "acceleration_mps2": 3.414001226,
+          "rpm": 7507.194824219,
+          "shaft_torque_nm": 1680.368041992,
+          "net_engine_torque_nm": 655.721313477,
+          "rear_longitudinal_force_n": 4894.937988281,
+          "horizontal_drag_power_w": 150838.00567655897
+        },
+        {
+          "target_kmh": 300,
+          "time_s": 13.908333333,
+          "speed_kmh": 300.000244141,
+          "acceleration_mps2": 2.659606695,
+          "rpm": 6753.322753906,
+          "shaft_torque_nm": 1962.940063477,
+          "net_engine_torque_nm": 703.842895508,
+          "rear_longitudinal_force_n": 5717.803222656,
+          "horizontal_drag_power_w": 185188.5376079742
+        },
+        {
+          "target_kmh": 320,
+          "time_s": 16.166666667,
+          "speed_kmh": 320.028778076,
+          "acceleration_mps2": 2.276000977,
+          "rpm": 7149.051757812,
+          "shaft_torque_nm": 1897.737182617,
+          "net_engine_torque_nm": 679.555786133,
+          "rear_longitudinal_force_n": 5528.086914063,
+          "horizontal_drag_power_w": 224810.4785368044
+        },
+        {
+          "target_kmh": 350,
+          "time_s": 20.4,
+          "speed_kmh": 350.049377441,
+          "acceleration_mps2": 1.692809939,
+          "rpm": 7742.212890625,
+          "shaft_torque_nm": 1808.908569336,
+          "net_engine_torque_nm": 646.264465332,
+          "rear_longitudinal_force_n": 5269.177490235001,
+          "horizontal_drag_power_w": 294197.0236979443
+        },
+        {
+          "target_kmh": 360,
+          "time_s": 22.141666667,
+          "speed_kmh": 360.029296875,
+          "acceleration_mps2": 1.49597156,
+          "rpm": 7939.399414062,
+          "shaft_torque_nm": 1780.661743164,
+          "net_engine_torque_nm": 635.638061523,
+          "rear_longitudinal_force_n": 5186.8977050779995,
+          "horizontal_drag_power_w": 320083.93055745924
+        }
+      ],
+      "seconds_350_to_360": 1.7416666670000005
+    }
+  }
+}

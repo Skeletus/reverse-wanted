@@ -1,0 +1,35 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00633dc0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00633dc0, 00633de4]]
+Type provenance: Assembly-supported ECX auto-this and x87 return signatures from tools/M5SteeringTyped.java; semantic parameter names inferred.
+
+
+void __thiscall M5_0x633dc0(int *param_1,int *param_2)
+
+{
+  if (0 < *param_1) {
+    *param_2 = (int)(param_1 + param_1[2] * 3 + 4);
+    return;
+  }
+  *param_2 = 0;
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+00633dc0 CMP dword ptr [ECX],0x0
+00633dc3 JLE 0x00633dd8
+  CONDITIONAL_JUMP -> 00633dd8
+00633dc5 MOV EAX,dword ptr [ECX + 0x8]
+00633dc8 LEA EAX,[EAX + EAX*0x2]
+00633dcb LEA ECX,[ECX + EAX*0x4 + 0x10]
+00633dcf MOV EAX,dword ptr [ESP + 0x4]
+00633dd3 MOV dword ptr [EAX],ECX
+00633dd5 RET 0x4
+00633dd8 MOV EAX,dword ptr [ESP + 0x4]
+00633ddc MOV dword ptr [EAX],0x0
+00633de2 RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)

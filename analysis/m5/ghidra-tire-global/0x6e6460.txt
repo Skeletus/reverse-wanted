@@ -1,0 +1,81 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 006e6460
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[006e6460, 006e64c3]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void M5_0x6e6460(undefined4 param_1,undefined4 param_2)
+
+{
+  code *pcVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  
+  uVar3 = _DAT_008fbea0;
+  uVar2 = _DAT_008fbe9c;
+  pcVar1 = _DAT_008fbe14;
+  if ((_DAT_008fbe14 == (code *)0x0) && (_DAT_008fbe18 == 0)) {
+    func_0x006e5f80(param_1);
+    return;
+  }
+  func_0x006e2150(&param_1,&param_2);
+  (*pcVar1)(uVar2,uVar3,&stack0xffffffd8,(int)&stack0xffffffd8 >> 0x1f);
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+006e6460 SUB ESP,0x20
+006e6463 PUSH ESI
+006e6464 MOV ESI,dword ptr [0x008fbe14]
+  READ -> 008fbe14
+006e646a TEST ESI,ESI
+006e646c JNZ 0x006e6477
+  CONDITIONAL_JUMP -> 006e6477
+006e646e MOV EAX,[0x008fbe18]
+  READ -> 008fbe18
+006e6473 TEST EAX,EAX
+006e6475 JZ 0x006e64ad
+  CONDITIONAL_JUMP -> 006e64ad
+006e6477 PUSH EBX
+006e6478 MOV EBX,dword ptr [0x008fbea0]
+  READ -> 008fbea0
+006e647e PUSH EDI
+006e647f MOV EDI,dword ptr [0x008fbe9c]
+  READ -> 008fbe9c
+006e6485 LEA EAX,[ESP + 0x34]
+006e6489 PUSH EAX
+006e648a LEA ECX,[ESP + 0x34]
+006e648e PUSH ECX
+006e648f LEA ECX,[ESP + 0x14]
+006e6493 CALL 0x006e2150
+  UNCONDITIONAL_CALL -> 006e2150
+006e6498 LEA EAX,[ESP + 0xc]
+006e649c CDQ
+006e649d PUSH EDX
+006e649e PUSH EAX
+006e649f PUSH EBX
+006e64a0 PUSH EDI
+006e64a1 CALL ESI
+006e64a3 ADD ESP,0x10
+006e64a6 POP EDI
+006e64a7 POP EBX
+006e64a8 POP ESI
+006e64a9 ADD ESP,0x20
+006e64ac RET
+006e64ad MOV EDX,dword ptr [ESP + 0x2c]
+006e64b1 MOV EAX,dword ptr [ESP + 0x28]
+006e64b5 PUSH EDX
+006e64b6 PUSH EAX
+006e64b7 CALL 0x006e5f80
+  UNCONDITIONAL_CALL -> 006e5f80
+006e64bc ADD ESP,0x8
+006e64bf POP ESI
+006e64c0 ADD ESP,0x20
+006e64c3 RET
+
+ENTRY XREFS (bounded to decoded seeds)

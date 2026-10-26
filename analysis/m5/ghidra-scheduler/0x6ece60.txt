@@ -1,0 +1,47 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 006ece60
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[006ece60, 006ece88]]
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void M5_0x6ece60(undefined4 param_1,undefined4 param_2)
+
+{
+  int iVar1;
+  
+  for (iVar1 = _DAT_009885d0; iVar1 != 0; iVar1 = *(int *)(iVar1 + 0x14)) {
+    func_0x006ecd90(param_1,param_2);
+  }
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+006ece60 PUSH ESI
+006ece61 MOV ESI,dword ptr [0x009885d0]
+  READ -> 009885d0
+006ece67 TEST ESI,ESI
+006ece69 JZ 0x006ece87
+  CONDITIONAL_JUMP -> 006ece87
+006ece6b PUSH EBX
+006ece6c MOV EBX,dword ptr [ESP + 0xc]
+006ece70 PUSH EDI
+006ece71 MOV EDI,dword ptr [ESP + 0x14]
+006ece75 PUSH EDI
+006ece76 PUSH EBX
+006ece77 MOV ECX,ESI
+006ece79 CALL 0x006ecd90
+  UNCONDITIONAL_CALL -> 006ecd90
+006ece7e MOV ESI,dword ptr [ESI + 0x14]
+006ece81 TEST ESI,ESI
+006ece83 JNZ 0x006ece75
+  CONDITIONAL_JUMP -> 006ece75
+006ece85 POP EDI
+006ece86 POP EBX
+006ece87 POP ESI
+006ece88 RET
+
+ENTRY XREFS (bounded to decoded seeds)

@@ -1,0 +1,106 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+00692580 <.text+0x291580>:
+  692580:	83 ec 08             	sub    $0x8,%esp
+  692583:	56                   	push   %esi
+  692584:	8b f1                	mov    %ecx,%esi
+  692586:	8b 8e 14 01 00 00    	mov    0x114(%esi),%ecx
+  69258c:	57                   	push   %edi
+  69258d:	e8 ae 03 dc ff       	call   0x452940
+  692592:	8b f8                	mov    %eax,%edi
+  692594:	85 ff                	test   %edi,%edi
+  692596:	0f 86 94 00 00 00    	jbe    0x692630
+  69259c:	53                   	push   %ebx
+  69259d:	8b 9e 00 01 00 00    	mov    0x100(%esi),%ebx
+  6925a3:	8d 4b 2c             	lea    0x2c(%ebx),%ecx
+  6925a6:	e8 95 03 dc ff       	call   0x452940
+  6925ab:	85 c0                	test   %eax,%eax
+  6925ad:	76 05                	jbe    0x6925b4
+  6925af:	8d 43 34             	lea    0x34(%ebx),%eax
+  6925b2:	eb 0a                	jmp    0x6925be
+  6925b4:	6a 04                	push   $0x4
+  6925b6:	e8 f5 43 f9 ff       	call   0x6269b0
+  6925bb:	83 c4 04             	add    $0x4,%esp
+  6925be:	d9 00                	flds   (%eax)
+  6925c0:	8b 86 00 01 00 00    	mov    0x100(%esi),%eax
+  6925c6:	8b 48 58             	mov    0x58(%eax),%ecx
+  6925c9:	d8 0d 58 09 89 00    	fmuls  0x890958
+  6925cf:	89 4c 24 10          	mov    %ecx,0x10(%esp)
+  6925d3:	8b 4e fc             	mov    -0x4(%esi),%ecx
+  6925d6:	8b 11                	mov    (%ecx),%edx
+  6925d8:	d9 5c 24 0c          	fstps  0xc(%esp)
+  6925dc:	ff 92 cc 00 00 00    	call   *0xcc(%edx)
+  6925e2:	50                   	push   %eax
+  6925e3:	8b 44 24 14          	mov    0x14(%esp),%eax
+  6925e7:	4f                   	dec    %edi
+  6925e8:	57                   	push   %edi
+  6925e9:	50                   	push   %eax
+  6925ea:	8d 8e 20 01 00 00    	lea    0x120(%esi),%ecx
+  6925f0:	51                   	push   %ecx
+  6925f1:	8d 96 f8 00 00 00    	lea    0xf8(%esi),%edx
+  6925f7:	52                   	push   %edx
+  6925f8:	81 c6 0c 01 00 00    	add    $0x10c,%esi
+  6925fe:	56                   	push   %esi
+  6925ff:	e8 0c a0 fd ff       	call   0x66c610
+  692604:	d9 44 24 24          	flds   0x24(%esp)
+  692608:	d8 1d 68 09 89 00    	fcomps 0x890968
+  69260e:	83 c4 18             	add    $0x18,%esp
+  692611:	5b                   	pop    %ebx
+  692612:	df e0                	fnstsw %ax
+  692614:	f6 c4 41             	test   $0x41,%ah
+  692617:	75 1d                	jne    0x692636
+  692619:	d8 54 24 08          	fcoms  0x8(%esp)
+  69261d:	df e0                	fnstsw %ax
+  69261f:	f6 c4 05             	test   $0x5,%ah
+  692622:	7b 12                	jnp    0x692636
+  692624:	5f                   	pop    %edi
+  692625:	dd d8                	fstp   %st(0)
+  692627:	d9 44 24 04          	flds   0x4(%esp)
+  69262b:	5e                   	pop    %esi
+  69262c:	83 c4 08             	add    $0x8,%esp
+  69262f:	c3                   	ret
+  692630:	d9 05 68 09 89 00    	flds   0x890968
+  692636:	5f                   	pop    %edi
+  692637:	5e                   	pop    %esi
+  692638:	83 c4 08             	add    $0x8,%esp
+  69263b:	c3                   	ret
+  69263c:	cc                   	int3
+  69263d:	cc                   	int3
+  69263e:	cc                   	int3
+  69263f:	cc                   	int3
+  692640:	51                   	push   %ecx
+  692641:	56                   	push   %esi
+  692642:	8b f1                	mov    %ecx,%esi
+  692644:	d9 86 a8 00 00 00    	flds   0xa8(%esi)
+  69264a:	8b 4e fc             	mov    -0x4(%esi),%ecx
+  69264d:	d8 0d 94 93 8a 00    	fmuls  0x8a9394
+  692653:	8b 01                	mov    (%ecx),%eax
+  692655:	57                   	push   %edi
+  692656:	8b 7e 38             	mov    0x38(%esi),%edi
+  692659:	d9 5c 24 08          	fstps  0x8(%esp)
+  69265d:	ff 90 cc 00 00 00    	call   *0xcc(%eax)
+  692663:	8b 4c 24 08          	mov    0x8(%esp),%ecx
+  692667:	50                   	push   %eax
+  692668:	57                   	push   %edi
+  692669:	51                   	push   %ecx
+  69266a:	8d 96 20 01 00 00    	lea    0x120(%esi),%edx
+  692670:	52                   	push   %edx
+  692671:	8d 86 f8 00 00 00    	lea    0xf8(%esi),%eax
+  692677:	50                   	push   %eax
+  692678:	81 c6 0c 01 00 00    	add    $0x10c,%esi
+  69267e:	56                   	push   %esi
+  69267f:	e8 8c 9f fd ff       	call   0x66c610
+  692684:	83 c4 18             	add    $0x18,%esp
+  692687:	5f                   	pop    %edi
+  692688:	5e                   	pop    %esi
+  692689:	59                   	pop    %ecx
+  69268a:	c3                   	ret
+  69268b:	cc                   	int3
+  69268c:	cc                   	int3
+  69268d:	cc                   	int3
+  69268e:	cc                   	int3
+  69268f:	cc                   	int3

@@ -1,0 +1,1010 @@
+[
+  {
+    "address": "0x650310",
+    "name": "FUN_00650310",
+    "evidence_id": "ev_453951a04967873cc563c42e0abcebaeef6d3aa8c9c651b7d7c35453c599bfbf",
+    "body": {
+      "available": true,
+      "provenance": "ghidra-function-body-address-set",
+      "ranges": [
+        {
+          "start": "0x650310",
+          "end": "0x65034e"
+        }
+      ],
+      "total_bytes": 63,
+      "span_bytes": 63,
+      "non_contiguous": false,
+      "contains_entry": true
+    },
+    "pseudocode": "0x650310.c",
+    "response": "009-codec-header-function.json",
+    "callees": [],
+    "limitations": [
+      "Unresolved computed or indirect flows without target addresses are not represented as reference edges.",
+      "Thunk and external classifications are Ghidra FunctionManager observations; they do not resolve targetless calls.",
+      "Pseudocode and assembly are Ghidra-specific representations, not original source or Hopper-equivalent text.",
+      "Synthetic Ghidra entry-point references without actionable memory sources are omitted."
+    ]
+  },
+  {
+    "address": "0x664b80",
+    "name": "FUN_00664b80",
+    "evidence_id": "ev_68c12e0e492bde817b9512f3019545719df26f948fb9a316bb79106ce27c7652",
+    "body": {
+      "available": true,
+      "provenance": "ghidra-function-body-address-set",
+      "ranges": [
+        {
+          "start": "0x664b80",
+          "end": "0x664cb3"
+        }
+      ],
+      "total_bytes": 308,
+      "span_bytes": 308,
+      "non_contiguous": false,
+      "contains_entry": true
+    },
+    "pseudocode": "0x664b80.c",
+    "response": "016-frontb-function.json",
+    "callees": [
+      {
+        "address": "0x461970",
+        "name": "FUN_00461970"
+      },
+      {
+        "address": "0x461980",
+        "name": "FUN_00461980"
+      },
+      {
+        "address": "0x516e10",
+        "name": "FUN_00516e10"
+      },
+      {
+        "address": "0x56b950",
+        "name": "FUN_0056b950"
+      },
+      {
+        "address": "0x627400",
+        "name": "FUN_00627400"
+      },
+      {
+        "address": "0x62d570",
+        "name": "FUN_0062d570"
+      },
+      {
+        "address": "0x65fd30",
+        "name": "FUN_0065fd30"
+      },
+      {
+        "address": "0x6616f0",
+        "name": "FUN_006616f0"
+      },
+      {
+        "address": "0x663c90",
+        "name": "FUN_00663c90"
+      },
+      {
+        "address": "0x733b00",
+        "name": "FUN_00733b00"
+      },
+      {
+        "address": "0x73a420",
+        "name": "FUN_0073a420"
+      }
+    ],
+    "limitations": [
+      "Unresolved computed or indirect flows without target addresses are not represented as reference edges.",
+      "Thunk and external classifications are Ghidra FunctionManager observations; they do not resolve targetless calls.",
+      "Pseudocode and assembly are Ghidra-specific representations, not original source or Hopper-equivalent text.",
+      "Synthetic Ghidra entry-point references without actionable memory sources are omitted."
+    ]
+  },
+  {
+    "address": "0x664780",
+    "name": "FUN_00664780",
+    "evidence_id": "ev_c4d373d92aa1cec568e459847366a9b62a41417ff76c99b591581181307c066f",
+    "body": {
+      "available": true,
+      "provenance": "ghidra-function-body-address-set",
+      "ranges": [
+        {
+          "start": "0x664780",
+          "end": "0x664b79"
+        }
+      ],
+      "total_bytes": 1018,
+      "span_bytes": 1018,
+      "non_contiguous": false,
+      "contains_entry": true
+    },
+    "pseudocode": "0x664780.c",
+    "response": "017-attrib-function.json",
+    "callees": [
+      {
+        "address": "0x45c030",
+        "name": "FUN_0045c030"
+      },
+      {
+        "address": "0x45cd20",
+        "name": "__break"
+      },
+      {
+        "address": "0x461970",
+        "name": "FUN_00461970"
+      },
+      {
+        "address": "0x461980",
+        "name": "FUN_00461980"
+      },
+      {
+        "address": "0x4655f0",
+        "name": "FUN_004655f0"
+      },
+      {
+        "address": "0x465a70",
+        "name": "FUN_00465a70"
+      },
+      {
+        "address": "0x4d1cc0",
+        "name": "FUN_004d1cc0"
+      },
+      {
+        "address": "0x4fb000",
+        "name": "FUN_004fb000"
+      },
+      {
+        "address": "0x501820",
+        "name": "FUN_00501820"
+      },
+      {
+        "address": "0x503380",
+        "name": "FUN_00503380"
+      },
+      {
+        "address": "0x503400",
+        "name": "FUN_00503400"
+      },
+      {
+        "address": "0x507700",
+        "name": "FUN_00507700"
+      },
+      {
+        "address": "0x507dc0",
+        "name": "FUN_00507dc0"
+      },
+      {
+        "address": "0x508b10",
+        "name": "FUN_00508b10"
+      },
+      {
+        "address": "0x56b820",
+        "name": "FUN_0056b820"
+      },
+      {
+        "address": "0x57e850",
+        "name": "FUN_0057e850"
+      },
+      {
+        "address": "0x65f740",
+        "name": "FUN_0065f740"
+      },
+      {
+        "address": "0x65f7a0",
+        "name": "FUN_0065f7a0"
+      },
+      {
+        "address": "0x65f860",
+        "name": "FUN_0065f860"
+      },
+      {
+        "address": "0x65fd30",
+        "name": "FUN_0065fd30"
+      },
+      {
+        "address": "0x65fe90",
+        "name": "FUN_0065fe90"
+      },
+      {
+        "address": "0x660100",
+        "name": "FUN_00660100"
+      },
+      {
+        "address": "0x660ee0",
+        "name": "FUN_00660ee0"
+      },
+      {
+        "address": "0x6616f0",
+        "name": "FUN_006616f0"
+      },
+      {
+        "address": "0x661c80",
+        "name": "FUN_00661c80"
+      },
+      {
+        "address": "0x6626b0",
+        "name": "FUN_006626b0"
+      },
+      {
+        "address": "0x6627a0",
+        "name": "FUN_006627a0"
+      },
+      {
+        "address": "0x664430",
+        "name": "FUN_00664430"
+      },
+      {
+        "address": "0x6dfaf0",
+        "name": "FUN_006dfaf0"
+      },
+      {
+        "address": "0x6e7220",
+        "name": "FUN_006e7220"
+      },
+      {
+        "address": "0x72d9c0",
+        "name": "FUN_0072d9c0"
+      },
+      {
+        "address": "0x73de50",
+        "name": "FUN_0073de50"
+      },
+      {
+        "address": "0x7517c0",
+        "name": "FUN_007517c0"
+      },
+      {
+        "address": "0x75c550",
+        "name": "FUN_0075c550"
+      },
+      {
+        "address": "0x7ec298",
+        "name": "FUN_007ec298"
+      }
+    ],
+    "limitations": [
+      "Unresolved computed or indirect flows without target addresses are not represented as reference edges.",
+      "Thunk and external classifications are Ghidra FunctionManager observations; they do not resolve targetless calls.",
+      "Pseudocode and assembly are Ghidra-specific representations, not original source or Hopper-equivalent text.",
+      "Synthetic Ghidra entry-point references without actionable memory sources are omitted."
+    ]
+  },
+  {
+    "address": "0x659530",
+    "name": "FUN_00659530",
+    "evidence_id": "ev_5b6ed8a1bd5897fa3ab4d4ac81a1c909cb734e058c3734d61024fa34e9cfcb67",
+    "body": {
+      "available": true,
+      "provenance": "ghidra-function-body-address-set",
+      "ranges": [
+        {
+          "start": "0x659530",
+          "end": "0x6595d0"
+        }
+      ],
+      "total_bytes": 161,
+      "span_bytes": 161,
+      "non_contiguous": false,
+      "contains_entry": true
+    },
+    "pseudocode": "0x659530.c",
+    "response": "018-stream-function.json",
+    "callees": [
+      {
+        "address": "0x4647c0",
+        "name": "FUN_004647c0"
+      },
+      {
+        "address": "0x64b3b0",
+        "name": "FUN_0064b3b0"
+      },
+      {
+        "address": "0x7224f0",
+        "name": "FUN_007224f0"
+      },
+      {
+        "address": "0x72c070",
+        "name": "FUN_0072c070"
+      },
+      {
+        "address": "0x768ca0",
+        "name": "FUN_00768ca0"
+      }
+    ],
+    "limitations": [
+      "Unresolved computed or indirect flows without target addresses are not represented as reference edges.",
+      "Thunk and external classifications are Ghidra FunctionManager observations; they do not resolve targetless calls.",
+      "Pseudocode and assembly are Ghidra-specific representations, not original source or Hopper-equivalent text.",
+      "Synthetic Ghidra entry-point references without actionable memory sources are omitted."
+    ]
+  },
+  {
+    "address": "0x75bb40",
+    "name": "FUN_0075bb40",
+    "evidence_id": "ev_432f112536316da8011f56f0da082a997dce3fe8db2ee435b7c6e60d99885bc0",
+    "body": {
+      "available": true,
+      "provenance": "ghidra-function-body-address-set",
+      "ranges": [
+        {
+          "start": "0x75bb40",
+          "end": "0x75bddd"
+        }
+      ],
+      "total_bytes": 670,
+      "span_bytes": 670,
+      "non_contiguous": false,
+      "contains_entry": true
+    },
+    "pseudocode": "0x75bb40.c",
+    "response": "019-car-function.json",
+    "callees": [
+      {
+        "address": "0x45f140",
+        "name": "FUN_0045f140"
+      },
+      {
+        "address": "0x4647c0",
+        "name": "FUN_004647c0"
+      },
+      {
+        "address": "0x466340",
+        "name": "FUN_00466340"
+      },
+      {
+        "address": "0x65f7a0",
+        "name": "FUN_0065f7a0"
+      },
+      {
+        "address": "0x6626b0",
+        "name": "FUN_006626b0"
+      },
+      {
+        "address": "0x751860",
+        "name": "FUN_00751860"
+      },
+      {
+        "address": "0x752d20",
+        "name": "FUN_00752d20"
+      },
+      {
+        "address": "0x752e00",
+        "name": "FUN_00752e00"
+      },
+      {
+        "address": "0x752f00",
+        "name": "FUN_00752f00"
+      },
+      {
+        "address": "0x753060",
+        "name": "FUN_00753060"
+      },
+      {
+        "address": "0x759f00",
+        "name": "FUN_00759f00"
+      }
+    ],
+    "limitations": [
+      "Unresolved computed or indirect flows without target addresses are not represented as reference edges.",
+      "Thunk and external classifications are Ghidra FunctionManager observations; they do not resolve targetless calls.",
+      "Pseudocode and assembly are Ghidra-specific representations, not original source or Hopper-equivalent text.",
+      "Synthetic Ghidra entry-point references without actionable memory sources are omitted."
+    ]
+  },
+  {
+    "address": "0x650350",
+    "name": "FUN_00650350",
+    "evidence_id": "ev_9a91fcd535f1f088c38caf6b44bd2e0fc901aa99ff33f405f7f0ca65d42a15a7",
+    "body": {
+      "available": true,
+      "provenance": "ghidra-function-body-address-set",
+      "ranges": [
+        {
+          "start": "0x650350",
+          "end": "0x6503b6"
+        }
+      ],
+      "total_bytes": 103,
+      "span_bytes": 103,
+      "non_contiguous": false,
+      "contains_entry": true
+    },
+    "pseudocode": "0x650350.c",
+    "response": "020-codec-dispatch-function.json",
+    "callees": [
+      {
+        "address": "0x64db40",
+        "name": "FUN_0064db40"
+      },
+      {
+        "address": "0x6500f0",
+        "name": "FUN_006500f0"
+      },
+      {
+        "address": "0x650160",
+        "name": "FUN_00650160"
+      },
+      {
+        "address": "0x6501f0",
+        "name": "FUN_006501f0"
+      }
+    ],
+    "limitations": [
+      "Unresolved computed or indirect flows without target addresses are not represented as reference edges.",
+      "Thunk and external classifications are Ghidra FunctionManager observations; they do not resolve targetless calls.",
+      "Pseudocode and assembly are Ghidra-specific representations, not original source or Hopper-equivalent text.",
+      "Synthetic Ghidra entry-point references without actionable memory sources are omitted."
+    ]
+  },
+  {
+    "address": "0x64db40",
+    "name": "FUN_0064db40",
+    "evidence_id": "ev_6adb1036b411bf0c3b5885750c2c34e5b33c975a09e8888a1bcde930e2f1f2d7",
+    "body": {
+      "available": true,
+      "provenance": "ghidra-function-body-address-set",
+      "ranges": [
+        {
+          "start": "0x64db40",
+          "end": "0x64dba8"
+        },
+        {
+          "start": "0x64dbb0",
+          "end": "0x64dc90"
+        }
+      ],
+      "total_bytes": 330,
+      "span_bytes": 337,
+      "non_contiguous": true,
+      "contains_entry": true
+    },
+    "pseudocode": "0x64db40.c",
+    "response": "022-jdlz-function.json",
+    "callees": [],
+    "limitations": [
+      "Unresolved computed or indirect flows without target addresses are not represented as reference edges.",
+      "Thunk and external classifications are Ghidra FunctionManager observations; they do not resolve targetless calls.",
+      "Pseudocode and assembly are Ghidra-specific representations, not original source or Hopper-equivalent text.",
+      "Synthetic Ghidra entry-point references without actionable memory sources are omitted."
+    ]
+  },
+  {
+    "address": "0x6500f0",
+    "name": "FUN_006500f0",
+    "evidence_id": "ev_9e297217249facc4c560e9f255153e3b77b389e5d4371c5b05e18ddc088eb92e",
+    "body": {
+      "available": true,
+      "provenance": "ghidra-function-body-address-set",
+      "ranges": [
+        {
+          "start": "0x6500f0",
+          "end": "0x65011b"
+        }
+      ],
+      "total_bytes": 44,
+      "span_bytes": 44,
+      "non_contiguous": false,
+      "contains_entry": true
+    },
+    "pseudocode": "0x6500f0.c",
+    "response": "023-huff-function.json",
+    "callees": [
+      {
+        "address": "0x64dca0",
+        "name": "FUN_0064dca0"
+      }
+    ],
+    "limitations": [
+      "Unresolved computed or indirect flows without target addresses are not represented as reference edges.",
+      "Thunk and external classifications are Ghidra FunctionManager observations; they do not resolve targetless calls.",
+      "Pseudocode and assembly are Ghidra-specific representations, not original source or Hopper-equivalent text.",
+      "Synthetic Ghidra entry-point references without actionable memory sources are omitted."
+    ]
+  },
+  {
+    "address": "0x664430",
+    "name": "FUN_00664430",
+    "evidence_id": "ev_86d6066f3666776b0f6816fe9a1892e5525d0f198876e660657da875bfb092ea",
+    "body": {
+      "available": true,
+      "provenance": "ghidra-function-body-address-set",
+      "ranges": [
+        {
+          "start": "0x664430",
+          "end": "0x6644f3"
+        }
+      ],
+      "total_bytes": 196,
+      "span_bytes": 196,
+      "non_contiguous": false,
+      "contains_entry": true
+    },
+    "pseudocode": "0x664430.c",
+    "response": "024-vpak-function.json",
+    "callees": [
+      {
+        "address": "0x45ce40",
+        "name": "FUN_0045ce40"
+      },
+      {
+        "address": "0x4647c0",
+        "name": "FUN_004647c0"
+      },
+      {
+        "address": "0x465a70",
+        "name": "FUN_00465a70"
+      },
+      {
+        "address": "0x64af20",
+        "name": "FUN_0064af20"
+      },
+      {
+        "address": "0x663f40",
+        "name": "FUN_00663f40"
+      },
+      {
+        "address": "0x664010",
+        "name": "FUN_00664010"
+      }
+    ],
+    "limitations": [
+      "Unresolved computed or indirect flows without target addresses are not represented as reference edges.",
+      "Thunk and external classifications are Ghidra FunctionManager observations; they do not resolve targetless calls.",
+      "Pseudocode and assembly are Ghidra-specific representations, not original source or Hopper-equivalent text.",
+      "Synthetic Ghidra entry-point references without actionable memory sources are omitted."
+    ]
+  },
+  {
+    "address": "0x65fd30",
+    "name": "FUN_0065fd30",
+    "evidence_id": "ev_ff868a09d8d349afcbd02e4231666effe49bf6cc12a7021e3ced5d9762e9e0c2",
+    "body": {
+      "available": true,
+      "provenance": "ghidra-function-body-address-set",
+      "ranges": [
+        {
+          "start": "0x65fd30",
+          "end": "0x65fdab"
+        }
+      ],
+      "total_bytes": 124,
+      "span_bytes": 124,
+      "non_contiguous": false,
+      "contains_entry": true
+    },
+    "pseudocode": "0x65fd30.c",
+    "response": "025-resource-function.json",
+    "callees": [
+      {
+        "address": "0x466340",
+        "name": "FUN_00466340"
+      },
+      {
+        "address": "0x65fca0",
+        "name": "FUN_0065fca0"
+      }
+    ],
+    "limitations": [
+      "Unresolved computed or indirect flows without target addresses are not represented as reference edges.",
+      "Thunk and external classifications are Ghidra FunctionManager observations; they do not resolve targetless calls.",
+      "Pseudocode and assembly are Ghidra-specific representations, not original source or Hopper-equivalent text.",
+      "Synthetic Ghidra entry-point references without actionable memory sources are omitted."
+    ]
+  },
+  {
+    "address": "0x6c6080",
+    "name": "FUN_006c6080",
+    "evidence_id": "ev_6d7a902cc7f2c49fe274ac438100940fc6c0b85295c03ffc1f7d51a08b0f51fe",
+    "body": {
+      "available": true,
+      "provenance": "ghidra-function-body-address-set",
+      "ranges": [
+        {
+          "start": "0x6c6080",
+          "end": "0x6c60e8"
+        }
+      ],
+      "total_bytes": 105,
+      "span_bytes": 105,
+      "non_contiguous": false,
+      "contains_entry": true
+    },
+    "pseudocode": "0x6c6080.c",
+    "response": "027-effect-function.json",
+    "callees": [
+      {
+        "address": "0x6c5500",
+        "name": "FUN_006c5500"
+      },
+      {
+        "address": "0x6c5e60",
+        "name": "FUN_006c5e60"
+      },
+      {
+        "address": "0x7e7d76",
+        "name": "D3DX9_26.DLL::D3DXCreateEffectFromResourceA"
+      }
+    ],
+    "limitations": [
+      "Unresolved computed or indirect flows without target addresses are not represented as reference edges.",
+      "Thunk and external classifications are Ghidra FunctionManager observations; they do not resolve targetless calls.",
+      "Pseudocode and assembly are Ghidra-specific representations, not original source or Hopper-equivalent text.",
+      "Synthetic Ghidra entry-point references without actionable memory sources are omitted."
+    ]
+  },
+  {
+    "address": "0x64af20",
+    "name": "FUN_0064af20",
+    "evidence_id": "ev_cbb15cd8c940ea9c36ece926e2be44a5f7af09a150f1edfe9e6df964d2fd703d",
+    "body": {
+      "available": true,
+      "provenance": "ghidra-function-body-address-set",
+      "ranges": [
+        {
+          "start": "0x64af20",
+          "end": "0x64af68"
+        }
+      ],
+      "total_bytes": 73,
+      "span_bytes": 73,
+      "non_contiguous": false,
+      "contains_entry": true
+    },
+    "pseudocode": "0x64af20.c",
+    "response": "028-vpak-lookup-function.json",
+    "callees": [
+      {
+        "address": "0x460d20",
+        "name": "FUN_00460d20"
+      }
+    ],
+    "limitations": [
+      "Unresolved computed or indirect flows without target addresses are not represented as reference edges.",
+      "Thunk and external classifications are Ghidra FunctionManager observations; they do not resolve targetless calls.",
+      "Pseudocode and assembly are Ghidra-specific representations, not original source or Hopper-equivalent text.",
+      "Synthetic Ghidra entry-point references without actionable memory sources are omitted."
+    ]
+  },
+  {
+    "address": "0x64dca0",
+    "name": "FUN_0064dca0",
+    "evidence_id": "ev_9eae703b255f5dcb1fed02e4392aef96152e24c371846e20464d4c67f57ac52c",
+    "body": {
+      "available": true,
+      "provenance": "ghidra-function-body-address-set",
+      "ranges": [
+        {
+          "start": "0x64dca0",
+          "end": "0x64dee8"
+        },
+        {
+          "start": "0x64def0",
+          "end": "0x64dfab"
+        },
+        {
+          "start": "0x64dfb0",
+          "end": "0x64e3d9"
+        },
+        {
+          "start": "0x64e3e0",
+          "end": "0x64e4c8"
+        },
+        {
+          "start": "0x64e4d0",
+          "end": "0x64e4e6"
+        },
+        {
+          "start": "0x64e4f0",
+          "end": "0x64e6fe"
+        },
+        {
+          "start": "0x64e700",
+          "end": "0x64e91a"
+        }
+      ],
+      "total_bytes": 3161,
+      "span_bytes": 3195,
+      "non_contiguous": true,
+      "contains_entry": true
+    },
+    "pseudocode": "0x64dca0.c",
+    "response": "029-huff-core-function.json",
+    "callees": [],
+    "limitations": [
+      "Unresolved computed or indirect flows without target addresses are not represented as reference edges.",
+      "Thunk and external classifications are Ghidra FunctionManager observations; they do not resolve targetless calls.",
+      "Pseudocode and assembly are Ghidra-specific representations, not original source or Hopper-equivalent text.",
+      "Synthetic Ghidra entry-point references without actionable memory sources are omitted."
+    ]
+  },
+  {
+    "address": "0x5dd2e0",
+    "name": "FUN_005dd2e0",
+    "evidence_id": "ev_a58c402db04694ae7c46ae63f9af686bab053bbe8f136c7d3b6487f8dbefdef1",
+    "body": {
+      "available": true,
+      "provenance": "ghidra-function-body-address-set",
+      "ranges": [
+        {
+          "start": "0x5dd2e0",
+          "end": "0x5dd3b7"
+        }
+      ],
+      "total_bytes": 216,
+      "span_bytes": 216,
+      "non_contiguous": false,
+      "contains_entry": true
+    },
+    "pseudocode": "0x5dd2e0.c",
+    "response": "030-texture-decode-function.json",
+    "callees": [
+      {
+        "address": "0x454810",
+        "name": "FUN_00454810"
+      },
+      {
+        "address": "0x61c680",
+        "name": "FUN_0061c680"
+      },
+      {
+        "address": "0x650300",
+        "name": "FUN_00650300"
+      },
+      {
+        "address": "0x650310",
+        "name": "FUN_00650310"
+      },
+      {
+        "address": "0x650350",
+        "name": "FUN_00650350"
+      },
+      {
+        "address": "0x652ad0",
+        "name": "_malloc"
+      },
+      {
+        "address": "0x652b10",
+        "name": "thunk_FUN_007c7250"
+      },
+      {
+        "address": "0x7c94b0",
+        "name": "__chkstk"
+      }
+    ],
+    "limitations": [
+      "Unresolved computed or indirect flows without target addresses are not represented as reference edges.",
+      "Thunk and external classifications are Ghidra FunctionManager observations; they do not resolve targetless calls.",
+      "Pseudocode and assembly are Ghidra-specific representations, not original source or Hopper-equivalent text.",
+      "Synthetic Ghidra entry-point references without actionable memory sources are omitted."
+    ]
+  },
+  {
+    "address": "0x65fca0",
+    "name": "FUN_0065fca0",
+    "evidence_id": "ev_848ee4a57a268f96c15580c645fcfbb2a45c75bfe114b635861699d84d43cd73",
+    "body": {
+      "available": true,
+      "provenance": "ghidra-function-body-address-set",
+      "ranges": [
+        {
+          "start": "0x65fca0",
+          "end": "0x65fd2e"
+        }
+      ],
+      "total_bytes": 143,
+      "span_bytes": 143,
+      "non_contiguous": false,
+      "contains_entry": true
+    },
+    "pseudocode": "0x65fca0.c",
+    "response": "031-resource-ctor-function.json",
+    "callees": [
+      {
+        "address": "0x461970",
+        "name": "FUN_00461970"
+      },
+      {
+        "address": "0x65f740",
+        "name": "FUN_0065f740"
+      }
+    ],
+    "limitations": [
+      "Unresolved computed or indirect flows without target addresses are not represented as reference edges.",
+      "Thunk and external classifications are Ghidra FunctionManager observations; they do not resolve targetless calls.",
+      "Pseudocode and assembly are Ghidra-specific representations, not original source or Hopper-equivalent text.",
+      "Synthetic Ghidra entry-point references without actionable memory sources are omitted."
+    ]
+  },
+  {
+    "address": "0x658f40",
+    "name": "FUN_00658f40",
+    "evidence_id": "ev_33191eb5fbd2ee9c646ed01c781eb941194b2fc0c7520ceb8ec080cadecd3fcf",
+    "body": {
+      "available": true,
+      "provenance": "ghidra-function-body-address-set",
+      "ranges": [
+        {
+          "start": "0x658f40",
+          "end": "0x658fe0"
+        }
+      ],
+      "total_bytes": 161,
+      "span_bytes": 161,
+      "non_contiguous": false,
+      "contains_entry": true
+    },
+    "pseudocode": "0x658f40.c",
+    "response": "032-compressed-resource-function.json",
+    "callees": [
+      {
+        "address": "0x4655f0",
+        "name": "FUN_004655f0"
+      },
+      {
+        "address": "0x64ac00",
+        "name": "FUN_0064ac00"
+      },
+      {
+        "address": "0x64ac80",
+        "name": "FUN_0064ac80"
+      },
+      {
+        "address": "0x650310",
+        "name": "FUN_00650310"
+      },
+      {
+        "address": "0x650350",
+        "name": "FUN_00650350"
+      },
+      {
+        "address": "0x658dd0",
+        "name": "FUN_00658dd0"
+      }
+    ],
+    "limitations": [
+      "Unresolved computed or indirect flows without target addresses are not represented as reference edges.",
+      "Thunk and external classifications are Ghidra FunctionManager observations; they do not resolve targetless calls.",
+      "Pseudocode and assembly are Ghidra-specific representations, not original source or Hopper-equivalent text.",
+      "Synthetic Ghidra entry-point references without actionable memory sources are omitted."
+    ]
+  },
+  {
+    "address": "0x658dd0",
+    "name": "FUN_00658dd0",
+    "evidence_id": "ev_cb16a462330afc74d57af27691f2182192e892d74edce5fa7b650e4ef0dc8490",
+    "body": {
+      "available": true,
+      "provenance": "ghidra-function-body-address-set",
+      "ranges": [
+        {
+          "start": "0x658dd0",
+          "end": "0x658e95"
+        }
+      ],
+      "total_bytes": 198,
+      "span_bytes": 198,
+      "non_contiguous": false,
+      "contains_entry": true
+    },
+    "pseudocode": "0x658dd0.c",
+    "response": "033-resource-postprocess-function.json",
+    "callees": [
+      {
+        "address": "0x4655f0",
+        "name": "FUN_004655f0"
+      },
+      {
+        "address": "0x465a70",
+        "name": "FUN_00465a70"
+      },
+      {
+        "address": "0x64a9c0",
+        "name": "FUN_0064a9c0"
+      },
+      {
+        "address": "0x64ab00",
+        "name": "FUN_0064ab00"
+      },
+      {
+        "address": "0x6589a0",
+        "name": "FUN_006589a0"
+      },
+      {
+        "address": "0x658a00",
+        "name": "FUN_00658a00"
+      }
+    ],
+    "limitations": [
+      "Unresolved computed or indirect flows without target addresses are not represented as reference edges.",
+      "Thunk and external classifications are Ghidra FunctionManager observations; they do not resolve targetless calls.",
+      "Pseudocode and assembly are Ghidra-specific representations, not original source or Hopper-equivalent text.",
+      "Synthetic Ghidra entry-point references without actionable memory sources are omitted."
+    ]
+  },
+  {
+    "address": "0x6589a0",
+    "name": "FUN_006589a0",
+    "evidence_id": "ev_d3ed007646e20824345188769f4361517927c2c1765f90efaeecdd49da1f7a65",
+    "body": {
+      "available": true,
+      "provenance": "ghidra-function-body-address-set",
+      "ranges": [
+        {
+          "start": "0x6589a0",
+          "end": "0x6589f6"
+        }
+      ],
+      "total_bytes": 87,
+      "span_bytes": 87,
+      "non_contiguous": false,
+      "contains_entry": true
+    },
+    "pseudocode": "0x6589a0.c",
+    "response": "034-chunk-dispatch-function.json",
+    "callees": [
+      {
+        "address": "0x45cd20",
+        "name": "__break"
+      },
+      {
+        "address": "0x45ce40",
+        "name": "FUN_0045ce40"
+      },
+      {
+        "address": "0x4facb0",
+        "name": "FUN_004facb0"
+      },
+      {
+        "address": "0x505350",
+        "name": "FUN_00505350"
+      },
+      {
+        "address": "0x64a8b0",
+        "name": "FUN_0064a8b0"
+      }
+    ],
+    "limitations": [
+      "Unresolved computed or indirect flows without target addresses are not represented as reference edges.",
+      "Thunk and external classifications are Ghidra FunctionManager observations; they do not resolve targetless calls.",
+      "Pseudocode and assembly are Ghidra-specific representations, not original source or Hopper-equivalent text.",
+      "Synthetic Ghidra entry-point references without actionable memory sources are omitted."
+    ]
+  },
+  {
+    "address": "0x64a9c0",
+    "name": "FUN_0064a9c0",
+    "evidence_id": "ev_dc2896da89a55d1d6d4617bcb3131a0b193600aa9236c176d28ede351c90ae50",
+    "body": {
+      "available": true,
+      "provenance": "ghidra-function-body-address-set",
+      "ranges": [
+        {
+          "start": "0x64a9c0",
+          "end": "0x64aaf8"
+        }
+      ],
+      "total_bytes": 313,
+      "span_bytes": 313,
+      "non_contiguous": false,
+      "contains_entry": true
+    },
+    "pseudocode": "0x64a9c0.c",
+    "response": "035-chunk-layout-function.json",
+    "callees": [
+      {
+        "address": "0x45cd20",
+        "name": "__break"
+      },
+      {
+        "address": "0x64a9c0",
+        "name": "FUN_0064a9c0"
+      }
+    ],
+    "limitations": [
+      "Unresolved computed or indirect flows without target addresses are not represented as reference edges.",
+      "Thunk and external classifications are Ghidra FunctionManager observations; they do not resolve targetless calls.",
+      "Pseudocode and assembly are Ghidra-specific representations, not original source or Hopper-equivalent text.",
+      "Synthetic Ghidra entry-point references without actionable memory sources are omitted."
+    ]
+  }
+]

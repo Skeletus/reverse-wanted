@@ -1,0 +1,86 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 0068e180
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[0068e180, 0068e210]]
+Type provenance: Analyst parameter/storage refinements from ECX, RET purge, stack reads and x87 returns; semantic names remain inferred; assembly authoritative. See tools/M5WheelTyped.java.
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+float __thiscall M5_0x68e180(void *this,float arg1)
+
+{
+  float fVar1;
+  
+  if (((*(char *)((int)this + 0x134) == '\0') && (_DAT_00890968 <= *(float *)((int)this + 0xd0))) &&
+     (1 < *(int *)((int)this + 0xf8))) {
+    fVar1 = (arg1 - _DAT_008ab238) * _DAT_008ab234;
+    if (fVar1 < _DAT_0089096c) {
+      if (fVar1 < _DAT_00890968) {
+        fVar1 = _DAT_00890968;
+      }
+      return fVar1 * _DAT_008ab230 + _DAT_008ab22c;
+    }
+    return _DAT_0089096c * _DAT_008ab230 + _DAT_008ab22c;
+  }
+  return _DAT_0089096c;
+}
+
+
+ASSEMBLY AND REFERENCES
+0068e180 MOV AL,byte ptr [ECX + 0x134]
+0068e186 TEST AL,AL
+0068e188 JNZ 0x0068e1a6
+  CONDITIONAL_JUMP -> 0068e1a6
+0068e18a FLD float ptr [ECX + 0xd0]
+0068e190 FCOMP float ptr [0x00890968]
+  READ -> 00890968
+0068e196 FNSTSW AX
+0068e198 TEST AH,0x5
+0068e19b JNP 0x0068e1a6
+  CONDITIONAL_JUMP -> 0068e1a6
+0068e19d CMP dword ptr [ECX + 0xf8],0x2
+0068e1a4 JGE 0x0068e1af
+  CONDITIONAL_JUMP -> 0068e1af
+0068e1a6 FLD float ptr [0x0089096c]
+  READ -> 0089096c
+0068e1ac RET 0x4
+0068e1af FLD float ptr [ESP + 0x4]
+0068e1b3 FSUB float ptr [0x008ab238]
+  READ -> 008ab238
+0068e1b9 FMUL float ptr [0x008ab234]
+  READ -> 008ab234
+0068e1bf FST float ptr [ESP + 0x4]
+0068e1c3 FCOMP float ptr [0x0089096c]
+  READ -> 0089096c
+0068e1c9 FNSTSW AX
+0068e1cb TEST AH,0x5
+0068e1ce JP 0x0068e1fc
+  CONDITIONAL_JUMP -> 0068e1fc
+0068e1d0 FLD float ptr [ESP + 0x4]
+0068e1d4 FLD float ptr [0x00890968]
+  READ -> 00890968
+0068e1da FCOMP float ptr [ESP + 0x4]
+0068e1de FNSTSW AX
+0068e1e0 TEST AH,0x41
+0068e1e3 JNZ 0x0068e1ed
+  CONDITIONAL_JUMP -> 0068e1ed
+0068e1e5 FSTP ST0
+0068e1e7 FLD float ptr [0x00890968]
+  READ -> 00890968
+0068e1ed FMUL float ptr [0x008ab230]
+  READ -> 008ab230
+0068e1f3 FADD float ptr [0x008ab22c]
+  READ -> 008ab22c
+0068e1f9 RET 0x4
+0068e1fc FLD float ptr [0x0089096c]
+  READ -> 0089096c
+0068e202 FMUL float ptr [0x008ab230]
+  READ -> 008ab230
+0068e208 FADD float ptr [0x008ab22c]
+  READ -> 008ab22c
+0068e20e RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)
+0069dcdd UNCONDITIONAL_CALL

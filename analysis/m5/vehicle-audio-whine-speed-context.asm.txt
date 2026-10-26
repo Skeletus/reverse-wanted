@@ -1,0 +1,517 @@
+
+D:\NFS MW\Need for Speed Most Wanted 2005\speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+004b1000 <.text+0xb0000>:
+  4b1000:	29 1a                	sub    %ebx,(%edx)
+  4b1002:	00 6a 00             	add    %ch,0x0(%edx)
+  4b1005:	8b cf                	mov    %edi,%ecx
+  4b1007:	e8 64 2b 1a 00       	call   0x653b70
+  4b100c:	8b 4e 08             	mov    0x8(%esi),%ecx
+  4b100f:	5f                   	pop    %edi
+  4b1010:	89 4e 40             	mov    %ecx,0x40(%esi)
+  4b1013:	5e                   	pop    %esi
+  4b1014:	c2 04 00             	ret    $0x4
+  4b1017:	cc                   	int3
+  4b1018:	cc                   	int3
+  4b1019:	cc                   	int3
+  4b101a:	cc                   	int3
+  4b101b:	cc                   	int3
+  4b101c:	cc                   	int3
+  4b101d:	cc                   	int3
+  4b101e:	cc                   	int3
+  4b101f:	cc                   	int3
+  4b1020:	8b 41 0c             	mov    0xc(%ecx),%eax
+  4b1023:	c6 41 3c 01          	movb   $0x1,0x3c(%ecx)
+  4b1027:	89 41 44             	mov    %eax,0x44(%ecx)
+  4b102a:	c3                   	ret
+  4b102b:	cc                   	int3
+  4b102c:	cc                   	int3
+  4b102d:	cc                   	int3
+  4b102e:	cc                   	int3
+  4b102f:	cc                   	int3
+  4b1030:	8b 41 08             	mov    0x8(%ecx),%eax
+  4b1033:	c6 41 3c 00          	movb   $0x0,0x3c(%ecx)
+  4b1037:	89 41 40             	mov    %eax,0x40(%ecx)
+  4b103a:	c3                   	ret
+  4b103b:	cc                   	int3
+  4b103c:	cc                   	int3
+  4b103d:	cc                   	int3
+  4b103e:	cc                   	int3
+  4b103f:	cc                   	int3
+  4b1040:	8b 44 24 04          	mov    0x4(%esp),%eax
+  4b1044:	56                   	push   %esi
+  4b1045:	8b f1                	mov    %ecx,%esi
+  4b1047:	57                   	push   %edi
+  4b1048:	8d 7e 14             	lea    0x14(%esi),%edi
+  4b104b:	50                   	push   %eax
+  4b104c:	8b cf                	mov    %edi,%ecx
+  4b104e:	e8 bd 2a 1a 00       	call   0x653b10
+  4b1053:	8b 17                	mov    (%edi),%edx
+  4b1055:	8b cf                	mov    %edi,%ecx
+  4b1057:	ff 52 04             	call   *0x4(%edx)
+  4b105a:	d9 46 20             	flds   0x20(%esi)
+  4b105d:	8a 46 3c             	mov    0x3c(%esi),%al
+  4b1060:	d9 56 48             	fsts   0x48(%esi)
+  4b1063:	84 c0                	test   %al,%al
+  4b1065:	d8 4e 10             	fmuls  0x10(%esi)
+  4b1068:	75 63                	jne    0x4b10cd
+  4b106a:	d9 46 04             	flds   0x4(%esi)
+  4b106d:	d8 4e 10             	fmuls  0x10(%esi)
+  4b1070:	d9 c1                	fld    %st(1)
+  4b1072:	de d9                	fcompp
+  4b1074:	df e0                	fnstsw %ax
+  4b1076:	f6 c4 41             	test   $0x41,%ah
+  4b1079:	75 11                	jne    0x4b108c
+  4b107b:	dd d8                	fstp   %st(0)
+  4b107d:	c6 46 3c 01          	movb   $0x1,0x3c(%esi)
+  4b1081:	8b 46 0c             	mov    0xc(%esi),%eax
+  4b1084:	5f                   	pop    %edi
+  4b1085:	89 46 44             	mov    %eax,0x44(%esi)
+  4b1088:	5e                   	pop    %esi
+  4b1089:	c2 08 00             	ret    $0x8
+  4b108c:	d9 46 10             	flds   0x10(%esi)
+  4b108f:	d8 0e                	fmuls  (%esi)
+  4b1091:	d9 c9                	fxch   %st(1)
+  4b1093:	de d9                	fcompp
+  4b1095:	df e0                	fnstsw %ax
+  4b1097:	f6 c4 41             	test   $0x41,%ah
+  4b109a:	75 26                	jne    0x4b10c2
+  4b109c:	d9 46 40             	flds   0x40(%esi)
+  4b109f:	d8 64 24 10          	fsubs  0x10(%esp)
+  4b10a3:	d9 56 40             	fsts   0x40(%esi)
+  4b10a6:	d8 1d 68 09 89 00    	fcomps 0x890968
+  4b10ac:	df e0                	fnstsw %ax
+  4b10ae:	f6 c4 05             	test   $0x5,%ah
+  4b10b1:	7a 49                	jp     0x4b10fc
+  4b10b3:	8b 4e 0c             	mov    0xc(%esi),%ecx
+  4b10b6:	5f                   	pop    %edi
+  4b10b7:	c6 46 3c 01          	movb   $0x1,0x3c(%esi)
+  4b10bb:	89 4e 44             	mov    %ecx,0x44(%esi)
+  4b10be:	5e                   	pop    %esi
+  4b10bf:	c2 08 00             	ret    $0x8
+  4b10c2:	8b 56 08             	mov    0x8(%esi),%edx
+  4b10c5:	5f                   	pop    %edi
+  4b10c6:	89 56 40             	mov    %edx,0x40(%esi)
+  4b10c9:	5e                   	pop    %esi
+  4b10ca:	c2 08 00             	ret    $0x8
+  4b10cd:	d9 46 10             	flds   0x10(%esi)
+  4b10d0:	d8 0e                	fmuls  (%esi)
+  4b10d2:	de d9                	fcompp
+  4b10d4:	df e0                	fnstsw %ax
+  4b10d6:	f6 c4 05             	test   $0x5,%ah
+  4b10d9:	7b a6                	jnp    0x4b1081
+  4b10db:	d9 46 44             	flds   0x44(%esi)
+  4b10de:	d8 64 24 10          	fsubs  0x10(%esp)
+  4b10e2:	d9 56 44             	fsts   0x44(%esi)
+  4b10e5:	d8 1d 68 09 89 00    	fcomps 0x890968
+  4b10eb:	df e0                	fnstsw %ax
+  4b10ed:	f6 c4 05             	test   $0x5,%ah
+  4b10f0:	7a 0a                	jp     0x4b10fc
+  4b10f2:	8b 4e 08             	mov    0x8(%esi),%ecx
+  4b10f5:	c6 46 3c 00          	movb   $0x0,0x3c(%esi)
+  4b10f9:	89 4e 40             	mov    %ecx,0x40(%esi)
+  4b10fc:	5f                   	pop    %edi
+  4b10fd:	5e                   	pop    %esi
+  4b10fe:	c2 08 00             	ret    $0x8
+  4b1101:	cc                   	int3
+  4b1102:	cc                   	int3
+  4b1103:	cc                   	int3
+  4b1104:	cc                   	int3
+  4b1105:	cc                   	int3
+  4b1106:	cc                   	int3
+  4b1107:	cc                   	int3
+  4b1108:	cc                   	int3
+  4b1109:	cc                   	int3
+  4b110a:	cc                   	int3
+  4b110b:	cc                   	int3
+  4b110c:	cc                   	int3
+  4b110d:	cc                   	int3
+  4b110e:	cc                   	int3
+  4b110f:	cc                   	int3
+  4b1110:	6a ff                	push   $0xffffffff
+  4b1112:	68 ba b3 86 00       	push   $0x86b3ba
+  4b1117:	64 a1 00 00 00 00    	mov    %fs:0x0,%eax
+  4b111d:	50                   	push   %eax
+  4b111e:	64 89 25 00 00 00 00 	mov    %esp,%fs:0x0
+  4b1125:	51                   	push   %ecx
+  4b1126:	53                   	push   %ebx
+  4b1127:	55                   	push   %ebp
+  4b1128:	56                   	push   %esi
+  4b1129:	8b f1                	mov    %ecx,%esi
+  4b112b:	57                   	push   %edi
+  4b112c:	89 74 24 10          	mov    %esi,0x10(%esp)
+  4b1130:	33 db                	xor    %ebx,%ebx
+  4b1132:	8d 4e 18             	lea    0x18(%esi),%ecx
+  4b1135:	89 5c 24 1c          	mov    %ebx,0x1c(%esp)
+  4b1139:	c7 06 e4 6a 89 00    	movl   $0x896ae4,(%esi)
+  4b113f:	e8 5c 28 1a 00       	call   0x6539a0
+  4b1144:	bf 00 00 80 bf       	mov    $0xbf800000,%edi
+  4b1149:	bd 00 00 80 3f       	mov    $0x3f800000,%ebp
+  4b114e:	89 5e 04             	mov    %ebx,0x4(%esi)
+  4b1151:	89 5e 0c             	mov    %ebx,0xc(%esi)
+  4b1154:	89 5e 08             	mov    %ebx,0x8(%esi)
+  4b1157:	89 5e 10             	mov    %ebx,0x10(%esi)
+  4b115a:	89 7e 44             	mov    %edi,0x44(%esi)
+  4b115d:	89 7e 48             	mov    %edi,0x48(%esi)
+  4b1160:	89 7e 4c             	mov    %edi,0x4c(%esi)
+  4b1163:	89 6e 14             	mov    %ebp,0x14(%esi)
+  4b1166:	88 5e 40             	mov    %bl,0x40(%esi)
+  4b1169:	8d 4e 64             	lea    0x64(%esi),%ecx
+  4b116c:	c6 44 24 1c 01       	movb   $0x1,0x1c(%esp)
+  4b1171:	e8 2a 28 1a 00       	call   0x6539a0
+  4b1176:	89 5e 50             	mov    %ebx,0x50(%esi)
+  4b1179:	89 5e 58             	mov    %ebx,0x58(%esi)
+  4b117c:	89 5e 54             	mov    %ebx,0x54(%esi)
+  4b117f:	89 5e 5c             	mov    %ebx,0x5c(%esi)
+  4b1182:	89 be 90 00 00 00    	mov    %edi,0x90(%esi)
+  4b1188:	89 be 94 00 00 00    	mov    %edi,0x94(%esi)
+  4b118e:	89 be 98 00 00 00    	mov    %edi,0x98(%esi)
+  4b1194:	89 6e 60             	mov    %ebp,0x60(%esi)
+  4b1197:	88 9e 8c 00 00 00    	mov    %bl,0x8c(%esi)
+  4b119d:	8d 8e b0 00 00 00    	lea    0xb0(%esi),%ecx
+  4b11a3:	c6 44 24 1c 02       	movb   $0x2,0x1c(%esp)
+  4b11a8:	e8 f3 27 1a 00       	call   0x6539a0
+  4b11ad:	89 9e 9c 00 00 00    	mov    %ebx,0x9c(%esi)
+  4b11b3:	89 9e a4 00 00 00    	mov    %ebx,0xa4(%esi)
+  4b11b9:	89 9e a0 00 00 00    	mov    %ebx,0xa0(%esi)
+  4b11bf:	89 9e a8 00 00 00    	mov    %ebx,0xa8(%esi)
+  4b11c5:	89 be dc 00 00 00    	mov    %edi,0xdc(%esi)
+  4b11cb:	89 be e0 00 00 00    	mov    %edi,0xe0(%esi)
+  4b11d1:	89 be e4 00 00 00    	mov    %edi,0xe4(%esi)
+  4b11d7:	89 ae ac 00 00 00    	mov    %ebp,0xac(%esi)
+  4b11dd:	88 9e d8 00 00 00    	mov    %bl,0xd8(%esi)
+  4b11e3:	8d 8e fc 00 00 00    	lea    0xfc(%esi),%ecx
+  4b11e9:	c6 44 24 1c 03       	movb   $0x3,0x1c(%esp)
+  4b11ee:	e8 ad 27 1a 00       	call   0x6539a0
+  4b11f3:	89 9e e8 00 00 00    	mov    %ebx,0xe8(%esi)
+  4b11f9:	89 9e f0 00 00 00    	mov    %ebx,0xf0(%esi)
+  4b11ff:	89 9e ec 00 00 00    	mov    %ebx,0xec(%esi)
+  4b1205:	89 9e f4 00 00 00    	mov    %ebx,0xf4(%esi)
+  4b120b:	89 be 28 01 00 00    	mov    %edi,0x128(%esi)
+  4b1211:	89 be 2c 01 00 00    	mov    %edi,0x12c(%esi)
+  4b1217:	89 be 30 01 00 00    	mov    %edi,0x130(%esi)
+  4b121d:	89 ae f8 00 00 00    	mov    %ebp,0xf8(%esi)
+  4b1223:	88 9e 24 01 00 00    	mov    %bl,0x124(%esi)
+  4b1229:	8d 8e 48 01 00 00    	lea    0x148(%esi),%ecx
+  4b122f:	c6 44 24 1c 04       	movb   $0x4,0x1c(%esp)
+  4b1234:	e8 67 27 1a 00       	call   0x6539a0
+  4b1239:	89 9e 34 01 00 00    	mov    %ebx,0x134(%esi)
+  4b123f:	89 9e 3c 01 00 00    	mov    %ebx,0x13c(%esi)
+  4b1245:	89 9e 38 01 00 00    	mov    %ebx,0x138(%esi)
+  4b124b:	89 9e 40 01 00 00    	mov    %ebx,0x140(%esi)
+  4b1251:	89 be 74 01 00 00    	mov    %edi,0x174(%esi)
+  4b1257:	89 be 78 01 00 00    	mov    %edi,0x178(%esi)
+  4b125d:	89 be 7c 01 00 00    	mov    %edi,0x17c(%esi)
+  4b1263:	89 ae 44 01 00 00    	mov    %ebp,0x144(%esi)
+  4b1269:	88 9e 70 01 00 00    	mov    %bl,0x170(%esi)
+  4b126f:	88 9e 8c 01 00 00    	mov    %bl,0x18c(%esi)
+  4b1275:	89 9e 84 01 00 00    	mov    %ebx,0x184(%esi)
+  4b127b:	89 9e 88 01 00 00    	mov    %ebx,0x188(%esi)
+  4b1281:	89 9e 90 01 00 00    	mov    %ebx,0x190(%esi)
+  4b1287:	89 9e 80 01 00 00    	mov    %ebx,0x180(%esi)
+  4b128d:	8b c6                	mov    %esi,%eax
+  4b128f:	8b 4c 24 14          	mov    0x14(%esp),%ecx
+  4b1293:	5f                   	pop    %edi
+  4b1294:	5e                   	pop    %esi
+  4b1295:	5d                   	pop    %ebp
+  4b1296:	5b                   	pop    %ebx
+  4b1297:	64 89 0d 00 00 00 00 	mov    %ecx,%fs:0x0
+  4b129e:	83 c4 10             	add    $0x10,%esp
+  4b12a1:	c3                   	ret
+  4b12a2:	cc                   	int3
+  4b12a3:	cc                   	int3
+  4b12a4:	cc                   	int3
+  4b12a5:	cc                   	int3
+  4b12a6:	cc                   	int3
+  4b12a7:	cc                   	int3
+  4b12a8:	cc                   	int3
+  4b12a9:	cc                   	int3
+  4b12aa:	cc                   	int3
+  4b12ab:	cc                   	int3
+  4b12ac:	cc                   	int3
+  4b12ad:	cc                   	int3
+  4b12ae:	cc                   	int3
+  4b12af:	cc                   	int3
+  4b12b0:	6a ff                	push   $0xffffffff
+  4b12b2:	68 0a b4 86 00       	push   $0x86b40a
+  4b12b7:	64 a1 00 00 00 00    	mov    %fs:0x0,%eax
+  4b12bd:	50                   	push   %eax
+  4b12be:	64 89 25 00 00 00 00 	mov    %esp,%fs:0x0
+  4b12c5:	51                   	push   %ecx
+  4b12c6:	56                   	push   %esi
+  4b12c7:	8b f1                	mov    %ecx,%esi
+  4b12c9:	89 74 24 04          	mov    %esi,0x4(%esp)
+  4b12cd:	c7 06 e4 6a 89 00    	movl   $0x896ae4,(%esi)
+  4b12d3:	8d 8e 48 01 00 00    	lea    0x148(%esi),%ecx
+  4b12d9:	c7 44 24 10 04 00 00 	movl   $0x4,0x10(%esp)
+  4b12e0:	00 
+  4b12e1:	e8 5a 27 1a 00       	call   0x653a40
+  4b12e6:	8d 8e fc 00 00 00    	lea    0xfc(%esi),%ecx
+  4b12ec:	c6 44 24 10 03       	movb   $0x3,0x10(%esp)
+  4b12f1:	e8 4a 27 1a 00       	call   0x653a40
+  4b12f6:	8d 8e b0 00 00 00    	lea    0xb0(%esi),%ecx
+  4b12fc:	c6 44 24 10 02       	movb   $0x2,0x10(%esp)
+  4b1301:	e8 3a 27 1a 00       	call   0x653a40
+  4b1306:	8d 4e 64             	lea    0x64(%esi),%ecx
+  4b1309:	c6 44 24 10 01       	movb   $0x1,0x10(%esp)
+  4b130e:	e8 2d 27 1a 00       	call   0x653a40
+  4b1313:	8d 4e 18             	lea    0x18(%esi),%ecx
+  4b1316:	c6 44 24 10 00       	movb   $0x0,0x10(%esp)
+  4b131b:	e8 20 27 1a 00       	call   0x653a40
+  4b1320:	8b 4c 24 08          	mov    0x8(%esp),%ecx
+  4b1324:	c7 06 fc 67 89 00    	movl   $0x8967fc,(%esi)
+  4b132a:	5e                   	pop    %esi
+  4b132b:	64 89 0d 00 00 00 00 	mov    %ecx,%fs:0x0
+  4b1332:	83 c4 10             	add    $0x10,%esp
+  4b1335:	c3                   	ret
+  4b1336:	cc                   	int3
+  4b1337:	cc                   	int3
+  4b1338:	cc                   	int3
+  4b1339:	cc                   	int3
+  4b133a:	cc                   	int3
+  4b133b:	cc                   	int3
+  4b133c:	cc                   	int3
+  4b133d:	cc                   	int3
+  4b133e:	cc                   	int3
+  4b133f:	cc                   	int3
+  4b1340:	8b 44 24 04          	mov    0x4(%esp),%eax
+  4b1344:	53                   	push   %ebx
+  4b1345:	55                   	push   %ebp
+  4b1346:	56                   	push   %esi
+  4b1347:	8b f1                	mov    %ecx,%esi
+  4b1349:	57                   	push   %edi
+  4b134a:	89 86 80 01 00 00    	mov    %eax,0x180(%esi)
+  4b1350:	b8 00 00 80 3f       	mov    $0x3f800000,%eax
+  4b1355:	bf 00 00 00 3f       	mov    $0x3f000000,%edi
+  4b135a:	8d 5e 18             	lea    0x18(%esi),%ebx
+  4b135d:	6a 0f                	push   $0xf
+  4b135f:	8b cb                	mov    %ebx,%ecx
+  4b1361:	89 46 04             	mov    %eax,0x4(%esi)
+  4b1364:	c7 46 08 00 00 40 40 	movl   $0x40400000,0x8(%esi)
+  4b136b:	89 7e 0c             	mov    %edi,0xc(%esi)
+  4b136e:	89 7e 10             	mov    %edi,0x10(%esi)
+  4b1371:	89 46 14             	mov    %eax,0x14(%esi)
+  4b1374:	e8 57 26 1a 00       	call   0x6539d0
+  4b1379:	6a 00                	push   $0x0
+  4b137b:	8b cb                	mov    %ebx,%ecx
+  4b137d:	e8 ee 27 1a 00       	call   0x653b70
+  4b1382:	8b 4e 0c             	mov    0xc(%esi),%ecx
+  4b1385:	89 4e 44             	mov    %ecx,0x44(%esi)
+  4b1388:	bd 00 00 80 bf       	mov    $0xbf800000,%ebp
+  4b138d:	8d 5e 64             	lea    0x64(%esi),%ebx
+  4b1390:	6a 0f                	push   $0xf
+  4b1392:	8b cb                	mov    %ebx,%ecx
+  4b1394:	89 6e 50             	mov    %ebp,0x50(%esi)
+  4b1397:	c7 46 54 00 00 40 c0 	movl   $0xc0400000,0x54(%esi)
+  4b139e:	89 7e 58             	mov    %edi,0x58(%esi)
+  4b13a1:	89 7e 5c             	mov    %edi,0x5c(%esi)
+  4b13a4:	89 6e 60             	mov    %ebp,0x60(%esi)
+  4b13a7:	e8 24 26 1a 00       	call   0x6539d0
+  4b13ac:	6a 00                	push   $0x0
+  4b13ae:	8b cb                	mov    %ebx,%ecx
+  4b13b0:	e8 bb 27 1a 00       	call   0x653b70
+  4b13b5:	8b 56 58             	mov    0x58(%esi),%edx
+  4b13b8:	89 96 90 00 00 00    	mov    %edx,0x90(%esi)
+  4b13be:	b8 00 00 80 3f       	mov    $0x3f800000,%eax
+  4b13c3:	8d 9e b0 00 00 00    	lea    0xb0(%esi),%ebx
+  4b13c9:	6a 03                	push   $0x3
+  4b13cb:	8b cb                	mov    %ebx,%ecx
+  4b13cd:	c7 86 9c 00 00 00 00 	movl   $0x0,0x9c(%esi)
+  4b13d4:	00 00 00 
+  4b13d7:	89 86 a0 00 00 00    	mov    %eax,0xa0(%esi)
+  4b13dd:	c7 86 a4 00 00 00 cd 	movl   $0x3ecccccd,0xa4(%esi)
+  4b13e4:	cc cc 3e 
+  4b13e7:	89 be a8 00 00 00    	mov    %edi,0xa8(%esi)
+  4b13ed:	89 86 ac 00 00 00    	mov    %eax,0xac(%esi)
+  4b13f3:	e8 d8 25 1a 00       	call   0x6539d0
+  4b13f8:	6a 00                	push   $0x0
+  4b13fa:	8b cb                	mov    %ebx,%ecx
+  4b13fc:	e8 6f 27 1a 00       	call   0x653b70
+  4b1401:	8b 86 a4 00 00 00    	mov    0xa4(%esi),%eax
+  4b1407:	89 86 dc 00 00 00    	mov    %eax,0xdc(%esi)
+  4b140d:	8d 9e fc 00 00 00    	lea    0xfc(%esi),%ebx
+  4b1413:	6a 03                	push   $0x3
+  4b1415:	8b cb                	mov    %ebx,%ecx
+  4b1417:	c7 86 e8 00 00 00 cd 	movl   $0xbdcccccd,0xe8(%esi)
+  4b141e:	cc cc bd 
+  4b1421:	89 ae ec 00 00 00    	mov    %ebp,0xec(%esi)
+  4b1427:	c7 86 f0 00 00 00 cd 	movl   $0x3dcccccd,0xf0(%esi)
+  4b142e:	cc cc 3d 
+  4b1431:	89 be f4 00 00 00    	mov    %edi,0xf4(%esi)
+  4b1437:	89 ae f8 00 00 00    	mov    %ebp,0xf8(%esi)
+  4b143d:	e8 8e 25 1a 00       	call   0x6539d0
+  4b1442:	6a 00                	push   $0x0
+  4b1444:	8b cb                	mov    %ebx,%ecx
+  4b1446:	e8 25 27 1a 00       	call   0x653b70
+  4b144b:	8b 8e f0 00 00 00    	mov    0xf0(%esi),%ecx
+  4b1451:	89 8e 28 01 00 00    	mov    %ecx,0x128(%esi)
+  4b1457:	89 be 40 01 00 00    	mov    %edi,0x140(%esi)
+  4b145d:	8d be 48 01 00 00    	lea    0x148(%esi),%edi
+  4b1463:	6a 02                	push   $0x2
+  4b1465:	8b cf                	mov    %edi,%ecx
+  4b1467:	c7 86 34 01 00 00 00 	movl   $0x42a00000,0x134(%esi)
+  4b146e:	00 a0 42 
+  4b1471:	c7 86 38 01 00 00 00 	movl   $0x41f00000,0x138(%esi)
+  4b1478:	00 f0 41 
+  4b147b:	c7 86 3c 01 00 00 cd 	movl   $0x3e4ccccd,0x13c(%esi)
+  4b1482:	cc 4c 3e 
+  4b1485:	89 ae 44 01 00 00    	mov    %ebp,0x144(%esi)
+  4b148b:	e8 40 25 1a 00       	call   0x6539d0
+  4b1490:	6a 00                	push   $0x0
+  4b1492:	8b cf                	mov    %edi,%ecx
+  4b1494:	e8 d7 26 1a 00       	call   0x653b70
+  4b1499:	8b 96 3c 01 00 00    	mov    0x13c(%esi),%edx
+  4b149f:	89 96 74 01 00 00    	mov    %edx,0x174(%esi)
+  4b14a5:	5f                   	pop    %edi
+  4b14a6:	5e                   	pop    %esi
+  4b14a7:	5d                   	pop    %ebp
+  4b14a8:	5b                   	pop    %ebx
+  4b14a9:	c2 04 00             	ret    $0x4
+  4b14ac:	cc                   	int3
+  4b14ad:	cc                   	int3
+  4b14ae:	cc                   	int3
+  4b14af:	cc                   	int3
+  4b14b0:	a1 dc 42 91 00       	mov    0x9142dc,%eax
+  4b14b5:	8b 91 84 01 00 00    	mov    0x184(%ecx),%edx
+  4b14bb:	89 81 90 01 00 00    	mov    %eax,0x190(%ecx)
+  4b14c1:	8b 44 24 04          	mov    0x4(%esp),%eax
+  4b14c5:	89 91 88 01 00 00    	mov    %edx,0x188(%ecx)
+  4b14cb:	89 81 84 01 00 00    	mov    %eax,0x184(%ecx)
+  4b14d1:	c6 81 8c 01 00 00 01 	movb   $0x1,0x18c(%ecx)
+  4b14d8:	c2 04 00             	ret    $0x4
+  4b14db:	cc                   	int3
+  4b14dc:	cc                   	int3
+  4b14dd:	cc                   	int3
+  4b14de:	cc                   	int3
+  4b14df:	cc                   	int3
+  4b14e0:	8b 54 24 04          	mov    0x4(%esp),%edx
+  4b14e4:	53                   	push   %ebx
+  4b14e5:	32 db                	xor    %bl,%bl
+  4b14e7:	88 5a 01             	mov    %bl,0x1(%edx)
+  4b14ea:	8b 81 80 01 00 00    	mov    0x180(%ecx),%eax
+  4b14f0:	8b 40 14             	mov    0x14(%eax),%eax
+  4b14f3:	8b 40 34             	mov    0x34(%eax),%eax
+  4b14f6:	d9 40 58             	flds   0x58(%eax)
+  4b14f9:	83 c0 50             	add    $0x50,%eax
+  4b14fc:	d9 40 04             	flds   0x4(%eax)
+  4b14ff:	d9 00                	flds   (%eax)
+  4b1501:	d9 c0                	fld    %st(0)
+  4b1503:	d8 c9                	fmul   %st(1),%st
+  4b1505:	d9 c2                	fld    %st(2)
+  4b1507:	d8 cb                	fmul   %st(3),%st
+  4b1509:	de c1                	faddp  %st,%st(1)
+  4b150b:	d9 c3                	fld    %st(3)
+  4b150d:	d8 cc                	fmul   %st(4),%st
+  4b150f:	de c1                	faddp  %st,%st(1)
+  4b1511:	d9 fa                	fsqrt
+  4b1513:	dd db                	fstp   %st(3)
+  4b1515:	dd d8                	fstp   %st(0)
+  4b1517:	dd d8                	fstp   %st(0)
+  4b1519:	d8 0d e0 67 89 00    	fmuls  0x8967e0
+  4b151f:	d8 1d a4 0d 89 00    	fcomps 0x890da4
+  4b1525:	df e0                	fnstsw %ax
+  4b1527:	f6 c4 05             	test   $0x5,%ah
+  4b152a:	7a 06                	jp     0x4b1532
+  4b152c:	c6 42 02 01          	movb   $0x1,0x2(%edx)
+  4b1530:	eb 03                	jmp    0x4b1535
+  4b1532:	88 5a 02             	mov    %bl,0x2(%edx)
+  4b1535:	38 99 d8 00 00 00    	cmp    %bl,0xd8(%ecx)
+  4b153b:	0f 95 c0             	setne  %al
+  4b153e:	88 42 03             	mov    %al,0x3(%edx)
+  4b1541:	38 99 24 01 00 00    	cmp    %bl,0x124(%ecx)
+  4b1547:	0f 95 c0             	setne  %al
+  4b154a:	88 42 04             	mov    %al,0x4(%edx)
+  4b154d:	38 99 24 01 00 00    	cmp    %bl,0x124(%ecx)
+  4b1553:	74 0b                	je     0x4b1560
+  4b1555:	38 59 40             	cmp    %bl,0x40(%ecx)
+  4b1558:	74 06                	je     0x4b1560
+  4b155a:	c6 42 05 01          	movb   $0x1,0x5(%edx)
+  4b155e:	eb 03                	jmp    0x4b1563
+  4b1560:	88 5a 05             	mov    %bl,0x5(%edx)
+  4b1563:	38 99 24 01 00 00    	cmp    %bl,0x124(%ecx)
+  4b1569:	74 10                	je     0x4b157b
+  4b156b:	38 99 8c 00 00 00    	cmp    %bl,0x8c(%ecx)
+  4b1571:	74 08                	je     0x4b157b
+  4b1573:	c6 42 06 01          	movb   $0x1,0x6(%edx)
+  4b1577:	5b                   	pop    %ebx
+  4b1578:	c2 04 00             	ret    $0x4
+  4b157b:	88 5a 06             	mov    %bl,0x6(%edx)
+  4b157e:	5b                   	pop    %ebx
+  4b157f:	c2 04 00             	ret    $0x4
+  4b1582:	cc                   	int3
+  4b1583:	cc                   	int3
+  4b1584:	cc                   	int3
+  4b1585:	cc                   	int3
+  4b1586:	cc                   	int3
+  4b1587:	cc                   	int3
+  4b1588:	cc                   	int3
+  4b1589:	cc                   	int3
+  4b158a:	cc                   	int3
+  4b158b:	cc                   	int3
+  4b158c:	cc                   	int3
+  4b158d:	cc                   	int3
+  4b158e:	cc                   	int3
+  4b158f:	cc                   	int3
+  4b1590:	c3                   	ret
+  4b1591:	cc                   	int3
+  4b1592:	cc                   	int3
+  4b1593:	cc                   	int3
+  4b1594:	cc                   	int3
+  4b1595:	cc                   	int3
+  4b1596:	cc                   	int3
+  4b1597:	cc                   	int3
+  4b1598:	cc                   	int3
+  4b1599:	cc                   	int3
+  4b159a:	cc                   	int3
+  4b159b:	cc                   	int3
+  4b159c:	cc                   	int3
+  4b159d:	cc                   	int3
+  4b159e:	cc                   	int3
+  4b159f:	cc                   	int3
+  4b15a0:	c3                   	ret
+  4b15a1:	cc                   	int3
+  4b15a2:	cc                   	int3
+  4b15a3:	cc                   	int3
+  4b15a4:	cc                   	int3
+  4b15a5:	cc                   	int3
+  4b15a6:	cc                   	int3
+  4b15a7:	cc                   	int3
+  4b15a8:	cc                   	int3
+  4b15a9:	cc                   	int3
+  4b15aa:	cc                   	int3
+  4b15ab:	cc                   	int3
+  4b15ac:	cc                   	int3
+  4b15ad:	cc                   	int3
+  4b15ae:	cc                   	int3
+  4b15af:	cc                   	int3
+  4b15b0:	8a 41 11             	mov    0x11(%ecx),%al
+  4b15b3:	84 c0                	test   %al,%al
+  4b15b5:	74 17                	je     0x4b15ce
+  4b15b7:	8b 41 14             	mov    0x14(%ecx),%eax
+  4b15ba:	85 c0                	test   %eax,%eax
+  4b15bc:	74 10                	je     0x4b15ce
+  4b15be:	8a 88 2d 02 00 00    	mov    0x22d(%eax),%cl
+  4b15c4:	84 c9                	test   %cl,%cl
+  4b15c6:	74 06                	je     0x4b15ce
+  4b15c8:	b8 01 00 00 00       	mov    $0x1,%eax
+  4b15cd:	c3                   	ret
+  4b15ce:	33 c0                	xor    %eax,%eax
+  4b15d0:	c3                   	ret
+  4b15d1:	cc                   	int3
+  4b15d2:	cc                   	int3
+  4b15d3:	cc                   	int3
+  4b15d4:	cc                   	int3
+  4b15d5:	cc                   	int3
+  4b15d6:	cc                   	int3
+  4b15d7:	cc                   	int3
+  4b15d8:	cc                   	int3
+  4b15d9:	cc                   	int3
+  4b15da:	cc                   	int3
+  4b15db:	cc                   	int3
+  4b15dc:	cc                   	int3
+  4b15dd:	cc                   	int3
+  4b15de:	cc                   	int3
+  4b15df:	cc                   	int3

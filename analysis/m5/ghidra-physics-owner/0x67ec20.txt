@@ -1,0 +1,44 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 0067ec20
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[0067ec20, 0067ec44]]
+
+
+void __fastcall M5_0x67ec20(int param_1)
+
+{
+  int *piVar1;
+  
+  piVar1 = (int *)**(int **)(param_1 + 0xa0);
+  if (piVar1 != *(int **)(param_1 + 0xa0)) {
+    do {
+      (**(code **)(*(int *)piVar1[2] + 8))();
+      piVar1 = (int *)*piVar1;
+    } while (piVar1 != (int *)*(int *)(param_1 + 0xa0));
+  }
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+0067ec20 PUSH ESI
+0067ec21 PUSH EDI
+0067ec22 MOV EDI,ECX
+0067ec24 MOV EAX,dword ptr [EDI + 0xa0]
+0067ec2a MOV ESI,dword ptr [EAX]
+0067ec2c CMP ESI,EAX
+0067ec2e JZ 0x0067ec42
+  CONDITIONAL_JUMP -> 0067ec42
+0067ec30 MOV ECX,dword ptr [ESI + 0x8]
+0067ec33 MOV EAX,dword ptr [ECX]
+0067ec35 CALL dword ptr [EAX + 0x8]
+0067ec38 MOV ESI,dword ptr [ESI]
+0067ec3a CMP ESI,dword ptr [EDI + 0xa0]
+0067ec40 JNZ 0x0067ec30
+  CONDITIONAL_JUMP -> 0067ec30
+0067ec42 POP EDI
+0067ec43 POP ESI
+0067ec44 RET
+
+ENTRY XREFS (bounded to decoded seeds)

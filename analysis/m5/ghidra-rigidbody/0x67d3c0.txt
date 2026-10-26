@@ -1,0 +1,93 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 0067d3c0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[0067d3c0, 0067d427]]
+Type provenance: No analyst type refinements
+
+
+void __thiscall M5_0x67d3c0(int param_1,undefined4 *param_2,uint *param_3)
+
+{
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  undefined4 *puVar3;
+  
+  puVar3 = *(undefined4 **)(param_1 + 4);
+  if (*(char *)((int)puVar3[1] + 0x15) == '\0') {
+    puVar1 = (undefined4 *)puVar3[1];
+    do {
+      if ((uint)puVar1[3] < *param_3) {
+        puVar2 = (undefined4 *)puVar1[2];
+      }
+      else {
+        puVar2 = (undefined4 *)*puVar1;
+        puVar3 = puVar1;
+      }
+      puVar1 = puVar2;
+    } while (*(char *)((int)puVar2 + 0x15) == '\0');
+  }
+  if ((puVar3 != *(undefined4 **)(param_1 + 4)) && ((uint)puVar3[3] <= *param_3)) {
+    *param_2 = puVar3;
+    return;
+  }
+  *param_2 = *(undefined4 **)(param_1 + 4);
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+0067d3c0 PUSH ECX
+0067d3c1 MOV EDX,dword ptr [ECX + 0x4]
+0067d3c4 MOV EAX,dword ptr [EDX + 0x4]
+0067d3c7 PUSH EBX
+0067d3c8 MOV BL,byte ptr [EAX + 0x15]
+0067d3cb TEST BL,BL
+0067d3cd PUSH ESI
+0067d3ce PUSH EDI
+0067d3cf MOV EDI,dword ptr [ESP + 0x18]
+0067d3d3 JNZ 0x0067d3ec
+  CONDITIONAL_JUMP -> 0067d3ec
+0067d3d5 MOV ESI,dword ptr [EDI]
+0067d3d7 CMP dword ptr [EAX + 0xc],ESI
+0067d3da JNC 0x0067d3e1
+  CONDITIONAL_JUMP -> 0067d3e1
+0067d3dc MOV EAX,dword ptr [EAX + 0x8]
+0067d3df JMP 0x0067d3e5
+  UNCONDITIONAL_JUMP -> 0067d3e5
+0067d3e1 MOV EDX,EAX
+0067d3e3 MOV EAX,dword ptr [EAX]
+0067d3e5 MOV BL,byte ptr [EAX + 0x15]
+0067d3e8 TEST BL,BL
+0067d3ea JZ 0x0067d3d7
+  CONDITIONAL_JUMP -> 0067d3d7
+0067d3ec MOV EAX,dword ptr [ECX + 0x4]
+0067d3ef CMP EDX,EAX
+0067d3f1 MOV dword ptr [ESP + 0x18],EDX
+0067d3f5 JZ 0x0067d411
+  CONDITIONAL_JUMP -> 0067d411
+0067d3f7 MOV ECX,dword ptr [EDI]
+0067d3f9 CMP ECX,dword ptr [EDX + 0xc]
+0067d3fc JC 0x0067d411
+  CONDITIONAL_JUMP -> 0067d411
+0067d3fe LEA EAX,[ESP + 0x18]
+0067d402 MOV EDX,dword ptr [EAX]
+0067d404 MOV EAX,dword ptr [ESP + 0x14]
+0067d408 POP EDI
+0067d409 POP ESI
+0067d40a MOV dword ptr [EAX],EDX
+0067d40c POP EBX
+0067d40d POP ECX
+0067d40e RET 0x8
+0067d411 MOV dword ptr [ESP + 0xc],EAX
+0067d415 LEA EAX,[ESP + 0xc]
+0067d419 MOV EDX,dword ptr [EAX]
+0067d41b MOV EAX,dword ptr [ESP + 0x14]
+0067d41f POP EDI
+0067d420 POP ESI
+0067d421 MOV dword ptr [EAX],EDX
+0067d423 POP EBX
+0067d424 POP ECX
+0067d425 RET 0x8
+
+ENTRY XREFS (bounded to decoded seeds)

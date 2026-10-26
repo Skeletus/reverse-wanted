@@ -1,0 +1,34 @@
+{
+  "source_sha256": "04cf05f9a613f525165af122560e360d3b3e593bef2c7421bc1b68b05b4c8a8a",
+  "user_confirmed": {
+    "transmission_mode": "manual throughout",
+    "shift_down": "Q",
+    "shift_up": "E",
+    "units": "km/h"
+  },
+  "timestamp_basis": "seconds from recording start",
+  "events": [
+    {
+      "event": "displayed forward gear transition",
+      "from_gear": 1,
+      "to_gear": 2,
+      "last_before_seconds": 32.3,
+      "first_after_seconds": 32.4,
+      "authority": "visual inspection; three-frame sampling, no input timestamp"
+    },
+    {
+      "event": "displayed forward gear transition",
+      "from_gear": 2,
+      "to_gear": 3,
+      "last_before_seconds": 33.9,
+      "first_after_seconds": 34.0,
+      "authority": "visual inspection; three-frame sampling, no input timestamp"
+    }
+  ],
+  "limitations": [
+    "No original simulation telemetry",
+    "No input overlay or clutch/wheel-speed measurement",
+    "No matched acceleration/turn/roll test",
+    "Exact vehicle/executable/configuration identity unverified"
+  ]
+}

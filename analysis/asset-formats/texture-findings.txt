@@ -1,0 +1,96 @@
+TEXTURE METADATA: DEEPER FIRSTHAND PASS
+
+Evidence: texture-layout-validation.json; bmwm3gtr-textures.csv;
+inspect_textures.py (read-only bounded empirical parser).
+
+CARS\BMWM3GTR\TEXTURES.BIN contains ten entries. Chunk 0x33310002 at
+file offset 0xCC has an 80-byte payload: ten {u32 key,u32 zero} pairs.
+Chunk 0x33310003 at 0x124 has a 240-byte payload: ten 24-byte records.
+All keys match in corresponding order. Record fields empirically validated:
+ +0 u32 key
+ +4 u32 absolute file offset of compressed stream
+ +8 u32 compressed stream length
+ +12 u32 decompressed record length
+ +16 u32 value 0x100 (meaning unresolved)
+ +20 u32 zero (meaning unresolved)
+Each stream lies within chunk 0x33320002. Seven begin JDLZ and decode;
+three begin HUFF and remain undecoded. HUFF's field at stream +12 is
+16 less than its outer directory length; unlike JDLZ, do not assume that
+inner field includes the header. No HUFF codec implementation was attempted.
+
+All seven decoded records have a pixel-size-correlated prefix followed by
+156 bytes of metadata. Relative offsets within the last 156 decoded bytes:
+ +0x0C 24-byte name field (zero terminated/padded in these samples)
+ +0x24 u32 key, exactly equals directory key
+ +0x38 u32 size, exactly equals decoded length minus 156
+ +0x40 u32 size, same value
+ +0x44 u16 width candidate
+ +0x46 u16 height candidate
+ +0x90 four bytes ASCII DXT1 or DXT3
+
+Dimensions are supported by exact block-size agreement in every decoded
+sample: ceil(width/4)*ceil(height/4)*8 for DXT1, or *16 for DXT3, equals
+both size fields and the prefix length. This supports one-level DXT pixel
+payload plus metadata. No image rendering or native loader tracing performed,
+so pixel ordering and GPU upload behavior are not yet independently verified.
+
+Stored name                 Width Height Format Pixel bytes
+BMWM3GTR_KIT00_HEADLIGH         32     32   DXT3        1024
+BMWM3GTR_INTERIOR             512    512   DXT1      131072
+BMWM3GTR_BADGING              256    256   DXT3       65536
+BMWM3GTR_MISC                 512    512   DXT1      131072
+BMWM3GTR_TIRE                 256    256   DXT1       32768
+BMWM3GTR_BADGING_N            256    256   DXT1       32768
+BMWM3GTR_TIRE_N               256    256   DXT1       32768
+The HEADLIGH name is exactly the stored name; no missing suffix is invented.
+HUFF entries keys 0xB1A80AF1, 0xE6A9684F, 0xF6944B9E remain unknown.
+
+Cross-validation applied the same offsets without per-car adjustment to
+BMWM3, CORVETTE, GALLARDO and PUNTO TEXTURES.BIN. Across five files:
+55 directory entries; 44 JDLZ decoded entries; 44/44 pass repeated key,
+both size fields and DXT dimension/block-byte checks. The remaining
+11 HUFF entries were skipped explicitly. Exact source SHA256 and decoded
+record hashes, stream offsets and complete metadata bytes are preserved
+in texture-layout-validation.json. Schema is empirical for these samples,
+not a universal TPK parser. Nested fields not listed above remain unresolved.
+
+Command from repository root:
+python analysis\asset-formats\inspect_textures.py "D:\NFS MW\Need for Speed Most Wanted 2005\CARS\BMWM3GTR\TEXTURES.BIN"
+Prints JSON; does not extract textures or write to the game. Input cap is
+64 MiB; JDLZ output cap 64 MiB; recursion cap 5; range checks reject
+chunks/streams outside their declared bounds.
+
+DDS AND VISUAL VERIFICATION FOLLOW-UP
+This follow-up supersedes the earlier limitation that no image decoding was
+performed. The seven BMWM3GTR JDLZ pixel payloads were wrapped in standard
+128-byte DDS headers and saved only to analysis/asset-formats/texture-preview.
+Existing bundled Pillow 12.3.0 decoded all seven with the expected dimensions.
+No dependencies were installed. Source pixels were decoded, not generated.
+
+Visually inspected contact-sheet.png using the image viewer: INTERIOR depicts
+seats, door trim and dashboard; BADGING depicts BMW logo and lamps; MISC depicts
+grille, wheel and body-part details; TIRE depicts a wheel and sidewall. BADGING_N
+and TIRE_N show coherent purple/colored relief-like maps, consistent with normal
+map data but shader channel interpretation is unverified. HEADLIGH is uniform
+black; Pillow reports RGBA extrema (0,0),(0,0),(0,0),(221,221), so this appearance
+reflects the decoded bytes and is not a missing-image placeholder.
+
+The visual coherence independently supports the inferred DXT format, dimensions
+and linear pixel prefix layout. GPU loading, swizzling on other platforms,
+mipmap conventions and HUFF entries remain unverified.
+
+Reusable exporter: extract_texture_dds.py. Existing output directory is refused.
+Default behavior fails on unsupported compression before creating output; tested
+HUFF rejection reports the three keys and leaves no output directory. An explicit
+--skip-unsupported switch exports known JDLZ entries and lists skipped entries in
+manifest.json. inspect_textures.py now checks index payload divisibility by eight
+before unpacking index pairs.
+
+Example from repository root (choose a new output directory):
+python analysis\asset-formats\extract_texture_dds.py "D:\NFS MW\Need for Speed Most Wanted 2005\CARS\BMWM3GTR\TEXTURES.BIN" "analysis\asset-formats\new-texture-export" --skip-unsupported
+
+Evidence artifacts:
+texture-preview/manifest.json: exact exported filenames and skipped HUFF IDs.
+texture-preview/pillow-validation.json: decoded dimensions and modes.
+texture-preview/contact-sheet.png: labeled visual verification.
+texture-preview/*.dds: seven single-level DXT assets.

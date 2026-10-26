@@ -1,0 +1,128 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 0068e370
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[0068e370, 0068e462]]
+Type provenance: Analyst parameter/storage refinements from ECX, RET purge, stack reads and x87 returns; semantic names remain inferred; assembly authoritative. See tools/M5WheelTyped.java.
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void __thiscall M5_0x68e370(void *this,void *arg0,float arg1)
+
+{
+  int iVar1;
+  float fVar2;
+  float fVar3;
+  void *this_00;
+  int extraout_ECX;
+  void *unaff_EBX;
+  
+  *(undefined4 *)((int)this + 0xd4) = 0;
+  *(undefined4 *)((int)this + 0xf0) = 0;
+  *(undefined4 *)((int)this + 0x110) = 0;
+  *(undefined4 *)((int)this + 0x118) = 0;
+  M5_0x68e220(this,(void *)0x0,(float)unaff_EBX);
+  if (*(char *)((int)this_00 + 0x134) == '\0') {
+    iVar1 = *(int *)(*(int *)((int)this_00 + 0x104) + 8);
+    fVar2 = *(float *)(iVar1 + 8 + *(int *)((int)this_00 + 0x10c) * 4) * _DAT_008a938c *
+            _DAT_008f8a90 * *(float *)((int)this_00 + 200);
+    fVar3 = *(float *)(iVar1 + 0x10) * _DAT_008a938c * _DAT_008f8a94 *
+            *(float *)((int)this_00 + 0xcc);
+    if (_DAT_00890968 < *(float *)((int)this_00 + 0xd0)) {
+      fVar2 = -fVar2;
+    }
+    fVar2 = fVar2 + *(float *)((int)this_00 + 0xe4);
+    *(float *)((int)this_00 + 0xe4) = fVar2;
+    if (_DAT_00890968 < *(float *)((int)this_00 + 0xd0)) {
+      fVar3 = -fVar3;
+    }
+    fVar3 = fVar3 + fVar2;
+    *(float *)((int)this_00 + 0xe4) = fVar3;
+    fVar2 = (fVar3 + *(float *)((int)this_00 + 0xe0)) / _DAT_008f8ab0;
+    *(float *)((int)this_00 + 0x108) = fVar2;
+    *(float *)((int)this_00 + 0xd0) = fVar2 * (float)arg0 + *(float *)((int)this_00 + 0xd0);
+  }
+  else {
+    *(undefined4 *)((int)this_00 + 0x108) = 0;
+    *(undefined4 *)((int)this_00 + 0xd0) = 0;
+  }
+  M5_0x68e2e0(this_00,unaff_EBX);
+  *(undefined4 *)(extraout_ECX + 0xd8) = 0;
+  *(undefined4 *)(extraout_ECX + 0xdc) = 0;
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+0068e370 PUSH ECX
+0068e371 PUSH EBX
+0068e372 XOR EBX,EBX
+0068e374 PUSH EBX
+0068e375 MOV dword ptr [ECX + 0xd4],EBX
+0068e37b MOV dword ptr [ECX + 0xf0],EBX
+0068e381 MOV dword ptr [ECX + 0x110],EBX
+0068e387 MOV dword ptr [ECX + 0x118],EBX
+0068e38d CALL 0x0068e220
+  UNCONDITIONAL_CALL -> 0068e220
+0068e392 CMP byte ptr [ECX + 0x134],BL
+0068e398 JZ 0x0068e3ab
+  CONDITIONAL_JUMP -> 0068e3ab
+0068e39a MOV dword ptr [ECX + 0x108],EBX
+0068e3a0 MOV dword ptr [ECX + 0xd0],EBX
+0068e3a6 JMP 0x0068e44d
+  UNCONDITIONAL_JUMP -> 0068e44d
+0068e3ab MOV EAX,dword ptr [ECX + 0x104]
+0068e3b1 MOV EAX,dword ptr [EAX + 0x8]
+0068e3b4 MOV EDX,dword ptr [ECX + 0x10c]
+0068e3ba FLD float ptr [EAX + EDX*0x4 + 0x8]
+0068e3be FMUL float ptr [0x008a938c]
+  READ -> 008a938c
+0068e3c4 FMUL float ptr [0x008f8a90]
+  READ -> 008f8a90
+0068e3ca FMUL float ptr [ECX + 0xc8]
+0068e3d0 FLD float ptr [EAX + 0x10]
+0068e3d3 FMUL float ptr [0x008a938c]
+  READ -> 008a938c
+0068e3d9 FMUL float ptr [0x008f8a94]
+  READ -> 008f8a94
+0068e3df FMUL float ptr [ECX + 0xcc]
+0068e3e5 FSTP float ptr [ESP + 0x4]
+0068e3e9 FLD float ptr [ECX + 0xd0]
+0068e3ef FCOMP float ptr [0x00890968]
+  READ -> 00890968
+0068e3f5 FNSTSW AX
+0068e3f7 TEST AH,0x41
+0068e3fa JNZ 0x0068e3fe
+  CONDITIONAL_JUMP -> 0068e3fe
+0068e3fc FCHS
+0068e3fe FADD float ptr [ECX + 0xe4]
+0068e404 FST float ptr [ECX + 0xe4]
+0068e40a FLD float ptr [ECX + 0xd0]
+0068e410 FCOMP float ptr [0x00890968]
+  READ -> 00890968
+0068e416 FLD float ptr [ESP + 0x4]
+0068e41a FNSTSW AX
+0068e41c TEST AH,0x41
+0068e41f JNZ 0x0068e423
+  CONDITIONAL_JUMP -> 0068e423
+0068e421 FCHS
+0068e423 FADDP
+0068e425 FST float ptr [ECX + 0xe4]
+0068e42b FADD float ptr [ECX + 0xe0]
+0068e431 FDIV float ptr [0x008f8ab0]
+  READ -> 008f8ab0
+0068e437 FST float ptr [ECX + 0x108]
+0068e43d FMUL float ptr [ESP + 0xc]
+0068e441 FADD float ptr [ECX + 0xd0]
+0068e447 FSTP float ptr [ECX + 0xd0]
+0068e44d CALL 0x0068e2e0
+  UNCONDITIONAL_CALL -> 0068e2e0
+0068e452 MOV dword ptr [ECX + 0xd8],EBX
+0068e458 MOV dword ptr [ECX + 0xdc],EBX
+0068e45e POP EBX
+0068e45f POP ECX
+0068e460 RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)
+006aaaf3 UNCONDITIONAL_CALL

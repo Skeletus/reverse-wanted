@@ -1,0 +1,62 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+0063fc30 <.text+0x23ec30>:
+  63fc30:	b8 14 00 00 00       	mov    eax,0x14
+  63fc35:	c2 04 00             	ret    0x4
+  63fc38:	cc                   	int3
+  63fc39:	cc                   	int3
+  63fc3a:	cc                   	int3
+  63fc3b:	cc                   	int3
+  63fc3c:	cc                   	int3
+  63fc3d:	cc                   	int3
+  63fc3e:	cc                   	int3
+  63fc3f:	cc                   	int3
+  63fc40:	b8 14 00 00 00       	mov    eax,0x14
+  63fc45:	c3                   	ret
+  63fc46:	cc                   	int3
+  63fc47:	cc                   	int3
+  63fc48:	cc                   	int3
+  63fc49:	cc                   	int3
+  63fc4a:	cc                   	int3
+  63fc4b:	cc                   	int3
+  63fc4c:	cc                   	int3
+  63fc4d:	cc                   	int3
+  63fc4e:	cc                   	int3
+  63fc4f:	cc                   	int3
+  63fc50:	8d 41 10             	lea    eax,[ecx+0x10]
+  63fc53:	c2 08 00             	ret    0x8
+  63fc56:	cc                   	int3
+  63fc57:	cc                   	int3
+  63fc58:	cc                   	int3
+  63fc59:	cc                   	int3
+  63fc5a:	cc                   	int3
+  63fc5b:	cc                   	int3
+  63fc5c:	cc                   	int3
+  63fc5d:	cc                   	int3
+  63fc5e:	cc                   	int3
+  63fc5f:	cc                   	int3
+  63fc60:	c2 08 00             	ret    0x8
+  63fc63:	cc                   	int3
+  63fc64:	cc                   	int3
+  63fc65:	cc                   	int3
+  63fc66:	cc                   	int3
+  63fc67:	cc                   	int3
+  63fc68:	cc                   	int3
+  63fc69:	cc                   	int3
+  63fc6a:	cc                   	int3
+  63fc6b:	cc                   	int3
+  63fc6c:	cc                   	int3
+  63fc6d:	cc                   	int3
+  63fc6e:	cc                   	int3
+  63fc6f:	cc                   	int3
+  63fc70:	56                   	push   esi
+  63fc71:	8b f1                	mov    esi,ecx
+  63fc73:	8b 46 0c             	mov    eax,DWORD PTR [esi+0xc]
+  63fc76:	85 c0                	test   eax,eax
+  63fc78:	7e 0d                	jle    0x63fc87
+  63fc7a:	8b c8                	mov    ecx,eax
+  63fc7c:	8d 64 24 00          	lea    esp,[esp+0x0]

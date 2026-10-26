@@ -1,0 +1,6 @@
+Twelve-second live audio-device diagnostic, same playable physics and native audio DSP; no renderer/streaming workload. Actual device callbacks run independently. Host scheduling latency is reported separately from physics computation.
+audio_buffers=1199,audio_frames=576096,audio_errors=0,audio_callback_max_ns=409000,audio_deadline_overruns=0,audio_clipped_samples=3418,audio_updates=720,audio_mapped_rpm=7122.0845,audio_accel_gain=99,audio_decel_gain=0,audio_grain_rejected=0,audio_splices=1062,audio_invalid_commands=0,audio_reported_rpm=7362.9717
+physics_step_ns_p50=50900,p95=72100,p99=92700,max=133300
+main_scheduling_late_ns_p50=502400,p95=1907433,p99=2329267,max=4629733
+collision_steps=0,boundary_steps=0
+This validates callback transport on this machine; it is not original-game timing or audible-parity evidence.

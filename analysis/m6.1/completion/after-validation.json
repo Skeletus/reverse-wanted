@@ -1,0 +1,311 @@
+{
+  "scope": "Synthetic contract validation only; not original-game parity",
+  "results": {
+    "flat_baseline": {
+      "checks": {
+        "complete_trace": true,
+        "finite_body": true,
+        "no_guard": true,
+        "unloaded_zero_force": true,
+        "finite_domain_support": true,
+        "finite_wheel_response": true,
+        "finite_available_contacts": true,
+        "traversed_feature": true,
+        "baseline_identical": true
+      },
+      "passed": true,
+      "full_airborne_events": 0,
+      "landings": 0,
+      "contact_histogram": [
+        0,
+        0,
+        0,
+        0,
+        960
+      ],
+      "max_airborne_s": 0.0,
+      "max_vertical_acceleration": 9.244309,
+      "final_position": [
+        -0.072013184,
+        -0.07558155,
+        -306.3644
+      ]
+    },
+    "flat_to_slope": {
+      "checks": {
+        "complete_trace": true,
+        "finite_body": true,
+        "no_guard": true,
+        "unloaded_zero_force": true,
+        "finite_domain_support": true,
+        "finite_wheel_response": true,
+        "finite_available_contacts": true,
+        "traversed_feature": true,
+        "slope_normal": true
+      },
+      "passed": true,
+      "full_airborne_events": 0,
+      "landings": 0,
+      "contact_histogram": [
+        0,
+        0,
+        0,
+        0,
+        960
+      ],
+      "max_airborne_s": 0.0,
+      "max_vertical_acceleration": 19.693918,
+      "final_position": [
+        299.9366,
+        13.683979,
+        -300.14832
+      ]
+    },
+    "gentle_downhill": {
+      "checks": {
+        "complete_trace": true,
+        "finite_body": true,
+        "no_guard": true,
+        "unloaded_zero_force": true,
+        "finite_domain_support": true,
+        "finite_wheel_response": true,
+        "finite_available_contacts": true,
+        "traversed_feature": true,
+        "slope_normal": true
+      },
+      "passed": true,
+      "full_airborne_events": 0,
+      "landings": 0,
+      "contact_histogram": [
+        0,
+        0,
+        0,
+        0,
+        960
+      ],
+      "max_airborne_s": 0.0,
+      "max_vertical_acceleration": 11.52859,
+      "final_position": [
+        199.14926,
+        -15.89472,
+        -316.37042
+      ]
+    },
+    "gentle_uphill": {
+      "checks": {
+        "complete_trace": true,
+        "finite_body": true,
+        "no_guard": true,
+        "unloaded_zero_force": true,
+        "finite_domain_support": true,
+        "finite_wheel_response": true,
+        "finite_available_contacts": true,
+        "traversed_feature": true,
+        "slope_normal": true
+      },
+      "passed": true,
+      "full_airborne_events": 0,
+      "landings": 0,
+      "contact_histogram": [
+        0,
+        0,
+        0,
+        0,
+        960
+      ],
+      "max_airborne_s": 0.0,
+      "max_vertical_acceleration": 15.991353,
+      "final_position": [
+        99.21479,
+        14.832369,
+        -298.11264
+      ]
+    },
+    "level_departure_landing": {
+      "checks": {
+        "complete_trace": true,
+        "finite_body": true,
+        "no_guard": true,
+        "unloaded_zero_force": true,
+        "finite_domain_support": true,
+        "finite_wheel_response": true,
+        "finite_available_contacts": true,
+        "traversed_feature": true,
+        "full_airborne_then_landing": true,
+        "final_second_four_wheel_recovery": true
+      },
+      "passed": true,
+      "full_airborne_events": 1,
+      "landings": 1,
+      "contact_histogram": [
+        41,
+        0,
+        49,
+        0,
+        870
+      ],
+      "max_airborne_s": 0.34166667,
+      "max_vertical_acceleration": 104.01689,
+      "final_position": [
+        699.23773,
+        -2.0748858,
+        -297.17273
+      ]
+    },
+    "ramp_jump_landing": {
+      "checks": {
+        "complete_trace": true,
+        "finite_body": true,
+        "no_guard": true,
+        "unloaded_zero_force": true,
+        "finite_domain_support": true,
+        "finite_wheel_response": true,
+        "finite_available_contacts": true,
+        "traversed_feature": true,
+        "full_airborne_then_landing": true,
+        "final_second_four_wheel_recovery": true
+      },
+      "passed": true,
+      "full_airborne_events": 1,
+      "landings": 1,
+      "contact_histogram": [
+        84,
+        0,
+        54,
+        0,
+        822
+      ],
+      "max_airborne_s": 0.6999997,
+      "max_vertical_acceleration": 121.172554,
+      "final_position": [
+        798.6695,
+        -0.073907614,
+        -286.48807
+      ]
+    },
+    "repeated_loss_recovery": {
+      "checks": {
+        "complete_trace": true,
+        "finite_body": true,
+        "no_guard": true,
+        "unloaded_zero_force": true,
+        "finite_domain_support": true,
+        "finite_wheel_response": true,
+        "finite_available_contacts": true,
+        "traversed_feature": true,
+        "repeated_loss_and_landing": true,
+        "final_second_four_wheel_recovery": true,
+        "distinct_drop_stations": true
+      },
+      "passed": true,
+      "full_airborne_events": 3,
+      "landings": 3,
+      "contact_histogram": [
+        75,
+        0,
+        58,
+        0,
+        827
+      ],
+      "max_airborne_s": 0.2083334,
+      "max_vertical_acceleration": 79.199005,
+      "final_position": [
+        900.00934,
+        -3.0735142,
+        -286.3964
+      ]
+    },
+    "road_edge_partial": {
+      "checks": {
+        "complete_trace": true,
+        "finite_body": true,
+        "no_guard": true,
+        "unloaded_zero_force": true,
+        "finite_domain_support": true,
+        "finite_wheel_response": true,
+        "finite_available_contacts": true,
+        "traversed_feature": true,
+        "partial_contact_loss": true
+      },
+      "passed": true,
+      "full_airborne_events": 1,
+      "landings": 0,
+      "contact_histogram": [
+        38,
+        4,
+        96,
+        31,
+        791
+      ],
+      "max_airborne_s": 0.3166667,
+      "max_vertical_acceleration": 81.28667,
+      "final_position": [
+        615.846,
+        -4.928735,
+        -291.00894
+      ]
+    },
+    "single_wheel_curb": {
+      "checks": {
+        "complete_trace": true,
+        "finite_body": true,
+        "no_guard": true,
+        "unloaded_zero_force": true,
+        "finite_domain_support": true,
+        "finite_wheel_response": true,
+        "finite_available_contacts": true,
+        "traversed_feature": true,
+        "curb_contact_order": true,
+        "front_then_rear_curb": true
+      },
+      "passed": true,
+      "full_airborne_events": 0,
+      "landings": 0,
+      "contact_histogram": [
+        0,
+        0,
+        0,
+        0,
+        960
+      ],
+      "max_airborne_s": 0.0,
+      "max_vertical_acceleration": 59.726105,
+      "final_position": [
+        399.39038,
+        -0.018517971,
+        -303.3589
+      ]
+    },
+    "two_wheel_curb": {
+      "checks": {
+        "complete_trace": true,
+        "finite_body": true,
+        "no_guard": true,
+        "unloaded_zero_force": true,
+        "finite_domain_support": true,
+        "finite_wheel_response": true,
+        "finite_available_contacts": true,
+        "traversed_feature": true,
+        "curb_contact_order": true,
+        "front_then_rear_curb": true
+      },
+      "passed": true,
+      "full_airborne_events": 0,
+      "landings": 0,
+      "contact_histogram": [
+        0,
+        0,
+        0,
+        0,
+        960
+      ],
+      "max_airborne_s": 0.0,
+      "max_vertical_acceleration": 52.79401,
+      "final_position": [
+        499.49728,
+        0.044622898,
+        -303.71463
+      ]
+    }
+  }
+}

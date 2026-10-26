@@ -1,0 +1,129 @@
+"""Recover a bounded, non-executing graph IR from the known ABKC x86 emitter."""
+from collections import Counter
+from pathlib import Path
+import hashlib
+import json
+import re
+import struct
+
+root = Path(__file__).resolve().parents[1]
+path = Path('D:/NFS MW/Need for Speed Most Wanted 2005/SOUND/SKIDS/SKID_BIG_MB.abk')
+bank = path.read_bytes()
+lines = (root/'analysis/m5/vehicle-audio-assets-skid-controller.asm.txt').read_text().splitlines()
+instructions = []
+for line in lines:
+    m = re.match(r'\s*([a-f0-9]+):\s+((?:[a-f0-9]{2}\s+)+)\s*(\w+)\s*(.*)', line)
+    if m:
+        address, raw, name, operands = m.groups()
+        address = int(address, 16)
+        raw = bytes.fromhex(raw)
+        if bank[address:address+len(raw)] != raw:
+            raise ValueError(f'Original bytes differ at {address:x}')
+        instructions.append((address, raw, name, operands))
+print(Counter(row[2] for row in instructions))
+base = 0
+calls = []
+for address, raw, name, operands in instructions:
+    if name == 'add' and operands.endswith(',%esi'):
+        base += int(operands.split(',')[0][1:], 0)
+    if name == 'call':
+        index = int.from_bytes(raw[1:], 'little')
+        words = struct.unpack_from('<7I', bank, 0xc30+0x18+base)
+        calls.append(dict(code_file=hex(address), index=index, node_byte=hex(base), node_words=[hex(x) for x in words]))
+print('Final ESI', hex(base))
+curves=[]
+for row in calls:
+    if row['index'] != 15:
+        continue
+    pointer=int(row['node_words'][0],16)
+    kind=bank[pointer]
+    count=struct.unpack_from('<H',bank,pointer+2)[0]
+    xmin,xmax,scale=struct.unpack_from('<iif',bank,pointer+4)
+    fmt={1:'b',2:'h'}.get(kind,'i')
+    values=struct.unpack_from('<'+fmt*count,bank,pointer+16)
+    curves.append(dict(node=row['node_byte'],file_pointer=hex(pointer),value_encoding=fmt,count=count,min=xmin,max=xmax,scale=scale,values=list(values)))
+(root/'analysis/m5/vehicle-audio-skid-graph-nodes.json').write_text(json.dumps(dict(source_sha256=hashlib.sha256(bank).hexdigest(), graph_base_in_block='0x18', nodes=calls,curves=curves), indent=2)+'\n')
+for row in calls:
+    if row['index'] in [8, 16, 27, 28, 29]:
+        print(row)
+print('Operand shapes:')
+for name in sorted(set(x[2] for x in instructions)):
+    print(name, sorted(set(x[3] for x in instructions if x[2] == name))[:100])
+
+# This is a finite graph emitter, not an x86 execution engine. Admit every
+# instruction shape explicitly and emit only register/dataflow graph operations.
+ops = []
+base = 0x18
+i = 0
+def memory_index(text):
+    m = re.fullmatch(r'(0x[0-9a-f]+)?\(%esi\)', text)
+    if not m:
+        raise ValueError(text)
+    offset = base + int(m[1] or '0', 0)
+    if offset % 4 or not 0 <= offset < 0xea0:
+        raise ValueError(f'Graph operand outside block: {offset:x}')
+    return offset//4
+while i < len(instructions):
+    address, raw, name, operands = instructions[i]
+    if name == 'cmp':
+        if operands != '%ecx,%eax':
+            raise ValueError(operands)
+        jump, move = instructions[i+1:i+3]
+        if jump[2] not in ('jl', 'jg') or move[2:] != ('mov', '%ecx,%eax') or int(jump[3],0) != instructions[i+3][0]:
+            raise ValueError('Unexpected graph select emitter')
+        ops.append('Op::MinA' if jump[2]=='jl' else 'Op::MaxA')
+        i += 3
+        continue
+    if name == 'mov':
+        if operands == '0x8(%esp),%esi':
+            pass
+        else:
+            src, dst = operands.split(',')
+            if dst == '%eax':
+                ops.append(f'Op::LoadA({memory_index(src)})')
+            elif dst == '%ecx':
+                ops.append(f'Op::LoadB({memory_index(src)})')
+            elif src == '%eax':
+                ops.append(f'Op::StoreA({memory_index(dst)})')
+            else:
+                raise ValueError(operands)
+    elif name == 'add' and operands.endswith(',%esi'):
+        base += int(operands.split(',')[0][1:],0)
+    elif name in ('add','sub','imul') and operands.endswith(',%eax'):
+        op = dict(add='AddA',sub='SubA',imul='MulA')[name]
+        ops.append(f'Op::{op}({memory_index(operands.split(",")[0])})')
+    elif name == 'call':
+        ops.append(f'Op::Call({int.from_bytes(raw[1:],"little")}, {base//4})')
+    elif name in ('push','pop') and operands=='%esi':
+        pass
+    elif name=='add' and operands in ('$0x7c,%esp','$0x44,%esp'):
+        pass
+    elif name=='ret' and not operands:
+        pass
+    else:
+        raise ValueError((address,name,operands))
+    i += 1
+code=bank[0xb4:0xc30]
+fingerprint=0xcbf29ce484222325
+for byte in code:
+    fingerprint=((fingerprint^byte)*0x100000001b3)&0xffffffffffffffff
+exe=Path('D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe').read_bytes()
+if hashlib.sha256(exe).hexdigest() != '80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c':
+    raise ValueError('Different original executable')
+sine=struct.unpack_from('<257H',exe,0x90bd38-0x400000)
+output='// Generated by tools/inspect_m5_skid_graph.py from source-bound ABKC.\n'
+output+='// Original import primitives: speed.exe table90bc40 / loader81ab36.\n'
+output+=f'const CODE_FNV64: u64 = 0x{fingerprint:016x};\n'
+data_fingerprint=0xcbf29ce484222325
+for byte in bank[0xc30:0x1ad0]:
+    data_fingerprint=((data_fingerprint^byte)*0x100000001b3)&0xffffffffffffffff
+output+=f'const DATA_FNV64: u64 = 0x{data_fingerprint:016x};\n'
+output+='const PROGRAM: &[Op] = &[\n'+''.join(f'    {op},\n' for op in ops)+'];\n'
+output+='const SINE_QUARTER: [u16; 257] = [\n'
+for offset in range(0,len(sine),16):
+    output+='    '+', '.join(str(n) for n in sine[offset:offset+16])+',\n'
+output+='];\n'
+(root/'crates/nfsmw-drive/src/audio_skid_program.rs').write_text(output)
+subprocess = __import__('subprocess')
+subprocess.run(['rustfmt','--edition','2021',str(root/'crates/nfsmw-drive/src/audio_skid_program.rs')],check=True)
+print('Generated native graph operations:', len(ops))

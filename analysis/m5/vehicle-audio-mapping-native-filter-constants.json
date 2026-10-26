@@ -1,0 +1,213 @@
+{
+  "sha256": "80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c",
+  "authority": "Read SHA-bound camera image words and raw pointer candidates; no execution.\n\nByte matches are not decoded cross-references. Bounded Ghidra must establish\ninstruction ownership and call semantics before a candidate is evidence of use.\n",
+  "rows": [
+    {
+      "address": "0x890dc4",
+      "raw_hex": "0ad7233c",
+      "words": [
+        "0x3c23d70a"
+      ],
+      "floats": [
+        "0.009999999776482582"
+      ],
+      "raw_pointer_candidates": [
+        "0x408ef5",
+        "0x413b89",
+        "0x419d39",
+        "0x41ec65",
+        "0x41eca2",
+        "0x420a49",
+        "0x429596",
+        "0x42a4ab",
+        "0x43b07f",
+        "0x443ae0",
+        "0x449eb4",
+        "0x46d636",
+        "0x470141",
+        "0x47014f",
+        "0x47015d",
+        "0x47258d",
+        "0x47daaa",
+        "0x483123",
+        "0x483136",
+        "0x483a6b",
+        "0x483a7a",
+        "0x483b31",
+        "0x4b3edf",
+        "0x4b520e",
+        "0x4bdf3f",
+        "0x4be607",
+        "0x4be661",
+        "0x4be79d",
+        "0x4be7f7",
+        "0x4da527",
+        "0x4da5b8",
+        "0x4dadea",
+        "0x4dae2d",
+        "0x4daed9",
+        "0x4daf5a",
+        "0x4dcaf7",
+        "0x4dd096",
+        "0x4deee8",
+        "0x4ecf6d",
+        "0x4f19e9",
+        "0x4f1d3f",
+        "0x4f1d4e",
+        "0x4f1daa",
+        "0x4f1db9",
+        "0x57a5b7",
+        "0x58c3f3",
+        "0x58c426",
+        "0x5fe9c3",
+        "0x5ff67e",
+        "0x5ff727",
+        "0x5ff76c",
+        "0x5ff806",
+        "0x5ff868",
+        "0x5ff93a",
+        "0x5ff967",
+        "0x5ffb4f",
+        "0x5ffb7c",
+        "0x5ffbc6",
+        "0x600812",
+        "0x6054d0",
+        "0x66bef8",
+        "0x66bf83",
+        "0x66c69f",
+        "0x66c6c2",
+        "0x670735",
+        "0x6739e7",
+        "0x68739c",
+        "0x68d847",
+        "0x68db71",
+        "0x69b7b0",
+        "0x69b7bc",
+        "0x6bfeee",
+        "0x6c9f2f",
+        "0x6d6d6e",
+        "0x6d6d99",
+        "0x6d6e04",
+        "0x6d6e2e",
+        "0x6d844d",
+        "0x6de4ff",
+        "0x6de5a7",
+        "0x6ea189",
+        "0x6ea198",
+        "0x6f4d8f",
+        "0x6f4da6",
+        "0x700db6",
+        "0x7253f1",
+        "0x7254a4",
+        "0x72aa0e",
+        "0x730e4f",
+        "0x730e6a",
+        "0x737051",
+        "0x73e84e",
+        "0x74e71d",
+        "0x7583f8",
+        "0x75846a",
+        "0x76f1d5",
+        "0x76f23a",
+        "0x76f24e",
+        "0x76f2c0",
+        "0x76f2d4",
+        "0x76f2fd",
+        "0x76f311",
+        "0x76ffe2",
+        "0x770001",
+        "0x770368",
+        "0x7707eb",
+        "0x774e81",
+        "0x775607",
+        "0x778b8e",
+        "0x778be3",
+        "0x778c08",
+        "0x778c63",
+        "0x778c88",
+        "0x778cdd",
+        "0x778d02",
+        "0x778d82",
+        "0x778da7",
+        "0x778e11",
+        "0x784829",
+        "0x78484b",
+        "0x784976",
+        "0x784998",
+        "0x784a46",
+        "0x784a68",
+        "0x78557f",
+        "0x7855a8",
+        "0x78aa71",
+        "0x81b734",
+        "0x81ba22",
+        "0x82d9cb"
+      ]
+    },
+    {
+      "address": "0x896c54",
+      "raw_hex": "0000d040",
+      "words": [
+        "0x40d00000"
+      ],
+      "floats": [
+        "6.5"
+      ],
+      "raw_pointer_candidates": [
+        "0x4b3ee5"
+      ]
+    },
+    {
+      "address": "0x896c50",
+      "raw_hex": "8c2eba3c",
+      "words": [
+        "0x3cba2e8c"
+      ],
+      "floats": [
+        "0.022727273404598236"
+      ],
+      "raw_pointer_candidates": [
+        "0x4b3eeb"
+      ]
+    },
+    {
+      "address": "0x896c4c",
+      "raw_hex": "00fcff46",
+      "words": [
+        "0x46fffc00"
+      ],
+      "floats": [
+        "32766.0"
+      ],
+      "raw_pointer_candidates": [
+        "0x4b3f1f"
+      ]
+    },
+    {
+      "address": "0x896c48",
+      "raw_hex": "00d6b546",
+      "words": [
+        "0x46b5d600"
+      ],
+      "floats": [
+        "23275.0"
+      ],
+      "raw_pointer_candidates": [
+        "0x4b3f4b"
+      ]
+    },
+    {
+      "address": "0x896444",
+      "raw_hex": "00403544",
+      "words": [
+        "0x44354000"
+      ],
+      "floats": [
+        "725.0"
+      ],
+      "raw_pointer_candidates": [
+        "0x4b3f51"
+      ]
+    }
+  ]
+}

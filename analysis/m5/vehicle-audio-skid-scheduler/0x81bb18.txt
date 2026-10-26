@@ -1,0 +1,59 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 0081bb18
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[0081bb18, 0081bb44]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void M5_0x81bb18(void)
+
+{
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  int iVar3;
+  
+  iVar3 = _DAT_009c1b58;
+  puVar2 = _DAT_009c1b5c;
+  if (_DAT_009c1b58 != _DAT_009c1b60) {
+    while (_DAT_009c1b60 = iVar3, puVar2 != (undefined4 *)0x0) {
+      puVar1 = (undefined4 *)*puVar2;
+      (*(code *)puVar2[2])(puVar2[3]);
+      iVar3 = _DAT_009c1b60;
+      puVar2 = puVar1;
+    }
+  }
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+0081bb18 MOV EAX,[0x009c1b58]
+  READ -> 009c1b58
+0081bb1d CMP EAX,dword ptr [0x009c1b60]
+  READ -> 009c1b60
+0081bb23 JZ 0x0081bb44
+  CONDITIONAL_JUMP -> 0081bb44
+0081bb25 MOV [0x009c1b60],EAX
+  WRITE -> 009c1b60
+0081bb2a MOV EAX,[0x009c1b5c]
+  READ -> 009c1b5c
+0081bb2f TEST EAX,EAX
+0081bb31 JZ 0x0081bb44
+  CONDITIONAL_JUMP -> 0081bb44
+0081bb33 PUSH ESI
+0081bb34 PUSH dword ptr [EAX + 0xc]
+0081bb37 MOV ESI,dword ptr [EAX]
+0081bb39 CALL dword ptr [EAX + 0x8]
+0081bb3c TEST ESI,ESI
+0081bb3e POP ECX
+0081bb3f MOV EAX,ESI
+0081bb41 JNZ 0x0081bb34
+  CONDITIONAL_JUMP -> 0081bb34
+0081bb43 POP ESI
+0081bb44 RET
+
+ENTRY XREFS (bounded to decoded seeds)
+00820516 UNCONDITIONAL_CALL

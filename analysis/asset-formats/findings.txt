@@ -1,0 +1,123 @@
+NFS MOST WANTED 2005: FIRSTHAND ASSET FORMAT INVESTIGATION
+Target root: D:\NFS MW\Need for Speed Most Wanted 2005
+Scope: read-only installed files. No game execution, asset edits, or external documentation.
+Offsets and lengths below are bytes. Relative paths are beneath target root.
+
+Inventory (inventory.json and inventory-summary.json)
+3,090 files; 3,789,878,600 bytes. Support contains 1,626 files, so extension
+counts include installer/help material. Main asset directories: CARS 344 files,
+390,153,664 bytes; TRACKS 273 / 621,656,659; GLOBAL 39 / 53,503,164;
+FRONTEND 9 / 63,192,835; SOUND 530 / 900,706,455; MOVIES 69 / 1,686,176,456.
+Case-insensitive extensions include 691 BIN, 101 BUN, 301 ABK, 160 GIN,
+69 VP6, 4 LZC, 2 BIG, 1 MPF and 1 MUS.
+
+Observed generic chunk container (chunk-walks.json)
+Hypothesis tested: u32 LE chunk ID at +0, u32 LE payload length at +4,
+next chunk = offset+8+length. Exact EOF reached in 670 of 706 nonempty
+BIN/BUN files. This validates framing only, not payload meanings. The 36
+failures are retained with failure offsets; different formats such as VPAK
+are expected to fail. Empty files excluded; no arbitrary resynchronization.
+Nested high-bit-ID chunk walks in representative-details.json validate
+geometry and texture subcontainers, but are a heuristic not a universal rule.
+
+Geometry evidence
+CARS\BMWM3GTR\GEOMETRY.BIN: size 1,644,608, SHA256
+3952ffa27724d9b4f4885eae11004dd7bc2822a2c7d93d711d297baa482e048b.
+Offset 0 header: 00 40 13 80 38 b4 18 00 -> ID 0x80134000, payload 1,619,000.
+At 0x10 nested ID 0x80134001, payload 3,280; at 0x18 ID 0x00134002,
+payload 144; at 0xD00 ID 0x80134010, payload 16,444. ASCII GEOMETRY.BIN
+at 0x30 and BMWM3GTR_BASE_A embedded near 0xDAE corroborate model context.
+Vertex/index layouts and material bindings remain undecoded.
+
+Texture evidence
+CARS\BMWM3GTR\TEXTURES.BIN: size 273,216, SHA256
+7e4753e7db8ae9145e31546caa98897f43e57579f015fa28be4ed4648fd490aa.
+Offset 0: 00 00 30 b3 38 2b 04 00 -> ID 0xB3300000, payload 273,208.
+At 0x40 ID 0xB3310000, length 468; at 0x280 ID 0xB3320000, length 272,568.
+ASCII CARTEXTURES at 0x54; Global\Pipeline\CarTemplateTextures_BMWM3GTR.tpk
+at 0x70. Child IDs 0x33310001/2/3 and 0x33320001/2 frame metadata/data
+candidates. Texture pixel encoding is not established by this pass.
+The same outer ID appears in vinyls, HUD, dynamic textures and NIS bundles.
+
+World bundle evidence
+TRACKS\L2RA.BUN: 1,413,824 bytes, 65 top-level chunks exactly reach EOF.
+First IDs 0x00034112 (length 0), 0x00034191 (length 96), 0x80034147 (74,636).
+TRACKS\STREAML2RA.BUN: 532,663,556 bytes, 12,218 chunks exactly reach EOF.
+Includes 3,305 ID 0x80134000, 477 ID 0xB3300000 and other chunk families.
+This corroborates a mixed world-asset bundle; scheduling/spatial streaming
+behavior requires executable evidence and cannot be established from filename.
+
+JDLZ compression (jdlz_probe.py and jdlz-validation.json)
+All four LZC files begin 4a 44 4c 5a 02 10 00 00. Little-endian u32 at +8 is
+decoded size, +12 is compressed size including 16-byte header. A bounded
+literal/back-reference decoder was validated against all three installed pairs:
+GLOBAL\gameplay.lzc -> gameplay.bin, 2,105,216 bytes, exact byte equality.
+GLOBAL\GlobalB.lzc -> GLOBALB.BUN, 2,803,648 bytes, exact byte equality.
+GLOBAL\InGameB.lzc -> InGameB.bun, 946,264 bytes, exact byte equality.
+FRONTEND\FrontB.lzc -> 6,677,024 decoded bytes; no comparison file present.
+Each reaches declared output size with one trailing compressed byte unused.
+Full hashes and consumed lengths retained. Decoder processes trusted supplied
+samples with 64 MiB output cap; not a production general-purpose decoder.
+Decoded data is compared in memory, not written into the game installation.
+Nested JDLZ also observed at +12 in GLOBAL\DEMO_GLOBAL.BUN and at +8 in
+TRACKS\L2RA\MINI_MAP.BIN; those particular nested streams were not decoded.
+
+Attribute databases and UI
+GLOBAL\attributes.bin (689,728), FE_ATTRIB.bin (113,088), gameplay.bin
+(2,105,216) all begin VPAK (56 50 41 4b). Do not apply generic BIN chunk
+parsing to these. attributes strings include destruction, terraindriving,
+environmental, carsurface, gameplay. FE_ATTRIB strings include frontend,
+carparts, cameras, vehicles, bodykits, screens. These are observed labels;
+records, pointers/hashes and gameplay semantics remain unresolved.
+GLOBAL\THINSCREEN_GLOBAL.BUN begins ID 0x00030203, payload 9,544, followed
+at +8 by 46 45 6e e7 and at +16 by PkHd. Loading.fng at offset 48 and
+Global\FEng_Screens\Stripped\Loading.fng at 60 support frontend-package
+inference. Compressed UI family 0x00030210 occurs in DEMO_GLOBAL.BUN.
+
+Media and sound
+MOVIES\ealogo_english_pal.vp6 (419,560) and attract_movie_english_pal.vp6
+(40,132,924) fully traverse under FOURCC + u32 LE TOTAL chunk size, different
+from BIN/BUN payload lengths. First MVhd at 0 size 32, SCHl at 32 size 40,
+MV0K at 72 size 116. Later MV0F, SCCl, SCDl and SCEl tags occur.
+First movie header has bytes 30 36 50 56 at +8 (ASCII 06PV, LE integer VP60).
+This establishes a chunked multiplexed media container; no frames/audio decoded.
+SOUND\SPEECH\copspeech.big and SOUND\STREAMS\NISAudio.big begin SCHl,
+not BIGF/BIG4. Same framing works for their initial segments then reaches
+zero padding at offsets 118,920 and 4,266,260 respectively; whole archive
+index/alignment format is unresolved. Sidecar EVT and IDX files exist.
+SOUND\ENGINE\CAR_00_ENG_MB_EE.abk begins ABKC (41 42 4b 43).
+SOUND\ENGINE\GIN_240SX_Decel.gin begins Gnsu20 (47 6e 73 75 32 30).
+SOUND\PFDATA\MW_Music.mpf begins xDFP (78 44 46 50).
+MW_Music.mus starts fa ce a5 8c. These magic observations do not establish
+codec, channel layout, sample rate, or playback behavior.
+
+Evidence and limits
+headers.json stores exact first 256 bytes, offsets, sizes, ASCII and LE values
+for representative samples. representative-details.json stores focused SHA256,
+strings with offsets, and nested container trees. Binary string runs can be
+accidental; only meaningful contextually supported strings are cited above.
+No complete mesh/texture/attribute/audio schema, unpacker or reconstructed
+engine is claimed. No installation file was modified.
+
+Reusable utilities (repository tools directory)
+These use only Python standard library. Relative commands below assume
+D:\Repositorios Github\reverse-most-wanted as current directory.
+
+python tools\inspect_chunks.py "D:\NFS MW\Need for Speed Most Wanted 2005\CARS\BMWM3GTR\GEOMETRY.BIN"
+python tools\inspect_chunks.py "D:\NFS MW\Need for Speed Most Wanted 2005\MOVIES\ealogo_english_pal.vp6" --total-size
+python tools\jdlz.py "D:\NFS MW\Need for Speed Most Wanted 2005\GLOBAL\gameplay.lzc" --compare "D:\NFS MW\Need for Speed Most Wanted 2005\GLOBAL\gameplay.bin"
+python tools\jdlz.py "D:\NFS MW\Need for Speed Most Wanted 2005\FRONTEND\FrontB.lzc" --output "D:\Repositorios Github\reverse-most-wanted\analysis\asset-formats\FrontB.decoded.bun"
+
+The last command is an example, not executed: it creates a new workspace file.
+Output is optional; without it decoding and comparison stay in memory. Existing
+output files are refused. --max-output defaults to 67,108,864 bytes. Generic
+chunk inspection emits JSON; --total-size changes the length field convention.
+Chunk payload meanings remain undecoded. JDLZ algorithm is empirically validated;
+this subtask did not compare it against native executable pseudocode.
+
+13 checks passed in utility-validation.json: three complete paired-file equality
+checks, bad/truncated header/payload, bad reference, output cap, geometry/media
+framing, real CLI output/equality, overwrite refusal and out-of-bounds chunk.
+The first test run hit a Windows ACL problem in a Python TemporaryDirectory;
+retest in a normal workspace fixture directory passed. The empty temporary
+directory tmpk57tunvy may remain; it contains no decoded asset output.

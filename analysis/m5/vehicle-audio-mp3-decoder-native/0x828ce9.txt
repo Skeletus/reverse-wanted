@@ -1,0 +1,175 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00828ce9
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00828ce9, 00828ddd]]
+Type provenance: No analyst type refinements
+
+
+undefined8 __fastcall M5_0x828ce9(int param_1,uint param_2,int *param_3)
+
+{
+  float fVar1;
+  bool bVar2;
+  undefined4 in_EAX;
+  int iVar3;
+  uint uVar4;
+  int unaff_EBX;
+  int iVar5;
+  int iVar6;
+  byte *pbVar7;
+  byte in_AF;
+  byte in_TF;
+  byte in_IF;
+  bool bVar8;
+  byte in_NT;
+  byte in_AC;
+  byte in_VIF;
+  byte in_VIP;
+  byte in_ID;
+  uint uVar9;
+  float fVar10;
+  float fVar11;
+  
+  bVar8 = false;
+  pbVar7 = (byte *)param_3[3];
+  fVar11 = (float)param_3[1];
+  fVar10 = (float)param_3[2];
+  uVar4 = param_2;
+  iVar5 = param_3[4];
+  while (0 < *param_3) {
+    *param_3 = *param_3 + -0x1c;
+    if (*pbVar7 == 0xee) {
+      uVar9 = (uint)(in_NT & 1) * 0x4000 | (uint)bVar8 * 0x400 | (uint)(in_IF & 1) * 0x200 |
+              (uint)(in_TF & 1) * 0x100 | 0x40 | (uint)(in_AF & 1) * 0x10 | 4 |
+              (uint)(in_ID & 1) * 0x200000 | (uint)(in_VIP & 1) * 0x100000 |
+              (uint)(in_VIF & 1) * 0x80000 | (uint)(in_AC & 1) * 0x40000;
+      func_0x00828c6b(param_3,uVar9,pbVar7,param_3,iVar5,&stack0xffffffe4,unaff_EBX,uVar4,param_1,
+                      0xee);
+      in_NT = (uVar9 & 0x4000) != 0;
+      bVar8 = (uVar9 & 0x400) != 0;
+      in_IF = (uVar9 & 0x200) != 0;
+      in_TF = (uVar9 & 0x100) != 0;
+      in_AF = (uVar9 & 0x10) != 0;
+      in_ID = (uVar9 & 0x200000) != 0;
+      in_AC = (uVar9 & 0x40000) != 0;
+      in_VIP = 0;
+      in_VIF = 0;
+      fVar11 = (float)param_3[1];
+      fVar10 = (float)param_3[2];
+      pbVar7 = (byte *)param_3[3];
+      iVar5 = param_3[4];
+    }
+    else {
+      uVar9 = (uint)(*pbVar7 >> 4);
+      unaff_EBX = (*pbVar7 & 0xf) * 0x40;
+      pbVar7 = pbVar7 + 0xf;
+      iVar6 = iVar5 + 0x70;
+      iVar3 = -0xe;
+      do {
+        fVar1 = *(float *)(uVar9 * 4 + 0x90cdc8);
+        fVar10 = fVar11 * *(float *)(uVar9 * 4 + 0x90cdb8) +
+                 *(float *)(unaff_EBX + 0x90cdd8 + (uint)(pbVar7[iVar3] >> 4) * 4) +
+                 fVar10 * *(float *)(uVar9 * 4 + 0x90cdc8);
+        *(float *)(iVar6 + iVar3 * 8) = fVar10;
+        uVar4 = pbVar7[iVar3] & 0xffffff0f;
+        fVar11 = fVar10 * *(float *)(uVar9 * 4 + 0x90cdb8) +
+                 *(float *)(unaff_EBX + 0x90cdd8 + uVar4 * 4) + fVar11 * fVar1;
+        *(float *)(iVar5 + 0x74 + iVar3 * 8) = fVar11;
+        param_1 = iVar3 + 1;
+        bVar2 = iVar3 < -1;
+        iVar3 = param_1;
+      } while (bVar2);
+      param_3[1] = (int)fVar11;
+      param_3[2] = (int)fVar10;
+      param_3[4] = iVar6;
+      param_3[3] = (int)pbVar7;
+      iVar5 = iVar6;
+    }
+  }
+  return CONCAT44(param_2,in_EAX);
+}
+
+
+ASSEMBLY AND REFERENCES
+00828ce9 PUSH EAX
+00828cea PUSH EBX
+00828ceb PUSH ECX
+00828cec PUSH EDX
+00828ced PUSH ESI
+00828cee PUSH EDI
+00828cef PUSH EBP
+00828cf0 MOV ESI,dword ptr [ESP + 0x20]
+00828cf4 MOV EDI,dword ptr [ESI + 0xc]
+00828cf7 MOV EBP,dword ptr [ESI + 0x10]
+00828cfa MOVSS XMM2,dword ptr [ESI + 0x4]
+00828cff MOVSS XMM3,dword ptr [ESI + 0x8]
+00828d04 MOVSS XMM4,XMM2
+00828d08 CMP dword ptr [ESI],0x0
+00828d0b JLE 0x00828dd6
+  CONDITIONAL_JUMP -> 00828dd6
+00828d11 SUB dword ptr [ESI],0x1c
+00828d14 MOVZX EAX,byte ptr [EDI]
+00828d17 CMP EAX,0xee
+00828d1c JNZ 0x00828d41
+  CONDITIONAL_JUMP -> 00828d41
+00828d1e PUSHAD
+00828d1f PUSHFD
+00828d20 PUSH ESI
+00828d21 CALL 0x00828c6b
+  UNCONDITIONAL_CALL -> 00828c6b
+00828d26 ADD ESP,0x4
+00828d29 POPFD
+00828d2a POPAD
+00828d2b MOVSS XMM2,dword ptr [ESI + 0x4]
+00828d30 MOVSS XMM3,dword ptr [ESI + 0x8]
+00828d35 MOVSS XMM4,XMM2
+00828d39 MOV EDI,dword ptr [ESI + 0xc]
+00828d3c MOV EBP,dword ptr [ESI + 0x10]
+00828d3f JMP 0x00828d08
+  UNCONDITIONAL_JUMP -> 00828d08
+00828d41 MOVZX EAX,byte ptr [EDI]
+00828d44 SHR EAX,0x4
+00828d47 MOVZX EBX,byte ptr [EDI]
+00828d4a AND EBX,0xf
+00828d4d SHL EBX,0x6
+00828d50 ADD EDI,0x1
+00828d53 XOR EDX,EDX
+00828d55 MOV ECX,0xfffffff2
+00828d5a ADD EDI,0xe
+00828d5d ADD EBP,0x70
+00828d60 MULSS XMM4,dword ptr [EAX*0x4 + 0x90cdb8]
+00828d69 MOV DL,byte ptr [EDI + ECX*0x1]
+00828d6c SHR DL,0x4
+00828d6f MULSS XMM3,dword ptr [EAX*0x4 + 0x90cdc8]
+00828d78 ADDSS XMM4,dword ptr [EBX + EDX*0x4 + 0x90cdd8]
+00828d81 MULSS XMM2,dword ptr [EAX*0x4 + 0x90cdc8]
+00828d8a ADDSS XMM4,XMM3
+00828d8e MOVSS dword ptr [EBP + ECX*0x8],XMM4
+00828d94 MOVSS XMM3,XMM4
+00828d98 MOV DL,byte ptr [EDI + ECX*0x1]
+00828d9b AND DL,0xf
+00828d9e MULSS XMM4,dword ptr [EAX*0x4 + 0x90cdb8]
+00828da7 ADDSS XMM4,dword ptr [EBX + EDX*0x4 + 0x90cdd8]
+00828db0 ADDSS XMM4,XMM2
+00828db4 MOVSS XMM2,XMM4
+00828db8 MOVSS dword ptr [EBP + ECX*0x8 + 0x4],XMM4
+00828dbe INC ECX
+00828dbf JL 0x00828d60
+  CONDITIONAL_JUMP -> 00828d60
+00828dc1 MOVSS dword ptr [ESI + 0x4],XMM2
+00828dc6 MOVSS dword ptr [ESI + 0x8],XMM3
+00828dcb MOV dword ptr [ESI + 0x10],EBP
+00828dce MOV dword ptr [ESI + 0xc],EDI
+00828dd1 JMP 0x00828d08
+  UNCONDITIONAL_JUMP -> 00828d08
+00828dd6 POP EBP
+00828dd7 POP EDI
+00828dd8 POP ESI
+00828dd9 POP EDX
+00828dda POP ECX
+00828ddb POP EBX
+00828ddc POP EAX
+00828ddd RET
+
+ENTRY XREFS (bounded to decoded seeds)

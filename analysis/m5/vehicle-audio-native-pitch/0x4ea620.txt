@@ -1,0 +1,100 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 004ea620
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[004ea620, 004ea640] [007c4b80, 007c4bf4]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+ulonglong M5_0x4ea620(uint param_1)
+
+{
+  ulonglong uVar1;
+  uint uVar2;
+  float fVar3;
+  float10 fVar4;
+  undefined4 uStackY_20;
+  undefined4 uStackY_1c;
+  
+  if ((char)(param_1 >> 8) < '\0') {
+    param_1 = param_1 | 0xffff0000;
+  }
+  fVar4 = (float10)M5_0x4e4060(param_1);
+  fVar4 = fVar4 * (float10)_DAT_00899088;
+  uVar1 = (ulonglong)ROUND(fVar4);
+  uStackY_20 = (uint)uVar1;
+  uStackY_1c = (float)(uVar1 >> 0x20);
+  fVar3 = (float)fVar4;
+  if ((uStackY_20 != 0) || (fVar3 = uStackY_1c, (uVar1 & 0x7fffffff00000000) != 0)) {
+    if ((int)fVar3 < 0) {
+      uVar1 = uVar1 + (0x80000000 < (uint)-(float)(fVar4 - (float10)(longlong)uVar1));
+    }
+    else {
+      uVar2 = (uint)(0x80000000 < (uint)(float)(fVar4 - (float10)(longlong)uVar1));
+      uVar1 = CONCAT44((int)uStackY_1c - (uint)(uStackY_20 < uVar2),uStackY_20 - uVar2);
+    }
+  }
+  return uVar1;
+}
+
+
+ASSEMBLY AND REFERENCES
+004ea620 MOV EAX,dword ptr [ESP + 0x4]
+004ea624 TEST AH,AH
+004ea626 JNS 0x004ea62d
+  CONDITIONAL_JUMP -> 004ea62d
+004ea628 OR EAX,0xffff0000
+004ea62d PUSH EAX
+004ea62e CALL 0x004e4060
+  UNCONDITIONAL_CALL -> 004e4060
+004ea633 FMUL float ptr [0x00899088]
+  READ -> 00899088
+004ea639 ADD ESP,0x4
+004ea63c JMP 0x007c4b80
+  UNCONDITIONAL_JUMP -> 007c4b80
+007c4b80 PUSH EBP
+007c4b81 MOV EBP,ESP
+007c4b83 SUB ESP,0x20
+007c4b86 AND ESP,0xfffffff0
+007c4b89 FLD ST0
+007c4b8b FST float ptr [ESP + 0x18]
+007c4b8f FISTP qword ptr [ESP + 0x10]
+007c4b93 FILD qword ptr [ESP + 0x10]
+007c4b97 MOV EDX,dword ptr [ESP + 0x18]
+007c4b9b MOV EAX,dword ptr [ESP + 0x10]
+007c4b9f TEST EAX,EAX
+007c4ba1 JZ 0x007c4bdf
+  CONDITIONAL_JUMP -> 007c4bdf
+007c4ba3 FSUBP
+007c4ba5 TEST EDX,EDX
+007c4ba7 JNS 0x007c4bc7
+  CONDITIONAL_JUMP -> 007c4bc7
+007c4ba9 FSTP float ptr [ESP]
+007c4bac MOV ECX,dword ptr [ESP]
+007c4baf XOR ECX,0x80000000
+007c4bb5 ADD ECX,0x7fffffff
+007c4bbb ADC EAX,0x0
+007c4bbe MOV EDX,dword ptr [ESP + 0x14]
+007c4bc2 ADC EDX,0x0
+007c4bc5 JMP 0x007c4bf3
+  UNCONDITIONAL_JUMP -> 007c4bf3
+007c4bc7 FSTP float ptr [ESP]
+007c4bca MOV ECX,dword ptr [ESP]
+007c4bcd ADD ECX,0x7fffffff
+007c4bd3 SBB EAX,0x0
+007c4bd6 MOV EDX,dword ptr [ESP + 0x14]
+007c4bda SBB EDX,0x0
+007c4bdd JMP 0x007c4bf3
+  UNCONDITIONAL_JUMP -> 007c4bf3
+007c4bdf MOV EDX,dword ptr [ESP + 0x14]
+007c4be3 TEST EDX,0x7fffffff
+007c4be9 JNZ 0x007c4ba3
+  CONDITIONAL_JUMP -> 007c4ba3
+007c4beb FSTP float ptr [ESP + 0x18]
+007c4bef FSTP float ptr [ESP + 0x18]
+007c4bf3 LEAVE
+007c4bf4 RET
+
+ENTRY XREFS (bounded to decoded seeds)

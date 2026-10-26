@@ -1,0 +1,56 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00885850
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00885850, 0088589e]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void M5_0x885850(void)
+
+{
+  _DAT_008eeb10 = _DAT_008ee6b8;
+  _DAT_008eeb14 = _DAT_008ee6bc;
+  if (ABS(_DAT_008ee6bc - _DAT_008ee6b8) < _DAT_00896abc) {
+    _DAT_008eeb14 = _DAT_008ee6bc + _DAT_00896abc;
+  }
+  func_0x007c5df0(&UNK_0088e110);
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+00885850 FLD float ptr [0x008ee6bc]
+  READ -> 008ee6bc
+00885856 MOV EAX,[0x008ee6b8]
+  READ -> 008ee6b8
+0088585b FSUB float ptr [0x008ee6b8]
+  READ -> 008ee6b8
+00885861 MOV ECX,dword ptr [0x008ee6bc]
+  READ -> 008ee6bc
+00885867 MOV [0x008eeb10],EAX
+  WRITE -> 008eeb10
+0088586c MOV dword ptr [0x008eeb14],ECX
+  WRITE -> 008eeb14
+00885872 FABS
+00885874 FCOMP float ptr [0x00896abc]
+  READ -> 00896abc
+0088587a FNSTSW AX
+0088587c TEST AH,0x5
+0088587f JP 0x00885893
+  CONDITIONAL_JUMP -> 00885893
+00885881 FLD float ptr [0x008ee6bc]
+  READ -> 008ee6bc
+00885887 FADD float ptr [0x00896abc]
+  READ -> 00896abc
+0088588d FSTP float ptr [0x008eeb14]
+  WRITE -> 008eeb14
+00885893 PUSH 0x88e110
+00885898 CALL 0x007c5df0
+  UNCONDITIONAL_CALL -> 007c5df0
+0088589d POP ECX
+0088589e RET
+
+ENTRY XREFS (bounded to decoded seeds)

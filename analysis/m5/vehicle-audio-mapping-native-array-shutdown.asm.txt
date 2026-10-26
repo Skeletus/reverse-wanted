@@ -1,0 +1,30 @@
+Source speed.exe SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Bounded disassembly fragment only; 4f315f is not an independent function entry.
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+004f315f <.text+0xf215f>:
+  4f315f:	a1 20 46 91 00       	mov    eax,ds:0x914620
+  4f3164:	3b c6                	cmp    eax,esi
+  4f3166:	7e 11                	jle    0x4f3179
+  4f3168:	8b c8                	mov    ecx,eax
+  4f316a:	8d 9b 00 00 00 00    	lea    ebx,[ebx+0x0]
+  4f3170:	48                   	dec    eax
+  4f3171:	49                   	dec    ecx
+  4f3172:	75 fc                	jne    0x4f3170
+  4f3174:	a3 20 46 91 00       	mov    ds:0x914620,eax
+  4f3179:	a1 18 46 91 00       	mov    eax,ds:0x914618
+  4f317e:	3b c6                	cmp    eax,esi
+  4f3180:	74 28                	je     0x4f31aa
+  4f3182:	8b 0d 1c 46 91 00    	mov    ecx,DWORD PTR ds:0x91461c
+  4f3188:	8b 15 14 46 91 00    	mov    edx,DWORD PTR ds:0x914614
+  4f318e:	51                   	push   ecx
+  4f318f:	50                   	push   eax
+  4f3190:	b9 14 46 91 00       	mov    ecx,0x914614
+  4f3195:	ff 52 08             	call   DWORD PTR [edx+0x8]
+  4f3198:	89 35 18 46 91 00    	mov    DWORD PTR ds:0x914618,esi
+  4f319e:	89 35 1c 46 91 00    	mov    DWORD PTR ds:0x91461c,esi
+  4f31a4:	89 35 20 46 91 00    	mov    DWORD PTR ds:0x914620,esi

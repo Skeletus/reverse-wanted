@@ -1,0 +1,86 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 006af600
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[006af600, 006af666]]
+Type provenance: No analyst type refinements
+
+
+undefined4 __thiscall M5_0x6af600(int param_1,int param_2)
+
+{
+  char cVar1;
+  int iVar2;
+  
+  if ((param_2 != *(int *)(param_1 + 0x1c)) && (1 < param_2)) {
+    cVar1 = (**(code **)(*(int *)(param_1 + -0x1c) + 0x10))();
+    if (cVar1 == '\0') {
+      iVar2 = (**(code **)(*(int *)(param_1 + -0x1c) + 0x2c))();
+      if ((((param_2 <= *(int *)(param_1 + 0x1c)) || (iVar2 != 1)) &&
+          ((*(int *)(param_1 + 0x1c) <= param_2 || (iVar2 != 2)))) &&
+         (cVar1 = M5_0x6a0aa0(param_2,0), cVar1 != '\0')) {
+        *(undefined4 *)(param_1 + 0xa4) = 0x3fa00000;
+        return 1;
+      }
+    }
+  }
+  return 0;
+}
+
+
+ASSEMBLY AND REFERENCES
+006af600 PUSH EBX
+006af601 MOV EBX,dword ptr [ESP + 0x8]
+006af605 PUSH ESI
+006af606 PUSH EDI
+006af607 MOV EDI,ECX
+006af609 CMP EBX,dword ptr [EDI + 0x1c]
+006af60c JZ 0x006af65f
+  CONDITIONAL_JUMP -> 006af65f
+006af60e CMP EBX,0x2
+006af611 JL 0x006af65f
+  CONDITIONAL_JUMP -> 006af65f
+006af613 MOV EAX,dword ptr [EDI + -0x1c]
+006af616 LEA ESI,[EDI + -0x1c]
+006af619 MOV ECX,ESI
+006af61b CALL dword ptr [EAX + 0x10]
+006af61e TEST AL,AL
+006af620 JNZ 0x006af65f
+  CONDITIONAL_JUMP -> 006af65f
+006af622 MOV EDX,dword ptr [ESI]
+006af624 MOV ECX,ESI
+006af626 CALL dword ptr [EDX + 0x2c]
+006af629 MOV ECX,dword ptr [EDI + 0x1c]
+006af62c CMP EBX,ECX
+006af62e JLE 0x006af637
+  CONDITIONAL_JUMP -> 006af637
+006af630 CMP EAX,0x1
+006af633 JZ 0x006af65f
+  CONDITIONAL_JUMP -> 006af65f
+006af635 CMP EBX,ECX
+006af637 JGE 0x006af63e
+  CONDITIONAL_JUMP -> 006af63e
+006af639 CMP EAX,0x2
+006af63c JZ 0x006af65f
+  CONDITIONAL_JUMP -> 006af65f
+006af63e PUSH 0x0
+006af640 PUSH EBX
+006af641 LEA ECX,[EDI + -0x68]
+006af644 CALL 0x006a0aa0
+  UNCONDITIONAL_CALL -> 006a0aa0
+006af649 TEST AL,AL
+006af64b JZ 0x006af65f
+  CONDITIONAL_JUMP -> 006af65f
+006af64d MOV dword ptr [EDI + 0xa4],0x3fa00000
+006af657 POP EDI
+006af658 POP ESI
+006af659 MOV AL,0x1
+006af65b POP EBX
+006af65c RET 0x4
+006af65f POP EDI
+006af660 POP ESI
+006af661 XOR AL,AL
+006af663 POP EBX
+006af664 RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)

@@ -1,0 +1,39 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 0066fc90
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[0066fc90, 0066fcbe]]
+Type provenance: No analyst type refinements
+
+
+int __thiscall M5_0x66fc90(int param_1,uint param_2)
+
+{
+  if ((param_2 < *(byte *)(param_1 + 0x16)) && (-1 < *(short *)(param_1 + 0x1e))) {
+    return ((int)*(short *)(param_1 + 0x1e) + param_2) * 0x30 + 0x10 + *(int *)(param_1 + 0x2c);
+  }
+  return 0;
+}
+
+
+ASSEMBLY AND REFERENCES
+0066fc90 MOVZX EAX,byte ptr [ECX + 0x16]
+0066fc94 MOV EDX,dword ptr [ESP + 0x4]
+0066fc98 CMP EDX,EAX
+0066fc9a JNC 0x0066fcba
+  CONDITIONAL_JUMP -> 0066fcba
+0066fc9c MOV AX,word ptr [ECX + 0x1e]
+0066fca0 TEST AX,AX
+0066fca3 JL 0x0066fcba
+  CONDITIONAL_JUMP -> 0066fcba
+0066fca5 MOVSX EAX,AX
+0066fca8 ADD EAX,EDX
+0066fcaa LEA EDX,[EAX + EAX*0x2]
+0066fcad MOV EAX,dword ptr [ECX + 0x2c]
+0066fcb0 SHL EDX,0x4
+0066fcb3 LEA EAX,[EDX + EAX*0x1 + 0x10]
+0066fcb7 RET 0x4
+0066fcba XOR EAX,EAX
+0066fcbc RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)

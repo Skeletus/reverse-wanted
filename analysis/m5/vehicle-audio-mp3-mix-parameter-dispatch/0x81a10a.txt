@@ -1,0 +1,74 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 0081a10a
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[0081a10a, 0081a155] [0081a157, 0081a165]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void M5_0x81a10a(int param_1,int param_2)
+
+{
+  int iVar1;
+  
+  if (param_2 < 0) {
+    param_2 = 0;
+  }
+  else if (0x7fff < param_2) {
+    param_2 = 0x7fff;
+  }
+  *(char *)(param_1 * 0x90 + 0x60 + _DAT_009c21f4) = (char)((uint)param_2 >> 8);
+  iVar1 = param_1 * 0x90 + _DAT_009c21f4;
+  **(float **)(iVar1 + 100) = (float)(int)*(char *)(iVar1 + 0x60) * _DAT_00890bf0;
+  func_0x0081f264(param_1,0);
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+0081a10a PUSH EBP
+0081a10b MOV EBP,ESP
+0081a10d PUSH ESI
+0081a10e MOV ESI,dword ptr [EBP + 0xc]
+0081a111 TEST ESI,ESI
+0081a113 JGE 0x0081a119
+  CONDITIONAL_JUMP -> 0081a119
+0081a115 XOR ESI,ESI
+0081a117 JMP 0x0081a124
+  UNCONDITIONAL_JUMP -> 0081a124
+0081a119 MOV EAX,0x7fff
+0081a11e CMP ESI,EAX
+0081a120 JLE 0x0081a124
+  CONDITIONAL_JUMP -> 0081a124
+0081a122 MOV ESI,EAX
+0081a124 MOV ECX,dword ptr [EBP + 0x8]
+0081a127 LEA EAX,[ECX + ECX*0x8]
+0081a12a SHL EAX,0x4
+0081a12d MOV EDX,ESI
+0081a12f MOV ESI,dword ptr [0x009c21f4]
+  READ -> 009c21f4
+0081a135 SAR EDX,0x8
+0081a138 MOV byte ptr [EAX + ESI*0x1 + 0x60],DL
+0081a13c MOV EDX,dword ptr [0x009c21f4]
+  READ -> 009c21f4
+0081a142 ADD EAX,EDX
+0081a144 MOVSX EDX,byte ptr [EAX + 0x60]
+0081a148 MOV EAX,dword ptr [EAX + 0x64]
+0081a14b MOV dword ptr [EBP + 0xc],EDX
+0081a14e PUSH 0x0
+0081a150 PUSH ECX
+0081a151 FILD dword ptr [EBP + 0xc]
+0081a154 FMUL float ptr [0x00890bf0]
+  READ -> 00890bf0
+0081a15a FSTP float ptr [EAX]
+0081a15c CALL 0x0081f264
+  UNCONDITIONAL_CALL -> 0081f264
+0081a161 POP ECX
+0081a162 POP ECX
+0081a163 POP ESI
+0081a164 POP EBP
+0081a165 RET
+
+ENTRY XREFS (bounded to decoded seeds)

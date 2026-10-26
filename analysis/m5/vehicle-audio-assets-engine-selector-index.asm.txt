@@ -1,0 +1,62 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+004d5a10 <.text+0xd4a10>:
+  4d5a10:	8b 54 24 08          	mov    0x8(%esp),%edx
+  4d5a14:	b8 04 00 00 00       	mov    $0x4,%eax
+  4d5a19:	2b c2                	sub    %edx,%eax
+  4d5a1b:	85 c0                	test   %eax,%eax
+  4d5a1d:	7f 04                	jg     0x4d5a23
+  4d5a1f:	33 c0                	xor    %eax,%eax
+  4d5a21:	eb 0a                	jmp    0x4d5a2d
+  4d5a23:	83 f8 04             	cmp    $0x4,%eax
+  4d5a26:	7e 05                	jle    0x4d5a2d
+  4d5a28:	b8 04 00 00 00       	mov    $0x4,%eax
+  4d5a2d:	8b 4c 24 04          	mov    0x4(%esp),%ecx
+  4d5a31:	85 c9                	test   %ecx,%ecx
+  4d5a33:	7e 15                	jle    0x4d5a4a
+  4d5a35:	83 f9 04             	cmp    $0x4,%ecx
+  4d5a38:	8b d1                	mov    %ecx,%edx
+  4d5a3a:	7e 05                	jle    0x4d5a41
+  4d5a3c:	ba 04 00 00 00       	mov    $0x4,%edx
+  4d5a41:	33 c9                	xor    %ecx,%ecx
+  4d5a43:	83 f8 03             	cmp    $0x3,%eax
+  4d5a46:	7c 06                	jl     0x4d5a4e
+  4d5a48:	eb 28                	jmp    0x4d5a72
+  4d5a4a:	33 d2                	xor    %edx,%edx
+  4d5a4c:	eb f3                	jmp    0x4d5a41
+  4d5a4e:	83 f8 01             	cmp    $0x1,%eax
+  4d5a51:	7c 07                	jl     0x4d5a5a
+  4d5a53:	03 d0                	add    %eax,%edx
+  4d5a55:	83 fa 03             	cmp    $0x3,%edx
+  4d5a58:	eb 11                	jmp    0x4d5a6b
+  4d5a5a:	03 c2                	add    %edx,%eax
+  4d5a5c:	83 f8 03             	cmp    $0x3,%eax
+  4d5a5f:	7c 07                	jl     0x4d5a68
+  4d5a61:	b9 02 00 00 00       	mov    $0x2,%ecx
+  4d5a66:	eb 0a                	jmp    0x4d5a72
+  4d5a68:	83 f8 01             	cmp    $0x1,%eax
+  4d5a6b:	7c 05                	jl     0x4d5a72
+  4d5a6d:	b9 01 00 00 00       	mov    $0x1,%ecx
+  4d5a72:	8b 44 24 0c          	mov    0xc(%esp),%eax
+  4d5a76:	33 d2                	xor    %edx,%edx
+  4d5a78:	48                   	dec    %eax
+  4d5a79:	85 c9                	test   %ecx,%ecx
+  4d5a7b:	0f 9e c2             	setle  %dl
+  4d5a7e:	4a                   	dec    %edx
+  4d5a7f:	23 ca                	and    %edx,%ecx
+  4d5a81:	3b c1                	cmp    %ecx,%eax
+  4d5a83:	7c 02                	jl     0x4d5a87
+  4d5a85:	8b c1                	mov    %ecx,%eax
+  4d5a87:	c3                   	ret
+  4d5a88:	cc                   	int3
+  4d5a89:	cc                   	int3
+  4d5a8a:	cc                   	int3
+  4d5a8b:	cc                   	int3
+  4d5a8c:	cc                   	int3
+  4d5a8d:	cc                   	int3
+  4d5a8e:	cc                   	int3
+  4d5a8f:	cc                   	int3

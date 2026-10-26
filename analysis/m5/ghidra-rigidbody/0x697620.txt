@@ -1,0 +1,65 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00697620
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00697620, 0069767b]]
+Type provenance: No analyst type refinements
+
+
+void __thiscall M5_0x697620(int param_1,float *param_2,float *param_3)
+
+{
+  int iVar1;
+  
+  iVar1 = **(int **)(param_1 + 0x30);
+  if (*(char *)(iVar1 + 0x5d) != '\x02') {
+    *(byte *)(iVar1 + 0x1c) = *(byte *)(iVar1 + 0x1c) | 0x40;
+    *(undefined1 *)(iVar1 + 0x5d) = 0;
+    func_0x00697050();
+    *(float *)(iVar1 + 0x50) = *(float *)(iVar1 + 0x50) + *param_2;
+    *(float *)(iVar1 + 0x54) = *(float *)(iVar1 + 0x54) + param_2[1];
+    *(float *)(iVar1 + 0x58) = *(float *)(iVar1 + 0x58) + param_2[2];
+    *(float *)(iVar1 + 0x60) = *param_3 + *(float *)(iVar1 + 0x60);
+    *(float *)(iVar1 + 100) = *(float *)(iVar1 + 100) + param_3[1];
+    *(float *)(iVar1 + 0x68) = *(float *)(iVar1 + 0x68) + param_3[2];
+  }
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+00697620 MOV EAX,dword ptr [ECX + 0x30]
+00697623 PUSH ESI
+00697624 MOV ESI,dword ptr [EAX]
+00697626 CMP byte ptr [ESI + 0x5d],0x2
+0069762a JZ 0x00697678
+  CONDITIONAL_JUMP -> 00697678
+0069762c OR byte ptr [ESI + 0x1c],0x40
+00697630 ADD ECX,-0x48
+00697633 MOV byte ptr [ESI + 0x5d],0x0
+00697637 CALL 0x00697050
+  UNCONDITIONAL_CALL -> 00697050
+0069763c FLD float ptr [ESI + 0x50]
+0069763f MOV EAX,dword ptr [ESP + 0x8]
+00697643 FADD float ptr [EAX]
+00697645 FSTP float ptr [ESI + 0x50]
+00697648 FLD float ptr [ESI + 0x54]
+0069764b FADD float ptr [EAX + 0x4]
+0069764e FSTP float ptr [ESI + 0x54]
+00697651 FLD float ptr [ESI + 0x58]
+00697654 FADD float ptr [EAX + 0x8]
+00697657 MOV EAX,dword ptr [ESP + 0xc]
+0069765b FSTP float ptr [ESI + 0x58]
+0069765e FLD float ptr [EAX]
+00697660 FADD float ptr [ESI + 0x60]
+00697663 FSTP float ptr [ESI + 0x60]
+00697666 FLD float ptr [ESI + 0x64]
+00697669 FADD float ptr [EAX + 0x4]
+0069766c FSTP float ptr [ESI + 0x64]
+0069766f FLD float ptr [ESI + 0x68]
+00697672 FADD float ptr [EAX + 0x8]
+00697675 FSTP float ptr [ESI + 0x68]
+00697678 POP ESI
+00697679 RET 0x8
+
+ENTRY XREFS (bounded to decoded seeds)

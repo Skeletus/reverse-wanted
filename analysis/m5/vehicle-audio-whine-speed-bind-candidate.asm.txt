@@ -1,0 +1,65 @@
+
+D:\NFS MW\Need for Speed Most Wanted 2005\speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+004b2c00 <.text+0xb1c00>:
+  4b2c00:	8f                   	(bad)
+  4b2c01:	8b 01                	mov    (%ecx),%eax
+  4b2c03:	00 00                	add    %al,(%eax)
+  4b2c05:	83 fe 01             	cmp    $0x1,%esi
+  4b2c08:	0f 8c 82 01 00 00    	jl     0x4b2d90
+  4b2c0e:	3b f2                	cmp    %edx,%esi
+  4b2c10:	0f 8f 7a 01 00 00    	jg     0x4b2d90
+  4b2c16:	8b 74 24 20          	mov    0x20(%esp),%esi
+  4b2c1a:	8d 4e 04             	lea    0x4(%esi),%ecx
+  4b2c1d:	c7 06 53 54 52 4d    	movl   $0x4d525453,(%esi)
+  4b2c23:	e8 7f 95 33 00       	call   0x7ec1a7
+  4b2c28:	8b 54 24 18          	mov    0x18(%esp),%edx
+  4b2c2c:	8b 44 24 14          	mov    0x14(%esp),%eax
+  4b2c30:	89 56 2c             	mov    %edx,0x2c(%esi)
+  4b2c33:	8b 54 24 1c          	mov    0x1c(%esp),%edx
+  4b2c37:	8d 8e 90 01 00 00    	lea    0x190(%esi),%ecx
+  4b2c3d:	03 c1                	add    %ecx,%eax
+  4b2c3f:	89 56 34             	mov    %edx,0x34(%esi)
+  4b2c42:	89 46 28             	mov    %eax,0x28(%esi)
+  4b2c45:	03 c7                	add    %edi,%eax
+  4b2c47:	c1 e2 04             	shl    $0x4,%edx
+  4b2c4a:	03 d0                	add    %eax,%edx
+  4b2c4c:	83 e2 c0             	and    $0xffffffc0,%edx
+  4b2c4f:	89 46 30             	mov    %eax,0x30(%esi)
+  4b2c52:	8d 42 40             	lea    0x40(%edx),%eax
+  4b2c55:	8b 54 24 24          	mov    0x24(%esp),%edx
+  4b2c59:	33 ff                	xor    %edi,%edi
+  4b2c5b:	89 46 38             	mov    %eax,0x38(%esi)
+  4b2c5e:	89 46 3c             	mov    %eax,0x3c(%esi)
+  4b2c61:	89 46 5c             	mov    %eax,0x5c(%esi)
+  4b2c64:	89 46 60             	mov    %eax,0x60(%esi)
+  4b2c67:	89 46 64             	mov    %eax,0x64(%esi)
+  4b2c6a:	8d 46 78             	lea    0x78(%esi),%eax
+  4b2c6d:	03 d6                	add    %esi,%edx
+  4b2c6f:	68 04 01 00 00       	push   $0x104
+  4b2c74:	50                   	push   %eax
+  4b2c75:	89 4e 20             	mov    %ecx,0x20(%esi)
+  4b2c78:	89 6e 24             	mov    %ebp,0x24(%esi)
+  4b2c7b:	89 56 40             	mov    %edx,0x40(%esi)
+  4b2c7e:	89 7e 44             	mov    %edi,0x44(%esi)
+  4b2c81:	c7 46 48 96 00 00 00 	movl   $0x96,0x48(%esi)
+  4b2c88:	c7 46 4c 32 00 00 00 	movl   $0x32,0x4c(%esi)
+  4b2c8f:	89 7e 50             	mov    %edi,0x50(%esi)
+  4b2c92:	89 7e 54             	mov    %edi,0x54(%esi)
+  4b2c95:	89 7e 58             	mov    %edi,0x58(%esi)
+  4b2c98:	89 7e 68             	mov    %edi,0x68(%esi)
+  4b2c9b:	89 7e 6c             	mov    %edi,0x6c(%esi)
+  4b2c9e:	89 7e 70             	mov    %edi,0x70(%esi)
+  4b2ca1:	89 4e 74             	mov    %ecx,0x74(%esi)
+  4b2ca4:	e8 50 e1 33 00       	call   0x7f0df9
+  4b2ca9:	83 c4 08             	add    $0x8,%esp
+  4b2cac:	81 fb 00 40 00 00    	cmp    $0x4000,%ebx
+  4b2cb2:	89 be 7c 01 00 00    	mov    %edi,0x17c(%esi)
+  4b2cb8:	7d 0c                	jge    0x4b2cc6
+  4b2cba:	c7                   	.byte 0xc7
+  4b2cbb:	86                   	.byte 0x86
+  4b2cbc:	8c 01                	mov    %es,(%ecx)
+	...

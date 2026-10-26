@@ -1,0 +1,52 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/scripts/NFSMostWanted.WidescreenFix.asi
+SHA256: 7d0c4df27985f958683e3e639b76355483a0d248489be69c09b220351ebaecac
+Entry: 1000bd70
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[1000bd70, 1000bdae]]
+Type provenance: No analyst type refinements
+
+
+void M5_0x1000bd70(undefined4 param_1)
+
+{
+  undefined1 auStack_8 [4];
+  
+  func_0x10012790(param_1);
+  func_0x100126f0(auStack_8,param_1);
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+1000bd70 PUSH EBP
+1000bd71 MOV EBP,ESP
+1000bd73 PUSH ECX
+1000bd74 MOV ECX,dword ptr [EBP + 0xc]
+1000bd77 MOV EAX,dword ptr [EBP + 0x8]
+1000bd7a SUB ECX,EAX
+1000bd7c PUSH 0x1
+1000bd7e PUSH ECX
+1000bd7f PUSH ECX
+1000bd80 MOV ECX,ESP
+1000bd82 MOV dword ptr [ECX],EAX
+1000bd84 CALL 0x10012790
+  UNCONDITIONAL_CALL -> 10012790
+1000bd89 MOV EAX,dword ptr [EBP + 0x8]
+1000bd8c ADD ESP,0xc
+1000bd8f PUSH 0x1
+1000bd91 PUSH ECX
+1000bd92 MOV ECX,ESP
+1000bd94 PUSH ECX
+1000bd95 MOV dword ptr [ECX],0x1000c810
+1000bd9b MOV ECX,ESP
+1000bd9d MOV dword ptr [ECX],EAX
+1000bd9f LEA EAX,[EBP + -0x4]
+1000bda2 PUSH EAX
+1000bda3 CALL 0x100126f0
+  UNCONDITIONAL_CALL -> 100126f0
+1000bda8 ADD ESP,0x10
+1000bdab MOV ESP,EBP
+1000bdad POP EBP
+1000bdae RET
+
+ENTRY XREFS (bounded to decoded seeds)

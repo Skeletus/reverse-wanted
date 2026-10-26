@@ -1,0 +1,286 @@
+{
+  "target": "D:\\NFS MW\\Need for Speed Most Wanted 2005\\scripts\\NFSMostWanted.WidescreenFix.asi",
+  "sha256": "7d0c4df27985f958683e3e639b76355483a0d248489be69c09b220351ebaecac",
+  "size": 358400,
+  "imagebase": "0x10000000",
+  "sections": [
+    [
+      ".text",
+      268439552,
+      250880,
+      1024
+    ],
+    [
+      ".rdata",
+      268693504,
+      86528,
+      251904
+    ],
+    [
+      ".data",
+      268783616,
+      5120,
+      338432
+    ],
+    [
+      ".rsrc",
+      268795904,
+      1536,
+      343552
+    ],
+    [
+      ".reloc",
+      268800000,
+      13312,
+      345088
+    ]
+  ],
+  "ini": "D:\\NFS MW\\Need for Speed Most Wanted 2005\\scripts\\NFSMostWanted.WidescreenFix.ini",
+  "ini_sha256": "a305e3435c6cbee8cfc5219beb5c3d3dc547aaa242240c1beb053fa70fe58b1f",
+  "ini_text": "[MAIN]\nResX = 0 // Controls horizontal resolution.\nResY = 0 // Controls vertical resolution.\nFixHUD = 1 // Corrects HUD aspect ratio.\nFixFOV = 1 // Corrects FOV aspect ratio.\nScaling = 1 // Adjusts FOV scaling to match the console version. Requires FixFOV to be enabled. (1 = Xbox 360 | 2 = PS2)\nHUDWidescreenMode = 1 // Moves HUD to the edge of the screen for 16:9. Install NFSMW HUD Adapter for other aspect ratios.\nFMVWidescreenMode = 1 // FMVs will appear in fullscreen.\n\n[MISC]\nShadowsRes = 1024 // Controls the resolution of dynamic shadows and enables them for Intel GPUs.\nShadowsFix = 1 // Dynamic shadows will no longer disappear when going into tunnels, under bridges, etc.\nImproveShadowLOD = 0 // Increases the level of detail of dynamic shadows.\nRearviewMirrorFix = 1 // Enables rearview mirror for all camera views.\nCustomUserFilesDirectoryInGameDir = 0 // User files will be stored in a specified directory (for example: \"save\"). Use 0 to disable.\nWriteSettingsToFile = 0 // All registry settings will be saved to \"settings.ini\" in your profile folder. You must input your CD key and langauge in \"settings.ini\" when this option is enabled.\nImproveGamepadSupport = 0 // Replaces keyboard icons with gamepad icons and assigns front-end actions. Requires an XInput gamepad. (1 = Xbox Icons | 2 = PlayStation Icons)\nDisableMotionBlur = 0 // Allows users to disable motion blur without changing registry settings.\nLeftStickDeadzone = 10.0 // Controls the deadzone of the left analog stick.",
+  "strings": [
+    {
+      "va": "0x1003f9cc",
+      "text": "FixHUD",
+      "raw_pointer_candidates": [
+        "0x1000e3bd"
+      ]
+    },
+    {
+      "va": "0x1003f9d4",
+      "text": "FixFOV",
+      "raw_pointer_candidates": [
+        "0x1000e3f7"
+      ]
+    },
+    {
+      "va": "0x1003f9dc",
+      "text": "HUDWidescreenMode",
+      "raw_pointer_candidates": [
+        "0x1000e428"
+      ]
+    },
+    {
+      "va": "0x1003f9f0",
+      "text": "FMVWidescreenMode",
+      "raw_pointer_candidates": [
+        "0x1000e46c"
+      ]
+    },
+    {
+      "va": "0x1003fa04",
+      "text": "Scaling",
+      "raw_pointer_candidates": [
+        "0x1000e4a7"
+      ]
+    },
+    {
+      "va": "0x1003fa40",
+      "text": "RearviewMirrorFix",
+      "raw_pointer_candidates": [
+        "0x1000e586"
+      ]
+    },
+    {
+      "va": "0x10051150",
+      "text": "C:\\projects\\widescreenfixespack\\data\\NFSMostWanted.WidescreenFix\\scripts\\NFSMostWanted.WidescreenFix.pdb",
+      "raw_pointer_candidates": []
+    },
+    {
+      "va": "0x100537a2",
+      "text": "NFSMostWanted.WidescreenFix.asi",
+      "raw_pointer_candidates": []
+    }
+  ],
+  "fov_pattern_sites": [
+    {
+      "asi_string_va": "0x1003ff04",
+      "pattern": "DB 40 18 DA 70 14",
+      "matches_speed_exe": [
+        "0x6cf4f0"
+      ]
+    },
+    {
+      "asi_string_va": "0x1003ff18",
+      "pattern": "D8 3D ? ? ? ? D9 5C 24 20 DB 44 24 30 D8 4C 24 2C",
+      "matches_speed_exe": [
+        "0x6cf566"
+      ]
+    },
+    {
+      "asi_string_va": "0x1003ff4c",
+      "pattern": "D8 0D ? ? ? ? E8 ? ? ? ? 8B F8 57 E8",
+      "matches_speed_exe": [
+        "0x6cf53a",
+        "0x6cf578"
+      ]
+    },
+    {
+      "asi_string_va": "0x1003ff74",
+      "pattern": "D8 3D ? ? ? ? D9 44 24 20 D8 64 24 24",
+      "matches_speed_exe": [
+        "0x6cf5dc"
+      ]
+    },
+    {
+      "asi_string_va": "0x1003ff9c",
+      "pattern": "66 8B 15 ? ? ? ? 66 89 93 C4 00 00 00",
+      "matches_speed_exe": [
+        "0x6da8ae"
+      ]
+    },
+    {
+      "asi_string_va": "0x1003ffc4",
+      "pattern": "D8 0D ? ? ? ? D9 5C 24 ? E8 ? ? ? ? 8A",
+      "matches_speed_exe": [
+        "0x6c9653"
+      ]
+    },
+    {
+      "asi_string_va": "0x1003ffec",
+      "pattern": "0F B7 ? C4 00 00 00",
+      "matches_speed_exe": [
+        "0x41a952",
+        "0x4671ae",
+        "0x468beb",
+        "0x46dcab",
+        "0x470c1b",
+        "0x47581f",
+        "0x47589b",
+        "0x48038d",
+        "0x6cf52b",
+        "0x6cf55b",
+        "0x6cf601",
+        "0x6e4661",
+        "0x6e46a5",
+        "0x6e47dd",
+        "0x6e4825"
+      ]
+    }
+  ],
+  "camera_comparison_context": "User confirmed recording used this installed WidescreenFix and close chase; runtime module hooks not observed live.",
+  "selected_config": {
+    "FixFOV": 1,
+    "Scaling": 1,
+    "RearviewMirrorFix": 1,
+    "FixHUD": 1,
+    "ResX": 0,
+    "ResY": 0
+  },
+  "fov_constants": {
+    "0x10040a08": {
+      "bits": "0x3f868c4a",
+      "f32": 1.0511562824249268
+    },
+    "0x10040a04": {
+      "bits": "0x3f800000",
+      "f32": 1.0
+    },
+    "0x1003f84c": {
+      "bits": "0x3faaaaab",
+      "f32": 1.3333333730697632
+    },
+    "0x10055050": {
+      "bits": "0x3f400000",
+      "f32": 0.75
+    },
+    "0x10055054": {
+      "bits": "0x3ecccccd",
+      "f32": 0.4000000059604645
+    },
+    "0x10055058": {
+      "bits": "0x3fa00000",
+      "f32": 1.25
+    },
+    "0x1005505c": {
+      "bits": "0x3f19999a",
+      "f32": 0.6000000238418579
+    },
+    "0x10055060": {
+      "bits": "0x3f800000",
+      "f32": 1.0
+    }
+  },
+  "verified_projection_patches": [
+    {
+      "site": "0x6cf4ea..0x6cf4f6",
+      "installer": "0x10010800..0x10010818",
+      "action": "NOP original block then install wrapper0x1000c810 -> callback0x10015fc0. Callback restores EAX=[EDI+0x60], returns0.75 in ST0 for primaryView1."
+    },
+    {
+      "site": "0x6cf4f0",
+      "installer": "0x10010820..0x10010830",
+      "action": "Write dword0x9001f983: CMP ECX,1;NOP. Retained JE0x6cf4fa branches to original0x6cf50b multiplying returned0.75 by original1.15."
+    },
+    {
+      "site": "0x6cf568",
+      "installer": "0x10010882..0x10010892",
+      "action": "Replace original FDIVR operand pointer1.0 with DLL0x100562d0 (Xnumerator)."
+    },
+    {
+      "site": "0x6cf57a",
+      "installer": "0x100108e4..0x100108f4",
+      "action": "Replace original FMUL half-angle operand0.5 with DLL0x100562d4 (0.6)."
+    },
+    {
+      "site": "0x6cf5de",
+      "installer": "0x10010946..0x10010956",
+      "action": "Replace original FDIVR operand1.0 with DLL0x100562d8 (1.25)."
+    }
+  ],
+  "projection_primary_scaling1": {
+    "x_numerator": "f32(f32(1 / f32(aspect / f32(4/3))) / f32(1.0511562824249268))",
+    "ratio": "f32(f32(0.75) * f32(1.149999976158142))",
+    "half_x": "trunc(fov_turn_units * 0.5)",
+    "half_y": "trunc(fov_turn_units * ratio * f32(0.6000000238418579))",
+    "x_scale": "x_numerator * cot_native(half_x)",
+    "y_scale": "1.25 * cot_native(half_y)",
+    "cot_native": "Original 0x45db30 sine polynomial and 0x45dbf0 cosine, sine stored f32 before division; host f64 approximates x87 extended intermediates."
+  },
+  "illustrative_analytic_goldens_not_original_runtime": [
+    {
+      "fov_turn_units": 16384,
+      "aspect_f32": 1.7777777910232544,
+      "x_numerator_f32": 0.7135000228881836,
+      "ratio_f32": 0.8624999523162842,
+      "half_x_turns": 8192,
+      "half_y_turns": 8478,
+      "x_scale_analytic_trig_observation_only": 0.7135000228881837,
+      "y_scale_analytic_trig_observation_only": 1.183263418213183,
+      "effective_vertical_fov_degrees_analytic": 80.40366570201107
+    },
+    {
+      "fov_turn_units": 16382,
+      "aspect_f32": 1.7777777910232544,
+      "x_numerator_f32": 0.7135000228881836,
+      "ratio_f32": 0.8624999523162842,
+      "half_x_turns": 8191,
+      "half_y_turns": 8477,
+      "x_scale_analytic_trig_observation_only": 0.713636847922447,
+      "y_scale_analytic_trig_observation_only": 1.1834906683568063,
+      "effective_vertical_fov_degrees_analytic": 80.39281703013317
+    },
+    {
+      "fov_turn_units": 14199,
+      "aspect_f32": 1.7777777910232544,
+      "x_numerator_f32": 0.7135000228881836,
+      "ratio_f32": 0.8624999523162842,
+      "half_x_turns": 7099,
+      "half_y_turns": 7347,
+      "x_scale_analytic_trig_observation_only": 0.8812258240274579,
+      "y_scale_analytic_trig_observation_only": 1.4709138868883478,
+      "effective_vertical_fov_degrees_analytic": 68.41960671765317
+    },
+    {
+      "fov_turn_units": 14198,
+      "aspect_f32": 1.7777777910232544,
+      "x_numerator_f32": 0.7135000228881836,
+      "ratio_f32": 0.8624999523162842,
+      "half_x_turns": 7099,
+      "half_y_turns": 7347,
+      "x_scale_analytic_trig_observation_only": 0.8812258240274579,
+      "y_scale_analytic_trig_observation_only": 1.4709138868883478,
+      "effective_vertical_fov_degrees_analytic": 68.41960671765317
+    }
+  ]
+}

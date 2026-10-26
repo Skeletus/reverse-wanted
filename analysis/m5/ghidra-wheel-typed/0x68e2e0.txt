@@ -1,0 +1,83 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 0068e2e0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[0068e2e0, 0068e361]]
+Type provenance: Analyst parameter/storage refinements from ECX, RET purge, stack reads and x87 returns; semantic names remain inferred; assembly authoritative. See tools/M5WheelTyped.java.
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void __thiscall M5_0x68e2e0(void *this,void *arg0)
+
+{
+  if (*(int *)((int)this + 0x138) == 0) {
+    if (_DAT_00890968 <= *(float *)((int)this + 0xd0)) goto LAB_0068e31f;
+  }
+  else if ((*(int *)((int)this + 0x138) != 2) || (*(float *)((int)this + 0xd0) <= _DAT_00890968))
+  goto LAB_0068e31f;
+  *(undefined4 *)((int)this + 0xd0) = 0;
+LAB_0068e31f:
+  if (_DAT_008aabe0 < *(float *)((int)this + 0xd0)) {
+    *(undefined4 *)((int)this + 0x138) = 0;
+    return;
+  }
+  if (_DAT_008ab23c <= *(float *)((int)this + 0xd0)) {
+    *(undefined4 *)((int)this + 0x138) = 1;
+    return;
+  }
+  *(undefined4 *)((int)this + 0x138) = 2;
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+0068e2e0 MOV EAX,dword ptr [ECX + 0x138]
+0068e2e6 XOR EDX,EDX
+0068e2e8 CMP EAX,EDX
+0068e2ea JNZ 0x0068e301
+  CONDITIONAL_JUMP -> 0068e301
+0068e2ec FLD float ptr [ECX + 0xd0]
+0068e2f2 FCOMP float ptr [0x00890968]
+  READ -> 00890968
+0068e2f8 FNSTSW AX
+0068e2fa TEST AH,0x5
+0068e2fd JP 0x0068e31f
+  CONDITIONAL_JUMP -> 0068e31f
+0068e2ff JMP 0x0068e319
+  UNCONDITIONAL_JUMP -> 0068e319
+0068e301 CMP EAX,0x2
+0068e304 JNZ 0x0068e31f
+  CONDITIONAL_JUMP -> 0068e31f
+0068e306 FLD float ptr [ECX + 0xd0]
+0068e30c FCOMP float ptr [0x00890968]
+  READ -> 00890968
+0068e312 FNSTSW AX
+0068e314 TEST AH,0x41
+0068e317 JNZ 0x0068e31f
+  CONDITIONAL_JUMP -> 0068e31f
+0068e319 MOV dword ptr [ECX + 0xd0],EDX
+0068e31f FLD float ptr [ECX + 0xd0]
+0068e325 FCOMP float ptr [0x008aabe0]
+  READ -> 008aabe0
+0068e32b FNSTSW AX
+0068e32d TEST AH,0x41
+0068e330 JNZ 0x0068e339
+  CONDITIONAL_JUMP -> 0068e339
+0068e332 MOV dword ptr [ECX + 0x138],EDX
+0068e338 RET
+0068e339 FLD float ptr [ECX + 0xd0]
+0068e33f FCOMP float ptr [0x008ab23c]
+  READ -> 008ab23c
+0068e345 FNSTSW AX
+0068e347 TEST AH,0x5
+0068e34a JP 0x0068e357
+  CONDITIONAL_JUMP -> 0068e357
+0068e34c MOV dword ptr [ECX + 0x138],0x2
+0068e356 RET
+0068e357 MOV dword ptr [ECX + 0x138],0x1
+0068e361 RET
+
+ENTRY XREFS (bounded to decoded seeds)
+0069e210 UNCONDITIONAL_CALL
+0068e44d UNCONDITIONAL_CALL

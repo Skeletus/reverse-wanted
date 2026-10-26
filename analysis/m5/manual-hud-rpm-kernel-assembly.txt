@@ -1,0 +1,60 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+006927a0 <.text+0x2917a0>:
+  6927a0:	8a 44 24 04          	mov    al,BYTE PTR [esp+0x4]
+  6927a4:	84 c0                	test   al,al
+  6927a6:	8b 44 24 08          	mov    eax,DWORD PTR [esp+0x8]
+  6927aa:	74 05                	je     0x6927b1
+  6927ac:	83 f8 02             	cmp    eax,0x2
+  6927af:	7f 09                	jg     0x6927ba
+  6927b1:	83 f8 01             	cmp    eax,0x1
+  6927b4:	74 04                	je     0x6927ba
+  6927b6:	32 c0                	xor    al,al
+  6927b8:	eb 02                	jmp    0x6927bc
+  6927ba:	b0 01                	mov    al,0x1
+  6927bc:	d9 44 24 14          	fld    DWORD PTR [esp+0x14]
+  6927c0:	33 c9                	xor    ecx,ecx
+  6927c2:	84 c0                	test   al,al
+  6927c4:	0f 95 c1             	setne  cl
+  6927c7:	d9 04 8d 0c ae 8a 00 	fld    DWORD PTR [ecx*4+0x8aae0c]
+  6927ce:	d9 e0                	fchs
+  6927d0:	d8 74 24 18          	fdiv   DWORD PTR [esp+0x18]
+  6927d4:	d8 0d 00 42 89 00    	fmul   DWORD PTR ds:0x894200
+  6927da:	d9 5c 24 04          	fstp   DWORD PTR [esp+0x4]
+  6927de:	d9 44 24 0c          	fld    DWORD PTR [esp+0xc]
+  6927e2:	d8 1d 68 09 89 00    	fcomp  DWORD PTR ds:0x890968
+  6927e8:	df e0                	fnstsw ax
+  6927ea:	f6 c4 41             	test   ah,0x41
+  6927ed:	75 38                	jne    0x692827
+  6927ef:	d9 44 24 14          	fld    DWORD PTR [esp+0x14]
+  6927f3:	d8 64 24 10          	fsub   DWORD PTR [esp+0x10]
+  6927f7:	d8 74 24 0c          	fdiv   DWORD PTR [esp+0xc]
+  6927fb:	d8 5c 24 04          	fcomp  DWORD PTR [esp+0x4]
+  6927ff:	df e0                	fnstsw ax
+  692801:	f6 c4 05             	test   ah,0x5
+  692804:	7a 21                	jp     0x692827
+  692806:	d9 44 24 04          	fld    DWORD PTR [esp+0x4]
+  69280a:	d8 4c 24 0c          	fmul   DWORD PTR [esp+0xc]
+  69280e:	d8 44 24 10          	fadd   DWORD PTR [esp+0x10]
+  692812:	d9 54 24 04          	fst    DWORD PTR [esp+0x4]
+  692816:	d8 5c 24 14          	fcomp  DWORD PTR [esp+0x14]
+  69281a:	df e0                	fnstsw ax
+  69281c:	f6 c4 05             	test   ah,0x5
+  69281f:	7b 06                	jnp    0x692827
+  692821:	dd d8                	fstp   st(0)
+  692823:	d9 44 24 04          	fld    DWORD PTR [esp+0x4]
+  692827:	d8 0d 4c b2 8a 00    	fmul   DWORD PTR ds:0x8ab24c
+  69282d:	d9 44 24 10          	fld    DWORD PTR [esp+0x10]
+  692831:	d8 0d 6c 9d 89 00    	fmul   DWORD PTR ds:0x899d6c
+  692837:	de c1                	faddp  st(1),st
+  692839:	c3                   	ret
+  69283a:	cc                   	int3
+  69283b:	cc                   	int3
+  69283c:	cc                   	int3
+  69283d:	cc                   	int3
+  69283e:	cc                   	int3
+  69283f:	cc                   	int3

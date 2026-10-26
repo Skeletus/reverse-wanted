@@ -1,0 +1,26 @@
+{
+  "outcome": [
+    "PASS distance=10808.39,sectors={143, 460, 354, 355, 453, 244, 311, 205, 2069, 353, 149, 965, 264, 1316, 924, 1314, 223, 958, 148, 2027, 146, 974, 171, 159, 455, 449, 150, 962, 905, 141, 161, 960}"
+  ],
+  "per_tick_ground": [
+    "Per-tick ground diagnostics: ticks=462880,invalid_wheel_queries=3,missing_diagnostic_ticks=0,airborne_ticks_after_first_120=0,minimum_grounded_after_first_120=Some(2)"
+  ],
+  "invalid_query_events": [
+    "Invalid wheel query: tick=185551,position=Vec3(1646.8058, 92.158676, -119.92855),yaw=-2.15412,wheel=1,query_anchor=[1648.3282, 92.34552, -119.71758],grounded=false,after_settle=true",
+    "Invalid wheel query: tick=276850,position=Vec3(1648.2151, 92.280785, -118.680405),yaw=0.5977955,wheel=0,query_anchor=[1648.0554, 92.42383, -120.19159],grounded=false,after_settle=true",
+    "Invalid wheel query: tick=276851,position=Vec3(1648.1997, 92.2797, -118.69522),yaw=0.60038614,wheel=0,query_anchor=[1648.0363, 92.421906, -120.20564],grounded=false,after_settle=true"
+  ],
+  "sampled_wall_seconds": 232.832,
+  "peak_working_set_bytes": 359018496,
+  "last_working_set_bytes": 356700160,
+  "peak_private_bytes": 378359808,
+  "last_private_bytes": 376254464,
+  "peak_handles": 120,
+  "peak_source_payload_bytes": 402645812,
+  "peak_resident": 42,
+  "obstacle_guard_ticks": 0,
+  "boundary_guard_ticks": 0,
+  "last_loads": 605,
+  "last_unloads": 579,
+  "stream_error_samples": 0
+}

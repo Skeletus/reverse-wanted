@@ -1,0 +1,718 @@
+{
+  "before": "D:\\Repositorios Github\\reverse-most-wanted\\analysis\\m5\\vehicle-audio-whine-stems",
+  "after": "D:\\Repositorios Github\\reverse-most-wanted\\analysis\\m5\\vehicle-audio-whine-after",
+  "scenarios": {
+    "automatic_accel_coast_brake": {
+      "rows": 1200,
+      "existing_control_fields": 247,
+      "all_existing_controls_identical": true,
+      "existing_stem_hashes_identical": {
+        "gin_acceleration": "df8b9e10ecd50884f4cb3bfe60b769b04e8b986034fe493565285f259399b59d",
+        "gin_deceleration": "6208e8191677c6115fca6be0f3a256ffd7bb098595a75224e8accaed5b8a5dd0",
+        "car66": "9606d9221cfa085962fb023e01424ccb9e30ba5a05ad3a600ef575fb5e6398d1",
+        "tires": "78e7ae75ac477e257c97c7a15aedf0f122f00da5522d9fde63635c404c70b9ab"
+      },
+      "before": {
+        "frames": 480000,
+        "seconds": 10.0,
+        "rms_fs": 0.31076794099530947,
+        "rms_dbfs": -10.151275792722512,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 1358
+      },
+      "after": {
+        "frames": 480000,
+        "seconds": 10.0,
+        "rms_fs": 0.33490583320698397,
+        "rms_dbfs": -9.501545761800887,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 3242
+      },
+      "clips_before": 1358,
+      "clips_after": 3240,
+      "transmission": {
+        "seconds": 10.0,
+        "sample_rate": 48000,
+        "channels": 1,
+        "rms_dbfs": -17.98651933670044,
+        "peak": 0.5269569158554077,
+        "full_scale_pcm_samples": 0,
+        "band_power_fs2": {
+          "20-250": 0.0003860484293384509,
+          "250-1000": 0.006857538786400956,
+          "1000-4000": 0.007427520429222907,
+          "4000-10000": 0.001246832998652367,
+          "10000-20000": 9.823243603219762e-06
+        },
+        "band_fraction": {
+          "20-250": 0.024237453045637902,
+          "250-1000": 0.4305399574578175,
+          "1000-4000": 0.4663253725894019,
+          "4000-10000": 0.07828047976357534,
+          "10000-20000": 0.0006167371435674632
+        },
+        "strong_mix_peaks_hz": [
+          960.9375,
+          937.5,
+          644.53125,
+          832.03125,
+          773.4375,
+          714.84375,
+          562.5,
+          492.1875,
+          1324.21875,
+          1910.15625
+        ],
+        "warning": "Mix local spectral maxima, not inferred fundamental/RPM/gear/whine identity"
+      }
+    },
+    "brake_wheel_lock_handbrake": {
+      "rows": 600,
+      "existing_control_fields": 247,
+      "all_existing_controls_identical": true,
+      "existing_stem_hashes_identical": {
+        "gin_acceleration": "6d4e6218e911aaf7a38cd365dc9d88be75da74f933a6a70470bbe20962db80f9",
+        "gin_deceleration": "3accf5bd1ec84aa6dd383ec27a909061dbf86a53d7b5f7f38936cf7948b2a3f6",
+        "car66": "c8bd67446a65c59e086a3b08bf1561c38dd1df332dbe40768d4b90aa59e43666",
+        "tires": "e26866107edf0c9f0b3dd88240657d2f8dafa64301ff8bf9283c8b8ccd88d6f3"
+      },
+      "before": {
+        "frames": 240000,
+        "seconds": 5.0,
+        "rms_fs": 0.25795628669160997,
+        "rms_dbfs": -11.76907766810612,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 416
+      },
+      "after": {
+        "frames": 240000,
+        "seconds": 5.0,
+        "rms_fs": 0.28578686798470104,
+        "rms_dbfs": -10.87915462166443,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 700
+      },
+      "clips_before": 416,
+      "clips_after": 700,
+      "transmission": {
+        "seconds": 5.0,
+        "sample_rate": 48000,
+        "channels": 1,
+        "rms_dbfs": -18.192100524902344,
+        "peak": 0.46487364172935486,
+        "full_scale_pcm_samples": 0,
+        "band_power_fs2": {
+          "20-250": 0.00236632447917649,
+          "250-1000": 0.009138196078565934,
+          "1000-4000": 0.003506035082699971,
+          "4000-10000": 0.00012352642536142308,
+          "10000-20000": 1.0240234996488618e-06
+        },
+        "band_fraction": {
+          "20-250": 0.15634673884769515,
+          "250-1000": 0.6037748281807044,
+          "1000-4000": 0.23164919109340196,
+          "4000-10000": 0.008161583052841877,
+          "10000-20000": 6.765882535653824e-05
+        },
+        "strong_mix_peaks_hz": [
+          398.4375,
+          152.34375,
+          304.6875,
+          269.53125,
+          808.59375,
+          234.375,
+          339.84375,
+          210.9375,
+          503.90625,
+          375.0
+        ],
+        "warning": "Mix local spectral maxima, not inferred fundamental/RPM/gear/whine identity"
+      }
+    },
+    "corner_100_kmh": {
+      "rows": 300,
+      "existing_control_fields": 247,
+      "all_existing_controls_identical": true,
+      "existing_stem_hashes_identical": {
+        "gin_acceleration": "be8a5b45a6c1b832d2bb5f485e410252aca072d84ea828f619663fe79422b4be",
+        "gin_deceleration": "910545c9d31b688d90caa978cdd6532b539be5010f0282a9f89c552864f7ebc1",
+        "car66": "37a124f6e161f06a68a3ac4fedbaf7baa04e35f444093f27b6664dd51d996bfb",
+        "tires": "5cf49afe0e8d1e6f114de26636d66257fe2ece739931a664e57a70962fc1cfd3"
+      },
+      "before": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.21278408120750453,
+        "rms_dbfs": -13.441217311594018,
+        "peak_fs": 0.89404296875,
+        "full_scale_pcm_samples": 0
+      },
+      "after": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.24709186252801688,
+        "rms_dbfs": -12.142831139499638,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 2
+      },
+      "clips_before": 0,
+      "clips_after": 2,
+      "transmission": {
+        "seconds": 2.5,
+        "sample_rate": 48000,
+        "channels": 1,
+        "rms_dbfs": -18.241581916809082,
+        "peak": 0.4647426903247833,
+        "full_scale_pcm_samples": 0,
+        "band_power_fs2": {
+          "20-250": 0.0006722706446697347,
+          "250-1000": 0.00789596449647023,
+          "1000-4000": 0.006048642287290587,
+          "4000-10000": 0.00043893335402393513,
+          "10000-20000": 1.9790180039870007e-06
+        },
+        "band_fraction": {
+          "20-250": 0.04464603727230046,
+          "250-1000": 0.5243773887871523,
+          "1000-4000": 0.40169522668635077,
+          "4000-10000": 0.029149919067841593,
+          "10000-20000": 0.00013142818635486226
+        },
+        "strong_mix_peaks_hz": [
+          656.25,
+          785.15625,
+          609.375,
+          585.9375,
+          433.59375,
+          738.28125,
+          562.5,
+          492.1875,
+          1289.0625,
+          375.0
+        ],
+        "warning": "Mix local spectral maxima, not inferred fundamental/RPM/gear/whine identity"
+      }
+    },
+    "corner_160_kmh": {
+      "rows": 300,
+      "existing_control_fields": 247,
+      "all_existing_controls_identical": true,
+      "existing_stem_hashes_identical": {
+        "gin_acceleration": "a364bab757c1eaf8ab99c985177e7e390d721c4d7dc4c6b83a5b125bb453c0c1",
+        "gin_deceleration": "2395824dc6a0c7c0856cb961697d44a041705cb561a86893f11f144c0f4511c4",
+        "car66": "722f8a1aa6601b6002dfd4a0644650eb692a931fcce28eb079252d6bb058315b",
+        "tires": "4fd1ebac459ab7101489380b065ecda553dbd010ceebdea1bd055961c91020eb"
+      },
+      "before": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.16816742600714168,
+        "rms_dbfs": -15.485162462720552,
+        "peak_fs": 0.92486572265625,
+        "full_scale_pcm_samples": 0
+      },
+      "after": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.2105192686342148,
+        "rms_dbfs": -13.534162948724738,
+        "peak_fs": 0.999969482421875,
+        "full_scale_pcm_samples": 8
+      },
+      "clips_before": 0,
+      "clips_after": 8,
+      "transmission": {
+        "seconds": 2.5,
+        "sample_rate": 48000,
+        "channels": 1,
+        "rms_dbfs": -17.9559063911438,
+        "peak": 0.48229798674583435,
+        "full_scale_pcm_samples": 0,
+        "band_power_fs2": {
+          "20-250": 9.506225845438327e-06,
+          "250-1000": 0.0065687146753594695,
+          "1000-4000": 0.008205224779001615,
+          "4000-10000": 0.0012733765863540748,
+          "10000-20000": 6.19002526330295e-06
+        },
+        "band_fraction": {
+          "20-250": 0.0005918084150553139,
+          "250-1000": 0.408934174737758,
+          "1000-4000": 0.510814822894588,
+          "4000-10000": 0.07927383502048527,
+          "10000-20000": 0.0003853589321134793
+        },
+        "strong_mix_peaks_hz": [
+          843.75,
+          914.0625,
+          679.6875,
+          761.71875,
+          714.84375,
+          1347.65625,
+          1664.0625,
+          562.5,
+          1417.96875,
+          609.375
+        ],
+        "warning": "Mix local spectral maxima, not inferred fundamental/RPM/gear/whine identity"
+      }
+    },
+    "corner_40_kmh": {
+      "rows": 300,
+      "existing_control_fields": 247,
+      "all_existing_controls_identical": true,
+      "existing_stem_hashes_identical": {
+        "gin_acceleration": "3a493f4c222051fb1ee49fad0b6dd968043620a74be4816b9887548074bf8669",
+        "gin_deceleration": "517d993494c2502f5f57376a44a627cd16d075b94291952995acb6074cdb0ebb",
+        "car66": "1b4deb37bcb0775a1f7d1e616ac21a34d37710ad54e03c5034828651330bd6e7",
+        "tires": "55fe9bf7b2807161bea1e583aa7128eee45123a78a4398c290ea251006fefbda"
+      },
+      "before": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.2660258630710827,
+        "rms_dbfs": -11.501522782939478,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 40
+      },
+      "after": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.29319265892864066,
+        "rms_dbfs": -10.656938158564701,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 170
+      },
+      "clips_before": 40,
+      "clips_after": 170,
+      "transmission": {
+        "seconds": 2.5,
+        "sample_rate": 48000,
+        "channels": 1,
+        "rms_dbfs": -18.127424716949463,
+        "peak": 0.46486330032348633,
+        "full_scale_pcm_samples": 0,
+        "band_power_fs2": {
+          "20-250": 0.005589470438511069,
+          "250-1000": 0.008012276439941905,
+          "1000-4000": 0.0018286658780141247,
+          "4000-10000": 3.7539323754079644e-05,
+          "10000-20000": 4.5513969495453836e-07
+        },
+        "band_fraction": {
+          "20-250": 0.36134751038325547,
+          "250-1000": 0.5179768237304878,
+          "1000-4000": 0.1182194037185452,
+          "4000-10000": 0.002426838343494501,
+          "10000-20000": 2.9423824216919344e-05
+        },
+        "strong_mix_peaks_hz": [
+          152.34375,
+          304.6875,
+          210.9375,
+          105.46875,
+          410.15625,
+          468.75,
+          609.375,
+          550.78125,
+          726.5625,
+          808.59375
+        ],
+        "warning": "Mix local spectral maxima, not inferred fundamental/RPM/gear/whine identity"
+      }
+    },
+    "first_gear_high_rpm": {
+      "rows": 720,
+      "existing_control_fields": 247,
+      "all_existing_controls_identical": true,
+      "existing_stem_hashes_identical": {
+        "gin_acceleration": "bb4602ef31feb264e9b2dd02e00bcc3d78ad3ee74f5a909a0e3088a2856963df",
+        "gin_deceleration": "c03cdcc42caf2a797a3e82d6484b04c183cd85e3c7e450fd5ada9c095fa38736",
+        "car66": "0921682e582b1806d5fbb5ce4f495d9ad160cb63c8d27891a86a46820e3f2553",
+        "tires": "61bc50625de6da18419a82ed4a09217cd404bbb9b274728121aa97dde3ec3f65"
+      },
+      "before": {
+        "frames": 288000,
+        "seconds": 6.0,
+        "rms_fs": 0.3564695339059201,
+        "rms_dbfs": -8.959551634443743,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 1318
+      },
+      "after": {
+        "frames": 288000,
+        "seconds": 6.0,
+        "rms_fs": 0.3780323897836283,
+        "rms_dbfs": -8.449419765072129,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 2530
+      },
+      "clips_before": 1316,
+      "clips_after": 2528,
+      "transmission": {
+        "seconds": 6.0,
+        "sample_rate": 48000,
+        "channels": 1,
+        "rms_dbfs": -17.839680910110474,
+        "peak": 0.4721665680408478,
+        "full_scale_pcm_samples": 0,
+        "band_power_fs2": {
+          "20-250": 0.00028982708100846295,
+          "250-1000": 0.007961021397479324,
+          "1000-4000": 0.0074253240476349494,
+          "4000-10000": 0.0007741055735192739,
+          "10000-20000": 2.873002113360524e-06
+        },
+        "band_fraction": {
+          "20-250": 0.017615293217451915,
+          "250-1000": 0.48385998209364095,
+          "1000-4000": 0.45130103052677534,
+          "4000-10000": 0.04704907702675174,
+          "10000-20000": 0.00017461713537986082
+        },
+        "strong_mix_peaks_hz": [
+          750.0,
+          1488.28125,
+          492.1875,
+          621.09375,
+          996.09375,
+          679.6875,
+          1171.875,
+          1054.6875,
+          1359.375,
+          562.5
+        ],
+        "warning": "Mix local spectral maxima, not inferred fundamental/RPM/gear/whine identity"
+      }
+    },
+    "gentle_acceleration": {
+      "rows": 600,
+      "existing_control_fields": 247,
+      "all_existing_controls_identical": true,
+      "existing_stem_hashes_identical": {
+        "gin_acceleration": "78a2ba52d471dca1dd0698e6b86deacc87499c5750b5753f5599d862cee97257",
+        "gin_deceleration": "cf390d144e63c4a620574b33119b5ce08b534ed17cabb7a8022cd9ef7098207d",
+        "car66": "55e29d1798877b4eb0b44fed298d6fb89d3cafec2779615452bdc6edc8f38cfb",
+        "tires": "5f66f400e70777bfca9aadf618ee2ceeb21e586e0f1ddeb0ea33a9849cacc301"
+      },
+      "before": {
+        "frames": 240000,
+        "seconds": 5.0,
+        "rms_fs": 0.24527502336124093,
+        "rms_dbfs": -12.206933485009106,
+        "peak_fs": 0.70947265625,
+        "full_scale_pcm_samples": 0
+      },
+      "after": {
+        "frames": 240000,
+        "seconds": 5.0,
+        "rms_fs": 0.2752505891514688,
+        "rms_dbfs": -11.20543485566495,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 28
+      },
+      "clips_before": 0,
+      "clips_after": 28,
+      "transmission": {
+        "seconds": 5.0,
+        "sample_rate": 48000,
+        "channels": 1,
+        "rms_dbfs": -17.94896125793457,
+        "peak": 0.46424543857574463,
+        "full_scale_pcm_samples": 0,
+        "band_power_fs2": {
+          "20-250": 0.007741809875639969,
+          "250-1000": 0.0076326416961238425,
+          "1000-4000": 0.0005914153387751146,
+          "4000-10000": 1.236791127122667e-06,
+          "10000-20000": 2.0443941974233828e-07
+        },
+        "band_fraction": {
+          "20-250": 0.48485379045948057,
+          "250-1000": 0.47801680963894866,
+          "1000-4000": 0.03703913856671509,
+          "4000-10000": 7.745771022857983e-05,
+          "10000-20000": 1.2803624627014695e-05
+        },
+        "strong_mix_peaks_hz": [
+          175.78125,
+          339.84375,
+          117.1875,
+          234.375,
+          468.75,
+          515.625,
+          925.78125,
+          878.90625,
+          679.6875,
+          855.46875
+        ],
+        "warning": "Mix local spectral maxima, not inferred fundamental/RPM/gear/whine identity"
+      }
+    },
+    "idle": {
+      "rows": 360,
+      "existing_control_fields": 247,
+      "all_existing_controls_identical": true,
+      "existing_stem_hashes_identical": {
+        "gin_acceleration": "95ac08420c8515ebbc39e2604c2c365463b64d903bd75d8ab4b1cc8f952ed3eb",
+        "gin_deceleration": "96e6a040dbc5d18d9cd073fe0d2130c00406cd4c2d7efbced9e394f932a0672b",
+        "car66": "01ad4b8e647bfb44c2066c97464437bcacdc77dedac3936414459a0fe2adb621",
+        "tires": "da058c46f3a85f8f1fb8b5a02876906c15da9eccf8aad81f8c69f4b8b9c90775"
+      },
+      "before": {
+        "frames": 144000,
+        "seconds": 3.0,
+        "rms_fs": 0.1876903526732267,
+        "rms_dbfs": -14.531160992800432,
+        "peak_fs": 0.42578125,
+        "full_scale_pcm_samples": 0
+      },
+      "after": {
+        "frames": 144000,
+        "seconds": 3.0,
+        "rms_fs": 0.22728776097042105,
+        "rms_dbfs": -12.868478992154184,
+        "peak_fs": 0.817901611328125,
+        "full_scale_pcm_samples": 0
+      },
+      "clips_before": 0,
+      "clips_after": 0,
+      "transmission": {
+        "seconds": 3.0,
+        "sample_rate": 48000,
+        "channels": 1,
+        "rms_dbfs": -17.961167097091675,
+        "peak": 0.4637877643108368,
+        "full_scale_pcm_samples": 0,
+        "band_power_fs2": {
+          "20-250": 0.008821854064727987,
+          "250-1000": 0.006880731076791537,
+          "1000-4000": 0.0003180051773213241,
+          "4000-10000": 1.1727824736469198e-06,
+          "10000-20000": 6.861022146591541e-08
+        },
+        "band_fraction": {
+          "20-250": 0.5506145753844187,
+          "250-1000": 0.4294597022784422,
+          "1000-4000": 0.01984824101556101,
+          "4000-10000": 7.319902585186305e-05,
+          "10000-20000": 4.282295726306688e-06
+        },
+        "strong_mix_peaks_hz": [
+          152.34375,
+          304.6875,
+          199.21875,
+          105.46875,
+          234.375,
+          269.53125,
+          410.15625,
+          445.3125,
+          808.59375,
+          597.65625
+        ],
+        "warning": "Mix local spectral maxima, not inferred fundamental/RPM/gear/whine identity"
+      }
+    },
+    "manual_79_128_kmh_shifts": {
+      "rows": 960,
+      "existing_control_fields": 247,
+      "all_existing_controls_identical": true,
+      "existing_stem_hashes_identical": {
+        "gin_acceleration": "cb1ef15d2064ca884fa8579a75669cc3a987d3f40446720ebf1f977bf90d2aaa",
+        "gin_deceleration": "0bf181fe991ef3e2500033e4a5f033d035123afdfdb8453f34c17fb6771ac4b0",
+        "car66": "b1ffc6b9ca04b49fe86ad65dbdd776159f1a5290601b63ace07be9e7cabf4b36",
+        "tires": "b539370b31a687e6a165f992a43c2010f326b7f61ef327a1df5c6459329ae15b"
+      },
+      "before": {
+        "frames": 384000,
+        "seconds": 8.0,
+        "rms_fs": 0.36764400461658203,
+        "rms_dbfs": -8.691450238515875,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 2400
+      },
+      "after": {
+        "frames": 384000,
+        "seconds": 8.0,
+        "rms_fs": 0.3880423652921283,
+        "rms_dbfs": -8.222417137178498,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 5488
+      },
+      "clips_before": 2398,
+      "clips_after": 5482,
+      "transmission": {
+        "seconds": 8.0,
+        "sample_rate": 48000,
+        "channels": 1,
+        "rms_dbfs": -17.87275791168213,
+        "peak": 0.5427728295326233,
+        "full_scale_pcm_samples": 0,
+        "band_power_fs2": {
+          "20-250": 0.000206194793865119,
+          "250-1000": 0.006931503411564981,
+          "1000-4000": 0.007822534858685592,
+          "4000-10000": 0.0013593506383652585,
+          "10000-20000": 1.0656292895829302e-05
+        },
+        "band_fraction": {
+          "20-250": 0.01262656237284292,
+          "250-1000": 0.42445814718750885,
+          "1000-4000": 0.4790214265620232,
+          "4000-10000": 0.08324131419685818,
+          "10000-20000": 0.0006525496807668585
+        },
+        "strong_mix_peaks_hz": [
+          984.375,
+          960.9375,
+          914.0625,
+          867.1875,
+          656.25,
+          832.03125,
+          738.28125,
+          492.1875,
+          714.84375,
+          1968.75
+        ],
+        "warning": "Mix local spectral maxima, not inferred fundamental/RPM/gear/whine identity"
+      }
+    },
+    "stationary_steering": {
+      "rows": 360,
+      "existing_control_fields": 247,
+      "all_existing_controls_identical": true,
+      "existing_stem_hashes_identical": {
+        "gin_acceleration": "95ac08420c8515ebbc39e2604c2c365463b64d903bd75d8ab4b1cc8f952ed3eb",
+        "gin_deceleration": "96e6a040dbc5d18d9cd073fe0d2130c00406cd4c2d7efbced9e394f932a0672b",
+        "car66": "01ad4b8e647bfb44c2066c97464437bcacdc77dedac3936414459a0fe2adb621",
+        "tires": "da058c46f3a85f8f1fb8b5a02876906c15da9eccf8aad81f8c69f4b8b9c90775"
+      },
+      "before": {
+        "frames": 144000,
+        "seconds": 3.0,
+        "rms_fs": 0.1876903526732267,
+        "rms_dbfs": -14.531160992800432,
+        "peak_fs": 0.42578125,
+        "full_scale_pcm_samples": 0
+      },
+      "after": {
+        "frames": 144000,
+        "seconds": 3.0,
+        "rms_fs": 0.22728776097042105,
+        "rms_dbfs": -12.868478992154184,
+        "peak_fs": 0.817901611328125,
+        "full_scale_pcm_samples": 0
+      },
+      "clips_before": 0,
+      "clips_after": 0,
+      "transmission": {
+        "seconds": 3.0,
+        "sample_rate": 48000,
+        "channels": 1,
+        "rms_dbfs": -17.961167097091675,
+        "peak": 0.4637877643108368,
+        "full_scale_pcm_samples": 0,
+        "band_power_fs2": {
+          "20-250": 0.008821854064727987,
+          "250-1000": 0.006880731076791537,
+          "1000-4000": 0.0003180051773213241,
+          "4000-10000": 1.1727824736469198e-06,
+          "10000-20000": 6.861022146591541e-08
+        },
+        "band_fraction": {
+          "20-250": 0.5506145753844187,
+          "250-1000": 0.4294597022784422,
+          "1000-4000": 0.01984824101556101,
+          "4000-10000": 7.319902585186305e-05,
+          "10000-20000": 4.282295726306688e-06
+        },
+        "strong_mix_peaks_hz": [
+          152.34375,
+          304.6875,
+          199.21875,
+          105.46875,
+          234.375,
+          269.53125,
+          410.15625,
+          445.3125,
+          808.59375,
+          597.65625
+        ],
+        "warning": "Mix local spectral maxima, not inferred fundamental/RPM/gear/whine identity"
+      }
+    },
+    "stop_pause_reset_resume": {
+      "rows": 720,
+      "existing_control_fields": 247,
+      "all_existing_controls_identical": true,
+      "existing_stem_hashes_identical": {
+        "gin_acceleration": "8d3ac0dd09576cc45e61ef8e7caa4e971e3e17aa2c4f35c3fc19bdba529f4b0a",
+        "gin_deceleration": "d80a488b50af1b1e295b0a78634f34aeebb042737bef8c2873d448a0ec1de7c3",
+        "car66": "5f7856e8544369bc583efb26d51f95f627fe711e8cfd0d61bc0d83f59211a9cd",
+        "tires": "ed4d69bca0a37c91b6d013b9a82c5976370b87201126341655cb912e0d9dc1d2"
+      },
+      "before": {
+        "frames": 288000,
+        "seconds": 6.0,
+        "rms_fs": 0.2929546330648975,
+        "rms_dbfs": -10.663992585072728,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 1122
+      },
+      "after": {
+        "frames": 288000,
+        "seconds": 6.0,
+        "rms_fs": 0.31310629095851555,
+        "rms_dbfs": -10.08616412826713,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 2484
+      },
+      "clips_before": 1122,
+      "clips_after": 2482,
+      "transmission": {
+        "seconds": 6.0,
+        "sample_rate": 48000,
+        "channels": 1,
+        "rms_dbfs": -19.075567722320557,
+        "peak": 0.4644617438316345,
+        "full_scale_pcm_samples": 0,
+        "band_power_fs2": {
+          "20-250": 0.003679630233605854,
+          "250-1000": 0.0069331419939026,
+          "1000-4000": 0.0017015870612777553,
+          "4000-10000": 2.247466222547994e-05,
+          "10000-20000": 4.402582393590447e-07
+        },
+        "band_fraction": {
+          "20-250": 0.29825309636440606,
+          "250-1000": 0.56196708254274,
+          "1000-4000": 0.13792244805597562,
+          "4000-10000": 0.00182168782538913,
+          "10000-20000": 3.568521148933523e-05
+        },
+        "strong_mix_peaks_hz": [
+          152.34375,
+          304.6875,
+          199.21875,
+          328.125,
+          234.375,
+          492.1875,
+          410.15625,
+          105.46875,
+          703.125,
+          562.5
+        ],
+        "warning": "Mix local spectral maxima, not inferred fundamental/RPM/gear/whine identity"
+      }
+    }
+  },
+  "clips_before": 6650,
+  "clips_after": 14640,
+  "limits": [
+    "Original reference6\u201310s and Rust0\u20138s are different clocks/inputs/RPM/load/gain; no time warp or amplitude normalization.",
+    "A transmission-stem tonal ridge establishes that the new native component contributes sound, not that it is the exact perceived reference source.",
+    "All4 old host stems are byte-identical; saturated final PCM difference is not the isolated new stem.",
+    "No subjective listening possible through this model interface."
+  ]
+}

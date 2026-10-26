@@ -1,0 +1,659 @@
+{
+  "authority": "Rust controlled replay; original executable static evidence is separate",
+  "current": {
+    "brake_hold_flat": {
+      "rows": 2400,
+      "transitions": [],
+      "final_gear": 1,
+      "final_speed_mps": 0.0,
+      "max_rpm": 1966.853759766
+    },
+    "brake_hold_negative_z_grade": {
+      "rows": 2400,
+      "transitions": [],
+      "final_gear": 1,
+      "final_speed_mps": 0.0,
+      "max_rpm": 799.999938965
+    },
+    "brake_hold_positive_z_grade": {
+      "rows": 2400,
+      "transitions": [],
+      "final_gear": 1,
+      "final_speed_mps": 0.0,
+      "max_rpm": 799.999938965
+    },
+    "brake_then_neutral_flat": {
+      "rows": 2400,
+      "transitions": [],
+      "final_gear": 1,
+      "final_speed_mps": 0.241258934,
+      "max_rpm": 1966.853759766
+    },
+    "full_launch": {
+      "rows": 1800,
+      "transitions": [
+        {
+          "from": 1,
+          "to": 2,
+          "time_s": 0.841666667,
+          "speed_mps": 7.080227375,
+          "rpm": 8199.770507812,
+          "throttle": 1.0,
+          "brake": 0.0,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.25,
+          "shaft_torque_nm": 12540.126953125,
+          "prior_rpm": 8345.850585938
+        },
+        {
+          "from": 2,
+          "to": 1,
+          "time_s": 1.475,
+          "speed_mps": 16.432897568,
+          "rpm": 4855.336425781,
+          "throttle": 1.0,
+          "brake": 0.0,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.050000001,
+          "shaft_torque_nm": -16367.163085938,
+          "prior_rpm": 4573.915527344
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "time_s": 1.916666667,
+          "speed_mps": 21.671104431,
+          "rpm": 8214.7578125,
+          "throttle": 1.0,
+          "brake": 0.0,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.25,
+          "shaft_torque_nm": 12752.155273438,
+          "prior_rpm": 8367.905273438
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "time_s": 3.108333333,
+          "speed_mps": 34.795284271,
+          "rpm": 8260.071289062,
+          "throttle": 1.0,
+          "brake": 0.0,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.25,
+          "shaft_torque_nm": 7603.156738281,
+          "prior_rpm": 8387.49609375
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "time_s": 5.558333333,
+          "speed_mps": 52.843082428,
+          "rpm": 8335.563476562,
+          "throttle": 1.0,
+          "brake": 0.0,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.25,
+          "shaft_torque_nm": 4370.048339844,
+          "prior_rpm": 8404.706054688
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "time_s": 9.433333333,
+          "speed_mps": 71.76335907,
+          "rpm": 8380.44921875,
+          "throttle": 1.0,
+          "brake": 0.0,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.25,
+          "shaft_torque_nm": 2525.489013672,
+          "prior_rpm": 8401.471679688
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "time_s": 14.741666667,
+          "speed_mps": 88.322151184,
+          "rpm": 8391.006835938,
+          "throttle": 1.0,
+          "brake": 0.0,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.25,
+          "shaft_torque_nm": 1907.857299805,
+          "prior_rpm": 8401.409179688
+        }
+      ],
+      "final_gear": 6,
+      "final_speed_mps": 89.08605957,
+      "max_rpm": 8404.706054688
+    },
+    "idle_first_flat": {
+      "rows": 2400,
+      "transitions": [],
+      "final_gear": 1,
+      "final_speed_mps": 0.263259202,
+      "max_rpm": 799.999938965
+    },
+    "idle_first_negative_z_grade": {
+      "rows": 2400,
+      "transitions": [],
+      "final_gear": 1,
+      "final_speed_mps": -6.663847923,
+      "max_rpm": 799.999938965
+    },
+    "idle_first_positive_z_grade": {
+      "rows": 2400,
+      "transitions": [],
+      "final_gear": 1,
+      "final_speed_mps": 2.518297672,
+      "max_rpm": 1237.449462891
+    },
+    "keyboard_brake_hold": {
+      "rows": 360,
+      "transitions": [
+        {
+          "from": 1,
+          "to": -1,
+          "time_s": 0.066666667,
+          "speed_mps": 0.044862665,
+          "rpm": 1377.555419922,
+          "throttle": -1.0,
+          "brake": 0.0,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.050000001,
+          "shaft_torque_nm": -3530.828857422,
+          "prior_rpm": 1381.987304688
+        }
+      ],
+      "final_gear": -1,
+      "final_speed_mps": -38.221176147,
+      "max_rpm": 8500.0
+    },
+    "partial_throttle": {
+      "rows": 1200,
+      "transitions": [],
+      "final_gear": 1,
+      "final_speed_mps": -0.294783205,
+      "max_rpm": 867.03338623
+    },
+    "recovered_keyboard_brake_hold": {
+      "rows": 360,
+      "transitions": [],
+      "final_gear": -1,
+      "final_speed_mps": -35.810329437,
+      "max_rpm": 8500.0
+    },
+    "recovered_keyboard_brake_release": {
+      "rows": 2400,
+      "transitions": [
+        {
+          "from": 1,
+          "to": -1,
+          "time_s": 0.041666667,
+          "speed_mps": 2.299306393,
+          "rpm": 2040.112548828,
+          "throttle": 1.0,
+          "brake": 0.0,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.050000001,
+          "shaft_torque_nm": -8000.538085938,
+          "prior_rpm": 2135.005371094
+        },
+        {
+          "from": -1,
+          "to": 1,
+          "time_s": 0.275,
+          "speed_mps": 0.002599308,
+          "rpm": 1514.135375977,
+          "throttle": 0.0,
+          "brake": 0.988372684,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.050000001,
+          "shaft_torque_nm": 6705.748535156,
+          "prior_rpm": 1718.725585938
+        }
+      ],
+      "final_gear": 1,
+      "final_speed_mps": 0.0,
+      "max_rpm": 2983.533691406
+    },
+    "recovered_keyboard_idle_flat": {
+      "rows": 2400,
+      "transitions": [],
+      "final_gear": 1,
+      "final_speed_mps": -0.0,
+      "max_rpm": 799.999938965
+    },
+    "recovered_keyboard_idle_negative_z_grade": {
+      "rows": 2400,
+      "transitions": [],
+      "final_gear": 1,
+      "final_speed_mps": 0.0,
+      "max_rpm": 799.999938965
+    },
+    "recovered_keyboard_idle_positive_z_grade": {
+      "rows": 2400,
+      "transitions": [],
+      "final_gear": 1,
+      "final_speed_mps": 0.0,
+      "max_rpm": 799.999938965
+    },
+    "recovered_keyboard_launch": {
+      "rows": 1800,
+      "transitions": [
+        {
+          "from": 1,
+          "to": 2,
+          "time_s": 0.858333333,
+          "speed_mps": 7.370895863,
+          "rpm": 8182.787597656,
+          "throttle": 1.0,
+          "brake": 0.0,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.25,
+          "shaft_torque_nm": 12517.018554688,
+          "prior_rpm": 8328.239257812
+        },
+        {
+          "from": 2,
+          "to": 1,
+          "time_s": 1.491666667,
+          "speed_mps": 16.586214066,
+          "rpm": 4887.689453125,
+          "throttle": 1.0,
+          "brake": 0.0,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.050000001,
+          "shaft_torque_nm": -16549.462890625,
+          "prior_rpm": 4603.879394531
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "time_s": 1.925,
+          "speed_mps": 21.621183395,
+          "rpm": 8184.680664062,
+          "throttle": 1.0,
+          "brake": 0.0,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.25,
+          "shaft_torque_nm": 12697.678710938,
+          "prior_rpm": 8336.66015625
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "time_s": 3.133333333,
+          "speed_mps": 34.866336823,
+          "rpm": 8271.762695312,
+          "throttle": 1.0,
+          "brake": 0.0,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.25,
+          "shaft_torque_nm": 7615.241699219,
+          "prior_rpm": 8399.481445312
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "time_s": 5.575,
+          "speed_mps": 52.846935272,
+          "rpm": 8333.92578125,
+          "throttle": 1.0,
+          "brake": 0.0,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.25,
+          "shaft_torque_nm": 4369.076171875,
+          "prior_rpm": 8403.017578125
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "time_s": 9.45,
+          "speed_mps": 71.768600464,
+          "rpm": 8379.375,
+          "throttle": 1.0,
+          "brake": 0.0,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.25,
+          "shaft_torque_nm": 2525.123779297,
+          "prior_rpm": 8400.37109375
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "time_s": 14.766666667,
+          "speed_mps": 88.349998474,
+          "rpm": 8392.028320312,
+          "throttle": 1.0,
+          "brake": 0.0,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.25,
+          "shaft_torque_nm": 1908.120849609,
+          "prior_rpm": 8402.455078125
+        }
+      ],
+      "final_gear": 6,
+      "final_speed_mps": 89.066596985,
+      "max_rpm": 8403.017578125
+    },
+    "recovered_keyboard_partial": {
+      "rows": 1200,
+      "transitions": [],
+      "final_gear": 1,
+      "final_speed_mps": -0.209908083,
+      "max_rpm": 866.447021484
+    },
+    "recovered_keyboard_reverse_forward": {
+      "rows": 1800,
+      "transitions": [
+        {
+          "from": -1,
+          "to": 1,
+          "time_s": 3.8,
+          "speed_mps": -4.607554913,
+          "rpm": 1033.885864258,
+          "throttle": 1.0,
+          "brake": 0.0,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.050000001,
+          "shaft_torque_nm": 1653.286132812,
+          "prior_rpm": 1011.423522949
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "time_s": 5.683333333,
+          "speed_mps": 21.543672562,
+          "rpm": 8222.147460938,
+          "throttle": 1.0,
+          "brake": 0.0,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.25,
+          "shaft_torque_nm": 12734.900390625,
+          "prior_rpm": 8369.573242188
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "time_s": 6.883333333,
+          "speed_mps": 34.710357666,
+          "rpm": 8267.850585938,
+          "throttle": 1.0,
+          "brake": 0.0,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.25,
+          "shaft_torque_nm": 7611.224609375,
+          "prior_rpm": 8395.494140625
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "time_s": 9.325,
+          "speed_mps": 52.700588226,
+          "rpm": 8332.694335938,
+          "throttle": 1.0,
+          "brake": 0.0,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.25,
+          "shaft_torque_nm": 4368.33203125,
+          "prior_rpm": 8401.74609375
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "time_s": 13.2,
+          "speed_mps": 71.638320923,
+          "rpm": 8380.124023438,
+          "throttle": 1.0,
+          "brake": 0.0,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.25,
+          "shaft_torque_nm": 2525.375732422,
+          "prior_rpm": 8401.137695312
+        }
+      ],
+      "final_gear": 5,
+      "final_speed_mps": 77.670318604,
+      "max_rpm": 8500.0
+    },
+    "reverse_to_forward": {
+      "rows": 1800,
+      "transitions": [
+        {
+          "from": -1,
+          "to": 1,
+          "time_s": 3.916666667,
+          "speed_mps": -2.1966e-05,
+          "rpm": 836.682922363,
+          "throttle": 1.0,
+          "brake": 0.0,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.050000001,
+          "shaft_torque_nm": 0.0,
+          "prior_rpm": 799.999938965
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "time_s": 5.875,
+          "speed_mps": 21.214738846,
+          "rpm": 8224.666015625,
+          "throttle": 1.0,
+          "brake": 0.0,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.25,
+          "shaft_torque_nm": 12903.0,
+          "prior_rpm": 8374.631835938
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "time_s": 7.058333333,
+          "speed_mps": 34.582901001,
+          "rpm": 8259.15625,
+          "throttle": 1.0,
+          "brake": 0.0,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.25,
+          "shaft_torque_nm": 7602.292480469,
+          "prior_rpm": 8386.6171875
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "time_s": 9.5,
+          "speed_mps": 52.584751129,
+          "rpm": 8328.592773438,
+          "throttle": 1.0,
+          "brake": 0.0,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.25,
+          "shaft_torque_nm": 4365.875488281,
+          "prior_rpm": 8397.514648438
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "time_s": 13.383333333,
+          "speed_mps": 71.574394226,
+          "rpm": 8382.41796875,
+          "throttle": 1.0,
+          "brake": 0.0,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.25,
+          "shaft_torque_nm": 2526.157226562,
+          "prior_rpm": 8403.489257812
+        }
+      ],
+      "final_gear": 5,
+      "final_speed_mps": 77.013587952,
+      "max_rpm": 8500.0
+    },
+    "upshift_downshift": {
+      "rows": 3600,
+      "transitions": [
+        {
+          "from": 1,
+          "to": 2,
+          "time_s": 0.841666667,
+          "speed_mps": 7.080227375,
+          "rpm": 8199.770507812,
+          "throttle": 1.0,
+          "brake": 0.0,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.25,
+          "shaft_torque_nm": 12540.126953125,
+          "prior_rpm": 8345.850585938
+        },
+        {
+          "from": 2,
+          "to": 1,
+          "time_s": 1.475,
+          "speed_mps": 16.432897568,
+          "rpm": 4855.336425781,
+          "throttle": 1.0,
+          "brake": 0.0,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.050000001,
+          "shaft_torque_nm": -16367.163085938,
+          "prior_rpm": 4573.915527344
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "time_s": 1.916666667,
+          "speed_mps": 21.671104431,
+          "rpm": 8214.7578125,
+          "throttle": 1.0,
+          "brake": 0.0,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.25,
+          "shaft_torque_nm": 12752.155273438,
+          "prior_rpm": 8367.905273438
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "time_s": 3.108333333,
+          "speed_mps": 34.795284271,
+          "rpm": 8260.071289062,
+          "throttle": 1.0,
+          "brake": 0.0,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.25,
+          "shaft_torque_nm": 7603.156738281,
+          "prior_rpm": 8387.49609375
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "time_s": 5.558333333,
+          "speed_mps": 52.843082428,
+          "rpm": 8335.563476562,
+          "throttle": 1.0,
+          "brake": 0.0,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.25,
+          "shaft_torque_nm": 4370.048339844,
+          "prior_rpm": 8404.706054688
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "time_s": 9.433333333,
+          "speed_mps": 71.76335907,
+          "rpm": 8380.44921875,
+          "throttle": 1.0,
+          "brake": 0.0,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.25,
+          "shaft_torque_nm": 2525.489013672,
+          "prior_rpm": 8401.471679688
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "time_s": 14.741666667,
+          "speed_mps": 88.322151184,
+          "rpm": 8391.006835938,
+          "throttle": 1.0,
+          "brake": 0.0,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.25,
+          "shaft_torque_nm": 1907.857299805,
+          "prior_rpm": 8401.409179688
+        },
+        {
+          "from": 6,
+          "to": 5,
+          "time_s": 16.783333333,
+          "speed_mps": 55.680973053,
+          "rpm": 4796.520019531,
+          "throttle": 0.0,
+          "brake": 0.5,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.25,
+          "shaft_torque_nm": -1449.6484375,
+          "prior_rpm": 4806.375976562
+        },
+        {
+          "from": 5,
+          "to": 4,
+          "time_s": 17.375,
+          "speed_mps": 44.900882721,
+          "rpm": 4702.773925781,
+          "throttle": 0.0,
+          "brake": 0.5,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.25,
+          "shaft_torque_nm": -1944.065917969,
+          "prior_rpm": 4705.659179688
+        },
+        {
+          "from": 4,
+          "to": 3,
+          "time_s": 18.05,
+          "speed_mps": 32.428779602,
+          "rpm": 4322.750976562,
+          "throttle": 0.0,
+          "brake": 0.5,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.25,
+          "shaft_torque_nm": -3657.622802734,
+          "prior_rpm": 4293.689453125
+        },
+        {
+          "from": 3,
+          "to": 2,
+          "time_s": 18.675,
+          "speed_mps": 20.825595856,
+          "rpm": 3929.197021484,
+          "throttle": 0.0,
+          "brake": 0.5,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.25,
+          "shaft_torque_nm": -6939.647949219,
+          "prior_rpm": 3869.365478516
+        },
+        {
+          "from": 2,
+          "to": 1,
+          "time_s": 19.15,
+          "speed_mps": 12.501328468,
+          "rpm": 3747.447753906,
+          "throttle": 0.0,
+          "brake": 0.5,
+          "clutch_state": 1.0,
+          "clutch_remaining_s": 0.050000001,
+          "shaft_torque_nm": -12245.44921875,
+          "prior_rpm": 3673.180908203
+        }
+      ],
+      "final_gear": 1,
+      "final_speed_mps": -0.0,
+      "max_rpm": 8404.706054688
+    }
+  }
+}

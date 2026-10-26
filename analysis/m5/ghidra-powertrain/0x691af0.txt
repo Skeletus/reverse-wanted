@@ -1,0 +1,48 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00691af0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00691af0, 00691b1e]]
+Type provenance: No analyst type refinements
+
+
+float10 __thiscall M5_0x691af0(int param_1,uint param_2)
+
+{
+  int iVar1;
+  uint uVar2;
+  float *pfVar3;
+  
+  iVar1 = *(int *)(param_1 + 0x160);
+  uVar2 = func_0x00452940();
+  if (param_2 < uVar2) {
+    return (float10)*(float *)(iVar1 + 0x48 + param_2 * 4);
+  }
+  pfVar3 = (float *)func_0x006269b0(4);
+  return (float10)*pfVar3;
+}
+
+
+ASSEMBLY AND REFERENCES
+00691af0 PUSH ESI
+00691af1 MOV ESI,dword ptr [ECX + 0x160]
+00691af7 LEA ECX,[ESI + 0x40]
+00691afa CALL 0x00452940
+  UNCONDITIONAL_CALL -> 00452940
+00691aff MOV ECX,dword ptr [ESP + 0x8]
+00691b03 CMP ECX,EAX
+00691b05 JNC 0x00691b0f
+  CONDITIONAL_JUMP -> 00691b0f
+00691b07 FLD float ptr [ESI + ECX*0x4 + 0x48]
+00691b0b POP ESI
+00691b0c RET 0x4
+00691b0f PUSH 0x4
+00691b11 CALL 0x006269b0
+  UNCONDITIONAL_CALL -> 006269b0
+00691b16 FLD float ptr [EAX]
+00691b18 ADD ESP,0x4
+00691b1b POP ESI
+00691b1c RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)
+006b0033 UNCONDITIONAL_CALL

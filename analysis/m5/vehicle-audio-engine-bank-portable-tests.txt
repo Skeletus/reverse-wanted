@@ -1,0 +1,11 @@
+
+running 6 tests
+test tests::graph_ignores_unread_packet_fields ... ignored, requires original CAR66 bank (NFS_MW_ROOT)
+test tests::mode_is_an_audible_dependency_and_cannot_be_defaulted ... ignored, requires original CAR66 bank (NFS_MW_ROOT)
+test tests::native_packet_domain_stays_finite_and_reset_replays_identically ... ignored, requires original CAR66 bank (NFS_MW_ROOT)
+test tests::original_aux_attenuation_mutes_bank_and_rpm_throttle_select_layers ... ignored, requires original CAR66 bank (NFS_MW_ROOT)
+test tests::tunnel_and_filter_context_retained_without_altering_sample_gain_pitch ... ignored, requires original CAR66 bank (NFS_MW_ROOT)
+test tests::unknown_bank_rejected_before_realtime ... ok
+
+test result: ok. 1 passed; 0 failed; 5 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,55 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 004ad560
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[004ad560, 004ad59a]]
+Type provenance: No analyst type refinements
+
+
+uint M5_0x4ad560(void)
+
+{
+  byte bVar1;
+  undefined4 in_EAX;
+  uint uVar2;
+  uint uVar3;
+  uint uVar4;
+  uint unaff_ESI;
+  byte in_CF;
+  byte in_AF;
+  
+  bVar1 = (byte)in_EAX;
+  uVar2 = func_0x0083198b(0x8f02a0);
+  uVar3 = func_0x0083198b(0x8f02a8);
+  uVar4 = func_0x0083198b(0x8f02b0);
+  return uVar4 | unaff_ESI |
+                 CONCAT31((int3)((uint)in_EAX >> 8),
+                          bVar1 + (9 < (bVar1 & 0xf) | in_AF) * '\x06' +
+                          (0x99 < bVar1 | in_CF) * '`') | uVar2 | uVar3;
+}
+
+
+ASSEMBLY AND REFERENCES
+004ad560 DAA
+004ad561 INC ESP
+004ad562 CMP byte ptr [EAX],AL
+004ad564 PUSH 0x8f02a0
+004ad569 MOV ECX,0x9147d4
+004ad56e OR ESI,EAX
+004ad570 CALL 0x0083198b
+  UNCONDITIONAL_CALL -> 0083198b
+004ad575 PUSH 0x8f02a8
+004ad57a MOV ECX,0x9148d4
+004ad57f OR ESI,EAX
+004ad581 CALL 0x0083198b
+  UNCONDITIONAL_CALL -> 0083198b
+004ad586 PUSH 0x8f02b0
+004ad58b MOV ECX,0x914844
+004ad590 OR ESI,EAX
+004ad592 CALL 0x0083198b
+  UNCONDITIONAL_CALL -> 0083198b
+004ad597 OR EAX,ESI
+004ad599 POP ESI
+004ad59a RET
+
+ENTRY XREFS (bounded to decoded seeds)

@@ -1,0 +1,49 @@
+{
+  "authority": "Rust-only controlled comparison; no matched original-game trace or parity claim",
+  "threshold_provenance": "0.5 m/s is original 69eac0 launch trigger; no grip tuning",
+  "sampling": "state before requested next input; slip is kernel pre-spin-integration field, rolling excess uses post-integration omega",
+  "original_gear_efficiency": {
+    "source": "analysis\\m5\\native-steering-scenarios\\acceleration.csv",
+    "samples": 361,
+    "duration_s": 3.0,
+    "final_speed_mps": 33.53036499,
+    "max_rpm": 8059.283203125,
+    "peak_positive_rear_slip_mps": 28.84859848,
+    "peak_positive_rear_rolling_excess_mps": 28.921882629,
+    "peak_rear_drive_torque_nm": 5296.7734375,
+    "first_rear_slip_over_native_launch_threshold_s": 0.066666667,
+    "rear_slip_over_0_5_mps_duration_s": 2.9416665490000002,
+    "rear_saturation_duration_s": 1.183333286,
+    "clutch_states_observed": [
+      0,
+      1,
+      2
+    ],
+    "launch_flags_observed": [
+      0,
+      3
+    ]
+  },
+  "removed_085_approximation": {
+    "source": "analysis\\m5\\native-steering-scenarios\\launch_efficiency_085_historical.csv",
+    "samples": 361,
+    "duration_s": 3.0,
+    "final_speed_mps": 31.049978256,
+    "max_rpm": 8028.66015625,
+    "peak_positive_rear_slip_mps": 19.726982117,
+    "peak_positive_rear_rolling_excess_mps": 19.817304611,
+    "peak_rear_drive_torque_nm": 5228.282714844,
+    "first_rear_slip_over_native_launch_threshold_s": 0.066666667,
+    "rear_slip_over_0_5_mps_duration_s": 2.924999883,
+    "rear_saturation_duration_s": 1.3749999450000001,
+    "clutch_states_observed": [
+      0,
+      1,
+      2
+    ],
+    "launch_flags_observed": [
+      0,
+      3
+    ]
+  }
+}

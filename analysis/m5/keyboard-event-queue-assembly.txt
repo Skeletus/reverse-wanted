@@ -1,0 +1,156 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+00633d80 <.text+0x232d80>:
+  633d80:	8b 11                	mov    edx,DWORD PTR [ecx]
+  633d82:	33 c0                	xor    eax,eax
+  633d84:	85 d2                	test   edx,edx
+  633d86:	0f 94 c0             	sete   al
+  633d89:	c3                   	ret
+  633d8a:	cc                   	int3
+  633d8b:	cc                   	int3
+  633d8c:	cc                   	int3
+  633d8d:	cc                   	int3
+  633d8e:	cc                   	int3
+  633d8f:	cc                   	int3
+  633d90:	8b 01                	mov    eax,DWORD PTR [ecx]
+  633d92:	85 c0                	test   eax,eax
+  633d94:	7e 1b                	jle    0x633db1
+  633d96:	8b 51 08             	mov    edx,DWORD PTR [ecx+0x8]
+  633d99:	56                   	push   esi
+  633d9a:	8b 71 0c             	mov    esi,DWORD PTR [ecx+0xc]
+  633d9d:	42                   	inc    edx
+  633d9e:	4e                   	dec    esi
+  633d9f:	3b d6                	cmp    edx,esi
+  633da1:	89 51 08             	mov    DWORD PTR [ecx+0x8],edx
+  633da4:	5e                   	pop    esi
+  633da5:	7e 07                	jle    0x633dae
+  633da7:	c7 41 08 00 00 00 00 	mov    DWORD PTR [ecx+0x8],0x0
+  633dae:	48                   	dec    eax
+  633daf:	89 01                	mov    DWORD PTR [ecx],eax
+  633db1:	c3                   	ret
+  633db2:	cc                   	int3
+  633db3:	cc                   	int3
+  633db4:	cc                   	int3
+  633db5:	cc                   	int3
+  633db6:	cc                   	int3
+  633db7:	cc                   	int3
+  633db8:	cc                   	int3
+  633db9:	cc                   	int3
+  633dba:	cc                   	int3
+  633dbb:	cc                   	int3
+  633dbc:	cc                   	int3
+  633dbd:	cc                   	int3
+  633dbe:	cc                   	int3
+  633dbf:	cc                   	int3
+  633dc0:	83 39 00             	cmp    DWORD PTR [ecx],0x0
+  633dc3:	7e 13                	jle    0x633dd8
+  633dc5:	8b 41 08             	mov    eax,DWORD PTR [ecx+0x8]
+  633dc8:	8d 04 40             	lea    eax,[eax+eax*2]
+  633dcb:	8d 4c 81 10          	lea    ecx,[ecx+eax*4+0x10]
+  633dcf:	8b 44 24 04          	mov    eax,DWORD PTR [esp+0x4]
+  633dd3:	89 08                	mov    DWORD PTR [eax],ecx
+  633dd5:	c2 04 00             	ret    0x4
+  633dd8:	8b 44 24 04          	mov    eax,DWORD PTR [esp+0x4]
+  633ddc:	c7 00 00 00 00 00    	mov    DWORD PTR [eax],0x0
+  633de2:	c2 04 00             	ret    0x4
+  633de5:	cc                   	int3
+  633de6:	cc                   	int3
+  633de7:	cc                   	int3
+  633de8:	cc                   	int3
+  633de9:	cc                   	int3
+  633dea:	cc                   	int3
+  633deb:	cc                   	int3
+  633dec:	cc                   	int3
+  633ded:	cc                   	int3
+  633dee:	cc                   	int3
+  633def:	cc                   	int3
+  633df0:	56                   	push   esi
+  633df1:	8b f1                	mov    esi,ecx
+  633df3:	6a 04                	push   0x4
+  633df5:	8d 4e 04             	lea    ecx,[esi+0x4]
+  633df8:	e8 63 48 fa ff       	call   0x5d8660
+  633dfd:	8b 44 24 08          	mov    eax,DWORD PTR [esp+0x8]
+  633e01:	89 46 24             	mov    DWORD PTR [esi+0x24],eax
+  633e04:	c7 06 50 7b 8a 00    	mov    DWORD PTR [esi],0x8a7b50
+  633e0a:	c7 46 28 00 00 80 3f 	mov    DWORD PTR [esi+0x28],0x3f800000
+  633e11:	8b c6                	mov    eax,esi
+  633e13:	5e                   	pop    esi
+  633e14:	c2 04 00             	ret    0x4
+  633e17:	cc                   	int3
+  633e18:	cc                   	int3
+  633e19:	cc                   	int3
+  633e1a:	cc                   	int3
+  633e1b:	cc                   	int3
+  633e1c:	cc                   	int3
+  633e1d:	cc                   	int3
+  633e1e:	cc                   	int3
+  633e1f:	cc                   	int3
+  633e20:	32 c0                	xor    al,al
+  633e22:	c3                   	ret
+  633e23:	cc                   	int3
+  633e24:	cc                   	int3
+  633e25:	cc                   	int3
+  633e26:	cc                   	int3
+  633e27:	cc                   	int3
+  633e28:	cc                   	int3
+  633e29:	cc                   	int3
+  633e2a:	cc                   	int3
+  633e2b:	cc                   	int3
+  633e2c:	cc                   	int3
+  633e2d:	cc                   	int3
+  633e2e:	cc                   	int3
+  633e2f:	cc                   	int3
+  633e30:	32 c0                	xor    al,al
+  633e32:	c3                   	ret
+  633e33:	cc                   	int3
+  633e34:	cc                   	int3
+  633e35:	cc                   	int3
+  633e36:	cc                   	int3
+  633e37:	cc                   	int3
+  633e38:	cc                   	int3
+  633e39:	cc                   	int3
+  633e3a:	cc                   	int3
+  633e3b:	cc                   	int3
+  633e3c:	cc                   	int3
+  633e3d:	cc                   	int3
+  633e3e:	cc                   	int3
+  633e3f:	cc                   	int3
+  633e40:	33 c0                	xor    eax,eax
+  633e42:	c3                   	ret
+  633e43:	cc                   	int3
+  633e44:	cc                   	int3
+  633e45:	cc                   	int3
+  633e46:	cc                   	int3
+  633e47:	cc                   	int3
+  633e48:	cc                   	int3
+  633e49:	cc                   	int3
+  633e4a:	cc                   	int3
+  633e4b:	cc                   	int3
+  633e4c:	cc                   	int3
+  633e4d:	cc                   	int3
+  633e4e:	cc                   	int3
+  633e4f:	cc                   	int3
+  633e50:	33 c0                	xor    eax,eax
+  633e52:	c3                   	ret
+  633e53:	cc                   	int3
+  633e54:	cc                   	int3
+  633e55:	cc                   	int3
+  633e56:	cc                   	int3
+  633e57:	cc                   	int3
+  633e58:	cc                   	int3
+  633e59:	cc                   	int3
+  633e5a:	cc                   	int3
+  633e5b:	cc                   	int3
+  633e5c:	cc                   	int3
+  633e5d:	cc                   	int3
+  633e5e:	cc                   	int3
+  633e5f:	cc                   	int3
+  633e60:	c7 01 50 7b 8a 00    	mov    DWORD PTR [ecx],0x8a7b50
+  633e66:	83 c1 04             	add    ecx,0x4
+  633e69:	e9 72 1b fa ff       	jmp    0x5d59e0
+  633e6e:	cc                   	int3
+  633e6f:	cc                   	int3

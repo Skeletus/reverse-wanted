@@ -1,0 +1,18 @@
+{
+  "passed": 13,
+  "checks": [
+    "byte-identical: GLOBAL/gameplay.lzc",
+    "byte-identical: GLOBAL/GlobalB.lzc",
+    "byte-identical: GLOBAL/InGameB.lzc",
+    "reject: empty",
+    "reject: bad magic",
+    "reject: truncated payload",
+    "reject: output cap",
+    "reject: bad backreference",
+    "geometry chunk EOF",
+    "media chunk EOF",
+    "CLI explicit output equals cleartext",
+    "CLI overwrite refused",
+    "chunk out-of-bounds rejected"
+  ]
+}

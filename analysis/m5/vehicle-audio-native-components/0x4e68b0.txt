@@ -1,0 +1,51 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 004e68b0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[004e68b0, 004e68dc]]
+Type provenance: No analyst type refinements
+
+
+void __fastcall M5_0x4e68b0(int param_1)
+
+{
+  int *piVar1;
+  
+  piVar1 = *(int **)(param_1 + 0x28);
+  if (piVar1 != (int *)0x0) {
+    if (*piVar1 != 0) {
+      func_0x00831782();
+    }
+    func_0x00831682(piVar1);
+    *(undefined4 *)(param_1 + 0x28) = 0;
+  }
+  *(undefined1 *)(param_1 + 8) = 0;
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+004e68b0 PUSH ESI
+004e68b1 MOV ESI,ECX
+004e68b3 PUSH EDI
+004e68b4 MOV EDI,dword ptr [ESI + 0x28]
+004e68b7 TEST EDI,EDI
+004e68b9 JZ 0x004e68d6
+  CONDITIONAL_JUMP -> 004e68d6
+004e68bb MOV ECX,dword ptr [EDI]
+004e68bd TEST ECX,ECX
+004e68bf JZ 0x004e68c6
+  CONDITIONAL_JUMP -> 004e68c6
+004e68c1 CALL 0x00831782
+  UNCONDITIONAL_CALL -> 00831782
+004e68c6 PUSH EDI
+004e68c7 CALL 0x00831682
+  UNCONDITIONAL_CALL -> 00831682
+004e68cc ADD ESP,0x4
+004e68cf MOV dword ptr [ESI + 0x28],0x0
+004e68d6 POP EDI
+004e68d7 MOV byte ptr [ESI + 0x8],0x0
+004e68db POP ESI
+004e68dc RET
+
+ENTRY XREFS (bounded to decoded seeds)

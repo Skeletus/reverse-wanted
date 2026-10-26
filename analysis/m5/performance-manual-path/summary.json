@@ -1,0 +1,2242 @@
+{
+  "source_files": [
+    "analysis\\m5\\performance-manual-path\\runtime-8832.csv"
+  ],
+  "sources": [
+    {
+      "path": "analysis\\m5\\performance-manual-path\\runtime-8832.csv",
+      "unix_epoch_us": 1792013065544531,
+      "comments": [
+        "# unix_epoch_us=1792013065544531; wall clock spans; GPU timings require hardware timestamps"
+      ],
+      "invalid_records": 0,
+      "records": 106645,
+      "shutdown_marker_present": true,
+      "dropped_records": 0,
+      "complete": true
+    }
+  ],
+  "complete": true,
+  "measurement": "CPU wall time; acquire/present may wait on GPU or compositor. No GPU hardware timestamps, cache counters, ETW scheduling, or blocked-thread attribution.",
+  "frames": {
+    "count": 600,
+    "p50_ms": 30.8951,
+    "p95_ms": 37.644,
+    "p99_ms": 65.2005,
+    "max_ms": 121.5258
+  },
+  "frame_gaps": {
+    "count": 600,
+    "p50_ms": 31.1544,
+    "p95_ms": 37.9393,
+    "p99_ms": 65.5873,
+    "max_ms": 121.7237
+  },
+  "phases": {
+    "assets.disk_read": {
+      "count": 43571,
+      "p50_ms": 0.01,
+      "p95_ms": 0.142,
+      "p99_ms": 2.338,
+      "max_ms": 74.934
+    },
+    "assets.mesh_decode": {
+      "count": 699,
+      "p50_ms": 0.014,
+      "p95_ms": 0.086,
+      "p99_ms": 0.164,
+      "max_ms": 0.661
+    },
+    "assets.scenery_parse": {
+      "count": 18,
+      "p50_ms": 0.052,
+      "p95_ms": 0.51,
+      "p99_ms": 0.51,
+      "max_ms": 0.51
+    },
+    "assets.sector_load": {
+      "count": 18,
+      "p50_ms": 33.553,
+      "p95_ms": 3349.007,
+      "p99_ms": 3349.007,
+      "max_ms": 3349.007
+    },
+    "assets.texture_decompress_decode": {
+      "count": 350,
+      "p50_ms": 0.143,
+      "p95_ms": 4.17,
+      "p99_ms": 6.133,
+      "max_ms": 8.082
+    },
+    "drive.camera": {
+      "count": 2268,
+      "p50_ms": 0.031,
+      "p95_ms": 0.071,
+      "p99_ms": 0.103,
+      "max_ms": 0.639
+    },
+    "drive.collision_rebuild": {
+      "count": 17,
+      "p50_ms": 0.004,
+      "p95_ms": 0.012,
+      "p99_ms": 0.012,
+      "max_ms": 0.012
+    },
+    "drive.step": {
+      "count": 2267,
+      "p50_ms": 0.2,
+      "p95_ms": 0.5,
+      "p99_ms": 0.955,
+      "max_ms": 3.199
+    },
+    "drive.stream_tick": {
+      "count": 601,
+      "p50_ms": 0.057,
+      "p95_ms": 0.166,
+      "p99_ms": 9.018,
+      "max_ms": 14.796
+    },
+    "drive.vehicle_step": {
+      "count": 2267,
+      "p50_ms": 0.156,
+      "p95_ms": 0.422,
+      "p99_ms": 0.844,
+      "max_ms": 3.114
+    },
+    "frame.driver_frame": {
+      "count": 600,
+      "p50_ms": 0.009,
+      "p95_ms": 0.019,
+      "p99_ms": 0.053,
+      "max_ms": 0.192
+    },
+    "frame.driving_upload": {
+      "count": 600,
+      "p50_ms": 2.236,
+      "p95_ms": 4.304,
+      "p99_ms": 6.742,
+      "max_ms": 10.367
+    },
+    "frame.physics": {
+      "count": 599,
+      "p50_ms": 2.963,
+      "p95_ms": 5.67,
+      "p99_ms": 8.079,
+      "max_ms": 16.699
+    },
+    "frame.scene_updates": {
+      "count": 600,
+      "p50_ms": 0.085,
+      "p95_ms": 0.27,
+      "p99_ms": 40.556,
+      "max_ms": 77.244
+    },
+    "render.batch_stream_scene": {
+      "count": 18,
+      "p50_ms": 17.177,
+      "p95_ms": 30.35,
+      "p99_ms": 30.35,
+      "max_ms": 30.35
+    },
+    "render.draw_encode": {
+      "count": 600,
+      "p50_ms": 8.732,
+      "p95_ms": 12.899,
+      "p99_ms": 14.311,
+      "max_ms": 19.504
+    },
+    "render.present": {
+      "count": 600,
+      "p50_ms": 0.266,
+      "p95_ms": 0.521,
+      "p99_ms": 2.067,
+      "max_ms": 7.479
+    },
+    "render.scene_payload_bytes": {
+      "count": 18,
+      "p50_ms": 7.481,
+      "p95_ms": 32.638,
+      "p99_ms": 32.638,
+      "max_ms": 32.638
+    },
+    "render.sector_insert": {
+      "count": 15,
+      "p50_ms": 0.001,
+      "p95_ms": 0.016,
+      "p99_ms": 0.016,
+      "max_ms": 0.016
+    },
+    "render.submit": {
+      "count": 600,
+      "p50_ms": 3.263,
+      "p95_ms": 5.643,
+      "p99_ms": 8.438,
+      "max_ms": 17.778
+    },
+    "render.surface_acquire": {
+      "count": 600,
+      "p50_ms": 9.57,
+      "p95_ms": 17.322,
+      "p99_ms": 19.646,
+      "max_ms": 22.709
+    },
+    "render.upload_chunk": {
+      "count": 592,
+      "p50_ms": 2.433,
+      "p95_ms": 4.65,
+      "p99_ms": 6.355,
+      "max_ms": 13.637
+    },
+    "render.upload_scene": {
+      "count": 1,
+      "p50_ms": 68.347,
+      "p95_ms": 68.347,
+      "p99_ms": 68.347,
+      "max_ms": 68.347
+    },
+    "render.validate_stream_scene": {
+      "count": 18,
+      "p50_ms": 1.195,
+      "p95_ms": 2.752,
+      "p99_ms": 2.752,
+      "max_ms": 2.752
+    },
+    "startup.drain_stream_uploads": {
+      "count": 1,
+      "p50_ms": 111.795,
+      "p95_ms": 111.795,
+      "p99_ms": 111.795,
+      "max_ms": 111.795
+    },
+    "stream.prepare_collision": {
+      "count": 18,
+      "p50_ms": 5.058,
+      "p95_ms": 12.336,
+      "p99_ms": 12.336,
+      "max_ms": 12.336
+    },
+    "stream.surfaces": {
+      "count": 18,
+      "p50_ms": 0.954,
+      "p95_ms": 2.292,
+      "p99_ms": 2.292,
+      "max_ms": 2.292
+    },
+    "stream.tick": {
+      "count": 601,
+      "p50_ms": 0.052,
+      "p95_ms": 0.151,
+      "p99_ms": 9.013,
+      "max_ms": 14.787
+    },
+    "stream.worker.load": {
+      "count": 17,
+      "p50_ms": 40.324,
+      "p95_ms": 923.829,
+      "p99_ms": 923.829,
+      "max_ms": 923.829
+    },
+    "stream.worker.send_wait": {
+      "count": 17,
+      "p50_ms": 0.001,
+      "p95_ms": 0.017,
+      "p99_ms": 0.017,
+      "max_ms": 0.017
+    },
+    "telemetry.write": {
+      "count": 2267,
+      "p50_ms": 0.532,
+      "p95_ms": 1.134,
+      "p99_ms": 1.834,
+      "max_ms": 11.97
+    }
+  },
+  "dropped_fixed_time_ms": 29.197533,
+  "stalls": [
+    {
+      "source": "analysis\\m5\\performance-manual-path\\runtime-8832.csv",
+      "timestamp_us": 7949101,
+      "cpu_ms": 60.0894,
+      "gap_ms": 31.332,
+      "steps": 4.0,
+      "cpu_frame_interval_us": [
+        7889009.6,
+        7949099
+      ],
+      "classification": "long_cpu_frame",
+      "attribution": "Overlapping wall spans identify where time was spent; nested spans are not additive.",
+      "nearest_drive_context": {
+        "timestamp_us": 7953210,
+        "offset_from_frame_end_ms": 4.111,
+        "detail": "position=Vec3(372.19543, 165.79707, -2469.3667),speed=5.622671,stream_resident_pending_active_bounds=Some(([141, 164], None, [141]))"
+      },
+      "stream_event_window_us": [
+        7639009.6,
+        8199099
+      ],
+      "nearby_stream_events": [
+        {
+          "timestamp_us": 7876448,
+          "thread": "rosewood-assets",
+          "name": "stream.load.end",
+          "duration_us": 0,
+          "detail": "sector=164,ok=true"
+        },
+        {
+          "timestamp_us": 7893283,
+          "thread": "main",
+          "name": "stream.receive",
+          "duration_us": 0,
+          "detail": "sector=164,position=Vec3(372.35745, 165.78465, -2469.0974),resident=1"
+        },
+        {
+          "timestamp_us": 7902244,
+          "thread": "main",
+          "name": "stream.admit",
+          "duration_us": 0,
+          "detail": "sector=164,bytes=16977360,resident=2"
+        },
+        {
+          "timestamp_us": 7902335,
+          "thread": "main",
+          "name": "render.sector_load_begin",
+          "duration_us": 0,
+          "detail": "id=164;draws=252"
+        },
+        {
+          "timestamp_us": 7932287,
+          "thread": "main",
+          "name": "render.sector_queued",
+          "duration_us": 0,
+          "detail": "id=164;reserved_bytes=32745312"
+        }
+      ],
+      "overlapping_spans": [
+        {
+          "name": "frame.scene_updates",
+          "thread": "main",
+          "timestamp_us": 7893276,
+          "duration_ms": 39.016,
+          "overlap_ms": 39.016,
+          "offset_from_interval_start_ms": 4.266400000000372
+        },
+        {
+          "name": "render.batch_stream_scene",
+          "thread": "main",
+          "timestamp_us": 7903359,
+          "duration_ms": 17.177,
+          "overlap_ms": 17.177,
+          "offset_from_interval_start_ms": 14.349400000000372
+        },
+        {
+          "name": "render.scene_payload_bytes",
+          "thread": "main",
+          "timestamp_us": 7920546,
+          "duration_ms": 11.701,
+          "overlap_ms": 11.701,
+          "offset_from_interval_start_ms": 31.536400000000373
+        },
+        {
+          "name": "drive.stream_tick",
+          "thread": "main",
+          "timestamp_us": 7893276,
+          "duration_ms": 9.018,
+          "overlap_ms": 9.018,
+          "offset_from_interval_start_ms": 4.266400000000372
+        },
+        {
+          "name": "stream.tick",
+          "thread": "main",
+          "timestamp_us": 7893276,
+          "duration_ms": 9.013,
+          "overlap_ms": 9.013,
+          "offset_from_interval_start_ms": 4.266400000000372
+        },
+        {
+          "name": "render.draw_encode",
+          "thread": "main",
+          "timestamp_us": 7937438,
+          "duration_ms": 8.676,
+          "overlap_ms": 8.676,
+          "offset_from_interval_start_ms": 48.42840000000037
+        },
+        {
+          "name": "frame.physics",
+          "thread": "main",
+          "timestamp_us": 7889003,
+          "duration_ms": 4.271,
+          "overlap_ms": 4.264400000000372,
+          "offset_from_interval_start_ms": -0.006599999999627471
+        },
+        {
+          "name": "render.submit",
+          "thread": "main",
+          "timestamp_us": 7946133,
+          "duration_ms": 2.651,
+          "overlap_ms": 2.651,
+          "offset_from_interval_start_ms": 57.12340000000037
+        },
+        {
+          "name": "frame.driving_upload",
+          "thread": "main",
+          "timestamp_us": 7934647,
+          "duration_ms": 2.391,
+          "overlap_ms": 2.391,
+          "offset_from_interval_start_ms": 45.63740000000037
+        },
+        {
+          "name": "render.upload_chunk",
+          "thread": "main",
+          "timestamp_us": 7932292,
+          "duration_ms": 2.322,
+          "overlap_ms": 2.322,
+          "offset_from_interval_start_ms": 43.28240000000037
+        },
+        {
+          "name": "telemetry.write",
+          "thread": "main",
+          "timestamp_us": 7890386,
+          "duration_ms": 1.092,
+          "overlap_ms": 1.092,
+          "offset_from_interval_start_ms": 1.3764000000003724
+        },
+        {
+          "name": "render.validate_stream_scene",
+          "thread": "main",
+          "timestamp_us": 7902336,
+          "duration_ms": 0.965,
+          "overlap_ms": 0.965,
+          "offset_from_interval_start_ms": 13.326400000000373
+        }
+      ]
+    },
+    {
+      "source": "analysis\\m5\\performance-manual-path\\runtime-8832.csv",
+      "timestamp_us": 9470981,
+      "cpu_ms": 71.6494,
+      "gap_ms": 29.9936,
+      "steps": 3.0,
+      "cpu_frame_interval_us": [
+        9399328.6,
+        9470978
+      ],
+      "classification": "long_cpu_frame",
+      "attribution": "Overlapping wall spans identify where time was spent; nested spans are not additive.",
+      "nearest_drive_context": {
+        "timestamp_us": 9479298,
+        "offset_from_frame_end_ms": 8.32,
+        "detail": "position=Vec3(360.98083, 165.93123, -2487.7375),speed=23.325836,stream_resident_pending_active_bounds=Some(([141, 164, 169], None, [141]))"
+      },
+      "stream_event_window_us": [
+        9149328.6,
+        9720978
+      ],
+      "nearby_stream_events": [
+        {
+          "timestamp_us": 9247537,
+          "thread": "main",
+          "name": "render.sector_ready",
+          "duration_us": 0,
+          "detail": "id=164;bytes=16372656;draws=101"
+        },
+        {
+          "timestamp_us": 9280387,
+          "thread": "rosewood-assets",
+          "name": "stream.load.begin",
+          "duration_us": 0,
+          "detail": "sector=169"
+        },
+        {
+          "timestamp_us": 9384947,
+          "thread": "rosewood-assets",
+          "name": "stream.load.end",
+          "duration_us": 0,
+          "detail": "sector=169,ok=true"
+        },
+        {
+          "timestamp_us": 9402183,
+          "thread": "main",
+          "name": "stream.receive",
+          "duration_us": 0,
+          "detail": "sector=169,position=Vec3(361.884, 165.91641, -2486.2668),resident=2"
+        },
+        {
+          "timestamp_us": 9416921,
+          "thread": "main",
+          "name": "stream.admit",
+          "duration_us": 0,
+          "detail": "sector=169,bytes=28546992,resident=3"
+        },
+        {
+          "timestamp_us": 9416993,
+          "thread": "main",
+          "name": "render.sector_load_begin",
+          "duration_us": 0,
+          "detail": "id=169;draws=327"
+        },
+        {
+          "timestamp_us": 9457093,
+          "thread": "main",
+          "name": "render.sector_queued",
+          "duration_us": 0,
+          "detail": "id=169;reserved_bytes=53897280"
+        }
+      ],
+      "overlapping_spans": [
+        {
+          "name": "frame.scene_updates",
+          "thread": "main",
+          "timestamp_us": 9402172,
+          "duration_ms": 54.924,
+          "overlap_ms": 54.924,
+          "offset_from_interval_start_ms": 2.8434000000003725
+        },
+        {
+          "name": "render.batch_stream_scene",
+          "thread": "main",
+          "timestamp_us": 9419125,
+          "duration_ms": 25.836,
+          "overlap_ms": 25.836,
+          "offset_from_interval_start_ms": 19.79640000000037
+        },
+        {
+          "name": "drive.stream_tick",
+          "thread": "main",
+          "timestamp_us": 9402172,
+          "duration_ms": 14.796,
+          "overlap_ms": 14.796,
+          "offset_from_interval_start_ms": 2.8434000000003725
+        },
+        {
+          "name": "stream.tick",
+          "thread": "main",
+          "timestamp_us": 9402174,
+          "duration_ms": 14.787,
+          "overlap_ms": 14.787,
+          "offset_from_interval_start_ms": 2.8454000000003727
+        },
+        {
+          "name": "render.scene_payload_bytes",
+          "thread": "main",
+          "timestamp_us": 9444976,
+          "duration_ms": 12.027,
+          "overlap_ms": 12.027,
+          "offset_from_interval_start_ms": 45.647400000000374
+        },
+        {
+          "name": "render.draw_encode",
+          "thread": "main",
+          "timestamp_us": 9463164,
+          "duration_ms": 5.287,
+          "overlap_ms": 5.287,
+          "offset_from_interval_start_ms": 63.83540000000037
+        },
+        {
+          "name": "render.upload_chunk",
+          "thread": "main",
+          "timestamp_us": 9457097,
+          "duration_ms": 3.509,
+          "overlap_ms": 3.509,
+          "offset_from_interval_start_ms": 57.76840000000037
+        },
+        {
+          "name": "frame.physics",
+          "thread": "main",
+          "timestamp_us": 9399321,
+          "duration_ms": 2.85,
+          "overlap_ms": 2.8424000000003726,
+          "offset_from_interval_start_ms": -0.007599999999627471
+        },
+        {
+          "name": "render.submit",
+          "thread": "main",
+          "timestamp_us": 9468473,
+          "duration_ms": 2.24,
+          "overlap_ms": 2.24,
+          "offset_from_interval_start_ms": 69.14440000000037
+        },
+        {
+          "name": "frame.driving_upload",
+          "thread": "main",
+          "timestamp_us": 9460618,
+          "duration_ms": 2.126,
+          "overlap_ms": 2.126,
+          "offset_from_interval_start_ms": 61.28940000000037
+        },
+        {
+          "name": "render.validate_stream_scene",
+          "thread": "main",
+          "timestamp_us": 9416994,
+          "duration_ms": 2.055,
+          "overlap_ms": 2.055,
+          "offset_from_interval_start_ms": 17.66540000000037
+        },
+        {
+          "name": "telemetry.write",
+          "thread": "main",
+          "timestamp_us": 9399526,
+          "duration_ms": 0.967,
+          "overlap_ms": 0.967,
+          "offset_from_interval_start_ms": 0.19740000000037253
+        }
+      ]
+    },
+    {
+      "source": "analysis\\m5\\performance-manual-path\\runtime-8832.csv",
+      "timestamp_us": 11325587,
+      "cpu_ms": 71.4249,
+      "gap_ms": 28.19,
+      "steps": 3.0,
+      "cpu_frame_interval_us": [
+        11254160.1,
+        11325585
+      ],
+      "classification": "long_cpu_frame",
+      "attribution": "Overlapping wall spans identify where time was spent; nested spans are not additive.",
+      "nearest_drive_context": {
+        "timestamp_us": 11332218,
+        "offset_from_frame_end_ms": 6.633,
+        "detail": "position=Vec3(338.50208, 166.72823, -2524.0989),speed=6.7139845,stream_resident_pending_active_bounds=Some(([141, 142, 164, 169], None, [141, 142, 169]))"
+      },
+      "stream_event_window_us": [
+        11004160.1,
+        11575585
+      ],
+      "nearby_stream_events": [
+        {
+          "timestamp_us": 11159140,
+          "thread": "main",
+          "name": "render.sector_ready",
+          "duration_us": 0,
+          "detail": "id=169;bytes=26948640;draws=140"
+        },
+        {
+          "timestamp_us": 11200928,
+          "thread": "rosewood-assets",
+          "name": "stream.load.begin",
+          "duration_us": 0,
+          "detail": "sector=142"
+        },
+        {
+          "timestamp_us": 11241365,
+          "thread": "rosewood-assets",
+          "name": "stream.load.end",
+          "duration_us": 0,
+          "detail": "sector=142,ok=true"
+        },
+        {
+          "timestamp_us": 11256330,
+          "thread": "main",
+          "name": "stream.receive",
+          "duration_us": 0,
+          "detail": "sector=142,position=Vec3(338.81332, 166.69841, -2523.6306),resident=3"
+        },
+        {
+          "timestamp_us": 11269653,
+          "thread": "main",
+          "name": "stream.admit",
+          "duration_us": 0,
+          "detail": "sector=142,bytes=25612476,resident=4"
+        },
+        {
+          "timestamp_us": 11269729,
+          "thread": "main",
+          "name": "render.sector_load_begin",
+          "duration_us": 0,
+          "detail": "id=142;draws=290"
+        },
+        {
+          "timestamp_us": 11304158,
+          "thread": "main",
+          "name": "render.sector_queued",
+          "duration_us": 0,
+          "detail": "id=142;reserved_bytes=47290968"
+        }
+      ],
+      "overlapping_spans": [
+        {
+          "name": "frame.scene_updates",
+          "thread": "main",
+          "timestamp_us": 11256325,
+          "duration_ms": 47.835,
+          "overlap_ms": 47.835,
+          "offset_from_interval_start_ms": 2.1649000000003724
+        },
+        {
+          "name": "render.batch_stream_scene",
+          "thread": "main",
+          "timestamp_us": 11271660,
+          "duration_ms": 18.349,
+          "overlap_ms": 18.349,
+          "offset_from_interval_start_ms": 17.499900000000373
+        },
+        {
+          "name": "render.scene_payload_bytes",
+          "thread": "main",
+          "timestamp_us": 11290024,
+          "duration_ms": 14.11,
+          "overlap_ms": 14.11,
+          "offset_from_interval_start_ms": 35.86390000000037
+        },
+        {
+          "name": "drive.stream_tick",
+          "thread": "main",
+          "timestamp_us": 11256325,
+          "duration_ms": 13.377,
+          "overlap_ms": 13.377,
+          "offset_from_interval_start_ms": 2.1649000000003724
+        },
+        {
+          "name": "stream.tick",
+          "thread": "main",
+          "timestamp_us": 11256326,
+          "duration_ms": 13.371,
+          "overlap_ms": 13.371,
+          "offset_from_interval_start_ms": 2.1659000000003727
+        },
+        {
+          "name": "render.draw_encode",
+          "thread": "main",
+          "timestamp_us": 11312520,
+          "duration_ms": 8.819,
+          "overlap_ms": 8.819,
+          "offset_from_interval_start_ms": 58.35990000000037
+        },
+        {
+          "name": "frame.driving_upload",
+          "thread": "main",
+          "timestamp_us": 11306918,
+          "duration_ms": 5.267,
+          "overlap_ms": 5.267,
+          "offset_from_interval_start_ms": 52.757900000000376
+        },
+        {
+          "name": "render.submit",
+          "thread": "main",
+          "timestamp_us": 11321355,
+          "duration_ms": 3.371,
+          "overlap_ms": 3.371,
+          "offset_from_interval_start_ms": 67.19490000000037
+        },
+        {
+          "name": "render.upload_chunk",
+          "thread": "main",
+          "timestamp_us": 11304161,
+          "duration_ms": 2.748,
+          "overlap_ms": 2.748,
+          "offset_from_interval_start_ms": 50.00090000000037
+        },
+        {
+          "name": "frame.physics",
+          "thread": "main",
+          "timestamp_us": 11254153,
+          "duration_ms": 2.171,
+          "overlap_ms": 2.1639000000003725,
+          "offset_from_interval_start_ms": -0.007099999999627471
+        },
+        {
+          "name": "render.validate_stream_scene",
+          "thread": "main",
+          "timestamp_us": 11269729,
+          "duration_ms": 1.888,
+          "overlap_ms": 1.888,
+          "offset_from_interval_start_ms": 15.568900000000372
+        },
+        {
+          "name": "telemetry.write",
+          "thread": "main",
+          "timestamp_us": 11254387,
+          "duration_ms": 0.822,
+          "overlap_ms": 0.822,
+          "offset_from_interval_start_ms": 0.22690000000037253
+        }
+      ]
+    },
+    {
+      "source": "analysis\\m5\\performance-manual-path\\runtime-8832.csv",
+      "timestamp_us": 15094215,
+      "cpu_ms": 65.2005,
+      "gap_ms": 28.1067,
+      "steps": 3.0,
+      "cpu_frame_interval_us": [
+        15029009.5,
+        15094210
+      ],
+      "classification": "long_cpu_frame",
+      "attribution": "Overlapping wall spans identify where time was spent; nested spans are not additive.",
+      "nearest_drive_context": {
+        "timestamp_us": 15101461,
+        "offset_from_frame_end_ms": 7.251,
+        "detail": "position=Vec3(322.07092, 167.09222, -2522.8022),speed=0.17485139,stream_resident_pending_active_bounds=Some(([141, 142, 143, 158, 164, 169, 170, 1052], None, [141, 169]))"
+      },
+      "stream_event_window_us": [
+        14779009.5,
+        15344210
+      ],
+      "nearby_stream_events": [
+        {
+          "timestamp_us": 14938959,
+          "thread": "main",
+          "name": "render.sector_ready",
+          "duration_us": 0,
+          "detail": "id=158;bytes=10477944;draws=61"
+        },
+        {
+          "timestamp_us": 14969197,
+          "thread": "rosewood-assets",
+          "name": "stream.load.begin",
+          "duration_us": 0,
+          "detail": "sector=1052"
+        },
+        {
+          "timestamp_us": 15011852,
+          "thread": "rosewood-assets",
+          "name": "stream.load.end",
+          "duration_us": 0,
+          "detail": "sector=1052,ok=true"
+        },
+        {
+          "timestamp_us": 15031162,
+          "thread": "main",
+          "name": "stream.receive",
+          "duration_us": 0,
+          "detail": "sector=1052,position=Vec3(322.0892, 167.08968, -2522.8276),resident=7"
+        },
+        {
+          "timestamp_us": 15038070,
+          "thread": "main",
+          "name": "stream.admit",
+          "duration_us": 0,
+          "detail": "sector=1052,bytes=19803156,resident=8"
+        },
+        {
+          "timestamp_us": 15038152,
+          "thread": "main",
+          "name": "render.sector_load_begin",
+          "duration_us": 0,
+          "detail": "id=1052;draws=443"
+        },
+        {
+          "timestamp_us": 15081823,
+          "thread": "main",
+          "name": "render.sector_queued",
+          "duration_us": 0,
+          "detail": "id=1052;reserved_bytes=37219368"
+        }
+      ],
+      "overlapping_spans": [
+        {
+          "name": "frame.scene_updates",
+          "thread": "main",
+          "timestamp_us": 15031158,
+          "duration_ms": 50.668,
+          "overlap_ms": 50.668,
+          "offset_from_interval_start_ms": 2.1485
+        },
+        {
+          "name": "render.batch_stream_scene",
+          "thread": "main",
+          "timestamp_us": 15040142,
+          "duration_ms": 30.35,
+          "overlap_ms": 30.35,
+          "offset_from_interval_start_ms": 11.1325
+        },
+        {
+          "name": "render.scene_payload_bytes",
+          "thread": "main",
+          "timestamp_us": 15070501,
+          "duration_ms": 11.29,
+          "overlap_ms": 11.29,
+          "offset_from_interval_start_ms": 41.4915
+        },
+        {
+          "name": "drive.stream_tick",
+          "thread": "main",
+          "timestamp_us": 15031158,
+          "duration_ms": 6.967,
+          "overlap_ms": 6.967,
+          "offset_from_interval_start_ms": 2.1485
+        },
+        {
+          "name": "stream.tick",
+          "thread": "main",
+          "timestamp_us": 15031158,
+          "duration_ms": 6.959,
+          "overlap_ms": 6.959,
+          "offset_from_interval_start_ms": 2.1485
+        },
+        {
+          "name": "render.draw_encode",
+          "thread": "main",
+          "timestamp_us": 15086747,
+          "duration_ms": 3.773,
+          "overlap_ms": 3.773,
+          "offset_from_interval_start_ms": 57.7375
+        },
+        {
+          "name": "render.submit",
+          "thread": "main",
+          "timestamp_us": 15090534,
+          "duration_ms": 3.105,
+          "overlap_ms": 3.105,
+          "offset_from_interval_start_ms": 61.5245
+        },
+        {
+          "name": "frame.driving_upload",
+          "thread": "main",
+          "timestamp_us": 15083949,
+          "duration_ms": 2.473,
+          "overlap_ms": 2.473,
+          "offset_from_interval_start_ms": 54.9395
+        },
+        {
+          "name": "frame.physics",
+          "thread": "main",
+          "timestamp_us": 15029003,
+          "duration_ms": 2.154,
+          "overlap_ms": 2.1475,
+          "offset_from_interval_start_ms": -0.0065
+        },
+        {
+          "name": "render.upload_chunk",
+          "thread": "main",
+          "timestamp_us": 15081826,
+          "duration_ms": 2.113,
+          "overlap_ms": 2.113,
+          "offset_from_interval_start_ms": 52.8165
+        },
+        {
+          "name": "render.validate_stream_scene",
+          "thread": "main",
+          "timestamp_us": 15038153,
+          "duration_ms": 1.922,
+          "overlap_ms": 1.922,
+          "offset_from_interval_start_ms": 9.1435
+        },
+        {
+          "name": "render.present",
+          "thread": "main",
+          "timestamp_us": 15093653,
+          "duration_ms": 0.533,
+          "overlap_ms": 0.533,
+          "offset_from_interval_start_ms": 64.6435
+        }
+      ]
+    },
+    {
+      "source": "analysis\\m5\\performance-manual-path\\runtime-8832.csv",
+      "timestamp_us": 16513083,
+      "cpu_ms": 121.5258,
+      "gap_ms": 25.806,
+      "steps": 3.0,
+      "cpu_frame_interval_us": [
+        16391528.2,
+        16513054
+      ],
+      "classification": "long_cpu_frame",
+      "attribution": "Overlapping wall spans identify where time was spent; nested spans are not additive.",
+      "nearest_drive_context": {
+        "timestamp_us": 16525283,
+        "offset_from_frame_end_ms": 12.229,
+        "detail": "position=Vec3(322.06866, 167.09357, -2522.7998),speed=0,stream_resident_pending_active_bounds=Some(([141, 142, 143, 158, 160, 164, 169, 170, 1052], None, [141, 169]))"
+      },
+      "stream_event_window_us": [
+        16141528.2,
+        16763054
+      ],
+      "nearby_stream_events": [
+        {
+          "timestamp_us": 16303138,
+          "thread": "main",
+          "name": "render.sector_ready",
+          "duration_us": 0,
+          "detail": "id=1052;bytes=18609684;draws=118"
+        },
+        {
+          "timestamp_us": 16334221,
+          "thread": "rosewood-assets",
+          "name": "stream.load.begin",
+          "duration_us": 0,
+          "detail": "sector=160"
+        },
+        {
+          "timestamp_us": 16395230,
+          "thread": "rosewood-assets",
+          "name": "stream.load.end",
+          "duration_us": 0,
+          "detail": "sector=160,ok=true"
+        },
+        {
+          "timestamp_us": 16396952,
+          "thread": "main",
+          "name": "stream.receive",
+          "duration_us": 0,
+          "detail": "sector=160,position=Vec3(322.06866, 167.09357, -2522.7998),resident=8"
+        },
+        {
+          "timestamp_us": 16410307,
+          "thread": "main",
+          "name": "stream.admit",
+          "duration_us": 0,
+          "detail": "sector=160,bytes=23420956,resident=9"
+        },
+        {
+          "timestamp_us": 16410474,
+          "thread": "main",
+          "name": "render.sector_load_begin",
+          "duration_us": 0,
+          "detail": "id=160;draws=352"
+        },
+        {
+          "timestamp_us": 16474187,
+          "thread": "main",
+          "name": "render.sector_queued",
+          "duration_us": 0,
+          "detail": "id=160;reserved_bytes=45318872"
+        }
+      ],
+      "overlapping_spans": [
+        {
+          "name": "frame.scene_updates",
+          "thread": "main",
+          "timestamp_us": 16396945,
+          "duration_ms": 77.244,
+          "overlap_ms": 77.244,
+          "offset_from_interval_start_ms": 5.4168000000007455
+        },
+        {
+          "name": "render.scene_payload_bytes",
+          "thread": "main",
+          "timestamp_us": 16441519,
+          "duration_ms": 32.638,
+          "overlap_ms": 32.638,
+          "offset_from_interval_start_ms": 49.990800000000746
+        },
+        {
+          "name": "render.batch_stream_scene",
+          "thread": "main",
+          "timestamp_us": 16412348,
+          "duration_ms": 29.156,
+          "overlap_ms": 29.156,
+          "offset_from_interval_start_ms": 20.819800000000747
+        },
+        {
+          "name": "render.draw_encode",
+          "thread": "main",
+          "timestamp_us": 16490579,
+          "duration_ms": 14.583,
+          "overlap_ms": 14.583,
+          "offset_from_interval_start_ms": 99.05080000000075
+        },
+        {
+          "name": "drive.stream_tick",
+          "thread": "main",
+          "timestamp_us": 16396945,
+          "duration_ms": 13.479,
+          "overlap_ms": 13.479,
+          "offset_from_interval_start_ms": 5.4168000000007455
+        },
+        {
+          "name": "stream.tick",
+          "thread": "main",
+          "timestamp_us": 16396946,
+          "duration_ms": 13.459,
+          "overlap_ms": 13.459,
+          "offset_from_interval_start_ms": 5.417800000000745
+        },
+        {
+          "name": "frame.driving_upload",
+          "thread": "main",
+          "timestamp_us": 16481517,
+          "duration_ms": 8.642,
+          "overlap_ms": 8.642,
+          "offset_from_interval_start_ms": 89.98880000000075
+        },
+        {
+          "name": "render.submit",
+          "thread": "main",
+          "timestamp_us": 16505176,
+          "duration_ms": 7.453,
+          "overlap_ms": 7.453,
+          "offset_from_interval_start_ms": 113.64780000000074
+        },
+        {
+          "name": "render.upload_chunk",
+          "thread": "main",
+          "timestamp_us": 16474190,
+          "duration_ms": 7.315,
+          "overlap_ms": 7.315,
+          "offset_from_interval_start_ms": 82.66180000000074
+        },
+        {
+          "name": "frame.physics",
+          "thread": "main",
+          "timestamp_us": 16391516,
+          "duration_ms": 5.428,
+          "overlap_ms": 5.415800000000745,
+          "offset_from_interval_start_ms": -0.012199999999254942
+        },
+        {
+          "name": "stream.worker.load",
+          "thread": "rosewood-assets",
+          "timestamp_us": 16334223,
+          "duration_ms": 61.005,
+          "overlap_ms": 3.699800000000745,
+          "offset_from_interval_start_ms": -57.30519999999925
+        },
+        {
+          "name": "stream.prepare_collision",
+          "thread": "rosewood-assets",
+          "timestamp_us": 16388475,
+          "duration_ms": 6.752,
+          "overlap_ms": 3.698800000000745,
+          "offset_from_interval_start_ms": -3.0531999999992547
+        }
+      ]
+    },
+    {
+      "source": "analysis\\m5\\performance-manual-path\\runtime-8832.csv",
+      "timestamp_us": 16555885,
+      "cpu_ms": 42.6376,
+      "gap_ms": 121.7237,
+      "steps": 12.0,
+      "cpu_frame_interval_us": [
+        16513244.4,
+        16555882
+      ],
+      "classification": "preceding_gap_only",
+      "attribution": "The current CPU frame is short. Its spans do not explain the preceding frame gap.",
+      "nearest_drive_context": {
+        "timestamp_us": 16562481,
+        "offset_from_frame_end_ms": 6.599,
+        "detail": "position=Vec3(322.06866, 167.09357, -2522.7998),speed=0,stream_resident_pending_active_bounds=Some(([141, 142, 143, 158, 160, 164, 169, 170, 1052], None, [141, 169]))"
+      },
+      "stream_event_window_us": [
+        16263244.4,
+        16805882
+      ],
+      "nearby_stream_events": [
+        {
+          "timestamp_us": 16303138,
+          "thread": "main",
+          "name": "render.sector_ready",
+          "duration_us": 0,
+          "detail": "id=1052;bytes=18609684;draws=118"
+        },
+        {
+          "timestamp_us": 16334221,
+          "thread": "rosewood-assets",
+          "name": "stream.load.begin",
+          "duration_us": 0,
+          "detail": "sector=160"
+        },
+        {
+          "timestamp_us": 16395230,
+          "thread": "rosewood-assets",
+          "name": "stream.load.end",
+          "duration_us": 0,
+          "detail": "sector=160,ok=true"
+        },
+        {
+          "timestamp_us": 16396952,
+          "thread": "main",
+          "name": "stream.receive",
+          "duration_us": 0,
+          "detail": "sector=160,position=Vec3(322.06866, 167.09357, -2522.7998),resident=8"
+        },
+        {
+          "timestamp_us": 16410307,
+          "thread": "main",
+          "name": "stream.admit",
+          "duration_us": 0,
+          "detail": "sector=160,bytes=23420956,resident=9"
+        },
+        {
+          "timestamp_us": 16410474,
+          "thread": "main",
+          "name": "render.sector_load_begin",
+          "duration_us": 0,
+          "detail": "id=160;draws=352"
+        },
+        {
+          "timestamp_us": 16474187,
+          "thread": "main",
+          "name": "render.sector_queued",
+          "duration_us": 0,
+          "detail": "id=160;reserved_bytes=45318872"
+        }
+      ],
+      "overlapping_spans": [],
+      "preceding_gap_interval_us": [
+        16391520.700000001,
+        16513244.4
+      ],
+      "preceding_gap_spans": [
+        {
+          "name": "frame.scene_updates",
+          "thread": "main",
+          "timestamp_us": 16396945,
+          "duration_ms": 77.244,
+          "overlap_ms": 77.244,
+          "offset_from_interval_start_ms": 5.424299999998882
+        },
+        {
+          "name": "render.scene_payload_bytes",
+          "thread": "main",
+          "timestamp_us": 16441519,
+          "duration_ms": 32.638,
+          "overlap_ms": 32.638,
+          "offset_from_interval_start_ms": 49.998299999998885
+        },
+        {
+          "name": "render.batch_stream_scene",
+          "thread": "main",
+          "timestamp_us": 16412348,
+          "duration_ms": 29.156,
+          "overlap_ms": 29.156,
+          "offset_from_interval_start_ms": 20.827299999998882
+        },
+        {
+          "name": "render.draw_encode",
+          "thread": "main",
+          "timestamp_us": 16490579,
+          "duration_ms": 14.583,
+          "overlap_ms": 14.583,
+          "offset_from_interval_start_ms": 99.05829999999888
+        },
+        {
+          "name": "drive.stream_tick",
+          "thread": "main",
+          "timestamp_us": 16396945,
+          "duration_ms": 13.479,
+          "overlap_ms": 13.479,
+          "offset_from_interval_start_ms": 5.424299999998882
+        },
+        {
+          "name": "stream.tick",
+          "thread": "main",
+          "timestamp_us": 16396946,
+          "duration_ms": 13.459,
+          "overlap_ms": 13.459,
+          "offset_from_interval_start_ms": 5.425299999998883
+        },
+        {
+          "name": "frame.driving_upload",
+          "thread": "main",
+          "timestamp_us": 16481517,
+          "duration_ms": 8.642,
+          "overlap_ms": 8.642,
+          "offset_from_interval_start_ms": 89.99629999999888
+        },
+        {
+          "name": "render.submit",
+          "thread": "main",
+          "timestamp_us": 16505176,
+          "duration_ms": 7.453,
+          "overlap_ms": 7.453,
+          "offset_from_interval_start_ms": 113.65529999999889
+        },
+        {
+          "name": "render.upload_chunk",
+          "thread": "main",
+          "timestamp_us": 16474190,
+          "duration_ms": 7.315,
+          "overlap_ms": 7.315,
+          "offset_from_interval_start_ms": 82.66929999999888
+        },
+        {
+          "name": "frame.physics",
+          "thread": "main",
+          "timestamp_us": 16391516,
+          "duration_ms": 5.428,
+          "overlap_ms": 5.423299999998882,
+          "offset_from_interval_start_ms": -0.004700000001117587
+        },
+        {
+          "name": "stream.worker.load",
+          "thread": "rosewood-assets",
+          "timestamp_us": 16334223,
+          "duration_ms": 61.005,
+          "overlap_ms": 3.7072999999988823,
+          "offset_from_interval_start_ms": -57.297700000001115
+        },
+        {
+          "name": "stream.prepare_collision",
+          "thread": "rosewood-assets",
+          "timestamp_us": 16388475,
+          "duration_ms": 6.752,
+          "overlap_ms": 3.7062999999988824,
+          "offset_from_interval_start_ms": -3.0457000000011174
+        }
+      ],
+      "gap_limitation": "Gap includes prior frame work and event-loop waits. Correlation alone does not establish a scheduling or GPU cause."
+    },
+    {
+      "source": "analysis\\m5\\performance-manual-path\\runtime-8832.csv",
+      "timestamp_us": 19484337,
+      "cpu_ms": 62.8929,
+      "gap_ms": 27.7357,
+      "steps": 3.0,
+      "cpu_frame_interval_us": [
+        19421441.1,
+        19484334
+      ],
+      "classification": "long_cpu_frame",
+      "attribution": "Overlapping wall spans identify where time was spent; nested spans are not additive.",
+      "nearest_drive_context": {
+        "timestamp_us": 19491785,
+        "offset_from_frame_end_ms": 7.451,
+        "detail": "position=Vec3(337.79166, 167.29355, -2535.3997),speed=-0.124539316,stream_resident_pending_active_bounds=Some(([141, 142, 143, 158, 160, 164, 169, 170, 848, 1052, 1053], None, [141, 142, 169]))"
+      },
+      "stream_event_window_us": [
+        19171441.1,
+        19734334
+      ],
+      "nearby_stream_events": [
+        {
+          "timestamp_us": 19324994,
+          "thread": "main",
+          "name": "render.sector_ready",
+          "duration_us": 0,
+          "detail": "id=1053;bytes=17366648;draws=154"
+        },
+        {
+          "timestamp_us": 19325004,
+          "thread": "main",
+          "name": "render.sector_insert",
+          "duration_us": 0,
+          "detail": ""
+        },
+        {
+          "timestamp_us": 19365714,
+          "thread": "rosewood-assets",
+          "name": "stream.load.begin",
+          "duration_us": 0,
+          "detail": "sector=848"
+        },
+        {
+          "timestamp_us": 19406664,
+          "thread": "rosewood-assets",
+          "name": "stream.load.end",
+          "duration_us": 0,
+          "detail": "sector=848,ok=true"
+        },
+        {
+          "timestamp_us": 19424354,
+          "thread": "main",
+          "name": "stream.receive",
+          "duration_us": 0,
+          "detail": "sector=848,position=Vec3(337.7746, 167.27565, -2535.3833),resident=10"
+        },
+        {
+          "timestamp_us": 19433235,
+          "thread": "main",
+          "name": "stream.admit",
+          "duration_us": 0,
+          "detail": "sector=848,bytes=21119820,resident=11"
+        },
+        {
+          "timestamp_us": 19433310,
+          "thread": "main",
+          "name": "render.sector_load_begin",
+          "duration_us": 0,
+          "detail": "id=848;draws=486"
+        },
+        {
+          "timestamp_us": 19464497,
+          "thread": "main",
+          "name": "render.sector_queued",
+          "duration_us": 0,
+          "detail": "id=848;reserved_bytes=39521976"
+        }
+      ],
+      "overlapping_spans": [
+        {
+          "name": "frame.scene_updates",
+          "thread": "main",
+          "timestamp_us": 19424344,
+          "duration_ms": 40.156,
+          "overlap_ms": 40.156,
+          "offset_from_interval_start_ms": 2.90289999999851
+        },
+        {
+          "name": "render.batch_stream_scene",
+          "thread": "main",
+          "timestamp_us": 19435203,
+          "duration_ms": 21.762,
+          "overlap_ms": 21.762,
+          "offset_from_interval_start_ms": 13.76189999999851
+        },
+        {
+          "name": "render.draw_encode",
+          "thread": "main",
+          "timestamp_us": 19469510,
+          "duration_ms": 11.895,
+          "overlap_ms": 11.895,
+          "offset_from_interval_start_ms": 48.06889999999851
+        },
+        {
+          "name": "drive.stream_tick",
+          "thread": "main",
+          "timestamp_us": 19424344,
+          "duration_ms": 8.934,
+          "overlap_ms": 8.934,
+          "offset_from_interval_start_ms": 2.90289999999851
+        },
+        {
+          "name": "stream.tick",
+          "thread": "main",
+          "timestamp_us": 19424346,
+          "duration_ms": 8.927,
+          "overlap_ms": 8.927,
+          "offset_from_interval_start_ms": 2.9048999999985097
+        },
+        {
+          "name": "render.scene_payload_bytes",
+          "thread": "main",
+          "timestamp_us": 19456981,
+          "duration_ms": 7.481,
+          "overlap_ms": 7.481,
+          "offset_from_interval_start_ms": 35.53989999999851
+        },
+        {
+          "name": "frame.physics",
+          "thread": "main",
+          "timestamp_us": 19421437,
+          "duration_ms": 2.906,
+          "overlap_ms": 2.90189999999851,
+          "offset_from_interval_start_ms": -0.0041000000014901165
+        },
+        {
+          "name": "render.submit",
+          "thread": "main",
+          "timestamp_us": 19481424,
+          "duration_ms": 2.695,
+          "overlap_ms": 2.695,
+          "offset_from_interval_start_ms": 59.98289999999851
+        },
+        {
+          "name": "render.upload_chunk",
+          "thread": "main",
+          "timestamp_us": 19464501,
+          "duration_ms": 2.463,
+          "overlap_ms": 2.463,
+          "offset_from_interval_start_ms": 43.05989999999851
+        },
+        {
+          "name": "frame.driving_upload",
+          "thread": "main",
+          "timestamp_us": 19466979,
+          "duration_ms": 2.217,
+          "overlap_ms": 2.217,
+          "offset_from_interval_start_ms": 45.53789999999851
+        },
+        {
+          "name": "render.validate_stream_scene",
+          "thread": "main",
+          "timestamp_us": 19433310,
+          "duration_ms": 1.804,
+          "overlap_ms": 1.804,
+          "offset_from_interval_start_ms": 11.86889999999851
+        },
+        {
+          "name": "drive.step",
+          "thread": "main",
+          "timestamp_us": 19422500,
+          "duration_ms": 0.574,
+          "overlap_ms": 0.574,
+          "offset_from_interval_start_ms": 1.0588999999985098
+        }
+      ]
+    },
+    {
+      "source": "analysis\\m5\\performance-manual-path\\runtime-8832.csv",
+      "timestamp_us": 20984404,
+      "cpu_ms": 61.5749,
+      "gap_ms": 30.0166,
+      "steps": 4.0,
+      "cpu_frame_interval_us": [
+        20922826.1,
+        20984401
+      ],
+      "classification": "long_cpu_frame",
+      "attribution": "Overlapping wall spans identify where time was spent; nested spans are not additive.",
+      "nearest_drive_context": {
+        "timestamp_us": 20990882,
+        "offset_from_frame_end_ms": 6.481,
+        "detail": "position=Vec3(337.90436, 167.30518, -2535.4856),speed=0,stream_resident_pending_active_bounds=Some(([141, 142, 143, 158, 160, 164, 169, 170, 848, 849, 1052, 1053], None, [141, 142, 169]))"
+      },
+      "stream_event_window_us": [
+        20672826.1,
+        21234401
+      ],
+      "nearby_stream_events": [
+        {
+          "timestamp_us": 20831868,
+          "thread": "main",
+          "name": "render.sector_ready",
+          "duration_us": 0,
+          "detail": "id=848;bytes=19760988;draws=169"
+        },
+        {
+          "timestamp_us": 20831877,
+          "thread": "main",
+          "name": "render.sector_insert",
+          "duration_us": 0,
+          "detail": ""
+        },
+        {
+          "timestamp_us": 20867035,
+          "thread": "rosewood-assets",
+          "name": "stream.load.begin",
+          "duration_us": 0,
+          "detail": "sector=849"
+        },
+        {
+          "timestamp_us": 20908345,
+          "thread": "rosewood-assets",
+          "name": "stream.load.end",
+          "duration_us": 0,
+          "detail": "sector=849,ok=true"
+        },
+        {
+          "timestamp_us": 20926251,
+          "thread": "main",
+          "name": "stream.receive",
+          "duration_us": 0,
+          "detail": "sector=849,position=Vec3(337.90436, 167.30518, -2535.4856),resident=11"
+        },
+        {
+          "timestamp_us": 20933500,
+          "thread": "main",
+          "name": "stream.admit",
+          "duration_us": 0,
+          "detail": "sector=849,bytes=19581320,resident=12"
+        },
+        {
+          "timestamp_us": 20933583,
+          "thread": "main",
+          "name": "render.sector_load_begin",
+          "duration_us": 0,
+          "detail": "id=849;draws=871"
+        },
+        {
+          "timestamp_us": 20966800,
+          "thread": "main",
+          "name": "render.sector_queued",
+          "duration_us": 0,
+          "detail": "id=849;reserved_bytes=33707056"
+        }
+      ],
+      "overlapping_spans": [
+        {
+          "name": "frame.scene_updates",
+          "thread": "main",
+          "timestamp_us": 20926245,
+          "duration_ms": 40.556,
+          "overlap_ms": 40.556,
+          "offset_from_interval_start_ms": 3.41889999999851
+        },
+        {
+          "name": "render.batch_stream_scene",
+          "thread": "main",
+          "timestamp_us": 20936374,
+          "duration_ms": 24.339,
+          "overlap_ms": 24.339,
+          "offset_from_interval_start_ms": 13.54789999999851
+        },
+        {
+          "name": "render.draw_encode",
+          "thread": "main",
+          "timestamp_us": 20970917,
+          "duration_ms": 9.632,
+          "overlap_ms": 9.632,
+          "offset_from_interval_start_ms": 48.09089999999851
+        },
+        {
+          "name": "drive.stream_tick",
+          "thread": "main",
+          "timestamp_us": 20926245,
+          "duration_ms": 7.311,
+          "overlap_ms": 7.311,
+          "offset_from_interval_start_ms": 3.41889999999851
+        },
+        {
+          "name": "stream.tick",
+          "thread": "main",
+          "timestamp_us": 20926246,
+          "duration_ms": 7.299,
+          "overlap_ms": 7.299,
+          "offset_from_interval_start_ms": 3.41989999999851
+        },
+        {
+          "name": "render.scene_payload_bytes",
+          "thread": "main",
+          "timestamp_us": 20960733,
+          "duration_ms": 6.047,
+          "overlap_ms": 6.047,
+          "offset_from_interval_start_ms": 37.90689999999851
+        },
+        {
+          "name": "render.submit",
+          "thread": "main",
+          "timestamp_us": 20980563,
+          "duration_ms": 3.549,
+          "overlap_ms": 3.549,
+          "offset_from_interval_start_ms": 57.736899999998506
+        },
+        {
+          "name": "frame.physics",
+          "thread": "main",
+          "timestamp_us": 20922821,
+          "duration_ms": 3.423,
+          "overlap_ms": 3.41789999999851,
+          "offset_from_interval_start_ms": -0.005100000001490116
+        },
+        {
+          "name": "render.validate_stream_scene",
+          "thread": "main",
+          "timestamp_us": 20933584,
+          "duration_ms": 2.674,
+          "overlap_ms": 2.674,
+          "offset_from_interval_start_ms": 10.75789999999851
+        },
+        {
+          "name": "render.upload_chunk",
+          "thread": "main",
+          "timestamp_us": 20966803,
+          "duration_ms": 2.093,
+          "overlap_ms": 2.093,
+          "offset_from_interval_start_ms": 43.97689999999851
+        },
+        {
+          "name": "frame.driving_upload",
+          "thread": "main",
+          "timestamp_us": 20968911,
+          "duration_ms": 1.682,
+          "overlap_ms": 1.682,
+          "offset_from_interval_start_ms": 46.08489999999851
+        },
+        {
+          "name": "telemetry.write",
+          "thread": "main",
+          "timestamp_us": 20923303,
+          "duration_ms": 0.668,
+          "overlap_ms": 0.668,
+          "offset_from_interval_start_ms": 0.4768999999985099
+        }
+      ]
+    },
+    {
+      "source": "analysis\\m5\\performance-manual-path\\runtime-8832.csv",
+      "timestamp_us": 22334816,
+      "cpu_ms": 67.4554,
+      "gap_ms": 29.8402,
+      "steps": 4.0,
+      "cpu_frame_interval_us": [
+        22267358.6,
+        22334814
+      ],
+      "classification": "long_cpu_frame",
+      "attribution": "Overlapping wall spans identify where time was spent; nested spans are not additive.",
+      "nearest_drive_context": {
+        "timestamp_us": 22342893,
+        "offset_from_frame_end_ms": 8.079,
+        "detail": "position=Vec3(337.90436, 167.30518, -2535.4856),speed=0,stream_resident_pending_active_bounds=Some(([141, 142, 143, 146, 158, 160, 164, 169, 170, 848, 849, 1052, 1053], None, [141, 142, 169]))"
+      },
+      "stream_event_window_us": [
+        22017358.6,
+        22584814
+      ],
+      "nearby_stream_events": [
+        {
+          "timestamp_us": 22175821,
+          "thread": "main",
+          "name": "render.sector_ready",
+          "duration_us": 0,
+          "detail": "id=849;bytes=16853528;draws=170"
+        },
+        {
+          "timestamp_us": 22205983,
+          "thread": "rosewood-assets",
+          "name": "stream.load.begin",
+          "duration_us": 0,
+          "detail": "sector=146"
+        },
+        {
+          "timestamp_us": 22250263,
+          "thread": "rosewood-assets",
+          "name": "stream.load.end",
+          "duration_us": 0,
+          "detail": "sector=146,ok=true"
+        },
+        {
+          "timestamp_us": 22270134,
+          "thread": "main",
+          "name": "stream.receive",
+          "duration_us": 0,
+          "detail": "sector=146,position=Vec3(337.90436, 167.30518, -2535.4856),resident=12"
+        },
+        {
+          "timestamp_us": 22279095,
+          "thread": "main",
+          "name": "stream.admit",
+          "duration_us": 0,
+          "detail": "sector=146,bytes=23044932,resident=13"
+        },
+        {
+          "timestamp_us": 22279180,
+          "thread": "main",
+          "name": "render.sector_load_begin",
+          "duration_us": 0,
+          "detail": "id=146;draws=389"
+        },
+        {
+          "timestamp_us": 22309532,
+          "thread": "main",
+          "name": "render.sector_queued",
+          "duration_us": 0,
+          "detail": "id=146;reserved_bytes=42973992"
+        }
+      ],
+      "overlapping_spans": [
+        {
+          "name": "frame.scene_updates",
+          "thread": "main",
+          "timestamp_us": 22270127,
+          "duration_ms": 39.407,
+          "overlap_ms": 39.407,
+          "offset_from_interval_start_ms": 2.76839999999851
+        },
+        {
+          "name": "render.batch_stream_scene",
+          "thread": "main",
+          "timestamp_us": 22281997,
+          "duration_ms": 18.264,
+          "overlap_ms": 18.264,
+          "offset_from_interval_start_ms": 14.63839999999851
+        },
+        {
+          "name": "render.draw_encode",
+          "thread": "main",
+          "timestamp_us": 22318009,
+          "duration_ms": 13.097,
+          "overlap_ms": 13.097,
+          "offset_from_interval_start_ms": 50.65039999999851
+        },
+        {
+          "name": "render.scene_payload_bytes",
+          "thread": "main",
+          "timestamp_us": 22300273,
+          "duration_ms": 9.207,
+          "overlap_ms": 9.207,
+          "offset_from_interval_start_ms": 32.91439999999851
+        },
+        {
+          "name": "drive.stream_tick",
+          "thread": "main",
+          "timestamp_us": 22270127,
+          "duration_ms": 9.023,
+          "overlap_ms": 9.023,
+          "offset_from_interval_start_ms": 2.76839999999851
+        },
+        {
+          "name": "stream.tick",
+          "thread": "main",
+          "timestamp_us": 22270128,
+          "duration_ms": 9.014,
+          "overlap_ms": 9.014,
+          "offset_from_interval_start_ms": 2.7693999999985097
+        },
+        {
+          "name": "render.upload_chunk",
+          "thread": "main",
+          "timestamp_us": 22309536,
+          "duration_ms": 5.406,
+          "overlap_ms": 5.406,
+          "offset_from_interval_start_ms": 42.17739999999851
+        },
+        {
+          "name": "render.submit",
+          "thread": "main",
+          "timestamp_us": 22331135,
+          "duration_ms": 3.444,
+          "overlap_ms": 3.444,
+          "offset_from_interval_start_ms": 63.77639999999851
+        },
+        {
+          "name": "frame.physics",
+          "thread": "main",
+          "timestamp_us": 22267354,
+          "duration_ms": 2.772,
+          "overlap_ms": 2.76739999999851,
+          "offset_from_interval_start_ms": -0.004600000001490116
+        },
+        {
+          "name": "render.validate_stream_scene",
+          "thread": "main",
+          "timestamp_us": 22279181,
+          "duration_ms": 2.752,
+          "overlap_ms": 2.752,
+          "offset_from_interval_start_ms": 11.82239999999851
+        },
+        {
+          "name": "frame.driving_upload",
+          "thread": "main",
+          "timestamp_us": 22314952,
+          "duration_ms": 2.437,
+          "overlap_ms": 2.437,
+          "offset_from_interval_start_ms": 47.59339999999851
+        },
+        {
+          "name": "telemetry.write",
+          "thread": "main",
+          "timestamp_us": 22267546,
+          "duration_ms": 0.48,
+          "overlap_ms": 0.48,
+          "offset_from_interval_start_ms": 0.1873999999985099
+        }
+      ]
+    },
+    {
+      "source": "analysis\\m5\\performance-manual-path\\runtime-8832.csv",
+      "timestamp_us": 24650069,
+      "cpu_ms": 71.3468,
+      "gap_ms": 31.0903,
+      "steps": 3.0,
+      "cpu_frame_interval_us": [
+        24578720.2,
+        24650067
+      ],
+      "classification": "long_cpu_frame",
+      "attribution": "Overlapping wall spans identify where time was spent; nested spans are not additive.",
+      "nearest_drive_context": {
+        "timestamp_us": 24657796,
+        "offset_from_frame_end_ms": 7.729,
+        "detail": "position=Vec3(337.90436, 167.30518, -2535.4856),speed=0,stream_resident_pending_active_bounds=Some(([141, 142, 143, 146, 158, 160, 163, 164, 168, 169, 170, 184, 848, 849, 1052, 1053], None, [141, 142, 169]))"
+      },
+      "stream_event_window_us": [
+        24328720.2,
+        24900067
+      ],
+      "nearby_stream_events": [
+        {
+          "timestamp_us": 24389608,
+          "thread": "main",
+          "name": "render.sector_ready",
+          "duration_us": 0,
+          "detail": "id=163;bytes=13679272;draws=65"
+        },
+        {
+          "timestamp_us": 24421365,
+          "thread": "rosewood-assets",
+          "name": "stream.load.begin",
+          "duration_us": 0,
+          "detail": "sector=184"
+        },
+        {
+          "timestamp_us": 24430141,
+          "thread": "rosewood-assets",
+          "name": "stream.load.end",
+          "duration_us": 0,
+          "detail": "sector=184,ok=true"
+        },
+        {
+          "timestamp_us": 24453900,
+          "thread": "main",
+          "name": "stream.receive",
+          "duration_us": 0,
+          "detail": "sector=184,position=Vec3(337.90436, 167.30518, -2535.4856),resident=14"
+        },
+        {
+          "timestamp_us": 24454206,
+          "thread": "main",
+          "name": "stream.admit",
+          "duration_us": 0,
+          "detail": "sector=184,bytes=740904,resident=15"
+        },
+        {
+          "timestamp_us": 24454262,
+          "thread": "main",
+          "name": "render.sector_load_begin",
+          "duration_us": 0,
+          "detail": "id=184;draws=15"
+        },
+        {
+          "timestamp_us": 24455043,
+          "thread": "main",
+          "name": "render.sector_queued",
+          "duration_us": 0,
+          "detail": "id=184;reserved_bytes=1382448"
+        },
+        {
+          "timestamp_us": 24521549,
+          "thread": "main",
+          "name": "render.sector_ready",
+          "duration_us": 0,
+          "detail": "id=184;bytes=691224;draws=12"
+        },
+        {
+          "timestamp_us": 24552819,
+          "thread": "rosewood-assets",
+          "name": "stream.load.begin",
+          "duration_us": 0,
+          "detail": "sector=168"
+        },
+        {
+          "timestamp_us": 24577823,
+          "thread": "rosewood-assets",
+          "name": "stream.load.end",
+          "duration_us": 0,
+          "detail": "sector=168,ok=true"
+        },
+        {
+          "timestamp_us": 24582819,
+          "thread": "main",
+          "name": "stream.receive",
+          "duration_us": 0,
+          "detail": "sector=168,position=Vec3(337.90436, 167.30518, -2535.4856),resident=15"
+        },
+        {
+          "timestamp_us": 24594356,
+          "thread": "main",
+          "name": "stream.admit",
+          "duration_us": 0,
+          "detail": "sector=168,bytes=23255424,resident=16"
+        },
+        {
+          "timestamp_us": 24594438,
+          "thread": "main",
+          "name": "render.sector_load_begin",
+          "duration_us": 0,
+          "detail": "id=168;draws=358"
+        },
+        {
+          "timestamp_us": 24625257,
+          "thread": "main",
+          "name": "render.sector_queued",
+          "duration_us": 0,
+          "detail": "id=168;reserved_bytes=45137568"
+        }
+      ],
+      "overlapping_spans": [
+        {
+          "name": "frame.scene_updates",
+          "thread": "main",
+          "timestamp_us": 24582813,
+          "duration_ms": 42.446,
+          "overlap_ms": 42.446,
+          "offset_from_interval_start_ms": 4.092800000000745
+        },
+        {
+          "name": "render.batch_stream_scene",
+          "thread": "main",
+          "timestamp_us": 24596232,
+          "duration_ms": 20.64,
+          "overlap_ms": 20.64,
+          "offset_from_interval_start_ms": 17.511800000000743
+        },
+        {
+          "name": "drive.stream_tick",
+          "thread": "main",
+          "timestamp_us": 24582813,
+          "duration_ms": 11.596,
+          "overlap_ms": 11.596,
+          "offset_from_interval_start_ms": 4.092800000000745
+        },
+        {
+          "name": "stream.tick",
+          "thread": "main",
+          "timestamp_us": 24582814,
+          "duration_ms": 11.585,
+          "overlap_ms": 11.585,
+          "offset_from_interval_start_ms": 4.093800000000745
+        },
+        {
+          "name": "render.draw_encode",
+          "thread": "main",
+          "timestamp_us": 24631861,
+          "duration_ms": 11.315,
+          "overlap_ms": 11.315,
+          "offset_from_interval_start_ms": 53.140800000000745
+        },
+        {
+          "name": "render.scene_payload_bytes",
+          "thread": "main",
+          "timestamp_us": 24616897,
+          "duration_ms": 8.338,
+          "overlap_ms": 8.338,
+          "offset_from_interval_start_ms": 38.176800000000746
+        },
+        {
+          "name": "render.submit",
+          "thread": "main",
+          "timestamp_us": 24643188,
+          "duration_ms": 6.647,
+          "overlap_ms": 6.647,
+          "offset_from_interval_start_ms": 64.46780000000075
+        },
+        {
+          "name": "frame.physics",
+          "thread": "main",
+          "timestamp_us": 24578717,
+          "duration_ms": 4.095,
+          "overlap_ms": 4.091800000000745,
+          "offset_from_interval_start_ms": -0.003199999999254942
+        },
+        {
+          "name": "frame.driving_upload",
+          "thread": "main",
+          "timestamp_us": 24627866,
+          "duration_ms": 3.542,
+          "overlap_ms": 3.542,
+          "offset_from_interval_start_ms": 49.14580000000075
+        },
+        {
+          "name": "render.upload_chunk",
+          "thread": "main",
+          "timestamp_us": 24625260,
+          "duration_ms": 2.593,
+          "overlap_ms": 2.593,
+          "offset_from_interval_start_ms": 46.539800000000746
+        },
+        {
+          "name": "render.validate_stream_scene",
+          "thread": "main",
+          "timestamp_us": 24594439,
+          "duration_ms": 1.731,
+          "overlap_ms": 1.731,
+          "offset_from_interval_start_ms": 15.718800000000744
+        },
+        {
+          "name": "drive.step",
+          "thread": "main",
+          "timestamp_us": 24580040,
+          "duration_ms": 1.227,
+          "overlap_ms": 1.227,
+          "offset_from_interval_start_ms": 1.319800000000745
+        }
+      ]
+    },
+    {
+      "source": "analysis\\m5\\performance-manual-path\\runtime-8832.csv",
+      "timestamp_us": 26138968,
+      "cpu_ms": 65.9244,
+      "gap_ms": 33.0436,
+      "steps": 4.0,
+      "cpu_frame_interval_us": [
+        26073039.6,
+        26138964
+      ],
+      "classification": "long_cpu_frame",
+      "attribution": "Overlapping wall spans identify where time was spent; nested spans are not additive.",
+      "nearest_drive_context": {
+        "timestamp_us": 26145422,
+        "offset_from_frame_end_ms": 6.458,
+        "detail": "position=Vec3(337.90436, 167.30518, -2535.4856),speed=0,stream_resident_pending_active_bounds=Some(([141, 142, 143, 146, 158, 160, 163, 164, 165, 168, 169, 170, 181, 184, 848, 849, 1052, 1053], None, [141, 142, 169]))"
+      },
+      "stream_event_window_us": [
+        25823039.6,
+        26388964
+      ],
+      "nearby_stream_events": [
+        {
+          "timestamp_us": 25858700,
+          "thread": "main",
+          "name": "render.sector_ready",
+          "duration_us": 0,
+          "detail": "id=168;bytes=22568784;draws=121"
+        },
+        {
+          "timestamp_us": 25887045,
+          "thread": "rosewood-assets",
+          "name": "stream.load.begin",
+          "duration_us": 0,
+          "detail": "sector=181"
+        },
+        {
+          "timestamp_us": 25898457,
+          "thread": "rosewood-assets",
+          "name": "stream.load.end",
+          "duration_us": 0,
+          "detail": "sector=181,ok=true"
+        },
+        {
+          "timestamp_us": 25917188,
+          "thread": "main",
+          "name": "stream.receive",
+          "duration_us": 0,
+          "detail": "sector=181,position=Vec3(337.90436, 167.30518, -2535.4856),resident=16"
+        },
+        {
+          "timestamp_us": 25918459,
+          "thread": "main",
+          "name": "stream.admit",
+          "duration_us": 0,
+          "detail": "sector=181,bytes=2423824,resident=17"
+        },
+        {
+          "timestamp_us": 25918561,
+          "thread": "main",
+          "name": "render.sector_load_begin",
+          "duration_us": 0,
+          "detail": "id=181;draws=13"
+        },
+        {
+          "timestamp_us": 25922076,
+          "thread": "main",
+          "name": "render.sector_queued",
+          "duration_us": 0,
+          "detail": "id=181;reserved_bytes=4662656"
+        },
+        {
+          "timestamp_us": 26011799,
+          "thread": "main",
+          "name": "render.sector_ready",
+          "duration_us": 0,
+          "detail": "id=181;bytes=2331328;draws=13"
+        },
+        {
+          "timestamp_us": 26042699,
+          "thread": "rosewood-assets",
+          "name": "stream.load.begin",
+          "duration_us": 0,
+          "detail": "sector=165"
+        },
+        {
+          "timestamp_us": 26070557,
+          "thread": "rosewood-assets",
+          "name": "stream.load.end",
+          "duration_us": 0,
+          "detail": "sector=165,ok=true"
+        },
+        {
+          "timestamp_us": 26075635,
+          "thread": "main",
+          "name": "stream.receive",
+          "duration_us": 0,
+          "detail": "sector=165,position=Vec3(337.90436, 167.30518, -2535.4856),resident=17"
+        },
+        {
+          "timestamp_us": 26087527,
+          "thread": "main",
+          "name": "stream.admit",
+          "duration_us": 0,
+          "detail": "sector=165,bytes=23905548,resident=18"
+        },
+        {
+          "timestamp_us": 26087625,
+          "thread": "main",
+          "name": "render.sector_load_begin",
+          "duration_us": 0,
+          "detail": "id=165;draws=330"
+        },
+        {
+          "timestamp_us": 26117509,
+          "thread": "main",
+          "name": "render.sector_queued",
+          "duration_us": 0,
+          "detail": "id=165;reserved_bytes=46530648"
+        }
+      ],
+      "overlapping_spans": [
+        {
+          "name": "frame.scene_updates",
+          "thread": "main",
+          "timestamp_us": 26075625,
+          "duration_ms": 41.887,
+          "overlap_ms": 41.887,
+          "offset_from_interval_start_ms": 2.58539999999851
+        },
+        {
+          "name": "render.batch_stream_scene",
+          "thread": "main",
+          "timestamp_us": 26088626,
+          "duration_ms": 16.799,
+          "overlap_ms": 16.799,
+          "offset_from_interval_start_ms": 15.586399999998509
+        },
+        {
+          "name": "render.draw_encode",
+          "thread": "main",
+          "timestamp_us": 26122190,
+          "duration_ms": 12.65,
+          "overlap_ms": 12.65,
+          "offset_from_interval_start_ms": 49.15039999999851
+        },
+        {
+          "name": "render.scene_payload_bytes",
+          "thread": "main",
+          "timestamp_us": 26105444,
+          "duration_ms": 12.021,
+          "overlap_ms": 12.021,
+          "offset_from_interval_start_ms": 32.40439999999851
+        },
+        {
+          "name": "drive.stream_tick",
+          "thread": "main",
+          "timestamp_us": 26075625,
+          "duration_ms": 11.966,
+          "overlap_ms": 11.966,
+          "offset_from_interval_start_ms": 2.58539999999851
+        },
+        {
+          "name": "stream.tick",
+          "thread": "main",
+          "timestamp_us": 26075627,
+          "duration_ms": 11.948,
+          "overlap_ms": 11.948,
+          "offset_from_interval_start_ms": 2.58739999999851
+        },
+        {
+          "name": "render.submit",
+          "thread": "main",
+          "timestamp_us": 26134857,
+          "duration_ms": 3.801,
+          "overlap_ms": 3.801,
+          "offset_from_interval_start_ms": 61.81739999999851
+        },
+        {
+          "name": "frame.physics",
+          "thread": "main",
+          "timestamp_us": 26073033,
+          "duration_ms": 2.591,
+          "overlap_ms": 2.5843999999985097,
+          "offset_from_interval_start_ms": -0.006600000001490116
+        },
+        {
+          "name": "render.upload_chunk",
+          "thread": "main",
+          "timestamp_us": 26117513,
+          "duration_ms": 2.232,
+          "overlap_ms": 2.232,
+          "offset_from_interval_start_ms": 44.47339999999851
+        },
+        {
+          "name": "frame.driving_upload",
+          "thread": "main",
+          "timestamp_us": 26119756,
+          "duration_ms": 2.003,
+          "overlap_ms": 2.003,
+          "offset_from_interval_start_ms": 46.71639999999851
+        },
+        {
+          "name": "render.validate_stream_scene",
+          "thread": "main",
+          "timestamp_us": 26087625,
+          "duration_ms": 0.948,
+          "overlap_ms": 0.948,
+          "offset_from_interval_start_ms": 14.58539999999851
+        },
+        {
+          "name": "telemetry.write",
+          "thread": "main",
+          "timestamp_us": 26073392,
+          "duration_ms": 0.464,
+          "overlap_ms": 0.464,
+          "offset_from_interval_start_ms": 0.3523999999985099
+        }
+      ]
+    }
+  ]
+}

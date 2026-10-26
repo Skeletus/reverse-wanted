@@ -1,0 +1,74 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+004109c0 <.text+0xf9c0>:
+  4109c0:	83 ec 4c             	sub    $0x4c,%esp
+  4109c3:	53                   	push   %ebx
+  4109c4:	8b 5c 24 54          	mov    0x54(%esp),%ebx
+  4109c8:	6a 00                	push   $0x0
+  4109ca:	8d 44 24 58          	lea    0x58(%esp),%eax
+  4109ce:	50                   	push   %eax
+  4109cf:	53                   	push   %ebx
+  4109d0:	8d 4c 24 10          	lea    0x10(%esp),%ecx
+  4109d4:	c7 44 24 10 00 00 00 	movl   $0x0,0x10(%esp)
+  4109db:	00 
+  4109dc:	c7 44 24 14 03 00 00 	movl   $0x3,0x14(%esp)
+  4109e3:	00 
+  4109e4:	e8 87 8e 37 00       	call   0x789870
+  4109e9:	84 c0                	test   %al,%al
+  4109eb:	75 09                	jne    0x4109f6
+  4109ed:	b0 01                	mov    $0x1,%al
+  4109ef:	5b                   	pop    %ebx
+  4109f0:	83 c4 4c             	add    $0x4c,%esp
+  4109f3:	c2 04 00             	ret    $0x4
+  4109f6:	8b 0d 2c fe 92 00    	mov    0x92fe2c,%ecx
+  4109fc:	56                   	push   %esi
+  4109fd:	8b 35 24 fe 92 00    	mov    0x92fe24,%esi
+  410a03:	8d 14 8e             	lea    (%esi,%ecx,4),%edx
+  410a06:	3b f2                	cmp    %edx,%esi
+  410a08:	74 5b                	je     0x410a65
+  410a0a:	8d 9b 00 00 00 00    	lea    0x0(%ebx),%ebx
+  410a10:	8b 0e                	mov    (%esi),%ecx
+  410a12:	8b 01                	mov    (%ecx),%eax
+  410a14:	8d 54 24 08          	lea    0x8(%esp),%edx
+  410a18:	52                   	push   %edx
+  410a19:	8d 54 24 18          	lea    0x18(%esp),%edx
+  410a1d:	52                   	push   %edx
+  410a1e:	ff 10                	call   *(%eax)
+  410a20:	84 c0                	test   %al,%al
+  410a22:	74 2c                	je     0x410a50
+  410a24:	d9 44 24 4c          	flds   0x4c(%esp)
+  410a28:	d8 63 08             	fsubs  0x8(%ebx)
+  410a2b:	d9 44 24 44          	flds   0x44(%esp)
+  410a2f:	d8 23                	fsubs  (%ebx)
+  410a31:	d9 c0                	fld    %st(0)
+  410a33:	d8 c9                	fmul   %st(1),%st
+  410a35:	d9 c2                	fld    %st(2)
+  410a37:	d8 cb                	fmul   %st(3),%st
+  410a39:	de c1                	faddp  %st,%st(1)
+  410a3b:	d8 1d 90 0f 89 00    	fcomps 0x890f90
+  410a41:	df e0                	fnstsw %ax
+  410a43:	dd d8                	fstp   %st(0)
+  410a45:	f6 c4 05             	test   $0x5,%ah
+  410a48:	dd d8                	fstp   %st(0)
+  410a4a:	0f 8b 85 00 00 00    	jnp    0x410ad5
+  410a50:	a1 24 fe 92 00       	mov    0x92fe24,%eax
+  410a55:	8b 0d 2c fe 92 00    	mov    0x92fe2c,%ecx
+  410a5b:	83 c6 04             	add    $0x4,%esi
+  410a5e:	8d 14 88             	lea    (%eax,%ecx,4),%edx
+  410a61:	3b f2                	cmp    %edx,%esi
+  410a63:	75 ab                	jne    0x410a10
+  410a65:	a1 24 cd 92 00       	mov    0x92cd24,%eax
+  410a6a:	57                   	push   %edi
+  410a6b:	8b 3d 1c cd 92 00    	mov    0x92cd1c,%edi
+  410a71:	8d 0c 87             	lea    (%edi,%eax,4),%ecx
+  410a74:	3b f9                	cmp    %ecx,%edi
+  410a76:	74 52                	je     0x410aca
+  410a78:	8b 37                	mov    (%edi),%esi
+  410a7a:	8b 16                	mov    (%esi),%edx
+  410a7c:	8b ce                	mov    %esi,%ecx
+  410a7e:	ff                   	.byte 0xff
+  410a7f:	92                   	xchg   %eax,%edx

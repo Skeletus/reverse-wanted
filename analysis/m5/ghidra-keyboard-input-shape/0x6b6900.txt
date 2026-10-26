@@ -1,0 +1,58 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 006b6900
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[0068cf90, 0068cfca] [006b6900, 006b6907]]
+Type provenance: Assembly-supported ECX auto-this and x87 return signatures from tools/M5SteeringTyped.java; semantic parameter names inferred.
+
+
+void M5_0x6b6900(void)
+
+{
+  int iVar1;
+  int *piVar2;
+  int extraout_EDX;
+  
+  func_0x0068cee0();
+  *(undefined4 *)(extraout_EDX + 0x2d4) = 0;
+  *(undefined4 *)(extraout_EDX + 0x2d8) = 0;
+  *(undefined4 *)(extraout_EDX + 0x2dc) = 0;
+  *(undefined4 *)(extraout_EDX + 0x2e0) = 0;
+  *(undefined4 *)(extraout_EDX + 0x2c8) = 0;
+  *(undefined4 *)(extraout_EDX + 0x2d0) = 0;
+  *(undefined4 *)(extraout_EDX + 0x2cc) = 0;
+  *(undefined4 *)(extraout_EDX + 0x3c) = 0;
+  *(undefined4 *)(extraout_EDX + 0x40) = 0xffffffff;
+  *(undefined4 *)(extraout_EDX + 0x44) = 0;
+  iVar1 = *(int *)(extraout_EDX + 0x2ac);
+  if ((iVar1 != 0) && (piVar2 = (int *)**(int **)(iVar1 + 4), piVar2 != *(int **)(iVar1 + 4))) {
+    do {
+      piVar2[7] = -0x40800000;
+      piVar2[8] = -0x40800000;
+      piVar2 = (int *)*piVar2;
+    } while (piVar2 != (int *)*(int *)(iVar1 + 4));
+  }
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+0068cf90 MOV EDX,ECX
+0068cf92 CALL 0x0068cee0
+  UNCONDITIONAL_CALL -> 0068cee0
+0068cf97 XOR EAX,EAX
+0068cf99 MOV dword ptr [EDX + 0x2d4],EAX
+0068cf9f MOV dword ptr [EDX + 0x2d8],EAX
+0068cfa5 MOV dword ptr [EDX + 0x2dc],EAX
+0068cfab MOV dword ptr [EDX + 0x2e0],EAX
+0068cfb1 MOV dword ptr [EDX + 0x2c8],EAX
+0068cfb7 MOV dword ptr [EDX + 0x2d0],EAX
+0068cfbd MOV dword ptr [EDX + 0x2cc],EAX
+0068cfc3 LEA ECX,[EDX + 0x3c]
+0068cfc6 JMP 0x00642d70
+  UNCONDITIONAL_JUMP -> 00642d70
+006b6900 SUB ECX,0x2c
+006b6903 JMP 0x0068cf90
+  UNCONDITIONAL_JUMP -> 0068cf90
+
+ENTRY XREFS (bounded to decoded seeds)

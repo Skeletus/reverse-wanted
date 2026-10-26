@@ -1,0 +1,66 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+0063ffd0 <.text+0x23efd0>:
+  63ffd0:	a1 54 0e 92 00       	mov    eax,ds:0x920e54
+  63ffd5:	53                   	push   ebx
+  63ffd6:	8b 1d 4c 0e 92 00    	mov    ebx,DWORD PTR ds:0x920e4c
+  63ffdc:	57                   	push   edi
+  63ffdd:	8d 3c 83             	lea    edi,[ebx+eax*4]
+  63ffe0:	3b df                	cmp    ebx,edi
+  63ffe2:	8b c3                	mov    eax,ebx
+  63ffe4:	74 36                	je     0x64001c
+  63ffe6:	39 08                	cmp    DWORD PTR [eax],ecx
+  63ffe8:	74 09                	je     0x63fff3
+  63ffea:	83 c0 04             	add    eax,0x4
+  63ffed:	3b c7                	cmp    eax,edi
+  63ffef:	75 f5                	jne    0x63ffe6
+  63fff1:	eb 29                	jmp    0x64001c
+  63fff3:	3b c7                	cmp    eax,edi
+  63fff5:	74 25                	je     0x64001c
+  63fff7:	8d 50 04             	lea    edx,[eax+0x4]
+  63fffa:	3b d7                	cmp    edx,edi
+  63fffc:	56                   	push   esi
+  63fffd:	8b f0                	mov    esi,eax
+  63ffff:	74 18                	je     0x640019
+  640001:	8b 02                	mov    eax,DWORD PTR [edx]
+  640003:	3b c1                	cmp    eax,ecx
+  640005:	74 0b                	je     0x640012
+  640007:	89 06                	mov    DWORD PTR [esi],eax
+  640009:	8b 1d 4c 0e 92 00    	mov    ebx,DWORD PTR ds:0x920e4c
+  64000f:	83 c6 04             	add    esi,0x4
+  640012:	83 c2 04             	add    edx,0x4
+  640015:	3b d7                	cmp    edx,edi
+  640017:	75 e8                	jne    0x640001
+  640019:	8b c6                	mov    eax,esi
+  64001b:	5e                   	pop    esi
+  64001c:	8b 0d 54 0e 92 00    	mov    ecx,DWORD PTR ds:0x920e54
+  640022:	8d 0c 8b             	lea    ecx,[ebx+ecx*4]
+  640025:	3b c1                	cmp    eax,ecx
+  640027:	5f                   	pop    edi
+  640028:	5b                   	pop    ebx
+  640029:	74 0c                	je     0x640037
+  64002b:	51                   	push   ecx
+  64002c:	50                   	push   eax
+  64002d:	b9 48 0e 92 00       	mov    ecx,0x920e48
+  640032:	e8 39 77 ff ff       	call   0x637770
+  640037:	c3                   	ret
+  640038:	cc                   	int3
+  640039:	cc                   	int3
+  64003a:	cc                   	int3
+  64003b:	cc                   	int3
+  64003c:	cc                   	int3
+  64003d:	cc                   	int3
+  64003e:	cc                   	int3
+  64003f:	cc                   	int3
+  640040:	8b 44 24 04          	mov    eax,DWORD PTR [esp+0x4]
+  640044:	57                   	push   edi
+  640045:	8b 7c 24 0c          	mov    edi,DWORD PTR [esp+0xc]
+  640049:	3b c7                	cmp    eax,edi
+  64004b:	74 17                	je     0x640064
+  64004d:	56                   	push   esi
+  64004e:	8b                   	.byte 0x8b
+  64004f:	74                   	.byte 0x74

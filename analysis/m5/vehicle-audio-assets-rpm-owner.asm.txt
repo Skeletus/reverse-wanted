@@ -1,0 +1,94 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+004eb610 <.text+0xea610>:
+  4eb610:	6a ff                	push   $0xffffffff
+  4eb612:	68 ad d0 86 00       	push   $0x86d0ad
+  4eb617:	64 a1 00 00 00 00    	mov    %fs:0x0,%eax
+  4eb61d:	50                   	push   %eax
+  4eb61e:	64 89 25 00 00 00 00 	mov    %esp,%fs:0x0
+  4eb625:	51                   	push   %ecx
+  4eb626:	53                   	push   %ebx
+  4eb627:	33 db                	xor    %ebx,%ebx
+  4eb629:	56                   	push   %esi
+  4eb62a:	8b f1                	mov    %ecx,%esi
+  4eb62c:	89 74 24 08          	mov    %esi,0x8(%esp)
+  4eb630:	89 5e 04             	mov    %ebx,0x4(%esi)
+  4eb633:	89 5e 08             	mov    %ebx,0x8(%esi)
+  4eb636:	89 5e 0c             	mov    %ebx,0xc(%esi)
+  4eb639:	89 5e 10             	mov    %ebx,0x10(%esi)
+  4eb63c:	89 5e 14             	mov    %ebx,0x14(%esi)
+  4eb63f:	89 5e 20             	mov    %ebx,0x20(%esi)
+  4eb642:	89 5e 24             	mov    %ebx,0x24(%esi)
+  4eb645:	89 5e 2c             	mov    %ebx,0x2c(%esi)
+  4eb648:	89 5e 30             	mov    %ebx,0x30(%esi)
+  4eb64b:	89 5e 34             	mov    %ebx,0x34(%esi)
+  4eb64e:	89 5e 3c             	mov    %ebx,0x3c(%esi)
+  4eb651:	89 5e 40             	mov    %ebx,0x40(%esi)
+  4eb654:	53                   	push   %ebx
+  4eb655:	53                   	push   %ebx
+  4eb656:	53                   	push   %ebx
+  4eb657:	8d 4e 48             	lea    0x48(%esi),%ecx
+  4eb65a:	89 5c 24 20          	mov    %ebx,0x20(%esp)
+  4eb65e:	c7 06 90 90 89 00    	movl   $0x899090,(%esi)
+  4eb664:	89 5e 44             	mov    %ebx,0x44(%esi)
+  4eb667:	e8 04 fd fb ff       	call   0x4ab370
+  4eb66c:	53                   	push   %ebx
+  4eb66d:	53                   	push   %ebx
+  4eb66e:	53                   	push   %ebx
+  4eb66f:	8d 8e d0 00 00 00    	lea    0xd0(%esi),%ecx
+  4eb675:	c6 44 24 20 01       	movb   $0x1,0x20(%esp)
+  4eb67a:	89 5e 5c             	mov    %ebx,0x5c(%esi)
+  4eb67d:	89 5e 78             	mov    %ebx,0x78(%esi)
+  4eb680:	89 5e 7c             	mov    %ebx,0x7c(%esi)
+  4eb683:	88 9e 80 00 00 00    	mov    %bl,0x80(%esi)
+  4eb689:	89 9e c8 00 00 00    	mov    %ebx,0xc8(%esi)
+  4eb68f:	e8 dc fc fb ff       	call   0x4ab370
+  4eb694:	53                   	push   %ebx
+  4eb695:	53                   	push   %ebx
+  4eb696:	53                   	push   %ebx
+  4eb697:	8d 8e e4 00 00 00    	lea    0xe4(%esi),%ecx
+  4eb69d:	c6 44 24 20 02       	movb   $0x2,0x20(%esp)
+  4eb6a2:	e8 89 a0 fe ff       	call   0x4d5730
+  4eb6a7:	53                   	push   %ebx
+  4eb6a8:	53                   	push   %ebx
+  4eb6a9:	53                   	push   %ebx
+  4eb6aa:	8d 8e f8 00 00 00    	lea    0xf8(%esi),%ecx
+  4eb6b0:	c6 44 24 20 03       	movb   $0x3,0x20(%esp)
+  4eb6b5:	e8 36 a1 fe ff       	call   0x4d57f0
+  4eb6ba:	53                   	push   %ebx
+  4eb6bb:	53                   	push   %ebx
+  4eb6bc:	53                   	push   %ebx
+  4eb6bd:	8d 8e 0c 01 00 00    	lea    0x10c(%esi),%ecx
+  4eb6c3:	c6 44 24 20 04       	movb   $0x4,0x20(%esp)
+  4eb6c8:	e8 43 a2 fe ff       	call   0x4d5910
+  4eb6cd:	8b 4c 24 0c          	mov    0xc(%esp),%ecx
+  4eb6d1:	b8 02 00 00 00       	mov    $0x2,%eax
+  4eb6d6:	89 86 b0 00 00 00    	mov    %eax,0xb0(%esi)
+  4eb6dc:	89 86 ac 00 00 00    	mov    %eax,0xac(%esi)
+  4eb6e2:	89 5e 44             	mov    %ebx,0x44(%esi)
+  4eb6e5:	89 5e 78             	mov    %ebx,0x78(%esi)
+  4eb6e8:	89 5e 7c             	mov    %ebx,0x7c(%esi)
+  4eb6eb:	89 9e c8 00 00 00    	mov    %ebx,0xc8(%esi)
+  4eb6f1:	89 5e 5c             	mov    %ebx,0x5c(%esi)
+  4eb6f4:	89 5e 74             	mov    %ebx,0x74(%esi)
+  4eb6f7:	89 9e b4 00 00 00    	mov    %ebx,0xb4(%esi)
+  4eb6fd:	89 9e b8 00 00 00    	mov    %ebx,0xb8(%esi)
+  4eb703:	89 9e bc 00 00 00    	mov    %ebx,0xbc(%esi)
+  4eb709:	89 9e c0 00 00 00    	mov    %ebx,0xc0(%esi)
+  4eb70f:	8b c6                	mov    %esi,%eax
+  4eb711:	5e                   	pop    %esi
+  4eb712:	5b                   	pop    %ebx
+  4eb713:	64 89 0d 00 00 00 00 	mov    %ecx,%fs:0x0
+  4eb71a:	83 c4 10             	add    $0x10,%esp
+  4eb71d:	c3                   	ret
+  4eb71e:	cc                   	int3
+  4eb71f:	cc                   	int3
+  4eb720:	6a ff                	push   $0xffffffff
+  4eb722:	68 13 d1 86 00       	push   $0x86d113
+  4eb727:	64 a1 00 00 00 00    	mov    %fs:0x0,%eax
+  4eb72d:	50                   	push   %eax
+  4eb72e:	64 89      	mov    %esp,%fs:0x0

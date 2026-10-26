@@ -1,0 +1,46 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 006a4040
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[006a4040, 006a406c]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 __thiscall M5_0x6a4040(int *param_1,int param_2,undefined4 param_3)
+
+{
+  if (((_DAT_009885c8 == 0) && (param_2 == param_1[0x17])) &&
+     (*(char *)((int)param_1 + 0x2d) == '\0')) {
+    (**(code **)(*param_1 + 0x28))(param_3);
+    return 1;
+  }
+  return 0;
+}
+
+
+ASSEMBLY AND REFERENCES
+006a4040 MOV EAX,[0x009885c8]
+  READ -> 009885c8
+006a4045 TEST EAX,EAX
+006a4047 JNZ 0x006a4068
+  CONDITIONAL_JUMP -> 006a4068
+006a4049 MOV EAX,dword ptr [ESP + 0x4]
+006a404d CMP EAX,dword ptr [ECX + 0x5c]
+006a4050 JNZ 0x006a4068
+  CONDITIONAL_JUMP -> 006a4068
+006a4052 MOV AL,byte ptr [ECX + 0x2d]
+006a4055 TEST AL,AL
+006a4057 JNZ 0x006a4068
+  CONDITIONAL_JUMP -> 006a4068
+006a4059 MOV EAX,dword ptr [ESP + 0x8]
+006a405d MOV EDX,dword ptr [ECX]
+006a405f PUSH EAX
+006a4060 CALL dword ptr [EDX + 0x28]
+006a4063 MOV AL,0x1
+006a4065 RET 0x8
+006a4068 XOR AL,AL
+006a406a RET 0x8
+
+ENTRY XREFS (bounded to decoded seeds)

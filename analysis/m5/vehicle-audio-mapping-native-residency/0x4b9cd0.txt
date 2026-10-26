@@ -1,0 +1,55 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 004b9cd0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[004b9cd0, 004b9d0e]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void M5_0x4b9cd0(undefined4 param_1)
+
+{
+  undefined4 uVar1;
+  
+  if (_DAT_00914620 != 0) {
+    uVar1 = func_0x00456050(0x50eab0e6,*_DAT_00914618);
+    func_0x0045a760(uVar1);
+  }
+  func_0x004e4fd0(param_1);
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+004b9cd0 MOV EAX,[0x00914620]
+  READ -> 00914620
+004b9cd5 TEST EAX,EAX
+004b9cd7 PUSH ESI
+004b9cd8 MOV ESI,dword ptr [ESP + 0x8]
+004b9cdc PUSH EDI
+004b9cdd MOV EDI,ECX
+004b9cdf JZ 0x004b9d02
+  CONDITIONAL_JUMP -> 004b9d02
+004b9ce1 MOV EAX,[0x00914618]
+  READ -> 00914618
+004b9ce6 MOV EAX,dword ptr [EAX]
+004b9ce8 PUSH EAX
+004b9ce9 PUSH 0x50eab0e6
+004b9cee CALL 0x00456050
+  UNCONDITIONAL_CALL -> 00456050
+004b9cf3 ADD ESP,0x8
+004b9cf6 PUSH EAX
+004b9cf7 LEA ECX,[ESI + 0x214]
+004b9cfd CALL 0x0045a760
+  UNCONDITIONAL_CALL -> 0045a760
+004b9d02 PUSH ESI
+004b9d03 MOV ECX,EDI
+004b9d05 CALL 0x004e4fd0
+  UNCONDITIONAL_CALL -> 004e4fd0
+004b9d0a POP EDI
+004b9d0b POP ESI
+004b9d0c RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)

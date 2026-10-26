@@ -1,0 +1,86 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 0068d090
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[0068d090, 0068d0e5]]
+Type provenance: No analyst type refinements
+
+
+bool __fastcall M5_0x68d090(int param_1)
+
+{
+  char cVar1;
+  int *piVar2;
+  int iVar3;
+  
+  if (*(int **)(param_1 + 0x38) != (int *)0x0) {
+    cVar1 = (**(code **)(**(int **)(param_1 + 0x38) + 0xc))();
+    if (cVar1 != '\0') {
+      return true;
+    }
+  }
+  piVar2 = (int *)(**(code **)(**(int **)(param_1 + -0x14) + 0x20))();
+  if (piVar2 != (int *)0x0) {
+    iVar3 = (**(code **)(*piVar2 + 0x14))();
+    if (iVar3 != 0) {
+      iVar3 = (**(code **)(*piVar2 + 0x14))();
+      if (*(char *)(iVar3 + 0x11) == '\x01') {
+        return false;
+      }
+    }
+  }
+  iVar3 = (**(code **)(**(int **)(param_1 + 0x34) + 0x30))();
+  return iVar3 != 1;
+}
+
+
+ASSEMBLY AND REFERENCES
+0068d090 PUSH EDI
+0068d091 MOV EDI,ECX
+0068d093 MOV EAX,dword ptr [EDI + 0x38]
+0068d096 TEST EAX,EAX
+0068d098 JZ 0x0068d0a9
+  CONDITIONAL_JUMP -> 0068d0a9
+0068d09a MOV ECX,EAX
+0068d09c MOV EAX,dword ptr [ECX]
+0068d09e CALL dword ptr [EAX + 0xc]
+0068d0a1 TEST AL,AL
+0068d0a3 JZ 0x0068d0a9
+  CONDITIONAL_JUMP -> 0068d0a9
+0068d0a5 MOV AL,0x1
+0068d0a7 POP EDI
+0068d0a8 RET
+0068d0a9 MOV ECX,dword ptr [EDI + -0x14]
+0068d0ac MOV EDX,dword ptr [ECX]
+0068d0ae PUSH ESI
+0068d0af CALL dword ptr [EDX + 0x20]
+0068d0b2 MOV ESI,EAX
+0068d0b4 TEST ESI,ESI
+0068d0b6 JZ 0x0068d0d5
+  CONDITIONAL_JUMP -> 0068d0d5
+0068d0b8 MOV EAX,dword ptr [ESI]
+0068d0ba MOV ECX,ESI
+0068d0bc CALL dword ptr [EAX + 0x14]
+0068d0bf TEST EAX,EAX
+0068d0c1 JZ 0x0068d0d5
+  CONDITIONAL_JUMP -> 0068d0d5
+0068d0c3 MOV EDX,dword ptr [ESI]
+0068d0c5 MOV ECX,ESI
+0068d0c7 CALL dword ptr [EDX + 0x14]
+0068d0ca CMP byte ptr [EAX + 0x11],0x1
+0068d0ce JNZ 0x0068d0d5
+  CONDITIONAL_JUMP -> 0068d0d5
+0068d0d0 POP ESI
+0068d0d1 XOR AL,AL
+0068d0d3 POP EDI
+0068d0d4 RET
+0068d0d5 MOV ECX,dword ptr [EDI + 0x34]
+0068d0d8 MOV EAX,dword ptr [ECX]
+0068d0da CALL dword ptr [EAX + 0x30]
+0068d0dd CMP EAX,0x1
+0068d0e0 POP ESI
+0068d0e1 SETNZ AL
+0068d0e4 POP EDI
+0068d0e5 RET
+
+ENTRY XREFS (bounded to decoded seeds)

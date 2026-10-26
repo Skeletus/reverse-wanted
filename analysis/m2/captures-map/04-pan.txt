@@ -1,0 +1,7 @@
+GPU: AdapterInfo { name: "AMD Radeon(TM) Vega 8 Graphics", vendor: 4098, device: 5592, device_type: IntegratedGpu, driver: "AMD proprietary driver", driver_info: "23.10.24.05 (AMD proprietary shader compiler)", backend: Vulkan }
+Camera operation: 04-pan
+Scripted camera control tests exercise shared camera math; they do not inject OS mouse input.
+Camera: Camera { target: Vec3(322.8313, 185.0125, -2484.6172), yaw: -0.70000005, pitch: 1.375, distance: 264.0982, limits: CameraLimits { near: 0.05, far: 3000.0, min_distance: 0.1, max_distance: 2000.0 } }
+View-projection (column-major): [1.1540574, 1.5255631, 0.12533325, 0.12533116, 0.0, 0.46967992, -0.98090947, -0.9808931, 0.9720498, -1.8112111, -0.1488008, -0.14879832, 2042.6057, -5079.562, 35.35858, 35.40799]
+Meshes: 156
+Triangles: 4307

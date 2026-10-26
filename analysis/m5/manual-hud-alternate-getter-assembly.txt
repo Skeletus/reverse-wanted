@@ -1,0 +1,199 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+006a3ee0 <.text+0x2a2ee0>:
+  6a3ee0:	c3                   	ret
+  6a3ee1:	cc                   	int3
+  6a3ee2:	cc                   	int3
+  6a3ee3:	cc                   	int3
+  6a3ee4:	cc                   	int3
+  6a3ee5:	cc                   	int3
+  6a3ee6:	cc                   	int3
+  6a3ee7:	cc                   	int3
+  6a3ee8:	cc                   	int3
+  6a3ee9:	cc                   	int3
+  6a3eea:	cc                   	int3
+  6a3eeb:	cc                   	int3
+  6a3eec:	cc                   	int3
+  6a3eed:	cc                   	int3
+  6a3eee:	cc                   	int3
+  6a3eef:	cc                   	int3
+  6a3ef0:	c2 04 00             	ret    0x4
+  6a3ef3:	cc                   	int3
+  6a3ef4:	cc                   	int3
+  6a3ef5:	cc                   	int3
+  6a3ef6:	cc                   	int3
+  6a3ef7:	cc                   	int3
+  6a3ef8:	cc                   	int3
+  6a3ef9:	cc                   	int3
+  6a3efa:	cc                   	int3
+  6a3efb:	cc                   	int3
+  6a3efc:	cc                   	int3
+  6a3efd:	cc                   	int3
+  6a3efe:	cc                   	int3
+  6a3eff:	cc                   	int3
+  6a3f00:	8b 41 08             	mov    eax,DWORD PTR [ecx+0x8]
+  6a3f03:	50                   	push   eax
+  6a3f04:	83 c1 ac             	add    ecx,0xffffffac
+  6a3f07:	e8 e4 aa 04 00       	call   0x6ee9f0
+  6a3f0c:	48                   	dec    eax
+  6a3f0d:	f7 d8                	neg    eax
+  6a3f0f:	1b c0                	sbb    eax,eax
+  6a3f11:	40                   	inc    eax
+  6a3f12:	c3                   	ret
+  6a3f13:	cc                   	int3
+  6a3f14:	cc                   	int3
+  6a3f15:	cc                   	int3
+  6a3f16:	cc                   	int3
+  6a3f17:	cc                   	int3
+  6a3f18:	cc                   	int3
+  6a3f19:	cc                   	int3
+  6a3f1a:	cc                   	int3
+  6a3f1b:	cc                   	int3
+  6a3f1c:	cc                   	int3
+  6a3f1d:	cc                   	int3
+  6a3f1e:	cc                   	int3
+  6a3f1f:	cc                   	int3
+  6a3f20:	d9 41 30             	fld    DWORD PTR [ecx+0x30]
+  6a3f23:	c3                   	ret
+  6a3f24:	cc                   	int3
+  6a3f25:	cc                   	int3
+  6a3f26:	cc                   	int3
+  6a3f27:	cc                   	int3
+  6a3f28:	cc                   	int3
+  6a3f29:	cc                   	int3
+  6a3f2a:	cc                   	int3
+  6a3f2b:	cc                   	int3
+  6a3f2c:	cc                   	int3
+  6a3f2d:	cc                   	int3
+  6a3f2e:	cc                   	int3
+  6a3f2f:	cc                   	int3
+  6a3f30:	83 e9 08             	sub    ecx,0x8
+  6a3f33:	e9 c8 c6 00 00       	jmp    0x6b0600
+  6a3f38:	cc                   	int3
+  6a3f39:	cc                   	int3
+  6a3f3a:	cc                   	int3
+  6a3f3b:	cc                   	int3
+  6a3f3c:	cc                   	int3
+  6a3f3d:	cc                   	int3
+  6a3f3e:	cc                   	int3
+  6a3f3f:	cc                   	int3
+  6a3f40:	83 e9 4c             	sub    ecx,0x4c
+  6a3f43:	e9 b8 c6 00 00       	jmp    0x6b0600
+  6a3f48:	cc                   	int3
+  6a3f49:	cc                   	int3
+  6a3f4a:	cc                   	int3
+  6a3f4b:	cc                   	int3
+  6a3f4c:	cc                   	int3
+  6a3f4d:	cc                   	int3
+  6a3f4e:	cc                   	int3
+  6a3f4f:	cc                   	int3
+  6a3f50:	83 e9 54             	sub    ecx,0x54
+  6a3f53:	e9 a8 c6 00 00       	jmp    0x6b0600
+  6a3f58:	cc                   	int3
+  6a3f59:	cc                   	int3
+  6a3f5a:	cc                   	int3
+  6a3f5b:	cc                   	int3
+  6a3f5c:	cc                   	int3
+  6a3f5d:	cc                   	int3
+  6a3f5e:	cc                   	int3
+  6a3f5f:	cc                   	int3
+  6a3f60:	8b 44 24 04          	mov    eax,DWORD PTR [esp+0x4]
+  6a3f64:	8b 00                	mov    eax,DWORD PTR [eax]
+  6a3f66:	56                   	push   esi
+  6a3f67:	8b f1                	mov    esi,ecx
+  6a3f69:	3b 05 a0 c5 92 00    	cmp    eax,DWORD PTR ds:0x92c5a0
+  6a3f6f:	75 2a                	jne    0x6a3f9b
+  6a3f71:	8b 46 34             	mov    eax,DWORD PTR [esi+0x34]
+  6a3f74:	8b 48 04             	mov    ecx,DWORD PTR [eax+0x4]
+  6a3f77:	68 20 40 40 00       	push   0x404020
+  6a3f7c:	e8 6f 1a f3 ff       	call   0x5d59f0
+  6a3f81:	89 46 60             	mov    DWORD PTR [esi+0x60],eax
+  6a3f84:	8b 46 34             	mov    eax,DWORD PTR [esi+0x34]
+  6a3f87:	8b 48 04             	mov    ecx,DWORD PTR [eax+0x4]
+  6a3f8a:	68 10 40 40 00       	push   0x404010
+  6a3f8f:	e8 5c 1a f3 ff       	call   0x5d59f0
+  6a3f94:	89 46 68             	mov    DWORD PTR [esi+0x68],eax
+  6a3f97:	5e                   	pop    esi
+  6a3f98:	c2 04 00             	ret    0x4
+  6a3f9b:	3b 05 b8 61 92 00    	cmp    eax,DWORD PTR ds:0x9261b8
+  6a3fa1:	75 17                	jne    0x6a3fba
+  6a3fa3:	8b 46 34             	mov    eax,DWORD PTR [esi+0x34]
+  6a3fa6:	8b 48 04             	mov    ecx,DWORD PTR [eax+0x4]
+  6a3fa9:	68 90 3f 40 00       	push   0x403f90
+  6a3fae:	e8 3d 1a f3 ff       	call   0x5d59f0
+  6a3fb3:	89 46 64             	mov    DWORD PTR [esi+0x64],eax
+  6a3fb6:	5e                   	pop    esi
+  6a3fb7:	c2 04 00             	ret    0x4
+  6a3fba:	3b 05 58 c6 92 00    	cmp    eax,DWORD PTR ds:0x92c658
+  6a3fc0:	75 2d                	jne    0x6a3fef
+  6a3fc2:	8b 46 34             	mov    eax,DWORD PTR [esi+0x34]
+  6a3fc5:	8b 48 04             	mov    ecx,DWORD PTR [eax+0x4]
+  6a3fc8:	68 40 40 40 00       	push   0x404040
+  6a3fcd:	e8 1e 1a f3 ff       	call   0x5d59f0
+  6a3fd2:	89 46 6c             	mov    DWORD PTR [esi+0x6c],eax
+  6a3fd5:	8b 46 34             	mov    eax,DWORD PTR [esi+0x34]
+  6a3fd8:	8b 48 04             	mov    ecx,DWORD PTR [eax+0x4]
+  6a3fdb:	68 50 56 44 00       	push   0x445650
+  6a3fe0:	e8 0b 1a f3 ff       	call   0x5d59f0
+  6a3fe5:	89 86 80 00 00 00    	mov    DWORD PTR [esi+0x80],eax
+  6a3feb:	5e                   	pop    esi
+  6a3fec:	c2 04 00             	ret    0x4
+  6a3fef:	3b 05 18 c6 92 00    	cmp    eax,DWORD PTR ds:0x92c618
+  6a3ff5:	75 17                	jne    0x6a400e
+  6a3ff7:	8b 46 34             	mov    eax,DWORD PTR [esi+0x34]
+  6a3ffa:	8b 48 04             	mov    ecx,DWORD PTR [eax+0x4]
+  6a3ffd:	68 00 50 40 00       	push   0x405000
+  6a4002:	e8 e9 19 f3 ff       	call   0x5d59f0
+  6a4007:	89 46 78             	mov    DWORD PTR [esi+0x78],eax
+  6a400a:	5e                   	pop    esi
+  6a400b:	c2 04 00             	ret    0x4
+  6a400e:	3b 05 f0 c5 92 00    	cmp    eax,DWORD PTR ds:0x92c5f0
+  6a4014:	75 18                	jne    0x6a402e
+  6a4016:	8d 4e 70             	lea    ecx,[esi+0x70]
+  6a4019:	51                   	push   ecx
+  6a401a:	8b 4e 34             	mov    ecx,DWORD PTR [esi+0x34]
+  6a401d:	e8 fe 9f d6 ff       	call   0x40e020
+  6a4022:	8b 4e 34             	mov    ecx,DWORD PTR [esi+0x34]
+  6a4025:	8d 56 74             	lea    edx,[esi+0x74]
+  6a4028:	52                   	push   edx
+  6a4029:	e8 12 5c f6 ff       	call   0x609c40
+  6a402e:	5e                   	pop    esi
+  6a402f:	c2 04 00             	ret    0x4
+  6a4032:	cc                   	int3
+  6a4033:	cc                   	int3
+  6a4034:	cc                   	int3
+  6a4035:	cc                   	int3
+  6a4036:	cc                   	int3
+  6a4037:	cc                   	int3
+  6a4038:	cc                   	int3
+  6a4039:	cc                   	int3
+  6a403a:	cc                   	int3
+  6a403b:	cc                   	int3
+  6a403c:	cc                   	int3
+  6a403d:	cc                   	int3
+  6a403e:	cc                   	int3
+  6a403f:	cc                   	int3
+  6a4040:	a1 c8 85 98 00       	mov    eax,ds:0x9885c8
+  6a4045:	85 c0                	test   eax,eax
+  6a4047:	75 1f                	jne    0x6a4068
+  6a4049:	8b 44 24 04          	mov    eax,DWORD PTR [esp+0x4]
+  6a404d:	3b 41 5c             	cmp    eax,DWORD PTR [ecx+0x5c]
+  6a4050:	75 16                	jne    0x6a4068
+  6a4052:	8a 41 2d             	mov    al,BYTE PTR [ecx+0x2d]
+  6a4055:	84 c0                	test   al,al
+  6a4057:	75 0f                	jne    0x6a4068
+  6a4059:	8b 44 24 08          	mov    eax,DWORD PTR [esp+0x8]
+  6a405d:	8b 11                	mov    edx,DWORD PTR [ecx]
+  6a405f:	50                   	push   eax
+  6a4060:	ff 52 28             	call   DWORD PTR [edx+0x28]
+  6a4063:	b0 01                	mov    al,0x1
+  6a4065:	c2 08 00             	ret    0x8
+  6a4068:	32 c0                	xor    al,al
+  6a406a:	c2 08 00             	ret    0x8
+  6a406d:	cc                   	int3
+  6a406e:	cc                   	int3
+  6a406f:	cc                   	int3

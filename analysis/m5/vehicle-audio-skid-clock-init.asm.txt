@@ -1,0 +1,35 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+0081e639 <.text+0x41d639>:
+  81e639:	83 3d e0 1f 9c 00 00 	cmp    DWORD PTR ds:0x9c1fe0,0x0
+  81e640:	56                   	push   esi
+  81e641:	57                   	push   edi
+  81e642:	75 54                	jne    0x81e698
+  81e644:	53                   	push   ebx
+  81e645:	33 db                	xor    ebx,ebx
+  81e647:	6a 27                	push   0x27
+  81e649:	43                   	inc    ebx
+  81e64a:	59                   	pop    ecx
+  81e64b:	66 c7 05 44 20 9c 00 	mov    WORD PTR ds:0x9c2044,0x10
+  81e652:	10 00 
+  81e654:	c6 05 63 20 9c 00 5a 	mov    BYTE PTR ds:0x9c2063,0x5a
+  81e65b:	88 1d 54 20 9c 00    	mov    BYTE PTR ds:0x9c2054,bl
+  81e661:	c6 05 4f 20 9c 00 00 	mov    BYTE PTR ds:0x9c204f,0x0
+  81e668:	c7 05 50 20 9c 00 00 	mov    DWORD PTR ds:0x9c2050,0xbf800000
+  81e66f:	00 80 bf 
+  81e672:	be 3c 20 9c 00       	mov    esi,0x9c203c
+  81e677:	bf ec 20 9c 00       	mov    edi,0x9c20ec
+  81e67c:	f3 a5                	rep movs DWORD PTR es:[edi],DWORD PTR ds:[esi]
+  81e67e:	e8 c4 05 00 00       	call   0x81ec47
+  81e683:	3b c3                	cmp    eax,ebx
+  81e685:	74 0a                	je     0x81e691
+  81e687:	e8 ac 06 00 00       	call   0x81ed38
+  81e68c:	a3 e4 1f 9c 00       	mov    ds:0x9c1fe4,eax
+  81e691:	89 1d e0 1f 9c 00    	mov    DWORD PTR ds:0x9c1fe0,ebx
+  81e697:	5b                   	pop    ebx
+  81e698:	8b 7c 24 0c          	mov    edi,DWORD PTR [esp+0xc]
+  81e69c:	a1 e4 1f 9c        	mov    eax,ds:0x9c1fe4

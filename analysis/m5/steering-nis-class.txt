@@ -1,0 +1,40 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+00623f60 <.text+0x222f60>:
+  623f60:	c7 01 f8 66 8a 00    	mov    DWORD PTR [ecx],0x8a66f8
+  623f66:	c3                   	ret
+  623f67:	cc                   	int3
+  623f68:	cc                   	int3
+  623f69:	cc                   	int3
+  623f6a:	cc                   	int3
+  623f6b:	cc                   	int3
+  623f6c:	cc                   	int3
+  623f6d:	cc                   	int3
+  623f6e:	cc                   	int3
+  623f6f:	cc                   	int3
+  623f70:	b8 30 72 8a 00       	mov    eax,0x8a7230
+  623f75:	c3                   	ret
+  623f76:	cc                   	int3
+  623f77:	cc                   	int3
+  623f78:	cc                   	int3
+  623f79:	cc                   	int3
+  623f7a:	cc                   	int3
+  623f7b:	cc                   	int3
+  623f7c:	cc                   	int3
+  623f7d:	cc                   	int3
+  623f7e:	cc                   	int3
+  623f7f:	cc                   	int3
+  623f80:	6a ff                	push   0xffffffff
+  623f82:	68 b8 72 87 00       	push   0x8772b8
+  623f87:	64 a1 00 00 00 00    	mov    eax,fs:0x0
+  623f8d:	50                   	push   eax
+  623f8e:	64 89 25 00 00 00 00 	mov    DWORD PTR fs:0x0,esp
+  623f95:	83 ec 08             	sub    esp,0x8
+  623f98:	53                   	push   ebx
+  623f99:	57                   	push   edi
+  623f9a:	8b f9                	mov    edi,ecx
+  623f9c:	89 7c 24 0c          	mov    DWORD PTR [esp+0xc],edi

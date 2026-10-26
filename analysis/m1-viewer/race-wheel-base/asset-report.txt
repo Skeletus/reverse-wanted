@@ -1,0 +1,62 @@
+BMW M3 GTR standalone Rust asset assembly
+Source coordinates X-forward/Y-left/Z-up -> viewer [X,Z,-Y]. Original body vertices are already in vehicle space; uninterpreted header matrices are not applied.
+LOD selection: named _A; no native LOD behavior claimed. BASE duplicates six separately selected window solids. DAMAGE0, DECAL, DRIVER explicitly excluded.
+Rendering policy: static silver paint, no vinyl compositor; simplified glass and lighting, no original shader equivalence.
+
+Game root: D:\NFS MW\Need for Speed Most Wanted 2005
+Car variant: BMWM3GTRE46
+Native wheel vectors (source coordinates) [[1.6, 0.91, 0.0, 0.33], [1.6, -0.91, 0.0, 0.33], [-1.13, -0.91, 0.0, 0.33], [-1.13, 0.91, 0.0, 0.33]]; attribute layout offset 0x3ce70. Initial pose uses their exact xyz, left wheel rotated 180 degrees around source Z. This static pose is not suspension reconstruction. Brake marker offsets front=[0.0, 0.060895164, 0.0], rear=[0.0, 0.060847957, 0.0].
+Texture registry: 11 original BMW textures; 136 total unique keys including global pack.
+BMWM3GTRE46_KIT00_REAR_LEFT_WINDOW_A draw 0 WINDOW_LEFT_REAR: triangles=17 slot=0 sourcekey=7B220DDF; original GLOBAL/GLOBALB.BUN:WINDOW_FRONT [7B220DDF]
+BMWM3GTRE46_KIT00_REAR_LEFT_WINDOW_A draw 1 WINDOW_LEFT_REAR_MASK: triangles=40 slot=1 sourcekey=1B049702; original GLOBAL/GLOBALB.BUN:WINDOW_MASK [1B049702]
+BMWM3GTRE46_KIT00_RIGHT_HEADLIGHT_GLASS_A draw 0 RIGHT_HEADLIGHT_KIT00_GLASS: triangles=70 slot=0 sourcekey=F68EF19F; viewer-policy clear lens for HEADLIGHT_GLASS_RIGHT; missing stored target BMWM3GTRE46_KIT00_HEADLIGHT_GLASS_OFF [3D870864]; original glass shader not reproduced
+BMWM3GTRE46_KIT00_RIGHT_BRAKELIGHT_A draw 0 RIGHT_BRAKELIGHT_KIT00_BULB: triangles=63 slot=0 sourcekey=02B52399; native stock light alias BRAKELIGHT_RIGHT -> BMWM3GTRE46_KIT00_BRAKELIGHT_OFF [051AE6DE], original BMWM3GTR/TEXTURES.BIN
+BMWM3GTRE46_KIT00_RIGHT_BRAKELIGHT_A draw 1 RIGHT_BRAKELIGHT_KIT00_MOLDINGS: triangles=72 slot=0 sourcekey=02B52399; native stock light alias BRAKELIGHT_RIGHT -> BMWM3GTRE46_KIT00_BRAKELIGHT_OFF [051AE6DE], original BMWM3GTR/TEXTURES.BIN
+BMWM3GTRE46_KIT00_LEFT_HEADLIGHT_GLASS_A draw 0 LEFT_HEADLIGHT_KIT00_GLASS: triangles=70 slot=0 sourcekey=267D188C; viewer-policy clear lens for HEADLIGHT_GLASS_LEFT; missing stored target BMWM3GTRE46_KIT00_HEADLIGHT_GLASS_OFF [3D870864]; original glass shader not reproduced
+BMWM3GTRE46_KIT00_FRONT_TIRE_A draw 0 TIRE_KIT00_SIDEWALL: triangles=195 slot=0 sourcekey=E7B4B9F4; original BMWM3GTR/TEXTURES.BIN:BMWM3GTRE46_TIRE [E7B4B9F4]
+BMWM3GTRE46_KIT00_FRONT_TIRE_A draw 1 RIM_KIT00_SILVER: triangles=909 slot=0 sourcekey=E7B4B9F4; original BMWM3GTR/TEXTURES.BIN:BMWM3GTRE46_TIRE [E7B4B9F4]
+BMWM3GTRE46_KIT00_FRONT_TIRE_A draw 2 RIM_KIT00_DULL_PLASTIC: triangles=30 slot=0 sourcekey=E7B4B9F4; original BMWM3GTR/TEXTURES.BIN:BMWM3GTRE46_TIRE [E7B4B9F4]
+BMWM3GTRE46_KIT00_FRONT_TIRE_A draw 3 TIRE_KIT00_BACK: triangles=2 slot=4 sourcekey=E38806E3; original GLOBAL/GLOBALB.BUN:TIRE_BACK [E38806E3]
+BMWM3GTRE46_KIT00_FRONT_TIRE_A draw 4 TIRE_KIT00_TREAD: triangles=60 slot=2 sourcekey=03C906EF; original GLOBAL/GLOBALB.BUN:TREAD [03C906EF]
+BMWM3GTRE46_KIT00_REAR_WINDOW_A draw 0 WINDOW_REAR: triangles=44 slot=1 sourcekey=7B220DDF; original GLOBAL/GLOBALB.BUN:WINDOW_FRONT [7B220DDF]
+BMWM3GTRE46_KIT00_REAR_WINDOW_A draw 1 WINDOW_REAR_MASK: triangles=64 slot=0 sourcekey=1B049702; original GLOBAL/GLOBALB.BUN:WINDOW_MASK [1B049702]
+BMWM3GTRE46_KIT00_INTERIOR_A draw 0 INTERIOR: triangles=1000 slot=0 sourcekey=2590276C; original BMWM3GTR/TEXTURES.BIN:BMWM3GTRE46_INTERIOR [2590276C]
+BMWM3GTRE46_KIT00_INTERIOR_A draw 1 INTERIOR: triangles=169 slot=0 sourcekey=2590276C; original BMWM3GTR/TEXTURES.BIN:BMWM3GTRE46_INTERIOR [2590276C]
+BMWM3GTRE46_KIT00_REAR_RIGHT_WINDOW_A draw 0 WINDOW_RIGHT_REAR: triangles=17 slot=0 sourcekey=7B220DDF; original GLOBAL/GLOBALB.BUN:WINDOW_FRONT [7B220DDF]
+BMWM3GTRE46_KIT00_REAR_RIGHT_WINDOW_A draw 1 WINDOW_RIGHT_REAR_MASK: triangles=40 slot=1 sourcekey=1B049702; original GLOBAL/GLOBALB.BUN:WINDOW_MASK [1B049702]
+BMWM3GTRE46_KIT00_FRONT_BRAKE_A draw 0 BRAKE_KIT00_CALIPER_DECAL: triangles=51 slot=1 sourcekey=E7B0E36C; original BMWM3GTR/TEXTURES.BIN:BMWM3GTRE46_MISC [E7B0E36C]
+BMWM3GTRE46_KIT00_FRONT_BRAKE_A draw 1 BRAKE_STYLE03_ROTOR: triangles=56 slot=0 sourcekey=7811C149; original GLOBAL/GLOBALB.BUN:ROTOR4 [7811C149]
+BMWM3GTRE46_KIT00_LEFT_BRAKELIGHT_A draw 0 LEFT_BRAKELIGHT_KIT00_BULB: triangles=63 slot=0 sourcekey=D947F346; native stock light alias BRAKELIGHT_LEFT -> BMWM3GTRE46_KIT00_BRAKELIGHT_OFF [051AE6DE], original BMWM3GTR/TEXTURES.BIN
+BMWM3GTRE46_KIT00_LEFT_BRAKELIGHT_A draw 1 LEFT_BRAKELIGHT_KIT00_MOLDINGS: triangles=72 slot=0 sourcekey=D947F346; native stock light alias BRAKELIGHT_LEFT -> BMWM3GTRE46_KIT00_BRAKELIGHT_OFF [051AE6DE], original BMWM3GTR/TEXTURES.BIN
+BMWM3GTRE46_KIT00_RIGHT_HEADLIGHT_A draw 0 RIGHT_HEADLIGHT_KIT00_BULB: triangles=65 slot=0 sourcekey=A532FC46; native stock light alias HEADLIGHT_RIGHT -> BMWM3GTRE46_KIT00_HEADLIGHT_ON [E626DA6D], original BMWM3GTR/TEXTURES.BIN
+BMWM3GTRE46_KIT00_RIGHT_HEADLIGHT_A draw 1 RIGHT_HEADLIGHT_KIT00_DULL_PLASTIC: triangles=68 slot=0 sourcekey=A532FC46; native stock light alias HEADLIGHT_RIGHT -> BMWM3GTRE46_KIT00_HEADLIGHT_ON [E626DA6D], original BMWM3GTR/TEXTURES.BIN
+BMWM3GTRE46_KIT00_RIGHT_HEADLIGHT_A draw 2 RIGHT_HEADLIGHT_KIT00_MOLDINGS: triangles=65 slot=0 sourcekey=A532FC46; native stock light alias HEADLIGHT_RIGHT -> BMWM3GTRE46_KIT00_HEADLIGHT_ON [E626DA6D], original BMWM3GTR/TEXTURES.BIN
+BMWM3GTRE46_KIT00_BODY_A draw 0 BODY_ALUMINUM: triangles=294 slot=1 sourcekey=E7B0E36C; original BMWM3GTR/TEXTURES.BIN:BMWM3GTRE46_MISC [E7B0E36C]
+BMWM3GTRE46_KIT00_BODY_A draw 1 BODY_CHROME: triangles=438 slot=1 sourcekey=E7B0E36C; original BMWM3GTR/TEXTURES.BIN:BMWM3GTRE46_MISC [E7B0E36C]
+BMWM3GTRE46_KIT00_BODY_A draw 2 BODY_MOLDING: triangles=280 slot=1 sourcekey=E7B0E36C; original BMWM3GTR/TEXTURES.BIN:BMWM3GTRE46_MISC [E7B0E36C]
+BMWM3GTRE46_KIT00_BODY_A draw 3 DOORLINE: triangles=507 slot=7 sourcekey=CC772AFB; original GLOBAL/GLOBALB.BUN:DOORLINE [CC772AFB]
+BMWM3GTRE46_KIT00_BODY_A draw 4 BODY_TOP: triangles=1000 slot=0 sourcekey=DE3AD3C6; viewer-policy silver paint for runtime-generated BMWM3GTR_SKIN1; vinyl/paint compositor not reconstructed
+BMWM3GTRE46_KIT00_BODY_A draw 5 BODY_REAR: triangles=1000 slot=0 sourcekey=DE3AD3C6; viewer-policy silver paint for runtime-generated BMWM3GTR_SKIN1; vinyl/paint compositor not reconstructed
+BMWM3GTRE46_KIT00_BODY_A draw 6 BODY_LEFT: triangles=1000 slot=0 sourcekey=DE3AD3C6; viewer-policy silver paint for runtime-generated BMWM3GTR_SKIN1; vinyl/paint compositor not reconstructed
+BMWM3GTRE46_KIT00_BODY_A draw 7 BODY_REAR: triangles=1000 slot=0 sourcekey=DE3AD3C6; viewer-policy silver paint for runtime-generated BMWM3GTR_SKIN1; vinyl/paint compositor not reconstructed
+BMWM3GTRE46_KIT00_BODY_A draw 8 BODY: triangles=1000 slot=0 sourcekey=DE3AD3C6; viewer-policy silver paint for runtime-generated BMWM3GTR_SKIN1; vinyl/paint compositor not reconstructed
+BMWM3GTRE46_KIT00_BODY_A draw 9 BODY_LEFT: triangles=534 slot=0 sourcekey=DE3AD3C6; viewer-policy silver paint for runtime-generated BMWM3GTR_SKIN1; vinyl/paint compositor not reconstructed
+BMWM3GTRE46_KIT00_BODY_A draw 10 BODY_PLAINNOTHING: triangles=138 slot=4 sourcekey=1B049702; original GLOBAL/GLOBALB.BUN:WINDOW_MASK [1B049702]
+BMWM3GTRE46_KIT00_BODY_A draw 11 LICENSE_PLATE: triangles=2 slot=6 sourcekey=4C95C6F8; original GLOBAL/GLOBALB.BUN:LICENSEPLATE [4C95C6F8]
+BMWM3GTRE46_KIT00_BODY_A draw 12 BADGING: triangles=214 slot=9 sourcekey=23EF5D6C; original BMWM3GTR/TEXTURES.BIN:BMWM3GTRE46_BADGING [23EF5D6C]
+BMWM3GTRE46_KIT00_BODY_A draw 13 BOTTOM: triangles=65 slot=5 sourcekey=BD1F0E0A; original GLOBAL/GLOBALB.BUN:CARBOTTOM [BD1F0E0A]
+BMWM3GTRE46_KIT00_BODY_A draw 14 CARBONFIBRE_HOOD: triangles=16 slot=2 sourcekey=721AFF7C; original GLOBAL/GLOBALB.BUN:CARBONFIBRE [721AFF7C]
+BMWM3GTRE46_KIT00_BODY_A draw 15 BODY_DULL_PLASTIC: triangles=807 slot=1 sourcekey=E7B0E36C; original BMWM3GTR/TEXTURES.BIN:BMWM3GTRE46_MISC [E7B0E36C]
+BMWM3GTRE46_KIT00_FRONT_LEFT_WINDOW_A draw 0 WINDOW_LEFT_FRONT: triangles=11 slot=0 sourcekey=7B220DDF; original GLOBAL/GLOBALB.BUN:WINDOW_FRONT [7B220DDF]
+BMWM3GTRE46_KIT00_FRONT_WINDOW_A draw 0 WINDOW_FRONT: triangles=56 slot=0 sourcekey=7B220DDF; original GLOBAL/GLOBALB.BUN:WINDOW_FRONT [7B220DDF]
+BMWM3GTRE46_KIT00_FRONT_WINDOW_A draw 1 WINDOW_FRONT_MASK: triangles=58 slot=1 sourcekey=1B049702; original GLOBAL/GLOBALB.BUN:WINDOW_MASK [1B049702]
+BMWM3GTRE46_KIT00_LEFT_HEADLIGHT_A draw 0 LEFT_HEADLIGHT_KIT00_BULB: triangles=65 slot=0 sourcekey=A7E6EA53; native stock light alias HEADLIGHT_LEFT -> BMWM3GTRE46_KIT00_HEADLIGHT_ON [E626DA6D], original BMWM3GTR/TEXTURES.BIN
+BMWM3GTRE46_KIT00_LEFT_HEADLIGHT_A draw 1 LEFT_HEADLIGHT_KIT00_DULL_PLASTIC: triangles=66 slot=0 sourcekey=A7E6EA53; native stock light alias HEADLIGHT_LEFT -> BMWM3GTRE46_KIT00_HEADLIGHT_ON [E626DA6D], original BMWM3GTR/TEXTURES.BIN
+BMWM3GTRE46_KIT00_LEFT_HEADLIGHT_A draw 2 LEFT_HEADLIGHT_KIT00_MOLDINGS: triangles=67 slot=0 sourcekey=A7E6EA53; native stock light alias HEADLIGHT_LEFT -> BMWM3GTRE46_KIT00_HEADLIGHT_ON [E626DA6D], original BMWM3GTR/TEXTURES.BIN
+BMWM3GTRE46_KIT00_REAR_BRAKE_A draw 0 BRAKE_KIT00_CALIPER: triangles=18 slot=0 sourcekey=E7B0E36C; original BMWM3GTR/TEXTURES.BIN:BMWM3GTRE46_MISC [E7B0E36C]
+BMWM3GTRE46_KIT00_REAR_BRAKE_A draw 1 BRAKE_KIT00_CALIPER_DECAL: triangles=51 slot=0 sourcekey=E7B0E36C; original BMWM3GTR/TEXTURES.BIN:BMWM3GTRE46_MISC [E7B0E36C]
+BMWM3GTRE46_KIT00_REAR_BRAKE_A draw 2 BRAKE_STYLE03_ROTOR: triangles=38 slot=1 sourcekey=7811C149; original GLOBAL/GLOBALB.BUN:ROTOR4 [7811C149]
+BMWM3GTRE46_KIT00_FRONT_RIGHT_WINDOW_A draw 0 WINDOW_RIGHT_FRONT: triangles=11 slot=0 sourcekey=7B220DDF; original GLOBAL/GLOBALB.BUN:WINDOW_FRONT [7B220DDF]
+
+Selected 17/98 solids, 13754 source vertices, 70 draw meshes, 15840 triangles, 20 material keys. All selected index ranges and texture slots bounds-checked.
+Wheel anchors and brake markers are original assets; the static pose and renderer policies require visual validation.

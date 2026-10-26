@@ -1,0 +1,7 @@
+[package]
+name = "rockport-inventory"
+version = "0.1.0"
+edition = "2021"
+[workspace]
+[dependencies]
+nfsmw-formats = { path = "../../../crates/nfsmw-formats" }

@@ -1,0 +1,167 @@
+
+D:\NFS MW\Need for Speed Most Wanted 2005\scripts\NFSMostWanted.WidescreenFix.asi:     file format pei-i386
+
+
+Disassembly of section .text:
+
+1000e300 <.text+0xd300>:
+1000e300:	ff 6a 30             	jmp    FWORD PTR [edx+0x30]
+1000e303:	0f ae e8             	lfence
+1000e306:	e8 0e af 00 00       	call   0x10019219
+1000e30b:	83 c4 04             	add    esp,0x4
+1000e30e:	89 00                	mov    DWORD PTR [eax],eax
+1000e310:	89 40 04             	mov    DWORD PTR [eax+0x4],eax
+1000e313:	89 40 08             	mov    DWORD PTR [eax+0x8],eax
+1000e316:	66 c7 40 0c 01 01    	mov    WORD PTR [eax+0xc],0x101
+1000e31c:	89 85 f4 fd ff ff    	mov    DWORD PTR [ebp-0x20c],eax
+1000e322:	6a 00                	push   0x0
+1000e324:	68 9c f4 03 10       	push   0x1003f49c
+1000e329:	8d 8d dc fd ff ff    	lea    ecx,[ebp-0x224]
+1000e32f:	c6 45 fc 01          	mov    BYTE PTR [ebp-0x4],0x1
+1000e333:	e8 78 a7 ff ff       	call   0x10008ab0
+1000e338:	6a 00                	push   0x0
+1000e33a:	83 ec 08             	sub    esp,0x8
+1000e33d:	c7 45 fc 02 00 00 00 	mov    DWORD PTR [ebp-0x4],0x2
+1000e344:	8b c4                	mov    eax,esp
+1000e346:	8d 8d dc fd ff ff    	lea    ecx,[ebp-0x224]
+1000e34c:	83 ec 08             	sub    esp,0x8
+1000e34f:	c7 00 bc f9 03 10    	mov    DWORD PTR [eax],0x1003f9bc
+1000e355:	c7 40 04 04 00 00 00 	mov    DWORD PTR [eax+0x4],0x4
+1000e35c:	8b c4                	mov    eax,esp
+1000e35e:	c7 00 90 f9 03 10    	mov    DWORD PTR [eax],0x1003f990
+1000e364:	c7 40 04 04 00 00 00 	mov    DWORD PTR [eax+0x4],0x4
+1000e36b:	e8 b0 4b 00 00       	call   0x10012f20
+1000e370:	a3 4c 62 05 10       	mov    ds:0x1005624c,eax
+1000e375:	8d 8d dc fd ff ff    	lea    ecx,[ebp-0x224]
+1000e37b:	6a 00                	push   0x0
+1000e37d:	83 ec 08             	sub    esp,0x8
+1000e380:	8b c4                	mov    eax,esp
+1000e382:	83 ec 08             	sub    esp,0x8
+1000e385:	c7 00 c4 f9 03 10    	mov    DWORD PTR [eax],0x1003f9c4
+1000e38b:	c7 40 04 04 00 00 00 	mov    DWORD PTR [eax+0x4],0x4
+1000e392:	8b c4                	mov    eax,esp
+1000e394:	c7 00 90 f9 03 10    	mov    DWORD PTR [eax],0x1003f990
+1000e39a:	c7 40 04 04 00 00 00 	mov    DWORD PTR [eax+0x4],0x4
+1000e3a1:	e8 7a 4b 00 00       	call   0x10012f20
+1000e3a6:	a3 50 62 05 10       	mov    ds:0x10056250,eax
+1000e3ab:	8d 8d dc fd ff ff    	lea    ecx,[ebp-0x224]
+1000e3b1:	6a 01                	push   0x1
+1000e3b3:	83 ec 08             	sub    esp,0x8
+1000e3b6:	8b c4                	mov    eax,esp
+1000e3b8:	83 ec 08             	sub    esp,0x8
+1000e3bb:	c7 00 cc f9 03 10    	mov    DWORD PTR [eax],0x1003f9cc
+1000e3c1:	c7 40 04 06 00 00 00 	mov    DWORD PTR [eax+0x4],0x6
+1000e3c8:	8b c4                	mov    eax,esp
+1000e3ca:	c7 00 90 f9 03 10    	mov    DWORD PTR [eax],0x1003f990
+1000e3d0:	c7 40 04 04 00 00 00 	mov    DWORD PTR [eax+0x4],0x4
+1000e3d7:	e8 44 4b 00 00       	call   0x10012f20
+1000e3dc:	85 c0                	test   eax,eax
+1000e3de:	8d 8d dc fd ff ff    	lea    ecx,[ebp-0x224]
+1000e3e4:	6a 01                	push   0x1
+1000e3e6:	0f 95 85 d2 fc ff ff 	setne  BYTE PTR [ebp-0x32e]
+1000e3ed:	83 ec 08             	sub    esp,0x8
+1000e3f0:	8b c4                	mov    eax,esp
+1000e3f2:	83 ec 08             	sub    esp,0x8
+1000e3f5:	c7 00 d4 f9 03 10    	mov    DWORD PTR [eax],0x1003f9d4
+1000e3fb:	c7 40 04 06 00 00 00 	mov    DWORD PTR [eax+0x4],0x6
+1000e402:	8b c4                	mov    eax,esp
+1000e404:	c7 00 90 f9 03 10    	mov    DWORD PTR [eax],0x1003f990
+1000e40a:	c7 40 04 04 00 00 00 	mov    DWORD PTR [eax+0x4],0x4
+1000e411:	e8 0a 4b 00 00       	call   0x10012f20
+1000e416:	85 c0                	test   eax,eax
+1000e418:	6a 01                	push   0x1
+1000e41a:	0f 95 85 d1 fc ff ff 	setne  BYTE PTR [ebp-0x32f]
+1000e421:	83 ec 08             	sub    esp,0x8
+1000e424:	8b c4                	mov    eax,esp
+1000e426:	c7 00 dc f9 03 10    	mov    DWORD PTR [eax],0x1003f9dc
+1000e42c:	c7 40 04 11 00 00 00 	mov    DWORD PTR [eax+0x4],0x11
+1000e433:	8d 8d dc fd ff ff    	lea    ecx,[ebp-0x224]
+1000e439:	83 ec 08             	sub    esp,0x8
+1000e43c:	8b c4                	mov    eax,esp
+1000e43e:	c7 00 90 f9 03 10    	mov    DWORD PTR [eax],0x1003f990
+1000e444:	c7 40 04 04 00 00 00 	mov    DWORD PTR [eax+0x4],0x4
+1000e44b:	e8 d0 4a 00 00       	call   0x10012f20
+1000e450:	83 f8 01             	cmp    eax,0x1
+1000e453:	8d 8d dc fd ff ff    	lea    ecx,[ebp-0x224]
+1000e459:	6a 01                	push   0x1
+1000e45b:	0f 94 85 d0 fc ff ff 	sete   BYTE PTR [ebp-0x330]
+1000e462:	83 ec 08             	sub    esp,0x8
+1000e465:	8b c4                	mov    eax,esp
+1000e467:	83 ec 08             	sub    esp,0x8
+1000e46a:	c7 00 f0 f9 03 10    	mov    DWORD PTR [eax],0x1003f9f0
+1000e470:	c7 40 04 11 00 00 00 	mov    DWORD PTR [eax+0x4],0x11
+1000e477:	8b c4                	mov    eax,esp
+1000e479:	c7 00 90 f9 03 10    	mov    DWORD PTR [eax],0x1003f990
+1000e47f:	c7 40 04 04 00 00 00 	mov    DWORD PTR [eax+0x4],0x4
+1000e486:	e8 95 4a 00 00       	call   0x10012f20
+1000e48b:	83 f8 01             	cmp    eax,0x1
+1000e48e:	8d 8d dc fd ff ff    	lea    ecx,[ebp-0x224]
+1000e494:	6a 01                	push   0x1
+1000e496:	0f 94 85 cf fc ff ff 	sete   BYTE PTR [ebp-0x331]
+1000e49d:	83 ec 08             	sub    esp,0x8
+1000e4a0:	8b c4                	mov    eax,esp
+1000e4a2:	83 ec 08             	sub    esp,0x8
+1000e4a5:	c7 00 04 fa 03 10    	mov    DWORD PTR [eax],0x1003fa04
+1000e4ab:	c7 40 04 07 00 00 00 	mov    DWORD PTR [eax+0x4],0x7
+1000e4b2:	8b c4                	mov    eax,esp
+1000e4b4:	c7 00 90 f9 03 10    	mov    DWORD PTR [eax],0x1003f990
+1000e4ba:	c7 40 04 04 00 00 00 	mov    DWORD PTR [eax+0x4],0x4
+1000e4c1:	e8 5a 4a 00 00       	call   0x10012f20
+1000e4c6:	68 00 04 00 00       	push   0x400
+1000e4cb:	83 ec 08             	sub    esp,0x8
+1000e4ce:	89 85 e4 fc ff ff    	mov    DWORD PTR [ebp-0x31c],eax
+1000e4d4:	8b cc                	mov    ecx,esp
+1000e4d6:	83 ec 08             	sub    esp,0x8
+1000e4d9:	8b c4                	mov    eax,esp
+1000e4db:	c7 01 0c fa 03 10    	mov    DWORD PTR [ecx],0x1003fa0c
+1000e4e1:	c7 41 04 0a 00 00 00 	mov    DWORD PTR [ecx+0x4],0xa
+1000e4e8:	8d 8d dc fd ff ff    	lea    ecx,[ebp-0x224]
+1000e4ee:	c7 00 18 fa 03 10    	mov    DWORD PTR [eax],0x1003fa18
+1000e4f4:	c7 40 04 04 00 00 00 	mov    DWORD PTR [eax+0x4],0x4
+1000e4fb:	e8 20 4a 00 00       	call   0x10012f20
+1000e500:	6a 01                	push   0x1
+1000e502:	83 ec 08             	sub    esp,0x8
+1000e505:	89 85 d4 fc ff ff    	mov    DWORD PTR [ebp-0x32c],eax
+1000e50b:	8b cc                	mov    ecx,esp
+1000e50d:	83 ec 08             	sub    esp,0x8
+1000e510:	8b c4                	mov    eax,esp
+1000e512:	c7 01 20 fa 03 10    	mov    DWORD PTR [ecx],0x1003fa20
+1000e518:	c7 41 04 0a 00 00 00 	mov    DWORD PTR [ecx+0x4],0xa
+1000e51f:	8d 8d dc fd ff ff    	lea    ecx,[ebp-0x224]
+1000e525:	c7 00 18 fa 03 10    	mov    DWORD PTR [eax],0x1003fa18
+1000e52b:	c7 40 04 04 00 00 00 	mov    DWORD PTR [eax+0x4],0x4
+1000e532:	e8 e9 49 00 00       	call   0x10012f20
+1000e537:	85 c0                	test   eax,eax
+1000e539:	8d 8d dc fd ff ff    	lea    ecx,[ebp-0x224]
+1000e53f:	6a 00                	push   0x0
+1000e541:	0f 95 85 eb fc ff ff 	setne  BYTE PTR [ebp-0x315]
+1000e548:	83 ec 08             	sub    esp,0x8
+1000e54b:	8b c4                	mov    eax,esp
+1000e54d:	83 ec 08             	sub    esp,0x8
+1000e550:	c7 00 2c fa 03 10    	mov    DWORD PTR [eax],0x1003fa2c
+1000e556:	c7 40 04 10 00 00 00 	mov    DWORD PTR [eax+0x4],0x10
+1000e55d:	8b c4                	mov    eax,esp
+1000e55f:	c7 00 18 fa 03 10    	mov    DWORD PTR [eax],0x1003fa18
+1000e565:	c7 40 04 04 00 00 00 	mov    DWORD PTR [eax+0x4],0x4
+1000e56c:	e8 af 49 00 00       	call   0x10012f20
+1000e571:	85 c0                	test   eax,eax
+1000e573:	6a 01                	push   0x1
+1000e575:	0f 95 85 d3 fc ff ff 	setne  BYTE PTR [ebp-0x32d]
+1000e57c:	83 ec 08             	sub    esp,0x8
+1000e57f:	8b c4                	mov    eax,esp
+1000e581:	83 ec 08             	sub    esp,0x8
+1000e584:	c7 00 40 fa 03 10    	mov    DWORD PTR [eax],0x1003fa40
+1000e58a:	c7 40 04 11 00 00 00 	mov    DWORD PTR [eax+0x4],0x11
+1000e591:	8b c4                	mov    eax,esp
+1000e593:	c7 00 18 fa 03 10    	mov    DWORD PTR [eax],0x1003fa18
+1000e599:	c7 40 04 04 00 00 00 	mov    DWORD PTR [eax+0x4],0x4
+1000e5a0:	8d 8d dc fd ff ff    	lea    ecx,[ebp-0x224]
+1000e5a6:	e8 75 49 00 00       	call   0x10012f20
+1000e5ab:	8b 0d 00 67 05 10    	mov    ecx,DWORD PTR ds:0x10056700
+1000e5b1:	83 f8 01             	cmp    eax,0x1
+1000e5b4:	64 a1 2c 00 00 00    	mov    eax,fs:0x2c
+1000e5ba:	0f 94 85 db fc ff ff 	sete   BYTE PTR [ebp-0x325]
+1000e5c1:	8b 1c 88             	mov    ebx,DWORD PTR [eax+ecx*4]
+1000e5c4:	a1 9c 62 05 10       	mov    eax,ds:0x1005629c
+1000e5c9:	89 9d c4 fc ff ff    	mov    DWORD PTR [ebp-0x33c],ebx
+1000e5cf:	3b         	cmp    eax,DWORD PTR [ebx+0x4]

@@ -1,0 +1,11 @@
+[package]
+name = "nfsmw-viewer"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+nfsmw-formats = { path = "../nfsmw-formats" }
+nfsmw-render = { path = "../nfsmw-render" }
+
+[lints.rust]
+unsafe_code = "forbid"

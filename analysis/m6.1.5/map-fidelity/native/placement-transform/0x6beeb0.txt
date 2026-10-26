@@ -1,0 +1,118 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 006beeb0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[006beeb0, 006bef84]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void __thiscall M5_0x6beeb0(int param_1,float *param_2)
+
+{
+  short sVar1;
+  short sVar2;
+  short sVar3;
+  float fVar4;
+  float fVar5;
+  
+  sVar1 = *(short *)(param_1 + 0x2c);
+  fVar4 = (float)(int)*(short *)(param_1 + 0x2e) * _DAT_008ae864;
+  fVar5 = (float)(int)*(short *)(param_1 + 0x30) * _DAT_008ae864;
+  param_2[3] = 0.0;
+  *param_2 = (float)(int)sVar1 * _DAT_008ae864;
+  param_2[1] = fVar4;
+  param_2[2] = fVar5;
+  sVar1 = *(short *)(param_1 + 0x34);
+  sVar2 = *(short *)(param_1 + 0x36);
+  sVar3 = *(short *)(param_1 + 0x32);
+  param_2[7] = 0.0;
+  fVar4 = (float)(int)sVar1 * _DAT_008ae864;
+  fVar5 = (float)(int)sVar2 * _DAT_008ae864;
+  param_2[4] = (float)(int)sVar3 * _DAT_008ae864;
+  param_2[5] = fVar4;
+  param_2[6] = fVar5;
+  sVar1 = *(short *)(param_1 + 0x3a);
+  sVar2 = *(short *)(param_1 + 0x3c);
+  sVar3 = *(short *)(param_1 + 0x38);
+  param_2[0xb] = 0.0;
+  fVar4 = (float)(int)sVar1 * _DAT_008ae864;
+  fVar5 = (float)(int)sVar2 * _DAT_008ae864;
+  param_2[8] = (float)(int)sVar3 * _DAT_008ae864;
+  param_2[9] = fVar4;
+  param_2[10] = fVar5;
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+006beeb0 PUSH ECX
+006beeb1 MOVSX EAX,word ptr [ECX + 0x2e]
+006beeb5 MOVSX EDX,word ptr [ECX + 0x30]
+006beeb9 MOV dword ptr [ESP],EAX
+006beebc MOVSX EAX,word ptr [ECX + 0x2c]
+006beec0 FILD dword ptr [ESP]
+006beec3 MOV dword ptr [ESP],EDX
+006beec6 PUSH ESI
+006beec7 FMUL float ptr [0x008ae864]
+  READ -> 008ae864
+006beecd XOR EDX,EDX
+006beecf FILD dword ptr [ESP + 0x4]
+006beed3 MOV dword ptr [ESP + 0x4],EAX
+006beed7 MOV EAX,dword ptr [ESP + 0xc]
+006beedb FMUL float ptr [0x008ae864]
+  READ -> 008ae864
+006beee1 MOV dword ptr [EAX + 0xc],EDX
+006beee4 FILD dword ptr [ESP + 0x4]
+006beee8 FMUL float ptr [0x008ae864]
+  READ -> 008ae864
+006beeee FSTP float ptr [EAX]
+006beef0 FXCH
+006beef2 FSTP float ptr [EAX + 0x4]
+006beef5 FSTP float ptr [EAX + 0x8]
+006beef8 MOVSX ESI,word ptr [ECX + 0x34]
+006beefc MOV dword ptr [ESP + 0xc],ESI
+006bef00 MOVSX ESI,word ptr [ECX + 0x36]
+006bef04 FILD dword ptr [ESP + 0xc]
+006bef08 MOV dword ptr [ESP + 0xc],ESI
+006bef0c MOVSX ESI,word ptr [ECX + 0x32]
+006bef10 MOV dword ptr [EAX + 0x1c],EDX
+006bef13 FMUL float ptr [0x008ae864]
+  READ -> 008ae864
+006bef19 FILD dword ptr [ESP + 0xc]
+006bef1d MOV dword ptr [ESP + 0xc],ESI
+006bef21 FMUL float ptr [0x008ae864]
+  READ -> 008ae864
+006bef27 FILD dword ptr [ESP + 0xc]
+006bef2b FMUL float ptr [0x008ae864]
+  READ -> 008ae864
+006bef31 FSTP float ptr [EAX + 0x10]
+006bef34 FXCH
+006bef36 FSTP float ptr [EAX + 0x14]
+006bef39 FSTP float ptr [EAX + 0x18]
+006bef3c MOVSX ESI,word ptr [ECX + 0x3a]
+006bef40 MOV dword ptr [ESP + 0xc],ESI
+006bef44 MOVSX ESI,word ptr [ECX + 0x3c]
+006bef48 FILD dword ptr [ESP + 0xc]
+006bef4c MOVSX ECX,word ptr [ECX + 0x38]
+006bef50 MOV dword ptr [ESP + 0xc],ESI
+006bef54 MOV dword ptr [EAX + 0x2c],EDX
+006bef57 FMUL float ptr [0x008ae864]
+  READ -> 008ae864
+006bef5d POP ESI
+006bef5e FILD dword ptr [ESP + 0x8]
+006bef62 MOV dword ptr [ESP + 0x8],ECX
+006bef66 FMUL float ptr [0x008ae864]
+  READ -> 008ae864
+006bef6c FILD dword ptr [ESP + 0x8]
+006bef70 FMUL float ptr [0x008ae864]
+  READ -> 008ae864
+006bef76 FSTP float ptr [EAX + 0x20]
+006bef79 FXCH
+006bef7b FSTP float ptr [EAX + 0x24]
+006bef7e FSTP float ptr [EAX + 0x28]
+006bef81 POP ECX
+006bef82 RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)

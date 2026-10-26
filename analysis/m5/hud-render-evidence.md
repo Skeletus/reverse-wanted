@@ -1,0 +1,36 @@
+# Original driving HUD: executable behavior and compositor
+
+Target: installed speed.exe SHA25680774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c.
+
+Bounded standalone Ghidra explicit-seed exports in ghidra-hud-* retain pseudocode, assembly and references, without executable modification or whole-program decompilation. Data/resource parsing and artwork provenance are separately recorded by the installed HUD asset adapter.
+
+## Recovered ordinary digital speed display
+
+59e7f0 constructs the ordinary SpeedometerGroup controller, binds SPEED_DIGIT_1/2/3 and3rdPersonSpeedUnits. Secondary interface is fullobject+0x30. Its setter59e900 copies the provided speed to interface+0x18/fullobject+0x48. Ordinary update57a540 reads that speed directly, takes absolute value, then multiplies by3.5999999046325684 for km/h or2.236989974975586 for mph according to player options byte+0x3b. It extracts hundreds, tens and ones using truncatingx87 conversion7c4b80, updating the original digit objects. Hundreds and tens are hidden when leading zeroes; ones remain visible. There is no temporal smoothing in this setter/update path.
+
+Active compositor digit extraction follows that behavior, including truncation, absolute reverse speed and leading-zero visibility. This differs deliberately from the previous rounded window-title speed. The title remains diagnostic. Source of original upstream speed-cache value and its possible filtering are not yet closed; the reconstruction supplies actual simulated signed forward speed (absolute value applied by HUD), documenting this adapter boundary rather than claiming original cache equivalence.
+
+## Recovered ordinary tachometer controller
+
+59e9d0 constructs GaugeCluster with3rdPersonNeedle, RPM_REDLINE, Shift_light,TAC_Lines_7500 and3rdPersonGear. Its secondary interface starts at fullobject+0x30. 59eb30 stores supplied current RPM at interface+0x24/full+0x54;59eb40 stores redline and range RPM at full+0x58/full+0x5c;59eb80 stores gear at full+0x60. Update57a6e0 uses those direct values. In ordinary non-mode1 rendering it calls57a670(currentRPM,rangeRPM) then the FEngrotation setter514e20. Mode1 instead scales needle geometry width by RPM/range and changes its animation state; that alternate display is outside this ordinary free-roam integration. Setter/update path contains no guessed RPM animation or smoothing. Helper569730 chooses the next authored range using STRICT less-than bounds: input<7000 returns7000; input<8000 returns8000; input<9000 returns9000; otherwise10000. The initial adapter assumed supplied range8500 and selected9000; the manual-transmission follow-up recovered the actual caller: limiter8500 / domain9500, selecting10000. Original needle57a670 uses clamp(currentRPM/authoredRange,0,1)*228+66 degrees (66 through294), with wrap guards;514e20 replaces local object rotation with that absolute angle after degrees-to-radians conversion. The package authored64-degree rotation is not added a second time. Original gear helper5687a0 maps ordinal0 toR,1 toN,2..9 to1..8.
+
+595cc0 formats TACH_FILL_%02d,TURBO_LINES_%02d,TACH_NEEDLE_%02d,TURBO_NEEDLE_%02d during custom skin resource loading. Those strings describe custom asset selection, not evidence for discrete runtime RPM needle frames. Skin selector58c8b0 initializes skin index0 and, for its supplied HUDtype1 branch, optionally reads HUDINDEX then formats GLOBAL\\HUDS_Custom_%02d.bin. The caller-provided HUDtype/profile selector remains unresolved; selecting installed Custom00 artwork does not establish that every untouched original profile selects that skin. ghidra-hud-sequences/0x594a80.txt crosses callback tail jumps and unrelated function bodies; it is retained as an exploratory export and is not authoritative for RPM mapping.
+
+## GPU path
+
+nfsmw-render/src/hud.rs uploads installed original textures once, preserves adapter-provided FEng quads/UV/color, and draws an alpha-blended overlay after the world pass without depth testing. Actual HUD state travels from Driver::hud_frame, independently from simulation. Gameplay and offscreen diagnostic capture use the same passes. Driver::hud_assets is optional so the asset viewer and geometry fixtures retain their existing behavior.
+
+Bottom-right anchoring preserves a640x480 logical viewport and uniform vertical scaling; exact original widescreen/FEng safe-area policy remains a manual comparison requirement. No replacement speedometer artwork, generated font, visual chassis lean or physics change is introduced. Nitrous fill is absent unless an actual simulated reservoir is supplied; static original artwork may remain.
+
+## Verification and limits
+
+Renderer25 tests (including5 HUD tests) and strict renderer Clippy passed. Renderer unit tests cover truncating speed digits/reverse/creep/leading zeroes, actual logical gear glyph selection, absent nitrous and invalid texture bindings. GPU captures are generated through the shared renderer by the root driving harness. Original matched speed/RPM/gear recordings and same-resolution HUD screenshots are required to verify screen positioning, scaling, alpha/color, needle behavior and upstream cache filtering. No overall original handling or HUD parity is claimed.
+
+## Font placement follow-up
+
+GPU inspection of hud-roll-gpu/high-right-powered-release.png found speed and gear glyphs above their original gray backing panels. The first adapter incorrectly treated text origins as centered image quads. FFN records retain independent signed glyph X/Y bearings and advances; the asset adapter now uses those metadata for glyph placement. Focused515d70 ->515d20 exports confirm text setters only copy the formatted string and mark object dirty0x400002; they do not recover the original downstream font vertex builder. The subsequent bounded native path closes text alignment: FEng Sj parser5bf060 stores the Sj flag in Label+0x6c (write5bf0dc). Geometry consumer515086/5150b1 passes that flag and width to572300, and5150d1 passes the flag and height to572330. Horizontal bit1 subtracts half width; bit2 subtracts full width; vertical bit4 subtracts half height; bit8 subtracts full height; absent flags give zero offset. Original speed/gear Sj2 therefore use RIGHT alignment with top origin, while units Sj1 uses CENTER alignment with top origin. The adapter now uses these original flags and FFN glyph metrics rather than centered image geometry. Downstream native glyph bearing emission and matched original screenshots remain additional checks; alignment offsets themselves are recovered native behavior. This is not a physics change.
+
+
+## Manual-shift follow-up, 2026-10-17
+
+The upstream RPM and range dependencies are now recovered in [manual-transmission-native-evidence.md](manual-transmission-native-evidence.md): Engine+180 is updated by6927a0 and read through404020/6a03a0 before59eb30. The active HUD now uses that native filtered state, while physical State.engine_rpm remains unchanged. The alternate694080 feed remains unresolved.6f1584..159a supplies limiter8500 and domain9500 to59eb40, so569730 selects the original10000 dial92eaa5c9. The initial9000 selection was an incorrect upstream adapter input, not a defect in the recovered selector.

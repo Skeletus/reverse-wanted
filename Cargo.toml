@@ -1,0 +1,29 @@
+[workspace]
+members = ["crates/nfsmw-formats", "crates/nfsmw-inspect", "crates/nfsmw-render", "crates/nfsmw-viewer", "crates/nfsmw-sector-viewer", "crates/nfsmw-vehicle", "crates/nfsmw-drive"]
+resolver = "2"
+
+[workspace.package]
+edition = "2021"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+# Keep the playable development build responsive with streamed collision geometry.
+[profile.dev.package.nfsmw-vehicle]
+opt-level = 2
+[profile.dev.package.nfsmw-drive]
+opt-level = 2
+[profile.dev.package.nfsmw-render]
+opt-level = 2
+[profile.dev.package.nfsmw-formats]
+opt-level = 2
+[profile.dev.package.nfsmw-sector-viewer]
+opt-level = 2
+# Optimize graphics command validation/submission in the playable development build.
+# Vehicle arithmetic retains its existing compilation profile and fixed tick.
+[profile.dev.package.wgpu]
+opt-level = 2
+[profile.dev.package.wgpu-core]
+opt-level = 2
+[profile.dev.package.wgpu-hal]
+opt-level = 2

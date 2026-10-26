@@ -1,0 +1,108 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00455fd0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00455fd0, 00456043]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+uint M5_0x455fd0(int param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  uint uVar3;
+  uint uVar4;
+  
+  iVar1 = *(int *)(_DAT_0090dcbc + 4);
+  if (param_1 != 0) {
+    uVar4 = func_0x00454db0(param_1);
+    if (uVar4 < *(uint *)(iVar1 + 0xc)) {
+      iVar1 = *(int *)(iVar1 + 8) + uVar4 * 0xc;
+      iVar2 = *(int *)(iVar1 + 4);
+      if (((iVar2 != iVar1) && (iVar2 != iVar1)) && (iVar2 != 0)) {
+        iVar1 = *(int *)(iVar2 + 8);
+        if (param_1 != 0) {
+          uVar4 = func_0x00454cc0(param_1);
+          if (uVar4 < *(uint *)(iVar1 + 0x20)) {
+            uVar4 = *(int *)(iVar1 + 0x1c) + uVar4 * 0xc;
+            uVar3 = *(uint *)(uVar4 + 4);
+            if (uVar3 != uVar4) {
+              return (uVar3 == uVar4) - 1 & uVar3;
+            }
+          }
+        }
+      }
+    }
+  }
+  return 0;
+}
+
+
+ASSEMBLY AND REFERENCES
+00455fd0 MOV EAX,[0x0090dcbc]
+  READ -> 0090dcbc
+00455fd5 PUSH ESI
+00455fd6 MOV ESI,dword ptr [EAX + 0x4]
+00455fd9 MOV EAX,dword ptr [ESP + 0x8]
+00455fdd ADD ESI,0x8
+00455fe0 TEST EAX,EAX
+00455fe2 JZ 0x00456040
+  CONDITIONAL_JUMP -> 00456040
+00455fe4 PUSH EAX
+00455fe5 MOV ECX,ESI
+00455fe7 CALL 0x00454db0
+  UNCONDITIONAL_CALL -> 00454db0
+00455fec CMP EAX,dword ptr [ESI + 0x4]
+00455fef JNC 0x00456040
+  CONDITIONAL_JUMP -> 00456040
+00455ff1 MOV EDX,dword ptr [ESI]
+00455ff3 LEA ECX,[EAX + EAX*0x2]
+00455ff6 LEA EAX,[EDX + ECX*0x4]
+00455ff9 MOV ECX,dword ptr [EAX + 0x4]
+00455ffc CMP ECX,EAX
+00455ffe JZ 0x00456040
+  CONDITIONAL_JUMP -> 00456040
+00456000 CMP ECX,EAX
+00456002 JZ 0x00456040
+  CONDITIONAL_JUMP -> 00456040
+00456004 TEST ECX,ECX
+00456006 JZ 0x00456040
+  CONDITIONAL_JUMP -> 00456040
+00456008 MOV ESI,dword ptr [ECX + 0x8]
+0045600b MOV EAX,dword ptr [ESP + 0xc]
+0045600f ADD ESI,0x1c
+00456012 TEST EAX,EAX
+00456014 JZ 0x00456040
+  CONDITIONAL_JUMP -> 00456040
+00456016 PUSH EAX
+00456017 MOV ECX,ESI
+00456019 CALL 0x00454cc0
+  UNCONDITIONAL_CALL -> 00454cc0
+0045601e CMP EAX,dword ptr [ESI + 0x4]
+00456021 JNC 0x00456040
+  CONDITIONAL_JUMP -> 00456040
+00456023 MOV ECX,dword ptr [ESI]
+00456025 LEA EAX,[EAX + EAX*0x2]
+00456028 LEA EAX,[ECX + EAX*0x4]
+0045602b MOV ECX,dword ptr [EAX + 0x4]
+0045602e CMP ECX,EAX
+00456030 JZ 0x00456040
+  CONDITIONAL_JUMP -> 00456040
+00456032 XOR EDX,EDX
+00456034 CMP ECX,EAX
+00456036 SETZ DL
+00456039 POP ESI
+0045603a DEC EDX
+0045603b AND EDX,ECX
+0045603d MOV EAX,EDX
+0045603f RET
+00456040 XOR EAX,EAX
+00456042 POP ESI
+00456043 RET
+
+ENTRY XREFS (bounded to decoded seeds)
+006e979a UNCONDITIONAL_CALL
+006e97c2 UNCONDITIONAL_CALL

@@ -1,0 +1,444 @@
+
+D:\NFS MW\Need for Speed Most Wanted 2005\speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+006513c0 <.text+0x2503c0>:
+  6513c0:	0f bf 41 28          	movsx  eax,WORD PTR [ecx+0x28]
+  6513c4:	48                   	dec    eax
+  6513c5:	0f 84 83 00 00 00    	je     0x65144e
+  6513cb:	48                   	dec    eax
+  6513cc:	0f 85 f7 00 00 00    	jne    0x6514c9
+  6513d2:	66 83 79 2a 00       	cmp    WORD PTR [ecx+0x2a],0x0
+  6513d7:	c7 41 20 00 00 00 00 	mov    DWORD PTR [ecx+0x20],0x0
+  6513de:	75 06                	jne    0x6513e6
+  6513e0:	66 c7 41 28 01 00    	mov    WORD PTR [ecx+0x28],0x1
+  6513e6:	d9 44 24 08          	fld    DWORD PTR [esp+0x8]
+  6513ea:	d8 1d 68 09 89 00    	fcomp  DWORD PTR ds:0x890968
+  6513f0:	df e0                	fnstsw ax
+  6513f2:	f6 c4 41             	test   ah,0x41
+  6513f5:	75 0a                	jne    0x651401
+  6513f7:	8b 44 24 08          	mov    eax,DWORD PTR [esp+0x8]
+  6513fb:	50                   	push   eax
+  6513fc:	e8 9f fe ff ff       	call   0x6512a0
+  651401:	d9 41 08             	fld    DWORD PTR [ecx+0x8]
+  651404:	8b 01                	mov    eax,DWORD PTR [ecx]
+  651406:	d8 21                	fsub   DWORD PTR [ecx]
+  651408:	8b 51 04             	mov    edx,DWORD PTR [ecx+0x4]
+  65140b:	d9 41 0c             	fld    DWORD PTR [ecx+0xc]
+  65140e:	89 41 1c             	mov    DWORD PTR [ecx+0x1c],eax
+  651411:	d8 41 04             	fadd   DWORD PTR [ecx+0x4]
+  651414:	89 51 18             	mov    DWORD PTR [ecx+0x18],edx
+  651417:	d9 c1                	fld    st(1)
+  651419:	dc c0                	fadd   st(0),st
+  65141b:	de e9                	fsubp  st(1),st
+  65141d:	d9 59 10             	fstp   DWORD PTR [ecx+0x10]
+  651420:	d8 0d e4 59 89 00    	fmul   DWORD PTR ds:0x8959e4
+  651426:	d8 61 0c             	fsub   DWORD PTR [ecx+0xc]
+  651429:	d9 41 04             	fld    DWORD PTR [ecx+0x4]
+  65142c:	dc c0                	fadd   st(0),st
+  65142e:	de e9                	fsubp  st(1),st
+  651430:	d9 59 14             	fstp   DWORD PTR [ecx+0x14]
+  651433:	d9 44 24 0c          	fld    DWORD PTR [esp+0xc]
+  651437:	d8 1d 68 09 89 00    	fcomp  DWORD PTR ds:0x890968
+  65143d:	df e0                	fnstsw ax
+  65143f:	f6 c4 41             	test   ah,0x41
+  651442:	75 0a                	jne    0x65144e
+  651444:	8b 54 24 0c          	mov    edx,DWORD PTR [esp+0xc]
+  651448:	52                   	push   edx
+  651449:	e8 a2 fe ff ff       	call   0x6512f0
+  65144e:	d9 41 24             	fld    DWORD PTR [ecx+0x24]
+  651451:	ba 00 00 80 3f       	mov    edx,0x3f800000
+  651456:	d8 1d cc 10 89 00    	fcomp  DWORD PTR ds:0x8910cc
+  65145c:	df e0                	fnstsw ax
+  65145e:	f6 c4 41             	test   ah,0x41
+  651461:	75 0f                	jne    0x651472
+  651463:	d9 44 24 04          	fld    DWORD PTR [esp+0x4]
+  651467:	d8 71 24             	fdiv   DWORD PTR [ecx+0x24]
+  65146a:	d8 41 20             	fadd   DWORD PTR [ecx+0x20]
+  65146d:	d9 59 20             	fstp   DWORD PTR [ecx+0x20]
+  651470:	eb 03                	jmp    0x651475
+  651472:	89 51 20             	mov    DWORD PTR [ecx+0x20],edx
+  651475:	d9 41 20             	fld    DWORD PTR [ecx+0x20]
+  651478:	d8 1d 6c 09 89 00    	fcomp  DWORD PTR ds:0x89096c
+  65147e:	df e0                	fnstsw ax
+  651480:	f6 c4 41             	test   ah,0x41
+  651483:	75 14                	jne    0x651499
+  651485:	8b 41 08             	mov    eax,DWORD PTR [ecx+0x8]
+  651488:	89 51 20             	mov    DWORD PTR [ecx+0x20],edx
+  65148b:	8b 51 0c             	mov    edx,DWORD PTR [ecx+0xc]
+  65148e:	89 01                	mov    DWORD PTR [ecx],eax
+  651490:	89 51 04             	mov    DWORD PTR [ecx+0x4],edx
+  651493:	66 c7 41 28 00 00    	mov    WORD PTR [ecx+0x28],0x0
+  651499:	d9 41 20             	fld    DWORD PTR [ecx+0x20]
+  65149c:	d9 c0                	fld    st(0)
+  65149e:	d8 49 10             	fmul   DWORD PTR [ecx+0x10]
+  6514a1:	d9 c0                	fld    st(0)
+  6514a3:	d8 41 14             	fadd   DWORD PTR [ecx+0x14]
+  6514a6:	d8 ca                	fmul   st,st(2)
+  6514a8:	d8 41 18             	fadd   DWORD PTR [ecx+0x18]
+  6514ab:	d8 ca                	fmul   st,st(2)
+  6514ad:	d8 41 1c             	fadd   DWORD PTR [ecx+0x1c]
+  6514b0:	d9 19                	fstp   DWORD PTR [ecx]
+  6514b2:	d8 0d e4 59 89 00    	fmul   DWORD PTR ds:0x8959e4
+  6514b8:	d9 41 14             	fld    DWORD PTR [ecx+0x14]
+  6514bb:	dc c0                	fadd   st(0),st
+  6514bd:	de c1                	faddp  st(1),st
+  6514bf:	d8 c9                	fmul   st,st(1)
+  6514c1:	d8 41 18             	fadd   DWORD PTR [ecx+0x18]
+  6514c4:	d9 59 04             	fstp   DWORD PTR [ecx+0x4]
+  6514c7:	dd d8                	fstp   st(0)
+  6514c9:	c2 0c 00             	ret    0xc
+  6514cc:	cc                   	int3
+  6514cd:	cc                   	int3
+  6514ce:	cc                   	int3
+  6514cf:	cc                   	int3
+  6514d0:	8b 44 24 04          	mov    eax,DWORD PTR [esp+0x4]
+  6514d4:	d9 40 04             	fld    DWORD PTR [eax+0x4]
+  6514d7:	ba 02 00 00 00       	mov    edx,0x2
+  6514dc:	d9 00                	fld    DWORD PTR [eax]
+  6514de:	d9 11                	fst    DWORD PTR [ecx]
+  6514e0:	d9 41 08             	fld    DWORD PTR [ecx+0x8]
+  6514e3:	d9 c9                	fxch   st(1)
+  6514e5:	da e9                	fucompp
+  6514e7:	df e0                	fnstsw ax
+  6514e9:	f6 c4 44             	test   ah,0x44
+  6514ec:	7b 04                	jnp    0x6514f2
+  6514ee:	66 89 51 28          	mov    WORD PTR [ecx+0x28],dx
+  6514f2:	d9 51 2c             	fst    DWORD PTR [ecx+0x2c]
+  6514f5:	d9 41 34             	fld    DWORD PTR [ecx+0x34]
+  6514f8:	d9 c9                	fxch   st(1)
+  6514fa:	da e9                	fucompp
+  6514fc:	df e0                	fnstsw ax
+  6514fe:	f6 c4 44             	test   ah,0x44
+  651501:	7b 04                	jnp    0x651507
+  651503:	66 89 51 54          	mov    WORD PTR [ecx+0x54],dx
+  651507:	c2 04 00             	ret    0x4
+  65150a:	cc                   	int3
+  65150b:	cc                   	int3
+  65150c:	cc                   	int3
+  65150d:	cc                   	int3
+  65150e:	cc                   	int3
+  65150f:	cc                   	int3
+  651510:	8b 44 24 04          	mov    eax,DWORD PTR [esp+0x4]
+  651514:	d9 40 04             	fld    DWORD PTR [eax+0x4]
+  651517:	ba 02 00 00 00       	mov    edx,0x2
+  65151c:	d9 00                	fld    DWORD PTR [eax]
+  65151e:	d9 51 04             	fst    DWORD PTR [ecx+0x4]
+  651521:	d9 41 0c             	fld    DWORD PTR [ecx+0xc]
+  651524:	d9 c9                	fxch   st(1)
+  651526:	da e9                	fucompp
+  651528:	df e0                	fnstsw ax
+  65152a:	f6 c4 44             	test   ah,0x44
+  65152d:	7b 04                	jnp    0x651533
+  65152f:	66 89 51 28          	mov    WORD PTR [ecx+0x28],dx
+  651533:	d9 51 30             	fst    DWORD PTR [ecx+0x30]
+  651536:	d9 41 38             	fld    DWORD PTR [ecx+0x38]
+  651539:	d9 c9                	fxch   st(1)
+  65153b:	da e9                	fucompp
+  65153d:	df e0                	fnstsw ax
+  65153f:	f6 c4 44             	test   ah,0x44
+  651542:	7b 04                	jnp    0x651548
+  651544:	66 89 51 54          	mov    WORD PTR [ecx+0x54],dx
+  651548:	c2 04 00             	ret    0x4
+  65154b:	cc                   	int3
+  65154c:	cc                   	int3
+  65154d:	cc                   	int3
+  65154e:	cc                   	int3
+  65154f:	cc                   	int3
+  651550:	8b 44 24 04          	mov    eax,DWORD PTR [esp+0x4]
+  651554:	d9 40 04             	fld    DWORD PTR [eax+0x4]
+  651557:	ba 02 00 00 00       	mov    edx,0x2
+  65155c:	d9 00                	fld    DWORD PTR [eax]
+  65155e:	d9 51 08             	fst    DWORD PTR [ecx+0x8]
+  651561:	d9 01                	fld    DWORD PTR [ecx]
+  651563:	d9 c9                	fxch   st(1)
+  651565:	da e9                	fucompp
+  651567:	df e0                	fnstsw ax
+  651569:	f6 c4 44             	test   ah,0x44
+  65156c:	7b 04                	jnp    0x651572
+  65156e:	66 89 51 28          	mov    WORD PTR [ecx+0x28],dx
+  651572:	d9 51 34             	fst    DWORD PTR [ecx+0x34]
+  651575:	d9 41 2c             	fld    DWORD PTR [ecx+0x2c]
+  651578:	d9 c9                	fxch   st(1)
+  65157a:	da e9                	fucompp
+  65157c:	df e0                	fnstsw ax
+  65157e:	f6 c4 44             	test   ah,0x44
+  651581:	7b 04                	jnp    0x651587
+  651583:	66 89 51 54          	mov    WORD PTR [ecx+0x54],dx
+  651587:	c2 04 00             	ret    0x4
+  65158a:	cc                   	int3
+  65158b:	cc                   	int3
+  65158c:	cc                   	int3
+  65158d:	cc                   	int3
+  65158e:	cc                   	int3
+  65158f:	cc                   	int3
+  651590:	8b 44 24 04          	mov    eax,DWORD PTR [esp+0x4]
+  651594:	d9 40 04             	fld    DWORD PTR [eax+0x4]
+  651597:	8b 00                	mov    eax,DWORD PTR [eax]
+  651599:	d9 59 38             	fstp   DWORD PTR [ecx+0x38]
+  65159c:	89 41 0c             	mov    DWORD PTR [ecx+0xc],eax
+  65159f:	c2 04 00             	ret    0x4
+  6515a2:	cc                   	int3
+  6515a3:	cc                   	int3
+  6515a4:	cc                   	int3
+  6515a5:	cc                   	int3
+  6515a6:	cc                   	int3
+  6515a7:	cc                   	int3
+  6515a8:	cc                   	int3
+  6515a9:	cc                   	int3
+  6515aa:	cc                   	int3
+  6515ab:	cc                   	int3
+  6515ac:	cc                   	int3
+  6515ad:	cc                   	int3
+  6515ae:	cc                   	int3
+  6515af:	cc                   	int3
+  6515b0:	8b 44 24 04          	mov    eax,DWORD PTR [esp+0x4]
+  6515b4:	d9 40 04             	fld    DWORD PTR [eax+0x4]
+  6515b7:	8b 00                	mov    eax,DWORD PTR [eax]
+  6515b9:	d9 59 50             	fstp   DWORD PTR [ecx+0x50]
+  6515bc:	89 41 24             	mov    DWORD PTR [ecx+0x24],eax
+  6515bf:	c2 04 00             	ret    0x4
+  6515c2:	cc                   	int3
+  6515c3:	cc                   	int3
+  6515c4:	cc                   	int3
+  6515c5:	cc                   	int3
+  6515c6:	cc                   	int3
+  6515c7:	cc                   	int3
+  6515c8:	cc                   	int3
+  6515c9:	cc                   	int3
+  6515ca:	cc                   	int3
+  6515cb:	cc                   	int3
+  6515cc:	cc                   	int3
+  6515cd:	cc                   	int3
+  6515ce:	cc                   	int3
+  6515cf:	cc                   	int3
+  6515d0:	8b 11                	mov    edx,DWORD PTR [ecx]
+  6515d2:	8b 44 24 04          	mov    eax,DWORD PTR [esp+0x4]
+  6515d6:	89 10                	mov    DWORD PTR [eax],edx
+  6515d8:	8b 49 2c             	mov    ecx,DWORD PTR [ecx+0x2c]
+  6515db:	89 48 04             	mov    DWORD PTR [eax+0x4],ecx
+  6515de:	c2 04 00             	ret    0x4
+  6515e1:	cc                   	int3
+  6515e2:	cc                   	int3
+  6515e3:	cc                   	int3
+  6515e4:	cc                   	int3
+  6515e5:	cc                   	int3
+  6515e6:	cc                   	int3
+  6515e7:	cc                   	int3
+  6515e8:	cc                   	int3
+  6515e9:	cc                   	int3
+  6515ea:	cc                   	int3
+  6515eb:	cc                   	int3
+  6515ec:	cc                   	int3
+  6515ed:	cc                   	int3
+  6515ee:	cc                   	int3
+  6515ef:	cc                   	int3
+  6515f0:	8b 51 04             	mov    edx,DWORD PTR [ecx+0x4]
+  6515f3:	8b 44 24 04          	mov    eax,DWORD PTR [esp+0x4]
+  6515f7:	89 10                	mov    DWORD PTR [eax],edx
+  6515f9:	8b 49 30             	mov    ecx,DWORD PTR [ecx+0x30]
+  6515fc:	89 48 04             	mov    DWORD PTR [eax+0x4],ecx
+  6515ff:	c2 04 00             	ret    0x4
+  651602:	cc                   	int3
+  651603:	cc                   	int3
+  651604:	cc                   	int3
+  651605:	cc                   	int3
+  651606:	cc                   	int3
+  651607:	cc                   	int3
+  651608:	cc                   	int3
+  651609:	cc                   	int3
+  65160a:	cc                   	int3
+  65160b:	cc                   	int3
+  65160c:	cc                   	int3
+  65160d:	cc                   	int3
+  65160e:	cc                   	int3
+  65160f:	cc                   	int3
+  651610:	d9 44 24 08          	fld    DWORD PTR [esp+0x8]
+  651614:	8b 44 24 04          	mov    eax,DWORD PTR [esp+0x4]
+  651618:	d8 49 10             	fmul   DWORD PTR [ecx+0x10]
+  65161b:	d8 41 14             	fadd   DWORD PTR [ecx+0x14]
+  65161e:	d8 4c 24 08          	fmul   DWORD PTR [esp+0x8]
+  651622:	d8 41 18             	fadd   DWORD PTR [ecx+0x18]
+  651625:	d8 4c 24 08          	fmul   DWORD PTR [esp+0x8]
+  651629:	d8 41 1c             	fadd   DWORD PTR [ecx+0x1c]
+  65162c:	d9 18                	fstp   DWORD PTR [eax]
+  65162e:	d9 44 24 08          	fld    DWORD PTR [esp+0x8]
+  651632:	d8 49 3c             	fmul   DWORD PTR [ecx+0x3c]
+  651635:	d8 41 40             	fadd   DWORD PTR [ecx+0x40]
+  651638:	d8 4c 24 08          	fmul   DWORD PTR [esp+0x8]
+  65163c:	d8 41 44             	fadd   DWORD PTR [ecx+0x44]
+  65163f:	d8 4c 24 08          	fmul   DWORD PTR [esp+0x8]
+  651643:	d8 41 48             	fadd   DWORD PTR [ecx+0x48]
+  651646:	d9 58 04             	fstp   DWORD PTR [eax+0x4]
+  651649:	c2 08 00             	ret    0x8
+  65164c:	cc                   	int3
+  65164d:	cc                   	int3
+  65164e:	cc                   	int3
+  65164f:	cc                   	int3
+  651650:	d9 44 24 08          	fld    DWORD PTR [esp+0x8]
+  651654:	8b 44 24 04          	mov    eax,DWORD PTR [esp+0x4]
+  651658:	d8 49 10             	fmul   DWORD PTR [ecx+0x10]
+  65165b:	d8 0d e4 59 89 00    	fmul   DWORD PTR ds:0x8959e4
+  651661:	d9 41 14             	fld    DWORD PTR [ecx+0x14]
+  651664:	dc c0                	fadd   st(0),st
+  651666:	de c1                	faddp  st(1),st
+  651668:	d8 4c 24 08          	fmul   DWORD PTR [esp+0x8]
+  65166c:	d8 41 18             	fadd   DWORD PTR [ecx+0x18]
+  65166f:	d9 18                	fstp   DWORD PTR [eax]
+  651671:	d9 44 24 08          	fld    DWORD PTR [esp+0x8]
+  651675:	d8 49 3c             	fmul   DWORD PTR [ecx+0x3c]
+  651678:	d8 0d e4 59 89 00    	fmul   DWORD PTR ds:0x8959e4
+  65167e:	d9 41 40             	fld    DWORD PTR [ecx+0x40]
+  651681:	dc c0                	fadd   st(0),st
+  651683:	de c1                	faddp  st(1),st
+  651685:	d8 4c 24 08          	fmul   DWORD PTR [esp+0x8]
+  651689:	d8 41 44             	fadd   DWORD PTR [ecx+0x44]
+  65168c:	d9 58 04             	fstp   DWORD PTR [eax+0x4]
+  65168f:	c2 08 00             	ret    0x8
+  651692:	cc                   	int3
+  651693:	cc                   	int3
+  651694:	cc                   	int3
+  651695:	cc                   	int3
+  651696:	cc                   	int3
+  651697:	cc                   	int3
+  651698:	cc                   	int3
+  651699:	cc                   	int3
+  65169a:	cc                   	int3
+  65169b:	cc                   	int3
+  65169c:	cc                   	int3
+  65169d:	cc                   	int3
+  65169e:	cc                   	int3
+  65169f:	cc                   	int3
+  6516a0:	d9 44 24 08          	fld    DWORD PTR [esp+0x8]
+  6516a4:	8b 44 24 04          	mov    eax,DWORD PTR [esp+0x4]
+  6516a8:	d8 49 10             	fmul   DWORD PTR [ecx+0x10]
+  6516ab:	d8 0d 48 10 89 00    	fmul   DWORD PTR ds:0x891048
+  6516b1:	d9 41 14             	fld    DWORD PTR [ecx+0x14]
+  6516b4:	dc c0                	fadd   st(0),st
+  6516b6:	de c1                	faddp  st(1),st
+  6516b8:	d9 18                	fstp   DWORD PTR [eax]
+  6516ba:	d9 44 24 08          	fld    DWORD PTR [esp+0x8]
+  6516be:	d8 49 3c             	fmul   DWORD PTR [ecx+0x3c]
+  6516c1:	d8 0d 48 10 89 00    	fmul   DWORD PTR ds:0x891048
+  6516c7:	d9 41 40             	fld    DWORD PTR [ecx+0x40]
+  6516ca:	dc c0                	fadd   st(0),st
+  6516cc:	de c1                	faddp  st(1),st
+  6516ce:	d9 58 04             	fstp   DWORD PTR [eax+0x4]
+  6516d1:	c2 08 00             	ret    0x8
+  6516d4:	cc                   	int3
+  6516d5:	cc                   	int3
+  6516d6:	cc                   	int3
+  6516d7:	cc                   	int3
+  6516d8:	cc                   	int3
+  6516d9:	cc                   	int3
+  6516da:	cc                   	int3
+  6516db:	cc                   	int3
+  6516dc:	cc                   	int3
+  6516dd:	cc                   	int3
+  6516de:	cc                   	int3
+  6516df:	cc                   	int3
+  6516e0:	8b 51 08             	mov    edx,DWORD PTR [ecx+0x8]
+  6516e3:	8b 44 24 04          	mov    eax,DWORD PTR [esp+0x4]
+  6516e7:	89 10                	mov    DWORD PTR [eax],edx
+  6516e9:	8b 49 34             	mov    ecx,DWORD PTR [ecx+0x34]
+  6516ec:	89 48 04             	mov    DWORD PTR [eax+0x4],ecx
+  6516ef:	c2 04 00             	ret    0x4
+  6516f2:	cc                   	int3
+  6516f3:	cc                   	int3
+  6516f4:	cc                   	int3
+  6516f5:	cc                   	int3
+  6516f6:	cc                   	int3
+  6516f7:	cc                   	int3
+  6516f8:	cc                   	int3
+  6516f9:	cc                   	int3
+  6516fa:	cc                   	int3
+  6516fb:	cc                   	int3
+  6516fc:	cc                   	int3
+  6516fd:	cc                   	int3
+  6516fe:	cc                   	int3
+  6516ff:	cc                   	int3
+  651700:	8b 51 0c             	mov    edx,DWORD PTR [ecx+0xc]
+  651703:	8b 44 24 04          	mov    eax,DWORD PTR [esp+0x4]
+  651707:	89 10                	mov    DWORD PTR [eax],edx
+  651709:	8b 49 38             	mov    ecx,DWORD PTR [ecx+0x38]
+  65170c:	89 48 04             	mov    DWORD PTR [eax+0x4],ecx
+  65170f:	c2 04 00             	ret    0x4
+  651712:	cc                   	int3
+  651713:	cc                   	int3
+  651714:	cc                   	int3
+  651715:	cc                   	int3
+  651716:	cc                   	int3
+  651717:	cc                   	int3
+  651718:	cc                   	int3
+  651719:	cc                   	int3
+  65171a:	cc                   	int3
+  65171b:	cc                   	int3
+  65171c:	cc                   	int3
+  65171d:	cc                   	int3
+  65171e:	cc                   	int3
+  65171f:	cc                   	int3
+  651720:	53                   	push   ebx
+  651721:	8b 5c 24 08          	mov    ebx,DWORD PTR [esp+0x8]
+  651725:	56                   	push   esi
+  651726:	8b 74 24 14          	mov    esi,DWORD PTR [esp+0x14]
+  65172a:	57                   	push   edi
+  65172b:	8b 7c 24 14          	mov    edi,DWORD PTR [esp+0x14]
+  65172f:	56                   	push   esi
+  651730:	57                   	push   edi
+  651731:	53                   	push   ebx
+  651732:	e8 89 fc ff ff       	call   0x6513c0
+  651737:	56                   	push   esi
+  651738:	57                   	push   edi
+  651739:	53                   	push   ebx
+  65173a:	83 c1 2c             	add    ecx,0x2c
+  65173d:	e8 7e fc ff ff       	call   0x6513c0
+  651742:	5f                   	pop    edi
+  651743:	5e                   	pop    esi
+  651744:	5b                   	pop    ebx
+  651745:	c2 0c 00             	ret    0xc
+  651748:	cc                   	int3
+  651749:	cc                   	int3
+  65174a:	cc                   	int3
+  65174b:	cc                   	int3
+  65174c:	cc                   	int3
+  65174d:	cc                   	int3
+  65174e:	cc                   	int3
+  65174f:	cc                   	int3
+  651750:	8b 44 24 04          	mov    eax,DWORD PTR [esp+0x4]
+  651754:	8b 50 08             	mov    edx,DWORD PTR [eax+0x8]
+  651757:	52                   	push   edx
+  651758:	8b 50 04             	mov    edx,DWORD PTR [eax+0x4]
+  65175b:	8b 00                	mov    eax,DWORD PTR [eax]
+  65175d:	52                   	push   edx
+  65175e:	50                   	push   eax
+  65175f:	e8 8c 84 ff ff       	call   0x649bf0
+  651764:	c2 04 00             	ret    0x4
+  651767:	cc                   	int3
+  651768:	cc                   	int3
+  651769:	cc                   	int3
+  65176a:	cc                   	int3
+  65176b:	cc                   	int3
+  65176c:	cc                   	int3
+  65176d:	cc                   	int3
+  65176e:	cc                   	int3
+  65176f:	cc                   	int3
+  651770:	8b 44 24 04          	mov    eax,DWORD PTR [esp+0x4]
+  651774:	8b 50 08             	mov    edx,DWORD PTR [eax+0x8]
+  651777:	52                   	push   edx
+  651778:	8b 50 04             	mov    edx,DWORD PTR [eax+0x4]
+  65177b:	8b 00                	mov    eax,DWORD PTR [eax]
+  65177d:	52                   	push   edx
+  65177e:	50                   	push   eax
+  65177f:	e8 cc 84 ff ff       	call   0x649c50
+  651784:	c2 04 00             	ret    0x4
+  651787:	cc                   	int3
+  651788:	cc                   	int3
+  651789:	cc                   	int3
+  65178a:	cc                   	int3
+  65178b:	cc                   	int3
+  65178c:	cc                   	int3
+  65178d:	cc                   	int3
+  65178e:	cc                   	int3
+  65178f:	cc                   	int3

@@ -1,0 +1,7 @@
+GPU: AdapterInfo { name: "AMD Radeon(TM) Vega 8 Graphics", vendor: 4098, device: 5592, device_type: IntegratedGpu, driver: "AMD proprietary driver", driver_info: "23.10.24.05 (AMD proprietary shader compiler)", backend: Vulkan }
+Capture: lighthouse-bridge-deck
+Scripted captures exercise renderer/simulation code; they do not inject OS input or establish original-game equivalence.
+Camera: Camera { target: Vec3(3725.125, 22.815313, 320.54166), yaw: -1.3089914, pitch: 0.105985515, distance: 4.7264695, limits: CameraLimits { near: 0.05, far: 1500.0, min_distance: 0.1, max_distance: 2000.0 }, vertical_fov_degrees: 50.438232, up: Vec3(0.0, 1.0, 0.0), native_fov_turns: Some(14196), recording_fov: false }
+View-projection (column-major): [0.31973013, 0.21696086, 0.9605365, 0.9605044, 0.0, 2.1113553, -0.105790734, -0.1057872, 1.1932228, -0.058135763, -0.25738063, -0.25737205, -1573.5123, -837.74255, -3488.5269, -3488.3604]
+Meshes: 70
+Triangles: 15840

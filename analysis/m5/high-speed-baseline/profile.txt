@@ -1,0 +1,14 @@
+Native BMW body: pvehicle layout 0x2eb00, collision key 0xcae3e635, GLOBALB model record 0x2340b0; signed bounds [938, 621, 2284], half-extents [0.938, 0.62100005, 2.2840002]. Mass 1300, inertia scales [1.0, 2.0, 1.0], local inertia [2427.6624, 5283.6343, 548.3769]; inherited racers rigidbodyspecs layout 0x119e0, initial local COM [0.0, 0.0, 0.0]. Consumers 0x689820/0x685240/0x6e8f50/0x6b59f0; x87 bit parity and matched driving parity unmeasured.
+
+Native tire/suspension force inputs loaded. Spatial triangle selection and missing-material mapping use declared host adapters (original fallback material 0x90a4d09a). Runtime-only tire globals use retained initialized samples; driving parity unmeasured.
+
+Original engine layout 0x132f0, transmission layout 0x1e7ac, pvehicle layout 0x2eb00.
+Base torque lb-ft [170.0, 251.0, 340.0, 428.0, 467.0, 452.0, 411.0, 375.0, 350.0]; sample RPM range 800..9500, native input clamp 8500.
+Original forward ratios [4.1, 2.53, 1.67, 1.23, 1.0, 0.83], reverse 3.2, final drive 3.4.
+Mass 1300kg is verified through the racer rigid-body initializer; drivetrain efficiency 0.85 remains provisional. Shifting, grip and response policies are not native-equivalent.
+
+Aero:AeroConfig { drag: 0.32, downforce: 0.3, downforce_bias_percent: 47.75, coasting_drag_scale: 2.0, coasting_point_y: -0.1, velocity_epsilon: 0.0001, alignment_exponent: 0.5, minimum_alignment: 0.4, downforce_units: 2000.0, airborne_scale: 0.8, owner_scale: 0.25, percent_units: 0.01 }
+Induction:InductionConfig { low_boost: 0.2, high_boost: 0.2, vacuum: -0.05, threshold_fraction: 0.2, rise_seconds: 2.0, fall_seconds: 0.25 }
+Gear efficiencies:[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+Native surface:TireSurface { spin_damping: 1.0, longitudinal: 1.0, lateral: 1.0 }
+Diagnostic flat strip only. Actual full-throttle warmup and manual requests at test speed thresholds60/110/160/220/280km/h; not original input timing. No injected speed, RPM or pose; original collision guards stay active. Hold selected fifth or sixth for60s, then coast10s. Test geography never enters playable Rockport. No NOS.

@@ -1,0 +1,11 @@
+M6.1.5 deterministic installed-world validation
+Raw scenery inventory: 606 sectors; audited runtime spatial registry: 605 sectors. Spatial farthest-point samples: [141, 1889, 1888, 1947, 390, 1710, 1891, 195, 221, 2099, 1894, 153].
+Visual decode errors=0; ground parse/build/probe sector failures=0; streaming checkpoints with timeout or sticky error=0; capture process failures=0. These are failed checks, not distinct sectors. Capture samples=[141, 1864, 1763, 1508, 769, 930].
+Two teleport sweeps with return to141: peak resident=41, peak visual source payload=396726516 bytes. CSV reports actual process working set where supported; source payload is NOT GPU allocation or total CPU memory. Collision triangle counts include resident sector aggregation. Publication is simulated after CPU preparation; GPU upload latency/memory is NOT measured by the sweep.
+sector 141: exit=exit code: 0
+sector 1864: exit=exit code: 0
+sector 1763: exit=exit code: 0
+sector 1508: exit=exit code: 0
+sector 769: exit=exit code: 0
+sector 930: exit=exit code: 0
+Captures use individual original sectors and short physical driving traces from triangle-centroid spawns. They do NOT establish district identity, highway/tunnel/bridge classification, complete sector coverage, or continuous interdistrict traversal. Geometry gaps and guards are retained in traces rather than concealed. Unsupported convex geometry and original spatial precedence remain limitations.

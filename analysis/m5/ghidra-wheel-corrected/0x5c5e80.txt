@@ -1,0 +1,28 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 005c5e80
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[005c5e80, 005c5e86]]
+Type provenance: Analyst parameter/storage refinements from ECX, RET purge, stack reads and x87 returns; semantic names remain inferred; assembly authoritative. See tools/M5WheelTyped.java.
+
+
+float __cdecl M5_0x5c5e80(float arg0)
+
+{
+  return SQRT(arg0);
+}
+
+
+ASSEMBLY AND REFERENCES
+005c5e80 FLD float ptr [ESP + 0x4]
+005c5e84 FSQRT
+005c5e86 RET
+
+ENTRY XREFS (bounded to decoded seeds)
+0069dcca UNCONDITIONAL_CALL
+0069dd4d UNCONDITIONAL_CALL
+0069dfa2 UNCONDITIONAL_CALL
+0040fe65 UNCONDITIONAL_CALL
+00671674 UNCONDITIONAL_CALL
+00767b2c UNCONDITIONAL_CALL
+00767be4 UNCONDITIONAL_CALL

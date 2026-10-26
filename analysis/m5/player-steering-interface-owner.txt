@@ -1,0 +1,23 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+00407ff0 <.text+0x6ff0>:
+  407ff0:	56                   	push   esi
+  407ff1:	57                   	push   edi
+  407ff2:	8b f9                	mov    edi,ecx
+  407ff4:	8b 47 4c             	mov    eax,DWORD PTR [edi+0x4c]
+  407ff7:	8d 77 4c             	lea    esi,[edi+0x4c]
+  407ffa:	8b ce                	mov    ecx,esi
+  407ffc:	ff 50 08             	call   DWORD PTR [eax+0x8]
+  407fff:	8b 10                	mov    edx,DWORD PTR [eax]
+  408001:	8b c8                	mov    ecx,eax
+  408003:	ff 52 30             	call   DWORD PTR [edx+0x30]
+  408006:	83 f8 01             	cmp    eax,0x1
+  408009:	74 05                	je     0x408010
+  40800b:	5f                   	pop    edi
+  40800c:	32 c0                	xor    al,al
+  40800e:	5e                   	pop    esi
+  40800f:	c3                   	ret

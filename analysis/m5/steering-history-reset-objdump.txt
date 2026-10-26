@@ -1,0 +1,38 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+00653ca0 <.text+0x252ca0>:
+  653ca0:	51                   	push   %ecx
+  653ca1:	53                   	push   %ebx
+  653ca2:	8a 59 05             	mov    0x5(%ecx),%bl
+  653ca5:	33 d2                	xor    %edx,%edx
+  653ca7:	33 c0                	xor    %eax,%eax
+  653ca9:	3a da                	cmp    %dl,%bl
+  653cab:	5b                   	pop    %ebx
+  653cac:	76 1c                	jbe    0x653cca
+  653cae:	56                   	push   %esi
+  653caf:	90                   	nop
+  653cb0:	8b 71 10             	mov    0x10(%ecx),%esi
+  653cb3:	d9 44 24 0c          	flds   0xc(%esp)
+  653cb7:	d9 1c 86             	fstps  (%esi,%eax,4)
+  653cba:	8b 71 30             	mov    0x30(%ecx),%esi
+  653cbd:	89 14 86             	mov    %edx,(%esi,%eax,4)
+  653cc0:	0f b6 71 05          	movzbl 0x5(%ecx),%esi
+  653cc4:	40                   	inc    %eax
+  653cc5:	3b c6                	cmp    %esi,%eax
+  653cc7:	7c e7                	jl     0x653cb0
+  653cc9:	5e                   	pop    %esi
+  653cca:	0f b6 41 05          	movzbl 0x5(%ecx),%eax
+  653cce:	89 04 24             	mov    %eax,(%esp)
+  653cd1:	89 51 0c             	mov    %edx,0xc(%ecx)
+  653cd4:	88 51 06             	mov    %dl,0x6(%ecx)
+  653cd7:	db 04 24             	fildl  (%esp)
+  653cda:	89 51 2c             	mov    %edx,0x2c(%ecx)
+  653cdd:	88 51 07             	mov    %dl,0x7(%ecx)
+  653ce0:	d8 4c 24 08          	fmuls  0x8(%esp)
+  653ce4:	d9 59 08             	fstps  0x8(%ecx)
+  653ce7:	59                   	pop    %ecx
+  653ce8:	c2 04 00             	ret    $0x4

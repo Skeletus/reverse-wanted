@@ -1,0 +1,172 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+006eb9d0 <.text+0x2ea9d0>:
+  6eb9d0:	8b 49 04             	mov    ecx,DWORD PTR [ecx+0x4]
+  6eb9d3:	68 e0 a9 68 00       	push   0x68a9e0
+  6eb9d8:	e8 13 a0 ee ff       	call   0x5d59f0
+  6eb9dd:	8b 4c 24 04          	mov    ecx,DWORD PTR [esp+0x4]
+  6eb9e1:	85 c0                	test   eax,eax
+  6eb9e3:	89 01                	mov    DWORD PTR [ecx],eax
+  6eb9e5:	0f 95 c0             	setne  al
+  6eb9e8:	c2 04 00             	ret    0x4
+  6eb9eb:	cc                   	int3
+  6eb9ec:	cc                   	int3
+  6eb9ed:	cc                   	int3
+  6eb9ee:	cc                   	int3
+  6eb9ef:	cc                   	int3
+  6eb9f0:	8b 49 04             	mov    ecx,DWORD PTR [ecx+0x4]
+  6eb9f3:	68 10 a9 68 00       	push   0x68a910
+  6eb9f8:	e8 f3 9f ee ff       	call   0x5d59f0
+  6eb9fd:	8b 4c 24 04          	mov    ecx,DWORD PTR [esp+0x4]
+  6eba01:	85 c0                	test   eax,eax
+  6eba03:	89 01                	mov    DWORD PTR [ecx],eax
+  6eba05:	0f 95 c0             	setne  al
+  6eba08:	c2 04 00             	ret    0x4
+  6eba0b:	cc                   	int3
+  6eba0c:	cc                   	int3
+  6eba0d:	cc                   	int3
+  6eba0e:	cc                   	int3
+  6eba0f:	cc                   	int3
+  6eba10:	8b 49 04             	mov    ecx,DWORD PTR [ecx+0x4]
+  6eba13:	68 20 51 56 00       	push   0x565120
+  6eba18:	e8 d3 9f ee ff       	call   0x5d59f0
+  6eba1d:	8b 4c 24 04          	mov    ecx,DWORD PTR [esp+0x4]
+  6eba21:	85 c0                	test   eax,eax
+  6eba23:	89 01                	mov    DWORD PTR [ecx],eax
+  6eba25:	0f 95 c0             	setne  al
+  6eba28:	c2 04 00             	ret    0x4
+  6eba2b:	cc                   	int3
+  6eba2c:	cc                   	int3
+  6eba2d:	cc                   	int3
+  6eba2e:	cc                   	int3
+  6eba2f:	cc                   	int3
+  6eba30:	8b 49 04             	mov    ecx,DWORD PTR [ecx+0x4]
+  6eba33:	68 90 51 56 00       	push   0x565190
+  6eba38:	e8 b3 9f ee ff       	call   0x5d59f0
+  6eba3d:	8b 4c 24 04          	mov    ecx,DWORD PTR [esp+0x4]
+  6eba41:	85 c0                	test   eax,eax
+  6eba43:	89 01                	mov    DWORD PTR [ecx],eax
+  6eba45:	0f 95 c0             	setne  al
+  6eba48:	c2 04 00             	ret    0x4
+  6eba4b:	cc                   	int3
+  6eba4c:	cc                   	int3
+  6eba4d:	cc                   	int3
+  6eba4e:	cc                   	int3
+  6eba4f:	cc                   	int3
+  6eba50:	8b 49 04             	mov    ecx,DWORD PTR [ecx+0x4]
+  6eba53:	68 80 40 69 00       	push   0x694080
+  6eba58:	e8 93 9f ee ff       	call   0x5d59f0
+  6eba5d:	8b 4c 24 04          	mov    ecx,DWORD PTR [esp+0x4]
+  6eba61:	85 c0                	test   eax,eax
+  6eba63:	89 01                	mov    DWORD PTR [ecx],eax
+  6eba65:	0f 95 c0             	setne  al
+  6eba68:	c2 04 00             	ret    0x4
+  6eba6b:	cc                   	int3
+  6eba6c:	cc                   	int3
+  6eba6d:	cc                   	int3
+  6eba6e:	cc                   	int3
+  6eba6f:	cc                   	int3
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+0040e4a0 <.text+0xd4a0>:
+  40e4a0:	8b 49 04             	mov    ecx,DWORD PTR [ecx+0x4]
+  40e4a3:	68 20 40 40 00       	push   0x404020
+  40e4a8:	e8 43 75 1c 00       	call   0x5d59f0
+  40e4ad:	8b 4c 24 04          	mov    ecx,DWORD PTR [esp+0x4]
+  40e4b1:	85 c0                	test   eax,eax
+  40e4b3:	89 01                	mov    DWORD PTR [ecx],eax
+  40e4b5:	0f 95 c0             	setne  al
+  40e4b8:	c2                   	.byte 0xc2
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+006a0360 <.text+0x29f360>:
+  6a0360:	d9 81 40 01 00 00    	fld    DWORD PTR [ecx+0x140]
+  6a0366:	c3                   	ret
+  6a0367:	cc                   	int3
+  6a0368:	cc                   	int3
+  6a0369:	cc                   	int3
+  6a036a:	cc                   	int3
+  6a036b:	cc                   	int3
+  6a036c:	cc                   	int3
+  6a036d:	cc                   	int3
+  6a036e:	cc                   	int3
+  6a036f:	cc                   	int3
+  6a0370:	51                   	push   ecx
+  6a0371:	8b 81 f8 00 00 00    	mov    eax,DWORD PTR [ecx+0xf8]
+  6a0377:	8b 50 5c             	mov    edx,DWORD PTR [eax+0x5c]
+  6a037a:	8b c2                	mov    eax,edx
+  6a037c:	50                   	push   eax
+  6a037d:	81 c1 f0 00 00 00    	add    ecx,0xf0
+  6a0383:	51                   	push   ecx
+  6a0384:	89 54 24 08          	mov    DWORD PTR [esp+0x8],edx
+  6a0388:	e8 53 2c fd ff       	call   0x672fe0
+  6a038d:	d8 4c 24 08          	fmul   DWORD PTR [esp+0x8]
+  6a0391:	d8 0d 90 93 8a 00    	fmul   DWORD PTR ds:0x8a9390
+  6a0397:	83 c4 0c             	add    esp,0xc
+  6a039a:	c3                   	ret
+  6a039b:	cc                   	int3
+  6a039c:	cc                   	int3
+  6a039d:	cc                   	int3
+  6a039e:	cc                   	int3
+  6a039f:	cc                   	int3
+  6a03a0:	d9 81 2c 01 00 00    	fld    DWORD PTR [ecx+0x12c]
+  6a03a6:	c3                   	ret
+  6a03a7:	cc                   	int3
+  6a03a8:	cc                   	int3
+  6a03a9:	cc                   	int3
+  6a03aa:	cc                   	int3
+  6a03ab:	cc                   	int3
+  6a03ac:	cc                   	int3
+  6a03ad:	cc                   	int3
+  6a03ae:	cc                   	int3
+  6a03af:	cc                   	int3
+  6a03b0:	8b 81 f8 00 00 00    	mov    eax,DWORD PTR [ecx+0xf8]
+  6a03b6:	d9 40 54             	fld    DWORD PTR [eax+0x54]
+  6a03b9:	c3                   	ret
+  6a03ba:	cc                   	int3
+  6a03bb:	cc                   	int3
+  6a03bc:	cc                   	int3
+  6a03bd:	cc                   	int3
+  6a03be:	cc                   	int3
+  6a03bf:	cc                   	int3
+  6a03c0:	d9 81 3c 01 00 00    	fld    DWORD PTR [ecx+0x13c]
+  6a03c6:	c3                   	ret
+  6a03c7:	cc                   	int3
+  6a03c8:	cc                   	int3
+  6a03c9:	cc                   	int3
+  6a03ca:	cc                   	int3
+  6a03cb:	cc                   	int3
+  6a03cc:	cc                   	int3
+  6a03cd:	cc                   	int3
+  6a03ce:	cc                   	int3
+  6a03cf:	cc                   	int3
+  6a03d0:	8b 81 f8 00 00 00    	mov    eax,DWORD PTR [ecx+0xf8]
+  6a03d6:	d9 40 58             	fld    DWORD PTR [eax+0x58]
+  6a03d9:	c3                   	ret
+  6a03da:	cc                   	int3
+  6a03db:	cc                   	int3
+  6a03dc:	cc                   	int3
+  6a03dd:	cc                   	int3
+  6a03de:	cc                   	int3
+  6a03df:	cc                   	int3
+  6a03e0:	8b 81 f8 00 00 00    	mov    eax,DWORD PTR [ecx+0xf8]
+  6a03e6:	d9 40 5c             	fld    DWORD PTR [eax+0x5c]
+  6a03e9:	c3                   	ret
+  6a03ea:	cc                   	int3
+  6a03eb:	cc                   	int3
+  6a03ec:	cc                   	int3
+  6a03ed:	cc                   	int3
+  6a03ee:	cc                   	int3
+  6a03ef:	cc                   	int3

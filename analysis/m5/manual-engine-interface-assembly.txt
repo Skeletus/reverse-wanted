@@ -1,0 +1,47 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+006af440 <.text+0x2ae440>:
+  6af440:	8b 44 24 04          	mov    eax,DWORD PTR [esp+0x4]
+  6af444:	6a 00                	push   0x0
+  6af446:	50                   	push   eax
+  6af447:	83 c1 b4             	add    ecx,0xffffffb4
+  6af44a:	e8 51 16 ff ff       	call   0x6a0aa0
+  6af44f:	c2 04 00             	ret    0x4
+  6af452:	cc                   	int3
+  6af453:	cc                   	int3
+  6af454:	cc                   	int3
+  6af455:	cc                   	int3
+  6af456:	cc                   	int3
+  6af457:	cc                   	int3
+  6af458:	cc                   	int3
+  6af459:	cc                   	int3
+  6af45a:	cc                   	int3
+  6af45b:	cc                   	int3
+  6af45c:	cc                   	int3
+  6af45d:	cc                   	int3
+  6af45e:	cc                   	int3
+  6af45f:	cc                   	int3
+  6af460:	56                   	push   esi
+  6af461:	8b f1                	mov    esi,ecx
+  6af463:	e8 18 0d ff ff       	call   0x6a0180
+  6af468:	f6 44 24 08 01       	test   BYTE PTR [esp+0x8],0x1
+  6af46d:	74 16                	je     0x6af485
+  6af46f:	85 f6                	test   esi,esi
+  6af471:	74 12                	je     0x6af485
+  6af473:	6a 00                	push   0x0
+  6af475:	68 ac 01 00 00       	push   0x1ac
+  6af47a:	56                   	push   esi
+  6af47b:	b9 30 5b 92 00       	mov    ecx,0x925b30
+  6af480:	e8 eb 0e f2 ff       	call   0x5d0370
+  6af485:	8b c6                	mov    eax,esi
+  6af487:	5e                   	pop    esi
+  6af488:	c2 04 00             	ret    0x4
+  6af48b:	cc                   	int3
+  6af48c:	cc                   	int3
+  6af48d:	cc                   	int3
+  6af48e:	cc                   	int3
+  6af48f:	cc                   	int3

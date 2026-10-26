@@ -1,0 +1,385 @@
+{
+  "scope": "Synthetic camera inputs and tangent plane; not original-game or physics replay",
+  "paired_samples": 1629,
+  "invariants": "target, horizontal boom, FOV, world up, speed, grade unchanged",
+  "scenarios": {
+    "stationary": {
+      "at_3s": {
+        "eye_height": {
+          "before": 1.6199951,
+          "after": 1.8699951
+        },
+        "target_height": {
+          "before": 1.6199951,
+          "after": 1.6199951
+        },
+        "down_pitch_deg": {
+          "before": -0.0,
+          "after": 3.04481
+        },
+        "horizontal_boom": {
+          "before": 4.699951,
+          "after": 4.699951
+        },
+        "center_x": {
+          "before": 0.5,
+          "after": 0.5
+        },
+        "center_y": {
+          "before": 0.74412096,
+          "after": 0.7549201
+        },
+        "width": {
+          "before": 0.31337076,
+          "after": 0.30932426
+        },
+        "height": {
+          "before": 0.3755665,
+          "after": 0.39860535
+        }
+      },
+      "max_added_pitch_degrees": 3.04481,
+      "max_width_change_screen_fraction": 0.004046500000000008,
+      "max_vertical_clipping_px": {
+        "before": 0.0,
+        "after": 0.0
+      }
+    },
+    "constant": {
+      "at_3s": {
+        "eye_height": {
+          "before": 1.6199951,
+          "after": 1.8699951
+        },
+        "target_height": {
+          "before": 1.6199951,
+          "after": 1.6199951
+        },
+        "down_pitch_deg": {
+          "before": -0.0,
+          "after": 3.0432322
+        },
+        "horizontal_boom": {
+          "before": 4.7023926,
+          "after": 4.7023926
+        },
+        "center_x": {
+          "before": 0.5,
+          "after": 0.5
+        },
+        "center_y": {
+          "before": 0.7438822,
+          "after": 0.7546353
+        },
+        "width": {
+          "before": 0.31304795,
+          "after": 0.30897468
+        },
+        "height": {
+          "before": 0.37514856,
+          "after": 0.39810973
+        }
+      },
+      "max_added_pitch_degrees": 3.0432322,
+      "max_width_change_screen_fraction": 0.004073270000000018,
+      "max_vertical_clipping_px": {
+        "before": 0.0,
+        "after": 0.0
+      }
+    },
+    "acceleration": {
+      "at_3s": {
+        "eye_height": {
+          "before": 1.6199951,
+          "after": 1.8699951
+        },
+        "target_height": {
+          "before": 1.6199951,
+          "after": 1.6199951
+        },
+        "down_pitch_deg": {
+          "before": -0.0,
+          "after": 2.7372415
+        },
+        "horizontal_boom": {
+          "before": 5.6711426,
+          "after": 5.6711426
+        },
+        "center_x": {
+          "before": 0.49999994,
+          "after": 0.5
+        },
+        "center_y": {
+          "before": 0.6762467,
+          "after": 0.68115455
+        },
+        "width": {
+          "before": 0.22222917,
+          "after": 0.22042751
+        },
+        "height": {
+          "before": 0.25941992,
+          "after": 0.27464306
+        }
+      },
+      "max_added_pitch_degrees": 3.1767342,
+      "max_width_change_screen_fraction": 0.004091650000000002,
+      "max_vertical_clipping_px": {
+        "before": 0.0,
+        "after": 0.0
+      }
+    },
+    "downhill": {
+      "at_3s": {
+        "eye_height": {
+          "before": 1.6199951,
+          "after": 1.8699951
+        },
+        "target_height": {
+          "before": 1.6199951,
+          "after": 1.6199951
+        },
+        "down_pitch_deg": {
+          "before": -0.0,
+          "after": 3.0452836
+        },
+        "horizontal_boom": {
+          "before": 4.6992188,
+          "after": 4.6992188
+        },
+        "center_x": {
+          "before": 0.49999994,
+          "after": 0.5
+        },
+        "center_y": {
+          "before": 0.6739698,
+          "after": 0.69953465
+        },
+        "width": {
+          "before": 0.29162997,
+          "after": 0.28933164
+        },
+        "height": {
+          "before": 0.3037328,
+          "after": 0.30187252
+        }
+      },
+      "max_added_pitch_degrees": 3.047338,
+      "max_width_change_screen_fraction": 0.00425971,
+      "max_vertical_clipping_px": {
+        "before": 0.0,
+        "after": 0.0
+      }
+    },
+    "uphill": {
+      "at_3s": {
+        "eye_height": {
+          "before": 1.6199951,
+          "after": 1.8699951
+        },
+        "target_height": {
+          "before": 1.6199951,
+          "after": 1.6199951
+        },
+        "down_pitch_deg": {
+          "before": -0.0,
+          "after": 3.0432322
+        },
+        "horizontal_boom": {
+          "before": 4.7023926,
+          "after": 4.7023926
+        },
+        "center_x": {
+          "before": 0.5,
+          "after": 0.5
+        },
+        "center_y": {
+          "before": 0.7973048,
+          "after": 0.8046371
+        },
+        "width": {
+          "before": 0.333736,
+          "after": 0.32650036
+        },
+        "height": {
+          "before": 0.47843483,
+          "after": 0.4933335
+        }
+      },
+      "max_added_pitch_degrees": 3.0432322,
+      "max_width_change_screen_fraction": 0.007235639999999988,
+      "max_vertical_clipping_px": {
+        "before": 26.29825200000001,
+        "after": 37.022508
+      }
+    },
+    "flat-down-flat": {
+      "at_3s": {
+        "eye_height": {
+          "before": 1.6199951,
+          "after": 1.8699951
+        },
+        "target_height": {
+          "before": 1.6199951,
+          "after": 1.6199951
+        },
+        "down_pitch_deg": {
+          "before": -0.0,
+          "after": 3.0432322
+        },
+        "horizontal_boom": {
+          "before": 4.7023926,
+          "after": 4.7023926
+        },
+        "center_x": {
+          "before": 0.5,
+          "after": 0.5
+        },
+        "center_y": {
+          "before": 0.67374265,
+          "after": 0.69928604
+        },
+        "width": {
+          "before": 0.29126668,
+          "after": 0.28899655
+        },
+        "height": {
+          "before": 0.30335718,
+          "after": 0.30146658
+        }
+      },
+      "max_added_pitch_degrees": 3.0432322,
+      "max_width_change_screen_fraction": 0.004073270000000018,
+      "max_vertical_clipping_px": {
+        "before": 0.0,
+        "after": 0.0
+      }
+    },
+    "flat-up-flat": {
+      "at_3s": {
+        "eye_height": {
+          "before": 1.6199951,
+          "after": 1.8699951
+        },
+        "target_height": {
+          "before": 1.6199951,
+          "after": 1.6199951
+        },
+        "down_pitch_deg": {
+          "before": -0.0,
+          "after": 3.0432322
+        },
+        "horizontal_boom": {
+          "before": 4.7023926,
+          "after": 4.7023926
+        },
+        "center_x": {
+          "before": 0.5,
+          "after": 0.5
+        },
+        "center_y": {
+          "before": 0.79730225,
+          "after": 0.8046371
+        },
+        "width": {
+          "before": 0.333736,
+          "after": 0.32650036
+        },
+        "height": {
+          "before": 0.4784331,
+          "after": 0.4933335
+        }
+      },
+      "max_added_pitch_degrees": 3.0432322,
+      "max_width_change_screen_fraction": 0.007235639999999988,
+      "max_vertical_clipping_px": {
+        "before": 26.293536000000053,
+        "after": 36.98730000000006
+      }
+    },
+    "gentle-turn": {
+      "at_3s": {
+        "eye_height": {
+          "before": 1.6199951,
+          "after": 1.8699951
+        },
+        "target_height": {
+          "before": 1.6199951,
+          "after": 1.6199951
+        },
+        "down_pitch_deg": {
+          "before": -0.0,
+          "after": 3.0432477
+        },
+        "horizontal_boom": {
+          "before": 4.7023687,
+          "after": 4.7023687
+        },
+        "center_x": {
+          "before": 0.5066587,
+          "after": 0.5065854
+        },
+        "center_y": {
+          "before": 0.7438577,
+          "after": 0.7546054
+        },
+        "width": {
+          "before": 0.31290045,
+          "after": 0.30879897
+        },
+        "height": {
+          "before": 0.37515327,
+          "after": 0.39804792
+        }
+      },
+      "max_added_pitch_degrees": 3.0432684,
+      "max_width_change_screen_fraction": 0.004105660000000011,
+      "max_vertical_clipping_px": {
+        "before": 0.0,
+        "after": 0.0
+      }
+    },
+    "sharp-turn": {
+      "at_3s": {
+        "eye_height": {
+          "before": 1.6199951,
+          "after": 1.8699951
+        },
+        "target_height": {
+          "before": 1.6199951,
+          "after": 1.6199951
+        },
+        "down_pitch_deg": {
+          "before": -0.0,
+          "after": 3.043181
+        },
+        "horizontal_boom": {
+          "before": 4.7024717,
+          "after": 4.7024717
+        },
+        "center_x": {
+          "before": 0.5373193,
+          "after": 0.53762347
+        },
+        "center_y": {
+          "before": 0.7455958,
+          "after": 0.7566547
+        },
+        "width": {
+          "before": 0.3143498,
+          "after": 0.3089074
+        },
+        "height": {
+          "before": 0.3789638,
+          "after": 0.40217432
+        }
+      },
+      "max_added_pitch_degrees": 3.0432649,
+      "max_width_change_screen_fraction": 0.005604060000000022,
+      "max_vertical_clipping_px": {
+        "before": 0.0,
+        "after": 0.0
+      }
+    }
+  }
+}

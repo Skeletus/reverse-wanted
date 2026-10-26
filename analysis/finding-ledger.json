@@ -1,0 +1,124 @@
+{
+  "scope": "Initial static engine and file-format reconstruction of the supplied installation",
+  "target_sha256": "80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c",
+  "findings": [
+    {
+      "question": "What executable/build is being inspected?",
+      "status": "answered-with-limit",
+      "conclusion": "x86 PE identity, hash, sections, imports and CodeView record preserved; retail patch/unmodified status not certified",
+      "sources": [
+        "speed-pe.json",
+        "rea/001-open.json"
+      ]
+    },
+    {
+      "question": "Does native analysis work on this game?",
+      "status": "answered",
+      "conclusion": "Ghidra default analysis completed, 26067 procedures and 5613 analyzed strings; 19 selected functions decompiled",
+      "sources": [
+        "rea/002-overview.json",
+        "function-index.json"
+      ]
+    },
+    {
+      "question": "How are frontend/global resources selected?",
+      "status": "partially-answered",
+      "conclusion": "FRONTA.BUN and FRONTB.LZC loads, GLOBALB.LZC load and logical BUN names traced; complete scheduling remains open",
+      "sources": [
+        "rea/016-frontb-function.json",
+        "rea/017-attrib-function.json",
+        "rea/025-resource-function.json"
+      ]
+    },
+    {
+      "question": "How are compressed resources handled?",
+      "status": "partially-answered",
+      "conclusion": "Flagged resource decompression and four-codec dispatch traced; JDLZ replacement validated, HUFF core decompiled but not reimplemented",
+      "sources": [
+        "rea/020-codec-dispatch-function.json",
+        "rea/022-jdlz-function.json",
+        "rea/029-huff-core-function.json",
+        "rea/032-compressed-resource-function.json",
+        "asset-formats/jdlz-validation.json"
+      ]
+    },
+    {
+      "question": "What is the generic resource chunk framing?",
+      "status": "answered-with-limit",
+      "conclusion": "u32 ID plus u32 payload size, 8-byte header, file traversal validated and corroborated in executable; all payload meanings not known",
+      "sources": [
+        "asset-formats/chunk-walks.json",
+        "rea/034-chunk-dispatch-function.json",
+        "rea/035-chunk-layout-function.json"
+      ]
+    },
+    {
+      "question": "What does VPAK contain?",
+      "status": "partially-answered",
+      "conclusion": "20-byte directory entries and 274 names recovered; 548 bounded payload spans; native code identifies paired BIN/VLT payloads; internal attribute semantics open",
+      "sources": [
+        "vpak-attributes.json",
+        "vpak-frontend.json",
+        "vpak-gameplay.json",
+        "rea/024-vpak-function.json",
+        "rea/028-vpak-lookup-function.json"
+      ]
+    },
+    {
+      "question": "Can car textures be recovered?",
+      "status": "partially-answered",
+      "conclusion": "44 JDLZ records cross-validated in five cars; seven BMWM3GTR textures exported as DDS and visually decoded; 11 HUFF entries among five samples unresolved",
+      "sources": [
+        "asset-formats/texture-layout-validation.json",
+        "asset-formats/texture-preview/manifest.json",
+        "asset-formats/texture-preview/contact-sheet.png"
+      ]
+    },
+    {
+      "question": "Where are rendering effects stored/created?",
+      "status": "answered-with-limit",
+      "conclusion": "31 named FX resources in speed.exe; native D3DXCreateEffectFromResourceA call traced; full shader/pass semantics untraced",
+      "sources": [
+        "effect-resources.json",
+        "rea/027-effect-function.json"
+      ]
+    },
+    {
+      "question": "What about models, world data and media?",
+      "status": "partially-answered",
+      "conclusion": "Chunk families, track-loading anchor and representative movie/audio framing mapped; meshes, sector selection and audio codecs undecoded",
+      "sources": [
+        "asset-formats/findings.txt",
+        "asset-formats/representative-details.json",
+        "asset-formats/media-chunk-walks.json",
+        "rea/018-stream-function.json"
+      ]
+    },
+    {
+      "question": "Does this installation include plugins?",
+      "status": "answered-with-limit",
+      "conclusion": "Local D3D9 wrapper, Ultimate ASI Loader debug path, and WidescreenFix files/config present; runtime hook behavior unobserved",
+      "sources": [
+        "d3d9-pe.json",
+        "dinput8-pe.json",
+        "widescreen-pe.json"
+      ]
+    },
+    {
+      "question": "Was the whole game reconstructed or tested at runtime?",
+      "status": "out-of-scope-for-initial-pass",
+      "conclusion": "No: no original source recovery, full engine reconstruction, or game execution performed",
+      "sources": [
+        "native-findings.md"
+      ]
+    }
+  ],
+  "follow_ups": [
+    {
+      "scope": "M1 Rust reconstruction",
+      "ledger": "m1/finding-ledger.json",
+      "report": "m1/geometry-findings.md",
+      "summary": "BMW format-4 vertices and indices now decoded; original investigation mesh limitation superseded for this subset; M1 viewer incomplete."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+
+running 10 tests
+test tests::airborne_packet_clears_audible_slip_inputs_and_deadzone_comes_from_tire ... ok
+test tests::engine_bank_packet_preserves_original_attenuation_and_field_domains ... ok
+test tests::envelope_clamps_and_uses_original_plateau ... ok
+test tests::hybrid_zero_history_has_four_entries_at_first_update ... ok
+test tests::installed_player_bezier_uses_y_only_before_both_rpm_consumers ... ok
+test tests::installed_rpm_mapping_is_audio_domain_and_throttle_does_not_change_it ... ok
+test tests::native_motion_ratios_preserve_steering_sign_and_owner_gate ... ok
+test tests::original_filled_throttle_history_preserves_start_and_release_transients ... ok
+test tests::source_normalization_uses_idle_and_limiter_not_road_speed ... ok
+test tests::wheel_bridge_preserves_permutation_and_pair_averages ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

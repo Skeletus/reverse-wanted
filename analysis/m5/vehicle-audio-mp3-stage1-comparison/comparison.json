@@ -1,0 +1,1221 @@
+{
+  "before": "D:\\Repositorios Github\\reverse-most-wanted\\analysis\\m5\\vehicle-audio-transformation-corrected",
+  "after": "D:\\Repositorios Github\\reverse-most-wanted\\analysis\\m5\\vehicle-audio-mp3-stage1-decoder",
+  "scenarios": {
+    "automatic_accel_coast_brake": {
+      "rows": 1200,
+      "common_control_fields": 230,
+      "all_common_control_fields_identical": true,
+      "before": {
+        "frames": 480000,
+        "seconds": 10.0,
+        "rms_fs": 0.32727094341266816,
+        "rms_dbfs": -9.701851031983239,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 3516,
+        "sha256": "43f094fe4fa1f381fc47005910c2419275f3bceb1ed7b4abf09c08d75b845977",
+        "pre_saturation_clips": 3514
+      },
+      "after": {
+        "frames": 480000,
+        "seconds": 10.0,
+        "rms_fs": 0.327332661118353,
+        "rms_dbfs": -9.700213176101691,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 3518,
+        "sha256": "93b6c47aac98c8449de4f4ae50cf68f46e3644b697065feb839ea78bebc966fd",
+        "pre_saturation_clips": 3516
+      },
+      "pcm_difference": {
+        "frames": 480000,
+        "seconds": 10.0,
+        "rms_fs": 0.0030239169523067233,
+        "rms_dbfs": -50.38860280607659,
+        "peak_fs": 0.194122314453125,
+        "full_scale_pcm_samples": 0,
+        "changed_channel_samples": 939240,
+        "maximum_absolute_pcm16_difference": 6361,
+        "absolute_pcm16_quantiles": {
+          "p50": 8.0,
+          "p95": 24.0,
+          "p99": 29.0,
+          "p99_9": 294.0010000000475
+        }
+      }
+    },
+    "brake_wheel_lock_handbrake": {
+      "rows": 600,
+      "common_control_fields": 230,
+      "all_common_control_fields_identical": true,
+      "before": {
+        "frames": 240000,
+        "seconds": 5.0,
+        "rms_fs": 0.26442631839233866,
+        "rms_dbfs": -11.553906432764641,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 616,
+        "sha256": "180d1355ff2a7a9e5ddae88b62c225136150e2b6237428ca9191167faf57577a",
+        "pre_saturation_clips": 616
+      },
+      "after": {
+        "frames": 240000,
+        "seconds": 5.0,
+        "rms_fs": 0.26452379524425296,
+        "rms_dbfs": -11.550705098023425,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 616,
+        "sha256": "f51a1f0ae85cde7c1f318137344b6ebe9405b2d8273fad27a530e468a4baac59",
+        "pre_saturation_clips": 616
+      },
+      "pcm_difference": {
+        "frames": 240000,
+        "seconds": 5.0,
+        "rms_fs": 0.0020194657566148435,
+        "rms_dbfs": -53.89527013226957,
+        "peak_fs": 0.166778564453125,
+        "full_scale_pcm_samples": 0,
+        "changed_channel_samples": 478966,
+        "maximum_absolute_pcm16_difference": 5465,
+        "absolute_pcm16_quantiles": {
+          "p50": 14.0,
+          "p95": 27.0,
+          "p99": 32.0,
+          "p99_9": 39.0
+        }
+      }
+    },
+    "corner_100_kmh": {
+      "rows": 300,
+      "common_control_fields": 230,
+      "all_common_control_fields_identical": true,
+      "before": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.2006750226455933,
+        "rms_dbfs": -13.950133586846325,
+        "peak_fs": 0.86676025390625,
+        "full_scale_pcm_samples": 0,
+        "sha256": "62e125cd5e7860fd0a46cdcb70577aa28a4e8c8421d26440d5d9cbbb96a327fb",
+        "pre_saturation_clips": 0
+      },
+      "after": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.20067373674116865,
+        "rms_dbfs": -13.95018924529129,
+        "peak_fs": 0.866851806640625,
+        "full_scale_pcm_samples": 0,
+        "sha256": "8a5ca63bcd7bbdc08c131fcddce070fb8696206aac6a7479d04e4489ef9c72cc",
+        "pre_saturation_clips": 0
+      },
+      "pcm_difference": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.0001185540156840311,
+        "rms_dbfs": -78.52167461863715,
+        "peak_fs": 0.003082275390625,
+        "full_scale_pcm_samples": 0,
+        "changed_channel_samples": 239510,
+        "maximum_absolute_pcm16_difference": 101,
+        "absolute_pcm16_quantiles": {
+          "p50": 3.0,
+          "p95": 5.0,
+          "p99": 9.0,
+          "p99_9": 21.0
+        }
+      }
+    },
+    "corner_160_kmh": {
+      "rows": 300,
+      "common_control_fields": 230,
+      "all_common_control_fields_identical": true,
+      "before": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.18945348643144727,
+        "rms_dbfs": -14.4499479635985,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 2,
+        "sha256": "7beec94415bb1b79d2097125a692954145c7ab565997f35604db020e51c28ed9",
+        "pre_saturation_clips": 2
+      },
+      "after": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.18945798735589273,
+        "rms_dbfs": -14.449741611794932,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 2,
+        "sha256": "b53be6865ab03f1d9c2de1981ed41cab9f5423bd5897567f3f3c21f863763284",
+        "pre_saturation_clips": 2
+      },
+      "pcm_difference": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.00020657259741364728,
+        "rms_dbfs": -73.69854579392226,
+        "peak_fs": 0.013336181640625,
+        "full_scale_pcm_samples": 0,
+        "changed_channel_samples": 239148,
+        "maximum_absolute_pcm16_difference": 437,
+        "absolute_pcm16_quantiles": {
+          "p50": 3.0,
+          "p95": 9.0,
+          "p99": 15.0,
+          "p99_9": 27.0
+        }
+      }
+    },
+    "corner_40_kmh": {
+      "rows": 300,
+      "common_control_fields": 230,
+      "all_common_control_fields_identical": true,
+      "before": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.24299093280455347,
+        "rms_dbfs": -12.288198635557862,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 82,
+        "sha256": "329a8bdacb8a42d3ed85b9da322e1ff3d6f7f099542eff3683700578eb5c8943",
+        "pre_saturation_clips": 82
+      },
+      "after": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.24299193895765991,
+        "rms_dbfs": -12.288162669949402,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 82,
+        "sha256": "857d9e875937cf699ece5b597fdbb170015848908d247be6dc0e8aa9a69d803f",
+        "pre_saturation_clips": 82
+      },
+      "pcm_difference": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.00035893539392728126,
+        "rms_dbfs": -68.89967429227002,
+        "peak_fs": 0.000701904296875,
+        "full_scale_pcm_samples": 0,
+        "changed_channel_samples": 239900,
+        "maximum_absolute_pcm16_difference": 23,
+        "absolute_pcm16_quantiles": {
+          "p50": 12.0,
+          "p95": 17.0,
+          "p99": 19.0,
+          "p99_9": 20.0
+        }
+      }
+    },
+    "first_gear_high_rpm": {
+      "rows": 720,
+      "common_control_fields": 230,
+      "all_common_control_fields_identical": true,
+      "before": {
+        "frames": 288000,
+        "seconds": 6.0,
+        "rms_fs": 0.35633580754649175,
+        "rms_dbfs": -8.962810679643813,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 1314,
+        "sha256": "ba136c96c18081dc27faa2c4d9b0d3ea9092df31e0e0756793223dd184385580",
+        "pre_saturation_clips": 1314
+      },
+      "after": {
+        "frames": 288000,
+        "seconds": 6.0,
+        "rms_fs": 0.35646529353582335,
+        "rms_dbfs": -8.959654957735768,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 1318,
+        "sha256": "ff5d35af0cffa26a6aad5e8d2ddd4e2154808de496d9382cf2715ca4643c8d14",
+        "pre_saturation_clips": 1316
+      },
+      "pcm_difference": {
+        "frames": 288000,
+        "seconds": 6.0,
+        "rms_fs": 0.0046229269907351895,
+        "rms_dbfs": -46.70165930524317,
+        "peak_fs": 0.21148681640625,
+        "full_scale_pcm_samples": 0,
+        "changed_channel_samples": 555318,
+        "maximum_absolute_pcm16_difference": 6930,
+        "absolute_pcm16_quantiles": {
+          "p50": 9.0,
+          "p95": 19.0,
+          "p99": 22.0,
+          "p99_9": 1934.01200000057
+        }
+      }
+    },
+    "gentle_acceleration": {
+      "rows": 600,
+      "common_control_fields": 230,
+      "all_common_control_fields_identical": true,
+      "before": {
+        "frames": 240000,
+        "seconds": 5.0,
+        "rms_fs": 0.24526611141195556,
+        "rms_dbfs": -12.207249088339688,
+        "peak_fs": 0.7099609375,
+        "full_scale_pcm_samples": 0,
+        "sha256": "8456d5fa8f66ba76fb035443857c64f1d39f52dfc2bdba619d0b4dcaef2224b6",
+        "pre_saturation_clips": 0
+      },
+      "after": {
+        "frames": 240000,
+        "seconds": 5.0,
+        "rms_fs": 0.24527262593257879,
+        "rms_dbfs": -12.207018385225442,
+        "peak_fs": 0.70947265625,
+        "full_scale_pcm_samples": 0,
+        "sha256": "b134109606f8577f7a8890bed8ca8f283b27a3110e66260262821a41cf7d4674",
+        "pre_saturation_clips": 0
+      },
+      "pcm_difference": {
+        "frames": 240000,
+        "seconds": 5.0,
+        "rms_fs": 0.0004808397198432122,
+        "rms_dbfs": -66.3599932911448,
+        "peak_fs": 0.00067138671875,
+        "full_scale_pcm_samples": 0,
+        "changed_channel_samples": 480000,
+        "maximum_absolute_pcm16_difference": 22,
+        "absolute_pcm16_quantiles": {
+          "p50": 16.0,
+          "p95": 18.0,
+          "p99": 19.0,
+          "p99_9": 20.0
+        }
+      }
+    },
+    "idle": {
+      "rows": 360,
+      "common_control_fields": 230,
+      "all_common_control_fields_identical": true,
+      "before": {
+        "frames": 144000,
+        "seconds": 3.0,
+        "rms_fs": 0.1876844639224656,
+        "rms_dbfs": -14.531433515287075,
+        "peak_fs": 0.42620849609375,
+        "full_scale_pcm_samples": 0,
+        "sha256": "34e57d008030cb618537bb476ed7249fb18b1f58fc397c9a6b10723cfd43beab",
+        "pre_saturation_clips": 0
+      },
+      "after": {
+        "frames": 144000,
+        "seconds": 3.0,
+        "rms_fs": 0.1876903526732267,
+        "rms_dbfs": -14.531160992800432,
+        "peak_fs": 0.42578125,
+        "full_scale_pcm_samples": 0,
+        "sha256": "1d20dfeaf3f56d0ba72bba62cd686fd416e31fa8965a52eb52d6aab02766a9b3",
+        "pre_saturation_clips": 0
+      },
+      "pcm_difference": {
+        "frames": 144000,
+        "seconds": 3.0,
+        "rms_fs": 0.00038715734052060163,
+        "rms_dbfs": -68.24225004158929,
+        "peak_fs": 0.00054931640625,
+        "full_scale_pcm_samples": 0,
+        "changed_channel_samples": 288000,
+        "maximum_absolute_pcm16_difference": 18,
+        "absolute_pcm16_quantiles": {
+          "p50": 13.0,
+          "p95": 15.0,
+          "p99": 15.0,
+          "p99_9": 16.0
+        }
+      }
+    },
+    "manual_79_128_kmh_shifts": {
+      "rows": 960,
+      "common_control_fields": 230,
+      "all_common_control_fields_identical": true,
+      "before": {
+        "frames": 384000,
+        "seconds": 8.0,
+        "rms_fs": 0.36891529260350636,
+        "rms_dbfs": -8.661466832809538,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 2396,
+        "sha256": "e94f00736366d8cd89611a5d2212c7f00cbc099f1796ef8cbc9cb42bcb2a99d6",
+        "pre_saturation_clips": 2396
+      },
+      "after": {
+        "frames": 384000,
+        "seconds": 8.0,
+        "rms_fs": 0.3690554018273914,
+        "rms_dbfs": -8.65816867129785,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 2430,
+        "sha256": "99d7dc253fa3bb9e28f537ea0625b786bd8f1c0229271a0fdf6bfad4213e9883",
+        "pre_saturation_clips": 2426
+      },
+      "pcm_difference": {
+        "frames": 384000,
+        "seconds": 8.0,
+        "rms_fs": 0.004520037796981472,
+        "rms_dbfs": -46.89715867124203,
+        "peak_fs": 0.21148681640625,
+        "full_scale_pcm_samples": 0,
+        "changed_channel_samples": 749280,
+        "maximum_absolute_pcm16_difference": 6930,
+        "absolute_pcm16_quantiles": {
+          "p50": 11.0,
+          "p95": 23.0,
+          "p99": 30.0,
+          "p99_9": 1777.0010000000475
+        }
+      }
+    },
+    "stationary_steering": {
+      "rows": 360,
+      "common_control_fields": 230,
+      "all_common_control_fields_identical": true,
+      "before": {
+        "frames": 144000,
+        "seconds": 3.0,
+        "rms_fs": 0.1876844639224656,
+        "rms_dbfs": -14.531433515287075,
+        "peak_fs": 0.42620849609375,
+        "full_scale_pcm_samples": 0,
+        "sha256": "34e57d008030cb618537bb476ed7249fb18b1f58fc397c9a6b10723cfd43beab",
+        "pre_saturation_clips": 0
+      },
+      "after": {
+        "frames": 144000,
+        "seconds": 3.0,
+        "rms_fs": 0.1876903526732267,
+        "rms_dbfs": -14.531160992800432,
+        "peak_fs": 0.42578125,
+        "full_scale_pcm_samples": 0,
+        "sha256": "1d20dfeaf3f56d0ba72bba62cd686fd416e31fa8965a52eb52d6aab02766a9b3",
+        "pre_saturation_clips": 0
+      },
+      "pcm_difference": {
+        "frames": 144000,
+        "seconds": 3.0,
+        "rms_fs": 0.00038715734052060163,
+        "rms_dbfs": -68.24225004158929,
+        "peak_fs": 0.00054931640625,
+        "full_scale_pcm_samples": 0,
+        "changed_channel_samples": 288000,
+        "maximum_absolute_pcm16_difference": 18,
+        "absolute_pcm16_quantiles": {
+          "p50": 13.0,
+          "p95": 15.0,
+          "p99": 15.0,
+          "p99_9": 16.0
+        }
+      }
+    },
+    "stop_pause_reset_resume": {
+      "rows": 720,
+      "common_control_fields": 230,
+      "all_common_control_fields_identical": true,
+      "before": {
+        "frames": 288000,
+        "seconds": 6.0,
+        "rms_fs": 0.29243414051967986,
+        "rms_dbfs": -10.679438532110236,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 1156,
+        "sha256": "ae8858a0fe6ae8a189de80f902d879a5948ae319819e8b4ce0a528ce92601533",
+        "pre_saturation_clips": 1156
+      },
+      "after": {
+        "frames": 288000,
+        "seconds": 6.0,
+        "rms_fs": 0.2924302568824479,
+        "rms_dbfs": -10.679553884812647,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 1158,
+        "sha256": "3e8b04db0d7d6fce8fe7ed6e35dd0db98a041ead14962deaab24ca3db6ba6026",
+        "pre_saturation_clips": 1158
+      },
+      "pcm_difference": {
+        "frames": 288000,
+        "seconds": 6.0,
+        "rms_fs": 0.0016816334426518883,
+        "rms_dbfs": -55.48537328827247,
+        "peak_fs": 0.112701416015625,
+        "full_scale_pcm_samples": 0,
+        "changed_channel_samples": 477012,
+        "maximum_absolute_pcm16_difference": 3693,
+        "absolute_pcm16_quantiles": {
+          "p50": 10.0,
+          "p95": 18.0,
+          "p99": 23.0,
+          "p99_9": 80.0
+        }
+      }
+    }
+  },
+  "manual_windows": [
+    {
+      "label": "first_upper",
+      "start": 1.766666667,
+      "end": 2.066666667,
+      "before": {
+        "seconds": 0.3,
+        "sample_rate": 48000,
+        "channels": 2,
+        "rms_dbfs": -8.315855134738502,
+        "peak": 1.0,
+        "full_scale_pcm_samples": 86,
+        "band_power_fs2": {
+          "20-250": 0.0801062473700293,
+          "250-1000": 0.0458066634418263,
+          "1000-4000": 0.019801619881385093,
+          "4000-10000": 0.003252791118015588,
+          "10000-20000": 0.00014292137003682034
+        },
+        "band_fraction": {
+          "20-250": 0.5372283329498264,
+          "250-1000": 0.30719997811373073,
+          "1000-4000": 0.1327985218112054,
+          "4000-10000": 0.02181467247733436,
+          "10000-20000": 0.0009584946479032422
+        },
+        "strong_mix_peaks_hz": [
+          128.90625,
+          257.8125,
+          949.21875,
+          70.3125,
+          878.90625,
+          902.34375,
+          996.09375,
+          1031.25,
+          386.71875,
+          1933.59375
+        ],
+        "warning": "Mix local spectral maxima, not inferred fundamental/RPM/gear/whine identity"
+      },
+      "after": {
+        "seconds": 0.3,
+        "sample_rate": 48000,
+        "channels": 2,
+        "rms_dbfs": -8.315759023826976,
+        "peak": 1.0,
+        "full_scale_pcm_samples": 88,
+        "band_power_fs2": {
+          "20-250": 0.08011045538338263,
+          "250-1000": 0.04581170519481652,
+          "1000-4000": 0.019801327851426933,
+          "4000-10000": 0.0032527872531859818,
+          "10000-20000": 0.00014292573609603487
+        },
+        "band_fraction": {
+          "20-250": 0.537224278437054,
+          "250-1000": 0.30721533349767294,
+          "1000-4000": 0.13278858566175336,
+          "4000-10000": 0.021813336057562423,
+          "10000-20000": 0.0009584663459571886
+        },
+        "strong_mix_peaks_hz": [
+          128.90625,
+          257.8125,
+          949.21875,
+          70.3125,
+          878.90625,
+          902.34375,
+          996.09375,
+          1031.25,
+          386.71875,
+          1933.59375
+        ],
+        "warning": "Mix local spectral maxima, not inferred fundamental/RPM/gear/whine identity"
+      }
+    },
+    {
+      "label": "first_shift_before",
+      "start": 1.725,
+      "end": 2.025,
+      "before": {
+        "seconds": 0.3,
+        "sample_rate": 48000,
+        "channels": 2,
+        "rms_dbfs": -8.29884443112273,
+        "peak": 1.0,
+        "full_scale_pcm_samples": 120,
+        "band_power_fs2": {
+          "20-250": 0.07160819544717999,
+          "250-1000": 0.05191600256268313,
+          "1000-4000": 0.023059945507478533,
+          "4000-10000": 0.0034913199334408117,
+          "10000-20000": 0.00015969741438321216
+        },
+        "band_fraction": {
+          "20-250": 0.47664072135182467,
+          "250-1000": 0.3455649281014659,
+          "1000-4000": 0.15349233411594354,
+          "4000-10000": 0.023239033481477957,
+          "10000-20000": 0.0010629829492880083
+        },
+        "strong_mix_peaks_hz": [
+          128.90625,
+          257.8125,
+          937.5,
+          70.3125,
+          1031.25,
+          878.90625,
+          375.0,
+          316.40625,
+          1933.59375,
+          632.8125
+        ],
+        "warning": "Mix local spectral maxima, not inferred fundamental/RPM/gear/whine identity"
+      },
+      "after": {
+        "seconds": 0.3,
+        "sample_rate": 48000,
+        "channels": 2,
+        "rms_dbfs": -8.298769802182651,
+        "peak": 1.0,
+        "full_scale_pcm_samples": 122,
+        "band_power_fs2": {
+          "20-250": 0.07161187528207752,
+          "250-1000": 0.051919172766371625,
+          "1000-4000": 0.023059590539239488,
+          "4000-10000": 0.0034913162087803814,
+          "10000-20000": 0.00015970318516456337
+        },
+        "band_fraction": {
+          "20-250": 0.4766446020639082,
+          "250-1000": 0.3455710850363388,
+          "1000-4000": 0.15348333377722995,
+          "4000-10000": 0.023238003731343146,
+          "10000-20000": 0.0010629753911800312
+        },
+        "strong_mix_peaks_hz": [
+          128.90625,
+          257.8125,
+          937.5,
+          70.3125,
+          1031.25,
+          878.90625,
+          375.0,
+          316.40625,
+          1933.59375,
+          632.8125
+        ],
+        "warning": "Mix local spectral maxima, not inferred fundamental/RPM/gear/whine identity"
+      }
+    },
+    {
+      "label": "first_shift_after",
+      "start": 2.225,
+      "end": 2.525,
+      "before": {
+        "seconds": 0.3,
+        "sample_rate": 48000,
+        "channels": 2,
+        "rms_dbfs": -8.61271423514308,
+        "peak": 1.0,
+        "full_scale_pcm_samples": 160,
+        "band_power_fs2": {
+          "20-250": 0.09646650924470013,
+          "250-1000": 0.017486014546358244,
+          "1000-4000": 0.01647806750673487,
+          "4000-10000": 0.0029441450332022513,
+          "10000-20000": 0.00012468353176132733
+        },
+        "band_fraction": {
+          "20-250": 0.7225987149897121,
+          "250-1000": 0.13098195156454331,
+          "1000-4000": 0.12343175366361168,
+          "4000-10000": 0.022053616684094658,
+          "10000-20000": 0.0009339630980382341
+        },
+        "strong_mix_peaks_hz": [
+          105.46875,
+          210.9375,
+          58.59375,
+          890.625,
+          269.53125,
+          433.59375,
+          914.0625,
+          691.40625,
+          656.25,
+          1078.125
+        ],
+        "warning": "Mix local spectral maxima, not inferred fundamental/RPM/gear/whine identity"
+      },
+      "after": {
+        "seconds": 0.3,
+        "sample_rate": 48000,
+        "channels": 2,
+        "rms_dbfs": -8.596675525766262,
+        "peak": 1.0,
+        "full_scale_pcm_samples": 166,
+        "band_power_fs2": {
+          "20-250": 0.09682309789423472,
+          "250-1000": 0.017542941171218494,
+          "1000-4000": 0.01646533898161781,
+          "4000-10000": 0.002941542242770749,
+          "10000-20000": 0.0001246489963498594
+        },
+        "band_fraction": {
+          "20-250": 0.723113185776254,
+          "250-1000": 0.13101762238657483,
+          "1000-4000": 0.1229696630745023,
+          "4000-10000": 0.021968600762897493,
+          "10000-20000": 0.0009309279997714941
+        },
+        "strong_mix_peaks_hz": [
+          105.46875,
+          210.9375,
+          58.59375,
+          890.625,
+          269.53125,
+          445.3125,
+          914.0625,
+          691.40625,
+          656.25,
+          1078.125
+        ],
+        "warning": "Mix local spectral maxima, not inferred fundamental/RPM/gear/whine identity"
+      }
+    },
+    {
+      "label": "second_upper",
+      "start": 3.083333333,
+      "end": 3.383333333,
+      "before": {
+        "seconds": 0.3,
+        "sample_rate": 48000,
+        "channels": 2,
+        "rms_dbfs": -11.361713628907165,
+        "peak": 0.896240234375,
+        "full_scale_pcm_samples": 0,
+        "band_power_fs2": {
+          "20-250": 0.03399817423496763,
+          "250-1000": 0.020751700715503064,
+          "1000-4000": 0.011949249837892374,
+          "4000-10000": 0.0031349465747191672,
+          "10000-20000": 0.0001303729857099289
+        },
+        "band_fraction": {
+          "20-250": 0.48593502816198036,
+          "250-1000": 0.296603523527609,
+          "1000-4000": 0.170790319984849,
+          "4000-10000": 0.04480771060069582,
+          "10000-20000": 0.001863417724865839
+        },
+        "strong_mix_peaks_hz": [
+          128.90625,
+          257.8125,
+          82.03125,
+          503.90625,
+          316.40625,
+          386.71875,
+          902.34375,
+          644.53125,
+          1031.25,
+          761.71875
+        ],
+        "warning": "Mix local spectral maxima, not inferred fundamental/RPM/gear/whine identity"
+      },
+      "after": {
+        "seconds": 0.3,
+        "sample_rate": 48000,
+        "channels": 2,
+        "rms_dbfs": -11.361940287097163,
+        "peak": 0.896209716796875,
+        "full_scale_pcm_samples": 0,
+        "band_power_fs2": {
+          "20-250": 0.033996033560412364,
+          "250-1000": 0.020749604430181322,
+          "1000-4000": 0.011949462522382515,
+          "4000-10000": 0.0031350709941970435,
+          "10000-20000": 0.00013036544446182473
+        },
+        "band_fraction": {
+          "20-250": 0.4859315700208877,
+          "250-1000": 0.29659012543780044,
+          "1000-4000": 0.17080289893491504,
+          "4000-10000": 0.04481199159984109,
+          "10000-20000": 0.0018634140065555615
+        },
+        "strong_mix_peaks_hz": [
+          128.90625,
+          257.8125,
+          82.03125,
+          503.90625,
+          316.40625,
+          386.71875,
+          902.34375,
+          644.53125,
+          1031.25,
+          761.71875
+        ],
+        "warning": "Mix local spectral maxima, not inferred fundamental/RPM/gear/whine identity"
+      }
+    },
+    {
+      "label": "second_shift_after",
+      "start": 3.541666667,
+      "end": 3.841666667,
+      "before": {
+        "seconds": 0.3,
+        "sample_rate": 48000,
+        "channels": 2,
+        "rms_dbfs": -7.617769737574545,
+        "peak": 1.0,
+        "full_scale_pcm_samples": 252,
+        "band_power_fs2": {
+          "20-250": 0.13842220666160704,
+          "250-1000": 0.017287402442830717,
+          "1000-4000": 0.016701984310753662,
+          "4000-10000": 0.003272156816232085,
+          "10000-20000": 0.00014185185295776816
+        },
+        "band_fraction": {
+          "20-250": 0.7872699141685647,
+          "250-1000": 0.09832130382544768,
+          "1000-4000": 0.09499176520799364,
+          "4000-10000": 0.018610240928745574,
+          "10000-20000": 0.0008067758692485034
+        },
+        "strong_mix_peaks_hz": [
+          105.46875,
+          210.9375,
+          257.8125,
+          58.59375,
+          421.875,
+          445.3125,
+          515.625,
+          667.96875,
+          632.8125,
+          316.40625
+        ],
+        "warning": "Mix local spectral maxima, not inferred fundamental/RPM/gear/whine identity"
+      },
+      "after": {
+        "seconds": 0.3,
+        "sample_rate": 48000,
+        "channels": 2,
+        "rms_dbfs": -7.618580458704613,
+        "peak": 1.0,
+        "full_scale_pcm_samples": 258,
+        "band_power_fs2": {
+          "20-250": 0.13840805365434883,
+          "250-1000": 0.017282792381849963,
+          "1000-4000": 0.016701986717692057,
+          "4000-10000": 0.0032720904021893904,
+          "10000-20000": 0.00014184533501372006
+        },
+        "band_fraction": {
+          "20-250": 0.787273748572202,
+          "250-1000": 0.09830561434115365,
+          "1000-4000": 0.09500195505008756,
+          "4000-10000": 0.01861185681457508,
+          "10000-20000": 0.0008068252219817447
+        },
+        "strong_mix_peaks_hz": [
+          105.46875,
+          210.9375,
+          257.8125,
+          58.59375,
+          421.875,
+          445.3125,
+          515.625,
+          667.96875,
+          632.8125,
+          316.40625
+        ],
+        "warning": "Mix local spectral maxima, not inferred fundamental/RPM/gear/whine identity"
+      }
+    },
+    {
+      "label": "high_rpm",
+      "start": 5.5,
+      "end": 6.0,
+      "before": {
+        "seconds": 0.5,
+        "sample_rate": 48000,
+        "channels": 2,
+        "rms_dbfs": -11.520318688505844,
+        "peak": 0.79925537109375,
+        "full_scale_pcm_samples": 0,
+        "band_power_fs2": {
+          "20-250": 0.03599254495755891,
+          "250-1000": 0.020688401537129725,
+          "1000-4000": 0.011527858046755933,
+          "4000-10000": 0.002896940442751756,
+          "10000-20000": 0.00010493588764496774
+        },
+        "band_fraction": {
+          "20-250": 0.5054374500692547,
+          "250-1000": 0.2905238551835066,
+          "1000-4000": 0.16188383407683962,
+          "4000-10000": 0.04068126308138261,
+          "10000-20000": 0.0014735975890164863
+        },
+        "strong_mix_peaks_hz": [
+          128.90625,
+          257.8125,
+          82.03125,
+          515.625,
+          316.40625,
+          375.0,
+          632.8125,
+          445.3125,
+          1019.53125,
+          761.71875
+        ],
+        "warning": "Mix local spectral maxima, not inferred fundamental/RPM/gear/whine identity"
+      },
+      "after": {
+        "seconds": 0.5,
+        "sample_rate": 48000,
+        "channels": 2,
+        "rms_dbfs": -11.520158477414629,
+        "peak": 0.798828125,
+        "full_scale_pcm_samples": 0,
+        "band_power_fs2": {
+          "20-250": 0.035997095338327886,
+          "250-1000": 0.02069112057121115,
+          "1000-4000": 0.011527933653703937,
+          "4000-10000": 0.0028970793082506007,
+          "10000-20000": 0.00010493020509457446
+        },
+        "band_fraction": {
+          "20-250": 0.5054482705684169,
+          "250-1000": 0.2905315279065256,
+          "1000-4000": 0.1618678972213642,
+          "4000-10000": 0.04067894123934144,
+          "10000-20000": 0.00147336306435178
+        },
+        "strong_mix_peaks_hz": [
+          128.90625,
+          257.8125,
+          82.03125,
+          515.625,
+          316.40625,
+          375.0,
+          632.8125,
+          445.3125,
+          1019.53125,
+          761.71875
+        ],
+        "warning": "Mix local spectral maxima, not inferred fundamental/RPM/gear/whine identity"
+      }
+    },
+    {
+      "label": "downshift_region",
+      "start": 6.5,
+      "end": 7.0,
+      "before": {
+        "seconds": 0.5,
+        "sample_rate": 48000,
+        "channels": 2,
+        "rms_dbfs": -9.701198346510736,
+        "peak": 1.0,
+        "full_scale_pcm_samples": 26,
+        "band_power_fs2": {
+          "20-250": 0.042301748502875144,
+          "250-1000": 0.04044635916071494,
+          "1000-4000": 0.021813916247836948,
+          "4000-10000": 0.0028297819125890325,
+          "10000-20000": 8.614501846466427e-05
+        },
+        "band_fraction": {
+          "20-250": 0.3935853649170556,
+          "250-1000": 0.3763223883938108,
+          "1000-4000": 0.20296178031722373,
+          "4000-10000": 0.026328952965770158,
+          "10000-20000": 0.0008015134061396282
+        },
+        "strong_mix_peaks_hz": [
+          128.90625,
+          70.3125,
+          257.8125,
+          726.5625,
+          761.71875,
+          691.40625,
+          386.71875,
+          644.53125,
+          808.59375,
+          515.625
+        ],
+        "warning": "Mix local spectral maxima, not inferred fundamental/RPM/gear/whine identity"
+      },
+      "after": {
+        "seconds": 0.5,
+        "sample_rate": 48000,
+        "channels": 2,
+        "rms_dbfs": -9.700778733316861,
+        "peak": 1.0,
+        "full_scale_pcm_samples": 26,
+        "band_power_fs2": {
+          "20-250": 0.04231735478355243,
+          "250-1000": 0.04044713432540684,
+          "1000-4000": 0.02181393350072976,
+          "4000-10000": 0.0028298021085688975,
+          "10000-20000": 8.614419429219112e-05
+        },
+        "band_fraction": {
+          "20-250": 0.39367043326687057,
+          "250-1000": 0.37627212229425516,
+          "1000-4000": 0.20293094160565792,
+          "4000-10000": 0.026325119512734904,
+          "10000-20000": 0.0008013833204813919
+        },
+        "strong_mix_peaks_hz": [
+          128.90625,
+          70.3125,
+          257.8125,
+          726.5625,
+          761.71875,
+          691.40625,
+          386.71875,
+          644.53125,
+          808.59375,
+          515.625
+        ],
+        "warning": "Mix local spectral maxima, not inferred fundamental/RPM/gear/whine identity"
+      }
+    }
+  ],
+  "common_control_fields": [
+    "accel_gain",
+    "accel_q15",
+    "audio_control_rpm",
+    "audio_filtered_throttle_percent",
+    "audio_input_normalized_rpm",
+    "audio_shaped_normalized_rpm",
+    "brake",
+    "clutch_remaining",
+    "clutch_state",
+    "crank_rpm",
+    "decel_gain",
+    "decel_q15",
+    "engine_auxiliary_q15",
+    "engine_bank_param0",
+    "engine_bank_param1",
+    "engine_bank_param10",
+    "engine_bank_param11",
+    "engine_bank_param12",
+    "engine_bank_param13",
+    "engine_bank_param14",
+    "engine_bank_param15",
+    "engine_bank_param16",
+    "engine_bank_param17",
+    "engine_bank_param18",
+    "engine_bank_param19",
+    "engine_bank_param2",
+    "engine_bank_param20",
+    "engine_bank_param21",
+    "engine_bank_param22",
+    "engine_bank_param23",
+    "engine_bank_param24",
+    "engine_bank_param25",
+    "engine_bank_param3",
+    "engine_bank_param4",
+    "engine_bank_param5",
+    "engine_bank_param6",
+    "engine_bank_param7",
+    "engine_bank_param8",
+    "engine_bank_param9",
+    "engine_bank_voice0_gain",
+    "engine_bank_voice0_generation",
+    "engine_bank_voice0_pitch",
+    "engine_bank_voice0_playing",
+    "engine_bank_voice0_sample",
+    "engine_bank_voice1_gain",
+    "engine_bank_voice1_generation",
+    "engine_bank_voice1_pitch",
+    "engine_bank_voice1_playing",
+    "engine_bank_voice1_sample",
+    "engine_bank_voice2_gain",
+    "engine_bank_voice2_generation",
+    "engine_bank_voice2_pitch",
+    "engine_bank_voice2_playing",
+    "engine_bank_voice2_sample",
+    "engine_bank_voice3_gain",
+    "engine_bank_voice3_generation",
+    "engine_bank_voice3_pitch",
+    "engine_bank_voice3_playing",
+    "engine_bank_voice3_sample",
+    "engine_bank_voice4_gain",
+    "engine_bank_voice4_generation",
+    "engine_bank_voice4_pitch",
+    "engine_bank_voice4_playing",
+    "engine_bank_voice4_sample",
+    "engine_bank_voice5_gain",
+    "engine_bank_voice5_generation",
+    "engine_bank_voice5_pitch",
+    "engine_bank_voice5_playing",
+    "engine_bank_voice5_sample",
+    "engine_bank_voice6_gain",
+    "engine_bank_voice6_generation",
+    "engine_bank_voice6_pitch",
+    "engine_bank_voice6_playing",
+    "engine_bank_voice6_sample",
+    "engine_bank_voice7_gain",
+    "engine_bank_voice7_generation",
+    "engine_bank_voice7_pitch",
+    "engine_bank_voice7_playing",
+    "engine_bank_voice7_sample",
+    "filtered_rpm",
+    "gear",
+    "grain_rejections",
+    "handbrake",
+    "invalid_commands",
+    "mapped_rpm",
+    "net_engine_torque",
+    "paused",
+    "phase",
+    "physics_boundary",
+    "physics_collided",
+    "pitch",
+    "reset_serial",
+    "roll",
+    "rpm_delta_average",
+    "shift_accepted",
+    "shift_delta",
+    "shift_remaining",
+    "skid_front_contact_group",
+    "skid_grip_loss_0",
+    "skid_grip_loss_1",
+    "skid_grip_loss_2",
+    "skid_grip_loss_3",
+    "skid_param0",
+    "skid_param1",
+    "skid_param10",
+    "skid_param11",
+    "skid_param12",
+    "skid_param13",
+    "skid_param14",
+    "skid_param15",
+    "skid_param16",
+    "skid_param17",
+    "skid_param18",
+    "skid_param19",
+    "skid_param2",
+    "skid_param20",
+    "skid_param21",
+    "skid_param3",
+    "skid_param4",
+    "skid_param5",
+    "skid_param6",
+    "skid_param7",
+    "skid_param8",
+    "skid_param9",
+    "skid_rear_contact_group",
+    "skid_scaled_lateral_0",
+    "skid_scaled_lateral_1",
+    "skid_scaled_lateral_2",
+    "skid_scaled_lateral_3",
+    "skid_scaled_load_0",
+    "skid_scaled_load_1",
+    "skid_scaled_load_2",
+    "skid_scaled_load_3",
+    "skid_scaled_longitudinal_0",
+    "skid_scaled_longitudinal_1",
+    "skid_scaled_longitudinal_2",
+    "skid_scaled_longitudinal_3",
+    "speed_kmh",
+    "steer",
+    "throttle",
+    "time_s",
+    "voice0_gain",
+    "voice0_generation",
+    "voice0_pitch",
+    "voice0_playing",
+    "voice0_sample",
+    "voice1_gain",
+    "voice1_generation",
+    "voice1_pitch",
+    "voice1_playing",
+    "voice1_sample",
+    "voice2_gain",
+    "voice2_generation",
+    "voice2_pitch",
+    "voice2_playing",
+    "voice2_sample",
+    "voice3_gain",
+    "voice3_generation",
+    "voice3_pitch",
+    "voice3_playing",
+    "voice3_sample",
+    "voice4_gain",
+    "voice4_generation",
+    "voice4_pitch",
+    "voice4_playing",
+    "voice4_sample",
+    "voice5_gain",
+    "voice5_generation",
+    "voice5_pitch",
+    "voice5_playing",
+    "voice5_sample",
+    "voice6_gain",
+    "voice6_generation",
+    "voice6_pitch",
+    "voice6_playing",
+    "voice6_sample",
+    "wheel0_brake_torque",
+    "wheel0_compression",
+    "wheel0_grip_ratio",
+    "wheel0_grounded",
+    "wheel0_handbrake_torque",
+    "wheel0_lat_force",
+    "wheel0_lateral_velocity",
+    "wheel0_load",
+    "wheel0_locked",
+    "wheel0_long_force",
+    "wheel0_omega",
+    "wheel0_slip_velocity",
+    "wheel1_brake_torque",
+    "wheel1_compression",
+    "wheel1_grip_ratio",
+    "wheel1_grounded",
+    "wheel1_handbrake_torque",
+    "wheel1_lat_force",
+    "wheel1_lateral_velocity",
+    "wheel1_load",
+    "wheel1_locked",
+    "wheel1_long_force",
+    "wheel1_omega",
+    "wheel1_slip_velocity",
+    "wheel2_brake_torque",
+    "wheel2_compression",
+    "wheel2_grip_ratio",
+    "wheel2_grounded",
+    "wheel2_handbrake_torque",
+    "wheel2_lat_force",
+    "wheel2_lateral_velocity",
+    "wheel2_load",
+    "wheel2_locked",
+    "wheel2_long_force",
+    "wheel2_omega",
+    "wheel2_slip_velocity",
+    "wheel3_brake_torque",
+    "wheel3_compression",
+    "wheel3_grip_ratio",
+    "wheel3_grounded",
+    "wheel3_handbrake_torque",
+    "wheel3_lat_force",
+    "wheel3_lateral_velocity",
+    "wheel3_load",
+    "wheel3_locked",
+    "wheel3_long_force",
+    "wheel3_omega",
+    "wheel3_slip_velocity",
+    "wx",
+    "wy",
+    "wz",
+    "x",
+    "y",
+    "z"
+  ],
+  "all_shared_controls_identical": true,
+  "total_rows": 6420,
+  "total_channel_samples": 5136000,
+  "clips_before": 9080,
+  "clips_after": 9116
+}

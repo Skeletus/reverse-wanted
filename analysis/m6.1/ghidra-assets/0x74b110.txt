@@ -1,0 +1,56 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 0074b110
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[0074b110, 0074b14f]]
+Type provenance: No analyst type refinements
+
+
+undefined4 __thiscall M5_0x74b110(int param_1,int *param_2)
+
+{
+  uint *puVar1;
+  int *piVar2;
+  
+  if (*param_2 != 0x34159) {
+    return 0;
+  }
+  piVar2 = (int *)((int)param_2 + 0x17U & 0xfffffff0);
+  piVar2[5] = (int)(piVar2 + 6);
+  if (piVar2[4] == 0) {
+    piVar2[4] = 1;
+  }
+  puVar1 = *(uint **)(param_1 + 4);
+  *puVar1 = (uint)piVar2;
+  *(int **)(param_1 + 4) = piVar2;
+  piVar2[1] = (int)puVar1;
+  *piVar2 = param_1;
+  return 1;
+}
+
+
+ASSEMBLY AND REFERENCES
+0074b110 MOV EAX,dword ptr [ESP + 0x4]
+0074b114 CMP dword ptr [EAX],0x34159
+0074b11a JZ 0x0074b121
+  CONDITIONAL_JUMP -> 0074b121
+0074b11c XOR EAX,EAX
+0074b11e RET 0x4
+0074b121 ADD EAX,0x17
+0074b124 AND EAX,0xfffffff0
+0074b127 LEA EDX,[EAX + 0x18]
+0074b12a MOV dword ptr [EAX + 0x14],EDX
+0074b12d MOV EDX,dword ptr [EAX + 0x10]
+0074b130 TEST EDX,EDX
+0074b132 JNZ 0x0074b13b
+  CONDITIONAL_JUMP -> 0074b13b
+0074b134 MOV dword ptr [EAX + 0x10],0x1
+0074b13b MOV EDX,dword ptr [ECX + 0x4]
+0074b13e MOV dword ptr [EDX],EAX
+0074b140 MOV dword ptr [ECX + 0x4],EAX
+0074b143 MOV dword ptr [EAX + 0x4],EDX
+0074b146 MOV dword ptr [EAX],ECX
+0074b148 MOV EAX,0x1
+0074b14d RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)

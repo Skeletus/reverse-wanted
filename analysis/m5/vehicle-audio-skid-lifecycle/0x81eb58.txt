@@ -1,0 +1,128 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 0081eb58
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[0081eb58, 0081ebf8]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void M5_0x81eb58(void)
+
+{
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
+  uint uVar4;
+  int iVar5;
+  
+  uVar1 = _DAT_009c1ff8 + _DAT_009c1ffc;
+  if ((uVar1 < _DAT_009c1ffc) || (uVar1 < _DAT_009c1ff8)) {
+    iVar5 = 1;
+  }
+  else {
+    iVar5 = 0;
+  }
+  uVar2 = uVar1 + iVar5 + _DAT_009c1ff4;
+  uVar3 = uVar2 + (uVar2 < _DAT_009c1ff4) + _DAT_009c1ff0;
+  uVar4 = uVar3 + (uVar3 < _DAT_009c1ff0) + _DAT_009c1fec;
+  _DAT_009c1fe8 = _DAT_009c1fe8 + uVar4 + (uVar4 < _DAT_009c1fec);
+  _DAT_009c1ffc = _DAT_009c1ffc + 1;
+  _DAT_009c1fec = uVar4;
+  _DAT_009c1ff0 = uVar3;
+  _DAT_009c1ff4 = uVar2;
+  _DAT_009c1ff8 = uVar1;
+  if ((((_DAT_009c1ffc == 0) && (_DAT_009c1ff8 = uVar1 + 1, _DAT_009c1ff8 == 0)) &&
+      (_DAT_009c1ff4 = uVar2 + 1, _DAT_009c1ff4 == 0)) &&
+     ((_DAT_009c1ff0 = uVar3 + 1, _DAT_009c1ff0 == 0 &&
+      (_DAT_009c1fec = uVar4 + 1, _DAT_009c1fec == 0)))) {
+    _DAT_009c1fe8 = _DAT_009c1fe8 + 1;
+  }
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+0081eb58 MOV ECX,dword ptr [0x009c1ff8]
+  READ -> 009c1ff8
+0081eb5e PUSH ESI
+0081eb5f MOV ESI,dword ptr [0x009c1ffc]
+  READ -> 009c1ffc
+0081eb65 LEA EAX,[ECX + ESI*0x1]
+0081eb68 CMP EAX,ESI
+0081eb6a JC 0x0081eb74
+  CONDITIONAL_JUMP -> 0081eb74
+0081eb6c CMP EAX,ECX
+0081eb6e JC 0x0081eb74
+  CONDITIONAL_JUMP -> 0081eb74
+0081eb70 XOR EDX,EDX
+0081eb72 JMP 0x0081eb77
+  UNCONDITIONAL_JUMP -> 0081eb77
+0081eb74 XOR EDX,EDX
+0081eb76 INC EDX
+0081eb77 MOV ECX,dword ptr [0x009c1ff4]
+  READ -> 009c1ff4
+0081eb7d ADD EDX,ECX
+0081eb7f MOV [0x009c1ff8],EAX
+  WRITE -> 009c1ff8
+0081eb84 ADD EAX,EDX
+0081eb86 MOV EDX,dword ptr [0x009c1ff0]
+  READ -> 009c1ff0
+0081eb8c CMP EAX,ECX
+0081eb8e SBB ECX,ECX
+0081eb90 NEG ECX
+0081eb92 ADD ECX,EDX
+0081eb94 MOV [0x009c1ff4],EAX
+  WRITE -> 009c1ff4
+0081eb99 ADD EAX,ECX
+0081eb9b CMP EAX,EDX
+0081eb9d MOV EDX,dword ptr [0x009c1fec]
+  READ -> 009c1fec
+0081eba3 SBB ECX,ECX
+0081eba5 NEG ECX
+0081eba7 ADD ECX,EDX
+0081eba9 MOV [0x009c1ff0],EAX
+  WRITE -> 009c1ff0
+0081ebae ADD EAX,ECX
+0081ebb0 CMP EAX,EDX
+0081ebb2 SBB ECX,ECX
+0081ebb4 NEG ECX
+0081ebb6 MOV [0x009c1fec],EAX
+  WRITE -> 009c1fec
+0081ebbb ADD EAX,ECX
+0081ebbd ADD dword ptr [0x009c1fe8],EAX
+  READ_WRITE -> 009c1fe8
+0081ebc3 MOV EAX,[0x009c1fe8]
+  READ -> 009c1fe8
+0081ebc8 INC ESI
+0081ebc9 MOV dword ptr [0x009c1ffc],ESI
+  WRITE -> 009c1ffc
+0081ebcf POP ESI
+0081ebd0 JNZ 0x0081ebf8
+  CONDITIONAL_JUMP -> 0081ebf8
+0081ebd2 INC dword ptr [0x009c1ff8]
+  READ_WRITE -> 009c1ff8
+0081ebd8 JNZ 0x0081ebf8
+  CONDITIONAL_JUMP -> 0081ebf8
+0081ebda INC dword ptr [0x009c1ff4]
+  READ_WRITE -> 009c1ff4
+0081ebe0 JNZ 0x0081ebf8
+  CONDITIONAL_JUMP -> 0081ebf8
+0081ebe2 INC dword ptr [0x009c1ff0]
+  READ_WRITE -> 009c1ff0
+0081ebe8 JNZ 0x0081ebf8
+  CONDITIONAL_JUMP -> 0081ebf8
+0081ebea INC dword ptr [0x009c1fec]
+  READ_WRITE -> 009c1fec
+0081ebf0 JNZ 0x0081ebf8
+  CONDITIONAL_JUMP -> 0081ebf8
+0081ebf2 INC EAX
+0081ebf3 MOV [0x009c1fe8],EAX
+  WRITE -> 009c1fe8
+0081ebf8 RET
+
+ENTRY XREFS (bounded to decoded seeds)
+008239a3 UNCONDITIONAL_CALL
+008239bf UNCONDITIONAL_CALL
+0082638f UNCONDITIONAL_CALL

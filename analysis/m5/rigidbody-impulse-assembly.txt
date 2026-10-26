@@ -1,0 +1,30 @@
+
+D:\NFS MW\Need for Speed Most Wanted 2005\speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+00697680 <.text+0x296680>:
+  697680:	8b 41 30             	mov    eax,DWORD PTR [ecx+0x30]
+  697683:	56                   	push   esi
+  697684:	8b 30                	mov    esi,DWORD PTR [eax]
+  697686:	80 7e 5d 02          	cmp    BYTE PTR [esi+0x5d],0x2
+  69768a:	74 2e                	je     0x6976ba
+  69768c:	80 4e 1c 40          	or     BYTE PTR [esi+0x1c],0x40
+  697690:	83 c1 b8             	add    ecx,0xffffffb8
+  697693:	c6 46 5d 00          	mov    BYTE PTR [esi+0x5d],0x0
+  697697:	e8 b4 f9 ff ff       	call   0x697050
+  69769c:	d9 46 60             	fld    DWORD PTR [esi+0x60]
+  69769f:	8b 44 24 08          	mov    eax,DWORD PTR [esp+0x8]
+  6976a3:	d8 00                	fadd   DWORD PTR [eax]
+  6976a5:	d9 5e 60             	fstp   DWORD PTR [esi+0x60]
+  6976a8:	d9 46 64             	fld    DWORD PTR [esi+0x64]
+  6976ab:	d8 40 04             	fadd   DWORD PTR [eax+0x4]
+  6976ae:	d9 5e 64             	fstp   DWORD PTR [esi+0x64]
+  6976b1:	d9 46 68             	fld    DWORD PTR [esi+0x68]
+  6976b4:	d8 40 08             	fadd   DWORD PTR [eax+0x8]
+  6976b7:	d9 5e 68             	fstp   DWORD PTR [esi+0x68]
+  6976ba:	5e                   	pop    esi
+  6976bb:	c2 04 00             	ret    0x4
+  6976be:	cc                   	int3
+  6976bf:	cc                   	int3

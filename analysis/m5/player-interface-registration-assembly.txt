@@ -1,0 +1,79 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+0043ef80 <.text+0x3df80>:
+  43ef80:	25 00 00 00 00       	and    eax,0x0
+  43ef85:	51                   	push   ecx
+  43ef86:	53                   	push   ebx
+  43ef87:	56                   	push   esi
+  43ef88:	57                   	push   edi
+  43ef89:	8b 7c 24 20          	mov    edi,DWORD PTR [esp+0x20]
+  43ef8d:	8b f1                	mov    esi,ecx
+  43ef8f:	57                   	push   edi
+  43ef90:	89 74 24 10          	mov    DWORD PTR [esp+0x10],esi
+  43ef94:	e8 97 e3 ff ff       	call   0x43d330
+  43ef99:	8b 47 04             	mov    eax,DWORD PTR [edi+0x4]
+  43ef9c:	33 db                	xor    ebx,ebx
+  43ef9e:	3b c3                	cmp    eax,ebx
+  43efa0:	89 5c 24 18          	mov    DWORD PTR [esp+0x18],ebx
+  43efa4:	74 05                	je     0x43efab
+  43efa6:	8d 48 10             	lea    ecx,[eax+0x10]
+  43efa9:	eb 02                	jmp    0x43efad
+  43efab:	33 c9                	xor    ecx,ecx
+  43efad:	8d be cc 07 00 00    	lea    edi,[esi+0x7cc]
+  43efb3:	57                   	push   edi
+  43efb4:	68 70 37 40 00       	push   0x403770
+  43efb9:	c7 07 70 09 89 00    	mov    DWORD PTR [edi],0x890970
+  43efbf:	89 4f 04             	mov    DWORD PTR [edi+0x4],ecx
+  43efc2:	e8 69 89 19 00       	call   0x5d7930
+  43efc7:	8b 4c 24 10          	mov    ecx,DWORD PTR [esp+0x10]
+  43efcb:	c7 07 68 0a 89 00    	mov    DWORD PTR [edi],0x890a68
+  43efd1:	c7 07 3c 29 89 00    	mov    DWORD PTR [edi],0x89293c
+  43efd7:	88 9e d4 07 00 00    	mov    BYTE PTR [esi+0x7d4],bl
+  43efdd:	89 9e e4 07 00 00    	mov    DWORD PTR [esi+0x7e4],ebx
+  43efe3:	88 9e e8 07 00 00    	mov    BYTE PTR [esi+0x7e8],bl
+  43efe9:	5f                   	pop    edi
+  43efea:	c7 06 d0 2a 89 00    	mov    DWORD PTR [esi],0x892ad0
+  43eff0:	c7 46 08 c8 2a 89 00 	mov    DWORD PTR [esi+0x8],0x892ac8
+  43eff7:	c7 46 4c f0 29 89 00 	mov    DWORD PTR [esi+0x4c],0x8929f0
+  43effe:	c7 46 54 e8 29 89 00 	mov    DWORD PTR [esi+0x54],0x8929e8
+  43f005:	c7 86 58 07 00 00 88 	mov    DWORD PTR [esi+0x758],0x892988
+  43f00c:	29 89 00 
+  43f00f:	c7 86 60 07 00 00 7c 	mov    DWORD PTR [esi+0x760],0x89297c
+  43f016:	29 89 00 
+  43f019:	c7 86 6c 07 00 00 74 	mov    DWORD PTR [esi+0x76c],0x892974
+  43f020:	29 89 00 
+  43f023:	c7 86 c4 07 00 00 64 	mov    DWORD PTR [esi+0x7c4],0x892964
+  43f02a:	29 89 00 
+  43f02d:	8b c6                	mov    eax,esi
+  43f02f:	5e                   	pop    esi
+  43f030:	5b                   	pop    ebx
+  43f031:	64 89 0d 00 00 00 00 	mov    DWORD PTR fs:0x0,ecx
+  43f038:	83 c4 10             	add    esp,0x10
+  43f03b:	c2 04 00             	ret    0x4
+  43f03e:	cc                   	int3
+  43f03f:	cc                   	int3
+  43f040:	6a ff                	push   0xffffffff
+  43f042:	68 72 95 86 00       	push   0x869572
+  43f047:	64 a1 00 00 00 00    	mov    eax,fs:0x0
+  43f04d:	50                   	push   eax
+  43f04e:	64 89 25 00 00 00 00 	mov    DWORD PTR fs:0x0,esp
+  43f055:	51                   	push   ecx
+  43f056:	6a 00                	push   0x0
+  43f058:	68 ec 07 00 00       	push   0x7ec
+  43f05d:	b9 30 5b 92 00       	mov    ecx,0x925b30
+  43f062:	e8 69 39 19 00       	call   0x5d29d0
+  43f067:	89 04 24             	mov    DWORD PTR [esp],eax
+  43f06a:	85 c0                	test   eax,eax
+  43f06c:	c7 44 24 0c 00 00 00 	mov    DWORD PTR [esp+0xc],0x0
+  43f073:	00 
+  43f074:	74 1b                	je     0x43f091
+  43f076:	8b 4c 24 14          	mov    ecx,DWORD PTR [esp+0x14]
+  43f07a:	51                   	push   ecx
+  43f07b:	8b c8                	mov    ecx,eax
+  43f07d:	e8                   	.byte 0xe8
+  43f07e:	ee                   	out    dx,al
+  43f07f:	fe                   	.byte 0xfe

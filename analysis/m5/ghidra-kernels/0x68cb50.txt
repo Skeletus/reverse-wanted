@@ -1,0 +1,57 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 0068cb50
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[0068cb50, 0068cb9c]]
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void __thiscall M5_0x68cb50(int param_1,float param_2)
+
+{
+  if (((_DAT_00890968 < *(float *)(param_1 + 0x68)) &&
+      (_DAT_00890968 < *(float *)(*(int *)(param_1 + 0x78) + 0x50))) &&
+     (param_2 = param_2 / *(float *)(*(int *)(param_1 + 0x78) + 0x50),
+     param_2 < *(float *)(param_1 + 0x68))) {
+    *(float *)(param_1 + 0x68) = *(float *)(param_1 + 0x68) - param_2;
+    return;
+  }
+  *(undefined4 *)(param_1 + 0x68) = 0;
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+0068cb50 FLD float ptr [ECX + 0x68]
+0068cb53 FCOMP float ptr [0x00890968]
+  READ -> 00890968
+0068cb59 FNSTSW AX
+0068cb5b TEST AH,0x41
+0068cb5e JNZ 0x0068cb93
+  CONDITIONAL_JUMP -> 0068cb93
+0068cb60 MOV EDX,dword ptr [ECX + 0x78]
+0068cb63 FLD float ptr [EDX + 0x50]
+0068cb66 FCOMP float ptr [0x00890968]
+  READ -> 00890968
+0068cb6c FNSTSW AX
+0068cb6e TEST AH,0x41
+0068cb71 JNZ 0x0068cb93
+  CONDITIONAL_JUMP -> 0068cb93
+0068cb73 FLD float ptr [ESP + 0x4]
+0068cb77 FDIV float ptr [EDX + 0x50]
+0068cb7a FCOM float ptr [ECX + 0x68]
+0068cb7d FNSTSW AX
+0068cb7f TEST AH,0x5
+0068cb82 JP 0x0068cb91
+  CONDITIONAL_JUMP -> 0068cb91
+0068cb84 FLD float ptr [ECX + 0x68]
+0068cb87 FSUB ST0,ST1
+0068cb89 FSTP float ptr [ECX + 0x68]
+0068cb8c FSTP ST0
+0068cb8e RET 0x4
+0068cb91 FSTP ST0
+0068cb93 MOV dword ptr [ECX + 0x68],0x0
+0068cb9a RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)

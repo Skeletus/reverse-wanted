@@ -1,0 +1,69 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+006b8c20 <.text+0x2b7c20>:
+  6b8c20:	6a ff                	push   0xffffffff
+  6b8c22:	68 52 dd 87 00       	push   0x87dd52
+  6b8c27:	64 a1 00 00 00 00    	mov    eax,fs:0x0
+  6b8c2d:	50                   	push   eax
+  6b8c2e:	64 89 25 00 00 00 00 	mov    DWORD PTR fs:0x0,esp
+  6b8c35:	51                   	push   ecx
+  6b8c36:	6a 00                	push   0x0
+  6b8c38:	68 30 03 00 00       	push   0x330
+  6b8c3d:	b9 30 5b 92 00       	mov    ecx,0x925b30
+  6b8c42:	e8 89 9d f1 ff       	call   0x5d29d0
+  6b8c47:	89 04 24             	mov    DWORD PTR [esp],eax
+  6b8c4a:	85 c0                	test   eax,eax
+  6b8c4c:	c7 44 24 0c 00 00 00 	mov    DWORD PTR [esp+0xc],0x0
+  6b8c53:	00 
+  6b8c54:	74 1b                	je     0x6b8c71
+  6b8c56:	8b 4c 24 14          	mov    ecx,DWORD PTR [esp+0x14]
+  6b8c5a:	51                   	push   ecx
+  6b8c5b:	8b c8                	mov    ecx,eax
+  6b8c5d:	e8 2e db ff ff       	call   0x6b6790
+  6b8c62:	8b 4c 24 04          	mov    ecx,DWORD PTR [esp+0x4]
+  6b8c66:	64 89 0d 00 00 00 00 	mov    DWORD PTR fs:0x0,ecx
+  6b8c6d:	83 c4 10             	add    esp,0x10
+  6b8c70:	c3                   	ret
+  6b8c71:	8b 4c 24 04          	mov    ecx,DWORD PTR [esp+0x4]
+  6b8c75:	33 c0                	xor    eax,eax
+  6b8c77:	64 89 0d 00 00 00 00 	mov    DWORD PTR fs:0x0,ecx
+  6b8c7e:	83 c4 10             	add    esp,0x10
+  6b8c81:	c3                   	ret
+  6b8c82:	cc                   	int3
+  6b8c83:	cc                   	int3
+  6b8c84:	cc                   	int3
+  6b8c85:	cc                   	int3
+  6b8c86:	cc                   	int3
+  6b8c87:	cc                   	int3
+  6b8c88:	cc                   	int3
+  6b8c89:	cc                   	int3
+  6b8c8a:	cc                   	int3
+  6b8c8b:	cc                   	int3
+  6b8c8c:	cc                   	int3
+  6b8c8d:	cc                   	int3
+  6b8c8e:	cc                   	int3
+  6b8c8f:	cc                   	int3
+  6b8c90:	56                   	push   esi
+  6b8c91:	8b f1                	mov    esi,ecx
+  6b8c93:	e8 78 dc ff ff       	call   0x6b6910
+  6b8c98:	f6 44 24 08 01       	test   BYTE PTR [esp+0x8],0x1
+  6b8c9d:	74 16                	je     0x6b8cb5
+  6b8c9f:	85 f6                	test   esi,esi
+  6b8ca1:	74 12                	je     0x6b8cb5
+  6b8ca3:	6a 00                	push   0x0
+  6b8ca5:	68 30 03 00 00       	push   0x330
+  6b8caa:	56                   	push   esi
+  6b8cab:	b9 30 5b 92 00       	mov    ecx,0x925b30
+  6b8cb0:	e8 bb 76 f1 ff       	call   0x5d0370
+  6b8cb5:	8b c6                	mov    eax,esi
+  6b8cb7:	5e                   	pop    esi
+  6b8cb8:	c2 04 00             	ret    0x4
+  6b8cbb:	cc                   	int3
+  6b8cbc:	cc                   	int3
+  6b8cbd:	cc                   	int3
+  6b8cbe:	cc                   	int3
+  6b8cbf:	cc                   	int3

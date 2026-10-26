@@ -1,0 +1,382 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 006b1dd0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[006b1dd0, 006b20e3]]
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void __thiscall M5_0x6b1dd0(int param_1,undefined4 param_2)
+
+{
+  float fVar1;
+  float fVar2;
+  char cVar3;
+  int iVar4;
+  int *piVar5;
+  int iVar6;
+  float10 fVar7;
+  float10 fVar8;
+  float fStack_fc;
+  float fStack_f4;
+  float fStack_e8;
+  float fStack_e4;
+  float fStack_e0;
+  undefined1 auStack_dc [16];
+  float fStack_cc;
+  float fStack_c8;
+  float fStack_c4;
+  float fStack_30;
+  undefined4 uStack_20;
+  float fStack_1c;
+  byte bStack_18;
+  short sStack_14;
+  short sStack_10;
+  
+  if ((*(int *)(param_1 + 0xec) != 0) && (*(int *)(param_1 + 0xe8) != 0)) {
+    iVar4 = (**(code **)(**(int **)(param_1 + 0x48) + 0xcc))();
+    if (iVar4 == 0) {
+      fVar1 = 0.0;
+    }
+    else {
+      fVar1 = *(float *)(iVar4 + 0xc);
+    }
+    M5_0x68d800(0,*(float *)(param_1 + 0x108) * _DAT_00890968 + fVar1);
+    M5_0x69d4d0(param_2,auStack_dc);
+    fVar1 = *(float *)(param_1 + 0x1a4) - fStack_1c;
+    if (fVar1 <= _DAT_00890968) {
+      fVar1 = _DAT_00890968;
+    }
+    *(float *)(param_1 + 0x1a4) = fVar1;
+    *(undefined4 *)(param_1 + 0xf8) = 0;
+    piVar5 = (int *)(**(code **)(**(int **)(param_1 + 0x34) + 0x20))();
+    if ((piVar5 == (int *)0x0) || (cVar3 = (**(code **)(*piVar5 + 0x40))(), cVar3 == '\0')) {
+      fVar1 = _DAT_00890968;
+      if (_DAT_00890968 < *(float *)(param_1 + 0xf8)) {
+        fVar2 = *(float *)(param_1 + 0xf8) - fStack_1c * _DAT_00894c30;
+        *(float *)(param_1 + 0xf8) = fVar2;
+        if (fVar2 <= fVar1) {
+          fVar2 = _DAT_00890968;
+        }
+        *(float *)(param_1 + 0xf8) = fVar2;
+      }
+    }
+    else {
+      *(undefined4 *)(param_1 + 0xf8) = 0x3f800000;
+    }
+    if (_DAT_00890968 < *(float *)(param_1 + 0xf8)) {
+      fStack_e0 = fStack_30 * *(float *)(param_1 + 0xf8) * _DAT_008abf30;
+      fStack_e8 = fStack_e0 * fStack_cc;
+      fStack_e4 = fStack_e0 * fStack_c8;
+      fStack_e0 = fStack_e0 * fStack_c4;
+      (**(code **)(**(int **)(param_1 + 0xe8) + 0x8c))(&fStack_e8);
+    }
+    fVar7 = (float10)func_0x00401ae0(uStack_20,0x41200000,0x428e0000);
+    fStack_fc = (float)(fVar7 + (float10)_DAT_008933d4);
+    if (sStack_10 == 0) {
+      fStack_fc = 71.0;
+    }
+    fVar7 = (float10)M5_0x68d5f0(auStack_dc);
+    fVar8 = (float10)M5_0x68d640(auStack_dc);
+    fStack_f4 = (float)fVar8;
+    fVar1 = *(float *)(param_1 + 0xf8) * _DAT_008ab22c + _DAT_008aacdc;
+    if (((bStack_18 & 1) == 0) &&
+       (fVar8 = (float10)(**(code **)(**(int **)(param_1 + 0x48) + 0x28))(),
+       (float10)_DAT_00890968 < fVar8)) {
+      fStack_f4 = (float)(fVar8 * (float10)_DAT_008910f0 + (float10)fStack_f4);
+    }
+    iVar6 = 4;
+    do {
+      M5_0x68dfe0(fStack_fc,(float)fVar7,fStack_f4,fVar1);
+      iVar6 = iVar6 + -1;
+    } while (iVar6 != 0);
+    fStack_fc = 1.0;
+    if (sStack_14 == 1) {
+      fStack_fc = 1.5;
+    }
+    M5_0x68d8e0(auStack_dc,_DAT_0089096c - *(float *)(param_1 + 0xf8) * _DAT_00891050,fStack_fc,
+                *(undefined4 *)(*(int *)(param_1 + 0x1b4) + 0x74),
+                *(undefined4 *)(*(int *)(param_1 + 0x1bc) + 0x74),iVar4);
+    M5_0x68f0d0(auStack_dc);
+    M5_0x6aa020(auStack_dc);
+    iVar4 = 4;
+    do {
+      M5_0x66a460(param_2);
+      iVar4 = iVar4 + -1;
+    } while (iVar4 != 0);
+    *(undefined4 *)(param_1 + 0x1a8) = 0;
+    *(undefined4 *)(param_1 + 0x1ac) = 0;
+    M5_0x68d460(auStack_dc);
+    M5_0x6a8f40(auStack_dc);
+    M5_0x69d120(auStack_dc);
+  }
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+006b1dd0 SUB ESP,0xfc
+006b1dd6 PUSH ESI
+006b1dd7 MOV ESI,ECX
+006b1dd9 MOV EAX,dword ptr [ESI + 0xec]
+006b1ddf TEST EAX,EAX
+006b1de1 JZ 0x006b20da
+  CONDITIONAL_JUMP -> 006b20da
+006b1de7 MOV EAX,dword ptr [ESI + 0xe8]
+006b1ded TEST EAX,EAX
+006b1def JZ 0x006b20da
+  CONDITIONAL_JUMP -> 006b20da
+006b1df5 MOV ECX,dword ptr [ESI + 0x48]
+006b1df8 MOV EAX,dword ptr [ECX]
+006b1dfa MOV dword ptr [ESP + 0x4],0x0
+006b1e02 CALL dword ptr [EAX + 0xcc]
+006b1e08 TEST EAX,EAX
+006b1e0a MOV dword ptr [ESP + 0x10],EAX
+006b1e0e JZ 0x006b1e15
+  CONDITIONAL_JUMP -> 006b1e15
+006b1e10 FLD float ptr [EAX + 0xc]
+006b1e13 JMP 0x006b1e19
+  UNCONDITIONAL_JUMP -> 006b1e19
+006b1e15 FLD float ptr [ESP + 0x4]
+006b1e19 FLD float ptr [ESI + 0x108]
+006b1e1f PUSH ECX
+006b1e20 FMUL float ptr [0x00890968]
+  READ -> 00890968
+006b1e26 MOV ECX,ESI
+006b1e28 FADD ST0,ST1
+006b1e2a FSTP float ptr [ESP]
+006b1e2d PUSH 0x0
+006b1e2f FSTP ST0
+006b1e31 CALL 0x0068d800
+  UNCONDITIONAL_CALL -> 0068d800
+006b1e36 MOV EDX,dword ptr [ESP + 0x104]
+006b1e3d LEA ECX,[ESP + 0x24]
+006b1e41 PUSH ECX
+006b1e42 PUSH EDX
+006b1e43 MOV ECX,ESI
+006b1e45 CALL 0x0069d4d0
+  UNCONDITIONAL_CALL -> 0069d4d0
+006b1e4a FLD float ptr [ESI + 0x1a4]
+006b1e50 FSUB float ptr [ESP + 0xe4]
+006b1e57 FCOM float ptr [0x00890968]
+  READ -> 00890968
+006b1e5d FNSTSW AX
+006b1e5f TEST AH,0x41
+006b1e62 JZ 0x006b1e6c
+  CONDITIONAL_JUMP -> 006b1e6c
+006b1e64 FSTP ST0
+006b1e66 FLD float ptr [0x00890968]
+  READ -> 00890968
+006b1e6c MOV ECX,dword ptr [ESI + 0x34]
+006b1e6f FSTP float ptr [ESI + 0x1a4]
+006b1e75 MOV dword ptr [ESI + 0xf8],0x0
+006b1e7f MOV EAX,dword ptr [ECX]
+006b1e81 CALL dword ptr [EAX + 0x20]
+006b1e84 TEST EAX,EAX
+006b1e86 JZ 0x006b1e9f
+  CONDITIONAL_JUMP -> 006b1e9f
+006b1e88 MOV EDX,dword ptr [EAX]
+006b1e8a MOV ECX,EAX
+006b1e8c CALL dword ptr [EDX + 0x40]
+006b1e8f TEST AL,AL
+006b1e91 JZ 0x006b1e9f
+  CONDITIONAL_JUMP -> 006b1e9f
+006b1e93 MOV dword ptr [ESI + 0xf8],0x3f800000
+006b1e9d JMP 0x006b1ee6
+  UNCONDITIONAL_JUMP -> 006b1ee6
+006b1e9f FLD float ptr [ESI + 0xf8]
+006b1ea5 FCOMP float ptr [0x00890968]
+  READ -> 00890968
+006b1eab FNSTSW AX
+006b1ead TEST AH,0x41
+006b1eb0 JNZ 0x006b1ee6
+  CONDITIONAL_JUMP -> 006b1ee6
+006b1eb2 FLD float ptr [ESP + 0xe4]
+006b1eb9 FMUL float ptr [0x00894c30]
+  READ -> 00894c30
+006b1ebf FSUBR float ptr [ESI + 0xf8]
+006b1ec5 FCOM float ptr [0x00890968]
+  READ -> 00890968
+006b1ecb FST float ptr [ESI + 0xf8]
+006b1ed1 FNSTSW AX
+006b1ed3 TEST AH,0x41
+006b1ed6 JZ 0x006b1ee0
+  CONDITIONAL_JUMP -> 006b1ee0
+006b1ed8 FSTP ST0
+006b1eda FLD float ptr [0x00890968]
+  READ -> 00890968
+006b1ee0 FSTP float ptr [ESI + 0xf8]
+006b1ee6 FLD float ptr [ESI + 0xf8]
+006b1eec FCOMP float ptr [0x00890968]
+  READ -> 00890968
+006b1ef2 FNSTSW AX
+006b1ef4 TEST AH,0x41
+006b1ef7 JNZ 0x006b1f3b
+  CONDITIONAL_JUMP -> 006b1f3b
+006b1ef9 FLD float ptr [ESP + 0xd0]
+006b1f00 MOV ECX,dword ptr [ESI + 0xe8]
+006b1f06 FMUL float ptr [ESI + 0xf8]
+006b1f0c LEA EAX,[ESP + 0x34]
+006b1f10 LEA EDX,[ESP + 0x18]
+006b1f14 PUSH EDX
+006b1f15 FMUL float ptr [0x008abf30]
+  READ -> 008abf30
+006b1f1b FLD ST0
+006b1f1d FMUL float ptr [EAX]
+006b1f1f FSTP float ptr [ESP + 0x1c]
+006b1f23 FLD ST0
+006b1f25 FMUL float ptr [EAX + 0x4]
+006b1f28 FSTP float ptr [ESP + 0x20]
+006b1f2c FMUL float ptr [EAX + 0x8]
+006b1f2f FSTP float ptr [ESP + 0x24]
+006b1f33 MOV EAX,dword ptr [ECX]
+006b1f35 CALL dword ptr [EAX + 0x8c]
+006b1f3b MOV EAX,dword ptr [ESP + 0xe0]
+006b1f42 PUSH 0x428e0000
+006b1f47 PUSH 0x41200000
+006b1f4c PUSH EAX
+006b1f4d CALL 0x00401ae0
+  UNCONDITIONAL_CALL -> 00401ae0
+006b1f52 FADD float ptr [0x008933d4]
+  READ -> 008933d4
+006b1f58 ADD ESP,0xc
+006b1f5b CMP word ptr [ESP + 0xf0],0x0
+006b1f64 FSTP float ptr [ESP + 0x4]
+006b1f68 JNZ 0x006b1f72
+  CONDITIONAL_JUMP -> 006b1f72
+006b1f6a MOV dword ptr [ESP + 0x4],0x428e0000
+006b1f72 LEA ECX,[ESP + 0x24]
+006b1f76 PUSH ECX
+006b1f77 MOV ECX,ESI
+006b1f79 CALL 0x0068d5f0
+  UNCONDITIONAL_CALL -> 0068d5f0
+006b1f7e FSTP float ptr [ESP + 0x14]
+006b1f82 LEA EDX,[ESP + 0x24]
+006b1f86 PUSH EDX
+006b1f87 MOV ECX,ESI
+006b1f89 CALL 0x0068d640
+  UNCONDITIONAL_CALL -> 0068d640
+006b1f8e FSTP float ptr [ESP + 0xc]
+006b1f92 FLD float ptr [ESI + 0xf8]
+006b1f98 MOV AL,byte ptr [ESP + 0xe8]
+006b1f9f TEST AL,0x1
+006b1fa1 FMUL float ptr [0x008ab22c]
+  READ -> 008ab22c
+006b1fa7 FADD float ptr [0x008aacdc]
+  READ -> 008aacdc
+006b1fad FSTP float ptr [ESP + 0x8]
+006b1fb1 JNZ 0x006b1fda
+  CONDITIONAL_JUMP -> 006b1fda
+006b1fb3 MOV ECX,dword ptr [ESI + 0x48]
+006b1fb6 MOV EAX,dword ptr [ECX]
+006b1fb8 CALL dword ptr [EAX + 0x28]
+006b1fbb FCOM float ptr [0x00890968]
+  READ -> 00890968
+006b1fc1 FNSTSW AX
+006b1fc3 TEST AH,0x41
+006b1fc6 JNZ 0x006b1fd8
+  CONDITIONAL_JUMP -> 006b1fd8
+006b1fc8 FMUL float ptr [0x008910f0]
+  READ -> 008910f0
+006b1fce FADD float ptr [ESP + 0xc]
+006b1fd2 FSTP float ptr [ESP + 0xc]
+006b1fd6 JMP 0x006b1fda
+  UNCONDITIONAL_JUMP -> 006b1fda
+006b1fd8 FSTP ST0
+006b1fda PUSH EBX
+006b1fdb MOV EBX,dword ptr [ESP + 0x18]
+006b1fdf PUSH EBP
+006b1fe0 PUSH EDI
+006b1fe1 LEA EDI,[ESI + 0x1b4]
+006b1fe7 MOV EBP,0x4
+006b1fec LEA ESP,[ESP]
+006b1ff0 MOV ECX,dword ptr [ESP + 0x14]
+006b1ff4 MOV EDX,dword ptr [ESP + 0x18]
+006b1ff8 MOV EAX,dword ptr [ESP + 0x10]
+006b1ffc PUSH ECX
+006b1ffd MOV ECX,dword ptr [EDI]
+006b1fff PUSH EDX
+006b2000 PUSH EBX
+006b2001 PUSH EAX
+006b2002 CALL 0x0068dfe0
+  UNCONDITIONAL_CALL -> 0068dfe0
+006b2007 ADD EDI,0x4
+006b200a DEC EBP
+006b200b JNZ 0x006b1ff0
+  CONDITIONAL_JUMP -> 006b1ff0
+006b200d CMP word ptr [ESP + 0xf8],0x1
+006b2016 FLD float ptr [ESI + 0xf8]
+006b201c FMUL float ptr [0x00891050]
+  READ -> 00891050
+006b2022 MOV dword ptr [ESP + 0x10],0x3f800000
+006b202a FSUBR float ptr [0x0089096c]
+  READ -> 0089096c
+006b2030 FSTP float ptr [ESP + 0x14]
+006b2034 JNZ 0x006b203e
+  CONDITIONAL_JUMP -> 006b203e
+006b2036 MOV dword ptr [ESP + 0x10],0x3fc00000
+006b203e MOV ECX,dword ptr [ESP + 0x1c]
+006b2042 MOV EDX,dword ptr [ESI + 0x1bc]
+006b2048 MOV EAX,dword ptr [EDX + 0x74]
+006b204b PUSH ECX
+006b204c MOV ECX,dword ptr [ESI + 0x1b4]
+006b2052 MOV EDX,dword ptr [ECX + 0x74]
+006b2055 MOV ECX,dword ptr [ESP + 0x18]
+006b2059 PUSH EAX
+006b205a MOV EAX,dword ptr [ESP + 0x18]
+006b205e LEA EDI,[ESI + 0x1b4]
+006b2064 PUSH EDX
+006b2065 PUSH EAX
+006b2066 PUSH ECX
+006b2067 LEA EDX,[ESP + 0x44]
+006b206b PUSH EDX
+006b206c MOV ECX,ESI
+006b206e CALL 0x0068d8e0
+  UNCONDITIONAL_CALL -> 0068d8e0
+006b2073 LEA EAX,[ESP + 0x30]
+006b2077 PUSH EAX
+006b2078 MOV ECX,ESI
+006b207a CALL 0x0068f0d0
+  UNCONDITIONAL_CALL -> 0068f0d0
+006b207f LEA ECX,[ESP + 0x30]
+006b2083 PUSH ECX
+006b2084 MOV ECX,ESI
+006b2086 CALL 0x006aa020
+  UNCONDITIONAL_CALL -> 006aa020
+006b208b MOV EBP,0x4
+006b2090 MOV EDX,dword ptr [ESP + 0x110]
+006b2097 MOV ECX,dword ptr [EDI]
+006b2099 PUSH EDX
+006b209a CALL 0x0066a460
+  UNCONDITIONAL_CALL -> 0066a460
+006b209f ADD EDI,0x4
+006b20a2 DEC EBP
+006b20a3 JNZ 0x006b2090
+  CONDITIONAL_JUMP -> 006b2090
+006b20a5 XOR EAX,EAX
+006b20a7 MOV dword ptr [ESI + 0x1a8],EAX
+006b20ad MOV dword ptr [ESI + 0x1ac],EAX
+006b20b3 LEA EAX,[ESP + 0x30]
+006b20b7 PUSH EAX
+006b20b8 MOV ECX,ESI
+006b20ba CALL 0x0068d460
+  UNCONDITIONAL_CALL -> 0068d460
+006b20bf LEA ECX,[ESP + 0x30]
+006b20c3 PUSH ECX
+006b20c4 MOV ECX,ESI
+006b20c6 CALL 0x006a8f40
+  UNCONDITIONAL_CALL -> 006a8f40
+006b20cb LEA EDX,[ESP + 0x30]
+006b20cf PUSH EDX
+006b20d0 MOV ECX,ESI
+006b20d2 CALL 0x0069d120
+  UNCONDITIONAL_CALL -> 0069d120
+006b20d7 POP EDI
+006b20d8 POP EBP
+006b20d9 POP EBX
+006b20da POP ESI
+006b20db ADD ESP,0xfc
+006b20e1 RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)

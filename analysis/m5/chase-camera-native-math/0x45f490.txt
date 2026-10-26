@@ -1,0 +1,98 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 0045f490
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[0045f490, 0045f504]]
+Type provenance: Assembly-supported ECX auto-this / stack argument counts and float widths from camera constructor and callers; semantics remain analyst inferences.
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void __cdecl M5_0x45f490(void *arg0,void *arg1)
+
+{
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  
+  fVar3 = SQRT(*(float *)((int)arg1 + 8) * *(float *)((int)arg1 + 8) +
+               *(float *)((int)arg1 + 4) * *(float *)((int)arg1 + 4) +
+               *(float *)arg1 * *(float *)arg1);
+  if (fVar3 != _DAT_00890968) {
+    fVar3 = _DAT_0089096c / fVar3;
+    fVar2 = *(float *)((int)arg1 + 8);
+    fVar1 = *(float *)((int)arg1 + 4);
+    *(float *)arg0 = fVar3 * *(float *)arg1;
+    *(float *)((int)arg0 + 4) = fVar1 * fVar3;
+    *(float *)((int)arg0 + 8) = fVar2 * fVar3;
+    return;
+  }
+  *(undefined4 *)arg0 = 0x3f800000;
+  *(undefined4 *)((int)arg0 + 4) = 0;
+  *(undefined4 *)((int)arg0 + 8) = 0;
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+0045f490 MOV ECX,dword ptr [ESP + 0x8]
+0045f494 FLD float ptr [ECX + 0x8]
+0045f497 FLD float ptr [ECX + 0x4]
+0045f49a FLD float ptr [ECX]
+0045f49c FLD ST0
+0045f49e FMUL ST1
+0045f4a0 FLD ST2
+0045f4a2 FMUL ST3
+0045f4a4 FADDP
+0045f4a6 FLD ST3
+0045f4a8 FMUL ST4
+0045f4aa FADDP
+0045f4ac FSQRT
+0045f4ae FSTP ST3
+0045f4b0 FSTP ST0
+0045f4b2 FSTP ST0
+0045f4b4 FLD float ptr [0x00890968]
+  READ -> 00890968
+0045f4ba FLD ST1
+0045f4bc FUCOMPP
+0045f4be FNSTSW AX
+0045f4c0 TEST AH,0x44
+0045f4c3 JNP 0x0045f4f0
+  CONDITIONAL_JUMP -> 0045f4f0
+0045f4c5 FDIVR float ptr [0x0089096c]
+  READ -> 0089096c
+0045f4cb MOV EAX,dword ptr [ECX + 0x8]
+0045f4ce MOV dword ptr [ESP + 0x8],EAX
+0045f4d2 MOV EAX,dword ptr [ESP + 0x4]
+0045f4d6 FLD float ptr [ECX + 0x4]
+0045f4d9 FLD ST1
+0045f4db FMUL float ptr [ECX]
+0045f4dd FSTP float ptr [EAX]
+0045f4df FMUL ST1
+0045f4e1 FSTP float ptr [EAX + 0x4]
+0045f4e4 FLD float ptr [ESP + 0x8]
+0045f4e8 FMUL ST1
+0045f4ea FSTP float ptr [EAX + 0x8]
+0045f4ed FSTP ST0
+0045f4ef RET
+0045f4f0 MOV EAX,dword ptr [ESP + 0x4]
+0045f4f4 FSTP ST0
+0045f4f6 XOR ECX,ECX
+0045f4f8 MOV dword ptr [EAX],0x3f800000
+0045f4fe MOV dword ptr [EAX + 0x4],ECX
+0045f501 MOV dword ptr [EAX + 0x8],ECX
+0045f504 RET
+
+ENTRY XREFS (bounded to decoded seeds)
+004701f6 UNCONDITIONAL_CALL
+00470dc9 UNCONDITIONAL_CALL
+0047d25d UNCONDITIONAL_CALL
+0046b2ab UNCONDITIONAL_CALL
+0046b492 UNCONDITIONAL_CALL
+0047c53a UNCONDITIONAL_CALL
+0047c548 UNCONDITIONAL_CALL
+0047c64c UNCONDITIONAL_CALL
+0047c657 UNCONDITIONAL_CALL
+006cf0e1 UNCONDITIONAL_CALL
+006cf13d UNCONDITIONAL_CALL
+006cf14a UNCONDITIONAL_CALL

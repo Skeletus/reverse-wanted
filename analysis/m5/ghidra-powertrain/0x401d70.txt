@@ -1,0 +1,47 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00401d70
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00401d70, 00401d9c]]
+Type provenance: No analyst type refinements
+
+
+float10 M5_0x401d70(float param_1,float param_2,float param_3)
+
+{
+  float10 fVar1;
+  
+  if (param_1 < param_3) {
+    param_3 = param_1;
+  }
+  fVar1 = (float10)param_3;
+  if (fVar1 < (float10)param_2) {
+    fVar1 = (float10)param_2;
+  }
+  return fVar1;
+}
+
+
+ASSEMBLY AND REFERENCES
+00401d70 FLD float ptr [ESP + 0x4]
+00401d74 FCOMP float ptr [ESP + 0xc]
+00401d78 FNSTSW AX
+00401d7a TEST AH,0x5
+00401d7d JP 0x00401d85
+  CONDITIONAL_JUMP -> 00401d85
+00401d7f FLD float ptr [ESP + 0x4]
+00401d83 JMP 0x00401d89
+  UNCONDITIONAL_JUMP -> 00401d89
+00401d85 FLD float ptr [ESP + 0xc]
+00401d89 FLD float ptr [ESP + 0x8]
+00401d8d FCOMP
+00401d8f FNSTSW AX
+00401d91 TEST AH,0x41
+00401d94 JNZ 0x00401d9c
+  CONDITIONAL_JUMP -> 00401d9c
+00401d96 FSTP ST0
+00401d98 FLD float ptr [ESP + 0x8]
+00401d9c RET
+
+ENTRY XREFS (bounded to decoded seeds)
+006aff64 UNCONDITIONAL_CALL

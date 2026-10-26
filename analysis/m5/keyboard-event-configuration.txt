@@ -1,0 +1,66 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+00648140 <.text+0x247140>:
+  648140:	8b 81 74 02 00 00    	mov    eax,DWORD PTR [ecx+0x274]
+  648146:	8b 54 24 04          	mov    edx,DWORD PTR [esp+0x4]
+  64814a:	50                   	push   eax
+  64814b:	52                   	push   edx
+  64814c:	e8 ef fe ff ff       	call   0x648040
+  648151:	c2 04 00             	ret    0x4
+  648154:	cc                   	int3
+  648155:	cc                   	int3
+  648156:	cc                   	int3
+  648157:	cc                   	int3
+  648158:	cc                   	int3
+  648159:	cc                   	int3
+  64815a:	cc                   	int3
+  64815b:	cc                   	int3
+  64815c:	cc                   	int3
+  64815d:	cc                   	int3
+  64815e:	cc                   	int3
+  64815f:	cc                   	int3
+  648160:	8b 44 24 08          	mov    eax,DWORD PTR [esp+0x8]
+  648164:	8b 54 24 04          	mov    edx,DWORD PTR [esp+0x4]
+  648168:	89 81 78 02 00 00    	mov    DWORD PTR [ecx+0x278],eax
+  64816e:	8b 81 68 02 00 00    	mov    eax,DWORD PTR [ecx+0x268]
+  648174:	89 54 24 08          	mov    DWORD PTR [esp+0x8],edx
+  648178:	89 44 24 04          	mov    DWORD PTR [esp+0x4],eax
+  64817c:	e9 bf fe ff ff       	jmp    0x648040
+  648181:	cc                   	int3
+  648182:	cc                   	int3
+  648183:	cc                   	int3
+  648184:	cc                   	int3
+  648185:	cc                   	int3
+  648186:	cc                   	int3
+  648187:	cc                   	int3
+  648188:	cc                   	int3
+  648189:	cc                   	int3
+  64818a:	cc                   	int3
+  64818b:	cc                   	int3
+  64818c:	cc                   	int3
+  64818d:	cc                   	int3
+  64818e:	cc                   	int3
+  64818f:	cc                   	int3
+  648190:	51                   	push   ecx
+  648191:	55                   	push   ebp
+  648192:	8b 6c 24 0c          	mov    ebp,DWORD PTR [esp+0xc]
+  648196:	57                   	push   edi
+  648197:	68 20 20 45 65       	push   0x65452020
+  64819c:	8b cd                	mov    ecx,ebp
+  64819e:	33 ff                	xor    edi,edi
+  6481a0:	e8 cb 6d f8 ff       	call   0x5cef70
+  6481a5:	85 c0                	test   eax,eax
+  6481a7:	76 61                	jbe    0x64820a
+  6481a9:	56                   	push   esi
+  6481aa:	8d 9b 00 00 00 00    	lea    ebx,[ebx+0x0]
+  6481b0:	83 ff ff             	cmp    edi,0xffffffff
+  6481b3:	75 07                	jne    0x6481bc
+  6481b5:	b8 20 20 45 65       	mov    eax,0x65452020
+  6481ba:	eb 07                	jmp    0x6481c3
+  6481bc:	8b c7                	mov    eax,edi
+  6481be:	0d                   	.byte 0xd
+	...

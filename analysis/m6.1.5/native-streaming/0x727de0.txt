@@ -1,0 +1,77 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00727de0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00727de0, 00727e5b]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void __thiscall M5_0x727de0(int param_1,int param_2)
+
+{
+  undefined4 uStack_8;
+  undefined4 uStack_4;
+  
+  *(int *)(param_1 + 0x24) = *(int *)(param_1 + 0x24) + 1;
+  _DAT_00915fd8 = _DAT_00915fd8 + 1;
+  func_0x004fcda0(0);
+  uStack_8 = *(undefined4 *)(param_2 + 0x4c);
+  uStack_4 = *(undefined4 *)(param_2 + 0x54);
+  func_0x00658dd0(&uStack_8,&uStack_4,0x2087,param_2);
+  *(undefined4 *)(param_2 + 0x54) = uStack_4;
+  *(undefined4 *)(param_2 + 0x4c) = uStack_8;
+  *(undefined4 *)(param_2 + 0xc) = 4;
+  *(undefined4 *)(param_2 + 0x40) = 0;
+  _DAT_00915fd8 = _DAT_00915fd8 + -1;
+  func_0x004fcda0(1);
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+00727de0 SUB ESP,0x8
+00727de3 INC dword ptr [ECX + 0x24]
+00727de6 MOV ECX,dword ptr [0x00915fd8]
+  READ -> 00915fd8
+00727dec PUSH ESI
+00727ded INC ECX
+00727dee PUSH 0x0
+00727df0 MOV dword ptr [0x00915fd8],ECX
+  WRITE -> 00915fd8
+00727df6 CALL 0x004fcda0
+  UNCONDITIONAL_CALL -> 004fcda0
+00727dfb MOV ESI,dword ptr [ESP + 0x14]
+00727dff MOV EAX,dword ptr [ESI + 0x4c]
+00727e02 MOV ECX,dword ptr [ESI + 0x54]
+00727e05 PUSH ESI
+00727e06 PUSH 0x2087
+00727e0b LEA EDX,[ESP + 0x14]
+00727e0f MOV dword ptr [ESP + 0x10],EAX
+00727e13 PUSH EDX
+00727e14 LEA EAX,[ESP + 0x14]
+00727e18 PUSH EAX
+00727e19 MOV dword ptr [ESP + 0x1c],ECX
+00727e1d CALL 0x00658dd0
+  UNCONDITIONAL_CALL -> 00658dd0
+00727e22 MOV EDX,dword ptr [ESP + 0x1c]
+00727e26 MOV ECX,dword ptr [ESP + 0x18]
+00727e2a MOV dword ptr [ESI + 0x54],EDX
+00727e2d MOV dword ptr [ESI + 0x4c],ECX
+00727e30 MOV dword ptr [ESI + 0xc],0x4
+00727e37 MOV dword ptr [ESI + 0x40],0x0
+00727e3e MOV EDX,dword ptr [0x00915fd8]
+  READ -> 00915fd8
+00727e44 DEC EDX
+00727e45 PUSH 0x1
+00727e47 MOV dword ptr [0x00915fd8],EDX
+  WRITE -> 00915fd8
+00727e4d CALL 0x004fcda0
+  UNCONDITIONAL_CALL -> 004fcda0
+00727e52 ADD ESP,0x18
+00727e55 POP ESI
+00727e56 ADD ESP,0x8
+00727e59 RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)

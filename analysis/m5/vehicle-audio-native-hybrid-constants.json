@@ -1,0 +1,134 @@
+{
+  "sha256": "80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c",
+  "authority": "Read SHA-bound camera image words and raw pointer candidates; no execution.\n\nByte matches are not decoded cross-references. Bounded Ghidra must establish\ninstruction ownership and call semantics before a candidate is evidence of use.\n",
+  "rows": [
+    {
+      "address": "0x896480",
+      "raw_hex": "00007a44",
+      "words": [
+        "0x447a0000"
+      ],
+      "floats": [
+        "1000.0"
+      ],
+      "raw_pointer_candidates": [
+        "0x4b47b7",
+        "0x4bbfd5",
+        "0x4bc0b3",
+        "0x4bca61",
+        "0x4c4f07",
+        "0x4c592a",
+        "0x4c596b",
+        "0x4c59a8",
+        "0x4c8502",
+        "0x4c8593",
+        "0x4c894f"
+      ]
+    },
+    {
+      "address": "0x896d28",
+      "raw_hex": "00401c46",
+      "words": [
+        "0x461c4000"
+      ],
+      "floats": [
+        "10000.0"
+      ],
+      "raw_pointer_candidates": [
+        "0x4b4f3c",
+        "0x4bbfea",
+        "0x4bbffd",
+        "0x4bdfc3",
+        "0x4be1b3",
+        "0x4be1d0",
+        "0x4be1e5",
+        "0x4be28c",
+        "0x4c593b",
+        "0x4c594e",
+        "0x4c8517",
+        "0x4c852a",
+        "0x56977a",
+        "0x58d3d7",
+        "0x6d8490",
+        "0x83bf72"
+      ]
+    },
+    {
+      "address": "0x8970c8",
+      "raw_hex": "5304e938",
+      "words": [
+        "0x38e90453"
+      ],
+      "floats": [
+        "0.00011111111234640703"
+      ],
+      "raw_pointer_candidates": [
+        "0x4bca72",
+        "0x4bdfd2",
+        "0x4c5971",
+        "0x4eddb5"
+      ]
+    },
+    {
+      "address": "0x896b58",
+      "raw_hex": "3333733f",
+      "words": [
+        "0x3f733333"
+      ],
+      "floats": [
+        "0.949999988079071"
+      ],
+      "raw_pointer_candidates": [
+        "0x4b34de",
+        "0x4b351c",
+        "0x4b40fa",
+        "0x4bbc87",
+        "0x4bbf70",
+        "0x4bc952",
+        "0x71f5a1"
+      ]
+    },
+    {
+      "address": "0x890ea8",
+      "raw_hex": "cdcc4c3d",
+      "words": [
+        "0x3d4ccccd"
+      ],
+      "floats": [
+        "0.05000000074505806"
+      ],
+      "raw_pointer_candidates": [
+        "0x40af13",
+        "0x418bfc",
+        "0x429765",
+        "0x43b055",
+        "0x442644",
+        "0x4426d0",
+        "0x4449b0",
+        "0x444c1f",
+        "0x463a5d",
+        "0x46867c",
+        "0x468697",
+        "0x4724d7",
+        "0x472b4b",
+        "0x474340",
+        "0x47434a",
+        "0x474353",
+        "0x47bfde",
+        "0x4b34f2",
+        "0x4b352c",
+        "0x4b40ee",
+        "0x4bbc74",
+        "0x4bbf78",
+        "0x4bc95a",
+        "0x64319f",
+        "0x6a9d43",
+        "0x6afca2",
+        "0x6afcce",
+        "0x71f598",
+        "0x720fdc",
+        "0x7213be"
+      ]
+    }
+  ]
+}

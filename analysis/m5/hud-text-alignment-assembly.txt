@@ -1,0 +1,38 @@
+
+D:\NFS MW\Need for Speed Most Wanted 2005\speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+00572300 <.text+0x171300>:
+  572300:	8a 44 24 04          	mov    al,BYTE PTR [esp+0x4]
+  572304:	a8 01                	test   al,0x1
+  572306:	74 0d                	je     0x572315
+  572308:	d9 44 24 08          	fld    DWORD PTR [esp+0x8]
+  57230c:	d8 0d 68 10 89 00    	fmul   DWORD PTR ds:0x891068
+  572312:	c2 08 00             	ret    0x8
+  572315:	a8 02                	test   al,0x2
+  572317:	74 09                	je     0x572322
+  572319:	d9 44 24 08          	fld    DWORD PTR [esp+0x8]
+  57231d:	d9 e0                	fchs
+  57231f:	c2 08 00             	ret    0x8
+  572322:	d9 05 68 09 89 00    	fld    DWORD PTR ds:0x890968
+  572328:	c2 08 00             	ret    0x8
+  57232b:	cc                   	int3
+  57232c:	cc                   	int3
+  57232d:	cc                   	int3
+  57232e:	cc                   	int3
+  57232f:	cc                   	int3
+  572330:	8a 44 24 04          	mov    al,BYTE PTR [esp+0x4]
+  572334:	a8 04                	test   al,0x4
+  572336:	74 0d                	je     0x572345
+  572338:	d9 44 24 08          	fld    DWORD PTR [esp+0x8]
+  57233c:	d8 0d 68 10 89 00    	fmul   DWORD PTR ds:0x891068
+  572342:	c2 08 00             	ret    0x8
+  572345:	a8 08                	test   al,0x8
+  572347:	74 09                	je     0x572352
+  572349:	d9 44 24 08          	fld    DWORD PTR [esp+0x8]
+  57234d:	d9 e0                	fchs
+  57234f:	c2 08 00             	ret    0x8
+  572352:	d9 05 68 09 89 00    	fld    DWORD PTR ds:0x890968
+  572358:	c2                   	.byte 0xc2

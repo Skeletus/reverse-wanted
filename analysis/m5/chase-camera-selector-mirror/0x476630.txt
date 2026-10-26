@@ -1,0 +1,48 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00476630
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00476630, 0047666a]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 * __thiscall M5_0x476630(undefined4 *param_1,undefined4 param_2)
+
+{
+  undefined4 unaff_retaddr;
+  
+  func_0x00470890(param_2,5);
+  *param_1 = &UNK_00894e48;
+  param_1[0x20] = unaff_retaddr;
+  if (_DAT_00911020 == 0) {
+    *(undefined4 *)(param_1[7] + 0x2b0) = 0;
+  }
+  return param_1;
+}
+
+
+ASSEMBLY AND REFERENCES
+00476630 MOV EAX,dword ptr [ESP + 0x4]
+00476634 PUSH ESI
+00476635 PUSH 0x5
+00476637 PUSH EAX
+00476638 MOV ESI,ECX
+0047663a CALL 0x00470890
+  UNCONDITIONAL_CALL -> 00470890
+0047663f MOV ECX,dword ptr [ESP + 0xc]
+00476643 MOV dword ptr [ESI],0x894e48
+00476649 MOV dword ptr [ESI + 0x80],ECX
+0047664f MOV EAX,[0x00911020]
+  READ -> 00911020
+00476654 TEST EAX,EAX
+00476656 MOV EAX,ESI
+00476658 JNZ 0x00476667
+  CONDITIONAL_JUMP -> 00476667
+0047665a MOV EDX,dword ptr [ESI + 0x1c]
+0047665d MOV dword ptr [EDX + 0x2b0],0x0
+00476667 POP ESI
+00476668 RET 0x8
+
+ENTRY XREFS (bounded to decoded seeds)

@@ -1,0 +1,33 @@
+{
+  "context": "Both runs --rosewood --self-test, same confirmed close/recording projection. PNG files may differ due streaming readiness; compare vehicle traces separately.",
+  "images": [
+    {
+      "name": "01-initial.png",
+      "identical": true
+    },
+    {
+      "name": "02-accelerate.png",
+      "identical": true
+    },
+    {
+      "name": "03-brake.png",
+      "identical": true
+    },
+    {
+      "name": "04-steer.png",
+      "identical": true
+    },
+    {
+      "name": "05-handbrake.png",
+      "identical": true
+    },
+    {
+      "name": "06-reverse.png",
+      "identical": false
+    },
+    {
+      "name": "07-reset.png",
+      "identical": true
+    }
+  ]
+}

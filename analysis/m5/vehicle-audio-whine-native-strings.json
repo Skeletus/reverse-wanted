@@ -1,0 +1,533 @@
+{
+  "sha256": "80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c",
+  "strings": [
+    {
+      "va": "0x896567",
+      "text": "CSFXCTL_Helicopter",
+      "pointer_locations": []
+    },
+    {
+      "va": "0x89657c",
+      "text": "SFXCTL_3DHeliPos",
+      "pointer_locations": [
+        "0x8eea8c"
+      ]
+    },
+    {
+      "va": "0x896590",
+      "text": "SFXCTL_Pathfinder",
+      "pointer_locations": [
+        "0x8ee7dc"
+      ]
+    },
+    {
+      "va": "0x8965a4",
+      "text": "SFXCTL_3DCarPos",
+      "pointer_locations": [
+        "0x8ee7c4"
+      ]
+    },
+    {
+      "va": "0x8965b4",
+      "text": "SFXCTL_3DScrapePos",
+      "pointer_locations": [
+        "0x8ee7b4"
+      ]
+    },
+    {
+      "va": "0x8965c8",
+      "text": "SFXCTL_3DObjPos",
+      "pointer_locations": [
+        "0x8ee794"
+      ]
+    },
+    {
+      "va": "0x8965d8",
+      "text": "SFXCTL_3DColPos",
+      "pointer_locations": [
+        "0x8ee7a4"
+      ]
+    },
+    {
+      "va": "0x8965e8",
+      "text": "SFXCTL_GameState",
+      "pointer_locations": [
+        "0x8ee784"
+      ]
+    },
+    {
+      "va": "0x8965fc",
+      "text": "SFXCTL_MasterVol",
+      "pointer_locations": [
+        "0x8ee770"
+      ]
+    },
+    {
+      "va": "0x896610",
+      "text": "SFXCTL_Tunnel",
+      "pointer_locations": [
+        "0x8ee758"
+      ]
+    },
+    {
+      "va": "0x896620",
+      "text": "SFXCTL_TruckPhysics",
+      "pointer_locations": [
+        "0x8ee748"
+      ]
+    },
+    {
+      "va": "0x896634",
+      "text": "SFXCTL_AIPhysics",
+      "pointer_locations": [
+        "0x8ee738"
+      ]
+    },
+    {
+      "va": "0x896648",
+      "text": "SFXCTL_Physics",
+      "pointer_locations": [
+        "0x8ee728"
+      ]
+    },
+    {
+      "va": "0x896658",
+      "text": "SFXCTL_HybridMotor",
+      "pointer_locations": [
+        "0x8ee718"
+      ]
+    },
+    {
+      "va": "0x89666c",
+      "text": "SFXCTL_AccelTrans",
+      "pointer_locations": [
+        "0x8ee708"
+      ]
+    },
+    {
+      "va": "0x896680",
+      "text": "SFXCTL_Engine",
+      "pointer_locations": [
+        "0x8ee6ec"
+      ]
+    },
+    {
+      "va": "0x896690",
+      "text": "SFXCTL_AIShifting",
+      "pointer_locations": [
+        "0x8ee6dc"
+      ]
+    },
+    {
+      "va": "0x8966a4",
+      "text": "SFXCTL_Shifting",
+      "pointer_locations": [
+        "0x8ee6cc"
+      ]
+    },
+    {
+      "va": "0x8966b4",
+      "text": "SFXCTL_Wheel",
+      "pointer_locations": [
+        "0x8ee69c"
+      ]
+    },
+    {
+      "va": "0x896730",
+      "text": "sound\\Turbo\\",
+      "pointer_locations": [
+        "0x8ee5e8"
+      ]
+    },
+    {
+      "va": "0x8979d0",
+      "text": "TurboSFX",
+      "pointer_locations": [
+        "0x8853f1",
+        "0x8853fb",
+        "0x88541d"
+      ]
+    },
+    {
+      "va": "0x897b48",
+      "text": "FX_TURBO_01",
+      "pointer_locations": [
+        "0x8f0358"
+      ]
+    },
+    {
+      "va": "0x897f37",
+      "text": ":SFXCTL_3DTrailerPos",
+      "pointer_locations": []
+    },
+    {
+      "va": "0x897f4c",
+      "text": "CARSFX_TruckWoosh",
+      "pointer_locations": [
+        "0x8efde8"
+      ]
+    },
+    {
+      "va": "0x897f84",
+      "text": "SFXCTL_3DFountainPos",
+      "pointer_locations": [
+        "0x8efdb8"
+      ]
+    },
+    {
+      "va": "0x897f9c",
+      "text": "SFXCTL_3DMomentPos",
+      "pointer_locations": [
+        "0x8efda8"
+      ]
+    },
+    {
+      "va": "0x898010",
+      "text": "CARSFX_Siren",
+      "pointer_locations": [
+        "0x8efcf8"
+      ]
+    },
+    {
+      "va": "0x8980c0",
+      "text": "CARSFX_BottomOut",
+      "pointer_locations": [
+        "0x8efc74"
+      ]
+    },
+    {
+      "va": "0x8980d4",
+      "text": "CARSFX_TrafficWoosh",
+      "pointer_locations": [
+        "0x8efc50"
+      ]
+    },
+    {
+      "va": "0x8980e8",
+      "text": "CARSFX_TruckHorn",
+      "pointer_locations": [
+        "0x8efc40"
+      ]
+    },
+    {
+      "va": "0x8980fc",
+      "text": "CARSFX_TrafficHorn",
+      "pointer_locations": [
+        "0x8efc30"
+      ]
+    },
+    {
+      "va": "0x898110",
+      "text": "SFXCTL_3DTrafficPos",
+      "pointer_locations": [
+        "0x8efc20"
+      ]
+    },
+    {
+      "va": "0x898124",
+      "text": "CARSFX_TrafficEngine",
+      "pointer_locations": [
+        "0x8efc10"
+      ]
+    },
+    {
+      "va": "0x89815c",
+      "text": "SFXCTL_3DVoiceActorPos",
+      "pointer_locations": [
+        "0x8efbe0"
+      ]
+    },
+    {
+      "va": "0x898194",
+      "text": "SFXCTL_3DWooshPos",
+      "pointer_locations": [
+        "0x8efbb0"
+      ]
+    },
+    {
+      "va": "0x8981cc",
+      "text": "CARSFX_Rain",
+      "pointer_locations": [
+        "0x8efb80"
+      ]
+    },
+    {
+      "va": "0x8981d8",
+      "text": "CARSFX_Nitrous",
+      "pointer_locations": [
+        "0x8efb70"
+      ]
+    },
+    {
+      "va": "0x8981e8",
+      "text": "CARSFX_PreColWoosh",
+      "pointer_locations": [
+        "0x8efb60"
+      ]
+    },
+    {
+      "va": "0x8981fc",
+      "text": "CARSFX_DualGinsuEng",
+      "pointer_locations": [
+        "0x8efb50"
+      ]
+    },
+    {
+      "va": "0x898210",
+      "text": "CARSFX_SingleGinsuEng",
+      "pointer_locations": [
+        "0x8efb40"
+      ]
+    },
+    {
+      "va": "0x898228",
+      "text": "CARSFX_AEMSEngine",
+      "pointer_locations": [
+        "0x8efb30"
+      ]
+    },
+    {
+      "va": "0x89823c",
+      "text": "CARSFX_TrafficSkids",
+      "pointer_locations": [
+        "0x8efb10"
+      ]
+    },
+    {
+      "va": "0x898250",
+      "text": "SFXCTL_3DLeftWheelPos",
+      "pointer_locations": [
+        "0x8efb00"
+      ]
+    },
+    {
+      "va": "0x898268",
+      "text": "SFXCTL_3DRightWheelPos",
+      "pointer_locations": [
+        "0x8efaf0"
+      ]
+    },
+    {
+      "va": "0x898280",
+      "text": "CARSFX_Skids",
+      "pointer_locations": [
+        "0x8efae0"
+      ]
+    },
+    {
+      "va": "0x898290",
+      "text": "CARSFX_WindWeather",
+      "pointer_locations": [
+        "0x8efad0"
+      ]
+    },
+    {
+      "va": "0x8982a4",
+      "text": "CARSFX_WindNoise",
+      "pointer_locations": [
+        "0x8efac0"
+      ]
+    },
+    {
+      "va": "0x8982b8",
+      "text": "SFXCTL_3DRightWindPos",
+      "pointer_locations": [
+        "0x8efab0"
+      ]
+    },
+    {
+      "va": "0x8982d0",
+      "text": "SFXCTL_3DLeftWindPos",
+      "pointer_locations": [
+        "0x8efaa0"
+      ]
+    },
+    {
+      "va": "0x8982e8",
+      "text": "CARSFX_RoadNoise",
+      "pointer_locations": [
+        "0x8efa90"
+      ]
+    },
+    {
+      "va": "0x8982fc",
+      "text": "CARSFX_SparkChatter",
+      "pointer_locations": [
+        "0x8efa7c"
+      ]
+    },
+    {
+      "va": "0x898310",
+      "text": "CARSFX_Turbo",
+      "pointer_locations": [
+        "0x8efa6c"
+      ]
+    },
+    {
+      "va": "0x898320",
+      "text": "CARSFX_Shift",
+      "pointer_locations": [
+        "0x8efa58"
+      ]
+    },
+    {
+      "va": "0x898350",
+      "text": "SFXCTL_3DRearPos",
+      "pointer_locations": [
+        "0x8efa18"
+      ]
+    },
+    {
+      "va": "0x898763",
+      "text": "DSND: Turbo",
+      "pointer_locations": []
+    },
+    {
+      "va": "0x89913e",
+      "text": "#ASND:Turbo Spool",
+      "pointer_locations": []
+    },
+    {
+      "va": "0x8a0d24",
+      "text": "induction",
+      "pointer_locations": [
+        "0x887d81",
+        "0x8f54a8",
+        "0x8f5598",
+        "0x8f8830"
+      ]
+    },
+    {
+      "va": "0x8a1c0c",
+      "text": "TURBO_NEEDLE_%2.2d",
+      "pointer_locations": [
+        "0x595d01",
+        "0x7a6d48",
+        "0x7b1a4b",
+        "0x7b257e"
+      ]
+    },
+    {
+      "va": "0x8a1c34",
+      "text": "TURBO_LINES_%2.2d",
+      "pointer_locations": [
+        "0x595ce1",
+        "0x7a6d26",
+        "0x7b1a25",
+        "0x7b2558"
+      ]
+    },
+    {
+      "va": "0x8a24a0",
+      "text": "TURBO_LINES",
+      "pointer_locations": [
+        "0x5a0436"
+      ]
+    },
+    {
+      "va": "0x8a24ac",
+      "text": "3rdperson_TurboDial",
+      "pointer_locations": [
+        "0x5a041f"
+      ]
+    },
+    {
+      "va": "0x8a24d0",
+      "text": "TURBO_GROUP",
+      "pointer_locations": [
+        "0x5a03f1"
+      ]
+    },
+    {
+      "va": "0x8a25f0",
+      "text": "Drag_Turbo_Lines",
+      "pointer_locations": [
+        "0x5a102e"
+      ]
+    },
+    {
+      "va": "0x8a2604",
+      "text": "Drag_Turbo_Backing",
+      "pointer_locations": [
+        "0x5a0ff4"
+      ]
+    },
+    {
+      "va": "0x8a2924",
+      "text": "Hud_TurboMeter",
+      "pointer_locations": [
+        "0x873829"
+      ]
+    },
+    {
+      "va": "0x8a6048",
+      "text": "DEBUGACTION_SUPER_TURBO",
+      "pointer_locations": [
+        "0x8f696c"
+      ]
+    },
+    {
+      "va": "0x8a6060",
+      "text": "DEBUGACTION_TURBO",
+      "pointer_locations": [
+        "0x8f6964"
+      ]
+    },
+    {
+      "va": "0x8a9264",
+      "text": "911turbo",
+      "pointer_locations": [
+        "0x8f86ac"
+      ]
+    },
+    {
+      "va": "0x8b337c",
+      "text": "PERF_PART_TU_STAGE_3_TURBO_KIT",
+      "pointer_locations": [
+        "0x90499c"
+      ]
+    },
+    {
+      "va": "0x8b339c",
+      "text": "PERF_PART_TU_STAGE_2_TURBO_KIT",
+      "pointer_locations": [
+        "0x904998"
+      ]
+    },
+    {
+      "va": "0x8b33bc",
+      "text": "PERF_PART_TU_STAGE_1_TURBO_KIT",
+      "pointer_locations": [
+        "0x904994"
+      ]
+    },
+    {
+      "va": "0x8b7390",
+      "text": "PD_SUPERCHARGER_%d_%d",
+      "pointer_locations": [
+        "0x7a7311"
+      ]
+    },
+    {
+      "va": "0x8b73a8",
+      "text": "PD_TURBO_%d_%d",
+      "pointer_locations": [
+        "0x7a72fa"
+      ]
+    },
+    {
+      "va": "0x8b7bd0",
+      "text": "PERF_SUPERCHARGER",
+      "pointer_locations": [
+        "0x7b6002"
+      ]
+    },
+    {
+      "va": "0x8b7be4",
+      "text": "PERF_TURBO",
+      "pointer_locations": [
+        "0x7b5ff8"
+      ]
+    }
+  ]
+}

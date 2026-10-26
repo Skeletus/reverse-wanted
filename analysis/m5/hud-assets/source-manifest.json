@@ -1,0 +1,89 @@
+{
+  "sources": [
+    {
+      "path": "GLOBAL/InGameB.bun",
+      "bytes": 946264,
+      "sha256": "934bae4ee1a728af252d65dbabde896eac665103d152b60099b705f499fb0879"
+    },
+    {
+      "path": "GLOBAL/InGameA.bun",
+      "bytes": 5918464,
+      "sha256": "f50d14222991765b45603bd8b57a5220a897d8c86f30811a71819e85fcbacb79"
+    },
+    {
+      "path": "GLOBAL/GLOBALA.BUN",
+      "bytes": 429812,
+      "sha256": "cb744bdeb3056d913c275ee2f4d6cf3df520b600c178c2848ecb6f698f760689"
+    },
+    {
+      "path": "GLOBAL/HUDTEXRACE.BIN",
+      "bytes": 157248,
+      "sha256": "7abb2c32c331310258843147668cd2450a10e7d953558b0ecec78f28c175e7e4"
+    },
+    {
+      "path": "GLOBAL/HUDS_Custom_00.bin",
+      "bytes": 18304,
+      "sha256": "02b8ce1d5cf3acd22b586c1f244dcc801f4e13594432d2a548ff01f9a4610404"
+    },
+    {
+      "path": "LANGUAGES/LanguageTextures.bin",
+      "bytes": 57344,
+      "sha256": "bd59e427e30348631ebd4c5c382f07e0f38ba99b5e76fc2bdebdaa401b3334ac"
+    },
+    {
+      "path": "LANGUAGES/English.bin",
+      "bytes": 232440,
+      "sha256": "fbccd382887b18c042f24f692d4e9e247cecf5782dc0855cd0357c869d1068da"
+    }
+  ],
+  "package": {
+    "source": "GLOBAL/InGameB.bun",
+    "chunk_header_offset": 520688,
+    "payload_offset": 520696,
+    "payload_bytes": 145368
+  },
+  "fonts": [
+    {
+      "source": "GLOBAL/InGameB.bun",
+      "chunk_header_offset": 945376,
+      "payload_bytes": 880,
+      "name": "tac_numbers",
+      "texture_key": "01424892"
+    },
+    {
+      "source": "GLOBAL/GLOBALA.BUN",
+      "chunk_header_offset": 422784,
+      "payload_bytes": 4720,
+      "name": "font_mw_body",
+      "texture_key": "545570c6"
+    }
+  ],
+  "language": {
+    "chunk_header_offset": 0,
+    "payload_offset": 8,
+    "records": 4520,
+    "table_payload_offset": 6164,
+    "strings_payload_offset": 42324,
+    "metric": {
+      "key": "8569a25f",
+      "record_file_offset": 27036,
+      "string_offset": 53266,
+      "string_file_offset": 95598,
+      "value": "KM/H"
+    },
+    "imperial": {
+      "key": "8569ab44",
+      "string_file_offset": 95732,
+      "value": "MPH"
+    }
+  },
+  "manual_shift_followup": {
+    "evidence": "analysis/m5/manual-transmission-native-evidence.md",
+    "rpm_feed": "Engine+180 /6927a0 ->404020+4 /6a03a0 ->59eb30",
+    "range_input": "engine layout54 domain9500; limiter8500 is separate",
+    "authored_range": 10000,
+    "texture_key": "92eaa5c9",
+    "texture_name": "10000_LINES_00",
+    "physical_rpm_unchanged": true
+  }
+}

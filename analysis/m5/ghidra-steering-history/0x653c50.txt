@@ -1,0 +1,50 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00653c50
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00653c50, 00653c94]]
+Type provenance: Assembly-supported ECX auto-this and x87 return signatures from tools/M5SteeringTyped.java; semantic parameter names inferred.
+
+
+void M5_0x653c50(undefined4 param_1,undefined4 param_2)
+
+{
+  int in_EAX;
+  undefined4 *unaff_FS_OFFSET;
+  undefined4 uStack00000010;
+  
+  uStack00000010 = 0;
+  if (in_EAX != 0) {
+    func_0x005d0370();
+  }
+  uStack00000010 = 0xffffffff;
+  func_0x00653a40();
+  *unaff_FS_OFFSET = param_2;
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+00653c50 MOV CL,byte ptr [EDX + 0x30468b00]
+00653c56 TEST EAX,EAX
+00653c58 MOV ECX,dword ptr [ESI + 0x34]
+00653c5b MOV dword ptr [ESP + 0x10],0x0
+00653c63 JZ 0x00653c76
+  CONDITIONAL_JUMP -> 00653c76
+00653c65 PUSH 0x8a8ac4
+00653c6a PUSH ECX
+00653c6b PUSH EAX
+00653c6c MOV ECX,0x925b30
+00653c71 CALL 0x005d0370
+  UNCONDITIONAL_CALL -> 005d0370
+00653c76 MOV ECX,ESI
+00653c78 MOV dword ptr [ESP + 0x10],0xffffffff
+00653c80 CALL 0x00653a40
+  UNCONDITIONAL_CALL -> 00653a40
+00653c85 MOV ECX,dword ptr [ESP + 0x8]
+00653c89 POP ESI
+00653c8a MOV dword ptr FS:[0x0],ECX
+00653c91 ADD ESP,0x10
+00653c94 RET
+
+ENTRY XREFS (bounded to decoded seeds)

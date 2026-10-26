@@ -1,0 +1,52 @@
+BMW M3 GTR standalone Rust asset assembly
+Source coordinates X-forward/Y-left/Z-up -> viewer [X,Z,-Y]. Original body vertices are already in vehicle space; uninterpreted header matrices are not applied.
+LOD selection: named _A; no native LOD behavior claimed. BASE duplicates six separately selected window solids. DAMAGE0, DECAL, DRIVER explicitly excluded.
+Rendering policy: static silver paint, no vinyl compositor; simplified glass and lighting, no original shader equivalence.
+
+Game root: D:\NFS MW\Need for Speed Most Wanted 2005
+Texture registry: 10 original BMW textures; 135 total unique keys including global pack.
+BMWM3GTR_KIT00_LEFT_HEADLIGHT_A draw 0 LEFT_HEADLIGHT_KIT00_BULB: triangles=48 slot=0 sourcekey=A7E6EA53; native stock light alias HEADLIGHT_LEFT -> BMWM3GTR_KIT00_HEADLIGHT_ON [F6944B9E], original BMWM3GTR/TEXTURES.BIN
+BMWM3GTR_KIT00_LEFT_HEADLIGHT_A draw 1 LEFT_HEADLIGHT_KIT00_MOLDINGS: triangles=126 slot=0 sourcekey=A7E6EA53; native stock light alias HEADLIGHT_LEFT -> BMWM3GTR_KIT00_HEADLIGHT_ON [F6944B9E], original BMWM3GTR/TEXTURES.BIN
+BMWM3GTR_KIT00_LEFT_HEADLIGHT_A draw 2 LEFT_HEADLIGHT_KIT00_CHROME: triangles=24 slot=0 sourcekey=A7E6EA53; native stock light alias HEADLIGHT_LEFT -> BMWM3GTR_KIT00_HEADLIGHT_ON [F6944B9E], original BMWM3GTR/TEXTURES.BIN
+BMWM3GTR_KIT00_REAR_LEFT_WINDOW_A draw 0 WINDOW_LEFT_REAR: triangles=16 slot=0 sourcekey=4CDEBFCA; viewer-policy tinted glass for dynamic WINDOW_LEFT_REAR; original glass shader not reproduced
+BMWM3GTR_KIT00_REAR_LEFT_WINDOW_A draw 1 WINDOW_LEFT_REAR_MASK: triangles=39 slot=2 sourcekey=1B049702; original GLOBAL/GLOBALB.BUN:WINDOW_MASK [1B049702]
+BMWM3GTR_KIT00_RIGHT_BRAKELIGHT_A draw 0 RIGHT_BRAKELIGHT_KIT00_BULB: triangles=63 slot=0 sourcekey=02B52399; native stock light alias BRAKELIGHT_RIGHT -> BMWM3GTR_KIT00_BRAKELIGHT_OFF [E6A9684F], original BMWM3GTR/TEXTURES.BIN
+BMWM3GTR_KIT00_RIGHT_BRAKELIGHT_A draw 1 RIGHT_BRAKELIGHT_KIT00_MOLDINGS: triangles=71 slot=0 sourcekey=02B52399; native stock light alias BRAKELIGHT_RIGHT -> BMWM3GTR_KIT00_BRAKELIGHT_OFF [E6A9684F], original BMWM3GTR/TEXTURES.BIN
+PENDING (omitted): BMWM3GTR_KIT00_FRONT_TIRE_A requires wheel placement evidence
+BMWM3GTR_KIT00_BODY_A draw 0 DOORLINE: triangles=542 slot=9 sourcekey=CC772AFB; original GLOBAL/GLOBALB.BUN:DOORLINE [CC772AFB]
+BMWM3GTR_KIT00_BODY_A draw 1 BODY_PLAINNOTHING: triangles=478 slot=4 sourcekey=1B049702; original GLOBAL/GLOBALB.BUN:WINDOW_MASK [1B049702]
+BMWM3GTR_KIT00_BODY_A draw 2 BADGING: triangles=42 slot=7 sourcekey=33CCB33D; original BMWM3GTR/TEXTURES.BIN:BMWM3GTR_BADGING [33CCB33D]
+BMWM3GTR_KIT00_BODY_A draw 3 LICENSE_PLATE: triangles=2 slot=6 sourcekey=4C95C6F8; original GLOBAL/GLOBALB.BUN:LICENSEPLATE [4C95C6F8]
+BMWM3GTR_KIT00_BODY_A draw 4 CENTRE_BRAKELIGHT: triangles=6 slot=5 sourcekey=3617DCFC; native stock light alias BRAKELIGHT_CENTRE -> BMWM3GTR_KIT00_BRAKELIGHT_OFF [E6A9684F], original BMWM3GTR/TEXTURES.BIN
+BMWM3GTR_KIT00_BODY_A draw 5 BOTTOM: triangles=78 slot=2 sourcekey=BD1F0E0A; original GLOBAL/GLOBALB.BUN:CARBOTTOM [BD1F0E0A]
+BMWM3GTR_KIT00_BODY_A draw 6 CARBONFIBRE_BODY: triangles=708 slot=1 sourcekey=721AFF7C; original GLOBAL/GLOBALB.BUN:CARBONFIBRE [721AFF7C]
+BMWM3GTR_KIT00_BODY_A draw 7 BODY_TOP: triangles=1000 slot=0 sourcekey=70768157; viewer-policy silver paint for runtime-generated BMWM3GTR_SKIN1; vinyl/paint compositor not reconstructed
+BMWM3GTR_KIT00_BODY_A draw 8 BODY_TOP: triangles=1000 slot=0 sourcekey=70768157; viewer-policy silver paint for runtime-generated BMWM3GTR_SKIN1; vinyl/paint compositor not reconstructed
+BMWM3GTR_KIT00_BODY_A draw 9 BODY_LEFT: triangles=1000 slot=0 sourcekey=70768157; viewer-policy silver paint for runtime-generated BMWM3GTR_SKIN1; vinyl/paint compositor not reconstructed
+BMWM3GTR_KIT00_BODY_A draw 10 BODY: triangles=1000 slot=0 sourcekey=70768157; viewer-policy silver paint for runtime-generated BMWM3GTR_SKIN1; vinyl/paint compositor not reconstructed
+BMWM3GTR_KIT00_BODY_A draw 11 BODY_REAR: triangles=664 slot=0 sourcekey=70768157; viewer-policy silver paint for runtime-generated BMWM3GTR_SKIN1; vinyl/paint compositor not reconstructed
+BMWM3GTR_KIT00_BODY_A draw 12 BODY_CHROME: triangles=726 slot=3 sourcekey=4174A2DD; original BMWM3GTR/TEXTURES.BIN:BMWM3GTR_MISC [4174A2DD]
+BMWM3GTR_KIT00_BODY_A draw 13 BODY_MOLDING: triangles=284 slot=3 sourcekey=4174A2DD; original BMWM3GTR/TEXTURES.BIN:BMWM3GTR_MISC [4174A2DD]
+BMWM3GTR_KIT00_BODY_A draw 14 BODY_DULL_PLASTIC: triangles=258 slot=3 sourcekey=4174A2DD; original BMWM3GTR/TEXTURES.BIN:BMWM3GTR_MISC [4174A2DD]
+BMWM3GTR_KIT00_INTERIOR_A draw 0 INTERIOR: triangles=1000 slot=0 sourcekey=3118375D; original BMWM3GTR/TEXTURES.BIN:BMWM3GTR_INTERIOR [3118375D]
+BMWM3GTR_KIT00_INTERIOR_A draw 1 INTERIOR: triangles=72 slot=0 sourcekey=3118375D; original BMWM3GTR/TEXTURES.BIN:BMWM3GTR_INTERIOR [3118375D]
+BMWM3GTR_KIT00_REAR_WINDOW_A draw 0 WINDOW_REAR_MASK: triangles=64 slot=0 sourcekey=1B049702; original GLOBAL/GLOBALB.BUN:WINDOW_MASK [1B049702]
+BMWM3GTR_KIT00_REAR_WINDOW_A draw 1 WINDOW_REAR_DEFROST: triangles=44 slot=1 sourcekey=D195BE56; original GLOBAL/GLOBALB.BUN:REAR_DEFROSTER [D195BE56]
+BMWM3GTR_KIT00_FRONT_RIGHT_WINDOW_A draw 0 WINDOW_RIGHT_FRONT: triangles=11 slot=0 sourcekey=60F8B13C; viewer-policy tinted glass for dynamic WINDOW_RIGHT_FRONT; original glass shader not reproduced
+BMWM3GTR_KIT00_REAR_RIGHT_WINDOW_A draw 0 WINDOW_RIGHT_REAR: triangles=16 slot=0 sourcekey=0AB88F5D; viewer-policy tinted glass for dynamic WINDOW_RIGHT_REAR; original glass shader not reproduced
+BMWM3GTR_KIT00_REAR_RIGHT_WINDOW_A draw 1 WINDOW_RIGHT_REAR_MASK: triangles=39 slot=2 sourcekey=1B049702; original GLOBAL/GLOBALB.BUN:WINDOW_MASK [1B049702]
+BMWM3GTR_KIT00_FRONT_WINDOW_A draw 0 WINDOW_FRONT: triangles=56 slot=0 sourcekey=7B220DDF; original GLOBAL/GLOBALB.BUN:WINDOW_FRONT [7B220DDF]
+BMWM3GTR_KIT00_FRONT_WINDOW_A draw 1 WINDOW_FRONT_MASK: triangles=58 slot=1 sourcekey=1B049702; original GLOBAL/GLOBALB.BUN:WINDOW_MASK [1B049702]
+BMWM3GTR_KIT00_FRONT_LEFT_WINDOW_A draw 0 WINDOW_LEFT_FRONT: triangles=11 slot=0 sourcekey=E7E4EF49; viewer-policy tinted glass for dynamic WINDOW_LEFT_FRONT; original glass shader not reproduced
+PENDING (omitted): BMWM3GTR_KIT00_FRONT_BRAKE_A requires wheel placement evidence
+BMWM3GTR_KIT00_RIGHT_HEADLIGHT_GLASS_A draw 0 RIGHT_HEADLIGHT_KIT00_GLASS: triangles=70 slot=0 sourcekey=F68EF19F; viewer-policy clear lens for HEADLIGHT_GLASS_RIGHT; missing stored target BMWM3GTR_KIT00_HEADLIGHT_GLASS_OFF [38E51875]; original glass shader not reproduced
+PENDING (omitted): BMWM3GTR_KIT00_REAR_BRAKE_A requires wheel placement evidence
+BMWM3GTR_KIT00_LEFT_HEADLIGHT_GLASS_A draw 0 LEFT_HEADLIGHT_KIT00_GLASS: triangles=70 slot=0 sourcekey=267D188C; viewer-policy clear lens for HEADLIGHT_GLASS_LEFT; missing stored target BMWM3GTR_KIT00_HEADLIGHT_GLASS_OFF [38E51875]; original glass shader not reproduced
+BMWM3GTR_KIT00_LEFT_BRAKELIGHT_A draw 0 LEFT_BRAKELIGHT_KIT00_BULB: triangles=63 slot=0 sourcekey=D947F346; native stock light alias BRAKELIGHT_LEFT -> BMWM3GTR_KIT00_BRAKELIGHT_OFF [E6A9684F], original BMWM3GTR/TEXTURES.BIN
+BMWM3GTR_KIT00_LEFT_BRAKELIGHT_A draw 1 LEFT_BRAKELIGHT_KIT00_MOLDINGS: triangles=71 slot=0 sourcekey=D947F346; native stock light alias BRAKELIGHT_LEFT -> BMWM3GTR_KIT00_BRAKELIGHT_OFF [E6A9684F], original BMWM3GTR/TEXTURES.BIN
+BMWM3GTR_KIT00_RIGHT_HEADLIGHT_A draw 0 RIGHT_HEADLIGHT_KIT00_BULB: triangles=49 slot=0 sourcekey=A532FC46; native stock light alias HEADLIGHT_RIGHT -> BMWM3GTR_KIT00_HEADLIGHT_ON [F6944B9E], original BMWM3GTR/TEXTURES.BIN
+BMWM3GTR_KIT00_RIGHT_HEADLIGHT_A draw 1 RIGHT_HEADLIGHT_KIT00_MOLDINGS: triangles=126 slot=0 sourcekey=A532FC46; native stock light alias HEADLIGHT_RIGHT -> BMWM3GTR_KIT00_HEADLIGHT_ON [F6944B9E], original BMWM3GTR/TEXTURES.BIN
+BMWM3GTR_KIT00_RIGHT_HEADLIGHT_A draw 2 RIGHT_HEADLIGHT_KIT00_CHROME: triangles=23 slot=0 sourcekey=A532FC46; native stock light alias HEADLIGHT_RIGHT -> BMWM3GTR_KIT00_HEADLIGHT_ON [F6944B9E], original BMWM3GTR/TEXTURES.BIN
+
+Selected 14/97 solids, 10438 source vertices, 39 draw meshes, 10018 triangles, 22 material keys. All selected index ranges and texture slots bounds-checked.
+Wheel placement remains pending; this intermediate scene is not completed M1.

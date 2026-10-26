@@ -1,0 +1,83 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 004e1300
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[004e1300, 004e1342]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Instruction at (ram,0x004e1328) overlaps instruction at (ram,0x004e1327)
+    */
+
+undefined4 __fastcall M5_0x4e1300(int param_1,int *param_2)
+
+{
+  char cVar1;
+  undefined4 in_EAX;
+  int *piVar2;
+  int unaff_EBX;
+  int *unaff_ESI;
+  int unaff_EDI;
+  int *piStack0000000c;
+  
+  cVar1 = (char)in_EAX;
+  piVar2 = (int *)CONCAT31((int3)((uint)in_EAX >> 8),cVar1 + -0x77);
+  if (SCARRY1(cVar1,-0x77)) {
+    unaff_ESI = *(int **)(param_1 + 0x14);
+    *(int **)(param_1 + 0x20) = piVar2;
+    *(undefined4 *)(param_1 + 0xac) = 0xffffffff;
+    piStack0000000c = unaff_ESI;
+    if ((char)(cVar1 + -0x77) != '\0' && 'v' < cVar1) {
+      unaff_EDI = *(int *)(param_1 + 0x10);
+      param_2 = piVar2;
+      goto LAB_004e1320;
+    }
+  }
+  else {
+    param_1 = CONCAT31((int3)((uint)param_1 >> 8),(char)param_1 + *(char *)(unaff_EBX + 0x4c283f0));
+    while (unaff_EDI = unaff_EDI + -1, piStack0000000c = unaff_ESI, unaff_EDI != 0) {
+LAB_004e1320:
+      piVar2 = (int *)(param_2[1] - *param_2);
+      if ((int)piVar2 < (int)unaff_ESI) {
+        unaff_ESI = piVar2;
+      }
+      param_2 = param_2 + 1;
+    }
+  }
+  *(float *)(param_1 + 0x28) = (float)(int)piStack0000000c;
+  return CONCAT31((int3)((uint)piVar2 >> 8),1);
+}
+
+
+ASSEMBLY AND REFERENCES
+004e1300 ADD AL,0x89
+004e1302 JNO 0x004e1328
+  CONDITIONAL_JUMP -> 004e1328
+004e1304 MOV ESI,dword ptr [ECX + 0x14]
+004e1307 MOV dword ptr [ECX + 0x20],EAX
+004e130a MOV dword ptr [ECX + 0xac],0xffffffff
+004e1314 MOV dword ptr [ESP + 0xc],ESI
+004e1318 JLE 0x004e1335
+  CONDITIONAL_JUMP -> 004e1335
+004e131a MOV EDI,dword ptr [ECX + 0x10]
+004e131d MOV EDX,EAX
+004e131f NOP
+004e1320 MOV EAX,dword ptr [EDX + 0x4]
+004e1323 SUB EAX,dword ptr [EDX]
+004e1325 CMP EAX,ESI
+004e1327 JGE 0x004e132b
+  CONDITIONAL_JUMP -> 004e132b
+004e1329 MOV ESI,EAX
+004e132b ADD EDX,0x4
+004e132e DEC EDI
+004e132f JNZ 0x004e1320
+  CONDITIONAL_JUMP -> 004e1320
+004e1331 MOV dword ptr [ESP + 0xc],ESI
+004e1335 FILD dword ptr [ESP + 0xc]
+004e1339 POP ESI
+004e133a MOV AL,0x1
+004e133c POP EDI
+004e133d FSTP float ptr [ECX + 0x28]
+004e1340 RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)

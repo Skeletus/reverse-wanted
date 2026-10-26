@@ -1,0 +1,280 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+006a04b0 <.text+0x29f4b0>:
+  6a04b0:	68 09 89 00 d9       	push   0xd9008909
+  6a04b5:	9e                   	sahf
+  6a04b6:	a4                   	movs   BYTE PTR es:[edi],BYTE PTR ds:[esi]
+  6a04b7:	00 00                	add    BYTE PTR [eax],al
+  6a04b9:	00 5e c2             	add    BYTE PTR [esi-0x3e],bl
+  6a04bc:	04 00                	add    al,0x0
+  6a04be:	d9 05 6c 09 89 00    	fld    DWORD PTR ds:0x89096c
+  6a04c4:	d9 9e a4 00 00 00    	fstp   DWORD PTR [esi+0xa4]
+  6a04ca:	5e                   	pop    esi
+  6a04cb:	c2 04 00             	ret    0x4
+  6a04ce:	cc                   	int3
+  6a04cf:	cc                   	int3
+  6a04d0:	8a 81 08 01 00 00    	mov    al,BYTE PTR [ecx+0x108]
+  6a04d6:	c3                   	ret
+  6a04d7:	cc                   	int3
+  6a04d8:	cc                   	int3
+  6a04d9:	cc                   	int3
+  6a04da:	cc                   	int3
+  6a04db:	cc                   	int3
+  6a04dc:	cc                   	int3
+  6a04dd:	cc                   	int3
+  6a04de:	cc                   	int3
+  6a04df:	cc                   	int3
+  6a04e0:	d9 81 88 00 00 00    	fld    DWORD PTR [ecx+0x88]
+  6a04e6:	d8 1d 68 09 89 00    	fcomp  DWORD PTR ds:0x890968
+  6a04ec:	df e0                	fnstsw ax
+  6a04ee:	f6 c4 41             	test   ah,0x41
+  6a04f1:	75 06                	jne    0x6a04f9
+  6a04f3:	b8 01 00 00 00       	mov    eax,0x1
+  6a04f8:	c3                   	ret
+  6a04f9:	33 c0                	xor    eax,eax
+  6a04fb:	c3                   	ret
+  6a04fc:	cc                   	int3
+  6a04fd:	cc                   	int3
+  6a04fe:	cc                   	int3
+  6a04ff:	cc                   	int3
+  6a0500:	8b 51 38             	mov    edx,DWORD PTR [ecx+0x38]
+  6a0503:	33 c0                	xor    eax,eax
+  6a0505:	85 d2                	test   edx,edx
+  6a0507:	0f 94 c0             	sete   al
+  6a050a:	c3                   	ret
+  6a050b:	cc                   	int3
+  6a050c:	cc                   	int3
+  6a050d:	cc                   	int3
+  6a050e:	cc                   	int3
+  6a050f:	cc                   	int3
+  6a0510:	81 c1 d0 00 00 00    	add    ecx,0xd0
+  6a0516:	51                   	push   ecx
+  6a0517:	e8 14 b6 fc ff       	call   0x66bb30
+  6a051c:	83 c4 04             	add    esp,0x4
+  6a051f:	c3                   	ret
+  6a0520:	d9 41 34             	fld    DWORD PTR [ecx+0x34]
+  6a0523:	c3                   	ret
+  6a0524:	cc                   	int3
+  6a0525:	cc                   	int3
+  6a0526:	cc                   	int3
+  6a0527:	cc                   	int3
+  6a0528:	cc                   	int3
+  6a0529:	cc                   	int3
+  6a052a:	cc                   	int3
+  6a052b:	cc                   	int3
+  6a052c:	cc                   	int3
+  6a052d:	cc                   	int3
+  6a052e:	cc                   	int3
+  6a052f:	cc                   	int3
+  6a0530:	d9 41 30             	fld    DWORD PTR [ecx+0x30]
+  6a0533:	c3                   	ret
+  6a0534:	cc                   	int3
+  6a0535:	cc                   	int3
+  6a0536:	cc                   	int3
+  6a0537:	cc                   	int3
+  6a0538:	cc                   	int3
+  6a0539:	cc                   	int3
+  6a053a:	cc                   	int3
+  6a053b:	cc                   	int3
+  6a053c:	cc                   	int3
+  6a053d:	cc                   	int3
+  6a053e:	cc                   	int3
+  6a053f:	cc                   	int3
+  6a0540:	8b 81 d8 00 00 00    	mov    eax,DWORD PTR [ecx+0xd8]
+  6a0546:	d9 40 14             	fld    DWORD PTR [eax+0x14]
+  6a0549:	c3                   	ret
+  6a054a:	cc                   	int3
+  6a054b:	cc                   	int3
+  6a054c:	cc                   	int3
+  6a054d:	cc                   	int3
+  6a054e:	cc                   	int3
+  6a054f:	cc                   	int3
+  6a0550:	8a 81 2c 01 00 00    	mov    al,BYTE PTR [ecx+0x12c]
+  6a0556:	c3                   	ret
+  6a0557:	cc                   	int3
+  6a0558:	cc                   	int3
+  6a0559:	cc                   	int3
+  6a055a:	cc                   	int3
+  6a055b:	cc                   	int3
+  6a055c:	cc                   	int3
+  6a055d:	cc                   	int3
+  6a055e:	cc                   	int3
+  6a055f:	cc                   	int3
+  6a0560:	d9 81 30 01 00 00    	fld    DWORD PTR [ecx+0x130]
+  6a0566:	d8 1d 68 09 89 00    	fcomp  DWORD PTR ds:0x890968
+  6a056c:	df e0                	fnstsw ax
+  6a056e:	f6 c4 41             	test   ah,0x41
+  6a0571:	75 06                	jne    0x6a0579
+  6a0573:	b8 01 00 00 00       	mov    eax,0x1
+  6a0578:	c3                   	ret
+  6a0579:	33 c0                	xor    eax,eax
+  6a057b:	c3                   	ret
+  6a057c:	cc                   	int3
+  6a057d:	cc                   	int3
+  6a057e:	cc                   	int3
+  6a057f:	cc                   	int3
+  6a0580:	d9 41 34             	fld    DWORD PTR [ecx+0x34]
+  6a0583:	c3                   	ret
+  6a0584:	cc                   	int3
+  6a0585:	cc                   	int3
+  6a0586:	cc                   	int3
+  6a0587:	cc                   	int3
+  6a0588:	cc                   	int3
+  6a0589:	cc                   	int3
+  6a058a:	cc                   	int3
+  6a058b:	cc                   	int3
+  6a058c:	cc                   	int3
+  6a058d:	cc                   	int3
+  6a058e:	cc                   	int3
+  6a058f:	cc                   	int3
+  6a0590:	8b 41 38             	mov    eax,DWORD PTR [ecx+0x38]
+  6a0593:	c3                   	ret
+  6a0594:	cc                   	int3
+  6a0595:	cc                   	int3
+  6a0596:	cc                   	int3
+  6a0597:	cc                   	int3
+  6a0598:	cc                   	int3
+  6a0599:	cc                   	int3
+  6a059a:	cc                   	int3
+  6a059b:	cc                   	int3
+  6a059c:	cc                   	int3
+  6a059d:	cc                   	int3
+  6a059e:	cc                   	int3
+  6a059f:	cc                   	int3
+  6a05a0:	d9 41 3c             	fld    DWORD PTR [ecx+0x3c]
+  6a05a3:	d8 1d 68 09 89 00    	fcomp  DWORD PTR ds:0x890968
+  6a05a9:	df e0                	fnstsw ax
+  6a05ab:	f6 c4 41             	test   ah,0x41
+  6a05ae:	75 03                	jne    0x6a05b3
+  6a05b0:	b0 01                	mov    al,0x1
+  6a05b2:	c3                   	ret
+  6a05b3:	32 c0                	xor    al,al
+  6a05b5:	c3                   	ret
+  6a05b6:	cc                   	int3
+  6a05b7:	cc                   	int3
+  6a05b8:	cc                   	int3
+  6a05b9:	cc                   	int3
+  6a05ba:	cc                   	int3
+  6a05bb:	cc                   	int3
+  6a05bc:	cc                   	int3
+  6a05bd:	cc                   	int3
+  6a05be:	cc                   	int3
+  6a05bf:	cc                   	int3
+  6a05c0:	8b 81 38 01 00 00    	mov    eax,DWORD PTR [ecx+0x138]
+  6a05c6:	c3                   	ret
+  6a05c7:	cc                   	int3
+  6a05c8:	cc                   	int3
+  6a05c9:	cc                   	int3
+  6a05ca:	cc                   	int3
+  6a05cb:	cc                   	int3
+  6a05cc:	cc                   	int3
+  6a05cd:	cc                   	int3
+  6a05ce:	cc                   	int3
+  6a05cf:	cc                   	int3
+  6a05d0:	8b 81 3c 01 00 00    	mov    eax,DWORD PTR [ecx+0x13c]
+  6a05d6:	c3                   	ret
+  6a05d7:	cc                   	int3
+  6a05d8:	cc                   	int3
+  6a05d9:	cc                   	int3
+  6a05da:	cc                   	int3
+  6a05db:	cc                   	int3
+  6a05dc:	cc                   	int3
+  6a05dd:	cc                   	int3
+  6a05de:	cc                   	int3
+  6a05df:	cc                   	int3
+  6a05e0:	b0 01                	mov    al,0x1
+  6a05e2:	c3                   	ret
+  6a05e3:	cc                   	int3
+  6a05e4:	cc                   	int3
+  6a05e5:	cc                   	int3
+  6a05e6:	cc                   	int3
+  6a05e7:	cc                   	int3
+  6a05e8:	cc                   	int3
+  6a05e9:	cc                   	int3
+  6a05ea:	cc                   	int3
+  6a05eb:	cc                   	int3
+  6a05ec:	cc                   	int3
+  6a05ed:	cc                   	int3
+  6a05ee:	cc                   	int3
+  6a05ef:	cc                   	int3
+  6a05f0:	83 e9 08             	sub    ecx,0x8
+  6a05f3:	e9 68 ee 00 00       	jmp    0x6af460
+  6a05f8:	cc                   	int3
+  6a05f9:	cc                   	int3
+  6a05fa:	cc                   	int3
+  6a05fb:	cc                   	int3
+  6a05fc:	cc                   	int3
+  6a05fd:	cc                   	int3
+  6a05fe:	cc                   	int3
+  6a05ff:	cc                   	int3
+  6a0600:	83 e9 4c             	sub    ecx,0x4c
+  6a0603:	e9 58 ee 00 00       	jmp    0x6af460
+  6a0608:	cc                   	int3
+  6a0609:	cc                   	int3
+  6a060a:	cc                   	int3
+  6a060b:	cc                   	int3
+  6a060c:	cc                   	int3
+  6a060d:	cc                   	int3
+  6a060e:	cc                   	int3
+  6a060f:	cc                   	int3
+  6a0610:	83 e9 54             	sub    ecx,0x54
+  6a0613:	e9 48 ee 00 00       	jmp    0x6af460
+  6a0618:	cc                   	int3
+  6a0619:	cc                   	int3
+  6a061a:	cc                   	int3
+  6a061b:	cc                   	int3
+  6a061c:	cc                   	int3
+  6a061d:	cc                   	int3
+  6a061e:	cc                   	int3
+  6a061f:	cc                   	int3
+  6a0620:	83 e9 60             	sub    ecx,0x60
+  6a0623:	e9 38 ee 00 00       	jmp    0x6af460
+  6a0628:	cc                   	int3
+  6a0629:	cc                   	int3
+  6a062a:	cc                   	int3
+  6a062b:	cc                   	int3
+  6a062c:	cc                   	int3
+  6a062d:	cc                   	int3
+  6a062e:	cc                   	int3
+  6a062f:	cc                   	int3
+  6a0630:	83 e9 68             	sub    ecx,0x68
+  6a0633:	e9 28 ee 00 00       	jmp    0x6af460
+  6a0638:	cc                   	int3
+  6a0639:	cc                   	int3
+  6a063a:	cc                   	int3
+  6a063b:	cc                   	int3
+  6a063c:	cc                   	int3
+  6a063d:	cc                   	int3
+  6a063e:	cc                   	int3
+  6a063f:	cc                   	int3
+  6a0640:	83 e9 70             	sub    ecx,0x70
+  6a0643:	e9 18 ee 00 00       	jmp    0x6af460
+  6a0648:	cc                   	int3
+  6a0649:	cc                   	int3
+  6a064a:	cc                   	int3
+  6a064b:	cc                   	int3
+  6a064c:	cc                   	int3
+  6a064d:	cc                   	int3
+  6a064e:	cc                   	int3
+  6a064f:	cc                   	int3
+  6a0650:	83 e9 78             	sub    ecx,0x78
+  6a0653:	e9 08 ee 00 00       	jmp    0x6af460
+  6a0658:	cc                   	int3
+  6a0659:	cc                   	int3
+  6a065a:	cc                   	int3
+  6a065b:	cc                   	int3
+  6a065c:	cc                   	int3
+  6a065d:	cc                   	int3
+  6a065e:	cc                   	int3
+  6a065f:	cc                   	int3
+  6a0660:	8b 89 14 01 00 00    	mov    ecx,DWORD PTR [ecx+0x114]
+  6a0666:	e8 d5 22 db ff       	call   0x452940
+  6a066b:	48                   	dec    eax
+  6a066c:	c3                   	ret
+  6a066d:	cc                   	int3
+  6a066e:	cc                   	int3
+  6a066f:	cc                   	int3

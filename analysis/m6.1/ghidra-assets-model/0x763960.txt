@@ -1,0 +1,74 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00763960
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00763960, 007639ac]]
+Type provenance: No analyst type refinements
+
+
+void __fastcall M5_0x763960(int param_1)
+
+{
+  int iVar1;
+  undefined4 uVar2;
+  int iVar3;
+  undefined4 uStack_4;
+  
+  if (*(char *)(param_1 + 8) == '\0') {
+    iVar3 = 0;
+    if (*(char *)(param_1 + 9) != '\0') {
+      do {
+        iVar1 = *(ushort *)(param_1 + 2) + 0x10 + (uint)*(ushort *)(param_1 + 6) + param_1;
+        uStack_4 = *(undefined4 *)(iVar1 + iVar3 * 4);
+        uVar2 = func_0x006e95e0(&uStack_4);
+        *(undefined4 *)(iVar1 + iVar3 * 4) = uVar2;
+        iVar3 = iVar3 + 1;
+      } while (iVar3 < (int)(uint)*(byte *)(param_1 + 9));
+    }
+    *(undefined1 *)(param_1 + 8) = 1;
+  }
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+00763960 PUSH ECX
+00763961 PUSH ESI
+00763962 MOV ESI,ECX
+00763964 MOV AL,byte ptr [ESI + 0x8]
+00763967 TEST AL,AL
+00763969 JNZ 0x007639aa
+  CONDITIONAL_JUMP -> 007639aa
+0076396b MOV AL,byte ptr [ESI + 0x9]
+0076396e PUSH EDI
+0076396f XOR EDI,EDI
+00763971 TEST AL,AL
+00763973 JBE 0x007639a5
+  CONDITIONAL_JUMP -> 007639a5
+00763975 PUSH EBX
+00763976 MOVZX EAX,word ptr [ESI + 0x6]
+0076397a MOVZX ECX,word ptr [ESI + 0x2]
+0076397e ADD EAX,ESI
+00763980 LEA EBX,[ECX + EAX*0x1 + 0x10]
+00763984 MOV EDX,dword ptr [EBX + EDI*0x4]
+00763987 LEA EAX,[ESP + 0xc]
+0076398b PUSH EAX
+0076398c MOV dword ptr [ESP + 0x10],EDX
+00763990 CALL 0x006e95e0
+  UNCONDITIONAL_CALL -> 006e95e0
+00763995 MOV dword ptr [EBX + EDI*0x4],EAX
+00763998 MOVZX ECX,byte ptr [ESI + 0x9]
+0076399c ADD ESP,0x4
+0076399f INC EDI
+007639a0 CMP EDI,ECX
+007639a2 JL 0x00763976
+  CONDITIONAL_JUMP -> 00763976
+007639a4 POP EBX
+007639a5 MOV byte ptr [ESI + 0x8],0x1
+007639a9 POP EDI
+007639aa POP ESI
+007639ab POP ECX
+007639ac RET
+
+ENTRY XREFS (bounded to decoded seeds)
+00763ac1 UNCONDITIONAL_CALL

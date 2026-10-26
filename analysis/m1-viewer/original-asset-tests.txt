@@ -1,0 +1,50 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.69s
+     Running unittests src\lib.rs (target\debug\deps\nfsmw_formats-65af5c750635a30d.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.00s
+
+     Running tests\original_assets.rs (target\debug\deps\original_assets-fb588626c65cc178.exe)
+
+running 6 tests
+test bmw_solid_directory_matches_all_original_records ... ok
+test all_bmw_format4_meshes_have_valid_vertices_and_indices ... ok
+test bmw_texture_keys_dimensions_and_geometry_framing ... ok
+test original_jdlz_pairs_are_byte_identical ... ok
+test global_plain_textures_decode_original_pixels_and_reject_bad_ranges ... ok
+test race_bmw_geometry_textures_and_career_livery_match_original_assets ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
+
+     Running unittests src\main.rs (target\debug\deps\nfsmw_inspect-d1635510318d5e2b.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\nfsmw_render-a4ec1761c86c92d4.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (target\debug\deps\nfsmw_viewer-e390dc68f7033b5f.exe)
+
+running 1 test
+test attributes::tests::original_bmw_layouts_resolve_across_pointer_sections ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.04s
+
+   Doc-tests nfsmw_formats
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests nfsmw_render
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

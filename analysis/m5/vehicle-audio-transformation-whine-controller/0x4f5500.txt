@@ -1,0 +1,67 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 004f5500
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[004f5500, 004f554d]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void __fastcall M5_0x4f5500(undefined4 *param_1)
+
+{
+  *(undefined2 *)(param_1 + 7) = 0;
+  param_1[6] = 0;
+  param_1[5] = 0;
+  param_1[3] = 0;
+  param_1[4] = 0;
+  param_1[1] = 0;
+  *(undefined1 *)(param_1 + 2) = 0;
+  _DAT_009142d8 = 0;
+  _DAT_009142dc = 0;
+  param_1[9] = 0;
+  *param_1 = &UNK_00899354;
+  param_1[10] = 0;
+  param_1[0xb] = 0;
+  param_1[0xe] = 0;
+  param_1[0xf] = 0;
+  param_1[0xd] = 0;
+  param_1[0xc] = 0;
+  param_1[0x10] = 0;
+  param_1[0x12] = 0;
+  param_1[0x14] = 0;
+  param_1[0x15] = 0;
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+004f5500 MOV EAX,ECX
+004f5502 XOR ECX,ECX
+004f5504 MOV word ptr [EAX + 0x1c],CX
+004f5508 MOV dword ptr [EAX + 0x18],ECX
+004f550b MOV dword ptr [EAX + 0x14],ECX
+004f550e MOV dword ptr [EAX + 0xc],ECX
+004f5511 MOV dword ptr [EAX + 0x10],ECX
+004f5514 MOV dword ptr [EAX + 0x4],ECX
+004f5517 MOV byte ptr [EAX + 0x8],CL
+004f551a MOV dword ptr [0x009142d8],ECX
+  WRITE -> 009142d8
+004f5520 MOV dword ptr [0x009142dc],ECX
+  WRITE -> 009142dc
+004f5526 MOV dword ptr [EAX + 0x24],ECX
+004f5529 MOV dword ptr [EAX],0x899354
+004f552f MOV dword ptr [EAX + 0x28],ECX
+004f5532 MOV dword ptr [EAX + 0x2c],ECX
+004f5535 MOV dword ptr [EAX + 0x38],ECX
+004f5538 MOV dword ptr [EAX + 0x3c],ECX
+004f553b MOV dword ptr [EAX + 0x34],ECX
+004f553e MOV dword ptr [EAX + 0x30],ECX
+004f5541 MOV dword ptr [EAX + 0x40],ECX
+004f5544 MOV dword ptr [EAX + 0x48],ECX
+004f5547 MOV dword ptr [EAX + 0x50],ECX
+004f554a MOV dword ptr [EAX + 0x54],ECX
+004f554d RET
+
+ENTRY XREFS (bounded to decoded seeds)

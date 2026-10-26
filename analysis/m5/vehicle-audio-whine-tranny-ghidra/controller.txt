@@ -1,0 +1,372 @@
+Source: /D:/NFS MW/Need for Speed Most Wanted 2005/SOUND/ENGINE/CAR_TRANNY.abk
+SHA256: fce5bd8ed3ef4ab7d14c52610cd59901f00d6000d87050ef6c10631eca4f8d6c
+ANALYST-ONLY import-index replacements; NOT original relative call targets.
+file00aa index0 -> analyst_stub00040000 (only 1-node-pointer signature inferred from pushESI)
+file00b9 index1 -> analyst_stub00040010 (only 1-node-pointer signature inferred from pushESI)
+file013d index15 -> analyst_stub000400f0 (only 1-node-pointer signature inferred from pushESI)
+file014f index31 -> analyst_stub000401f0 (only 1-node-pointer signature inferred from pushESI)
+file015e index15 -> analyst_stub000400f0 (only 1-node-pointer signature inferred from pushESI)
+file016d index15 -> analyst_stub000400f0 (only 1-node-pointer signature inferred from pushESI)
+file0179 index35 -> analyst_stub00040230 (only 1-node-pointer signature inferred from pushESI)
+file0188 index15 -> analyst_stub000400f0 (only 1-node-pointer signature inferred from pushESI)
+file019f index17 -> analyst_stub00040110 (only 1-node-pointer signature inferred from pushESI)
+file01ab index29 -> analyst_stub000401d0 (only 1-node-pointer signature inferred from pushESI)
+file01ba index15 -> analyst_stub000400f0 (only 1-node-pointer signature inferred from pushESI)
+file01cf index35 -> analyst_stub00040230 (only 1-node-pointer signature inferred from pushESI)
+file01e4 index10 -> analyst_stub000400a0 (only 1-node-pointer signature inferred from pushESI)
+file01f6 index11 -> analyst_stub000400b0 (only 1-node-pointer signature inferred from pushESI)
+file0205 index22 -> analyst_stub00040160 (only 1-node-pointer signature inferred from pushESI)
+file0211 index31 -> analyst_stub000401f0 (only 1-node-pointer signature inferred from pushESI)
+file0229 index27 -> analyst_stub000401b0 (only 1-node-pointer signature inferred from pushESI)
+file0235 index10 -> analyst_stub000400a0 (only 1-node-pointer signature inferred from pushESI)
+file0241 index12 -> analyst_stub000400c0 (only 1-node-pointer signature inferred from pushESI)
+file025b index10 -> analyst_stub000400a0 (only 1-node-pointer signature inferred from pushESI)
+file026d index11 -> analyst_stub000400b0 (only 1-node-pointer signature inferred from pushESI)
+file0279 index10 -> analyst_stub000400a0 (only 1-node-pointer signature inferred from pushESI)
+file0285 index11 -> analyst_stub000400b0 (only 1-node-pointer signature inferred from pushESI)
+file0291 index10 -> analyst_stub000400a0 (only 1-node-pointer signature inferred from pushESI)
+file029d index12 -> analyst_stub000400c0 (only 1-node-pointer signature inferred from pushESI)
+file02a9 index14 -> analyst_stub000400e0 (only 1-node-pointer signature inferred from pushESI)
+file02b8 index30 -> analyst_stub000401e0 (only 1-node-pointer signature inferred from pushESI)
+file02c7 index35 -> analyst_stub00040230 (only 1-node-pointer signature inferred from pushESI)
+file02d6 index35 -> analyst_stub00040230 (only 1-node-pointer signature inferred from pushESI)
+file02e2 index30 -> analyst_stub000401e0 (only 1-node-pointer signature inferred from pushESI)
+file02f1 index28 -> analyst_stub000401c0 (only 1-node-pointer signature inferred from pushESI)
+file02fd index28 -> analyst_stub000401c0 (only 1-node-pointer signature inferred from pushESI)
+file0309 index30 -> analyst_stub000401e0 (only 1-node-pointer signature inferred from pushESI)
+file0315 index35 -> analyst_stub00040230 (only 1-node-pointer signature inferred from pushESI)
+file0327 index21 -> analyst_stub00040150 (only 1-node-pointer signature inferred from pushESI)
+file0333 index27 -> analyst_stub000401b0 (only 1-node-pointer signature inferred from pushESI)
+file033c index21 -> analyst_stub00040150 (only 1-node-pointer signature inferred from pushESI)
+file0348 index27 -> analyst_stub000401b0 (only 1-node-pointer signature inferred from pushESI)
+file0351 index4 -> analyst_stub00040040 (only 1-node-pointer signature inferred from pushESI)
+
+
+void __cdecl ABKC_Controller_a4(dword *graph)
+
+{
+  dword dVar1;
+  
+  dVar1 = AEMS_IMPORT_0(graph);
+  graph[0x107] = dVar1;
+  AEMS_IMPORT_1(graph + 5);
+  dVar1 = graph[0xb];
+  graph[0x1d] = dVar1;
+  graph[0x21] = dVar1;
+  graph[0x16] = dVar1;
+  graph[0x23] = graph[0xc];
+  dVar1 = graph[0xd];
+  graph[0xdc] = dVar1;
+  graph[0x5e] = dVar1;
+  graph[0xfa] = dVar1;
+  graph[0x48] = graph[0xe];
+  dVar1 = graph[0xf];
+  graph[0xe2] = dVar1;
+  graph[100] = dVar1;
+  graph[0x100] = dVar1;
+  dVar1 = graph[0x10];
+  graph[0xdf] = dVar1;
+  graph[0x61] = dVar1;
+  graph[0xfd] = dVar1;
+  dVar1 = graph[0x11];
+  graph[0xe5] = dVar1;
+  graph[0x67] = dVar1;
+  graph[0x103] = dVar1;
+  graph[0x42] = graph[0x12];
+  dVar1 = AEMS_IMPORT_15(graph + 0x13);
+  graph[0x19] = dVar1;
+  graph[0xe9] = dVar1;
+  dVar1 = AEMS_IMPORT_31(graph + 0x17);
+  graph[0xcb] = dVar1;
+  dVar1 = AEMS_IMPORT_15(graph + 0x1a);
+  graph[0x49] = dVar1;
+  dVar1 = AEMS_IMPORT_15(graph + 0x1e);
+  graph[0x24] = dVar1;
+  dVar1 = AEMS_IMPORT_35(graph + 0x22);
+  graph[0x28] = dVar1;
+  graph[0x3b] = dVar1;
+  dVar1 = AEMS_IMPORT_15(graph + 0x25);
+  graph[0x29] = dVar1;
+  graph[0x2c] = graph[0x29] + graph[0x2a];
+  dVar1 = AEMS_IMPORT_17(graph + 0x2b);
+  graph[0x35] = dVar1;
+  dVar1 = AEMS_IMPORT_29(graph + 0x2f);
+  graph[0x3c] = dVar1;
+  graph[0x39] = dVar1;
+  dVar1 = AEMS_IMPORT_15(graph + 0x36);
+  graph[0xd3] = dVar1;
+  graph[0xf1] = dVar1;
+  dVar1 = AEMS_IMPORT_35(graph + 0x3a);
+  graph[0x5b] = dVar1;
+  graph[0xc6] = dVar1;
+  dVar1 = AEMS_IMPORT_10(graph + 0x3d);
+  graph[0x74] = dVar1;
+  graph[0x45] = dVar1;
+  dVar1 = AEMS_IMPORT_11(graph + 0x43);
+  graph[0x75] = dVar1;
+  dVar1 = AEMS_IMPORT_22(graph + 0x47);
+  graph[0x4d] = dVar1;
+  dVar1 = AEMS_IMPORT_31(graph + 0x4c);
+  graph[0xd6] = dVar1;
+  graph[0x58] = dVar1;
+  graph[0x76] = dVar1;
+  dVar1 = AEMS_IMPORT_27(graph + 0x4f);
+  graph[0x6d] = dVar1;
+  dVar1 = AEMS_IMPORT_10(graph + 0x68);
+  graph[0x73] = dVar1;
+  dVar1 = AEMS_IMPORT_12(graph + 0x6e);
+  graph[0x87] = dVar1;
+  graph[0xf4] = graph[0x76] + graph[0x77];
+  dVar1 = AEMS_IMPORT_10(graph + 0x78);
+  graph[0x80] = dVar1;
+  graph[0x99] = dVar1;
+  dVar1 = AEMS_IMPORT_11(graph + 0x7e);
+  graph[0x9a] = dVar1;
+  dVar1 = AEMS_IMPORT_10(graph + 0x82);
+  graph[0x8a] = dVar1;
+  dVar1 = AEMS_IMPORT_11(graph + 0x88);
+  graph[0x9b] = dVar1;
+  dVar1 = AEMS_IMPORT_10(graph + 0x8c);
+  graph[0x98] = dVar1;
+  dVar1 = AEMS_IMPORT_12(graph + 0x92);
+  graph[0xaa] = dVar1;
+  dVar1 = AEMS_IMPORT_14(graph + 0x9c);
+  graph[0xae] = dVar1;
+  graph[0x91] = dVar1;
+  dVar1 = AEMS_IMPORT_30(graph + 0xab);
+  graph[0xb0] = dVar1;
+  graph[0xb3] = dVar1;
+  dVar1 = AEMS_IMPORT_35(graph + 0xaf);
+  graph[0xbc] = dVar1;
+  graph[0xc0] = dVar1;
+  dVar1 = AEMS_IMPORT_35(graph + 0xb2);
+  graph[0xb7] = dVar1;
+  dVar1 = AEMS_IMPORT_30(graph + 0xb5);
+  graph[0xbb] = dVar1;
+  graph[0xbf] = dVar1;
+  AEMS_IMPORT_28(graph + 0xb9);
+  dVar1 = AEMS_IMPORT_28(graph + 0xbd);
+  graph[0xc3] = dVar1;
+  dVar1 = AEMS_IMPORT_30(graph + 0xc1);
+  graph[199] = dVar1;
+  dVar1 = AEMS_IMPORT_35(graph + 0xc5);
+  graph[0xca] = dVar1;
+  graph[0xe8] = dVar1;
+  dVar1 = AEMS_IMPORT_21(graph + 200);
+  graph[0xd9] = dVar1;
+  AEMS_IMPORT_27(graph + 0xcd);
+  dVar1 = AEMS_IMPORT_21(graph + 0xe6);
+  graph[0xf7] = dVar1;
+  AEMS_IMPORT_27(graph + 0xeb);
+  AEMS_IMPORT_4(graph + 0x104);
+  return;
+}
+
+
+PATCHED-SCRATCH ASSEMBLY; raw original retained separately
+000000a4 PUSH ESI
+000000a5 MOV ESI,dword ptr [ESP + 0x8]
+000000a9 PUSH ESI
+000000aa CALL 0x00040000
+000000af MOV dword ptr [ESI + 0x41c],EAX
+000000b5 ADD ESI,0x14
+000000b8 PUSH ESI
+000000b9 CALL 0x00040010
+000000be MOV EAX,dword ptr [ESI + 0x18]
+000000c1 MOV dword ptr [ESI + 0x60],EAX
+000000c4 MOV dword ptr [ESI + 0x70],EAX
+000000c7 MOV dword ptr [ESI + 0x44],EAX
+000000ca MOV EAX,dword ptr [ESI + 0x1c]
+000000cd MOV dword ptr [ESI + 0x78],EAX
+000000d0 MOV EAX,dword ptr [ESI + 0x20]
+000000d3 MOV dword ptr [ESI + 0x35c],EAX
+000000d9 MOV dword ptr [ESI + 0x164],EAX
+000000df MOV dword ptr [ESI + 0x3d4],EAX
+000000e5 MOV EAX,dword ptr [ESI + 0x24]
+000000e8 MOV dword ptr [ESI + 0x10c],EAX
+000000ee MOV EAX,dword ptr [ESI + 0x28]
+000000f1 MOV dword ptr [ESI + 0x374],EAX
+000000f7 MOV dword ptr [ESI + 0x17c],EAX
+000000fd MOV dword ptr [ESI + 0x3ec],EAX
+00000103 MOV EAX,dword ptr [ESI + 0x2c]
+00000106 MOV dword ptr [ESI + 0x368],EAX
+0000010c MOV dword ptr [ESI + 0x170],EAX
+00000112 MOV dword ptr [ESI + 0x3e0],EAX
+00000118 MOV EAX,dword ptr [ESI + 0x30]
+0000011b MOV dword ptr [ESI + 0x380],EAX
+00000121 MOV dword ptr [ESI + 0x188],EAX
+00000127 MOV dword ptr [ESI + 0x3f8],EAX
+0000012d MOV EAX,dword ptr [ESI + 0x34]
+00000130 MOV dword ptr [ESI + 0xf4],EAX
+00000136 ADD ESI,0x38
+00000139 ADD ESI,0x0
+0000013c PUSH ESI
+0000013d CALL 0x000400f0
+00000142 MOV dword ptr [ESI + 0x18],EAX
+00000145 MOV dword ptr [ESI + 0x358],EAX
+0000014b ADD ESI,0x10
+0000014e PUSH ESI
+0000014f CALL 0x000401f0
+00000154 MOV dword ptr [ESI + 0x2d0],EAX
+0000015a ADD ESI,0xc
+0000015d PUSH ESI
+0000015e CALL 0x000400f0
+00000163 MOV dword ptr [ESI + 0xbc],EAX
+00000169 ADD ESI,0x10
+0000016c PUSH ESI
+0000016d CALL 0x000400f0
+00000172 MOV dword ptr [ESI + 0x18],EAX
+00000175 ADD ESI,0x10
+00000178 PUSH ESI
+00000179 CALL 0x00040230
+0000017e MOV dword ptr [ESI + 0x18],EAX
+00000181 MOV dword ptr [ESI + 0x64],EAX
+00000184 ADD ESI,0xc
+00000187 PUSH ESI
+00000188 CALL 0x000400f0
+0000018d MOV dword ptr [ESI + 0x10],EAX
+00000190 ADD ESI,0x10
+00000193 MOV EAX,dword ptr [ESI]
+00000195 ADD EAX,dword ptr [ESI + 0x4]
+00000198 MOV dword ptr [ESI + 0xc],EAX
+0000019b ADD ESI,0x8
+0000019e PUSH ESI
+0000019f CALL 0x00040110
+000001a4 MOV dword ptr [ESI + 0x28],EAX
+000001a7 ADD ESI,0x10
+000001aa PUSH ESI
+000001ab CALL 0x000401d0
+000001b0 MOV dword ptr [ESI + 0x34],EAX
+000001b3 MOV dword ptr [ESI + 0x28],EAX
+000001b6 ADD ESI,0x1c
+000001b9 PUSH ESI
+000001ba CALL 0x000400f0
+000001bf MOV dword ptr [ESI + 0x274],EAX
+000001c5 MOV dword ptr [ESI + 0x2ec],EAX
+000001cb ADD ESI,0x10
+000001ce PUSH ESI
+000001cf CALL 0x00040230
+000001d4 MOV dword ptr [ESI + 0x84],EAX
+000001da MOV dword ptr [ESI + 0x230],EAX
+000001e0 ADD ESI,0xc
+000001e3 PUSH ESI
+000001e4 CALL 0x000400a0
+000001e9 MOV dword ptr [ESI + 0xdc],EAX
+000001ef MOV dword ptr [ESI + 0x20],EAX
+000001f2 ADD ESI,0x18
+000001f5 PUSH ESI
+000001f6 CALL 0x000400b0
+000001fb MOV dword ptr [ESI + 0xc8],EAX
+00000201 ADD ESI,0x10
+00000204 PUSH ESI
+00000205 CALL 0x00040160
+0000020a MOV dword ptr [ESI + 0x18],EAX
+0000020d ADD ESI,0x14
+00000210 PUSH ESI
+00000211 CALL 0x000401f0
+00000216 MOV dword ptr [ESI + 0x228],EAX
+0000021c MOV dword ptr [ESI + 0x30],EAX
+0000021f MOV dword ptr [ESI + 0xa8],EAX
+00000225 ADD ESI,0xc
+00000228 PUSH ESI
+00000229 CALL 0x000401b0
+0000022e MOV dword ptr [ESI + 0x78],EAX
+00000231 ADD ESI,0x64
+00000234 PUSH ESI
+00000235 CALL 0x000400a0
+0000023a MOV dword ptr [ESI + 0x2c],EAX
+0000023d ADD ESI,0x18
+00000240 PUSH ESI
+00000241 CALL 0x000400c0
+00000246 MOV dword ptr [ESI + 0x64],EAX
+00000249 ADD ESI,0x20
+0000024c MOV EAX,dword ptr [ESI]
+0000024e ADD EAX,dword ptr [ESI + 0x4]
+00000251 MOV dword ptr [ESI + 0x1f8],EAX
+00000257 ADD ESI,0x8
+0000025a PUSH ESI
+0000025b CALL 0x000400a0
+00000260 MOV dword ptr [ESI + 0x20],EAX
+00000263 MOV dword ptr [ESI + 0x84],EAX
+00000269 ADD ESI,0x18
+0000026c PUSH ESI
+0000026d CALL 0x000400b0
+00000272 MOV dword ptr [ESI + 0x70],EAX
+00000275 ADD ESI,0x10
+00000278 PUSH ESI
+00000279 CALL 0x000400a0
+0000027e MOV dword ptr [ESI + 0x20],EAX
+00000281 ADD ESI,0x18
+00000284 PUSH ESI
+00000285 CALL 0x000400b0
+0000028a MOV dword ptr [ESI + 0x4c],EAX
+0000028d ADD ESI,0x10
+00000290 PUSH ESI
+00000291 CALL 0x000400a0
+00000296 MOV dword ptr [ESI + 0x30],EAX
+00000299 ADD ESI,0x18
+0000029c PUSH ESI
+0000029d CALL 0x000400c0
+000002a2 MOV dword ptr [ESI + 0x60],EAX
+000002a5 ADD ESI,0x28
+000002a8 PUSH ESI
+000002a9 CALL 0x000400e0
+000002ae MOV dword ptr [ESI + 0x48],EAX
+000002b1 MOV dword ptr [ESI + -0x2c],EAX
+000002b4 ADD ESI,0x3c
+000002b7 PUSH ESI
+000002b8 CALL 0x000401e0
+000002bd MOV dword ptr [ESI + 0x14],EAX
+000002c0 MOV dword ptr [ESI + 0x20],EAX
+000002c3 ADD ESI,0x10
+000002c6 PUSH ESI
+000002c7 CALL 0x00040230
+000002cc MOV dword ptr [ESI + 0x34],EAX
+000002cf MOV dword ptr [ESI + 0x44],EAX
+000002d2 ADD ESI,0xc
+000002d5 PUSH ESI
+000002d6 CALL 0x00040230
+000002db MOV dword ptr [ESI + 0x14],EAX
+000002de ADD ESI,0xc
+000002e1 PUSH ESI
+000002e2 CALL 0x000401e0
+000002e7 MOV dword ptr [ESI + 0x18],EAX
+000002ea MOV dword ptr [ESI + 0x28],EAX
+000002ed ADD ESI,0x10
+000002f0 PUSH ESI
+000002f1 CALL 0x000401c0
+000002f6 ADD ESI,0x10
+000002f9 ADD ESP,0x7c
+000002fc PUSH ESI
+000002fd CALL 0x000401c0
+00000302 MOV dword ptr [ESI + 0x18],EAX
+00000305 ADD ESI,0x10
+00000308 PUSH ESI
+00000309 CALL 0x000401e0
+0000030e MOV dword ptr [ESI + 0x18],EAX
+00000311 ADD ESI,0x10
+00000314 PUSH ESI
+00000315 CALL 0x00040230
+0000031a MOV dword ptr [ESI + 0x14],EAX
+0000031d MOV dword ptr [ESI + 0x8c],EAX
+00000323 ADD ESI,0xc
+00000326 PUSH ESI
+00000327 CALL 0x00040150
+0000032c MOV dword ptr [ESI + 0x44],EAX
+0000032f ADD ESI,0x14
+00000332 PUSH ESI
+00000333 CALL 0x000401b0
+00000338 ADD ESI,0x64
+0000033b PUSH ESI
+0000033c CALL 0x00040150
+00000341 MOV dword ptr [ESI + 0x44],EAX
+00000344 ADD ESI,0x14
+00000347 PUSH ESI
+00000348 CALL 0x000401b0
+0000034d ADD ESI,0x64
+00000350 PUSH ESI
+00000351 CALL 0x00040040
+00000356 ADD ESI,0x10
+00000359 ADD ESP,0x20
+0000035c POP ESI
+0000035d RET

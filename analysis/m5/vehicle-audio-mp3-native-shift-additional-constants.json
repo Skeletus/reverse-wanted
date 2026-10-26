@@ -1,0 +1,88 @@
+{
+  "sha256": "80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c",
+  "authority": "Read SHA-bound camera image words and raw pointer candidates; no execution.\n\nByte matches are not decoded cross-references. Bounded Ghidra must establish\ninstruction ownership and call semantics before a candidate is evidence of use.\n",
+  "rows": [
+    {
+      "address": "0x89644c",
+      "raw_hex": "3333333f000030420000c8410000c842",
+      "words": [
+        "0x3f333333",
+        "0x42300000",
+        "0x41c80000",
+        "0x42c80000"
+      ],
+      "floats": [
+        "0.699999988079071",
+        "44.0",
+        "25.0",
+        "100.0"
+      ],
+      "raw_pointer_candidates": [
+        "0x4bc182",
+        "0x4bcadd",
+        "0x4c5290",
+        "0x4c5388"
+      ]
+    },
+    {
+      "address": "0x896c5c",
+      "raw_hex": "00ff7fc710cb4b00736f756e645c4e49",
+      "words": [
+        "0xc77fff00",
+        "0x4bcb10",
+        "0x6e756f73",
+        "0x494e5c64"
+      ],
+      "floats": [
+        "-65535.0",
+        "6.960507311218802e-39",
+        "1.8989640311088074e+28",
+        "845254.25"
+      ],
+      "raw_pointer_candidates": [
+        "0x4b41fe",
+        "0x4b424a",
+        "0x4b429a",
+        "0x4b50f8"
+      ]
+    },
+    {
+      "address": "0x896c58",
+      "raw_hex": "00feffc600ff7fc710cb4b00736f756e",
+      "words": [
+        "0xc6fffe00",
+        "0xc77fff00",
+        "0x4bcb10",
+        "0x6e756f73"
+      ],
+      "floats": [
+        "-32767.0",
+        "-65535.0",
+        "6.960507311218802e-39",
+        "1.8989640311088074e+28"
+      ],
+      "raw_pointer_candidates": [
+        "0x4b4054"
+      ]
+    },
+    {
+      "address": "0x4bdc1c",
+      "raw_hex": "d1d74b00ccd74b0000010000000000cc",
+      "words": [
+        "0x4bd7d1",
+        "0x4bd7cc",
+        "0x100",
+        "0xcc000000"
+      ],
+      "floats": [
+        "6.965082550704823e-39",
+        "6.965075544212501e-39",
+        "3.587324068671532e-43",
+        "-33554432.0"
+      ],
+      "raw_pointer_candidates": [
+        "0x4bda72"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+
+D:\NFS MW\Need for Speed Most Wanted 2005\speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+00828c90 <.text+0x427c90>:
+  828c90:	83 c1 02             	add    $0x2,%ecx
+  828c93:	89 48 0c             	mov    %ecx,0xc(%eax)
+  828c96:	db 45 fc             	fildl  -0x4(%ebp)
+  828c99:	56                   	push   %esi
+  828c9a:	6a 1c                	push   $0x1c
+  828c9c:	5e                   	pop    %esi
+  828c9d:	d9 58 04             	fstps  0x4(%eax)
+  828ca0:	8a 51 01             	mov    0x1(%ecx),%dl
+  828ca3:	88 55 0a             	mov    %dl,0xa(%ebp)
+  828ca6:	8a 11                	mov    (%ecx),%dl
+  828ca8:	88 55 0b             	mov    %dl,0xb(%ebp)
+  828cab:	0f bf 55 0a          	movswl 0xa(%ebp),%edx
+  828caf:	89 55 fc             	mov    %edx,-0x4(%ebp)
+  828cb2:	83 c1 02             	add    $0x2,%ecx
+  828cb5:	89 48 0c             	mov    %ecx,0xc(%eax)
+  828cb8:	db 45 fc             	fildl  -0x4(%ebp)
+  828cbb:	d9 58 08             	fstps  0x8(%eax)
+  828cbe:	8b 48 0c             	mov    0xc(%eax),%ecx
+  828cc1:	8a 51 01             	mov    0x1(%ecx),%dl
+  828cc4:	8a 09                	mov    (%ecx),%cl
+  828cc6:	88 4d 0b             	mov    %cl,0xb(%ebp)
+  828cc9:	88 55 0a             	mov    %dl,0xa(%ebp)
+  828ccc:	0f bf 4d 0a          	movswl 0xa(%ebp),%ecx
+  828cd0:	89 4d fc             	mov    %ecx,-0x4(%ebp)
+  828cd3:	8b 48 10             	mov    0x10(%eax),%ecx
+  828cd6:	db 45 fc             	fildl  -0x4(%ebp)
+  828cd9:	d9 19                	fstps  (%ecx)
+  828cdb:	83 40 10 04          	addl   $0x4,0x10(%eax)
+  828cdf:	83 40 0c 02          	addl   $0x2,0xc(%eax)
+  828ce3:	4e                   	dec    %esi
+  828ce4:	75 d8                	jne    0x828cbe
+  828ce6:	5e                   	pop    %esi
+  828ce7:	c9                   	leave
+  828ce8:	c3                   	ret
+  828ce9:	50                   	push   %eax
+  828cea:	53                   	push   %ebx
+  828ceb:	51                   	push   %ecx
+  828cec:	52                   	push   %edx
+  828ced:	56                   	push   %esi
+  828cee:	57                   	push   %edi
+  828cef:	55                   	push   %ebp
+  828cf0:	8b 74 24 20          	mov    0x20(%esp),%esi
+  828cf4:	8b 7e 0c             	mov    0xc(%esi),%edi
+  828cf7:	8b 6e 10             	mov    0x10(%esi),%ebp
+  828cfa:	f3 0f 10 56 04       	movss  0x4(%esi),%xmm2
+  828cff:	f3 0f 10 5e 08       	movss  0x8(%esi),%xmm3
+  828d04:	f3 0f 10 e2          	movss  %xmm2,%xmm4
+  828d08:	83 3e 00             	cmpl   $0x0,(%esi)
+  828d0b:	0f 8e c5 00 00 00    	jle    0x828dd6
+  828d11:	83 2e 1c             	subl   $0x1c,(%esi)
+  828d14:	0f b6 07             	movzbl (%edi),%eax
+  828d17:	3d ee 00 00 00       	cmp    $0xee,%eax
+  828d1c:	75 23                	jne    0x828d41
+  828d1e:	60                   	pusha
+  828d1f:	9c                   	pushf
+  828d20:	56                   	push   %esi
+  828d21:	e8 45 ff ff ff       	call   0x828c6b
+  828d26:	83 c4 04             	add    $0x4,%esp
+  828d29:	9d                   	popf
+  828d2a:	61                   	popa
+  828d2b:	f3 0f 10 56 04       	movss  0x4(%esi),%xmm2
+  828d30:	f3 0f 10 5e 08       	movss  0x8(%esi),%xmm3
+  828d35:	f3 0f 10 e2          	movss  %xmm2,%xmm4
+  828d39:	8b 7e 0c             	mov    0xc(%esi),%edi
+  828d3c:	8b 6e 10             	mov    0x10(%esi),%ebp
+  828d3f:	eb c7                	jmp    0x828d08
+  828d41:	0f b6 07             	movzbl (%edi),%eax
+  828d44:	c1 e8 04             	shr    $0x4,%eax
+  828d47:	0f b6 1f             	movzbl (%edi),%ebx
+  828d4a:	83 e3 0f             	and    $0xf,%ebx
+  828d4d:	c1 e3 06             	shl    $0x6,%ebx
+  828d50:	83 c7 01             	add    $0x1,%edi
+  828d53:	33 d2                	xor    %edx,%edx
+  828d55:	b9 f2 ff ff ff       	mov    $0xfffffff2,%ecx
+  828d5a:	83 c7 0e             	add    $0xe,%edi
+  828d5d:	83 c5 70             	add    $0x70,%ebp
+  828d60:	f3 0f 59 24 85 b8 cd 	mulss  0x90cdb8(,%eax,4),%xmm4
+  828d67:	90 00 
+  828d69:	8a 14 0f             	mov    (%edi,%ecx,1),%dl
+  828d6c:	c0 ea 04             	shr    $0x4,%dl
+  828d6f:	f3 0f 59 1c 85 c8 cd 	mulss  0x90cdc8(,%eax,4),%xmm3
+  828d76:	90 00 
+  828d78:	f3 0f 58 a4 93 d8 cd 	addss  0x90cdd8(%ebx,%edx,4),%xmm4
+  828d7f:	90 00 
+  828d81:	f3 0f 59 14 85 c8 cd 	mulss  0x90cdc8(,%eax,4),%xmm2
+  828d88:	90 00 
+  828d8a:	f3 0f 58 e3          	addss  %xmm3,%xmm4
+  828d8e:	f3 0f 11 64 cd 00    	movss  %xmm4,0x0(%ebp,%ecx,8)
+  828d94:	f3 0f 10 dc          	movss  %xmm4,%xmm3
+  828d98:	8a 14 0f             	mov    (%edi,%ecx,1),%dl
+  828d9b:	80 e2 0f             	and    $0xf,%dl
+  828d9e:	f3 0f 59 24 85 b8 cd 	mulss  0x90cdb8(,%eax,4),%xmm4
+  828da5:	90 00 
+  828da7:	f3 0f 58 a4 93 d8 cd 	addss  0x90cdd8(%ebx,%edx,4),%xmm4
+  828dae:	90 00 
+  828db0:	f3 0f 58 e2          	addss  %xmm2,%xmm4
+  828db4:	f3 0f 10 d4          	movss  %xmm4,%xmm2
+  828db8:	f3 0f 11 64 cd 04    	movss  %xmm4,0x4(%ebp,%ecx,8)
+  828dbe:	41                   	inc    %ecx
+  828dbf:	7c 9f                	jl     0x828d60
+  828dc1:	f3 0f 11 56 04       	movss  %xmm2,0x4(%esi)
+  828dc6:	f3 0f 11 5e 08       	movss  %xmm3,0x8(%esi)
+  828dcb:	89 6e 10             	mov    %ebp,0x10(%esi)
+  828dce:	89 7e 0c             	mov    %edi,0xc(%esi)
+  828dd1:	e9 32 ff ff ff       	jmp    0x828d08
+  828dd6:	5d                   	pop    %ebp
+  828dd7:	5f                   	pop    %edi
+  828dd8:	5e                   	pop    %esi
+  828dd9:	5a                   	pop    %edx
+  828dda:	59                   	pop    %ecx
+  828ddb:	5b                   	pop    %ebx
+  828ddc:	58                   	pop    %eax
+  828ddd:	c3                   	ret
+  828dde:	55                   	push   %ebp
+  828ddf:	8b ec                	mov    %esp,%ebp
+  828de1:	53                   	push   %ebx
+  828de2:	56                   	push   %esi
+  828de3:	57                   	push   %edi
+  828de4:	50                   	push   %eax
+  828de5:	53                   	push   %ebx
+  828de6:	51                   	push   %ecx
+  828de7:	52                   	push   %edx
+  828de8:	56                   	push   %esi
+  828de9:	57                   	push   %edi
+  828dea:	8b 75 08             	mov    0x8(%ebp),%esi
+  828ded:	8b 5e 10             	mov    0x10(%esi),%ebx
+  828df0:	8b 56 04             	mov    0x4(%esi),%edx
+  828df3:	8b 4e 08             	mov    0x8(%esi),%ecx
+  828df6:	89 53 fc             	mov    %edx,-0x4(%ebx)
+  828df9:	89 4b f8             	mov    %ecx,-0x8(%ebx)
+  828dfc:	8b 7e 0c             	mov    0xc(%esi),%edi
+  828dff:	33 d2                	xor    %edx,%edx
+  828e01:	83 3e 00             	cmpl   $0x0,(%esi)
+  828e04:	0f 8e be 00 00 00    	jle    0x828ec8
+  828e0a:	83 2e 1c             	subl   $0x1c,(%esi)
+  828e0d:	33 c0                	xor    %eax,%eax
+  828e0f:	8a 07                	mov    (%edi),%al
+  828e11:	3c ee                	cmp    $0xee,%al
+  828e13:	75 26                	jne    0x828e3b
+  828e15:	60                   	pusha
+  828e16:	9c                   	pushf
+  828e17:	56                   	push   %esi
+  828e18:	e8 4e fe ff ff       	call   0x828c6b
+  828e1d:	83 c4 04             	add    $0x4,%esp
+  828e20:	9d                   	popf
+  828e21:	61                   	popa
+  828e22:	8b 75 08             	mov    0x8(%ebp),%esi
+  828e25:	8b 5e 10             	mov    0x10(%esi),%ebx
+  828e28:	8b 56 04             	mov    0x4(%esi),%edx
+  828e2b:	8b 4e 08             	mov    0x8(%esi),%ecx
+  828e2e:	89 53 fc             	mov    %edx,-0x4(%ebx)
+  828e31:	89 4b f8             	mov    %ecx,-0x8(%ebx)
+  828e34:	8b 7e 0c             	mov    0xc(%esi),%edi
+  828e37:	33 d2                	xor    %edx,%edx
+  828e39:	eb c6                	jmp    0x828e01
+  828e3b:	8a 07                	mov    (%edi),%al
+  828e3d:	c1 e8 04             	shr    $0x4,%eax
+  828e40:	d9 04 85 c8 cd 90 00 	flds   0x90cdc8(,%eax,4)
+  828e47:	d9 04 85 b8 cd 90 00 	flds   0x90cdb8(,%eax,4)
+  828e4e:	8a 07                	mov    (%edi),%al
+  828e50:	b9 f2 ff ff ff       	mov    $0xfffffff2,%ecx
+  828e55:	8a 57 01             	mov    0x1(%edi),%dl
+  828e58:	c0 ea 04             	shr    $0x4,%dl
+  828e5b:	83 e0 0f             	and    $0xf,%eax
+  828e5e:	83 c3 70             	add    $0x70,%ebx
+  828e61:	c1 e0 06             	shl    $0x6,%eax
+  828e64:	83 c7 0f             	add    $0xf,%edi
+  828e67:	d9 44 cb fc          	flds   -0x4(%ebx,%ecx,8)
+  828e6b:	d8 c9                	fmul   %st(1),%st
+  828e6d:	d9 44 cb f8          	flds   -0x8(%ebx,%ecx,8)
+  828e71:	d8 cb                	fmul   %st(3),%st
+  828e73:	d9 c9                	fxch   %st(1)
+  828e75:	d8 84 90 d8 cd 90 00 	fadds  0x90cdd8(%eax,%edx,4)
+  828e7c:	de c1                	faddp  %st,%st(1)
+  828e7e:	8a 14 0f             	mov    (%edi,%ecx,1),%dl
+  828e81:	80 e2 0f             	and    $0xf,%dl
+  828e84:	d9 1c cb             	fstps  (%ebx,%ecx,8)
+  828e87:	d9 04 cb             	flds   (%ebx,%ecx,8)
+  828e8a:	d8 c9                	fmul   %st(1),%st
+  828e8c:	d9 44 cb fc          	flds   -0x4(%ebx,%ecx,8)
+  828e90:	d8 cb                	fmul   %st(3),%st
+  828e92:	d9 c9                	fxch   %st(1)
+  828e94:	d8 84 90 d8 cd 90 00 	fadds  0x90cdd8(%eax,%edx,4)
+  828e9b:	de c1                	faddp  %st,%st(1)
+  828e9d:	8a 54 0f 01          	mov    0x1(%edi,%ecx,1),%dl
+  828ea1:	c0 ea 04             	shr    $0x4,%dl
+  828ea4:	d9 5c cb 04          	fstps  0x4(%ebx,%ecx,8)
+  828ea8:	41                   	inc    %ecx
+  828ea9:	7c bc                	jl     0x828e67
+  828eab:	dd d8                	fstp   %st(0)
+  828ead:	dd d8                	fstp   %st(0)
+  828eaf:	52                   	push   %edx
+  828eb0:	8b 53 fc             	mov    -0x4(%ebx),%edx
+  828eb3:	89 56 04             	mov    %edx,0x4(%esi)
+  828eb6:	8b 53 f8             	mov    -0x8(%ebx),%edx
+  828eb9:	89 56 08             	mov    %edx,0x8(%esi)
+  828ebc:	5a                   	pop    %edx
+  828ebd:	89 5e 10             	mov    %ebx,0x10(%esi)
+  828ec0:	89 7e 0c             	mov    %edi,0xc(%esi)
+  828ec3:	e9 39 ff ff ff       	jmp    0x828e01
+  828ec8:	5f                   	pop    %edi
+  828ec9:	5e                   	pop    %esi
+  828eca:	5a                   	pop    %edx
+  828ecb:	59                   	pop    %ecx
+  828ecc:	5b                   	pop    %ebx
+  828ecd:	58                   	pop    %eax
+  828ece:	5f                   	pop    %edi
+  828ecf:	5e                   	pop    %esi
+  828ed0:	5b                   	pop    %ebx
+  828ed1:	5d                   	pop    %ebp
+  828ed2:	c3                   	ret
+  828ed3:	8b c1                	mov    %ecx,%eax
+  828ed5:	d9 ee                	fldz
+  828ed7:	d9 98 98 00 00 00    	fstps  0x98(%eax)
+  828edd:	33 c9                	xor    %ecx,%ecx
+  828edf:	d9 ee                	fldz
+  828ee1:	89 48 0c             	mov    %ecx,0xc(%eax)
+  828ee4:	d9 98 9c 00 00 00    	fstps  0x9c(%eax)
+  828eea:	89 48 08             	mov    %ecx,0x8(%eax)
+  828eed:	89 48 04             	mov    %ecx,0x4(%eax)
+  828ef0:	f6 05 40 25 9c 00 02 	testb  $0x2,0x9c2540
+  828ef7:	74 07                	je     0x828f00
+  828ef9:	c7 00 e9 8c 82 00    	movl   $0x828ce9,(%eax)
+  828eff:	c3                   	ret
+  828f00:	c7 00 de 8d 82 00    	movl   $0x828dde,(%eax)
+  828f06:	c3                   	ret
+  828f07:	cc                   	int3
+  828f08:	cc                   	int3
+  828f09:	cc                   	int3
+  828f0a:	cc                   	int3
+  828f0b:	cc                   	int3
+  828f0c:	cc                   	int3
+  828f0d:	cc                   	int3
+  828f0e:	cc                   	int3
+  828f0f:	cc                   	int3
+  828f10:	55                   	push   %ebp
+  828f11:	8b ec                	mov    %esp,%ebp
+  828f13:	60                   	pusha
+  828f14:	8b 4d 08             	mov    0x8(%ebp),%ecx
+  828f17:	8b 75 0c             	mov    0xc(%ebp),%esi
+  828f1a:	8b 7d 10             	mov    0x10(%ebp),%edi
+  828f1d:	33 c0                	xor    %eax,%eax
+  828f1f:	33 d2                	xor    %edx,%edx
+  828f21:	f7 c1 03 00 00 00    	test   $0x3,%ecx
+  828f27:	74 16                	je     0x828f3f
+  828f29:	8a 44 31 ff          	mov    -0x1(%ecx,%esi,1),%al
+  828f2d:	8b 1c 85     	mov    0x9c2550(,%eax,4),%ebx

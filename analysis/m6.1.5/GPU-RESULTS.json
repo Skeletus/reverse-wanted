@@ -1,0 +1,93 @@
+{
+  "gpu_checkpoints": [
+    {
+      "checkpoint": "return-141-again",
+      "resident_sectors": 20,
+      "gpu_payload_bytes": 229135820,
+      "pending_sectors": 0,
+      "pending_cpu_gpu_bytes": 0,
+      "sector_ids": "[141, 142, 143, 146, 158, 160, 163, 164, 169, 170, 181, 184, 191, 197, 198, 199, 297, 848, 1052, 1053]"
+    },
+    {
+      "checkpoint": "return-141",
+      "resident_sectors": 20,
+      "gpu_payload_bytes": 229135820,
+      "pending_sectors": 0,
+      "pending_cpu_gpu_bytes": 0,
+      "sector_ids": "[141, 142, 143, 146, 158, 160, 163, 164, 169, 170, 181, 184, 191, 197, 198, 199, 297, 848, 1052, 1053]"
+    },
+    {
+      "checkpoint": "revisit-930",
+      "resident_sectors": 20,
+      "gpu_payload_bytes": 152682508,
+      "pending_sectors": 0,
+      "pending_cpu_gpu_bytes": 0,
+      "sector_ids": "[193, 299, 477, 847, 860, 930, 946, 947, 967, 969, 970, 972, 1590, 1593, 1615, 1649, 1655, 1886, 1889, 1897]"
+    },
+    {
+      "checkpoint": "stream-sector-141",
+      "resident_sectors": 20,
+      "gpu_payload_bytes": 229135820,
+      "pending_sectors": 0,
+      "pending_cpu_gpu_bytes": 0,
+      "sector_ids": "[141, 142, 143, 146, 158, 160, 163, 164, 169, 170, 181, 184, 191, 197, 198, 199, 297, 848, 1052, 1053]"
+    },
+    {
+      "checkpoint": "stream-sector-1508",
+      "resident_sectors": 20,
+      "gpu_payload_bytes": 52685980,
+      "pending_sectors": 0,
+      "pending_cpu_gpu_bytes": 0,
+      "sector_ids": "[193, 245, 391, 392, 394, 395, 396, 397, 398, 399, 1314, 1316, 1354, 1356, 1357, 1508, 1548, 1889, 1894, 1897]"
+    },
+    {
+      "checkpoint": "stream-sector-1763",
+      "resident_sectors": 20,
+      "gpu_payload_bytes": 244209884,
+      "pending_sectors": 0,
+      "pending_cpu_gpu_bytes": 0,
+      "sector_ids": "[192, 194, 1592, 1595, 1596, 1597, 1710, 1716, 1742, 1743, 1745, 1746, 1750, 1756, 1757, 1759, 1761, 1763, 1799, 1888]"
+    },
+    {
+      "checkpoint": "stream-sector-1864",
+      "resident_sectors": 20,
+      "gpu_payload_bytes": 219080232,
+      "pending_sectors": 0,
+      "pending_cpu_gpu_bytes": 0,
+      "sector_ids": "[194, 1561, 1562, 1563, 1570, 1574, 1578, 1598, 1846, 1864, 1865, 1868, 1883, 1889, 1892, 1894, 1895, 1904, 1944, 1945]"
+    },
+    {
+      "checkpoint": "stream-sector-769",
+      "resident_sectors": 20,
+      "gpu_payload_bytes": 243100348,
+      "pending_sectors": 0,
+      "pending_cpu_gpu_bytes": 0,
+      "sector_ids": "[191, 192, 195, 197, 199, 297, 641, 644, 650, 652, 653, 743, 744, 763, 766, 768, 769, 912, 952, 973]"
+    },
+    {
+      "checkpoint": "stream-sector-930",
+      "resident_sectors": 20,
+      "gpu_payload_bytes": 152682508,
+      "pending_sectors": 0,
+      "pending_cpu_gpu_bytes": 0,
+      "sector_ids": "[193, 299, 477, 847, 860, 930, 946, 947, 967, 969, 970, 972, 1590, 1593, 1615, 1649, 1655, 1886, 1889, 1897]"
+    }
+  ],
+  "gpu_ready_ms": [
+    4045.855,
+    4814.153,
+    5638.125,
+    2415.666,
+    4333.708,
+    3106.732,
+    2657.95,
+    3192.943,
+    3634.909
+  ],
+  "peak_gpu_payload_bytes": 244209884,
+  "peak_resident_sectors": 20,
+  "sticky_asset_errors": [
+    "\"sector 1957: missing structural primary texture 61a56b42 models [(\\\"FISHMARKETRAMPB_CHOP_S17_R0\\\", [\\\"ramp\\\"])]\""
+  ],
+  "notes": "Real one-renderer GPU publication, eviction and revisit. Teleport checkpoints, not physical interdistrict driving. Sticky asset errors retained; entire diagnostic returns failure when any occurred. Payload excludes driver allocation overhead."
+}

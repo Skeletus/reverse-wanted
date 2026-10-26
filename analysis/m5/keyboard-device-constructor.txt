@@ -1,0 +1,126 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+0063cc70 <.text+0x23bc70>:
+  63cc70:	50                   	push   eax
+  63cc71:	0c 8b                	or     al,0x8b
+  63cc73:	4e                   	dec    esi
+  63cc74:	04 89                	add    al,0x89
+  63cc76:	7c 8e                	jl     0x63cc06
+  63cc78:	08 83 4e 48 01 eb    	or     BYTE PTR [ebx-0x14feb7b2],al
+  63cc7e:	a9 52 ff 51 04       	test   eax,0x451ff52
+  63cc83:	83 c4 04             	add    esp,0x4
+  63cc86:	85 c0                	test   eax,eax
+  63cc88:	74 1d                	je     0x63cca7
+  63cc8a:	8b 4e 04             	mov    ecx,DWORD PTR [esi+0x4]
+  63cc8d:	89 44 8e 08          	mov    DWORD PTR [esi+ecx*4+0x8],eax
+  63cc91:	8b 4e 04             	mov    ecx,DWORD PTR [esi+0x4]
+  63cc94:	8b 46 48             	mov    eax,DWORD PTR [esi+0x48]
+  63cc97:	ba 01 00 00 00       	mov    edx,0x1
+  63cc9c:	d3 e2                	shl    edx,cl
+  63cc9e:	0b c2                	or     eax,edx
+  63cca0:	41                   	inc    ecx
+  63cca1:	89 46 48             	mov    DWORD PTR [esi+0x48],eax
+  63cca4:	89 4e 04             	mov    DWORD PTR [esi+0x4],ecx
+  63cca7:	68 20 7d 8a 00       	push   0x8a7d20
+  63ccac:	e8 8f f5 f8 ff       	call   0x5cc240
+  63ccb1:	8b 0d 64 04 92 00    	mov    ecx,DWORD PTR ds:0x920464
+  63ccb7:	8b 56 04             	mov    edx,DWORD PTR [esi+0x4]
+  63ccba:	83 c4 04             	add    esp,0x4
+  63ccbd:	85 c9                	test   ecx,ecx
+  63ccbf:	74 36                	je     0x63ccf7
+  63ccc1:	39 01                	cmp    DWORD PTR [ecx],eax
+  63ccc3:	74 0a                	je     0x63cccf
+  63ccc5:	8b 49 08             	mov    ecx,DWORD PTR [ecx+0x8]
+  63ccc8:	85 c9                	test   ecx,ecx
+  63ccca:	75 f5                	jne    0x63ccc1
+  63cccc:	5f                   	pop    edi
+  63cccd:	5e                   	pop    esi
+  63ccce:	c3                   	ret
+  63cccf:	52                   	push   edx
+  63ccd0:	ff 51 04             	call   DWORD PTR [ecx+0x4]
+  63ccd3:	83 c4 04             	add    esp,0x4
+  63ccd6:	85 c0                	test   eax,eax
+  63ccd8:	74 1d                	je     0x63ccf7
+  63ccda:	8b 4e 04             	mov    ecx,DWORD PTR [esi+0x4]
+  63ccdd:	89 44 8e 08          	mov    DWORD PTR [esi+ecx*4+0x8],eax
+  63cce1:	8b 4e 04             	mov    ecx,DWORD PTR [esi+0x4]
+  63cce4:	8b 46 48             	mov    eax,DWORD PTR [esi+0x48]
+  63cce7:	ba 01 00 00 00       	mov    edx,0x1
+  63ccec:	d3 e2                	shl    edx,cl
+  63ccee:	0b c2                	or     eax,edx
+  63ccf0:	41                   	inc    ecx
+  63ccf1:	89 46 48             	mov    DWORD PTR [esi+0x48],eax
+  63ccf4:	89 4e 04             	mov    DWORD PTR [esi+0x4],ecx
+  63ccf7:	5f                   	pop    edi
+  63ccf8:	5e                   	pop    esi
+  63ccf9:	c3                   	ret
+  63ccfa:	cc                   	int3
+  63ccfb:	cc                   	int3
+  63ccfc:	cc                   	int3
+  63ccfd:	cc                   	int3
+  63ccfe:	cc                   	int3
+  63ccff:	cc                   	int3
+  63cd00:	e9 eb fe ff ff       	jmp    0x63cbf0
+  63cd05:	cc                   	int3
+  63cd06:	cc                   	int3
+  63cd07:	cc                   	int3
+  63cd08:	cc                   	int3
+  63cd09:	cc                   	int3
+  63cd0a:	cc                   	int3
+  63cd0b:	cc                   	int3
+  63cd0c:	cc                   	int3
+  63cd0d:	cc                   	int3
+  63cd0e:	cc                   	int3
+  63cd0f:	cc                   	int3
+  63cd10:	6a ff                	push   0xffffffff
+  63cd12:	68 62 96 87 00       	push   0x879662
+  63cd17:	64 a1 00 00 00 00    	mov    eax,fs:0x0
+  63cd1d:	50                   	push   eax
+  63cd1e:	64 89 25 00 00 00 00 	mov    DWORD PTR fs:0x0,esp
+  63cd25:	51                   	push   ecx
+  63cd26:	6a 00                	push   0x0
+  63cd28:	68 58 18 00 00       	push   0x1858
+  63cd2d:	b9 30 5b 92 00       	mov    ecx,0x925b30
+  63cd32:	e8 99 5c f9 ff       	call   0x5d29d0
+  63cd37:	89 04 24             	mov    DWORD PTR [esp],eax
+  63cd3a:	85 c0                	test   eax,eax
+  63cd3c:	c7 44 24 0c 00 00 00 	mov    DWORD PTR [esp+0xc],0x0
+  63cd43:	00 
+  63cd44:	74 1b                	je     0x63cd61
+  63cd46:	8b 4c 24 14          	mov    ecx,DWORD PTR [esp+0x14]
+  63cd4a:	51                   	push   ecx
+  63cd4b:	8b c8                	mov    ecx,eax
+  63cd4d:	e8 fe 7d ff ff       	call   0x634b50
+  63cd52:	8b 4c 24 04          	mov    ecx,DWORD PTR [esp+0x4]
+  63cd56:	64 89 0d 00 00 00 00 	mov    DWORD PTR fs:0x0,ecx
+  63cd5d:	83 c4 10             	add    esp,0x10
+  63cd60:	c3                   	ret
+  63cd61:	8b 4c 24 04          	mov    ecx,DWORD PTR [esp+0x4]
+  63cd65:	33 c0                	xor    eax,eax
+  63cd67:	64 89 0d 00 00 00 00 	mov    DWORD PTR fs:0x0,ecx
+  63cd6e:	83 c4 10             	add    esp,0x10
+  63cd71:	c3                   	ret
+  63cd72:	cc                   	int3
+  63cd73:	cc                   	int3
+  63cd74:	cc                   	int3
+  63cd75:	cc                   	int3
+  63cd76:	cc                   	int3
+  63cd77:	cc                   	int3
+  63cd78:	cc                   	int3
+  63cd79:	cc                   	int3
+  63cd7a:	cc                   	int3
+  63cd7b:	cc                   	int3
+  63cd7c:	cc                   	int3
+  63cd7d:	cc                   	int3
+  63cd7e:	cc                   	int3
+  63cd7f:	cc                   	int3
+  63cd80:	a1 50 f1 91 00       	mov    eax,ds:0x91f150
+  63cd85:	81 ec 40 02 00 00    	sub    esp,0x240
+  63cd8b:	53                   	push   ebx
+  63cd8c:	55                   	push   ebp
+  63cd8d:	56                   	push   esi
+  63cd8e:	33 f6                	xor    esi,esi

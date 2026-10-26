@@ -1,0 +1,103 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 0068e220
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[0068e220, 0068e2dc]]
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void __thiscall M5_0x68e220(int param_1,float param_2)
+
+{
+  float fVar1;
+  int iVar2;
+  float fVar3;
+  
+  iVar2 = *(int *)(*(int *)(param_1 + 0x104) + 8);
+  fVar3 = (*(float *)(iVar2 + 0x10) * _DAT_008a938c * _DAT_008f8a94 * *(float *)(param_1 + 0xcc) +
+          *(float *)(iVar2 + 8 + *(int *)(param_1 + 0x10c) * 4) * _DAT_008a938c *
+          *(float *)(iVar2 + *(int *)(param_1 + 0x10c) * 4) * _DAT_008f8a90 *
+          *(float *)(param_1 + 200)) * _DAT_008f8fe4;
+  fVar1 = *(float *)(param_1 + 0xd0);
+  if (fVar1 < _DAT_00890968) {
+    fVar1 = -fVar1;
+  }
+  if (*(float *)(param_1 + 0xc4) * param_2 + _DAT_008f8fe0 * fVar1 < fVar3) {
+    if (_DAT_0089096c < fVar3) {
+      *(undefined1 *)(param_1 + 0x134) = 1;
+      *(undefined4 *)(param_1 + 0xd0) = 0;
+      return;
+    }
+    *(undefined1 *)(param_1 + 0x134) = 0;
+    *(undefined4 *)(param_1 + 0xd0) = 0;
+    return;
+  }
+  *(undefined1 *)(param_1 + 0x134) = 0;
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+0068e220 MOV EAX,dword ptr [ECX + 0x104]
+0068e226 MOV EAX,dword ptr [EAX + 0x8]
+0068e229 MOV EDX,dword ptr [ECX + 0x10c]
+0068e22f FLD float ptr [EAX + EDX*0x4 + 0x8]
+0068e233 FMUL float ptr [0x008a938c]
+  READ -> 008a938c
+0068e239 FMUL float ptr [EAX + EDX*0x4]
+0068e23c FMUL float ptr [0x008f8a90]
+  READ -> 008f8a90
+0068e242 FMUL float ptr [ECX + 0xc8]
+0068e248 FLD float ptr [EAX + 0x10]
+0068e24b FMUL float ptr [0x008a938c]
+  READ -> 008a938c
+0068e251 FMUL float ptr [0x008f8a94]
+  READ -> 008f8a94
+0068e257 FMUL float ptr [ECX + 0xcc]
+0068e25d FADDP
+0068e25f FMUL float ptr [0x008f8fe4]
+  READ -> 008f8fe4
+0068e265 FLD float ptr [ECX + 0xc4]
+0068e26b FLD float ptr [ECX + 0xd0]
+0068e271 FCOM float ptr [0x00890968]
+  READ -> 00890968
+0068e277 FNSTSW AX
+0068e279 TEST AH,0x5
+0068e27c JP 0x0068e280
+  CONDITIONAL_JUMP -> 0068e280
+0068e27e FCHS
+0068e280 FLD float ptr [0x008f8fe0]
+  READ -> 008f8fe0
+0068e286 FMUL ST1
+0068e288 FXCH ST2
+0068e28a FMUL float ptr [ESP + 0x4]
+0068e28e FADDP ST2,ST0
+0068e290 FLD ST2
+0068e292 FXCH ST2
+0068e294 FXCH
+0068e296 FXCH ST2
+0068e298 FCOMPP
+0068e29a FNSTSW AX
+0068e29c FSTP ST0
+0068e29e TEST AH,0x41
+0068e2a1 JNZ 0x0068e2d1
+  CONDITIONAL_JUMP -> 0068e2d1
+0068e2a3 FCOMP float ptr [0x0089096c]
+  READ -> 0089096c
+0068e2a9 XOR EDX,EDX
+0068e2ab FNSTSW AX
+0068e2ad TEST AH,0x41
+0068e2b0 JNZ 0x0068e2c2
+  CONDITIONAL_JUMP -> 0068e2c2
+0068e2b2 MOV byte ptr [ECX + 0x134],0x1
+0068e2b9 MOV dword ptr [ECX + 0xd0],EDX
+0068e2bf RET 0x4
+0068e2c2 MOV byte ptr [ECX + 0x134],DL
+0068e2c8 MOV dword ptr [ECX + 0xd0],EDX
+0068e2ce RET 0x4
+0068e2d1 FSTP ST0
+0068e2d3 MOV byte ptr [ECX + 0x134],0x0
+0068e2da RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)

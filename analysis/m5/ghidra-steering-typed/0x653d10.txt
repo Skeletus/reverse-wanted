@@ -1,0 +1,161 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00653d10
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00653d10, 00653e18]]
+Type provenance: Assembly-supported ECX auto-this and x87 return signatures from tools/M5SteeringTyped.java; semantic parameter names inferred.
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void __thiscall M5_0x653d10(void *this,float arg1,float arg2)
+
+{
+  float *pfVar1;
+  byte bVar2;
+  int iVar3;
+  
+  iVar3 = (uint)*(byte *)((int)this + 7) * 4;
+  pfVar1 = (float *)(iVar3 + *(int *)((int)this + 0x10));
+  if ((*pfVar1 == _DAT_00890968) &&
+     (*(float *)(iVar3 + *(int *)((int)this + 0x30)) == _DAT_00890968)) {
+    *(char *)((int)this + 6) = *(char *)((int)this + 6) + '\x01';
+  }
+  else {
+    *(float *)((int)this + 8) = *(float *)((int)this + 8) - *pfVar1;
+  }
+  *(float *)((int)this + 8) = arg1 + *(float *)((int)this + 8);
+  *pfVar1 = arg1;
+  *(float *)(*(int *)((int)this + 0x30) + (uint)*(byte *)((int)this + 7) * 4) = arg2;
+  if (*(float *)((int)this + 0x28) <
+      arg2 - *(float *)(*(int *)((int)this + 0x30) + *(int *)((int)this + 0x2c) * 4)) {
+    do {
+      iVar3 = *(int *)((int)this + 0x2c) * 4;
+      if (_DAT_00890968 < *(float *)(iVar3 + *(int *)((int)this + 0x30))) {
+        *(float *)((int)this + 8) =
+             *(float *)((int)this + 8) - *(float *)(*(int *)((int)this + 0x10) + iVar3);
+        *(undefined4 *)(*(int *)((int)this + 0x10) + iVar3) = 0;
+        *(undefined4 *)(*(int *)((int)this + 0x30) + *(int *)((int)this + 0x2c) * 4) = 0;
+        *(char *)((int)this + 6) = *(char *)((int)this + 6) + -1;
+      }
+      iVar3 = *(int *)((int)this + 0x2c) + 1;
+      *(int *)((int)this + 0x2c) = iVar3;
+      if ((int)(uint)*(byte *)((int)this + 5) <= iVar3) {
+        *(undefined4 *)((int)this + 0x2c) = 0;
+      }
+    } while (*(float *)((int)this + 0x28) <
+             arg2 - *(float *)(*(int *)((int)this + 0x30) + *(int *)((int)this + 0x2c) * 4));
+  }
+  bVar2 = *(char *)((int)this + 7) + 1;
+  *(byte *)((int)this + 7) = bVar2;
+  *(float *)((int)this + 0xc) = *(float *)((int)this + 8) / (float)*(byte *)((int)this + 6);
+  if (*(byte *)((int)this + 5) <= bVar2) {
+    *(undefined1 *)((int)this + 7) = 0;
+  }
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+00653d10 MOVZX EDX,byte ptr [ECX + 0x7]
+00653d14 FLD float ptr [0x00890968]
+  READ -> 00890968
+00653d1a MOV EAX,dword ptr [ECX + 0x10]
+00653d1d SHL EDX,0x2
+00653d20 PUSH ESI
+00653d21 LEA ESI,[EDX + EAX*0x1]
+00653d24 FLD float ptr [ESI]
+00653d26 FUCOMPP
+00653d28 FNSTSW AX
+00653d2a TEST AH,0x44
+00653d2d JP 0x00653d49
+  CONDITIONAL_JUMP -> 00653d49
+00653d2f MOV EAX,dword ptr [ECX + 0x30]
+00653d32 FLD float ptr [0x00890968]
+  READ -> 00890968
+00653d38 FLD float ptr [EDX + EAX*0x1]
+00653d3b FUCOMPP
+00653d3d FNSTSW AX
+00653d3f TEST AH,0x44
+00653d42 JP 0x00653d49
+  CONDITIONAL_JUMP -> 00653d49
+00653d44 INC byte ptr [ECX + 0x6]
+00653d47 JMP 0x00653d51
+  UNCONDITIONAL_JUMP -> 00653d51
+00653d49 FLD float ptr [ECX + 0x8]
+00653d4c FSUB float ptr [ESI]
+00653d4e FSTP float ptr [ECX + 0x8]
+00653d51 FLD float ptr [ESP + 0x8]
+00653d55 MOV EDX,dword ptr [ESP + 0x8]
+00653d59 FADD float ptr [ECX + 0x8]
+00653d5c FSTP float ptr [ECX + 0x8]
+00653d5f MOV dword ptr [ESI],EDX
+00653d61 MOVZX EAX,byte ptr [ECX + 0x7]
+00653d65 FLD float ptr [ESP + 0xc]
+00653d69 MOV EDX,dword ptr [ECX + 0x30]
+00653d6c POP ESI
+00653d6d FSTP float ptr [EDX + EAX*0x4]
+00653d70 MOV EAX,dword ptr [ECX + 0x2c]
+00653d73 MOV EDX,dword ptr [ECX + 0x30]
+00653d76 FLD float ptr [ESP + 0x8]
+00653d7a FSUB float ptr [EDX + EAX*0x4]
+00653d7d FCOMP float ptr [ECX + 0x28]
+00653d80 FNSTSW AX
+00653d82 TEST AH,0x41
+00653d85 JNZ 0x00653df1
+  CONDITIONAL_JUMP -> 00653df1
+00653d87 MOV EDX,dword ptr [ECX + 0x2c]
+00653d8a MOV EAX,dword ptr [ECX + 0x30]
+00653d8d SHL EDX,0x2
+00653d90 FLD float ptr [EDX + EAX*0x1]
+00653d93 FCOMP float ptr [0x00890968]
+  READ -> 00890968
+00653d99 FNSTSW AX
+00653d9b TEST AH,0x41
+00653d9e JNZ 0x00653dc4
+  CONDITIONAL_JUMP -> 00653dc4
+00653da0 MOV EAX,dword ptr [ECX + 0x10]
+00653da3 FLD float ptr [ECX + 0x8]
+00653da6 FSUB float ptr [EAX + EDX*0x1]
+00653da9 ADD EAX,EDX
+00653dab FSTP float ptr [ECX + 0x8]
+00653dae MOV dword ptr [EAX],0x0
+00653db4 MOV EAX,dword ptr [ECX + 0x30]
+00653db7 MOV EDX,dword ptr [ECX + 0x2c]
+00653dba MOV dword ptr [EAX + EDX*0x4],0x0
+00653dc1 DEC byte ptr [ECX + 0x6]
+00653dc4 MOV EAX,dword ptr [ECX + 0x2c]
+00653dc7 MOVZX EDX,byte ptr [ECX + 0x5]
+00653dcb INC EAX
+00653dcc CMP EAX,EDX
+00653dce MOV dword ptr [ECX + 0x2c],EAX
+00653dd1 JL 0x00653dda
+  CONDITIONAL_JUMP -> 00653dda
+00653dd3 MOV dword ptr [ECX + 0x2c],0x0
+00653dda MOV EAX,dword ptr [ECX + 0x2c]
+00653ddd FLD float ptr [ESP + 0x8]
+00653de1 MOV EDX,dword ptr [ECX + 0x30]
+00653de4 FSUB float ptr [EDX + EAX*0x4]
+00653de7 FCOMP float ptr [ECX + 0x28]
+00653dea FNSTSW AX
+00653dec TEST AH,0x41
+00653def JZ 0x00653d87
+  CONDITIONAL_JUMP -> 00653d87
+00653df1 MOVZX EAX,byte ptr [ECX + 0x6]
+00653df5 MOV dword ptr [ESP + 0x8],EAX
+00653df9 MOV AL,byte ptr [ECX + 0x7]
+00653dfc MOV DL,byte ptr [ECX + 0x5]
+00653dff FILD dword ptr [ESP + 0x8]
+00653e03 INC AL
+00653e05 CMP AL,DL
+00653e07 MOV byte ptr [ECX + 0x7],AL
+00653e0a FDIVR float ptr [ECX + 0x8]
+00653e0d FSTP float ptr [ECX + 0xc]
+00653e10 JC 0x00653e16
+  CONDITIONAL_JUMP -> 00653e16
+00653e12 MOV byte ptr [ECX + 0x7],0x0
+00653e16 RET 0x8
+
+ENTRY XREFS (bounded to decoded seeds)
+0069e9bc UNCONDITIONAL_CALL
+0068ecb7 UNCONDITIONAL_CALL

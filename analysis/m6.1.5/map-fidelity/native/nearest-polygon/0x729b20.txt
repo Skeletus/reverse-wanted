@@ -1,0 +1,153 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00729b20
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00729b20, 00729bed]]
+Type provenance: No analyst type refinements
+
+
+int * __thiscall M5_0x729b20(int *param_1,undefined4 param_2,float *param_3)
+
+{
+  int *piVar1;
+  char cVar2;
+  int iVar3;
+  int *piVar4;
+  float10 fVar5;
+  float fStack_4;
+  
+  piVar1 = (int *)*param_1;
+  piVar4 = (int *)0x0;
+  fStack_4 = 9999999.0;
+  do {
+    if (piVar1 == param_1) {
+LAB_00729bd7:
+      if (param_3 != (float *)0x0) {
+        *param_3 = fStack_4;
+      }
+      return piVar4;
+    }
+    iVar3 = func_0x0045f9f0(piVar1 + 3,piVar1 + 5,param_2,0);
+    if ((iVar3 != 0) && (cVar2 = func_0x007244f0(piVar1 + 9), cVar2 != '\0')) {
+      iVar3 = *piVar1;
+      piVar4 = (int *)piVar1[1];
+      *piVar4 = iVar3;
+      *(int **)(iVar3 + 4) = piVar4;
+      iVar3 = *param_1;
+      *param_1 = (int)piVar1;
+      *(int **)(iVar3 + 4) = piVar1;
+      fStack_4 = 0.0;
+      piVar1[1] = (int)param_1;
+      *piVar1 = iVar3;
+      piVar4 = piVar1;
+      goto LAB_00729bd7;
+    }
+    fVar5 = (float10)func_0x007247e0(param_2,fStack_4);
+    if (((piVar4 == (int *)0x0) || (fVar5 < (float10)fStack_4)) ||
+       ((fVar5 == (float10)fStack_4 && ((short)piVar1[2] < (short)piVar4[2])))) {
+      fStack_4 = (float)fVar5;
+      piVar4 = piVar1;
+    }
+    piVar1 = (int *)*piVar1;
+  } while( true );
+}
+
+
+ASSEMBLY AND REFERENCES
+00729b20 PUSH ECX
+00729b21 PUSH EBP
+00729b22 PUSH ESI
+00729b23 MOV EBP,ECX
+00729b25 MOV ESI,dword ptr [EBP]
+00729b28 PUSH EDI
+00729b29 XOR EDI,EDI
+00729b2b CMP ESI,EBP
+00729b2d MOV dword ptr [ESP + 0xc],0x4b18967f
+00729b35 JZ 0x00729bd7
+  CONDITIONAL_JUMP -> 00729bd7
+00729b3b PUSH EBX
+00729b3c MOV EBX,dword ptr [ESP + 0x18]
+00729b40 PUSH 0x0
+00729b42 PUSH EBX
+00729b43 LEA EAX,[ESI + 0x14]
+00729b46 PUSH EAX
+00729b47 LEA ECX,[ESI + 0xc]
+00729b4a PUSH ECX
+00729b4b CALL 0x0045f9f0
+  UNCONDITIONAL_CALL -> 0045f9f0
+00729b50 ADD ESP,0x10
+00729b53 TEST EAX,EAX
+00729b55 JZ 0x00729b6d
+  CONDITIONAL_JUMP -> 00729b6d
+00729b57 MOVSX ECX,byte ptr [ESI + 0xa]
+00729b5b LEA EDX,[ESI + 0x24]
+00729b5e PUSH EDX
+00729b5f MOV EAX,EBX
+00729b61 CALL 0x007244f0
+  UNCONDITIONAL_CALL -> 007244f0
+00729b66 ADD ESP,0x4
+00729b69 TEST AL,AL
+00729b6b JNZ 0x00729bb4
+  CONDITIONAL_JUMP -> 00729bb4
+00729b6d MOV EAX,dword ptr [ESP + 0x10]
+00729b71 PUSH EAX
+00729b72 PUSH EBX
+00729b73 MOV ECX,ESI
+00729b75 CALL 0x007247e0
+  UNCONDITIONAL_CALL -> 007247e0
+00729b7a TEST EDI,EDI
+00729b7c JZ 0x00729ba2
+  CONDITIONAL_JUMP -> 00729ba2
+00729b7e FCOM float ptr [ESP + 0x10]
+00729b82 FNSTSW AX
+00729b84 TEST AH,0x5
+00729b87 JNP 0x00729ba2
+  CONDITIONAL_JUMP -> 00729ba2
+00729b89 FLD float ptr [ESP + 0x10]
+00729b8d FLD ST1
+00729b8f FUCOMPP
+00729b91 FNSTSW AX
+00729b93 TEST AH,0x44
+00729b96 JP 0x00729baa
+  CONDITIONAL_JUMP -> 00729baa
+00729b98 MOV CX,word ptr [ESI + 0x8]
+00729b9c CMP CX,word ptr [EDI + 0x8]
+00729ba0 JGE 0x00729baa
+  CONDITIONAL_JUMP -> 00729baa
+00729ba2 FSTP float ptr [ESP + 0x10]
+00729ba6 MOV EDI,ESI
+00729ba8 JMP 0x00729bac
+  UNCONDITIONAL_JUMP -> 00729bac
+00729baa FSTP ST0
+00729bac MOV ESI,dword ptr [ESI]
+00729bae CMP ESI,EBP
+00729bb0 JNZ 0x00729b40
+  CONDITIONAL_JUMP -> 00729b40
+00729bb2 JMP 0x00729bd6
+  UNCONDITIONAL_JUMP -> 00729bd6
+00729bb4 MOV EAX,dword ptr [ESI]
+00729bb6 MOV ECX,dword ptr [ESI + 0x4]
+00729bb9 MOV dword ptr [ECX],EAX
+00729bbb MOV dword ptr [EAX + 0x4],ECX
+00729bbe MOV EAX,dword ptr [EBP]
+00729bc1 MOV dword ptr [EBP],ESI
+00729bc4 MOV dword ptr [EAX + 0x4],ESI
+00729bc7 MOV dword ptr [ESP + 0x10],0x0
+00729bcf MOV EDI,ESI
+00729bd1 MOV dword ptr [ESI + 0x4],EBP
+00729bd4 MOV dword ptr [ESI],EAX
+00729bd6 POP EBX
+00729bd7 MOV EAX,dword ptr [ESP + 0x18]
+00729bdb TEST EAX,EAX
+00729bdd JZ 0x00729be5
+  CONDITIONAL_JUMP -> 00729be5
+00729bdf MOV EDX,dword ptr [ESP + 0xc]
+00729be3 MOV dword ptr [EAX],EDX
+00729be5 MOV EAX,EDI
+00729be7 POP EDI
+00729be8 POP ESI
+00729be9 POP EBP
+00729bea POP ECX
+00729beb RET 0x8
+
+ENTRY XREFS (bounded to decoded seeds)

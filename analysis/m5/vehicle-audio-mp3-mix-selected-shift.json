@@ -1,0 +1,1490 @@
+{
+  "source": {
+    "source": "D:\\NFS MW\\Need for Speed Most Wanted 2005\\GLOBAL\\attributes.bin",
+    "bytes": 689728,
+    "sha256": "3d0362f2c052b2f93576852f504cb7806b14eefbf83b8531d45dc1d430ec6337",
+    "a_start": 128,
+    "v_start": 351232,
+    "chunks": [
+      {
+        "tag": "NpeD",
+        "offset_v": 0,
+        "bytes": 48
+      },
+      {
+        "tag": "NrtS",
+        "offset_v": 48,
+        "bytes": 16
+      },
+      {
+        "tag": "NtaD",
+        "offset_v": 64,
+        "bytes": 162592
+      },
+      {
+        "tag": "NpxE",
+        "offset_v": 162656,
+        "bytes": 47360
+      },
+      {
+        "tag": "NrtP",
+        "offset_v": 210016,
+        "bytes": 128432
+      }
+    ]
+  },
+  "pvehicle_node": "4e085fb3",
+  "selector_key": "8ae8bee0",
+  "selector": {
+    "key": "8ae8bee0",
+    "raw": 4026452701,
+    "flags": 131081,
+    "field_file": 455432,
+    "target": [
+      1,
+      191252
+    ]
+  },
+  "selector_source": "4e085fb3",
+  "selector_parent_chain": [
+    "4e085fb3"
+  ],
+  "array_header": {
+    "low_u16": 1,
+    "active_count": 1,
+    "stride": 16
+  },
+  "selected": {
+    "cls": "db01b754",
+    "node": "4013b45d",
+    "flags": 0,
+    "threshold_word": 0
+  },
+  "selection_evidence": "4e4fd0 uses pvehicle cache+200 and layout pointer cache+208; one array element selects index0 regardless tuning threshold.",
+  "queried_fields": {
+    "f040e6b0": {
+      "found": true,
+      "parent_chain": [
+        "4013b45d"
+      ],
+      "key": "f040e6b0",
+      "raw": 4026452701,
+      "flags": 131075,
+      "field_file": 447300,
+      "target": [
+        1,
+        174464
+      ],
+      "source_node": "4013b45d",
+      "array_header": {
+        "low_u16": 1,
+        "active_count": 1,
+        "stride": 64,
+        "raw_stride_word": "80000040",
+        "payload_offset": 16,
+        "evidence": "453890; ev_ddffdef40d3e7b36cde9e11d753c0b02affda8cd41b2874d3370827ab5c94d15"
+      },
+      "raw_hex": "01 00 01 00 40 00 00 80 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 d7 55 f8 3e 83 e5 9e be 00 00 00 00 00 00 00 00 df e2 b4 3e 58 ee 69 bf 00 00 00 00 00 00 00 00 00 00 80 3f 00 00 80 bf 00 00 00 00 00 00 00 00",
+      "words": [
+        "00010001",
+        "80000040",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "3ef855d7",
+        "be9ee583",
+        "00000000",
+        "00000000",
+        "3eb4e2df",
+        "bf69ee58",
+        "00000000",
+        "00000000",
+        "3f800000",
+        "bf800000",
+        "00000000",
+        "00000000"
+      ],
+      "payload_floats": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.4850299060344696,
+        -0.31034478545188904,
+        0.0,
+        0.0,
+        0.35329338908195496,
+        -0.9137930870056152,
+        0.0,
+        0.0,
+        1.0,
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "payload_words": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "3ef855d7",
+        "be9ee583",
+        "00000000",
+        "00000000",
+        "3eb4e2df",
+        "bf69ee58",
+        "00000000",
+        "00000000",
+        "3f800000",
+        "bf800000",
+        "00000000",
+        "00000000"
+      ]
+    },
+    "f2d90101": {
+      "found": true,
+      "parent_chain": [
+        "4013b45d"
+      ],
+      "key": "f2d90101",
+      "raw": 4026452701,
+      "flags": 131076,
+      "field_file": 447288,
+      "target": [
+        1,
+        174448
+      ],
+      "source_node": "4013b45d",
+      "array_header": {
+        "low_u16": 1,
+        "active_count": 1,
+        "stride": 4,
+        "raw_stride_word": "00000004",
+        "payload_offset": 8,
+        "evidence": "453890; ev_ddffdef40d3e7b36cde9e11d753c0b02affda8cd41b2874d3370827ab5c94d15"
+      },
+      "raw_hex": "01 00 01 00 04 00 00 00 f4 01 dc 00",
+      "words": [
+        "00010001",
+        "00000004",
+        "00dc01f4"
+      ],
+      "payload_u16": [
+        500,
+        220
+      ]
+    },
+    "cb89b8c8": {
+      "found": true,
+      "parent_chain": [
+        "4013b45d"
+      ],
+      "key": "cb89b8c8",
+      "raw": 39321800,
+      "flags": 2097156,
+      "field_file": 447324,
+      "target": null,
+      "source_node": "4013b45d",
+      "raw_hex": "c8 00 58 02",
+      "words": [
+        "025800c8"
+      ],
+      "u16_pair": [
+        200,
+        600
+      ]
+    },
+    "68da6275": {
+      "found": true,
+      "parent_chain": [
+        "4013b45d"
+      ],
+      "key": "68da6275",
+      "raw": 4026452701,
+      "flags": 3,
+      "field_file": 447276,
+      "target": [
+        1,
+        174384
+      ],
+      "source_node": "4013b45d",
+      "raw_hex": "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 b7 2e ef 3c 7a 1a 01 40 00 00 00 00 00 00 00 00 e8 64 fa 3e 1c 61 b9 3e 00 00 00 00 00 00 00 00 00 00 80 3f 00 00 00 00 00 00 00 00 00 00 00 00",
+      "words": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "3cef2eb7",
+        "40011a7a",
+        "00000000",
+        "00000000",
+        "3efa64e8",
+        "3eb9611c",
+        "00000000",
+        "00000000",
+        "3f800000",
+        "00000000",
+        "00000000",
+        "00000000"
+      ],
+      "payload_floats": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.029197080060839653,
+        2.0172410011291504,
+        0.0,
+        0.0,
+        0.48905110359191895,
+        0.3620690107345581,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "payload_words": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "3cef2eb7",
+        "40011a7a",
+        "00000000",
+        "00000000",
+        "3efa64e8",
+        "3eb9611c",
+        "00000000",
+        "00000000",
+        "3f800000",
+        "00000000",
+        "00000000",
+        "00000000"
+      ]
+    },
+    "3e1a0db6": {
+      "found": true,
+      "parent_chain": [
+        "4013b45d"
+      ],
+      "key": "3e1a0db6",
+      "raw": 300,
+      "flags": 2097154,
+      "field_file": 447312,
+      "target": null,
+      "source_node": "4013b45d",
+      "raw_hex": "2c 01 00 00",
+      "words": [
+        "0000012c"
+      ]
+    }
+  },
+  "shift_parent_chain": [
+    {
+      "node": "4013b45d",
+      "cls": "db01b754",
+      "parent": "8bd50a06",
+      "record_file": 447224,
+      "layout": [
+        1,
+        174288
+      ],
+      "fields": [
+        {
+          "key": "68da6275",
+          "raw": 4026452701,
+          "flags": 3,
+          "field_file": 447276,
+          "target": [
+            1,
+            174384
+          ]
+        },
+        {
+          "key": "f2d90101",
+          "raw": 4026452701,
+          "flags": 131076,
+          "field_file": 447288,
+          "target": [
+            1,
+            174448
+          ]
+        },
+        {
+          "key": "f040e6b0",
+          "raw": 4026452701,
+          "flags": 131075,
+          "field_file": 447300,
+          "target": [
+            1,
+            174464
+          ]
+        },
+        {
+          "key": "3e1a0db6",
+          "raw": 300,
+          "flags": 2097154,
+          "field_file": 447312,
+          "target": null
+        },
+        {
+          "key": "cb89b8c8",
+          "raw": 39321800,
+          "flags": 2097156,
+          "field_file": 447324,
+          "target": null
+        }
+      ],
+      "layout_bytes": 88,
+      "layout_hex": "86 28 fe db db 03 87 e7 72 29 49 bb 00 00 00 00 cd cc cc 3d cd cc 4c 3d 40 06 00 00 01 00 00 00 32 00 00 00 58 02 00 00 cc 01 00 00 0a d7 23 3c 32 00 00 00 0a d7 a3 3c e4 57 00 00 64 00 00 00 01 00 00 00 64 00 00 00 50 46 00 00 90 01 00 00 5f 00 00 00 20 03 00 00",
+      "layout_words": [
+        "dbfe2886",
+        "e78703db",
+        "bb492972",
+        "00000000",
+        "3dcccccd",
+        "3d4ccccd",
+        "00000640",
+        "00000001",
+        "00000032",
+        "00000258",
+        "000001cc",
+        "3c23d70a",
+        "00000032",
+        "3ca3d70a",
+        "000057e4",
+        "00000064",
+        "00000001",
+        "00000064",
+        "00004650",
+        "00000190",
+        "0000005f",
+        "00000320"
+      ],
+      "typed_dense": [
+        {
+          "key": "0c531256",
+          "type": "939992bb",
+          "offset": 64,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "00000001",
+          "unsigned": 1
+        },
+        {
+          "key": "16d7a0b1",
+          "type": "939992bb",
+          "offset": 68,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "00000064",
+          "unsigned": 100
+        },
+        {
+          "key": "1c9e97c6",
+          "type": "939992bb",
+          "offset": 28,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "00000001",
+          "unsigned": 1
+        },
+        {
+          "key": "27d396ac",
+          "type": "939992bb",
+          "offset": 80,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "0000005f",
+          "unsigned": 95
+        },
+        {
+          "key": "419c66c9",
+          "type": "3c16ec5e",
+          "offset": 20,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "3d4ccccd",
+          "float": 0.05000000074505806
+        },
+        {
+          "key": "50b23fbc",
+          "type": "939992bb",
+          "offset": 36,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "00000258",
+          "unsigned": 600
+        },
+        {
+          "key": "560c34cc",
+          "type": "939992bb",
+          "offset": 60,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "00000064",
+          "unsigned": 100
+        },
+        {
+          "key": "64e9dc9e",
+          "type": "3c16ec5e",
+          "offset": 16,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "3dcccccd",
+          "float": 0.10000000149011612
+        },
+        {
+          "key": "693ebff3",
+          "type": "939992bb",
+          "offset": 32,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "00000032",
+          "unsigned": 50
+        },
+        {
+          "key": "748eb252",
+          "type": "939992bb",
+          "offset": 84,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "00000320",
+          "unsigned": 800
+        },
+        {
+          "key": "823fc1c5",
+          "type": "939992bb",
+          "offset": 72,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "00004650",
+          "unsigned": 18000
+        },
+        {
+          "key": "84d1b9a4",
+          "type": "939992bb",
+          "offset": 48,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "00000032",
+          "unsigned": 50
+        },
+        {
+          "key": "8818c1fe",
+          "type": "939992bb",
+          "offset": 76,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "00000190",
+          "unsigned": 400
+        },
+        {
+          "key": "bdcb972f",
+          "type": "939992bb",
+          "offset": 56,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "000057e4",
+          "unsigned": 22500
+        },
+        {
+          "key": "d1172bd0",
+          "type": "939992bb",
+          "offset": 24,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "00000640",
+          "unsigned": 1600
+        },
+        {
+          "key": "da0dfcde",
+          "type": "939992bb",
+          "offset": 40,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "000001cc",
+          "unsigned": 460
+        },
+        {
+          "key": "ed3007a0",
+          "type": "3c16ec5e",
+          "offset": 52,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "3ca3d70a",
+          "float": 0.019999999552965164
+        },
+        {
+          "key": "f1065907",
+          "type": "3c16ec5e",
+          "offset": 44,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "3c23d70a",
+          "float": 0.009999999776482582
+        }
+      ]
+    },
+    {
+      "node": "8bd50a06",
+      "cls": "db01b754",
+      "parent": "eec2271a",
+      "record_file": 446024,
+      "layout": [
+        1,
+        171664
+      ],
+      "fields": [
+        {
+          "key": "68da6275",
+          "raw": 4026452701,
+          "flags": 3,
+          "field_file": 446076,
+          "target": [
+            1,
+            171760
+          ]
+        },
+        {
+          "key": "cb89b8c8",
+          "raw": 9831000,
+          "flags": 2097156,
+          "field_file": 446088,
+          "target": null
+        },
+        {
+          "key": "f2d90101",
+          "raw": 4026452701,
+          "flags": 131076,
+          "field_file": 446100,
+          "target": [
+            1,
+            171824
+          ]
+        },
+        {
+          "key": "3e1a0db6",
+          "raw": 300,
+          "flags": 2097154,
+          "field_file": 446112,
+          "target": null
+        },
+        {
+          "key": "f040e6b0",
+          "raw": 4026452701,
+          "flags": 131075,
+          "field_file": 446124,
+          "target": [
+            1,
+            171840
+          ]
+        }
+      ],
+      "layout_bytes": 88,
+      "layout_hex": "86 28 fe db db 03 87 e7 72 29 49 bb 00 00 00 00 cd cc cc 3d 0a d7 a3 3c 78 05 00 00 00 00 00 00 19 00 00 00 2c 01 00 00 f4 01 00 00 0a d7 23 3c 19 00 00 00 0a d7 a3 3c e4 57 00 00 32 00 00 00 00 00 00 00 64 00 00 00 50 46 00 00 f4 01 00 00 7d 00 00 00 20 03 00 00",
+      "layout_words": [
+        "dbfe2886",
+        "e78703db",
+        "bb492972",
+        "00000000",
+        "3dcccccd",
+        "3ca3d70a",
+        "00000578",
+        "00000000",
+        "00000019",
+        "0000012c",
+        "000001f4",
+        "3c23d70a",
+        "00000019",
+        "3ca3d70a",
+        "000057e4",
+        "00000032",
+        "00000000",
+        "00000064",
+        "00004650",
+        "000001f4",
+        "0000007d",
+        "00000320"
+      ],
+      "typed_dense": [
+        {
+          "key": "0c531256",
+          "type": "939992bb",
+          "offset": 64,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "00000000",
+          "unsigned": 0
+        },
+        {
+          "key": "16d7a0b1",
+          "type": "939992bb",
+          "offset": 68,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "00000064",
+          "unsigned": 100
+        },
+        {
+          "key": "1c9e97c6",
+          "type": "939992bb",
+          "offset": 28,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "00000000",
+          "unsigned": 0
+        },
+        {
+          "key": "27d396ac",
+          "type": "939992bb",
+          "offset": 80,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "0000007d",
+          "unsigned": 125
+        },
+        {
+          "key": "419c66c9",
+          "type": "3c16ec5e",
+          "offset": 20,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "3ca3d70a",
+          "float": 0.019999999552965164
+        },
+        {
+          "key": "50b23fbc",
+          "type": "939992bb",
+          "offset": 36,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "0000012c",
+          "unsigned": 300
+        },
+        {
+          "key": "560c34cc",
+          "type": "939992bb",
+          "offset": 60,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "00000032",
+          "unsigned": 50
+        },
+        {
+          "key": "64e9dc9e",
+          "type": "3c16ec5e",
+          "offset": 16,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "3dcccccd",
+          "float": 0.10000000149011612
+        },
+        {
+          "key": "693ebff3",
+          "type": "939992bb",
+          "offset": 32,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "00000019",
+          "unsigned": 25
+        },
+        {
+          "key": "748eb252",
+          "type": "939992bb",
+          "offset": 84,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "00000320",
+          "unsigned": 800
+        },
+        {
+          "key": "823fc1c5",
+          "type": "939992bb",
+          "offset": 72,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "00004650",
+          "unsigned": 18000
+        },
+        {
+          "key": "84d1b9a4",
+          "type": "939992bb",
+          "offset": 48,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "00000019",
+          "unsigned": 25
+        },
+        {
+          "key": "8818c1fe",
+          "type": "939992bb",
+          "offset": 76,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "000001f4",
+          "unsigned": 500
+        },
+        {
+          "key": "bdcb972f",
+          "type": "939992bb",
+          "offset": 56,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "000057e4",
+          "unsigned": 22500
+        },
+        {
+          "key": "d1172bd0",
+          "type": "939992bb",
+          "offset": 24,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "00000578",
+          "unsigned": 1400
+        },
+        {
+          "key": "da0dfcde",
+          "type": "939992bb",
+          "offset": 40,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "000001f4",
+          "unsigned": 500
+        },
+        {
+          "key": "ed3007a0",
+          "type": "3c16ec5e",
+          "offset": 52,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "3ca3d70a",
+          "float": 0.019999999552965164
+        },
+        {
+          "key": "f1065907",
+          "type": "3c16ec5e",
+          "offset": 44,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "3c23d70a",
+          "float": 0.009999999776482582
+        }
+      ]
+    },
+    {
+      "node": "eec2271a",
+      "cls": "db01b754",
+      "parent": "00000000",
+      "record_file": 445576,
+      "layout": [
+        1,
+        170512
+      ],
+      "fields": [
+        {
+          "key": "68da6275",
+          "raw": 4026452701,
+          "flags": 3,
+          "field_file": 445628,
+          "target": [
+            1,
+            170608
+          ]
+        },
+        {
+          "key": "cb89b8c8",
+          "raw": 9831400,
+          "flags": 2097156,
+          "field_file": 445640,
+          "target": null
+        },
+        {
+          "key": "f2d90101",
+          "raw": 4026452701,
+          "flags": 131076,
+          "field_file": 445652,
+          "target": [
+            1,
+            170672
+          ]
+        },
+        {
+          "key": "3e1a0db6",
+          "raw": 500,
+          "flags": 2097154,
+          "field_file": 445664,
+          "target": null
+        },
+        {
+          "key": "f040e6b0",
+          "raw": 4026452701,
+          "flags": 131075,
+          "field_file": 445676,
+          "target": [
+            1,
+            170688
+          ]
+        }
+      ],
+      "layout_bytes": 88,
+      "layout_hex": "d1 a5 f9 3a 11 e6 e6 b1 ad 50 2d aa 00 00 00 00 cd cc 4c 3d cd cc cc 3e 19 00 00 00 70 17 00 00 58 02 00 00 f4 01 00 00 bc 02 00 00 9a 99 59 3f 72 01 00 00 cd cc 4c 3d 60 6d 00 00 fa 00 00 00 fa 00 00 00 20 03 00 00 f0 55 00 00 58 02 00 00 fa 00 00 00 bc 02 00 00",
+      "layout_words": [
+        "3af9a5d1",
+        "b1e6e611",
+        "aa2d50ad",
+        "00000000",
+        "3d4ccccd",
+        "3ecccccd",
+        "00000019",
+        "00001770",
+        "00000258",
+        "000001f4",
+        "000002bc",
+        "3f59999a",
+        "00000172",
+        "3d4ccccd",
+        "00006d60",
+        "000000fa",
+        "000000fa",
+        "00000320",
+        "000055f0",
+        "00000258",
+        "000000fa",
+        "000002bc"
+      ],
+      "typed_dense": [
+        {
+          "key": "0c531256",
+          "type": "939992bb",
+          "offset": 64,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "000000fa",
+          "unsigned": 250
+        },
+        {
+          "key": "16d7a0b1",
+          "type": "939992bb",
+          "offset": 68,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "00000320",
+          "unsigned": 800
+        },
+        {
+          "key": "1c9e97c6",
+          "type": "939992bb",
+          "offset": 28,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "00001770",
+          "unsigned": 6000
+        },
+        {
+          "key": "27d396ac",
+          "type": "939992bb",
+          "offset": 80,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "000000fa",
+          "unsigned": 250
+        },
+        {
+          "key": "419c66c9",
+          "type": "3c16ec5e",
+          "offset": 20,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "3ecccccd",
+          "float": 0.4000000059604645
+        },
+        {
+          "key": "50b23fbc",
+          "type": "939992bb",
+          "offset": 36,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "000001f4",
+          "unsigned": 500
+        },
+        {
+          "key": "560c34cc",
+          "type": "939992bb",
+          "offset": 60,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "000000fa",
+          "unsigned": 250
+        },
+        {
+          "key": "64e9dc9e",
+          "type": "3c16ec5e",
+          "offset": 16,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "3d4ccccd",
+          "float": 0.05000000074505806
+        },
+        {
+          "key": "693ebff3",
+          "type": "939992bb",
+          "offset": 32,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "00000258",
+          "unsigned": 600
+        },
+        {
+          "key": "748eb252",
+          "type": "939992bb",
+          "offset": 84,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "000002bc",
+          "unsigned": 700
+        },
+        {
+          "key": "823fc1c5",
+          "type": "939992bb",
+          "offset": 72,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "000055f0",
+          "unsigned": 22000
+        },
+        {
+          "key": "84d1b9a4",
+          "type": "939992bb",
+          "offset": 48,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "00000172",
+          "unsigned": 370
+        },
+        {
+          "key": "8818c1fe",
+          "type": "939992bb",
+          "offset": 76,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "00000258",
+          "unsigned": 600
+        },
+        {
+          "key": "bdcb972f",
+          "type": "939992bb",
+          "offset": 56,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "00006d60",
+          "unsigned": 28000
+        },
+        {
+          "key": "d1172bd0",
+          "type": "939992bb",
+          "offset": 24,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "00000019",
+          "unsigned": 25
+        },
+        {
+          "key": "da0dfcde",
+          "type": "939992bb",
+          "offset": 40,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "000002bc",
+          "unsigned": 700
+        },
+        {
+          "key": "ed3007a0",
+          "type": "3c16ec5e",
+          "offset": 52,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "3d4ccccd",
+          "float": 0.05000000074505806
+        },
+        {
+          "key": "f1065907",
+          "type": "3c16ec5e",
+          "offset": 44,
+          "stride": 4,
+          "count": 1,
+          "flags": 518,
+          "word": "3f59999a",
+          "float": 0.8500000238418579
+        }
+      ]
+    }
+  ],
+  "schema": [
+    {
+      "key": "0c531256",
+      "type": "939992bb",
+      "offset": 64,
+      "stride": 4,
+      "count": 1,
+      "flags": 518
+    },
+    {
+      "key": "16d7a0b1",
+      "type": "939992bb",
+      "offset": 68,
+      "stride": 4,
+      "count": 1,
+      "flags": 518
+    },
+    {
+      "key": "1c9e97c6",
+      "type": "939992bb",
+      "offset": 28,
+      "stride": 4,
+      "count": 1,
+      "flags": 518
+    },
+    {
+      "key": "27d396ac",
+      "type": "939992bb",
+      "offset": 80,
+      "stride": 4,
+      "count": 1,
+      "flags": 518
+    },
+    {
+      "key": "3e1a0db6",
+      "type": "939992bb",
+      "offset": 0,
+      "stride": 4,
+      "count": 1,
+      "flags": 516
+    },
+    {
+      "key": "419c66c9",
+      "type": "3c16ec5e",
+      "offset": 20,
+      "stride": 4,
+      "count": 1,
+      "flags": 518
+    },
+    {
+      "key": "50b23fbc",
+      "type": "939992bb",
+      "offset": 36,
+      "stride": 4,
+      "count": 1,
+      "flags": 518
+    },
+    {
+      "key": "560c34cc",
+      "type": "939992bb",
+      "offset": 60,
+      "stride": 4,
+      "count": 1,
+      "flags": 518
+    },
+    {
+      "key": "64e9dc9e",
+      "type": "3c16ec5e",
+      "offset": 16,
+      "stride": 4,
+      "count": 1,
+      "flags": 518
+    },
+    {
+      "key": "68da6275",
+      "type": "a1e54784",
+      "offset": 0,
+      "stride": 64,
+      "count": 1,
+      "flags": 1028
+    },
+    {
+      "key": "693ebff3",
+      "type": "939992bb",
+      "offset": 32,
+      "stride": 4,
+      "count": 1,
+      "flags": 518
+    },
+    {
+      "key": "748eb252",
+      "type": "939992bb",
+      "offset": 84,
+      "stride": 4,
+      "count": 1,
+      "flags": 518
+    },
+    {
+      "key": "823fc1c5",
+      "type": "939992bb",
+      "offset": 72,
+      "stride": 4,
+      "count": 1,
+      "flags": 518
+    },
+    {
+      "key": "84d1b9a4",
+      "type": "939992bb",
+      "offset": 48,
+      "stride": 4,
+      "count": 1,
+      "flags": 518
+    },
+    {
+      "key": "8818c1fe",
+      "type": "939992bb",
+      "offset": 76,
+      "stride": 4,
+      "count": 1,
+      "flags": 518
+    },
+    {
+      "key": "bdcb972f",
+      "type": "939992bb",
+      "offset": 56,
+      "stride": 4,
+      "count": 1,
+      "flags": 518
+    },
+    {
+      "key": "bf49a7d9",
+      "type": "a502a824",
+      "offset": 0,
+      "stride": 16,
+      "count": 1,
+      "flags": 774
+    },
+    {
+      "key": "cb89b8c8",
+      "type": "640b1dd2",
+      "offset": 0,
+      "stride": 4,
+      "count": 1,
+      "flags": 260
+    },
+    {
+      "key": "d1172bd0",
+      "type": "939992bb",
+      "offset": 24,
+      "stride": 4,
+      "count": 1,
+      "flags": 518
+    },
+    {
+      "key": "da0dfcde",
+      "type": "939992bb",
+      "offset": 40,
+      "stride": 4,
+      "count": 1,
+      "flags": 518
+    },
+    {
+      "key": "ed3007a0",
+      "type": "3c16ec5e",
+      "offset": 52,
+      "stride": 4,
+      "count": 1,
+      "flags": 518
+    },
+    {
+      "key": "f040e6b0",
+      "type": "a1e54784",
+      "offset": 0,
+      "stride": 64,
+      "count": 2,
+      "flags": 1029
+    },
+    {
+      "key": "f1065907",
+      "type": "3c16ec5e",
+      "offset": 44,
+      "stride": 4,
+      "count": 1,
+      "flags": 518
+    },
+    {
+      "key": "f2d90101",
+      "type": "640b1dd2",
+      "offset": 0,
+      "stride": 4,
+      "count": 2,
+      "flags": 261
+    }
+  ],
+  "pvehicle_170d5554": {
+    "found": false,
+    "parent_chain": [
+      "4e085fb3",
+      "a6abc921",
+      "e3df4bfd",
+      "eec2271a"
+    ]
+  },
+  "selected_layout_words": [
+    "dbfe2886",
+    "e78703db",
+    "bb492972",
+    "00000000",
+    "3dcccccd",
+    "3d4ccccd",
+    "00000640",
+    "00000001",
+    "00000032",
+    "00000258",
+    "000001cc",
+    "3c23d70a",
+    "00000032",
+    "3ca3d70a",
+    "000057e4",
+    "00000064",
+    "00000001",
+    "00000064",
+    "00004650",
+    "00000190",
+    "0000005f",
+    "00000320"
+  ],
+  "selected_typed_dense": [
+    {
+      "key": "0c531256",
+      "type": "939992bb",
+      "offset": 64,
+      "stride": 4,
+      "count": 1,
+      "flags": 518,
+      "word": "00000001",
+      "unsigned": 1
+    },
+    {
+      "key": "16d7a0b1",
+      "type": "939992bb",
+      "offset": 68,
+      "stride": 4,
+      "count": 1,
+      "flags": 518,
+      "word": "00000064",
+      "unsigned": 100
+    },
+    {
+      "key": "1c9e97c6",
+      "type": "939992bb",
+      "offset": 28,
+      "stride": 4,
+      "count": 1,
+      "flags": 518,
+      "word": "00000001",
+      "unsigned": 1
+    },
+    {
+      "key": "27d396ac",
+      "type": "939992bb",
+      "offset": 80,
+      "stride": 4,
+      "count": 1,
+      "flags": 518,
+      "word": "0000005f",
+      "unsigned": 95
+    },
+    {
+      "key": "419c66c9",
+      "type": "3c16ec5e",
+      "offset": 20,
+      "stride": 4,
+      "count": 1,
+      "flags": 518,
+      "word": "3d4ccccd",
+      "float": 0.05000000074505806
+    },
+    {
+      "key": "50b23fbc",
+      "type": "939992bb",
+      "offset": 36,
+      "stride": 4,
+      "count": 1,
+      "flags": 518,
+      "word": "00000258",
+      "unsigned": 600
+    },
+    {
+      "key": "560c34cc",
+      "type": "939992bb",
+      "offset": 60,
+      "stride": 4,
+      "count": 1,
+      "flags": 518,
+      "word": "00000064",
+      "unsigned": 100
+    },
+    {
+      "key": "64e9dc9e",
+      "type": "3c16ec5e",
+      "offset": 16,
+      "stride": 4,
+      "count": 1,
+      "flags": 518,
+      "word": "3dcccccd",
+      "float": 0.10000000149011612
+    },
+    {
+      "key": "693ebff3",
+      "type": "939992bb",
+      "offset": 32,
+      "stride": 4,
+      "count": 1,
+      "flags": 518,
+      "word": "00000032",
+      "unsigned": 50
+    },
+    {
+      "key": "748eb252",
+      "type": "939992bb",
+      "offset": 84,
+      "stride": 4,
+      "count": 1,
+      "flags": 518,
+      "word": "00000320",
+      "unsigned": 800
+    },
+    {
+      "key": "823fc1c5",
+      "type": "939992bb",
+      "offset": 72,
+      "stride": 4,
+      "count": 1,
+      "flags": 518,
+      "word": "00004650",
+      "unsigned": 18000
+    },
+    {
+      "key": "84d1b9a4",
+      "type": "939992bb",
+      "offset": 48,
+      "stride": 4,
+      "count": 1,
+      "flags": 518,
+      "word": "00000032",
+      "unsigned": 50
+    },
+    {
+      "key": "8818c1fe",
+      "type": "939992bb",
+      "offset": 76,
+      "stride": 4,
+      "count": 1,
+      "flags": 518,
+      "word": "00000190",
+      "unsigned": 400
+    },
+    {
+      "key": "bdcb972f",
+      "type": "939992bb",
+      "offset": 56,
+      "stride": 4,
+      "count": 1,
+      "flags": 518,
+      "word": "000057e4",
+      "unsigned": 22500
+    },
+    {
+      "key": "d1172bd0",
+      "type": "939992bb",
+      "offset": 24,
+      "stride": 4,
+      "count": 1,
+      "flags": 518,
+      "word": "00000640",
+      "unsigned": 1600
+    },
+    {
+      "key": "da0dfcde",
+      "type": "939992bb",
+      "offset": 40,
+      "stride": 4,
+      "count": 1,
+      "flags": 518,
+      "word": "000001cc",
+      "unsigned": 460
+    },
+    {
+      "key": "ed3007a0",
+      "type": "3c16ec5e",
+      "offset": 52,
+      "stride": 4,
+      "count": 1,
+      "flags": 518,
+      "word": "3ca3d70a",
+      "float": 0.019999999552965164
+    },
+    {
+      "key": "f1065907",
+      "type": "3c16ec5e",
+      "offset": 44,
+      "stride": 4,
+      "count": 1,
+      "flags": 518,
+      "word": "3c23d70a",
+      "float": 0.009999999776482582
+    }
+  ]
+}

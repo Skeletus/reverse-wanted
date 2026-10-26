@@ -1,0 +1,46 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 006bef90
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[006bef90, 006befbd]]
+Type provenance: No analyst type refinements
+
+
+void __thiscall M5_0x6bef90(int param_1,int param_2)
+
+{
+  undefined4 uVar1;
+  undefined4 uVar2;
+  
+  func_0x006beeb0(param_2);
+  uVar1 = *(undefined4 *)(param_1 + 0x24);
+  uVar2 = *(undefined4 *)(param_1 + 0x28);
+  *(undefined4 *)(param_2 + 0x30) = *(undefined4 *)(param_1 + 0x20);
+  *(undefined4 *)(param_2 + 0x34) = uVar1;
+  *(undefined4 *)(param_2 + 0x3c) = 0x3f800000;
+  *(undefined4 *)(param_2 + 0x38) = uVar2;
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+006bef90 PUSH ESI
+006bef91 PUSH EDI
+006bef92 MOV EDI,dword ptr [ESP + 0xc]
+006bef96 PUSH EDI
+006bef97 MOV ESI,ECX
+006bef99 CALL 0x006beeb0
+  UNCONDITIONAL_CALL -> 006beeb0
+006bef9e FLD float ptr [ESI + 0x24]
+006befa1 FLD float ptr [ESI + 0x28]
+006befa4 MOV EAX,dword ptr [ESI + 0x20]
+006befa7 FXCH
+006befa9 MOV dword ptr [EDI + 0x30],EAX
+006befac FSTP float ptr [EDI + 0x34]
+006befaf MOV dword ptr [EDI + 0x3c],0x3f800000
+006befb6 FSTP float ptr [EDI + 0x38]
+006befb9 POP EDI
+006befba POP ESI
+006befbb RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)

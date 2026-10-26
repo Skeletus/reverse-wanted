@@ -1,0 +1,51 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+0081efb2 <.text+0x41dfb2>:
+  81efb2:	55                   	push   ebp
+  81efb3:	8b ec                	mov    ebp,esp
+  81efb5:	51                   	push   ecx
+  81efb6:	8b 45 08             	mov    eax,DWORD PTR [ebp+0x8]
+  81efb9:	53                   	push   ebx
+  81efba:	56                   	push   esi
+  81efbb:	8d 34 c0             	lea    esi,[eax+eax*8]
+  81efbe:	c1 e6 04             	shl    esi,0x4
+  81efc1:	03 35 f4 21 9c 00    	add    esi,DWORD PTR ds:0x9c21f4
+  81efc7:	0f b7 46 20          	movzx  eax,WORD PTR [esi+0x20]
+  81efcb:	89 45 08             	mov    DWORD PTR [ebp+0x8],eax
+  81efce:	0f b7 05 46 20 9c 00 	movzx  eax,WORD PTR ds:0x9c2046
+  81efd5:	db 45 08             	fild   DWORD PTR [ebp+0x8]
+  81efd8:	89 45 08             	mov    DWORD PTR [ebp+0x8],eax
+  81efdb:	d8 0d f8 10 89 00    	fmul   DWORD PTR ds:0x8910f8
+  81efe1:	0f b7 86 8e 00 00 00 	movzx  eax,WORD PTR [esi+0x8e]
+  81efe8:	da 75 08             	fidiv  DWORD PTR [ebp+0x8]
+  81efeb:	89 45 08             	mov    DWORD PTR [ebp+0x8],eax
+  81efee:	da 4d 08             	fimul  DWORD PTR [ebp+0x8]
+  81eff1:	d9 5d 08             	fstp   DWORD PTR [ebp+0x8]
+  81eff4:	d9 45 08             	fld    DWORD PTR [ebp+0x8]
+  81eff7:	db 5d fc             	fistp  DWORD PTR [ebp-0x4]
+  81effa:	33 db                	xor    ebx,ebx
+  81effc:	38 5e 23             	cmp    BYTE PTR [esi+0x23],bl
+  81efff:	76 1e                	jbe    0x81f01f
+  81f001:	57                   	push   edi
+  81f002:	8d 7e 04             	lea    edi,[esi+0x4]
+  81f005:	0f bf 07             	movsx  eax,WORD PTR [edi]
+  81f008:	ff 75 fc             	push   DWORD PTR [ebp-0x4]
+  81f00b:	50                   	push   eax
+  81f00c:	e8 f4 44 00 00       	call   0x823505
+  81f011:	0f b6 46 23          	movzx  eax,BYTE PTR [esi+0x23]
+  81f015:	43                   	inc    ebx
+  81f016:	47                   	inc    edi
+  81f017:	59                   	pop    ecx
+  81f018:	47                   	inc    edi
+  81f019:	3b d8                	cmp    ebx,eax
+  81f01b:	59                   	pop    ecx
+  81f01c:	7c e7                	jl     0x81f005
+  81f01e:	5f                   	pop    edi
+  81f01f:	5e                   	pop    esi
+  81f020:	33 c0                	xor    eax,eax
+  81f022:	5b                   	pop    ebx
+  81f023:	c9                   	leave

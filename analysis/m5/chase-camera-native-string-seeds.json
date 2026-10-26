@@ -1,0 +1,216 @@
+{
+  "sha256": "80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c",
+  "note": "PE raw pointer byte matches, not decoded instruction xrefs; image sections before rsrc have matching raw/RVA here",
+  "rows": [
+    {
+      "va": "0x8930af",
+      "string": "@CameraCutMoment",
+      "raw_pointer_candidates": []
+    },
+    {
+      "va": "0x894af8",
+      "string": "MICECameraFinished",
+      "raw_pointer_candidates": [
+        "0x469c7b"
+      ]
+    },
+    {
+      "va": "0x895088",
+      "string": "GenericCameras",
+      "raw_pointer_candidates": [
+        "0x86a4df"
+      ]
+    },
+    {
+      "va": "0x895098",
+      "string": "ReplayCameras",
+      "raw_pointer_candidates": [
+        "0x86a4cb"
+      ]
+    },
+    {
+      "va": "0x8950a8",
+      "string": "FmvCameras",
+      "raw_pointer_candidates": [
+        "0x86a4b7"
+      ]
+    },
+    {
+      "va": "0x8950b4",
+      "string": "NisCameras",
+      "raw_pointer_candidates": [
+        "0x86a4a3"
+      ]
+    },
+    {
+      "va": "0x895104",
+      "string": "CameraAI",
+      "raw_pointer_candidates": [
+        "0x480d7a",
+        "0x884ca1",
+        "0x884cbd"
+      ]
+    },
+    {
+      "va": "0x8951ec",
+      "string": "DebugWorldCameraMover",
+      "raw_pointer_candidates": [
+        "0x86a7b1"
+      ]
+    },
+    {
+      "va": "0x8952cc",
+      "string": "CubicCameraMover",
+      "raw_pointer_candidates": [
+        "0x86a9a0",
+        "0x86aa2f"
+      ]
+    },
+    {
+      "va": "0x8952e0",
+      "string": "CameraAnchor",
+      "raw_pointer_candidates": [
+        "0x86a98c",
+        "0x86aa1b",
+        "0x86aa9b",
+        "0x86ab0b",
+        "0x86ab70"
+      ]
+    },
+    {
+      "va": "0x8952f4",
+      "string": "RearViewMirrorCameraMover",
+      "raw_pointer_candidates": [
+        "0x86aa43"
+      ]
+    },
+    {
+      "va": "0x895310",
+      "string": "CameraMessagePort",
+      "raw_pointer_candidates": [
+        "0x484d79",
+        "0x685869"
+      ]
+    },
+    {
+      "va": "0x895324",
+      "string": "TrackCarCameraMover",
+      "raw_pointer_candidates": [
+        "0x86aaaf"
+      ]
+    },
+    {
+      "va": "0x895338",
+      "string": "TrackCopCameraMover",
+      "raw_pointer_candidates": [
+        "0x86ab1f"
+      ]
+    },
+    {
+      "va": "0x89534c",
+      "string": "ShowcaseCameraMover",
+      "raw_pointer_candidates": [
+        "0x86ab84"
+      ]
+    },
+    {
+      "va": "0x897bac",
+      "string": "FX_Camera",
+      "raw_pointer_candidates": [
+        "0x8f0320"
+      ]
+    },
+    {
+      "va": "0x8a3de8",
+      "string": "eFE_CameraScreen",
+      "raw_pointer_candidates": [
+        "0x8f5da0"
+      ]
+    },
+    {
+      "va": "0x8a51dc",
+      "string": "DetachCameraFromRacer",
+      "raw_pointer_candidates": [
+        "0x61e8de"
+      ]
+    },
+    {
+      "va": "0x8a52bc",
+      "string": "Camera",
+      "raw_pointer_candidates": [
+        "0x61e809"
+      ]
+    },
+    {
+      "va": "0x8a52c4",
+      "string": "SetGenericCamera",
+      "raw_pointer_candidates": [
+        "0x61e804"
+      ]
+    },
+    {
+      "va": "0x8a5f7c",
+      "string": "DEBUGACTION_TOGGLEDEMOCAMERAS",
+      "raw_pointer_candidates": [
+        "0x8f69ac"
+      ]
+    },
+    {
+      "va": "0x8a64ac",
+      "string": "CAMERAACTION_PULLBACK",
+      "raw_pointer_candidates": [
+        "0x8f67ec"
+      ]
+    },
+    {
+      "va": "0x8a64c4",
+      "string": "CAMERAACTION_LOOKBACK",
+      "raw_pointer_candidates": [
+        "0x8f67e4"
+      ]
+    },
+    {
+      "va": "0x8a64dc",
+      "string": "CAMERAACTION_ENABLE_ICE",
+      "raw_pointer_candidates": [
+        "0x8f67dc"
+      ]
+    },
+    {
+      "va": "0x8a64f4",
+      "string": "CAMERAACTION_DEBUG",
+      "raw_pointer_candidates": [
+        "0x8f67d4"
+      ]
+    },
+    {
+      "va": "0x8a6508",
+      "string": "CAMERAACTION_CHANGE",
+      "raw_pointer_candidates": [
+        "0x8f67cc"
+      ]
+    },
+    {
+      "va": "0x8a68f0",
+      "string": "ECameraPhotoFinish",
+      "raw_pointer_candidates": [
+        "0x620f31",
+        "0x640490"
+      ]
+    },
+    {
+      "va": "0x8a690c",
+      "string": "ECameraShake",
+      "raw_pointer_candidates": [
+        "0x620f61"
+      ]
+    },
+    {
+      "va": "0x8b7f5c",
+      "string": "SelectCarCameraMover",
+      "raw_pointer_candidates": [
+        "0x8838cf"
+      ]
+    }
+  ]
+}

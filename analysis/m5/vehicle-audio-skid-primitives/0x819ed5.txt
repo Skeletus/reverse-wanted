@@ -1,0 +1,54 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00819ed5
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00819ed5, 00819efa]]
+Type provenance: No analyst type refinements
+
+
+void M5_0x819ed5(byte *param_1)
+
+{
+  int iVar1;
+  byte *pbVar2;
+  int iVar3;
+  
+  iVar1 = *(int *)(param_1 + 4);
+  if (1 < *param_1) {
+    pbVar2 = param_1 + 8;
+    iVar3 = *param_1 - 1;
+    do {
+      if (iVar1 < *(int *)pbVar2) {
+        iVar1 = *(int *)pbVar2;
+      }
+      pbVar2 = pbVar2 + 4;
+      iVar3 = iVar3 + -1;
+    } while (iVar3 != 0);
+  }
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+00819ed5 MOV ECX,dword ptr [ESP + 0x4]
+00819ed9 MOVZX EDX,byte ptr [ECX]
+00819edc CMP EDX,0x1
+00819edf MOV EAX,dword ptr [ECX + 0x4]
+00819ee2 JLE 0x00819efa
+  CONDITIONAL_JUMP -> 00819efa
+00819ee4 PUSH ESI
+00819ee5 ADD ECX,0x8
+00819ee8 LEA ESI,[EDX + -0x1]
+00819eeb MOV EDX,dword ptr [ECX]
+00819eed CMP EDX,EAX
+00819eef JLE 0x00819ef3
+  CONDITIONAL_JUMP -> 00819ef3
+00819ef1 MOV EAX,EDX
+00819ef3 ADD ECX,0x4
+00819ef6 DEC ESI
+00819ef7 JNZ 0x00819eeb
+  CONDITIONAL_JUMP -> 00819eeb
+00819ef9 POP ESI
+00819efa RET
+
+ENTRY XREFS (bounded to decoded seeds)

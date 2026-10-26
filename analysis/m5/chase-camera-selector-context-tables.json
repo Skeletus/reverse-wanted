@@ -1,0 +1,75 @@
+{
+  "sha256": "80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c",
+  "authority": "Read SHA-bound camera image words and raw pointer candidates; no execution.\n\nByte matches are not decoded cross-references. Bounded Ghidra must establish\ninstruction ownership and call semantics before a candidate is evidence of use.\n",
+  "rows": [
+    {
+      "address": "0x894cc8",
+      "raw_hex": "b08b460000aa4700c0d34700f0874600e0414700a041470090094700b041470050b04600a0af4600d0af460090af4600",
+      "words": [
+        "0x468bb0",
+        "0x47aa00",
+        "0x47d3c0",
+        "0x4687f0",
+        "0x4741e0",
+        "0x4741a0",
+        "0x470990",
+        "0x4741b0",
+        "0x46b050",
+        "0x46afa0",
+        "0x46afd0",
+        "0x46af90"
+      ],
+      "floats": [
+        "6.47859516414364e-39",
+        "6.581304736384792e-39",
+        "6.596281814371496e-39",
+        "6.477249917617888e-39",
+        "6.54395172451975e-39",
+        "6.543862041418033e-39",
+        "6.523750605858043e-39",
+        "6.543884462193462e-39",
+        "6.49173373854515e-39",
+        "6.491487110015429e-39",
+        "6.491554372341716e-39",
+        "6.49146468924e-39"
+      ],
+      "raw_pointer_candidates": [
+        "0x47411f",
+        "0x481c44"
+      ]
+    },
+    {
+      "address": "0x86aa30",
+      "raw_hex": "5289008b459c50e80481deff83c40cc36a0068f45289008b459850e8f080deff83c40cc3b87cc88c00e972a2f5ffcccc",
+      "words": [
+        "0x8b008952",
+        "0xe8509c45",
+        "0xffde8104",
+        "0xc30cc483",
+        "0xf468006a",
+        "0x8b008952",
+        "0xe8509845",
+        "0xffde80f0",
+        "0xc30cc483",
+        "0x8cc87cb8",
+        "0xa272e900",
+        "0xccccfff5"
+      ],
+      "floats": [
+        "-2.4755211609178636e-32",
+        "-3.940539569945494e+24",
+        "nan",
+        "-140.7676239013672",
+        "-7.352424739778482e+31",
+        "-2.4755211609178636e-32",
+        "-3.9402444220403147e+24",
+        "nan",
+        "-140.7676239013672",
+        "-3.088994147746188e-31",
+        "-3.2920464890630417e-18",
+        "-107478952.0"
+      ],
+      "raw_pointer_candidates": []
+    }
+  ]
+}

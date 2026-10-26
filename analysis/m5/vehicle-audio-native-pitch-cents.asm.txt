@@ -1,0 +1,65 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+004e4060 <.text+0xe3060>:
+  4e4060:	8b 4c 24 04          	mov    ecx,DWORD PTR [esp+0x4]
+  4e4064:	d9 05 6c 09 89 00    	fld    DWORD PTR ds:0x89096c
+  4e406a:	85 c9                	test   ecx,ecx
+  4e406c:	53                   	push   ebx
+  4e406d:	0f 9c c3             	setl   bl
+  4e4070:	81 f9 b0 04 00 00    	cmp    ecx,0x4b0
+  4e4076:	7c 1f                	jl     0x4e4097
+  4e4078:	b8 b5 81 4e 1b       	mov    eax,0x1b4e81b5
+  4e407d:	f7 e1                	mul    ecx
+  4e407f:	c1 ea 07             	shr    edx,0x7
+  4e4082:	8b c2                	mov    eax,edx
+  4e4084:	69 c0 50 fb ff ff    	imul   eax,eax,0xfffffb50
+  4e408a:	03 c8                	add    ecx,eax
+  4e408c:	8d 64 24 00          	lea    esp,[esp+0x0]
+  4e4090:	4a                   	dec    edx
+  4e4091:	d9 c0                	fld    st(0)
+  4e4093:	de c1                	faddp  st(1),st
+  4e4095:	75 f9                	jne    0x4e4090
+  4e4097:	81 f9 50 fb ff ff    	cmp    ecx,0xfffffb50
+  4e409d:	7f 28                	jg     0x4e40c7
+  4e409f:	ba 50 fb ff ff       	mov    edx,0xfffffb50
+  4e40a4:	2b d1                	sub    edx,ecx
+  4e40a6:	b8 b5 81 4e 1b       	mov    eax,0x1b4e81b5
+  4e40ab:	f7 e2                	mul    edx
+  4e40ad:	c1 ea 07             	shr    edx,0x7
+  4e40b0:	42                   	inc    edx
+  4e40b1:	8b c2                	mov    eax,edx
+  4e40b3:	69 c0 b0 04 00 00    	imul   eax,eax,0x4b0
+  4e40b9:	03 c8                	add    ecx,eax
+  4e40bb:	eb 03                	jmp    0x4e40c0
+  4e40bd:	8d 49 00             	lea    ecx,[ecx+0x0]
+  4e40c0:	4a                   	dec    edx
+  4e40c1:	d9 c0                	fld    st(0)
+  4e40c3:	de c1                	faddp  st(1),st
+  4e40c5:	75 f9                	jne    0x4e40c0
+  4e40c7:	84 db                	test   bl,bl
+  4e40c9:	5b                   	pop    ebx
+  4e40ca:	75 1b                	jne    0x4e40e7
+  4e40cc:	8b c1                	mov    eax,ecx
+  4e40ce:	99                   	cdq
+  4e40cf:	b9 64 00 00 00       	mov    ecx,0x64
+  4e40d4:	f7 f9                	idiv   ecx
+  4e40d6:	d9 04 95 88 1d 8f 00 	fld    DWORD PTR [edx*4+0x8f1d88]
+  4e40dd:	d8 0c 85 54 1d 8f 00 	fmul   DWORD PTR [eax*4+0x8f1d54]
+  4e40e4:	de c9                	fmulp  st(1),st
+  4e40e6:	c3                   	ret
+  4e40e7:	f7 d9                	neg    ecx
+  4e40e9:	d9 05 6c 09 89 00    	fld    DWORD PTR ds:0x89096c
+  4e40ef:	8b c1                	mov    eax,ecx
+  4e40f1:	99                   	cdq
+  4e40f2:	b9 64 00 00 00       	mov    ecx,0x64
+  4e40f7:	f7 f9                	idiv   ecx
+  4e40f9:	d8 34 85 54 1d 8f 00 	fdiv   DWORD PTR [eax*4+0x8f1d54]
+  4e4100:	de f1                	fdivrp st(1),st
+  4e4102:	d9 05 6c 09 89 00    	fld    DWORD PTR ds:0x89096c
+  4e4108:	d8 34 95 88 1d 8f 00 	fdiv   DWORD PTR [edx*4+0x8f1d88]
+  4e410f:	de c9                	fmulp  st(1),st
+  4e4111:	c3                   	ret

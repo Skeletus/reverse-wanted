@@ -1,0 +1,854 @@
+{
+  "assertions_passed": true,
+  "scenarios": [
+    {
+      "scenario": "automatic_accel_coast_brake",
+      "ticks": 1200,
+      "checked_columns": 247,
+      "changed_existing_columns": [],
+      "existing_stems": [
+        {
+          "name": "gin_acceleration",
+          "identical": true,
+          "sha256": "df8b9e10ecd50884f4cb3bfe60b769b04e8b986034fe493565285f259399b59d"
+        },
+        {
+          "name": "gin_deceleration",
+          "identical": true,
+          "sha256": "6208e8191677c6115fca6be0f3a256ffd7bb098595a75224e8accaed5b8a5dd0"
+        },
+        {
+          "name": "car66",
+          "identical": true,
+          "sha256": "9606d9221cfa085962fb023e01424ccb9e30ba5a05ad3a600ef575fb5e6398d1"
+        },
+        {
+          "name": "tires",
+          "identical": true,
+          "sha256": "78e7ae75ac477e257c97c7a15aedf0f122f00da5522d9fde63635c404c70b9ab"
+        }
+      ]
+    },
+    {
+      "scenario": "brake_wheel_lock_handbrake",
+      "ticks": 600,
+      "checked_columns": 247,
+      "changed_existing_columns": [],
+      "existing_stems": [
+        {
+          "name": "gin_acceleration",
+          "identical": true,
+          "sha256": "6d4e6218e911aaf7a38cd365dc9d88be75da74f933a6a70470bbe20962db80f9"
+        },
+        {
+          "name": "gin_deceleration",
+          "identical": true,
+          "sha256": "3accf5bd1ec84aa6dd383ec27a909061dbf86a53d7b5f7f38936cf7948b2a3f6"
+        },
+        {
+          "name": "car66",
+          "identical": true,
+          "sha256": "c8bd67446a65c59e086a3b08bf1561c38dd1df332dbe40768d4b90aa59e43666"
+        },
+        {
+          "name": "tires",
+          "identical": true,
+          "sha256": "e26866107edf0c9f0b3dd88240657d2f8dafa64301ff8bf9283c8b8ccd88d6f3"
+        }
+      ]
+    },
+    {
+      "scenario": "corner_100_kmh",
+      "ticks": 300,
+      "checked_columns": 247,
+      "changed_existing_columns": [],
+      "existing_stems": [
+        {
+          "name": "gin_acceleration",
+          "identical": true,
+          "sha256": "be8a5b45a6c1b832d2bb5f485e410252aca072d84ea828f619663fe79422b4be"
+        },
+        {
+          "name": "gin_deceleration",
+          "identical": true,
+          "sha256": "910545c9d31b688d90caa978cdd6532b539be5010f0282a9f89c552864f7ebc1"
+        },
+        {
+          "name": "car66",
+          "identical": true,
+          "sha256": "37a124f6e161f06a68a3ac4fedbaf7baa04e35f444093f27b6664dd51d996bfb"
+        },
+        {
+          "name": "tires",
+          "identical": true,
+          "sha256": "5cf49afe0e8d1e6f114de26636d66257fe2ece739931a664e57a70962fc1cfd3"
+        }
+      ]
+    },
+    {
+      "scenario": "corner_160_kmh",
+      "ticks": 300,
+      "checked_columns": 247,
+      "changed_existing_columns": [],
+      "existing_stems": [
+        {
+          "name": "gin_acceleration",
+          "identical": true,
+          "sha256": "a364bab757c1eaf8ab99c985177e7e390d721c4d7dc4c6b83a5b125bb453c0c1"
+        },
+        {
+          "name": "gin_deceleration",
+          "identical": true,
+          "sha256": "2395824dc6a0c7c0856cb961697d44a041705cb561a86893f11f144c0f4511c4"
+        },
+        {
+          "name": "car66",
+          "identical": true,
+          "sha256": "722f8a1aa6601b6002dfd4a0644650eb692a931fcce28eb079252d6bb058315b"
+        },
+        {
+          "name": "tires",
+          "identical": true,
+          "sha256": "4fd1ebac459ab7101489380b065ecda553dbd010ceebdea1bd055961c91020eb"
+        }
+      ]
+    },
+    {
+      "scenario": "corner_40_kmh",
+      "ticks": 300,
+      "checked_columns": 247,
+      "changed_existing_columns": [],
+      "existing_stems": [
+        {
+          "name": "gin_acceleration",
+          "identical": true,
+          "sha256": "3a493f4c222051fb1ee49fad0b6dd968043620a74be4816b9887548074bf8669"
+        },
+        {
+          "name": "gin_deceleration",
+          "identical": true,
+          "sha256": "517d993494c2502f5f57376a44a627cd16d075b94291952995acb6074cdb0ebb"
+        },
+        {
+          "name": "car66",
+          "identical": true,
+          "sha256": "1b4deb37bcb0775a1f7d1e616ac21a34d37710ad54e03c5034828651330bd6e7"
+        },
+        {
+          "name": "tires",
+          "identical": true,
+          "sha256": "55fe9bf7b2807161bea1e583aa7128eee45123a78a4398c290ea251006fefbda"
+        }
+      ]
+    },
+    {
+      "scenario": "first_gear_high_rpm",
+      "ticks": 720,
+      "checked_columns": 247,
+      "changed_existing_columns": [],
+      "existing_stems": [
+        {
+          "name": "gin_acceleration",
+          "identical": true,
+          "sha256": "bb4602ef31feb264e9b2dd02e00bcc3d78ad3ee74f5a909a0e3088a2856963df"
+        },
+        {
+          "name": "gin_deceleration",
+          "identical": true,
+          "sha256": "c03cdcc42caf2a797a3e82d6484b04c183cd85e3c7e450fd5ada9c095fa38736"
+        },
+        {
+          "name": "car66",
+          "identical": true,
+          "sha256": "0921682e582b1806d5fbb5ce4f495d9ad160cb63c8d27891a86a46820e3f2553"
+        },
+        {
+          "name": "tires",
+          "identical": true,
+          "sha256": "61bc50625de6da18419a82ed4a09217cd404bbb9b274728121aa97dde3ec3f65"
+        }
+      ]
+    },
+    {
+      "scenario": "gentle_acceleration",
+      "ticks": 600,
+      "checked_columns": 247,
+      "changed_existing_columns": [],
+      "existing_stems": [
+        {
+          "name": "gin_acceleration",
+          "identical": true,
+          "sha256": "78a2ba52d471dca1dd0698e6b86deacc87499c5750b5753f5599d862cee97257"
+        },
+        {
+          "name": "gin_deceleration",
+          "identical": true,
+          "sha256": "cf390d144e63c4a620574b33119b5ce08b534ed17cabb7a8022cd9ef7098207d"
+        },
+        {
+          "name": "car66",
+          "identical": true,
+          "sha256": "55e29d1798877b4eb0b44fed298d6fb89d3cafec2779615452bdc6edc8f38cfb"
+        },
+        {
+          "name": "tires",
+          "identical": true,
+          "sha256": "5f66f400e70777bfca9aadf618ee2ceeb21e586e0f1ddeb0ea33a9849cacc301"
+        }
+      ]
+    },
+    {
+      "scenario": "idle",
+      "ticks": 360,
+      "checked_columns": 247,
+      "changed_existing_columns": [],
+      "existing_stems": [
+        {
+          "name": "gin_acceleration",
+          "identical": true,
+          "sha256": "95ac08420c8515ebbc39e2604c2c365463b64d903bd75d8ab4b1cc8f952ed3eb"
+        },
+        {
+          "name": "gin_deceleration",
+          "identical": true,
+          "sha256": "96e6a040dbc5d18d9cd073fe0d2130c00406cd4c2d7efbced9e394f932a0672b"
+        },
+        {
+          "name": "car66",
+          "identical": true,
+          "sha256": "01ad4b8e647bfb44c2066c97464437bcacdc77dedac3936414459a0fe2adb621"
+        },
+        {
+          "name": "tires",
+          "identical": true,
+          "sha256": "da058c46f3a85f8f1fb8b5a02876906c15da9eccf8aad81f8c69f4b8b9c90775"
+        }
+      ]
+    },
+    {
+      "scenario": "manual_79_128_kmh_shifts",
+      "ticks": 960,
+      "checked_columns": 247,
+      "changed_existing_columns": [],
+      "existing_stems": [
+        {
+          "name": "gin_acceleration",
+          "identical": true,
+          "sha256": "cb1ef15d2064ca884fa8579a75669cc3a987d3f40446720ebf1f977bf90d2aaa"
+        },
+        {
+          "name": "gin_deceleration",
+          "identical": true,
+          "sha256": "0bf181fe991ef3e2500033e4a5f033d035123afdfdb8453f34c17fb6771ac4b0"
+        },
+        {
+          "name": "car66",
+          "identical": true,
+          "sha256": "b1ffc6b9ca04b49fe86ad65dbdd776159f1a5290601b63ace07be9e7cabf4b36"
+        },
+        {
+          "name": "tires",
+          "identical": true,
+          "sha256": "b539370b31a687e6a165f992a43c2010f326b7f61ef327a1df5c6459329ae15b"
+        }
+      ]
+    },
+    {
+      "scenario": "stationary_steering",
+      "ticks": 360,
+      "checked_columns": 247,
+      "changed_existing_columns": [],
+      "existing_stems": [
+        {
+          "name": "gin_acceleration",
+          "identical": true,
+          "sha256": "95ac08420c8515ebbc39e2604c2c365463b64d903bd75d8ab4b1cc8f952ed3eb"
+        },
+        {
+          "name": "gin_deceleration",
+          "identical": true,
+          "sha256": "96e6a040dbc5d18d9cd073fe0d2130c00406cd4c2d7efbced9e394f932a0672b"
+        },
+        {
+          "name": "car66",
+          "identical": true,
+          "sha256": "01ad4b8e647bfb44c2066c97464437bcacdc77dedac3936414459a0fe2adb621"
+        },
+        {
+          "name": "tires",
+          "identical": true,
+          "sha256": "da058c46f3a85f8f1fb8b5a02876906c15da9eccf8aad81f8c69f4b8b9c90775"
+        }
+      ]
+    },
+    {
+      "scenario": "stop_pause_reset_resume",
+      "ticks": 720,
+      "checked_columns": 247,
+      "changed_existing_columns": [],
+      "existing_stems": [
+        {
+          "name": "gin_acceleration",
+          "identical": true,
+          "sha256": "8d3ac0dd09576cc45e61ef8e7caa4e971e3e17aa2c4f35c3fc19bdba529f4b0a"
+        },
+        {
+          "name": "gin_deceleration",
+          "identical": true,
+          "sha256": "d80a488b50af1b1e295b0a78634f34aeebb042737bef8c2873d448a0ec1de7c3"
+        },
+        {
+          "name": "car66",
+          "identical": true,
+          "sha256": "5f7856e8544369bc583efb26d51f95f627fe711e8cfd0d61bc0d83f59211a9cd"
+        },
+        {
+          "name": "tires",
+          "identical": true,
+          "sha256": "ed4d69bca0a37c91b6d013b9a82c5976370b87201126341655cb912e0d9dc1d2"
+        }
+      ]
+    }
+  ],
+  "changed_preexisting_rust_files": [
+    "crates\\nfsmw-drive\\src\\audio.rs",
+    "crates\\nfsmw-drive\\src\\audio_assets.rs",
+    "crates\\nfsmw-drive\\src\\audio_mix.rs",
+    "crates\\nfsmw-drive\\src\\audio_scenarios.rs",
+    "crates\\nfsmw-drive\\src\\main.rs"
+  ],
+  "total_ticks": 6420,
+  "summary_before": [
+    {
+      "scenario": "idle",
+      "frames": "144000",
+      "seconds": "3.000000000",
+      "peak_before_saturation": "0.425792158",
+      "rms_before_saturation": "0.187690342",
+      "clipped_channel_samples": "0",
+      "max_adjacent_delta": "0.008192215",
+      "active_tire_ticks": "0",
+      "tire_starts": "0",
+      "gear_changes": "0",
+      "max_crank_rpm": "799.999938965",
+      "max_kmh": "0.000000000",
+      "max_mapped_rpm": "1500.000000000",
+      "grain_rejections": "0",
+      "invalid_commands": "0",
+      "collision_steps": "0",
+      "boundary_steps": "0"
+    },
+    {
+      "scenario": "stationary_steering",
+      "frames": "144000",
+      "seconds": "3.000000000",
+      "peak_before_saturation": "0.425792158",
+      "rms_before_saturation": "0.187690342",
+      "clipped_channel_samples": "0",
+      "max_adjacent_delta": "0.008192215",
+      "active_tire_ticks": "0",
+      "tire_starts": "0",
+      "gear_changes": "0",
+      "max_crank_rpm": "799.999938965",
+      "max_kmh": "0.000000000",
+      "max_mapped_rpm": "1500.000000000",
+      "grain_rejections": "0",
+      "invalid_commands": "0",
+      "collision_steps": "0",
+      "boundary_steps": "0"
+    },
+    {
+      "scenario": "gentle_acceleration",
+      "frames": "240000",
+      "seconds": "5.000000000",
+      "peak_before_saturation": "0.709479213",
+      "rms_before_saturation": "0.245274982",
+      "clipped_channel_samples": "0",
+      "max_adjacent_delta": "0.031792998",
+      "active_tire_ticks": "567",
+      "tire_starts": "1",
+      "gear_changes": "0",
+      "max_crank_rpm": "895.123779297",
+      "max_kmh": "0.860862076",
+      "max_mapped_rpm": "1577.035156250",
+      "grain_rejections": "0",
+      "invalid_commands": "0",
+      "collision_steps": "0",
+      "boundary_steps": "0"
+    },
+    {
+      "scenario": "automatic_accel_coast_brake",
+      "frames": "480000",
+      "seconds": "10.000000000",
+      "peak_before_saturation": "1.456302285",
+      "rms_before_saturation": "0.311164392",
+      "clipped_channel_samples": "1358",
+      "max_adjacent_delta": "0.396302193",
+      "active_tire_ticks": "1152",
+      "tire_starts": "2",
+      "gear_changes": "8",
+      "max_crank_rpm": "8398.881835938",
+      "max_kmh": "200.348983765",
+      "max_mapped_rpm": "7784.000000000",
+      "grain_rejections": "0",
+      "invalid_commands": "0",
+      "collision_steps": "0",
+      "boundary_steps": "0"
+    },
+    {
+      "scenario": "manual_79_128_kmh_shifts",
+      "frames": "384000",
+      "seconds": "8.000000000",
+      "peak_before_saturation": "1.348025322",
+      "rms_before_saturation": "0.368315004",
+      "clipped_channel_samples": "2398",
+      "max_adjacent_delta": "0.341404617",
+      "active_tire_ticks": "644",
+      "tire_starts": "2",
+      "gear_changes": "3",
+      "max_crank_rpm": "8500.000000000",
+      "max_kmh": "198.214691162",
+      "max_mapped_rpm": "7784.000000000",
+      "grain_rejections": "0",
+      "invalid_commands": "0",
+      "collision_steps": "0",
+      "boundary_steps": "0"
+    },
+    {
+      "scenario": "first_gear_high_rpm",
+      "frames": "288000",
+      "seconds": "6.000000000",
+      "peak_before_saturation": "1.348025322",
+      "rms_before_saturation": "0.357050908",
+      "clipped_channel_samples": "1316",
+      "max_adjacent_delta": "0.292266667",
+      "active_tire_ticks": "601",
+      "tire_starts": "9",
+      "gear_changes": "0",
+      "max_crank_rpm": "8500.000000000",
+      "max_kmh": "82.027244568",
+      "max_mapped_rpm": "7783.999023438",
+      "grain_rejections": "0",
+      "invalid_commands": "0",
+      "collision_steps": "0",
+      "boundary_steps": "0"
+    },
+    {
+      "scenario": "corner_40_kmh",
+      "frames": "120000",
+      "seconds": "2.500000000",
+      "peak_before_saturation": "1.148830056",
+      "rms_before_saturation": "0.266068953",
+      "clipped_channel_samples": "40",
+      "max_adjacent_delta": "0.215318590",
+      "active_tire_ticks": "156",
+      "tire_starts": "2",
+      "gear_changes": "1",
+      "max_crank_rpm": "5613.258789062",
+      "max_kmh": "43.874263763",
+      "max_mapped_rpm": "7270.846679688",
+      "grain_rejections": "0",
+      "invalid_commands": "0",
+      "collision_steps": "0",
+      "boundary_steps": "0"
+    },
+    {
+      "scenario": "corner_100_kmh",
+      "frames": "120000",
+      "seconds": "2.500000000",
+      "peak_before_saturation": "0.894050419",
+      "rms_before_saturation": "0.212784111",
+      "clipped_channel_samples": "0",
+      "max_adjacent_delta": "0.244260699",
+      "active_tire_ticks": "297",
+      "tire_starts": "3",
+      "gear_changes": "1",
+      "max_crank_rpm": "6953.145996094",
+      "max_kmh": "100.590484619",
+      "max_mapped_rpm": "7049.464843750",
+      "grain_rejections": "0",
+      "invalid_commands": "0",
+      "collision_steps": "0",
+      "boundary_steps": "0"
+    },
+    {
+      "scenario": "corner_160_kmh",
+      "frames": "120000",
+      "seconds": "2.500000000",
+      "peak_before_saturation": "0.924862564",
+      "rms_before_saturation": "0.168167459",
+      "clipped_channel_samples": "0",
+      "max_adjacent_delta": "0.179809228",
+      "active_tire_ticks": "300",
+      "tire_starts": "3",
+      "gear_changes": "1",
+      "max_crank_rpm": "7246.674316406",
+      "max_kmh": "160.383560181",
+      "max_mapped_rpm": "6839.267089844",
+      "grain_rejections": "0",
+      "invalid_commands": "0",
+      "collision_steps": "0",
+      "boundary_steps": "0"
+    },
+    {
+      "scenario": "brake_wheel_lock_handbrake",
+      "frames": "240000",
+      "seconds": "5.000000000",
+      "peak_before_saturation": "1.190032363",
+      "rms_before_saturation": "0.258145339",
+      "clipped_channel_samples": "416",
+      "max_adjacent_delta": "0.244260699",
+      "active_tire_ticks": "454",
+      "tire_starts": "3",
+      "gear_changes": "3",
+      "max_crank_rpm": "6953.145996094",
+      "max_kmh": "100.590484619",
+      "max_mapped_rpm": "7049.464843750",
+      "grain_rejections": "0",
+      "invalid_commands": "0",
+      "collision_steps": "0",
+      "boundary_steps": "0"
+    },
+    {
+      "scenario": "stop_pause_reset_resume",
+      "frames": "288000",
+      "seconds": "6.000000000",
+      "peak_before_saturation": "1.334491730",
+      "rms_before_saturation": "0.293499610",
+      "clipped_channel_samples": "1122",
+      "max_adjacent_delta": "0.335497171",
+      "active_tire_ticks": "355",
+      "tire_starts": "6",
+      "gear_changes": "4",
+      "max_crank_rpm": "8350.513671875",
+      "max_kmh": "36.887718201",
+      "max_mapped_rpm": "7627.506347656",
+      "grain_rejections": "0",
+      "invalid_commands": "0",
+      "collision_steps": "0",
+      "boundary_steps": "0"
+    }
+  ],
+  "summary_after": [
+    {
+      "scenario": "idle",
+      "frames": "144000",
+      "seconds": "3.000000000",
+      "peak_before_saturation": "0.817908883",
+      "rms_before_saturation": "0.227287755",
+      "clipped_channel_samples": "0",
+      "max_adjacent_delta": "0.029177748",
+      "active_tire_ticks": "0",
+      "tire_starts": "0",
+      "gear_changes": "0",
+      "max_crank_rpm": "799.999938965",
+      "max_kmh": "0.000000000",
+      "max_mapped_rpm": "1500.000000000",
+      "grain_rejections": "0",
+      "invalid_commands": "0",
+      "collision_steps": "0",
+      "boundary_steps": "0"
+    },
+    {
+      "scenario": "stationary_steering",
+      "frames": "144000",
+      "seconds": "3.000000000",
+      "peak_before_saturation": "0.817908883",
+      "rms_before_saturation": "0.227287755",
+      "clipped_channel_samples": "0",
+      "max_adjacent_delta": "0.029177748",
+      "active_tire_ticks": "0",
+      "tire_starts": "0",
+      "gear_changes": "0",
+      "max_crank_rpm": "799.999938965",
+      "max_kmh": "0.000000000",
+      "max_mapped_rpm": "1500.000000000",
+      "grain_rejections": "0",
+      "invalid_commands": "0",
+      "collision_steps": "0",
+      "boundary_steps": "0"
+    },
+    {
+      "scenario": "gentle_acceleration",
+      "frames": "240000",
+      "seconds": "5.000000000",
+      "peak_before_saturation": "1.087463975",
+      "rms_before_saturation": "0.275263412",
+      "clipped_channel_samples": "28",
+      "max_adjacent_delta": "0.043158993",
+      "active_tire_ticks": "567",
+      "tire_starts": "1",
+      "gear_changes": "0",
+      "max_crank_rpm": "895.123779297",
+      "max_kmh": "0.860862076",
+      "max_mapped_rpm": "1577.035156250",
+      "grain_rejections": "0",
+      "invalid_commands": "0",
+      "collision_steps": "0",
+      "boundary_steps": "0"
+    },
+    {
+      "scenario": "automatic_accel_coast_brake",
+      "frames": "480000",
+      "seconds": "10.000000000",
+      "peak_before_saturation": "1.544476032",
+      "rms_before_saturation": "0.335978293",
+      "clipped_channel_samples": "3240",
+      "max_adjacent_delta": "0.402318060",
+      "active_tire_ticks": "1152",
+      "tire_starts": "2",
+      "gear_changes": "8",
+      "max_crank_rpm": "8398.881835938",
+      "max_kmh": "200.348983765",
+      "max_mapped_rpm": "7784.000000000",
+      "grain_rejections": "0",
+      "invalid_commands": "0",
+      "collision_steps": "0",
+      "boundary_steps": "0"
+    },
+    {
+      "scenario": "manual_79_128_kmh_shifts",
+      "frames": "384000",
+      "seconds": "8.000000000",
+      "peak_before_saturation": "1.504062176",
+      "rms_before_saturation": "0.389967489",
+      "clipped_channel_samples": "5482",
+      "max_adjacent_delta": "0.367996663",
+      "active_tire_ticks": "644",
+      "tire_starts": "2",
+      "gear_changes": "3",
+      "max_crank_rpm": "8500.000000000",
+      "max_kmh": "198.214691162",
+      "max_mapped_rpm": "7784.000000000",
+      "grain_rejections": "0",
+      "invalid_commands": "0",
+      "collision_steps": "0",
+      "boundary_steps": "0"
+    },
+    {
+      "scenario": "first_gear_high_rpm",
+      "frames": "288000",
+      "seconds": "6.000000000",
+      "peak_before_saturation": "1.504062176",
+      "rms_before_saturation": "0.379384673",
+      "clipped_channel_samples": "2528",
+      "max_adjacent_delta": "0.308941215",
+      "active_tire_ticks": "601",
+      "tire_starts": "9",
+      "gear_changes": "0",
+      "max_crank_rpm": "8500.000000000",
+      "max_kmh": "82.027244568",
+      "max_mapped_rpm": "7783.999023438",
+      "grain_rejections": "0",
+      "invalid_commands": "0",
+      "collision_steps": "0",
+      "boundary_steps": "0"
+    },
+    {
+      "scenario": "corner_40_kmh",
+      "frames": "120000",
+      "seconds": "2.500000000",
+      "peak_before_saturation": "1.365988612",
+      "rms_before_saturation": "0.293463335",
+      "clipped_channel_samples": "170",
+      "max_adjacent_delta": "0.250815541",
+      "active_tire_ticks": "156",
+      "tire_starts": "2",
+      "gear_changes": "1",
+      "max_crank_rpm": "5613.258789062",
+      "max_kmh": "43.874263763",
+      "max_mapped_rpm": "7270.846679688",
+      "grain_rejections": "0",
+      "invalid_commands": "0",
+      "collision_steps": "0",
+      "boundary_steps": "0"
+    },
+    {
+      "scenario": "corner_100_kmh",
+      "frames": "120000",
+      "seconds": "2.500000000",
+      "peak_before_saturation": "1.015146136",
+      "rms_before_saturation": "0.247092369",
+      "clipped_channel_samples": "2",
+      "max_adjacent_delta": "0.284179419",
+      "active_tire_ticks": "297",
+      "tire_starts": "3",
+      "gear_changes": "1",
+      "max_crank_rpm": "6953.145996094",
+      "max_kmh": "100.590484619",
+      "max_mapped_rpm": "7049.464843750",
+      "grain_rejections": "0",
+      "invalid_commands": "0",
+      "collision_steps": "0",
+      "boundary_steps": "0"
+    },
+    {
+      "scenario": "corner_160_kmh",
+      "frames": "120000",
+      "seconds": "2.500000000",
+      "peak_before_saturation": "1.104903817",
+      "rms_before_saturation": "0.210530447",
+      "clipped_channel_samples": "8",
+      "max_adjacent_delta": "0.260479748",
+      "active_tire_ticks": "300",
+      "tire_starts": "3",
+      "gear_changes": "1",
+      "max_crank_rpm": "7246.674316406",
+      "max_kmh": "160.383560181",
+      "max_mapped_rpm": "6839.267089844",
+      "grain_rejections": "0",
+      "invalid_commands": "0",
+      "collision_steps": "0",
+      "boundary_steps": "0"
+    },
+    {
+      "scenario": "brake_wheel_lock_handbrake",
+      "frames": "240000",
+      "seconds": "5.000000000",
+      "peak_before_saturation": "1.377824545",
+      "rms_before_saturation": "0.286327806",
+      "clipped_channel_samples": "700",
+      "max_adjacent_delta": "0.284179419",
+      "active_tire_ticks": "454",
+      "tire_starts": "3",
+      "gear_changes": "3",
+      "max_crank_rpm": "6953.145996094",
+      "max_kmh": "100.590484619",
+      "max_mapped_rpm": "7049.464843750",
+      "grain_rejections": "0",
+      "invalid_commands": "0",
+      "collision_steps": "0",
+      "boundary_steps": "0"
+    },
+    {
+      "scenario": "stop_pause_reset_resume",
+      "frames": "288000",
+      "seconds": "6.000000000",
+      "peak_before_saturation": "1.530592918",
+      "rms_before_saturation": "0.314733170",
+      "clipped_channel_samples": "2482",
+      "max_adjacent_delta": "0.336754948",
+      "active_tire_ticks": "355",
+      "tire_starts": "6",
+      "gear_changes": "4",
+      "max_crank_rpm": "8350.513671875",
+      "max_kmh": "36.887718201",
+      "max_mapped_rpm": "7627.506347656",
+      "grain_rejections": "0",
+      "invalid_commands": "0",
+      "collision_steps": "0",
+      "boundary_steps": "0"
+    }
+  ],
+  "limitations": "Same Rust fixture and inputs; unchanged stems/telemetry prove preservation, not original-game audible parity.",
+  "final_binary_capture_files_identical": [
+    "automatic_accel_coast_brake-stems\\car66.wav",
+    "automatic_accel_coast_brake-stems\\car_tranny.wav",
+    "automatic_accel_coast_brake-stems\\gin_acceleration.wav",
+    "automatic_accel_coast_brake-stems\\gin_deceleration.wav",
+    "automatic_accel_coast_brake-stems\\tires.wav",
+    "automatic_accel_coast_brake-tranny.csv",
+    "automatic_accel_coast_brake.csv",
+    "automatic_accel_coast_brake.wav",
+    "brake_wheel_lock_handbrake-stems\\car66.wav",
+    "brake_wheel_lock_handbrake-stems\\car_tranny.wav",
+    "brake_wheel_lock_handbrake-stems\\gin_acceleration.wav",
+    "brake_wheel_lock_handbrake-stems\\gin_deceleration.wav",
+    "brake_wheel_lock_handbrake-stems\\tires.wav",
+    "brake_wheel_lock_handbrake-tranny.csv",
+    "brake_wheel_lock_handbrake.csv",
+    "brake_wheel_lock_handbrake.wav",
+    "corner_100_kmh-stems\\car66.wav",
+    "corner_100_kmh-stems\\car_tranny.wav",
+    "corner_100_kmh-stems\\gin_acceleration.wav",
+    "corner_100_kmh-stems\\gin_deceleration.wav",
+    "corner_100_kmh-stems\\tires.wav",
+    "corner_100_kmh-tranny.csv",
+    "corner_100_kmh.csv",
+    "corner_100_kmh.wav",
+    "corner_160_kmh-stems\\car66.wav",
+    "corner_160_kmh-stems\\car_tranny.wav",
+    "corner_160_kmh-stems\\gin_acceleration.wav",
+    "corner_160_kmh-stems\\gin_deceleration.wav",
+    "corner_160_kmh-stems\\tires.wav",
+    "corner_160_kmh-tranny.csv",
+    "corner_160_kmh.csv",
+    "corner_160_kmh.wav",
+    "corner_40_kmh-stems\\car66.wav",
+    "corner_40_kmh-stems\\car_tranny.wav",
+    "corner_40_kmh-stems\\gin_acceleration.wav",
+    "corner_40_kmh-stems\\gin_deceleration.wav",
+    "corner_40_kmh-stems\\tires.wav",
+    "corner_40_kmh-tranny.csv",
+    "corner_40_kmh.csv",
+    "corner_40_kmh.wav",
+    "first_gear_high_rpm-stems\\car66.wav",
+    "first_gear_high_rpm-stems\\car_tranny.wav",
+    "first_gear_high_rpm-stems\\gin_acceleration.wav",
+    "first_gear_high_rpm-stems\\gin_deceleration.wav",
+    "first_gear_high_rpm-stems\\tires.wav",
+    "first_gear_high_rpm-tranny.csv",
+    "first_gear_high_rpm.csv",
+    "first_gear_high_rpm.wav",
+    "gentle_acceleration-stems\\car66.wav",
+    "gentle_acceleration-stems\\car_tranny.wav",
+    "gentle_acceleration-stems\\gin_acceleration.wav",
+    "gentle_acceleration-stems\\gin_deceleration.wav",
+    "gentle_acceleration-stems\\tires.wav",
+    "gentle_acceleration-tranny.csv",
+    "gentle_acceleration.csv",
+    "gentle_acceleration.wav",
+    "idle-stems\\car66.wav",
+    "idle-stems\\car_tranny.wav",
+    "idle-stems\\gin_acceleration.wav",
+    "idle-stems\\gin_deceleration.wav",
+    "idle-stems\\tires.wav",
+    "idle-tranny.csv",
+    "idle.csv",
+    "idle.wav",
+    "manual_79_128_kmh_shifts-stems\\car66.wav",
+    "manual_79_128_kmh_shifts-stems\\car_tranny.wav",
+    "manual_79_128_kmh_shifts-stems\\gin_acceleration.wav",
+    "manual_79_128_kmh_shifts-stems\\gin_deceleration.wav",
+    "manual_79_128_kmh_shifts-stems\\tires.wav",
+    "manual_79_128_kmh_shifts-tranny.csv",
+    "manual_79_128_kmh_shifts.csv",
+    "manual_79_128_kmh_shifts.wav",
+    "stationary_steering-stems\\car66.wav",
+    "stationary_steering-stems\\car_tranny.wav",
+    "stationary_steering-stems\\gin_acceleration.wav",
+    "stationary_steering-stems\\gin_deceleration.wav",
+    "stationary_steering-stems\\tires.wav",
+    "stationary_steering-tranny.csv",
+    "stationary_steering.csv",
+    "stationary_steering.wav",
+    "stop_pause_reset_resume-stems\\car66.wav",
+    "stop_pause_reset_resume-stems\\car_tranny.wav",
+    "stop_pause_reset_resume-stems\\gin_acceleration.wav",
+    "stop_pause_reset_resume-stems\\gin_deceleration.wav",
+    "stop_pause_reset_resume-stems\\tires.wav",
+    "stop_pause_reset_resume-tranny.csv",
+    "stop_pause_reset_resume.csv",
+    "stop_pause_reset_resume.wav",
+    "summary.csv"
+  ],
+  "unchanged_body_roll_scenarios": [
+    "high_left.csv",
+    "high_left_powered.csv",
+    "high_right.csv",
+    "high_right_powered.csv",
+    "low_left.csv",
+    "low_left_powered.csv",
+    "low_right.csv",
+    "low_right_powered.csv",
+    "medium_left.csv",
+    "medium_left_powered.csv",
+    "medium_right.csv",
+    "medium_right_powered.csv"
+  ],
+  "tests_passed": {
+    "vehicle-audio-whine-tests.log": 225,
+    "vehicle-audio-whine-installed-tests.log": 43
+  },
+  "original_sources_unchanged": true
+}

@@ -1,0 +1,87 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 005687a0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[005687a0, 005687f0]]
+Type provenance: No analyst type refinements
+
+
+int M5_0x5687a0(int param_1)
+
+{
+  if (param_1 == 2) {
+    return 0x31;
+  }
+  if (param_1 == 3) {
+    return 0x32;
+  }
+  if (param_1 == 4) {
+    return 0x33;
+  }
+  if (param_1 == 5) {
+    return 0x34;
+  }
+  if (param_1 == 6) {
+    return 0x35;
+  }
+  if (param_1 == 7) {
+    return 0x36;
+  }
+  if (param_1 == 8) {
+    return 0x37;
+  }
+  if (param_1 == 9) {
+    return 0x38;
+  }
+  return CONCAT31((int3)((uint)param_1 >> 8),param_1 == 0) * 4 + 0x4e;
+}
+
+
+ASSEMBLY AND REFERENCES
+005687a0 MOV EAX,dword ptr [ESP + 0x4]
+005687a4 CMP EAX,0x2
+005687a7 JNZ 0x005687ac
+  CONDITIONAL_JUMP -> 005687ac
+005687a9 MOV AL,0x31
+005687ab RET
+005687ac CMP EAX,0x3
+005687af JNZ 0x005687b4
+  CONDITIONAL_JUMP -> 005687b4
+005687b1 MOV AL,0x32
+005687b3 RET
+005687b4 CMP EAX,0x4
+005687b7 JNZ 0x005687bc
+  CONDITIONAL_JUMP -> 005687bc
+005687b9 MOV AL,0x33
+005687bb RET
+005687bc CMP EAX,0x5
+005687bf JNZ 0x005687c4
+  CONDITIONAL_JUMP -> 005687c4
+005687c1 MOV AL,0x34
+005687c3 RET
+005687c4 CMP EAX,0x6
+005687c7 JNZ 0x005687cc
+  CONDITIONAL_JUMP -> 005687cc
+005687c9 MOV AL,0x35
+005687cb RET
+005687cc CMP EAX,0x7
+005687cf JNZ 0x005687d4
+  CONDITIONAL_JUMP -> 005687d4
+005687d1 MOV AL,0x36
+005687d3 RET
+005687d4 CMP EAX,0x8
+005687d7 JNZ 0x005687dc
+  CONDITIONAL_JUMP -> 005687dc
+005687d9 MOV AL,0x37
+005687db RET
+005687dc CMP EAX,0x9
+005687df JNZ 0x005687e4
+  CONDITIONAL_JUMP -> 005687e4
+005687e1 MOV AL,0x38
+005687e3 RET
+005687e4 TEST EAX,EAX
+005687e6 SETZ AL
+005687e9 LEA EAX,[EAX*0x4 + 0x4e]
+005687f0 RET
+
+ENTRY XREFS (bounded to decoded seeds)

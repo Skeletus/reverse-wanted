@@ -1,0 +1,30 @@
+{
+  "sha256": "80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c",
+  "authority": "Read SHA-bound camera image words and raw pointer candidates; no execution.\n\nByte matches are not decoded cross-references. Bounded Ghidra must establish\ninstruction ownership and call semantics before a candidate is evidence of use.\n",
+  "rows": [
+    {
+      "address": "0x8ee758",
+      "raw_hex": "1066890088e68e0050e34b000000003f0000c84200000000",
+      "words": [
+        "0x896610",
+        "0x8ee688",
+        "0x4be350",
+        "0x3f000000",
+        "0x42c80000",
+        "0x0"
+      ],
+      "floats": [
+        "1.2618076099920675e-38",
+        "1.3123339484605345e-38",
+        "6.96920657208533e-39",
+        "0.5",
+        "100.0",
+        "0.0"
+      ],
+      "raw_pointer_candidates": [
+        "0x4b5431",
+        "0x4be373"
+      ]
+    }
+  ]
+}

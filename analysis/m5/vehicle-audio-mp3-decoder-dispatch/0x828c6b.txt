@@ -1,0 +1,95 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00828c6b
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00828c6b, 00828ce8]]
+Type provenance: No analyst type refinements
+
+
+void M5_0x828c6b(int param_1)
+
+{
+  char cVar1;
+  char cVar2;
+  char *pcVar3;
+  int iVar4;
+  
+  pcVar3 = *(char **)(param_1 + 0xc);
+  if (*pcVar3 == -0x12) {
+    *(char **)(param_1 + 0xc) = pcVar3 + 1;
+    cVar1 = pcVar3[2];
+    cVar2 = pcVar3[1];
+    *(char **)(param_1 + 0xc) = pcVar3 + 3;
+    iVar4 = 0x1c;
+    *(float *)(param_1 + 4) = (float)(int)CONCAT11(cVar2,cVar1);
+    cVar1 = pcVar3[4];
+    cVar2 = pcVar3[3];
+    *(char **)(param_1 + 0xc) = pcVar3 + 5;
+    *(float *)(param_1 + 8) = (float)(int)CONCAT11(cVar2,cVar1);
+    do {
+      **(float **)(param_1 + 0x10) =
+           (float)(int)CONCAT11(**(undefined1 **)(param_1 + 0xc),
+                                (*(undefined1 **)(param_1 + 0xc))[1]);
+      *(int *)(param_1 + 0x10) = *(int *)(param_1 + 0x10) + 4;
+      *(int *)(param_1 + 0xc) = *(int *)(param_1 + 0xc) + 2;
+      iVar4 = iVar4 + -1;
+    } while (iVar4 != 0);
+  }
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+00828c6b PUSH EBP
+00828c6c MOV EBP,ESP
+00828c6e PUSH ECX
+00828c6f MOV EAX,dword ptr [EBP + 0x8]
+00828c72 MOV ECX,dword ptr [EAX + 0xc]
+00828c75 CMP byte ptr [ECX],0xee
+00828c78 JNZ 0x00828ce7
+  CONDITIONAL_JUMP -> 00828ce7
+00828c7a INC ECX
+00828c7b MOV dword ptr [EAX + 0xc],ECX
+00828c7e MOV DL,byte ptr [ECX + 0x1]
+00828c81 MOV byte ptr [EBP + 0xa],DL
+00828c84 MOV DL,byte ptr [ECX]
+00828c86 MOV byte ptr [EBP + 0xb],DL
+00828c89 MOVSX EDX,word ptr [EBP + 0xa]
+00828c8d MOV dword ptr [EBP + -0x4],EDX
+00828c90 ADD ECX,0x2
+00828c93 MOV dword ptr [EAX + 0xc],ECX
+00828c96 FILD dword ptr [EBP + -0x4]
+00828c99 PUSH ESI
+00828c9a PUSH 0x1c
+00828c9c POP ESI
+00828c9d FSTP float ptr [EAX + 0x4]
+00828ca0 MOV DL,byte ptr [ECX + 0x1]
+00828ca3 MOV byte ptr [EBP + 0xa],DL
+00828ca6 MOV DL,byte ptr [ECX]
+00828ca8 MOV byte ptr [EBP + 0xb],DL
+00828cab MOVSX EDX,word ptr [EBP + 0xa]
+00828caf MOV dword ptr [EBP + -0x4],EDX
+00828cb2 ADD ECX,0x2
+00828cb5 MOV dword ptr [EAX + 0xc],ECX
+00828cb8 FILD dword ptr [EBP + -0x4]
+00828cbb FSTP float ptr [EAX + 0x8]
+00828cbe MOV ECX,dword ptr [EAX + 0xc]
+00828cc1 MOV DL,byte ptr [ECX + 0x1]
+00828cc4 MOV CL,byte ptr [ECX]
+00828cc6 MOV byte ptr [EBP + 0xb],CL
+00828cc9 MOV byte ptr [EBP + 0xa],DL
+00828ccc MOVSX ECX,word ptr [EBP + 0xa]
+00828cd0 MOV dword ptr [EBP + -0x4],ECX
+00828cd3 MOV ECX,dword ptr [EAX + 0x10]
+00828cd6 FILD dword ptr [EBP + -0x4]
+00828cd9 FSTP float ptr [ECX]
+00828cdb ADD dword ptr [EAX + 0x10],0x4
+00828cdf ADD dword ptr [EAX + 0xc],0x2
+00828ce3 DEC ESI
+00828ce4 JNZ 0x00828cbe
+  CONDITIONAL_JUMP -> 00828cbe
+00828ce6 POP ESI
+00828ce7 LEAVE
+00828ce8 RET
+
+ENTRY XREFS (bounded to decoded seeds)

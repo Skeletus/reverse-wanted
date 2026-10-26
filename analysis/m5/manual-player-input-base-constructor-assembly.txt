@@ -1,0 +1,99 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+0069cad0 <.text+0x29bad0>:
+  69cad0:	6a ff                	push   0xffffffff
+  69cad2:	68 78 c4 87 00       	push   0x87c478
+  69cad7:	64 a1 00 00 00 00    	mov    eax,fs:0x0
+  69cadd:	50                   	push   eax
+  69cade:	64 89 25 00 00 00 00 	mov    DWORD PTR fs:0x0,esp
+  69cae5:	51                   	push   ecx
+  69cae6:	53                   	push   ebx
+  69cae7:	56                   	push   esi
+  69cae8:	57                   	push   edi
+  69cae9:	8b 7c 24 20          	mov    edi,DWORD PTR [esp+0x20]
+  69caed:	33 db                	xor    ebx,ebx
+  69caef:	53                   	push   ebx
+  69caf0:	8b f1                	mov    esi,ecx
+  69caf2:	57                   	push   edi
+  69caf3:	89 74 24 14          	mov    DWORD PTR [esp+0x14],esi
+  69caf7:	e8 f4 4c fd ff       	call   0x6717f0
+  69cafc:	8b 47 04             	mov    eax,DWORD PTR [edi+0x4]
+  69caff:	3b c3                	cmp    eax,ebx
+  69cb01:	89 5c 24 18          	mov    DWORD PTR [esp+0x18],ebx
+  69cb05:	74 05                	je     0x69cb0c
+  69cb07:	8d 48 10             	lea    ecx,[eax+0x10]
+  69cb0a:	eb 02                	jmp    0x69cb0e
+  69cb0c:	33 c9                	xor    ecx,ecx
+  69cb0e:	8d 7e 48             	lea    edi,[esi+0x48]
+  69cb11:	57                   	push   edi
+  69cb12:	68 90 3f 40 00       	push   0x403f90
+  69cb17:	c7 07 70 09 89 00    	mov    DWORD PTR [edi],0x890970
+  69cb1d:	89 4f 04             	mov    DWORD PTR [edi+0x4],ecx
+  69cb20:	e8 0b ae f3 ff       	call   0x5d7930
+  69cb25:	8b 4c 24 10          	mov    ecx,DWORD PTR [esp+0x10]
+  69cb29:	c7 07 98 ae 8a 00    	mov    DWORD PTR [edi],0x8aae98
+  69cb2f:	c7 07 c8 b5 8a 00    	mov    DWORD PTR [edi],0x8ab5c8
+  69cb35:	c7 06 98 b5 8a 00    	mov    DWORD PTR [esi],0x8ab598
+  69cb3b:	c7 46 08 90 b5 8a 00 	mov    DWORD PTR [esi+0x8],0x8ab590
+  69cb42:	89 5e 50             	mov    DWORD PTR [esi+0x50],ebx
+  69cb45:	89 5e 54             	mov    DWORD PTR [esi+0x54],ebx
+  69cb48:	89 5e 58             	mov    DWORD PTR [esi+0x58],ebx
+  69cb4b:	89 5e 5c             	mov    DWORD PTR [esi+0x5c],ebx
+  69cb4e:	89 5e 60             	mov    DWORD PTR [esi+0x60],ebx
+  69cb51:	89 5e 64             	mov    DWORD PTR [esi+0x64],ebx
+  69cb54:	89 5e 68             	mov    DWORD PTR [esi+0x68],ebx
+  69cb57:	89 5e 6c             	mov    DWORD PTR [esi+0x6c],ebx
+  69cb5a:	88 5e 70             	mov    BYTE PTR [esi+0x70],bl
+  69cb5d:	88 5e 71             	mov    BYTE PTR [esi+0x71],bl
+  69cb60:	5f                   	pop    edi
+  69cb61:	8b c6                	mov    eax,esi
+  69cb63:	5e                   	pop    esi
+  69cb64:	5b                   	pop    ebx
+  69cb65:	64 89 0d 00 00 00 00 	mov    DWORD PTR fs:0x0,ecx
+  69cb6c:	83 c4 10             	add    esp,0x10
+  69cb6f:	c2 04 00             	ret    0x4
+  69cb72:	cc                   	int3
+  69cb73:	cc                   	int3
+  69cb74:	cc                   	int3
+  69cb75:	cc                   	int3
+  69cb76:	cc                   	int3
+  69cb77:	cc                   	int3
+  69cb78:	cc                   	int3
+  69cb79:	cc                   	int3
+  69cb7a:	cc                   	int3
+  69cb7b:	cc                   	int3
+  69cb7c:	cc                   	int3
+  69cb7d:	cc                   	int3
+  69cb7e:	cc                   	int3
+  69cb7f:	cc                   	int3
+  69cb80:	8b 44 24 04          	mov    eax,DWORD PTR [esp+0x4]
+  69cb84:	89 41 0c             	mov    DWORD PTR [ecx+0xc],eax
+  69cb87:	c2 04 00             	ret    0x4
+  69cb8a:	cc                   	int3
+  69cb8b:	cc                   	int3
+  69cb8c:	cc                   	int3
+  69cb8d:	cc                   	int3
+  69cb8e:	cc                   	int3
+  69cb8f:	cc                   	int3
+  69cb90:	8b 44 24 04          	mov    eax,DWORD PTR [esp+0x4]
+  69cb94:	89 41 1c             	mov    DWORD PTR [ecx+0x1c],eax
+  69cb97:	c2 04 00             	ret    0x4
+  69cb9a:	cc                   	int3
+  69cb9b:	cc                   	int3
+  69cb9c:	cc                   	int3
+  69cb9d:	cc                   	int3
+  69cb9e:	cc                   	int3
+  69cb9f:	cc                   	int3
+  69cba0:	8b 44 24 04          	mov    eax,DWORD PTR [esp+0x4]
+  69cba4:	89 41 20             	mov    DWORD PTR [ecx+0x20],eax
+  69cba7:	c2 04 00             	ret    0x4
+  69cbaa:	cc                   	int3
+  69cbab:	cc                   	int3
+  69cbac:	cc                   	int3
+  69cbad:	cc                   	int3
+  69cbae:	cc                   	int3
+  69cbaf:	cc                   	int3

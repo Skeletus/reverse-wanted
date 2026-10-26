@@ -1,0 +1,95 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 0047cdd0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[0047cdd0, 0047ce70]]
+Type provenance: Assembly-supported ECX auto-this / stack argument counts and float widths from camera constructor and callers; semantics remain analyst inferences.
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void __thiscall M5_0x47cdd0(void *this,void *arg1)
+
+{
+  float *arg1_00;
+  float *arg1_01;
+  undefined4 uStack_14;
+  undefined4 uStack_10;
+  undefined4 uStack_c;
+  undefined4 uStack_8;
+  undefined4 uStack_4;
+  
+  uStack_14 = 5;
+  uStack_10 = 0xc1f00000;
+  uStack_c = 0x41f00000;
+  uStack_8 = 0x3d888889;
+  uStack_4 = 0x8ede54;
+  M5_0x46f410(&uStack_14,arg1,*(float *)(*(int *)((int)this + 0x80) + 0x40));
+  arg1_00 = (float *)((int)arg1 + 4);
+  M5_0x46f410(&uStack_14,arg1_00,*(float *)(*(int *)((int)this + 0x80) + 0x44));
+  arg1_01 = (float *)((int)arg1 + 8);
+  M5_0x46f410(&uStack_14,arg1_01,*(float *)(*(int *)((int)this + 0x80) + 0x48));
+  *(float *)arg1 = *(float *)arg1 * _DAT_00894d58;
+  *arg1_00 = *arg1_00 * _DAT_00894d58;
+  *arg1_01 = *arg1_01 * _DAT_00894d58;
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+0047cdd0 SUB ESP,0x14
+0047cdd3 PUSH EBX
+0047cdd4 PUSH EBP
+0047cdd5 PUSH ESI
+0047cdd6 MOV ESI,dword ptr [ESP + 0x24]
+0047cdda PUSH EDI
+0047cddb MOV EDI,ECX
+0047cddd MOV EAX,dword ptr [EDI + 0x80]
+0047cde3 MOV dword ptr [ESP + 0x10],0x5
+0047cdeb MOV dword ptr [ESP + 0x14],0xc1f00000
+0047cdf3 MOV dword ptr [ESP + 0x18],0x41f00000
+0047cdfb MOV dword ptr [ESP + 0x1c],0x3d888889
+0047ce03 MOV dword ptr [ESP + 0x20],0x8ede54
+0047ce0b MOV ECX,dword ptr [EAX + 0x40]
+0047ce0e PUSH ECX
+0047ce0f PUSH ESI
+0047ce10 LEA ECX,[ESP + 0x18]
+0047ce14 CALL 0x0046f410
+  UNCONDITIONAL_CALL -> 0046f410
+0047ce19 MOV EDX,dword ptr [EDI + 0x80]
+0047ce1f MOV EAX,dword ptr [EDX + 0x44]
+0047ce22 PUSH EAX
+0047ce23 LEA EBX,[ESI + 0x4]
+0047ce26 PUSH EBX
+0047ce27 LEA ECX,[ESP + 0x18]
+0047ce2b CALL 0x0046f410
+  UNCONDITIONAL_CALL -> 0046f410
+0047ce30 MOV ECX,dword ptr [EDI + 0x80]
+0047ce36 MOV EDX,dword ptr [ECX + 0x48]
+0047ce39 PUSH EDX
+0047ce3a LEA EBP,[ESI + 0x8]
+0047ce3d PUSH EBP
+0047ce3e LEA ECX,[ESP + 0x18]
+0047ce42 CALL 0x0046f410
+  UNCONDITIONAL_CALL -> 0046f410
+0047ce47 FLD float ptr [ESI]
+0047ce49 FMUL float ptr [0x00894d58]
+  READ -> 00894d58
+0047ce4f POP EDI
+0047ce50 FSTP float ptr [ESI]
+0047ce52 POP ESI
+0047ce53 FLD float ptr [EBX]
+0047ce55 FMUL float ptr [0x00894d58]
+  READ -> 00894d58
+0047ce5b FSTP float ptr [EBX]
+0047ce5d FLD float ptr [EBP]
+0047ce60 FMUL float ptr [0x00894d58]
+  READ -> 00894d58
+0047ce66 FSTP float ptr [EBP]
+0047ce69 POP EBP
+0047ce6a POP EBX
+0047ce6b ADD ESP,0x14
+0047ce6e RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)
+0047d528 UNCONDITIONAL_CALL

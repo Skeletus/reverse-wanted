@@ -1,0 +1,53 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+00452d40 <.text+0x51d40>:
+  452d40:	8b 51 08             	mov    0x8(%ecx),%edx
+  452d43:	85 d2                	test   %edx,%edx
+  452d45:	74 36                	je     0x452d7d
+  452d47:	8b 01                	mov    (%ecx),%eax
+  452d49:	8a 4a 0b             	mov    0xb(%edx),%cl
+  452d4c:	56                   	push   %esi
+  452d4d:	8b 70 08             	mov    0x8(%eax),%esi
+  452d50:	8a c1                	mov    %cl,%al
+  452d52:	c0 e8 04             	shr    $0x4,%al
+  452d55:	24 01                	and    $0x1,%al
+  452d57:	75 05                	jne    0x452d5e
+  452d59:	39 52 04             	cmp    %edx,0x4(%edx)
+  452d5c:	74 1b                	je     0x452d79
+  452d5e:	f6 c1 02             	test   $0x2,%cl
+  452d61:	74 0f                	je     0x452d72
+  452d63:	84 c0                	test   %al,%al
+  452d65:	8b 52 04             	mov    0x4(%edx),%edx
+  452d68:	74 02                	je     0x452d6c
+  452d6a:	03 d6                	add    %esi,%edx
+  452d6c:	0f b7 42 02          	movzwl 0x2(%edx),%eax
+  452d70:	5e                   	pop    %esi
+  452d71:	c3                   	ret
+  452d72:	b8 01 00 00 00       	mov    $0x1,%eax
+  452d77:	5e                   	pop    %esi
+  452d78:	c3                   	ret
+  452d79:	33 c0                	xor    %eax,%eax
+  452d7b:	5e                   	pop    %esi
+  452d7c:	c3                   	ret
+  452d7d:	33 c0                	xor    %eax,%eax
+  452d7f:	c3                   	ret
+  452d80:	c3                   	ret
+  452d81:	cc                   	int3
+  452d82:	cc                   	int3
+  452d83:	cc                   	int3
+  452d84:	cc                   	int3
+  452d85:	cc                   	int3
+  452d86:	cc                   	int3
+  452d87:	cc                   	int3
+  452d88:	cc                   	int3
+  452d89:	cc                   	int3
+  452d8a:	cc                   	int3
+  452d8b:	cc                   	int3
+  452d8c:	cc                   	int3
+  452d8d:	cc                   	int3
+  452d8e:	cc                   	int3
+  452d8f:	cc                   	int3

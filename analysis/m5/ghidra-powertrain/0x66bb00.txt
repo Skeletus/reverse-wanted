@@ -1,0 +1,47 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 0066bb00
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[0066bb00, 0066bb2e]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+float10 M5_0x66bb00(int param_1,char param_2)
+
+{
+  float fVar1;
+  
+  fVar1 = _DAT_008a9348;
+  if (param_2 != '\0') {
+    fVar1 = _DAT_0089096c;
+  }
+  return ((float10)*(float *)(*(int *)(param_1 + 8) + 0x50) * (float10)_DAT_008916cc +
+         (float10)_DAT_008910f0) * (float10)fVar1;
+}
+
+
+ASSEMBLY AND REFERENCES
+0066bb00 MOV AL,byte ptr [ESP + 0x8]
+0066bb04 TEST AL,AL
+0066bb06 JZ 0x0066bb10
+  CONDITIONAL_JUMP -> 0066bb10
+0066bb08 FLD float ptr [0x0089096c]
+  READ -> 0089096c
+0066bb0e JMP 0x0066bb16
+  UNCONDITIONAL_JUMP -> 0066bb16
+0066bb10 FLD float ptr [0x008a9348]
+  READ -> 008a9348
+0066bb16 MOV EAX,dword ptr [ESP + 0x4]
+0066bb1a MOV ECX,dword ptr [EAX + 0x8]
+0066bb1d FLD float ptr [ECX + 0x50]
+0066bb20 FMUL float ptr [0x008916cc]
+  READ -> 008916cc
+0066bb26 FADD float ptr [0x008910f0]
+  READ -> 008910f0
+0066bb2c FMULP
+0066bb2e RET
+
+ENTRY XREFS (bounded to decoded seeds)
+006af821 UNCONDITIONAL_CALL

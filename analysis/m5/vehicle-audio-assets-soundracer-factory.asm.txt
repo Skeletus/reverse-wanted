@@ -1,0 +1,56 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+006b4c20 <.text+0x2b3c20>:
+  6b4c20:	64 a1 00 00 00 00    	mov    %fs:0x0,%eax
+  6b4c26:	6a ff                	push   $0xffffffff
+  6b4c28:	68 82 d6 87 00       	push   $0x87d682
+  6b4c2d:	50                   	push   %eax
+  6b4c2e:	64 89 25 00 00 00 00 	mov    %esp,%fs:0x0
+  6b4c35:	56                   	push   %esi
+  6b4c36:	57                   	push   %edi
+  6b4c37:	8b 7c 24 18          	mov    0x18(%esp),%edi
+  6b4c3b:	8b 47 04             	mov    0x4(%edi),%eax
+  6b4c3e:	85 c0                	test   %eax,%eax
+  6b4c40:	74 05                	je     0x6b4c47
+  6b4c42:	83 c0 2c             	add    $0x2c,%eax
+  6b4c45:	eb 02                	jmp    0x6b4c49
+  6b4c47:	33 c0                	xor    %eax,%eax
+  6b4c49:	8b 48 04             	mov    0x4(%eax),%ecx
+  6b4c4c:	68 e0 40 40 00       	push   $0x4040e0
+  6b4c51:	e8 9a 0d f2 ff       	call   0x5d59f0
+  6b4c56:	85 c0                	test   %eax,%eax
+  6b4c58:	74 4b                	je     0x6b4ca5
+  6b4c5a:	8b 10                	mov    (%eax),%edx
+  6b4c5c:	8b c8                	mov    %eax,%ecx
+  6b4c5e:	ff 52 58             	call   *0x58(%edx)
+  6b4c61:	33 c9                	xor    %ecx,%ecx
+  6b4c63:	85 c0                	test   %eax,%eax
+  6b4c65:	0f 95 c1             	setne  %cl
+  6b4c68:	6a 00                	push   $0x0
+  6b4c6a:	68 a0 00 00 00       	push   $0xa0
+  6b4c6f:	8b f1                	mov    %ecx,%esi
+  6b4c71:	b9 30 5b 92 00       	mov    $0x925b30,%ecx
+  6b4c76:	e8 55 dd f1 ff       	call   0x5d29d0
+  6b4c7b:	89 44 24 18          	mov    %eax,0x18(%esp)
+  6b4c7f:	85 c0                	test   %eax,%eax
+  6b4c81:	c7 44 24 10 00 00 00 	movl   $0x0,0x10(%esp)
+  6b4c88:	00 
+  6b4c89:	74 1a                	je     0x6b4ca5
+  6b4c8b:	56                   	push   %esi
+  6b4c8c:	57                   	push   %edi
+  6b4c8d:	8b c8                	mov    %eax,%ecx
+  6b4c8f:	e8 7c fe ff ff       	call   0x6b4b10
+  6b4c94:	8b 4c 24 08          	mov    0x8(%esp),%ecx
+  6b4c98:	64 89 0d 00 00 00 00 	mov    %ecx,%fs:0x0
+  6b4c9f:	5f                   	pop    %edi
+  6b4ca0:	5e                   	pop    %esi
+  6b4ca1:	83 c4 0c             	add    $0xc,%esp
+  6b4ca4:	c3                   	ret
+  6b4ca5:	8b 4c 24 08          	mov    0x8(%esp),%ecx
+  6b4ca9:	5f                   	pop    %edi
+  6b4caa:	33 c0                	xor    %eax,%eax
+  6b4cac:	64 89 0d 00    	mov    %ecx,%fs:0x0

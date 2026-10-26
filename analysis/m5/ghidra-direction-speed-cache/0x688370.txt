@@ -1,0 +1,42 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00688370
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00688370, 0068838c]]
+Type provenance: No analyst type refinements
+
+
+void __fastcall M5_0x688370(int param_1)
+
+{
+  int *piVar1;
+  int iVar2;
+  undefined4 uStack_44;
+  undefined1 auStack_40 [64];
+  
+  if (*(char *)(param_1 + 200) != '\0') {
+    *(undefined1 *)(param_1 + 200) = 0;
+    piVar1 = (int *)(**(code **)(*(int *)(param_1 + -0x80) + 0x54))();
+    iVar2 = (**(code **)(*piVar1 + 0x20))();
+    uStack_44 = *(undefined4 *)(iVar2 + 8);
+    piVar1 = (int *)(**(code **)(*(int *)(param_1 + -0x80) + 0x54))();
+    (**(code **)(*piVar1 + 0x40))(auStack_40);
+    func_0x00685240(&stack0xffffffb0,&uStack_44);
+    return;
+  }
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+00688370 MOV AL,byte ptr [ECX + 0xc8]
+00688376 TEST AL,AL
+00688378 JZ 0x0068838c
+  CONDITIONAL_JUMP -> 0068838c
+0068837a MOV byte ptr [ECX + 0xc8],0x0
+00688381 ADD ECX,0xffffff54
+00688387 JMP 0x006863b0
+  UNCONDITIONAL_JUMP -> 006863b0
+0068838c RET
+
+ENTRY XREFS (bounded to decoded seeds)

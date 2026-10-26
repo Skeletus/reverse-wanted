@@ -1,0 +1,76 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+00670820 <.text+0x26f820>:
+  670820:	56                   	push   esi
+  670821:	8b f1                	mov    esi,ecx
+  670823:	8b 46 7c             	mov    eax,DWORD PTR [esi+0x7c]
+  670826:	85 c0                	test   eax,eax
+  670828:	75 06                	jne    0x670830
+  67082a:	32 c0                	xor    al,al
+  67082c:	5e                   	pop    esi
+  67082d:	c2 04 00             	ret    0x4
+  670830:	8b 46 54             	mov    eax,DWORD PTR [esi+0x54]
+  670833:	85 c0                	test   eax,eax
+  670835:	55                   	push   ebp
+  670836:	8b 6c 24 0c          	mov    ebp,DWORD PTR [esp+0xc]
+  67083a:	74 18                	je     0x670854
+  67083c:	85 ed                	test   ebp,ebp
+  67083e:	74 18                	je     0x670858
+  670840:	8b 40 04             	mov    eax,DWORD PTR [eax+0x4]
+  670843:	3b 45 04             	cmp    eax,DWORD PTR [ebp+0x4]
+  670846:	0f 94 c0             	sete   al
+  670849:	84 c0                	test   al,al
+  67084b:	74 0b                	je     0x670858
+  67084d:	5d                   	pop    ebp
+  67084e:	32 c0                	xor    al,al
+  670850:	5e                   	pop    esi
+  670851:	c2 04 00             	ret    0x4
+  670854:	85 ed                	test   ebp,ebp
+  670856:	74 f5                	je     0x67084d
+  670858:	8b 4d 04             	mov    ecx,DWORD PTR [ebp+0x4]
+  67085b:	57                   	push   edi
+  67085c:	68 d0 7b 66 00       	push   0x667bd0
+  670861:	e8 8a 51 f6 ff       	call   0x5d59f0
+  670866:	8b f8                	mov    edi,eax
+  670868:	85 ff                	test   edi,edi
+  67086a:	74 30                	je     0x67089c
+  67086c:	8b 46 54             	mov    eax,DWORD PTR [esi+0x54]
+  67086f:	85 c0                	test   eax,eax
+  670871:	74 16                	je     0x670889
+  670873:	8b 16                	mov    edx,DWORD PTR [esi]
+  670875:	50                   	push   eax
+  670876:	8b ce                	mov    ecx,esi
+  670878:	ff 52 10             	call   DWORD PTR [edx+0x10]
+  67087b:	c7 46 54 00 00 00 00 	mov    DWORD PTR [esi+0x54],0x0
+  670882:	c7 46 58 00 00 00 00 	mov    DWORD PTR [esi+0x58],0x0
+  670889:	89 7e 54             	mov    DWORD PTR [esi+0x54],edi
+  67088c:	8b 4f 04             	mov    ecx,DWORD PTR [edi+0x4]
+  67088f:	68 d0 00 62 00       	push   0x6200d0
+  670894:	e8 57 51 f6 ff       	call   0x5d59f0
+  670899:	89 46 58             	mov    DWORD PTR [esi+0x58],eax
+  67089c:	8b 4e 7c             	mov    ecx,DWORD PTR [esi+0x7c]
+  67089f:	55                   	push   ebp
+  6708a0:	e8 db b6 08 00       	call   0x6fbf80
+  6708a5:	5f                   	pop    edi
+  6708a6:	5d                   	pop    ebp
+  6708a7:	5e                   	pop    esi
+  6708a8:	c2 04 00             	ret    0x4
+  6708ab:	cc                   	int3
+  6708ac:	cc                   	int3
+  6708ad:	cc                   	int3
+  6708ae:	cc                   	int3
+  6708af:	cc                   	int3
+  6708b0:	6a ff                	push   0xffffffff
+  6708b2:	68 a8 a7 87 00       	push   0x87a7a8
+  6708b7:	64 a1 00 00 00 00    	mov    eax,fs:0x0
+  6708bd:	50                   	push   eax
+  6708be:	64 89 25 00 00 00 00 	mov    DWORD PTR fs:0x0,esp
+  6708c5:	51                   	push   ecx
+  6708c6:	8b 44 24 1c          	mov    eax,DWORD PTR [esp+0x1c]
+  6708ca:	8b 54 24 14          	mov    edx,DWORD PTR [esp+0x14]
+  6708ce:	56                   	push   esi
+  6708cf:	8b                   	.byte 0x8b

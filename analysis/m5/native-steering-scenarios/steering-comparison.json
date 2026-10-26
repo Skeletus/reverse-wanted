@@ -1,0 +1,43 @@
+{
+  "candidate": "analysis\\m5\\native-steering-scenarios\\steering.csv",
+  "candidate_metrics": {
+    "duration_s": 15.0,
+    "distance_m": 43.34408962711173,
+    "initial_speed_mps": 16.670345306,
+    "zero_to_60_kmh_s": null,
+    "zero_to_100_kmh_s": null,
+    "stop_time_s": null,
+    "stop_distance_m": null,
+    "mean_path_radius_after_3s_m": 2965.3151403298407,
+    "mean_yaw_rate_after_3s_radps": 0.1224433044449006,
+    "mean_kinematic_lateral_accel_after_3s_mps2": 0.2643511230406155,
+    "peak_steering_rad": 0.706858397,
+    "time_to_90_percent_observed_peak_steering_s": 0.191666667,
+    "mean_abs_path_slip_angle_rad": 0.040701004065893956
+  },
+  "original_comparison": "not measured",
+  "parity": "not established",
+  "reference_rust": "analysis\\m5\\native-launch-scenarios\\steering.csv",
+  "reference_rust_metrics": {
+    "duration_s": 15.0,
+    "distance_m": 44.23476611633493,
+    "initial_speed_mps": 16.670345306,
+    "zero_to_60_kmh_s": null,
+    "zero_to_100_kmh_s": null,
+    "stop_time_s": null,
+    "stop_distance_m": null,
+    "mean_path_radius_after_3s_m": 6802.437324863459,
+    "mean_yaw_rate_after_3s_radps": 0.051579793367466695,
+    "mean_kinematic_lateral_accel_after_3s_mps2": 0.1121084383643017,
+    "peak_steering_rad": 0.507624567,
+    "time_to_90_percent_observed_peak_steering_s": 0.6583333330000001,
+    "mean_abs_path_slip_angle_rad": 0.028492386377817314
+  },
+  "rust_regression_errors": {
+    "speed_mps_rmse": 0.15823681948500593,
+    "steering_rad_rmse": 0.08412485922511075,
+    "yaw_rad_rmse": 0.2774613945511147,
+    "position_m_rmse": 4.433107570285447
+  },
+  "comparison_authority": "Rust before/after only; no original-game measurements"
+}

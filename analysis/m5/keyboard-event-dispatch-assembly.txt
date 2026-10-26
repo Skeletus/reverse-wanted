@@ -1,0 +1,318 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+00644e30 <.text+0x243e30>:
+  644e30:	04 00                	add    al,0x0
+  644e32:	00 00                	add    BYTE PTR [eax],al
+  644e34:	00 5e c3             	add    BYTE PTR [esi-0x3d],bl
+  644e37:	cc                   	int3
+  644e38:	cc                   	int3
+  644e39:	cc                   	int3
+  644e3a:	cc                   	int3
+  644e3b:	cc                   	int3
+  644e3c:	cc                   	int3
+  644e3d:	cc                   	int3
+  644e3e:	cc                   	int3
+  644e3f:	cc                   	int3
+  644e40:	83 ec 34             	sub    esp,0x34
+  644e43:	a1 4c 0e 92 00       	mov    eax,ds:0x920e4c
+  644e48:	53                   	push   ebx
+  644e49:	55                   	push   ebp
+  644e4a:	8b d9                	mov    ebx,ecx
+  644e4c:	8b 0d 54 0e 92 00    	mov    ecx,DWORD PTR ds:0x920e54
+  644e52:	56                   	push   esi
+  644e53:	8d 34 88             	lea    esi,[eax+ecx*4]
+  644e56:	33 ed                	xor    ebp,ebp
+  644e58:	3b c6                	cmp    eax,esi
+  644e5a:	57                   	push   edi
+  644e5b:	89 5c 24 14          	mov    DWORD PTR [esp+0x14],ebx
+  644e5f:	74 3b                	je     0x644e9c
+  644e61:	8b 10                	mov    edx,DWORD PTR [eax]
+  644e63:	8b 8a 68 02 00 00    	mov    ecx,DWORD PTR [edx+0x268]
+  644e69:	85 c9                	test   ecx,ecx
+  644e6b:	7c 28                	jl     0x644e95
+  644e6d:	8b 7c 8b 08          	mov    edi,DWORD PTR [ebx+ecx*4+0x8]
+  644e71:	85 ff                	test   edi,edi
+  644e73:	74 20                	je     0x644e95
+  644e75:	80 ba 81 02 00 00 00 	cmp    BYTE PTR [edx+0x281],0x0
+  644e7c:	74 17                	je     0x644e95
+  644e7e:	85 c9                	test   ecx,ecx
+  644e80:	7c 13                	jl     0x644e95
+  644e82:	8b ba 6c 02 00 00    	mov    edi,DWORD PTR [edx+0x26c]
+  644e88:	85 ff                	test   edi,edi
+  644e8a:	7e 09                	jle    0x644e95
+  644e8c:	ba 01 00 00 00       	mov    edx,0x1
+  644e91:	d3 e2                	shl    edx,cl
+  644e93:	0b ea                	or     ebp,edx
+  644e95:	83 c0 04             	add    eax,0x4
+  644e98:	3b c6                	cmp    eax,esi
+  644e9a:	75 c5                	jne    0x644e61
+  644e9c:	8b 43 04             	mov    eax,DWORD PTR [ebx+0x4]
+  644e9f:	33 f6                	xor    esi,esi
+  644ea1:	85 c0                	test   eax,eax
+  644ea3:	c7 44 24 18 00 00 00 	mov    DWORD PTR [esp+0x18],0x0
+  644eaa:	00 
+  644eab:	7e 30                	jle    0x644edd
+  644ead:	8d 7b 08             	lea    edi,[ebx+0x8]
+  644eb0:	8b 0f                	mov    ecx,DWORD PTR [edi]
+  644eb2:	85 c9                	test   ecx,ecx
+  644eb4:	74 1c                	je     0x644ed2
+  644eb6:	8b 01                	mov    eax,DWORD PTR [ecx]
+  644eb8:	ff 50 04             	call   DWORD PTR [eax+0x4]
+  644ebb:	84 c0                	test   al,al
+  644ebd:	75 13                	jne    0x644ed2
+  644ebf:	8b 44 24 18          	mov    eax,DWORD PTR [esp+0x18]
+  644ec3:	ba 01 00 00 00       	mov    edx,0x1
+  644ec8:	8b ce                	mov    ecx,esi
+  644eca:	d3 e2                	shl    edx,cl
+  644ecc:	0b c2                	or     eax,edx
+  644ece:	89 44 24 18          	mov    DWORD PTR [esp+0x18],eax
+  644ed2:	8b 43 04             	mov    eax,DWORD PTR [ebx+0x4]
+  644ed5:	46                   	inc    esi
+  644ed6:	83 c7 04             	add    edi,0x4
+  644ed9:	3b f0                	cmp    esi,eax
+  644edb:	7c d3                	jl     0x644eb0
+  644edd:	8b 5c 24 18          	mov    ebx,DWORD PTR [esp+0x18]
+  644ee1:	85 ed                	test   ebp,ebp
+  644ee3:	0f 95 c0             	setne  al
+  644ee6:	23 dd                	and    ebx,ebp
+  644ee8:	f7 db                	neg    ebx
+  644eea:	1a db                	sbb    bl,bl
+  644eec:	fe c3                	inc    bl
+  644eee:	84 c0                	test   al,al
+  644ef0:	88 44 24 13          	mov    BYTE PTR [esp+0x13],al
+  644ef4:	88 5c 24 12          	mov    BYTE PTR [esp+0x12],bl
+  644ef8:	c6 44 24 11 00       	mov    BYTE PTR [esp+0x11],0x0
+  644efd:	74 18                	je     0x644f17
+  644eff:	8b 44 24 14          	mov    eax,DWORD PTR [esp+0x14]
+  644f03:	8b 48 48             	mov    ecx,DWORD PTR [eax+0x48]
+  644f06:	23 cd                	and    ecx,ebp
+  644f08:	f7 d9                	neg    ecx
+  644f0a:	1a c9                	sbb    cl,cl
+  644f0c:	fe c1                	inc    cl
+  644f0e:	3a cb                	cmp    cl,bl
+  644f10:	74 05                	je     0x644f17
+  644f12:	c6 44 24 11 01       	mov    BYTE PTR [esp+0x11],0x1
+  644f17:	8b 2d 4c 0e 92 00    	mov    ebp,DWORD PTR ds:0x920e4c
+  644f1d:	8b 15 54 0e 92 00    	mov    edx,DWORD PTR ds:0x920e54
+  644f23:	8d 44 95 00          	lea    eax,[ebp+edx*4+0x0]
+  644f27:	3b e8                	cmp    ebp,eax
+  644f29:	0f 84 df 00 00 00    	je     0x64500e
+  644f2f:	90                   	nop
+  644f30:	8b 75 00             	mov    esi,DWORD PTR [ebp+0x0]
+  644f33:	8b be 68 02 00 00    	mov    edi,DWORD PTR [esi+0x268]
+  644f39:	85 ff                	test   edi,edi
+  644f3b:	0f                   	.byte 0xf
+  644f3c:	8c                   	.byte 0x8c
+  644f3d:	b3 00                	mov    bl,0x0
+	...
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+00644f00 <.text+0x243f00>:
+  644f00:	44                   	inc    esp
+  644f01:	24 14                	and    al,0x14
+  644f03:	8b 48 48             	mov    ecx,DWORD PTR [eax+0x48]
+  644f06:	23 cd                	and    ecx,ebp
+  644f08:	f7 d9                	neg    ecx
+  644f0a:	1a c9                	sbb    cl,cl
+  644f0c:	fe c1                	inc    cl
+  644f0e:	3a cb                	cmp    cl,bl
+  644f10:	74 05                	je     0x644f17
+  644f12:	c6 44 24 11 01       	mov    BYTE PTR [esp+0x11],0x1
+  644f17:	8b 2d 4c 0e 92 00    	mov    ebp,DWORD PTR ds:0x920e4c
+  644f1d:	8b 15 54 0e 92 00    	mov    edx,DWORD PTR ds:0x920e54
+  644f23:	8d 44 95 00          	lea    eax,[ebp+edx*4+0x0]
+  644f27:	3b e8                	cmp    ebp,eax
+  644f29:	0f 84 df 00 00 00    	je     0x64500e
+  644f2f:	90                   	nop
+  644f30:	8b 75 00             	mov    esi,DWORD PTR [ebp+0x0]
+  644f33:	8b be 68 02 00 00    	mov    edi,DWORD PTR [esi+0x268]
+  644f39:	85 ff                	test   edi,edi
+  644f3b:	0f 8c b3 00 00 00    	jl     0x644ff4
+  644f41:	8b 4c 24 14          	mov    ecx,DWORD PTR [esp+0x14]
+  644f45:	8b 44 b9 08          	mov    eax,DWORD PTR [ecx+edi*4+0x8]
+  644f49:	85 c0                	test   eax,eax
+  644f4b:	0f 84 a3 00 00 00    	je     0x644ff4
+  644f51:	8a 44 24 11          	mov    al,BYTE PTR [esp+0x11]
+  644f55:	84 c0                	test   al,al
+  644f57:	74 2e                	je     0x644f87
+  644f59:	8b 86 6c 02 00 00    	mov    eax,DWORD PTR [esi+0x26c]
+  644f5f:	85 c0                	test   eax,eax
+  644f61:	7e 24                	jle    0x644f87
+  644f63:	85 ff                	test   edi,edi
+  644f65:	7c 20                	jl     0x644f87
+  644f67:	8d 54 24 20          	lea    edx,[esp+0x20]
+  644f6b:	52                   	push   edx
+  644f6c:	8b ce                	mov    ecx,esi
+  644f6e:	c7 44 24 24 89 00 00 	mov    DWORD PTR [esp+0x24],0x89
+  644f75:	00 
+  644f76:	c7 44 24 2c 00 00 00 	mov    DWORD PTR [esp+0x2c],0x0
+  644f7d:	00 
+  644f7e:	89 7c 24 28          	mov    DWORD PTR [esp+0x28],edi
+  644f82:	e8 29 f1 ff ff       	call   0x6440b0
+  644f87:	8b cf                	mov    ecx,edi
+  644f89:	b8 01 00 00 00       	mov    eax,0x1
+  644f8e:	d3 e0                	shl    eax,cl
+  644f90:	8b 4c 24 18          	mov    ecx,DWORD PTR [esp+0x18]
+  644f94:	85 c1                	test   ecx,eax
+  644f96:	8b 86 68 02 00 00    	mov    eax,DWORD PTR [esi+0x268]
+  644f9c:	74 29                	je     0x644fc7
+  644f9e:	85 c0                	test   eax,eax
+  644fa0:	7c 52                	jl     0x644ff4
+  644fa2:	8a 8e 80 02 00 00    	mov    cl,BYTE PTR [esi+0x280]
+  644fa8:	84 c9                	test   cl,cl
+  644faa:	74 48                	je     0x644ff4
+  644fac:	8d 54 24 2c          	lea    edx,[esp+0x2c]
+  644fb0:	c7 44 24 2c 88 00 00 	mov    DWORD PTR [esp+0x2c],0x88
+  644fb7:	00 
+  644fb8:	c7 44 24 34 00 00 00 	mov    DWORD PTR [esp+0x34],0x0
+  644fbf:	00 
+  644fc0:	89 44 24 30          	mov    DWORD PTR [esp+0x30],eax
+  644fc4:	52                   	push   edx
+  644fc5:	eb 26                	jmp    0x644fed
+  644fc7:	85 c0                	test   eax,eax
+  644fc9:	7c 29                	jl     0x644ff4
+  644fcb:	80 be 80 02 00 00 01 	cmp    BYTE PTR [esi+0x280],0x1
+  644fd2:	74 20                	je     0x644ff4
+  644fd4:	89 44 24 3c          	mov    DWORD PTR [esp+0x3c],eax
+  644fd8:	8d 44 24 38          	lea    eax,[esp+0x38]
+  644fdc:	c7 44 24 38 87 00 00 	mov    DWORD PTR [esp+0x38],0x87
+  644fe3:	00 
+  644fe4:	c7 44 24 40 00 00 00 	mov    DWORD PTR [esp+0x40],0x0
+  644feb:	00 
+  644fec:	50                   	push   eax
+  644fed:	8b ce                	mov    ecx,esi
+  644fef:	e8 bc f0 ff ff       	call   0x6440b0
+  644ff4:	8b 0d 4c 0e 92 00    	mov    ecx,DWORD PTR ds:0x920e4c
+  644ffa:	8b 15 54 0e 92 00    	mov    edx,DWORD PTR ds:0x920e54
+  645000:	83 c5 04             	add    ebp,0x4
+  645003:	8d 04 91             	lea    eax,[ecx+edx*4]
+  645006:	3b e8                	cmp    ebp,eax
+  645008:	0f 85 22 ff ff ff    	jne    0x644f30
+  64500e:	8a 44 24 11          	mov    al,BYTE PTR [esp+0x11]
+  645012:	84 c0                	test   al,al
+  645014:	8b 44 24 14          	mov    eax,DWORD PTR [esp+0x14]
+  645018:	74 76                	je     0x645090
+  64501a:	8b 48 04             	mov    ecx,DWORD PTR [eax+0x4]
+  64501d:	33 ed                	xor    ebp,ebp
+  64501f:	85 c9                	test   ecx,ecx
+  645021:	7e 6d                	jle    0x645090
+  645023:	33 ff                	xor    edi,edi
+  645025:	83 c0 08             	add    eax,0x8
+  645028:	89 44 24 1c          	mov    DWORD PTR [esp+0x1c],eax
+  64502c:	8d 64 24 00          	lea    esp,[esp+0x0]
+  645030:	8b 4c 24 1c          	mov    ecx,DWORD PTR [esp+0x1c]
+  645034:	8b 31                	mov    esi,DWORD PTR [ecx]
+  645036:	85 f6                	test   esi,esi
+  645038:	74 3c                	je     0x645076
+  64503a:	8b 16                	mov    edx,DWORD PTR [esi]
+  64503c:	8b ce                	mov    ecx,esi
+  64503e:	33 db                	xor    ebx,ebx
+  645040:	ff 52 14             	call   DWORD PTR [edx+0x14]
+  645043:	85 c0                	test   eax,eax
+  645045:	7e 2b                	jle    0x645072
+  645047:	85 ff                	test   edi,edi
+  645049:	7c 1b                	jl     0x645066
+  64504b:	8b 06                	mov    eax,DWORD PTR [esi]
+  64504d:	8b ce                	mov    ecx,esi
+  64504f:	ff 50 14             	call   DWORD PTR [eax+0x14]
+  645052:	3b e8                	cmp    ebp,eax
+  645054:	7d 10                	jge    0x645066
+  645056:	8b 46 18             	mov    eax,DWORD PTR [esi+0x18]
+  645059:	03 c7                	add    eax,edi
+  64505b:	74 09                	je     0x645066
+  64505d:	8b 48 0c             	mov    ecx,DWORD PTR [eax+0xc]
+  645060:	c7 01 00 00 00 00    	mov    DWORD PTR [ecx],0x0
+  645066:	8b 16                	mov    edx,DWORD PTR [esi]
+  645068:	8b ce                	mov    ecx,esi
+  64506a:	43                   	inc    ebx
+  64506b:	ff 52 14             	call   DWORD PTR [edx+0x14]
+  64506e:	3b d8                	cmp    ebx,eax
+  645070:	7c d5                	jl     0x645047
+  645072:	8a 5c 24 12          	mov    bl,BYTE PTR [esp+0x12]
+  645076:	8b 74 24 1c          	mov    esi,DWORD PTR [esp+0x1c]
+  64507a:	8b 44 24 14          	mov    eax,DWORD PTR [esp+0x14]
+  64507e:	8b 48 04             	mov    ecx,DWORD PTR [eax+0x4]
+  645081:	45                   	inc    ebp
+  645082:	83 c6 04             	add    esi,0x4
+  645085:	83 c7 10             	add    edi,0x10
+  645088:	3b e9                	cmp    ebp,ecx
+  64508a:	89 74 24 1c          	mov    DWORD PTR [esp+0x1c],esi
+  64508e:	7c a0                	jl     0x645030
+  645090:	8b 4c 24 18          	mov    ecx,DWORD PTR [esp+0x18]
+  645094:	89 48 48             	mov    DWORD PTR [eax+0x48],ecx
+  645097:	8a 44 24 13          	mov    al,BYTE PTR [esp+0x13]
+  64509b:	84 c0                	test   al,al
+  64509d:	74 11                	je     0x6450b0
+  64509f:	84 db                	test   bl,bl
+  6450a1:	75 0d                	jne    0x6450b0
+  6450a3:	5f                   	pop    edi
+  6450a4:	5e                   	pop    esi
+  6450a5:	5d                   	pop    ebp
+  6450a6:	b8 01 00 00 00       	mov    eax,0x1
+  6450ab:	5b                   	pop    ebx
+  6450ac:	83 c4 34             	add    esp,0x34
+  6450af:	c3                   	ret
+  6450b0:	5f                   	pop    edi
+  6450b1:	5e                   	pop    esi
+  6450b2:	5d                   	pop    ebp
+  6450b3:	33 c0                	xor    eax,eax
+  6450b5:	5b                   	pop    ebx
+  6450b6:	83 c4 34             	add    esp,0x34
+  6450b9:	c3                   	ret
+  6450ba:	cc                   	int3
+  6450bb:	cc                   	int3
+  6450bc:	cc                   	int3
+  6450bd:	cc                   	int3
+  6450be:	cc                   	int3
+  6450bf:	cc                   	int3
+  6450c0:	53                   	push   ebx
+  6450c1:	56                   	push   esi
+  6450c2:	8b f1                	mov    esi,ecx
+  6450c4:	e8 57 29 fe ff       	call   0x627a20
+  6450c9:	84 c0                	test   al,al
+  6450cb:	74 08                	je     0x6450d5
+  6450cd:	a1 14 5b 92 00       	mov    eax,ds:0x925b14
+  6450d2:	89 46 4c             	mov    DWORD PTR [esi+0x4c],eax
+  6450d5:	8b ce                	mov    ecx,esi
+  6450d7:	e8 64 fd ff ff       	call   0x644e40
+  6450dc:	8b 0d 54 0e 92 00    	mov    ecx,DWORD PTR ds:0x920e54
+  6450e2:	8a d8                	mov    bl,al
+  6450e4:	a1 4c 0e 92 00       	mov    eax,ds:0x920e4c
+  6450e9:	8b f0                	mov    esi,eax
+  6450eb:	8d 14 88             	lea    edx,[eax+ecx*4]
+  6450ee:	3b f2                	cmp    esi,edx
+  6450f0:	74 34                	je     0x645126
+  6450f2:	84 db                	test   bl,bl
+  6450f4:	8b 0e                	mov    ecx,DWORD PTR [esi]
+  6450f6:	74 14                	je     0x64510c
+  6450f8:	8a 91 81 02 00 00    	mov    dl,BYTE PTR [ecx+0x281]
+  6450fe:	84 d2                	test   dl,dl
+  645100:	74 14                	je     0x645116
+  645102:	8b 91 68 02 00 00    	mov    edx,DWORD PTR [ecx+0x268]
+  645108:	85 d2                	test   edx,edx
+  64510a:	7c 0a                	jl     0x645116
+  64510c:	e8 cf f7 ff ff       	call   0x6448e0
+  645111:	a1 4c 0e 92 00       	mov    eax,ds:0x920e4c
+  645116:	8b 0d 54 0e 92 00    	mov    ecx,DWORD PTR ds:0x920e54
+  64511c:	83 c6 04             	add    esi,0x4
+  64511f:	8d 14 88             	lea    edx,[eax+ecx*4]
+  645122:	3b f2                	cmp    esi,edx
+  645124:	75 cc                	jne    0x6450f2
+  645126:	5e                   	pop    esi
+  645127:	5b                   	pop    ebx
+  645128:	c3                   	ret
+  645129:	cc                   	int3
+  64512a:	cc                   	int3
+  64512b:	cc                   	int3
+  64512c:	cc                   	int3
+  64512d:	cc                   	int3
+  64512e:	cc                   	int3
+  64512f:	cc                   	int3

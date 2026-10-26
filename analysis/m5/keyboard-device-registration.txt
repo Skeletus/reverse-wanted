@@ -1,0 +1,35 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+00886b60 <.text+0x485b60>:
+  886b60:	68 80 7f 8a 00       	push   0x8a7f80
+  886b65:	e8 d6 56 d4 ff       	call   0x5cc240
+  886b6a:	83 c4 04             	add    esp,0x4
+  886b6d:	a3 48 04 92 00       	mov    ds:0x920448,eax
+  886b72:	c3                   	ret
+  886b73:	cc                   	int3
+  886b74:	cc                   	int3
+  886b75:	cc                   	int3
+  886b76:	cc                   	int3
+  886b77:	cc                   	int3
+  886b78:	cc                   	int3
+  886b79:	cc                   	int3
+  886b7a:	cc                   	int3
+  886b7b:	cc                   	int3
+  886b7c:	cc                   	int3
+  886b7d:	cc                   	int3
+  886b7e:	cc                   	int3
+  886b7f:	cc                   	int3
+  886b80:	68 3c 7d 8a 00       	push   0x8a7d3c
+  886b85:	e8 b6 56 d4 ff       	call   0x5cc240
+  886b8a:	a3 3c 04 92 00       	mov    ds:0x92043c,eax
+  886b8f:	a1 64 04 92 00       	mov    eax,ds:0x920464
+  886b94:	83 c4 04             	add    esp,0x4
+  886b97:	c7 05 40 04 92 00 10 	mov    DWORD PTR ds:0x920440,0x63cd10
+  886b9e:	cd 63 00 
+  886ba1:	a3 44 04 92 00       	mov    ds:0x920444,eax
+  886ba6:	c7 05 64 04 92 00 3c 	mov    DWORD PTR ds:0x920464,0x92043c
+  886bad:	04 92 00 

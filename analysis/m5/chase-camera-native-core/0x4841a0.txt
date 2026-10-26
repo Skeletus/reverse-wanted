@@ -1,0 +1,42 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 004841a0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[004841a0, 004841c7]]
+Type provenance: No analyst type refinements
+
+
+int __thiscall M5_0x4841a0(int param_1,byte param_2)
+
+{
+  func_0x00481480();
+  if (((param_2 & 1) != 0) && (param_1 != 0)) {
+    func_0x005d0370(param_1,0x4c,0);
+  }
+  return param_1;
+}
+
+
+ASSEMBLY AND REFERENCES
+004841a0 PUSH ESI
+004841a1 MOV ESI,ECX
+004841a3 CALL 0x00481480
+  UNCONDITIONAL_CALL -> 00481480
+004841a8 TEST byte ptr [ESP + 0x8],0x1
+004841ad JZ 0x004841c2
+  CONDITIONAL_JUMP -> 004841c2
+004841af TEST ESI,ESI
+004841b1 JZ 0x004841c2
+  CONDITIONAL_JUMP -> 004841c2
+004841b3 PUSH 0x0
+004841b5 PUSH 0x4c
+004841b7 PUSH ESI
+004841b8 MOV ECX,0x925b30
+004841bd CALL 0x005d0370
+  UNCONDITIONAL_CALL -> 005d0370
+004841c2 MOV EAX,ESI
+004841c4 POP ESI
+004841c5 RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)
+00481673 UNCONDITIONAL_JUMP

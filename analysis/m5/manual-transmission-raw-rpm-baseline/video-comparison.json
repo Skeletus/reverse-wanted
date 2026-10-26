@@ -1,0 +1,72 @@
+{
+  "authority": "Rust controlled full-throttle flat fixture versus original sampled video; input/road/configuration not matched",
+  "video_sha256": "04cf05f9a613f525165af122560e360d3b3e593bef2c7421bc1b68b05b4c8a8a",
+  "events": [
+    {
+      "video_transition": {
+        "event": "displayed forward gear transition",
+        "from_gear": 1,
+        "to_gear": 2,
+        "last_before_seconds": 32.3,
+        "first_after_seconds": 32.4,
+        "authority": "visual inspection; three-frame sampling, no input timestamp"
+      },
+      "rust_before_gear": 1,
+      "rust_gear": 2,
+      "accepted": true,
+      "rust_request_time_s": 5.075,
+      "rust_speed_before_kmh": 80.068649292,
+      "rust_speed_after_kmh": 79.302467346,
+      "rust_rpm_before": 8498.15625,
+      "rust_rpm_request_tick": 8355.479492188,
+      "rust_rpm_after_0_1s": 6914.481445312,
+      "rust_rpm_after_0_25s": 6705.563476562,
+      "rust_rpm_after_0_5s": 7071.514160156,
+      "rust_min_response_rpm": 6626.670898438,
+      "rust_time_to_500rpm_drop_s": 0.024999999999999467,
+      "rust_time_to_clutch_state0_s": 0.25,
+      "rust_clutch_duration_s": 0.25,
+      "original_numeric_rpm_trajectory": "unmeasured; dial only, different HUD range selection",
+      "latency_comparison": "unavailable: original button timestamps absent"
+    },
+    {
+      "video_transition": {
+        "event": "displayed forward gear transition",
+        "from_gear": 2,
+        "to_gear": 3,
+        "last_before_seconds": 33.9,
+        "first_after_seconds": 34.0,
+        "authority": "visual inspection; three-frame sampling, no input timestamp"
+      },
+      "rust_before_gear": 2,
+      "rust_gear": 3,
+      "accepted": true,
+      "rust_request_time_s": 6.583333333,
+      "rust_speed_before_kmh": 131.061019897,
+      "rust_speed_after_kmh": 131.024520874,
+      "rust_rpm_before": 8500.0,
+      "rust_rpm_request_tick": 8369.889648438,
+      "rust_rpm_after_0_1s": 7002.59375,
+      "rust_rpm_after_0_25s": 6584.8984375,
+      "rust_rpm_after_0_5s": 6634.919433594,
+      "rust_min_response_rpm": 6456.108398438,
+      "rust_time_to_500rpm_drop_s": 0.025000000000000355,
+      "rust_time_to_clutch_state0_s": 0.25,
+      "rust_clutch_duration_s": 0.25,
+      "original_numeric_rpm_trajectory": "unmeasured; dial only, different HUD range selection",
+      "latency_comparison": "unavailable: original button timestamps absent"
+    }
+  ],
+  "first_hold_gears": [
+    1
+  ],
+  "max_suspension_compression_m": 0.067584291,
+  "limitations": [
+    "No original simulation telemetry",
+    "No input overlay or clutch/wheel-speed measurement",
+    "No matched acceleration/turn/roll test",
+    "Exact vehicle/executable/configuration identity unverified",
+    "No numerical RPM or torque parity established",
+    "HUD range discrepancy preserved for separate investigation"
+  ]
+}

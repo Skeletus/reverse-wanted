@@ -1,0 +1,124 @@
+
+D:\NFS MW\Need for Speed Most Wanted 2005\speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+00468fa0 <.text+0x67fa0>:
+  468fa0:	55                   	push   ebp
+  468fa1:	8b ec                	mov    ebp,esp
+  468fa3:	83 e4 f0             	and    esp,0xfffffff0
+  468fa6:	83 ec 24             	sub    esp,0x24
+  468fa9:	53                   	push   ebx
+  468faa:	56                   	push   esi
+  468fab:	57                   	push   edi
+  468fac:	8b 7d 0c             	mov    edi,DWORD PTR [ebp+0xc]
+  468faf:	8b f1                	mov    esi,ecx
+  468fb1:	8d 5f 30             	lea    ebx,[edi+0x30]
+  468fb4:	8d 46 20             	lea    eax,[esi+0x20]
+  468fb7:	53                   	push   ebx
+  468fb8:	50                   	push   eax
+  468fb9:	e8 82 63 ff ff       	call   0x45f340
+  468fbe:	d9 5c 24 20          	fstp   DWORD PTR [esp+0x20]
+  468fc2:	8d 46 50             	lea    eax,[esi+0x50]
+  468fc5:	57                   	push   edi
+  468fc6:	50                   	push   eax
+  468fc7:	e8 14 c0 fd ff       	call   0x444fe0
+  468fcc:	33 c9                	xor    ecx,ecx
+  468fce:	89 8e 88 00 00 00    	mov    DWORD PTR [esi+0x88],ecx
+  468fd4:	89 8e 84 00 00 00    	mov    DWORD PTR [esi+0x84],ecx
+  468fda:	89 8e 80 00 00 00    	mov    DWORD PTR [esi+0x80],ecx
+  468fe0:	8b 03                	mov    eax,DWORD PTR [ebx]
+  468fe2:	89 46 20             	mov    DWORD PTR [esi+0x20],eax
+  468fe5:	8b 57 34             	mov    edx,DWORD PTR [edi+0x34]
+  468fe8:	89 56 24             	mov    DWORD PTR [esi+0x24],edx
+  468feb:	8b 47 38             	mov    eax,DWORD PTR [edi+0x38]
+  468fee:	89 46 28             	mov    DWORD PTR [esi+0x28],eax
+  468ff1:	8b 45 10             	mov    eax,DWORD PTR [ebp+0x10]
+  468ff4:	d9 40 04             	fld    DWORD PTR [eax+0x4]
+  468ff7:	8b 10                	mov    edx,DWORD PTR [eax]
+  468ff9:	d9 40 08             	fld    DWORD PTR [eax+0x8]
+  468ffc:	89 16                	mov    DWORD PTR [esi],edx
+  468ffe:	d9 c1                	fld    st(1)
+  469000:	8b 46 10             	mov    eax,DWORD PTR [esi+0x10]
+  469003:	d9 5e 04             	fstp   DWORD PTR [esi+0x4]
+  469006:	89 44 24 2c          	mov    DWORD PTR [esp+0x2c],eax
+  46900a:	83 c4 10             	add    esp,0x10
+  46900d:	d9 56 08             	fst    DWORD PTR [esi+0x8]
+  469010:	d9 c0                	fld    st(0)
+  469012:	d8 c9                	fmul   st,st(1)
+  469014:	d9 c2                	fld    st(2)
+  469016:	d8 cb                	fmul   st,st(3)
+  469018:	de c1                	faddp  st(1),st
+  46901a:	d9 06                	fld    DWORD PTR [esi]
+  46901c:	dd db                	fstp   st(3)
+  46901e:	d9 c2                	fld    st(2)
+  469020:	d8 cb                	fmul   st,st(3)
+  469022:	de c1                	faddp  st(1),st
+  469024:	d9 fa                	fsqrt
+  469026:	d9 5c 24 14          	fstp   DWORD PTR [esp+0x14]
+  46902a:	8b 54 24 14          	mov    edx,DWORD PTR [esp+0x14]
+  46902e:	dd d8                	fstp   st(0)
+  469030:	89 56 10             	mov    DWORD PTR [esi+0x10],edx
+  469033:	dd d8                	fstp   st(0)
+  469035:	d9 45 08             	fld    DWORD PTR [ebp+0x8]
+  469038:	d8 1d 68 09 89 00    	fcomp  DWORD PTR ds:0x890968
+  46903e:	df e0                	fnstsw ax
+  469040:	f6 c4 41             	test   ah,0x41
+  469043:	75 54                	jne    0x469099
+  469045:	d9 05 6c 09 89 00    	fld    DWORD PTR ds:0x89096c
+  46904b:	d8 75 08             	fdiv   DWORD PTR [ebp+0x8]
+  46904e:	d9 44 24 18          	fld    DWORD PTR [esp+0x18]
+  469052:	d8 c9                	fmul   st,st(1)
+  469054:	d8 1d e4 4a 89 00    	fcomp  DWORD PTR ds:0x894ae4
+  46905a:	df e0                	fnstsw ax
+  46905c:	f6 c4 05             	test   ah,0x5
+  46905f:	7a 36                	jp     0x469097
+  469061:	d9 44 24 14          	fld    DWORD PTR [esp+0x14]
+  469065:	8d 44 24 20          	lea    eax,[esp+0x20]
+  469069:	d8 64 24 1c          	fsub   DWORD PTR [esp+0x1c]
+  46906d:	50                   	push   eax
+  46906e:	8d 46 50             	lea    eax,[esi+0x50]
+  469071:	50                   	push   eax
+  469072:	d8 c9                	fmul   st,st(1)
+  469074:	83 c6 40             	add    esi,0x40
+  469077:	56                   	push   esi
+  469078:	d9 5c 24 2c          	fstp   DWORD PTR [esp+0x2c]
+  46907c:	89 4c 24 30          	mov    DWORD PTR [esp+0x30],ecx
+  469080:	89 4c 24 34          	mov    DWORD PTR [esp+0x34],ecx
+  469084:	dd d8                	fstp   st(0)
+  469086:	e8 95 5c ff ff       	call   0x45ed20
+  46908b:	83 c4 0c             	add    esp,0xc
+  46908e:	5f                   	pop    edi
+  46908f:	5e                   	pop    esi
+  469090:	5b                   	pop    ebx
+  469091:	8b e5                	mov    esp,ebp
+  469093:	5d                   	pop    ebp
+  469094:	c2 10 00             	ret    0x10
+  469097:	dd d8                	fstp   st(0)
+  469099:	5f                   	pop    edi
+  46909a:	89 4e 48             	mov    DWORD PTR [esi+0x48],ecx
+  46909d:	89 4e 44             	mov    DWORD PTR [esi+0x44],ecx
+  4690a0:	89 4e 40             	mov    DWORD PTR [esi+0x40],ecx
+  4690a3:	5e                   	pop    esi
+  4690a4:	5b                   	pop    ebx
+  4690a5:	8b e5                	mov    esp,ebp
+  4690a7:	5d                   	pop    ebp
+  4690a8:	c2 10 00             	ret    0x10
+  4690ab:	cc                   	int3
+  4690ac:	cc                   	int3
+  4690ad:	cc                   	int3
+  4690ae:	cc                   	int3
+  4690af:	cc                   	int3
+  4690b0:	e9 7b 13 ff ff       	jmp    0x45a430
+  4690b5:	cc                   	int3
+  4690b6:	cc                   	int3
+  4690b7:	cc                   	int3
+  4690b8:	cc                   	int3
+  4690b9:	cc                   	int3
+  4690ba:	cc                   	int3
+  4690bb:	cc                   	int3
+  4690bc:	cc                   	int3
+  4690bd:	cc                   	int3
+  4690be:	cc                   	int3
+  4690bf:	cc                   	int3

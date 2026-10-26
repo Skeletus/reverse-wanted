@@ -1,0 +1,11 @@
+selection=TRN_ meshes containing ROAD, excluding explicit SIDEWALK/SHADOW; |normal.y| >= 0.8
+weld_grid=0.02 units per XYZ axis; exact shared endpoint-pair after rounding
+requested_sections=606
+failed_sections=2
+unique_triangles=178608
+components=185
+shared_edge_section_pairs=438
+spawn_component_triangles=166054
+route_points=1538
+route_distinct_sections=39
+limitations=shared-edge geometry connectivity only; T-junctions, quantization boundaries, materials, tire clearance, collision blockers and native road graph remain unvalidated

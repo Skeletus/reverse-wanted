@@ -1,0 +1,80 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 007c4b80
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[007c4b80, 007c4bf4]]
+Type provenance: Controls ECX auto-this, RET stack purge, x87 floating returns refined in tools/M5ControlsTyped.java; assembly remains authoritative.
+
+
+int __cdecl M5_0x7c4b80(void)
+
+{
+  ulonglong uVar1;
+  float10 in_ST0;
+  undefined4 uStack_20;
+  undefined4 uStack_1c;
+  
+  uStack_1c = (float)in_ST0;
+  uVar1 = (ulonglong)ROUND(in_ST0);
+  uStack_20 = (int)uVar1;
+  if ((uStack_20 == 0) && (uStack_1c = (float)(uVar1 >> 0x20), (uVar1 & 0x7fffffff00000000) == 0)) {
+    uStack_20 = 0;
+  }
+  else if ((int)uStack_1c < 0) {
+    uStack_20 = uStack_20 + (uint)(0x80000000 < (uint)-(float)(in_ST0 - (float10)(longlong)uVar1));
+  }
+  else {
+    uStack_20 = uStack_20 - (uint)(0x80000000 < (uint)(float)(in_ST0 - (float10)(longlong)uVar1));
+  }
+  return uStack_20;
+}
+
+
+ASSEMBLY AND REFERENCES
+007c4b80 PUSH EBP
+007c4b81 MOV EBP,ESP
+007c4b83 SUB ESP,0x20
+007c4b86 AND ESP,0xfffffff0
+007c4b89 FLD ST0
+007c4b8b FST float ptr [ESP + 0x18]
+007c4b8f FISTP qword ptr [ESP + 0x10]
+007c4b93 FILD qword ptr [ESP + 0x10]
+007c4b97 MOV EDX,dword ptr [ESP + 0x18]
+007c4b9b MOV EAX,dword ptr [ESP + 0x10]
+007c4b9f TEST EAX,EAX
+007c4ba1 JZ 0x007c4bdf
+  CONDITIONAL_JUMP -> 007c4bdf
+007c4ba3 FSUBP
+007c4ba5 TEST EDX,EDX
+007c4ba7 JNS 0x007c4bc7
+  CONDITIONAL_JUMP -> 007c4bc7
+007c4ba9 FSTP float ptr [ESP]
+007c4bac MOV ECX,dword ptr [ESP]
+007c4baf XOR ECX,0x80000000
+007c4bb5 ADD ECX,0x7fffffff
+007c4bbb ADC EAX,0x0
+007c4bbe MOV EDX,dword ptr [ESP + 0x14]
+007c4bc2 ADC EDX,0x0
+007c4bc5 JMP 0x007c4bf3
+  UNCONDITIONAL_JUMP -> 007c4bf3
+007c4bc7 FSTP float ptr [ESP]
+007c4bca MOV ECX,dword ptr [ESP]
+007c4bcd ADD ECX,0x7fffffff
+007c4bd3 SBB EAX,0x0
+007c4bd6 MOV EDX,dword ptr [ESP + 0x14]
+007c4bda SBB EDX,0x0
+007c4bdd JMP 0x007c4bf3
+  UNCONDITIONAL_JUMP -> 007c4bf3
+007c4bdf MOV EDX,dword ptr [ESP + 0x14]
+007c4be3 TEST EDX,0x7fffffff
+007c4be9 JNZ 0x007c4ba3
+  CONDITIONAL_JUMP -> 007c4ba3
+007c4beb FSTP float ptr [ESP + 0x18]
+007c4bef FSTP float ptr [ESP + 0x18]
+007c4bf3 LEAVE
+007c4bf4 RET
+
+ENTRY XREFS (bounded to decoded seeds)
+0069ebd3 UNCONDITIONAL_CALL
+0069ec8a UNCONDITIONAL_CALL
+006533c5 UNCONDITIONAL_CALL

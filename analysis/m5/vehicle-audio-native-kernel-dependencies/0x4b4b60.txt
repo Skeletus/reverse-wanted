@@ -1,0 +1,133 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 004b4b60
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[004b4b60, 004b4c1f]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void __thiscall M5_0x4b4b60(int param_1,undefined4 param_2)
+
+{
+  float fVar1;
+  float fVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  float fVar7;
+  undefined4 uVar8;
+  
+  func_0x004d6270(param_2);
+  uVar8 = (**(code **)(**(int **)(param_1 + 0x18) + 0x40))();
+  *(undefined4 *)(param_1 + 0x24) = uVar8;
+  iVar3 = *(int *)(param_1 + 0x18);
+  iVar4 = *(int *)(*(int *)(iVar3 + 0xd8) + 0x60);
+  iVar5 = *(int *)(*(int *)(iVar3 + 0xd8) + 0x4c);
+  fVar1 = (float)iVar4;
+  if (iVar4 < 0) {
+    fVar1 = fVar1 + _DAT_00891214;
+  }
+  *(float *)(param_1 + 0x54) = fVar1;
+  *(undefined4 *)(param_1 + 0x58) = 0;
+  iVar6 = *(int *)(iVar3 + 0xd8);
+  fVar7 = (float)(iVar5 - iVar4);
+  fVar1 = *(float *)(iVar6 + 0x58);
+  fVar2 = (float)*(int *)(iVar6 + 0x60);
+  if (*(int *)(iVar6 + 0x60) < 0) {
+    fVar2 = fVar2 + _DAT_00891214;
+  }
+  *(undefined4 *)(param_1 + 0x60) = 0x3f800000;
+  *(float *)(param_1 + 0x5c) = fVar2 + fVar7 * fVar1;
+  iVar4 = *(int *)(iVar3 + 0xd8);
+  fVar1 = (float)*(int *)(iVar4 + 0x4c);
+  if (*(int *)(iVar4 + 0x4c) < 0) {
+    fVar1 = fVar1 + _DAT_00891214;
+  }
+  fVar2 = *(float *)(iVar4 + 0x50);
+  *(undefined4 *)(param_1 + 0x68) = 0x3f800000;
+  *(float *)(param_1 + 100) = fVar1 - fVar7 * fVar2;
+  fVar1 = (float)*(int *)(*(int *)(iVar3 + 0xd8) + 0x4c);
+  if (*(int *)(*(int *)(iVar3 + 0xd8) + 0x4c) < 0) {
+    fVar1 = fVar1 + _DAT_00891214;
+  }
+  *(float *)(param_1 + 0x6c) = fVar1;
+  *(undefined4 *)(param_1 + 0x70) = 0;
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+004b4b60 PUSH ECX
+004b4b61 MOV EAX,dword ptr [ESP + 0x8]
+004b4b65 PUSH EBX
+004b4b66 PUSH ESI
+004b4b67 PUSH EAX
+004b4b68 MOV ESI,ECX
+004b4b6a CALL 0x004d6270
+  UNCONDITIONAL_CALL -> 004d6270
+004b4b6f MOV ECX,dword ptr [ESI + 0x18]
+004b4b72 MOV EDX,dword ptr [ECX]
+004b4b74 CALL dword ptr [EDX + 0x40]
+004b4b77 MOV dword ptr [ESI + 0x24],EAX
+004b4b7a MOV EAX,dword ptr [ESI + 0x18]
+004b4b7d MOV ECX,dword ptr [EAX + 0xd8]
+004b4b83 MOV EDX,dword ptr [ECX + 0x60]
+004b4b86 MOV ECX,dword ptr [ECX + 0x4c]
+004b4b89 SUB ECX,EDX
+004b4b8b TEST EDX,EDX
+004b4b8d MOV dword ptr [ESP + 0x8],EDX
+004b4b91 FILD dword ptr [ESP + 0x8]
+004b4b95 MOV dword ptr [ESP + 0x10],ECX
+004b4b99 JGE 0x004b4ba1
+  CONDITIONAL_JUMP -> 004b4ba1
+004b4b9b FADD float ptr [0x00891214]
+  READ -> 00891214
+004b4ba1 FSTP float ptr [ESI + 0x54]
+004b4ba4 MOV dword ptr [ESI + 0x58],0x0
+004b4bab MOV ECX,dword ptr [EAX + 0xd8]
+004b4bb1 FILD dword ptr [ESP + 0x10]
+004b4bb5 MOV EDX,dword ptr [ECX + 0x60]
+004b4bb8 TEST EDX,EDX
+004b4bba FLD ST0
+004b4bbc FMUL float ptr [ECX + 0x58]
+004b4bbf FILD dword ptr [ECX + 0x60]
+004b4bc2 JGE 0x004b4bca
+  CONDITIONAL_JUMP -> 004b4bca
+004b4bc4 FADD float ptr [0x00891214]
+  READ -> 00891214
+004b4bca FADDP
+004b4bcc MOV EDX,0x3f800000
+004b4bd1 MOV dword ptr [ESI + 0x60],EDX
+004b4bd4 FSTP float ptr [ESI + 0x5c]
+004b4bd7 MOV ECX,dword ptr [EAX + 0xd8]
+004b4bdd MOV EBX,dword ptr [ECX + 0x4c]
+004b4be0 FILD dword ptr [ECX + 0x4c]
+004b4be3 TEST EBX,EBX
+004b4be5 JGE 0x004b4bed
+  CONDITIONAL_JUMP -> 004b4bed
+004b4be7 FADD float ptr [0x00891214]
+  READ -> 00891214
+004b4bed FXCH
+004b4bef FMUL float ptr [ECX + 0x50]
+004b4bf2 MOV dword ptr [ESI + 0x68],EDX
+004b4bf5 FSUBP
+004b4bf7 FSTP float ptr [ESI + 0x64]
+004b4bfa MOV EAX,dword ptr [EAX + 0xd8]
+004b4c00 MOV ECX,dword ptr [EAX + 0x4c]
+004b4c03 FILD dword ptr [EAX + 0x4c]
+004b4c06 TEST ECX,ECX
+004b4c08 JGE 0x004b4c10
+  CONDITIONAL_JUMP -> 004b4c10
+004b4c0a FADD float ptr [0x00891214]
+  READ -> 00891214
+004b4c10 FSTP float ptr [ESI + 0x6c]
+004b4c13 MOV dword ptr [ESI + 0x70],0x0
+004b4c1a POP ESI
+004b4c1b POP EBX
+004b4c1c POP ECX
+004b4c1d RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)

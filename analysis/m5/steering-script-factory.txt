@@ -1,0 +1,112 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+00623640 <.text+0x222640>:
+  623640:	b8 9c 70 8a 00       	mov    eax,0x8a709c
+  623645:	c3                   	ret
+  623646:	cc                   	int3
+  623647:	cc                   	int3
+  623648:	cc                   	int3
+  623649:	cc                   	int3
+  62364a:	cc                   	int3
+  62364b:	cc                   	int3
+  62364c:	cc                   	int3
+  62364d:	cc                   	int3
+  62364e:	cc                   	int3
+  62364f:	cc                   	int3
+  623650:	c3                   	ret
+  623651:	cc                   	int3
+  623652:	cc                   	int3
+  623653:	cc                   	int3
+  623654:	cc                   	int3
+  623655:	cc                   	int3
+  623656:	cc                   	int3
+  623657:	cc                   	int3
+  623658:	cc                   	int3
+  623659:	cc                   	int3
+  62365a:	cc                   	int3
+  62365b:	cc                   	int3
+  62365c:	cc                   	int3
+  62365d:	cc                   	int3
+  62365e:	cc                   	int3
+  62365f:	cc                   	int3
+  623660:	8b 54 24 08          	mov    edx,DWORD PTR [esp+0x8]
+  623664:	8b c1                	mov    eax,ecx
+  623666:	8b 4c 24 04          	mov    ecx,DWORD PTR [esp+0x4]
+  62366a:	89 48 08             	mov    DWORD PTR [eax+0x8],ecx
+  62366d:	8b 4c 24 0c          	mov    ecx,DWORD PTR [esp+0xc]
+  623671:	89 50 0c             	mov    DWORD PTR [eax+0xc],edx
+  623674:	8b 54 24 10          	mov    edx,DWORD PTR [esp+0x10]
+  623678:	c7 40 04 20 00 00 00 	mov    DWORD PTR [eax+0x4],0x20
+  62367f:	c7 00 ac 70 8a 00    	mov    DWORD PTR [eax],0x8a70ac
+  623685:	89 48 10             	mov    DWORD PTR [eax+0x10],ecx
+  623688:	89 50 14             	mov    DWORD PTR [eax+0x14],edx
+  62368b:	c2 10 00             	ret    0x10
+  62368e:	cc                   	int3
+  62368f:	cc                   	int3
+  623690:	c7 01 f8 66 8a 00    	mov    DWORD PTR [ecx],0x8a66f8
+  623696:	c3                   	ret
+  623697:	cc                   	int3
+  623698:	cc                   	int3
+  623699:	cc                   	int3
+  62369a:	cc                   	int3
+  62369b:	cc                   	int3
+  62369c:	cc                   	int3
+  62369d:	cc                   	int3
+  62369e:	cc                   	int3
+  62369f:	cc                   	int3
+  6236a0:	b8 b4 70 8a 00       	mov    eax,0x8a70b4
+  6236a5:	c3                   	ret
+  6236a6:	cc                   	int3
+  6236a7:	cc                   	int3
+  6236a8:	cc                   	int3
+  6236a9:	cc                   	int3
+  6236aa:	cc                   	int3
+  6236ab:	cc                   	int3
+  6236ac:	cc                   	int3
+  6236ad:	cc                   	int3
+  6236ae:	cc                   	int3
+  6236af:	cc                   	int3
+  6236b0:	c3                   	ret
+  6236b1:	cc                   	int3
+  6236b2:	cc                   	int3
+  6236b3:	cc                   	int3
+  6236b4:	cc                   	int3
+  6236b5:	cc                   	int3
+  6236b6:	cc                   	int3
+  6236b7:	cc                   	int3
+  6236b8:	cc                   	int3
+  6236b9:	cc                   	int3
+  6236ba:	cc                   	int3
+  6236bb:	cc                   	int3
+  6236bc:	cc                   	int3
+  6236bd:	cc                   	int3
+  6236be:	cc                   	int3
+  6236bf:	cc                   	int3
+  6236c0:	6a ff                	push   0xffffffff
+  6236c2:	68 68 71 87 00       	push   0x877168
+  6236c7:	64 a1 00 00 00 00    	mov    eax,fs:0x0
+  6236cd:	50                   	push   eax
+  6236ce:	64 89 25 00 00 00 00 	mov    DWORD PTR fs:0x0,esp
+  6236d5:	51                   	push   ecx
+  6236d6:	56                   	push   esi
+  6236d7:	8b f1                	mov    esi,ecx
+  6236d9:	89 74 24 04          	mov    DWORD PTR [esp+0x4],esi
+  6236dd:	c7 46 04 20 00 00 00 	mov    DWORD PTR [esi+0x4],0x20
+  6236e4:	8b 44 24 18          	mov    eax,DWORD PTR [esp+0x18]
+  6236e8:	8b 4c 24 1c          	mov    ecx,DWORD PTR [esp+0x1c]
+  6236ec:	8b 54 24 20          	mov    edx,DWORD PTR [esp+0x20]
+  6236f0:	89 46 08             	mov    DWORD PTR [esi+0x8],eax
+  6236f3:	8b 44 24 24          	mov    eax,DWORD PTR [esp+0x24]
+  6236f7:	89 4e 0c             	mov    DWORD PTR [esi+0xc],ecx
+  6236fa:	8b 4c 24 28          	mov    ecx,DWORD PTR [esp+0x28]
+  6236fe:	89 56 10             	mov    DWORD PTR [esi+0x10],edx
+  623701:	8b 54 24 2c          	mov    edx,DWORD PTR [esp+0x2c]
+  623705:	c7 44 24 10 00 00 00 	mov    DWORD PTR [esp+0x10],0x0
+  62370c:	00 
+  62370d:	c7                   	.byte 0xc7
+  62370e:	06                   	push   es
+  62370f:	c4                   	.byte 0xc4

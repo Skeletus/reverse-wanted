@@ -1,0 +1,77 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00699fb0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00699fb0, 0069a01f]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void __thiscall M5_0x699fb0(int param_1,float param_2)
+
+{
+  int iVar1;
+  
+  param_2 = _DAT_0089096c - param_2;
+  iVar1 = **(int **)(param_1 + 0x28);
+  *(float *)(iVar1 + 0x20) = param_2 * *(float *)(iVar1 + 0x20);
+  *(float *)(iVar1 + 0x24) = param_2 * *(float *)(iVar1 + 0x24);
+  *(float *)(iVar1 + 0x28) = param_2 * *(float *)(iVar1 + 0x28);
+  *(float *)(iVar1 + 0x30) = param_2 * *(float *)(iVar1 + 0x30);
+  *(float *)(iVar1 + 0x34) = param_2 * *(float *)(iVar1 + 0x34);
+  *(float *)(iVar1 + 0x38) = param_2 * *(float *)(iVar1 + 0x38);
+  *(float *)(iVar1 + 0x50) = param_2 * *(float *)(iVar1 + 0x50);
+  *(float *)(iVar1 + 0x54) = param_2 * *(float *)(iVar1 + 0x54);
+  *(float *)(iVar1 + 0x58) = param_2 * *(float *)(iVar1 + 0x58);
+  *(float *)(iVar1 + 0x60) = param_2 * *(float *)(iVar1 + 0x60);
+  *(float *)(iVar1 + 100) = param_2 * *(float *)(iVar1 + 100);
+  *(float *)(iVar1 + 0x68) = param_2 * *(float *)(iVar1 + 0x68);
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+00699fb0 MOV EAX,dword ptr [ECX + 0x28]
+00699fb3 FLD float ptr [0x0089096c]
+  READ -> 0089096c
+00699fb9 FSUB float ptr [ESP + 0x4]
+00699fbd MOV EAX,dword ptr [EAX]
+00699fbf FLD ST0
+00699fc1 FMUL float ptr [EAX + 0x20]
+00699fc4 FSTP float ptr [EAX + 0x20]
+00699fc7 FLD ST0
+00699fc9 FMUL float ptr [EAX + 0x24]
+00699fcc FSTP float ptr [EAX + 0x24]
+00699fcf FLD ST0
+00699fd1 FMUL float ptr [EAX + 0x28]
+00699fd4 FSTP float ptr [EAX + 0x28]
+00699fd7 FLD ST0
+00699fd9 FMUL float ptr [EAX + 0x30]
+00699fdc FSTP float ptr [EAX + 0x30]
+00699fdf FLD ST0
+00699fe1 FMUL float ptr [EAX + 0x34]
+00699fe4 FSTP float ptr [EAX + 0x34]
+00699fe7 FLD ST0
+00699fe9 FMUL float ptr [EAX + 0x38]
+00699fec FSTP float ptr [EAX + 0x38]
+00699fef FLD ST0
+00699ff1 FMUL float ptr [EAX + 0x50]
+00699ff4 FSTP float ptr [EAX + 0x50]
+00699ff7 FLD ST0
+00699ff9 FMUL float ptr [EAX + 0x54]
+00699ffc FSTP float ptr [EAX + 0x54]
+00699fff FLD ST0
+0069a001 FMUL float ptr [EAX + 0x58]
+0069a004 FSTP float ptr [EAX + 0x58]
+0069a007 FLD ST0
+0069a009 FMUL float ptr [EAX + 0x60]
+0069a00c FSTP float ptr [EAX + 0x60]
+0069a00f FLD ST0
+0069a011 FMUL float ptr [EAX + 0x64]
+0069a014 FSTP float ptr [EAX + 0x64]
+0069a017 FMUL float ptr [EAX + 0x68]
+0069a01a FSTP float ptr [EAX + 0x68]
+0069a01d RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)

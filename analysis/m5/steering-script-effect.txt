@@ -1,0 +1,58 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+0062eba0 <.text+0x22dba0>:
+  62eba0:	8b c1                	mov    eax,ecx
+  62eba2:	e8 89 4a ff ff       	call   0x623630
+  62eba7:	f6 44 24 04 01       	test   BYTE PTR [esp+0x4],0x1
+  62ebac:	74 11                	je     0x62ebbf
+  62ebae:	8b 15 94 03 92 00    	mov    edx,DWORD PTR ds:0x920394
+  62ebb4:	8b 48 04             	mov    ecx,DWORD PTR [eax+0x4]
+  62ebb7:	03 d1                	add    edx,ecx
+  62ebb9:	89 15 94 03 92 00    	mov    DWORD PTR ds:0x920394,edx
+  62ebbf:	c2 04 00             	ret    0x4
+  62ebc2:	cc                   	int3
+  62ebc3:	cc                   	int3
+  62ebc4:	cc                   	int3
+  62ebc5:	cc                   	int3
+  62ebc6:	cc                   	int3
+  62ebc7:	cc                   	int3
+  62ebc8:	cc                   	int3
+  62ebc9:	cc                   	int3
+  62ebca:	cc                   	int3
+  62ebcb:	cc                   	int3
+  62ebcc:	cc                   	int3
+  62ebcd:	cc                   	int3
+  62ebce:	cc                   	int3
+  62ebcf:	cc                   	int3
+  62ebd0:	6a ff                	push   0xffffffff
+  62ebd2:	68 6f 7e 87 00       	push   0x877e6f
+  62ebd7:	64 a1 00 00 00 00    	mov    eax,fs:0x0
+  62ebdd:	50                   	push   eax
+  62ebde:	64 89 25 00 00 00 00 	mov    DWORD PTR fs:0x0,esp
+  62ebe5:	51                   	push   ecx
+  62ebe6:	a1 90 03 92 00       	mov    eax,ds:0x920390
+  62ebeb:	8b c8                	mov    ecx,eax
+  62ebed:	83 c0 10             	add    eax,0x10
+  62ebf0:	a3 90 03 92 00       	mov    ds:0x920390,eax
+  62ebf5:	89 0c 24             	mov    DWORD PTR [esp],ecx
+  62ebf8:	85 c9                	test   ecx,ecx
+  62ebfa:	c7 44 24 0c 00 00 00 	mov    DWORD PTR [esp+0xc],0x0
+  62ec01:	00 
+  62ec02:	74 05                	je     0x62ec09
+  62ec04:	e8 c7 49 ff ff       	call   0x6235d0
+  62ec09:	8b 4c 24 04          	mov    ecx,DWORD PTR [esp+0x4]
+  62ec0d:	64 89 0d 00 00 00 00 	mov    DWORD PTR fs:0x0,ecx
+  62ec14:	83 c4 10             	add    esp,0x10
+  62ec17:	c3                   	ret
+  62ec18:	cc                   	int3
+  62ec19:	cc                   	int3
+  62ec1a:	cc                   	int3
+  62ec1b:	cc                   	int3
+  62ec1c:	cc                   	int3
+  62ec1d:	cc                   	int3
+  62ec1e:	cc                   	int3
+  62ec1f:	cc                   	int3

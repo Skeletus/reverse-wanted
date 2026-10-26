@@ -1,0 +1,58 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 004b37d0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[004b37d0, 004b3818]]
+Type provenance: No analyst type refinements
+
+
+void __fastcall M5_0x4b37d0(int param_1)
+
+{
+  *(undefined4 *)(param_1 + 0x40) = 0;
+  *(undefined4 *)(param_1 + 0x44) = 0;
+  *(undefined4 *)(param_1 + 0x48) = 0;
+  *(undefined4 *)(param_1 + 0x4c) = 0;
+  *(undefined4 *)(param_1 + 0x50) = 0;
+  *(undefined4 *)(param_1 + 0x54) = 0;
+  *(undefined4 *)(param_1 + 0x38) = 0;
+  *(undefined4 *)(param_1 + 0x3c) = 0;
+  *(undefined4 *)(param_1 + 0x148) = 0;
+  *(undefined1 *)(param_1 + 0x58) = 0;
+  *(undefined1 *)(param_1 + 0x31) = 0;
+  *(undefined1 *)(param_1 + 0x32) = 0;
+  *(undefined4 *)(param_1 + 0x5c) = 1;
+  *(undefined4 *)(param_1 + 0x60) = 0;
+  *(undefined4 *)(param_1 + 100) = 0;
+  *(undefined4 *)(param_1 + 0x10c) = 0;
+  *(undefined1 *)(param_1 + 0x30) = 0;
+  *(undefined1 *)(param_1 + 0x2f) = 0;
+  *(undefined4 *)(param_1 + 0x108) = 0;
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+004b37d0 XOR EAX,EAX
+004b37d2 MOV dword ptr [ECX + 0x40],EAX
+004b37d5 MOV dword ptr [ECX + 0x44],EAX
+004b37d8 MOV dword ptr [ECX + 0x48],EAX
+004b37db MOV dword ptr [ECX + 0x4c],EAX
+004b37de MOV dword ptr [ECX + 0x50],EAX
+004b37e1 MOV dword ptr [ECX + 0x54],EAX
+004b37e4 MOV dword ptr [ECX + 0x38],EAX
+004b37e7 MOV dword ptr [ECX + 0x3c],EAX
+004b37ea MOV dword ptr [ECX + 0x148],EAX
+004b37f0 MOV byte ptr [ECX + 0x58],AL
+004b37f3 MOV byte ptr [ECX + 0x31],AL
+004b37f6 MOV byte ptr [ECX + 0x32],AL
+004b37f9 MOV dword ptr [ECX + 0x5c],0x1
+004b3800 MOV dword ptr [ECX + 0x60],EAX
+004b3803 MOV dword ptr [ECX + 0x64],EAX
+004b3806 MOV dword ptr [ECX + 0x10c],EAX
+004b380c MOV byte ptr [ECX + 0x30],AL
+004b380f MOV byte ptr [ECX + 0x2f],AL
+004b3812 MOV dword ptr [ECX + 0x108],EAX
+004b3818 RET
+
+ENTRY XREFS (bounded to decoded seeds)

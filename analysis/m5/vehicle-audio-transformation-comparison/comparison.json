@@ -1,0 +1,2639 @@
+{
+  "selftest_same_input_directory": false,
+  "before": "D:\\Repositorios Github\\reverse-most-wanted\\analysis\\m5\\vehicle-audio-bmw-corrected",
+  "after": "D:\\Repositorios Github\\reverse-most-wanted\\analysis\\m5\\vehicle-audio-transformation-corrected",
+  "transformation_validation": true,
+  "note": "Same deterministic Rust scenarios. Source amplitudes unchanged; no gain normalization. Original recording is not a matched run.",
+  "scenarios": {
+    "automatic_accel_coast_brake": {
+      "seconds": 10.0,
+      "physics_fields_compared": 75,
+      "physics_rows_compared": 1200,
+      "physics_mismatches": {},
+      "common_state_fields_compared": 226,
+      "common_state_mismatches": {
+        "accel_gain": 498,
+        "accel_q15": 524,
+        "decel_gain": 60,
+        "decel_q15": 426,
+        "engine_auxiliary_q15": 952,
+        "engine_bank_param1": 1200,
+        "engine_bank_param4": 954,
+        "engine_bank_param5": 954,
+        "engine_bank_voice1_gain": 6,
+        "engine_bank_voice1_pitch": 1200,
+        "engine_bank_voice2_gain": 155,
+        "engine_bank_voice2_generation": 50,
+        "engine_bank_voice2_pitch": 1200,
+        "engine_bank_voice2_playing": 50,
+        "engine_bank_voice3_gain": 475,
+        "engine_bank_voice3_pitch": 480,
+        "engine_bank_voice4_gain": 410,
+        "engine_bank_voice4_pitch": 480,
+        "engine_bank_voice4_playing": 29,
+        "engine_bank_voice5_gain": 690,
+        "engine_bank_voice5_generation": 4,
+        "engine_bank_voice5_pitch": 1164,
+        "engine_bank_voice5_playing": 19,
+        "engine_bank_voice5_sample": 4,
+        "engine_bank_voice6_gain": 766,
+        "engine_bank_voice6_pitch": 1198,
+        "engine_bank_voice7_gain": 87,
+        "engine_bank_voice7_generation": 27,
+        "engine_bank_voice7_pitch": 1200,
+        "engine_bank_voice7_playing": 32,
+        "mapped_rpm": 1200,
+        "rpm_delta_average": 1200
+      },
+      "before": {
+        "frames": 480000,
+        "seconds": 10.0,
+        "rms_fs": 0.33274136838942864,
+        "rms_dbfs": -9.55786403393802,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 2544,
+        "sha256": "1495f626019b55c812c7c5cd54fc8b6bab944a87b739a40d969682cf19d597d1",
+        "pre_saturation_clipped_channel_samples": 2540
+      },
+      "after": {
+        "frames": 480000,
+        "seconds": 10.0,
+        "rms_fs": 0.32727094341266816,
+        "rms_dbfs": -9.701851031983239,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 3516,
+        "sha256": "43f094fe4fa1f381fc47005910c2419275f3bceb1ed7b4abf09c08d75b845977",
+        "pre_saturation_clipped_channel_samples": 3514
+      },
+      "mix_difference": {
+        "frames": 480000,
+        "seconds": 10.0,
+        "rms_fs": 0.45936268032302713,
+        "rms_dbfs": -6.756885815738203,
+        "peak_fs": 1.999969482421875,
+        "full_scale_pcm_samples": 39086
+      },
+      "required_invariant_fields_compared": 151,
+      "required_invariants_identical": true,
+      "changed_audio_ranges": {
+        "accel_gain": {
+          "before_min": 7.0,
+          "before_max": 99.0,
+          "after_min": 7.0,
+          "after_max": 99.0,
+          "max_absolute_difference": 10.0
+        },
+        "accel_q15": {
+          "before_min": 2040.0,
+          "before_max": 25500.0,
+          "after_min": 2040.0,
+          "after_max": 25500.0,
+          "max_absolute_difference": 2584.0
+        },
+        "decel_gain": {
+          "before_min": 0.0,
+          "before_max": 62.0,
+          "after_min": 0.0,
+          "after_max": 62.0,
+          "max_absolute_difference": 2.0
+        },
+        "decel_q15": {
+          "before_min": 0.0,
+          "before_max": 16000.0,
+          "after_min": 0.0,
+          "after_max": 16000.0,
+          "max_absolute_difference": 354.0
+        },
+        "engine_auxiliary_q15": {
+          "before_min": 1144.0,
+          "before_max": 24118.0,
+          "after_min": 1025.0,
+          "after_max": 24236.0,
+          "max_absolute_difference": 1880.0
+        },
+        "engine_bank_param1": {
+          "before_min": 1516.0,
+          "before_max": 7696.0,
+          "after_min": 1520.0,
+          "after_max": 7702.0,
+          "max_absolute_difference": 261.0
+        },
+        "engine_bank_param4": {
+          "before_min": -31625.0,
+          "before_max": -8651.0,
+          "after_min": -31744.0,
+          "after_max": -8533.0,
+          "max_absolute_difference": 1591.0
+        },
+        "engine_bank_param5": {
+          "before_min": -31625.0,
+          "before_max": -8651.0,
+          "after_min": -31744.0,
+          "after_max": -8533.0,
+          "max_absolute_difference": 1591.0
+        },
+        "engine_bank_voice1_gain": {
+          "before_min": 3.051851e-05,
+          "before_max": 0.21420942,
+          "after_min": 3.051851e-05,
+          "after_max": 0.21225624,
+          "max_absolute_difference": 0.0042115499999999945
+        },
+        "engine_bank_voice1_pitch": {
+          "before_min": 1.0102539,
+          "before_max": 1.2141113,
+          "after_min": 1.0129395,
+          "after_max": 1.2617188,
+          "max_absolute_difference": 0.047607500000000025
+        },
+        "engine_bank_voice2_gain": {
+          "before_min": 9.155553e-05,
+          "before_max": 0.23569445,
+          "after_min": 9.155553e-05,
+          "after_max": 0.23831904,
+          "max_absolute_difference": 0.02597125147
+        },
+        "engine_bank_voice2_generation": {
+          "before_min": 1.0,
+          "before_max": 2.0,
+          "after_min": 1.0,
+          "after_max": 2.0,
+          "max_absolute_difference": 1.0
+        },
+        "engine_bank_voice2_pitch": {
+          "before_min": 0.52612305,
+          "before_max": 1.6264648,
+          "after_min": 0.5275879,
+          "after_max": 1.5717773,
+          "max_absolute_difference": 0.9694824
+        },
+        "engine_bank_voice2_playing": {
+          "before_min": 0.0,
+          "before_max": 1.0,
+          "after_min": 0.0,
+          "after_max": 1.0,
+          "max_absolute_difference": 1.0
+        },
+        "engine_bank_voice3_gain": {
+          "before_min": 0.0,
+          "before_max": 0.26169622,
+          "after_min": 0.0,
+          "after_max": 0.2590411,
+          "max_absolute_difference": 0.010589910000000008
+        },
+        "engine_bank_voice3_pitch": {
+          "before_min": 0.9929199,
+          "before_max": 1.8825684,
+          "after_min": 1.0,
+          "after_max": 1.9189453,
+          "max_absolute_difference": 0.07763680000000006
+        },
+        "engine_bank_voice4_gain": {
+          "before_min": 0.0,
+          "before_max": 0.19617298,
+          "after_min": 0.0,
+          "after_max": 0.2385632,
+          "max_absolute_difference": 0.043092149999999996
+        },
+        "engine_bank_voice4_pitch": {
+          "before_min": 0.6154785,
+          "before_max": 1.0136719,
+          "after_min": 0.61450195,
+          "after_max": 1.0332031,
+          "max_absolute_difference": 0.041992169999999995
+        },
+        "engine_bank_voice4_playing": {
+          "before_min": 0.0,
+          "before_max": 1.0,
+          "after_min": 0.0,
+          "after_max": 1.0,
+          "max_absolute_difference": 1.0
+        },
+        "engine_bank_voice5_gain": {
+          "before_min": 0.0,
+          "before_max": 0.5698111,
+          "after_min": 0.0,
+          "after_max": 0.57152015,
+          "max_absolute_difference": 0.069765307
+        },
+        "engine_bank_voice5_generation": {
+          "before_min": 0.0,
+          "before_max": 2.0,
+          "after_min": 0.0,
+          "after_max": 2.0,
+          "max_absolute_difference": 1.0
+        },
+        "engine_bank_voice5_pitch": {
+          "before_min": 0.47558594,
+          "before_max": 1.1765137,
+          "after_min": 0.49047852,
+          "after_max": 1.1774902,
+          "max_absolute_difference": 0.47998047
+        },
+        "engine_bank_voice5_playing": {
+          "before_min": 0.0,
+          "before_max": 1.0,
+          "after_min": 0.0,
+          "after_max": 1.0,
+          "max_absolute_difference": 1.0
+        },
+        "engine_bank_voice5_sample": {
+          "before_min": 1.0,
+          "before_max": 7.0,
+          "after_min": 1.0,
+          "after_max": 7.0,
+          "max_absolute_difference": 6.0
+        },
+        "engine_bank_voice6_gain": {
+          "before_min": 0.0,
+          "before_max": 0.5550401,
+          "after_min": 0.0,
+          "after_max": 0.55528426,
+          "max_absolute_difference": 0.02887052000000001
+        },
+        "engine_bank_voice6_pitch": {
+          "before_min": 0.46411133,
+          "before_max": 2.290039,
+          "after_min": 0.46801758,
+          "after_max": 2.2919922,
+          "max_absolute_difference": 0.0776367
+        },
+        "engine_bank_voice7_gain": {
+          "before_min": 0.0,
+          "before_max": 0.35264137,
+          "after_min": 0.0,
+          "after_max": 0.31653798,
+          "max_absolute_difference": 0.088961466
+        },
+        "engine_bank_voice7_generation": {
+          "before_min": 1.0,
+          "before_max": 2.0,
+          "after_min": 1.0,
+          "after_max": 2.0,
+          "max_absolute_difference": 1.0
+        },
+        "engine_bank_voice7_pitch": {
+          "before_min": 0.52612305,
+          "before_max": 1.3361816,
+          "after_min": 0.5275879,
+          "after_max": 1.3134766,
+          "max_absolute_difference": 0.2265625
+        },
+        "engine_bank_voice7_playing": {
+          "before_min": 0.0,
+          "before_max": 1.0,
+          "after_min": 0.0,
+          "after_max": 1.0,
+          "max_absolute_difference": 1.0
+        },
+        "mapped_rpm": {
+          "before_min": 1516.465332031,
+          "before_max": 7696.122070312,
+          "after_min": 1520.42199707,
+          "after_max": 7702.306640625,
+          "max_absolute_difference": 260.38256835899983
+        },
+        "rpm_delta_average": {
+          "before_min": -160.7146,
+          "before_max": 467.05408,
+          "after_min": -153.6969,
+          "after_max": 436.2921,
+          "max_absolute_difference": 31.889279999999985
+        }
+      },
+      "after_minus_before_rms_db": -0.14398699804521797
+    },
+    "brake_wheel_lock_handbrake": {
+      "seconds": 5.0,
+      "physics_fields_compared": 75,
+      "physics_rows_compared": 600,
+      "physics_mismatches": {},
+      "common_state_fields_compared": 226,
+      "common_state_mismatches": {
+        "accel_gain": 112,
+        "accel_q15": 258,
+        "decel_gain": 116,
+        "decel_q15": 252,
+        "engine_auxiliary_q15": 492,
+        "engine_bank_param1": 600,
+        "engine_bank_param4": 493,
+        "engine_bank_param5": 493,
+        "engine_bank_voice1_pitch": 600,
+        "engine_bank_voice2_gain": 130,
+        "engine_bank_voice2_pitch": 600,
+        "engine_bank_voice3_gain": 496,
+        "engine_bank_voice3_pitch": 600,
+        "engine_bank_voice4_gain": 498,
+        "engine_bank_voice4_pitch": 600,
+        "engine_bank_voice4_playing": 28,
+        "engine_bank_voice5_gain": 116,
+        "engine_bank_voice5_pitch": 600,
+        "engine_bank_voice6_gain": 356,
+        "engine_bank_voice6_pitch": 600,
+        "engine_bank_voice7_gain": 240,
+        "engine_bank_voice7_generation": 2,
+        "engine_bank_voice7_pitch": 600,
+        "engine_bank_voice7_playing": 2,
+        "mapped_rpm": 600,
+        "rpm_delta_average": 550
+      },
+      "before": {
+        "frames": 240000,
+        "seconds": 5.0,
+        "rms_fs": 0.26229911001234435,
+        "rms_dbfs": -11.624063659590835,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 274,
+        "sha256": "6dbb3318370b2172518249bcdaa736a267ad680705aeb1b389034c57033c8be4",
+        "pre_saturation_clipped_channel_samples": 274
+      },
+      "after": {
+        "frames": 240000,
+        "seconds": 5.0,
+        "rms_fs": 0.26442631839233866,
+        "rms_dbfs": -11.553906432764641,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 616,
+        "sha256": "180d1355ff2a7a9e5ddae88b62c225136150e2b6237428ca9191167faf57577a",
+        "pre_saturation_clipped_channel_samples": 616
+      },
+      "mix_difference": {
+        "frames": 240000,
+        "seconds": 5.0,
+        "rms_fs": 0.3524944508110533,
+        "rms_dbfs": -9.05695431110318,
+        "peak_fs": 1.88104248046875,
+        "full_scale_pcm_samples": 6876
+      },
+      "required_invariant_fields_compared": 151,
+      "required_invariants_identical": true,
+      "changed_audio_ranges": {
+        "accel_gain": {
+          "before_min": 7.0,
+          "before_max": 68.0,
+          "after_min": 7.0,
+          "after_max": 66.0,
+          "max_absolute_difference": 3.0
+        },
+        "accel_q15": {
+          "before_min": 2040.0,
+          "before_max": 17653.0,
+          "after_min": 2040.0,
+          "after_max": 16999.0,
+          "max_absolute_difference": 654.0
+        },
+        "decel_gain": {
+          "before_min": 0.0,
+          "before_max": 58.0,
+          "after_min": 0.0,
+          "after_max": 55.0,
+          "max_absolute_difference": 8.0
+        },
+        "decel_q15": {
+          "before_min": 0.0,
+          "before_max": 14849.0,
+          "after_min": 0.0,
+          "after_max": 14262.0,
+          "max_absolute_difference": 1903.0
+        },
+        "engine_auxiliary_q15": {
+          "before_min": 3285.0,
+          "before_max": 24056.0,
+          "after_min": 2952.0,
+          "after_max": 23956.0,
+          "max_absolute_difference": 2961.0
+        },
+        "engine_bank_param1": {
+          "before_min": 2430.0,
+          "before_max": 6496.0,
+          "after_min": 2601.0,
+          "after_max": 6603.0,
+          "max_absolute_difference": 261.0
+        },
+        "engine_bank_param4": {
+          "before_min": -29484.0,
+          "before_max": -8713.0,
+          "after_min": -29817.0,
+          "after_max": -8926.0,
+          "max_absolute_difference": 2961.0
+        },
+        "engine_bank_param5": {
+          "before_min": -29484.0,
+          "before_max": -8713.0,
+          "after_min": -29817.0,
+          "after_max": -8926.0,
+          "max_absolute_difference": 2961.0
+        },
+        "engine_bank_voice1_pitch": {
+          "before_min": 1.2141113,
+          "before_max": 1.2141113,
+          "after_min": 1.2617188,
+          "after_max": 1.2617188,
+          "max_absolute_difference": 0.047607500000000025
+        },
+        "engine_bank_voice2_gain": {
+          "before_min": 9.155553e-05,
+          "before_max": 0.27234718,
+          "after_min": 9.155553e-05,
+          "after_max": 0.22360912,
+          "max_absolute_difference": 0.05081332000000001
+        },
+        "engine_bank_voice2_pitch": {
+          "before_min": 0.6323242,
+          "before_max": 1.4040527,
+          "after_min": 0.6569824,
+          "after_max": 1.4938965,
+          "max_absolute_difference": 0.0905762000000001
+        },
+        "engine_bank_voice3_gain": {
+          "before_min": 6.103702e-05,
+          "before_max": 0.16657002,
+          "after_min": 9.155553e-05,
+          "after_max": 0.16891995,
+          "max_absolute_difference": 0.029725027999999994
+        },
+        "engine_bank_voice3_pitch": {
+          "before_min": 0.83569336,
+          "before_max": 1.9328613,
+          "after_min": 0.8991699,
+          "after_max": 1.9648438,
+          "max_absolute_difference": 0.07763680000000006
+        },
+        "engine_bank_voice4_gain": {
+          "before_min": 0.00012207404,
+          "before_max": 0.274514,
+          "after_min": 0.00012207404,
+          "after_max": 0.24900052,
+          "max_absolute_difference": 0.040650656
+        },
+        "engine_bank_voice4_pitch": {
+          "before_min": 0.6176758,
+          "before_max": 1.0407715,
+          "after_min": 0.61376953,
+          "after_max": 1.0578613,
+          "max_absolute_difference": 0.041992200000000035
+        },
+        "engine_bank_voice4_playing": {
+          "before_min": 0.0,
+          "before_max": 1.0,
+          "after_min": 0.0,
+          "after_max": 1.0,
+          "max_absolute_difference": 1.0
+        },
+        "engine_bank_voice5_gain": {
+          "before_min": 0.0,
+          "before_max": 0.4497818,
+          "after_min": 0.0,
+          "after_max": 0.48274177,
+          "max_absolute_difference": 0.07535020000000003
+        },
+        "engine_bank_voice5_pitch": {
+          "before_min": 0.6008301,
+          "before_max": 0.9929199,
+          "after_min": 0.64086914,
+          "after_max": 1.0095215,
+          "max_absolute_difference": 0.040039039999999915
+        },
+        "engine_bank_voice6_gain": {
+          "before_min": 0.0,
+          "before_max": 0.5426191,
+          "after_min": 0.0,
+          "after_max": 0.5455794,
+          "max_absolute_difference": 0.04742574999999999
+        },
+        "engine_bank_voice6_pitch": {
+          "before_min": 0.7229004,
+          "before_max": 1.9328613,
+          "after_min": 0.7739258,
+          "after_max": 1.9648438,
+          "max_absolute_difference": 0.07763680000000006
+        },
+        "engine_bank_voice7_gain": {
+          "before_min": 0.0,
+          "before_max": 0.3754387,
+          "after_min": 0.0,
+          "after_max": 0.31177709,
+          "max_absolute_difference": 0.11783197
+        },
+        "engine_bank_voice7_generation": {
+          "before_min": 1.0,
+          "before_max": 2.0,
+          "after_min": 1.0,
+          "after_max": 2.0,
+          "max_absolute_difference": 1.0
+        },
+        "engine_bank_voice7_pitch": {
+          "before_min": 0.84350586,
+          "before_max": 1.3361816,
+          "after_min": 0.90283203,
+          "after_max": 1.3134766,
+          "max_absolute_difference": 0.2993163999999999
+        },
+        "engine_bank_voice7_playing": {
+          "before_min": 0.0,
+          "before_max": 1.0,
+          "after_min": 0.0,
+          "after_max": 1.0,
+          "max_absolute_difference": 1.0
+        },
+        "mapped_rpm": {
+          "before_min": 2430.543945312,
+          "before_max": 6496.55078125,
+          "after_min": 2601.656982422,
+          "after_max": 6603.309082031,
+          "max_absolute_difference": 260.38305664100017
+        },
+        "rpm_delta_average": {
+          "before_min": -89.39697,
+          "before_max": 43.377563,
+          "after_min": -81.4303,
+          "after_max": 39.493896,
+          "max_absolute_difference": 7.9666699999999935
+        }
+      },
+      "after_minus_before_rms_db": 0.07015722682619341
+    },
+    "corner_100_kmh": {
+      "seconds": 2.5,
+      "physics_fields_compared": 75,
+      "physics_rows_compared": 300,
+      "physics_mismatches": {},
+      "common_state_fields_compared": 226,
+      "common_state_mismatches": {
+        "accel_gain": 8,
+        "accel_q15": 8,
+        "decel_gain": 34,
+        "decel_q15": 296,
+        "engine_auxiliary_q15": 300,
+        "engine_bank_param1": 300,
+        "engine_bank_param4": 300,
+        "engine_bank_param5": 300,
+        "engine_bank_voice1_pitch": 300,
+        "engine_bank_voice2_gain": 96,
+        "engine_bank_voice2_generation": 28,
+        "engine_bank_voice2_pitch": 300,
+        "engine_bank_voice2_playing": 28,
+        "engine_bank_voice3_gain": 300,
+        "engine_bank_voice3_pitch": 300,
+        "engine_bank_voice4_gain": 300,
+        "engine_bank_voice4_pitch": 300,
+        "engine_bank_voice4_playing": 20,
+        "engine_bank_voice5_gain": 4,
+        "engine_bank_voice5_pitch": 300,
+        "engine_bank_voice6_gain": 4,
+        "engine_bank_voice6_pitch": 300,
+        "engine_bank_voice7_pitch": 300,
+        "mapped_rpm": 300,
+        "rpm_delta_average": 300
+      },
+      "before": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.20149731368876936,
+        "rms_dbfs": -13.914614787769679,
+        "peak_fs": 0.973541259765625,
+        "full_scale_pcm_samples": 0,
+        "sha256": "c926c38e61d2d9acc77381a887a0ab7a29ac783ca2bc0d4d3a254c7bd43d5aea",
+        "pre_saturation_clipped_channel_samples": 0
+      },
+      "after": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.2006750226455933,
+        "rms_dbfs": -13.950133586846325,
+        "peak_fs": 0.86676025390625,
+        "full_scale_pcm_samples": 0,
+        "sha256": "62e125cd5e7860fd0a46cdcb70577aa28a4e8c8421d26440d5d9cbbb96a327fb",
+        "pre_saturation_clipped_channel_samples": 0
+      },
+      "mix_difference": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.2541582138042921,
+        "rms_dbfs": -11.897917006871674,
+        "peak_fs": 1.351348876953125,
+        "full_scale_pcm_samples": 20
+      },
+      "required_invariant_fields_compared": 151,
+      "required_invariants_identical": true,
+      "changed_audio_ranges": {
+        "accel_gain": {
+          "before_min": 7.0,
+          "before_max": 68.0,
+          "after_min": 7.0,
+          "after_max": 66.0,
+          "max_absolute_difference": 2.0
+        },
+        "accel_q15": {
+          "before_min": 2040.0,
+          "before_max": 17653.0,
+          "after_min": 2040.0,
+          "after_max": 16999.0,
+          "max_absolute_difference": 654.0
+        },
+        "decel_gain": {
+          "before_min": 0.0,
+          "before_max": 49.0,
+          "after_min": 0.0,
+          "after_max": 48.0,
+          "max_absolute_difference": 2.0
+        },
+        "decel_q15": {
+          "before_min": 0.0,
+          "before_max": 12738.0,
+          "after_min": 0.0,
+          "after_max": 12338.0,
+          "max_absolute_difference": 400.0
+        },
+        "engine_auxiliary_q15": {
+          "before_min": 2514.0,
+          "before_max": 17961.0,
+          "after_min": 2790.0,
+          "after_max": 18436.0,
+          "max_absolute_difference": 772.0
+        },
+        "engine_bank_param1": {
+          "before_min": 3668.0,
+          "before_max": 6512.0,
+          "after_min": 3927.0,
+          "after_max": 6617.0,
+          "max_absolute_difference": 261.0
+        },
+        "engine_bank_param4": {
+          "before_min": -30255.0,
+          "before_max": -14808.0,
+          "after_min": -29979.0,
+          "after_max": -14333.0,
+          "max_absolute_difference": 772.0
+        },
+        "engine_bank_param5": {
+          "before_min": -30255.0,
+          "before_max": -14808.0,
+          "after_min": -29979.0,
+          "after_max": -14333.0,
+          "max_absolute_difference": 772.0
+        },
+        "engine_bank_voice1_pitch": {
+          "before_min": 1.2141113,
+          "before_max": 1.2141113,
+          "after_min": 1.2617188,
+          "after_max": 1.2617188,
+          "max_absolute_difference": 0.047607500000000025
+        },
+        "engine_bank_voice2_gain": {
+          "before_min": 9.155553e-05,
+          "before_max": 0.049836725,
+          "after_min": 9.155553e-05,
+          "after_max": 0.041047394,
+          "max_absolute_difference": 0.02285836447
+        },
+        "engine_bank_voice2_generation": {
+          "before_min": 1.0,
+          "before_max": 2.0,
+          "after_min": 1.0,
+          "after_max": 2.0,
+          "max_absolute_difference": 1.0
+        },
+        "engine_bank_voice2_pitch": {
+          "before_min": 0.6323242,
+          "before_max": 1.5722656,
+          "after_min": 0.6569824,
+          "after_max": 1.5700684,
+          "max_absolute_difference": 0.9152832
+        },
+        "engine_bank_voice2_playing": {
+          "before_min": 0.0,
+          "before_max": 1.0,
+          "after_min": 0.0,
+          "after_max": 1.0,
+          "max_absolute_difference": 1.0
+        },
+        "engine_bank_voice3_gain": {
+          "before_min": 0.021240883,
+          "before_max": 0.10620441,
+          "after_min": 0.020203253,
+          "after_max": 0.08996856,
+          "max_absolute_difference": 0.016235849999999996
+        },
+        "engine_bank_voice3_pitch": {
+          "before_min": 1.0915527,
+          "before_max": 1.9379883,
+          "after_min": 1.168457,
+          "after_max": 1.9689941,
+          "max_absolute_difference": 0.07788090000000003
+        },
+        "engine_bank_voice4_gain": {
+          "before_min": 0.0013122959,
+          "before_max": 0.18274483,
+          "after_min": 0.010742515,
+          "after_max": 0.16534929,
+          "max_absolute_difference": 0.0186468091
+        },
+        "engine_bank_voice4_pitch": {
+          "before_min": 0.6147461,
+          "before_max": 1.043457,
+          "after_min": 0.6291504,
+          "after_max": 1.0600586,
+          "max_absolute_difference": 0.041992189999999985
+        },
+        "engine_bank_voice4_playing": {
+          "before_min": 0.0,
+          "before_max": 1.0,
+          "after_min": 1.0,
+          "after_max": 1.0,
+          "max_absolute_difference": 1.0
+        },
+        "engine_bank_voice5_gain": {
+          "before_min": 0.0,
+          "before_max": 0.21707816,
+          "after_min": 0.0,
+          "after_max": 0.22281563,
+          "max_absolute_difference": 0.0057374699999999945
+        },
+        "engine_bank_voice5_pitch": {
+          "before_min": 0.97143555,
+          "before_max": 0.99560547,
+          "after_min": 0.9897461,
+          "after_max": 1.0114746,
+          "max_absolute_difference": 0.018310549999999925
+        },
+        "engine_bank_voice6_gain": {
+          "before_min": 0.0,
+          "before_max": 0.1498764,
+          "after_min": 0.0,
+          "after_max": 0.14419995,
+          "max_absolute_difference": 0.0056764499999999996
+        },
+        "engine_bank_voice6_pitch": {
+          "before_min": 1.8911133,
+          "before_max": 1.9379883,
+          "after_min": 1.9265137,
+          "after_max": 1.9689941,
+          "max_absolute_difference": 0.03540040000000011
+        },
+        "engine_bank_voice7_pitch": {
+          "before_min": 1.3361816,
+          "before_max": 1.3361816,
+          "after_min": 1.3134766,
+          "after_max": 1.3134766,
+          "max_absolute_difference": 0.022704999999999975
+        },
+        "mapped_rpm": {
+          "before_min": 3650.130615234,
+          "before_max": 6512.597167969,
+          "after_min": 3908.105712891,
+          "after_max": 6617.91796875,
+          "max_absolute_difference": 260.38330078200033
+        },
+        "rpm_delta_average": {
+          "before_min": -60.743774,
+          "before_max": 43.377563,
+          "after_min": -55.314453,
+          "after_max": 39.493896,
+          "max_absolute_difference": 5.429321000000002
+        }
+      },
+      "after_minus_before_rms_db": -0.035518799076646346
+    },
+    "corner_160_kmh": {
+      "seconds": 2.5,
+      "physics_fields_compared": 75,
+      "physics_rows_compared": 300,
+      "physics_mismatches": {},
+      "common_state_fields_compared": 226,
+      "common_state_mismatches": {
+        "accel_gain": 7,
+        "accel_q15": 7,
+        "decel_gain": 24,
+        "decel_q15": 291,
+        "engine_auxiliary_q15": 292,
+        "engine_bank_param1": 300,
+        "engine_bank_param4": 293,
+        "engine_bank_param5": 293,
+        "engine_bank_voice1_pitch": 300,
+        "engine_bank_voice2_gain": 75,
+        "engine_bank_voice2_generation": 2,
+        "engine_bank_voice2_pitch": 300,
+        "engine_bank_voice2_playing": 58,
+        "engine_bank_voice3_gain": 298,
+        "engine_bank_voice3_pitch": 298,
+        "engine_bank_voice4_gain": 298,
+        "engine_bank_voice4_pitch": 298,
+        "engine_bank_voice5_gain": 7,
+        "engine_bank_voice5_pitch": 300,
+        "engine_bank_voice6_gain": 7,
+        "engine_bank_voice6_pitch": 300,
+        "engine_bank_voice7_pitch": 300,
+        "mapped_rpm": 300,
+        "rpm_delta_average": 300
+      },
+      "before": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.17500084325895993,
+        "rms_dbfs": -15.139197172350594,
+        "peak_fs": 0.8348388671875,
+        "full_scale_pcm_samples": 0,
+        "sha256": "6c114a0b32d5685e540e4f977061fbecbd0c96ef316d962ffe5bb7740a79be73",
+        "pre_saturation_clipped_channel_samples": 0
+      },
+      "after": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.18945348643144727,
+        "rms_dbfs": -14.4499479635985,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 2,
+        "sha256": "7beec94415bb1b79d2097125a692954145c7ab565997f35604db020e51c28ed9",
+        "pre_saturation_clipped_channel_samples": 2
+      },
+      "mix_difference": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.2529834346154495,
+        "rms_dbfs": -11.938158310921276,
+        "peak_fs": 1.271087646484375,
+        "full_scale_pcm_samples": 82
+      },
+      "required_invariant_fields_compared": 151,
+      "required_invariants_identical": true,
+      "changed_audio_ranges": {
+        "accel_gain": {
+          "before_min": 7.0,
+          "before_max": 53.0,
+          "after_min": 7.0,
+          "after_max": 51.0,
+          "max_absolute_difference": 2.0
+        },
+        "accel_q15": {
+          "before_min": 2040.0,
+          "before_max": 13576.0,
+          "after_min": 2040.0,
+          "after_max": 13289.0,
+          "max_absolute_difference": 287.0
+        },
+        "decel_gain": {
+          "before_min": 0.0,
+          "before_max": 62.0,
+          "after_min": 0.0,
+          "after_max": 62.0,
+          "max_absolute_difference": 1.0
+        },
+        "decel_q15": {
+          "before_min": 0.0,
+          "before_max": 16000.0,
+          "after_min": 0.0,
+          "after_max": 16000.0,
+          "max_absolute_difference": 285.0
+        },
+        "engine_auxiliary_q15": {
+          "before_min": 1034.0,
+          "before_max": 20929.0,
+          "after_min": 1081.0,
+          "after_max": 21138.0,
+          "max_absolute_difference": 342.0
+        },
+        "engine_bank_param1": {
+          "before_min": 4272.0,
+          "before_max": 6755.0,
+          "after_min": 4529.0,
+          "after_max": 6839.0,
+          "max_absolute_difference": 257.0
+        },
+        "engine_bank_param4": {
+          "before_min": -31735.0,
+          "before_max": -11840.0,
+          "after_min": -31688.0,
+          "after_max": -11631.0,
+          "max_absolute_difference": 342.0
+        },
+        "engine_bank_param5": {
+          "before_min": -31735.0,
+          "before_max": -11840.0,
+          "after_min": -31688.0,
+          "after_max": -11631.0,
+          "max_absolute_difference": 342.0
+        },
+        "engine_bank_voice1_pitch": {
+          "before_min": 1.2141113,
+          "before_max": 1.2141113,
+          "after_min": 1.2617188,
+          "after_max": 1.2617188,
+          "max_absolute_difference": 0.047607500000000025
+        },
+        "engine_bank_voice2_gain": {
+          "before_min": 9.155553e-05,
+          "before_max": 0.06103702,
+          "after_min": 9.155553e-05,
+          "after_max": 0.01614429,
+          "max_absolute_difference": 0.04489273
+        },
+        "engine_bank_voice2_generation": {
+          "before_min": 1.0,
+          "before_max": 2.0,
+          "after_min": 1.0,
+          "after_max": 2.0,
+          "max_absolute_difference": 1.0
+        },
+        "engine_bank_voice2_pitch": {
+          "before_min": 0.6323242,
+          "before_max": 1.5930176,
+          "after_min": 0.6569824,
+          "after_max": 1.6677246,
+          "max_absolute_difference": 0.9360352000000001
+        },
+        "engine_bank_voice2_playing": {
+          "before_min": 0.0,
+          "before_max": 1.0,
+          "after_min": 0.0,
+          "after_max": 1.0,
+          "max_absolute_difference": 1.0
+        },
+        "engine_bank_voice3_gain": {
+          "before_min": 0.0,
+          "before_max": 0.26172674,
+          "after_min": 0.0,
+          "after_max": 0.260506,
+          "max_absolute_difference": 0.007263409999999998
+        },
+        "engine_bank_voice3_pitch": {
+          "before_min": 1.0,
+          "before_max": 2.010254,
+          "after_min": 1.0,
+          "after_max": 2.0351563,
+          "max_absolute_difference": 0.07641609999999988
+        },
+        "engine_bank_voice4_gain": {
+          "before_min": 0.0,
+          "before_max": 0.1617481,
+          "after_min": 0.0,
+          "after_max": 0.21366009,
+          "max_absolute_difference": 0.05191198999999999
+        },
+        "engine_bank_voice4_pitch": {
+          "before_min": 0.6843262,
+          "before_max": 1.0822754,
+          "after_min": 0.72558594,
+          "after_max": 1.0959473,
+          "max_absolute_difference": 0.04125973999999999
+        },
+        "engine_bank_voice5_gain": {
+          "before_min": 0.0,
+          "before_max": 0.50596637,
+          "after_min": 0.0,
+          "after_max": 0.51103246,
+          "max_absolute_difference": 0.005066090000000023
+        },
+        "engine_bank_voice5_pitch": {
+          "before_min": 1.0187988,
+          "before_max": 1.0327148,
+          "after_min": 1.032959,
+          "after_max": 1.0456543,
+          "max_absolute_difference": 0.014160200000000067
+        },
+        "engine_bank_voice6_gain": {
+          "before_min": 0.0,
+          "before_max": 0.29224524,
+          "after_min": 0.0,
+          "after_max": 0.27231666,
+          "max_absolute_difference": 0.01992858000000003
+        },
+        "engine_bank_voice6_pitch": {
+          "before_min": 1.9829102,
+          "before_max": 2.010254,
+          "after_min": 2.010498,
+          "after_max": 2.0351563,
+          "max_absolute_difference": 0.02758780000000005
+        },
+        "engine_bank_voice7_pitch": {
+          "before_min": 1.3361816,
+          "before_max": 1.3361816,
+          "after_min": 1.3134766,
+          "after_max": 1.3134766,
+          "max_absolute_difference": 0.022704999999999975
+        },
+        "mapped_rpm": {
+          "before_min": 4272.915039062,
+          "before_max": 6755.688964844,
+          "after_min": 4529.017089844,
+          "after_max": 6839.267089844,
+          "max_absolute_difference": 256.10205078200033
+        },
+        "rpm_delta_average": {
+          "before_min": -126.99609,
+          "before_max": 62.82361,
+          "after_min": -122.18103,
+          "after_max": 60.734497,
+          "max_absolute_difference": 4.815059999999988
+        }
+      },
+      "after_minus_before_rms_db": 0.6892492087520932
+    },
+    "corner_40_kmh": {
+      "seconds": 2.5,
+      "physics_fields_compared": 75,
+      "physics_rows_compared": 300,
+      "physics_mismatches": {},
+      "common_state_fields_compared": 226,
+      "common_state_mismatches": {
+        "decel_gain": 152,
+        "decel_q15": 156,
+        "engine_auxiliary_q15": 156,
+        "engine_bank_param1": 254,
+        "engine_bank_param4": 156,
+        "engine_bank_param5": 156,
+        "engine_bank_voice1_gain": 69,
+        "engine_bank_voice1_generation": 12,
+        "engine_bank_voice1_pitch": 254,
+        "engine_bank_voice1_playing": 12,
+        "engine_bank_voice2_gain": 225,
+        "engine_bank_voice2_generation": 5,
+        "engine_bank_voice2_pitch": 254,
+        "engine_bank_voice2_playing": 5,
+        "engine_bank_voice3_gain": 293,
+        "engine_bank_voice3_pitch": 298,
+        "engine_bank_voice3_playing": 12,
+        "engine_bank_voice4_gain": 298,
+        "engine_bank_voice4_pitch": 298,
+        "engine_bank_voice4_playing": 4,
+        "engine_bank_voice5_gain": 5,
+        "engine_bank_voice5_pitch": 300,
+        "engine_bank_voice6_gain": 5,
+        "engine_bank_voice6_pitch": 300,
+        "engine_bank_voice7_pitch": 300,
+        "mapped_rpm": 265,
+        "rpm_delta_average": 273
+      },
+      "before": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.268097057313562,
+        "rms_dbfs": -11.434159057865402,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 76,
+        "sha256": "4df8b2009b20d125f01993203d3c1a09db9ff6661dd1c915123cc33269e9767c",
+        "pre_saturation_clipped_channel_samples": 76
+      },
+      "after": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.24299093280455347,
+        "rms_dbfs": -12.288198635557862,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 82,
+        "sha256": "329a8bdacb8a42d3ed85b9da322e1ff3d6f7f099542eff3683700578eb5c8943",
+        "pre_saturation_clipped_channel_samples": 82
+      },
+      "mix_difference": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.3445666088363758,
+        "rms_dbfs": -9.254536226717555,
+        "peak_fs": 1.736541748046875,
+        "full_scale_pcm_samples": 2018
+      },
+      "required_invariant_fields_compared": 151,
+      "required_invariants_identical": true,
+      "changed_audio_ranges": {
+        "decel_gain": {
+          "before_min": 0.0,
+          "before_max": 62.0,
+          "after_min": 0.0,
+          "after_max": 62.0,
+          "max_absolute_difference": 8.0
+        },
+        "decel_q15": {
+          "before_min": 0.0,
+          "before_max": 16000.0,
+          "after_min": 0.0,
+          "after_max": 16000.0,
+          "max_absolute_difference": 1903.0
+        },
+        "engine_auxiliary_q15": {
+          "before_min": 4590.0,
+          "before_max": 18000.0,
+          "after_min": 3441.0,
+          "after_max": 18000.0,
+          "max_absolute_difference": 2391.0
+        },
+        "engine_bank_param1": {
+          "before_min": 1500.0,
+          "before_max": 6116.0,
+          "after_min": 1500.0,
+          "after_max": 6257.0,
+          "max_absolute_difference": 260.0
+        },
+        "engine_bank_param4": {
+          "before_min": -28179.0,
+          "before_max": -14769.0,
+          "after_min": -29328.0,
+          "after_max": -14769.0,
+          "max_absolute_difference": 2391.0
+        },
+        "engine_bank_param5": {
+          "before_min": -28179.0,
+          "before_max": -14769.0,
+          "after_min": -29328.0,
+          "after_max": -14769.0,
+          "max_absolute_difference": 2391.0
+        },
+        "engine_bank_voice1_gain": {
+          "before_min": 3.051851e-05,
+          "before_max": 0.20068972,
+          "after_min": 3.051851e-05,
+          "after_max": 0.20068972,
+          "max_absolute_difference": 0.062471386999999996
+        },
+        "engine_bank_voice1_generation": {
+          "before_min": 1.0,
+          "before_max": 2.0,
+          "after_min": 1.0,
+          "after_max": 2.0,
+          "max_absolute_difference": 1.0
+        },
+        "engine_bank_voice1_pitch": {
+          "before_min": 1.0,
+          "before_max": 1.421875,
+          "after_min": 1.0,
+          "after_max": 1.4191895,
+          "max_absolute_difference": 0.16015620000000008
+        },
+        "engine_bank_voice1_playing": {
+          "before_min": 0.0,
+          "before_max": 1.0,
+          "after_min": 0.0,
+          "after_max": 1.0,
+          "max_absolute_difference": 1.0
+        },
+        "engine_bank_voice2_gain": {
+          "before_min": 9.155553e-05,
+          "before_max": 0.38554034,
+          "after_min": 9.155553e-05,
+          "after_max": 0.38554034,
+          "max_absolute_difference": 0.082766201
+        },
+        "engine_bank_voice2_generation": {
+          "before_min": 1.0,
+          "before_max": 2.0,
+          "after_min": 1.0,
+          "after_max": 2.0,
+          "max_absolute_difference": 1.0
+        },
+        "engine_bank_voice2_pitch": {
+          "before_min": 0.52075195,
+          "before_max": 1.6560059,
+          "after_min": 0.52075195,
+          "after_max": 1.6264648,
+          "max_absolute_difference": 0.9990235000000001
+        },
+        "engine_bank_voice2_playing": {
+          "before_min": 0.0,
+          "before_max": 1.0,
+          "after_min": 0.0,
+          "after_max": 1.0,
+          "max_absolute_difference": 1.0
+        },
+        "engine_bank_voice3_gain": {
+          "before_min": 0.0,
+          "before_max": 0.26172674,
+          "after_min": 0.0,
+          "after_max": 0.26172674,
+          "max_absolute_difference": 0.03353984
+        },
+        "engine_bank_voice3_pitch": {
+          "before_min": 0.61743164,
+          "before_max": 1.7868652,
+          "after_min": 0.61376953,
+          "after_max": 1.8312988,
+          "max_absolute_difference": 0.07739260000000003
+        },
+        "engine_bank_voice3_playing": {
+          "before_min": 0.0,
+          "before_max": 1.0,
+          "after_min": 0.0,
+          "after_max": 1.0,
+          "max_absolute_difference": 1.0
+        },
+        "engine_bank_voice4_gain": {
+          "before_min": 0.0,
+          "before_max": 0.30231637,
+          "after_min": 0.0,
+          "after_max": 0.3124485,
+          "max_absolute_difference": 0.06698812999999998
+        },
+        "engine_bank_voice4_pitch": {
+          "before_min": 0.545166,
+          "before_max": 1.0,
+          "after_min": 0.5761719,
+          "after_max": 1.0,
+          "max_absolute_difference": 0.041748039999999986
+        },
+        "engine_bank_voice4_playing": {
+          "before_min": 0.0,
+          "before_max": 1.0,
+          "after_min": 0.0,
+          "after_max": 1.0,
+          "max_absolute_difference": 1.0
+        },
+        "engine_bank_voice5_gain": {
+          "before_min": 0.0,
+          "before_max": 0.29337442,
+          "after_min": 0.0,
+          "after_max": 0.29474777,
+          "max_absolute_difference": 0.0013733499999999954
+        },
+        "engine_bank_voice5_pitch": {
+          "before_min": 0.83203125,
+          "before_max": 0.93481445,
+          "after_min": 0.8618164,
+          "after_max": 0.95654297,
+          "max_absolute_difference": 0.029785150000000038
+        },
+        "engine_bank_voice6_gain": {
+          "before_min": 0.0,
+          "before_max": 0.24207282,
+          "after_min": 0.0,
+          "after_max": 0.2301706,
+          "max_absolute_difference": 0.011902219999999991
+        },
+        "engine_bank_voice6_pitch": {
+          "before_min": 1.6196289,
+          "before_max": 1.8198242,
+          "after_min": 1.6777344,
+          "after_max": 1.8620605,
+          "max_absolute_difference": 0.05810550000000014
+        },
+        "engine_bank_voice7_pitch": {
+          "before_min": 1.3361816,
+          "before_max": 1.3361816,
+          "after_min": 1.3134766,
+          "after_max": 1.3134766,
+          "max_absolute_difference": 0.022704999999999975
+        },
+        "mapped_rpm": {
+          "before_min": 1500.0,
+          "before_max": 6116.662597656,
+          "after_min": 1500.0,
+          "after_max": 6257.178222656,
+          "max_absolute_difference": 260.3325195309999
+        },
+        "rpm_delta_average": {
+          "before_min": -160.71436,
+          "before_max": 0.0,
+          "after_min": -163.79224,
+          "after_max": 0.0,
+          "max_absolute_difference": 14.30041
+        }
+      },
+      "after_minus_before_rms_db": -0.8540395776924594
+    },
+    "first_gear_high_rpm": {
+      "seconds": 6.0,
+      "physics_fields_compared": 75,
+      "physics_rows_compared": 720,
+      "physics_mismatches": {},
+      "common_state_fields_compared": 226,
+      "common_state_mismatches": {
+        "accel_gain": 126,
+        "accel_q15": 520,
+        "engine_auxiliary_q15": 522,
+        "engine_bank_param1": 386,
+        "engine_bank_param4": 520,
+        "engine_bank_param5": 520,
+        "engine_bank_voice1_gain": 6,
+        "engine_bank_voice1_pitch": 720,
+        "engine_bank_voice2_gain": 4,
+        "engine_bank_voice2_pitch": 720,
+        "engine_bank_voice5_gain": 564,
+        "engine_bank_voice5_generation": 4,
+        "engine_bank_voice5_pitch": 281,
+        "engine_bank_voice5_playing": 4,
+        "engine_bank_voice5_sample": 4,
+        "engine_bank_voice6_gain": 450,
+        "engine_bank_voice6_pitch": 384,
+        "engine_bank_voice7_gain": 43,
+        "engine_bank_voice7_pitch": 720,
+        "engine_bank_voice7_playing": 5,
+        "mapped_rpm": 718,
+        "rpm_delta_average": 664
+      },
+      "before": {
+        "frames": 288000,
+        "seconds": 6.0,
+        "rms_fs": 0.35656052719791265,
+        "rms_dbfs": -8.957334735775772,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 1330,
+        "sha256": "16dee1bd548da024419e3e06ba13c4acbf0ff7b53ddd37f9724d5f74cafad081",
+        "pre_saturation_clipped_channel_samples": 1330
+      },
+      "after": {
+        "frames": 288000,
+        "seconds": 6.0,
+        "rms_fs": 0.35633580754649175,
+        "rms_dbfs": -8.962810679643813,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 1314,
+        "sha256": "ba136c96c18081dc27faa2c4d9b0d3ea9092df31e0e0756793223dd184385580",
+        "pre_saturation_clipped_channel_samples": 1314
+      },
+      "mix_difference": {
+        "frames": 288000,
+        "seconds": 6.0,
+        "rms_fs": 0.3711261194088367,
+        "rms_dbfs": -8.60956958907136,
+        "peak_fs": 1.924468994140625,
+        "full_scale_pcm_samples": 8234
+      },
+      "required_invariant_fields_compared": 151,
+      "required_invariants_identical": true,
+      "changed_audio_ranges": {
+        "accel_gain": {
+          "before_min": 27.0,
+          "before_max": 99.0,
+          "after_min": 27.0,
+          "after_max": 99.0,
+          "max_absolute_difference": 10.0
+        },
+        "accel_q15": {
+          "before_min": 7140.0,
+          "before_max": 25500.0,
+          "after_min": 7140.0,
+          "after_max": 25500.0,
+          "max_absolute_difference": 2584.0
+        },
+        "engine_auxiliary_q15": {
+          "before_min": 12250.0,
+          "before_max": 24472.0,
+          "after_min": 12250.0,
+          "after_max": 24487.0,
+          "max_absolute_difference": 1880.0
+        },
+        "engine_bank_param1": {
+          "before_min": 1516.0,
+          "before_max": 7783.0,
+          "after_min": 1520.0,
+          "after_max": 7783.0,
+          "max_absolute_difference": 260.0
+        },
+        "engine_bank_param4": {
+          "before_min": -20519.0,
+          "before_max": -8297.0,
+          "after_min": -20519.0,
+          "after_max": -8282.0,
+          "max_absolute_difference": 1591.0
+        },
+        "engine_bank_param5": {
+          "before_min": -20519.0,
+          "before_max": -8297.0,
+          "after_min": -20519.0,
+          "after_max": -8282.0,
+          "max_absolute_difference": 1591.0
+        },
+        "engine_bank_voice1_gain": {
+          "before_min": 3.051851e-05,
+          "before_max": 0.21420942,
+          "after_min": 3.051851e-05,
+          "after_max": 0.21225624,
+          "max_absolute_difference": 0.0042115499999999945
+        },
+        "engine_bank_voice1_pitch": {
+          "before_min": 1.0102539,
+          "before_max": 1.2141113,
+          "after_min": 1.0129395,
+          "after_max": 1.2617188,
+          "max_absolute_difference": 0.047607500000000025
+        },
+        "engine_bank_voice2_gain": {
+          "before_min": 9.155553e-05,
+          "before_max": 0.23569445,
+          "after_min": 9.155553e-05,
+          "after_max": 0.23831904,
+          "max_absolute_difference": 0.00262459000000001
+        },
+        "engine_bank_voice2_pitch": {
+          "before_min": 0.52612305,
+          "before_max": 0.6323242,
+          "after_min": 0.5275879,
+          "after_max": 0.6569824,
+          "max_absolute_difference": 0.024658199999999963
+        },
+        "engine_bank_voice5_gain": {
+          "before_min": 0.0,
+          "before_max": 0.5708487,
+          "after_min": 0.0,
+          "after_max": 0.5670339,
+          "max_absolute_difference": 0.069765307
+        },
+        "engine_bank_voice5_generation": {
+          "before_min": 0.0,
+          "before_max": 1.0,
+          "after_min": 0.0,
+          "after_max": 1.0,
+          "max_absolute_difference": 1.0
+        },
+        "engine_bank_voice5_pitch": {
+          "before_min": 0.5192871,
+          "before_max": 1.1899414,
+          "after_min": 0.52001953,
+          "after_max": 1.1899414,
+          "max_absolute_difference": 0.47998047
+        },
+        "engine_bank_voice5_playing": {
+          "before_min": 0.0,
+          "before_max": 1.0,
+          "after_min": 0.0,
+          "after_max": 1.0,
+          "max_absolute_difference": 1.0
+        },
+        "engine_bank_voice5_sample": {
+          "before_min": 1.0,
+          "before_max": 7.0,
+          "after_min": 1.0,
+          "after_max": 7.0,
+          "max_absolute_difference": 6.0
+        },
+        "engine_bank_voice6_gain": {
+          "before_min": 0.0,
+          "before_max": 0.2961211,
+          "after_min": 0.0,
+          "after_max": 0.2961211,
+          "max_absolute_difference": 0.025421909999999992
+        },
+        "engine_bank_voice6_pitch": {
+          "before_min": 0.46411133,
+          "before_max": 2.315918,
+          "after_min": 0.46801758,
+          "after_max": 2.315918,
+          "max_absolute_difference": 0.0776367
+        },
+        "engine_bank_voice7_gain": {
+          "before_min": 0.0,
+          "before_max": 0.35264137,
+          "after_min": 0.0,
+          "after_max": 0.31653798,
+          "max_absolute_difference": 0.053865166000000006
+        },
+        "engine_bank_voice7_pitch": {
+          "before_min": 0.52612305,
+          "before_max": 1.3361816,
+          "after_min": 0.5275879,
+          "after_max": 1.3134766,
+          "max_absolute_difference": 0.08886719999999992
+        },
+        "engine_bank_voice7_playing": {
+          "before_min": 0.0,
+          "before_max": 1.0,
+          "after_min": 0.0,
+          "after_max": 1.0,
+          "max_absolute_difference": 1.0
+        },
+        "mapped_rpm": {
+          "before_min": 1516.465332031,
+          "before_max": 7783.999023438,
+          "after_min": 1520.42199707,
+          "after_max": 7783.999023438,
+          "max_absolute_difference": 260.32836914100017
+        },
+        "rpm_delta_average": {
+          "before_min": -26.008057,
+          "before_max": 249.76868,
+          "after_min": -24.094482,
+          "after_max": 230.91577,
+          "max_absolute_difference": 24.66852
+        }
+      },
+      "after_minus_before_rms_db": -0.005475943868040289
+    },
+    "gentle_acceleration": {
+      "seconds": 5.0,
+      "physics_fields_compared": 75,
+      "physics_rows_compared": 600,
+      "physics_mismatches": {},
+      "common_state_fields_compared": 226,
+      "common_state_mismatches": {
+        "accel_gain": 210,
+        "accel_q15": 588,
+        "engine_auxiliary_q15": 588,
+        "engine_bank_param1": 535,
+        "engine_bank_param4": 586,
+        "engine_bank_param5": 586,
+        "engine_bank_voice1_gain": 591,
+        "engine_bank_voice1_pitch": 535,
+        "engine_bank_voice2_gain": 591,
+        "engine_bank_voice2_pitch": 535,
+        "engine_bank_voice7_gain": 545,
+        "engine_bank_voice7_pitch": 535,
+        "mapped_rpm": 592,
+        "rpm_delta_average": 592
+      },
+      "before": {
+        "frames": 240000,
+        "seconds": 5.0,
+        "rms_fs": 0.24424527958023012,
+        "rms_dbfs": -12.24347641888335,
+        "peak_fs": 0.72528076171875,
+        "full_scale_pcm_samples": 0,
+        "sha256": "07258a5b9f45aa13613e7be90d5360e8ca3054c53cc34f44b4ffdbca6726a945",
+        "pre_saturation_clipped_channel_samples": 0
+      },
+      "after": {
+        "frames": 240000,
+        "seconds": 5.0,
+        "rms_fs": 0.24526611141195556,
+        "rms_dbfs": -12.207249088339688,
+        "peak_fs": 0.7099609375,
+        "full_scale_pcm_samples": 0,
+        "sha256": "8456d5fa8f66ba76fb035443857c64f1d39f52dfc2bdba619d0b4dcaef2224b6",
+        "pre_saturation_clipped_channel_samples": 0
+      },
+      "mix_difference": {
+        "frames": 240000,
+        "seconds": 5.0,
+        "rms_fs": 0.3669157038682979,
+        "rms_dbfs": -8.708674003780189,
+        "peak_fs": 1.15478515625,
+        "full_scale_pcm_samples": 2290
+      },
+      "required_invariant_fields_compared": 151,
+      "required_invariants_identical": true,
+      "changed_audio_ranges": {
+        "accel_gain": {
+          "before_min": 15.0,
+          "before_max": 37.0,
+          "after_min": 15.0,
+          "after_max": 38.0,
+          "max_absolute_difference": 1.0
+        },
+        "accel_q15": {
+          "before_min": 4019.0,
+          "before_max": 9550.0,
+          "after_min": 4019.0,
+          "after_max": 9926.0,
+          "max_absolute_difference": 443.0
+        },
+        "engine_auxiliary_q15": {
+          "before_min": 19314.0,
+          "before_max": 22636.0,
+          "after_min": 19314.0,
+          "after_max": 22603.0,
+          "max_absolute_difference": 298.0
+        },
+        "engine_bank_param1": {
+          "before_min": 1500.0,
+          "before_max": 1562.0,
+          "after_min": 1500.0,
+          "after_max": 1577.0,
+          "max_absolute_difference": 15.0
+        },
+        "engine_bank_param4": {
+          "before_min": -13455.0,
+          "before_max": -10133.0,
+          "after_min": -13455.0,
+          "after_max": -10166.0,
+          "max_absolute_difference": 298.0
+        },
+        "engine_bank_param5": {
+          "before_min": -13455.0,
+          "before_max": -10133.0,
+          "after_min": -13455.0,
+          "after_max": -10166.0,
+          "max_absolute_difference": 298.0
+        },
+        "engine_bank_voice1_gain": {
+          "before_min": 0.2125309,
+          "before_max": 0.23316142,
+          "after_min": 0.20935698,
+          "after_max": 0.23197119,
+          "max_absolute_difference": 0.0034485900000000014
+        },
+        "engine_bank_voice1_pitch": {
+          "before_min": 1.0,
+          "before_max": 1.0410156,
+          "after_min": 1.0,
+          "after_max": 1.0507813,
+          "max_absolute_difference": 0.009765699999999988
+        },
+        "engine_bank_voice2_gain": {
+          "before_min": 0.21723075,
+          "before_max": 0.2844325,
+          "after_min": 0.21723075,
+          "after_max": 0.29483932,
+          "max_absolute_difference": 0.010406820000000039
+        },
+        "engine_bank_voice2_pitch": {
+          "before_min": 0.52075195,
+          "before_max": 0.5419922,
+          "after_min": 0.52075195,
+          "after_max": 0.54711914,
+          "max_absolute_difference": 0.005126939999999913
+        },
+        "engine_bank_voice7_gain": {
+          "before_min": 0.0,
+          "before_max": 0.03830073,
+          "after_min": 0.0,
+          "after_max": 0.038148135,
+          "max_absolute_difference": 0.0005188169999999978
+        },
+        "engine_bank_voice7_pitch": {
+          "before_min": 0.52075195,
+          "before_max": 1.0,
+          "after_min": 0.52075195,
+          "after_max": 1.0,
+          "max_absolute_difference": 0.005126939999999913
+        },
+        "mapped_rpm": {
+          "before_min": 1500.0,
+          "before_max": 1562.260986328,
+          "after_min": 1500.0,
+          "after_max": 1577.03515625,
+          "max_absolute_difference": 14.774169922000056
+        },
+        "rpm_delta_average": {
+          "before_min": -15.619232,
+          "before_max": 13.085846,
+          "after_min": -19.306519,
+          "after_max": 16.213104,
+          "max_absolute_difference": 3.6872870000000013
+        }
+      },
+      "after_minus_before_rms_db": 0.036227330543662006
+    },
+    "idle": {
+      "seconds": 3.0,
+      "physics_fields_compared": 75,
+      "physics_rows_compared": 360,
+      "physics_mismatches": {},
+      "common_state_fields_compared": 226,
+      "common_state_mismatches": {},
+      "before": {
+        "frames": 144000,
+        "seconds": 3.0,
+        "rms_fs": 0.1876844639224656,
+        "rms_dbfs": -14.531433515287075,
+        "peak_fs": 0.42620849609375,
+        "full_scale_pcm_samples": 0,
+        "sha256": "34e57d008030cb618537bb476ed7249fb18b1f58fc397c9a6b10723cfd43beab",
+        "pre_saturation_clipped_channel_samples": 0
+      },
+      "after": {
+        "frames": 144000,
+        "seconds": 3.0,
+        "rms_fs": 0.1876844639224656,
+        "rms_dbfs": -14.531433515287075,
+        "peak_fs": 0.42620849609375,
+        "full_scale_pcm_samples": 0,
+        "sha256": "34e57d008030cb618537bb476ed7249fb18b1f58fc397c9a6b10723cfd43beab",
+        "pre_saturation_clipped_channel_samples": 0
+      },
+      "mix_difference": {
+        "frames": 144000,
+        "seconds": 3.0,
+        "rms_fs": 0.0,
+        "rms_dbfs": -240.0,
+        "peak_fs": 0.0,
+        "full_scale_pcm_samples": 0
+      },
+      "required_invariant_fields_compared": 151,
+      "required_invariants_identical": true,
+      "changed_audio_ranges": {},
+      "after_minus_before_rms_db": 0.0
+    },
+    "manual_79_128_kmh_shifts": {
+      "seconds": 8.0,
+      "physics_fields_compared": 75,
+      "physics_rows_compared": 960,
+      "physics_mismatches": {},
+      "common_state_fields_compared": 226,
+      "common_state_mismatches": {
+        "accel_gain": 504,
+        "accel_q15": 632,
+        "engine_auxiliary_q15": 626,
+        "engine_bank_param1": 705,
+        "engine_bank_param4": 620,
+        "engine_bank_param5": 620,
+        "engine_bank_voice1_gain": 6,
+        "engine_bank_voice1_pitch": 960,
+        "engine_bank_voice2_gain": 4,
+        "engine_bank_voice2_pitch": 960,
+        "engine_bank_voice5_gain": 698,
+        "engine_bank_voice5_generation": 4,
+        "engine_bank_voice5_pitch": 665,
+        "engine_bank_voice5_playing": 4,
+        "engine_bank_voice5_sample": 4,
+        "engine_bank_voice6_gain": 734,
+        "engine_bank_voice6_pitch": 703,
+        "engine_bank_voice7_gain": 43,
+        "engine_bank_voice7_pitch": 960,
+        "engine_bank_voice7_playing": 5,
+        "mapped_rpm": 800,
+        "rpm_delta_average": 790
+      },
+      "before": {
+        "frames": 384000,
+        "seconds": 8.0,
+        "rms_fs": 0.39018329079316827,
+        "rms_dbfs": -8.174626655349881,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 2674,
+        "sha256": "8ea5c1daf000988088e605939240b8e4f7f1518ee580c1fba60f20f248848bd2",
+        "pre_saturation_clipped_channel_samples": 2674
+      },
+      "after": {
+        "frames": 384000,
+        "seconds": 8.0,
+        "rms_fs": 0.36891529260350636,
+        "rms_dbfs": -8.661466832809538,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 2396,
+        "sha256": "e94f00736366d8cd89611a5d2212c7f00cbc099f1796ef8cbc9cb42bcb2a99d6",
+        "pre_saturation_clipped_channel_samples": 2396
+      },
+      "mix_difference": {
+        "frames": 384000,
+        "seconds": 8.0,
+        "rms_fs": 0.4995565096390157,
+        "rms_dbfs": -6.0283075487093,
+        "peak_fs": 1.999969482421875,
+        "full_scale_pcm_samples": 29600
+      },
+      "required_invariant_fields_compared": 151,
+      "required_invariants_identical": true,
+      "changed_audio_ranges": {
+        "accel_gain": {
+          "before_min": 27.0,
+          "before_max": 99.0,
+          "after_min": 27.0,
+          "after_max": 99.0,
+          "max_absolute_difference": 10.0
+        },
+        "accel_q15": {
+          "before_min": 7140.0,
+          "before_max": 25500.0,
+          "after_min": 7140.0,
+          "after_max": 25500.0,
+          "max_absolute_difference": 2584.0
+        },
+        "engine_auxiliary_q15": {
+          "before_min": 12250.0,
+          "before_max": 24499.0,
+          "after_min": 12250.0,
+          "after_max": 24487.0,
+          "max_absolute_difference": 1880.0
+        },
+        "engine_bank_param1": {
+          "before_min": 1516.0,
+          "before_max": 7784.0,
+          "after_min": 1520.0,
+          "after_max": 7784.0,
+          "max_absolute_difference": 260.0
+        },
+        "engine_bank_param4": {
+          "before_min": -20519.0,
+          "before_max": -8270.0,
+          "after_min": -20519.0,
+          "after_max": -8282.0,
+          "max_absolute_difference": 1591.0
+        },
+        "engine_bank_param5": {
+          "before_min": -20519.0,
+          "before_max": -8270.0,
+          "after_min": -20519.0,
+          "after_max": -8282.0,
+          "max_absolute_difference": 1591.0
+        },
+        "engine_bank_voice1_gain": {
+          "before_min": 3.051851e-05,
+          "before_max": 0.21420942,
+          "after_min": 3.051851e-05,
+          "after_max": 0.21225624,
+          "max_absolute_difference": 0.0042115499999999945
+        },
+        "engine_bank_voice1_pitch": {
+          "before_min": 1.0102539,
+          "before_max": 1.2141113,
+          "after_min": 1.0129395,
+          "after_max": 1.2617188,
+          "max_absolute_difference": 0.047607500000000025
+        },
+        "engine_bank_voice2_gain": {
+          "before_min": 9.155553e-05,
+          "before_max": 0.23569445,
+          "after_min": 9.155553e-05,
+          "after_max": 0.23831904,
+          "max_absolute_difference": 0.00262459000000001
+        },
+        "engine_bank_voice2_pitch": {
+          "before_min": 0.52612305,
+          "before_max": 0.6323242,
+          "after_min": 0.5275879,
+          "after_max": 0.6569824,
+          "max_absolute_difference": 0.024658199999999963
+        },
+        "engine_bank_voice5_gain": {
+          "before_min": 0.0,
+          "before_max": 0.5708487,
+          "after_min": 0.0,
+          "after_max": 0.57307655,
+          "max_absolute_difference": 0.069765307
+        },
+        "engine_bank_voice5_generation": {
+          "before_min": 0.0,
+          "before_max": 1.0,
+          "after_min": 0.0,
+          "after_max": 1.0,
+          "max_absolute_difference": 1.0
+        },
+        "engine_bank_voice5_pitch": {
+          "before_min": 0.5192871,
+          "before_max": 1.1899414,
+          "after_min": 0.52001953,
+          "after_max": 1.1899414,
+          "max_absolute_difference": 0.47998047
+        },
+        "engine_bank_voice5_playing": {
+          "before_min": 0.0,
+          "before_max": 1.0,
+          "after_min": 0.0,
+          "after_max": 1.0,
+          "max_absolute_difference": 1.0
+        },
+        "engine_bank_voice5_sample": {
+          "before_min": 1.0,
+          "before_max": 7.0,
+          "after_min": 1.0,
+          "after_max": 7.0,
+          "max_absolute_difference": 6.0
+        },
+        "engine_bank_voice6_gain": {
+          "before_min": 0.0,
+          "before_max": 0.47556993,
+          "after_min": 0.0,
+          "after_max": 0.45628223,
+          "max_absolute_difference": 0.025421909999999992
+        },
+        "engine_bank_voice6_pitch": {
+          "before_min": 0.46411133,
+          "before_max": 2.3164063,
+          "after_min": 0.46801758,
+          "after_max": 2.3164063,
+          "max_absolute_difference": 0.0776367
+        },
+        "engine_bank_voice7_gain": {
+          "before_min": 0.0,
+          "before_max": 0.35264137,
+          "after_min": 0.0,
+          "after_max": 0.31653798,
+          "max_absolute_difference": 0.053865166000000006
+        },
+        "engine_bank_voice7_pitch": {
+          "before_min": 0.52612305,
+          "before_max": 1.3361816,
+          "after_min": 0.5275879,
+          "after_max": 1.3134766,
+          "max_absolute_difference": 0.08886719999999992
+        },
+        "engine_bank_voice7_playing": {
+          "before_min": 0.0,
+          "before_max": 1.0,
+          "after_min": 0.0,
+          "after_max": 1.0,
+          "max_absolute_difference": 1.0
+        },
+        "mapped_rpm": {
+          "before_min": 1516.465332031,
+          "before_max": 7784.0,
+          "after_min": 1520.42199707,
+          "after_max": 7784.0,
+          "max_absolute_difference": 260.32836914100017
+        },
+        "rpm_delta_average": {
+          "before_min": -160.7146,
+          "before_max": 249.76868,
+          "after_min": -148.34692,
+          "after_max": 230.91577,
+          "max_absolute_difference": 24.66852
+        }
+      },
+      "after_minus_before_rms_db": -0.4868401774596567
+    },
+    "stationary_steering": {
+      "seconds": 3.0,
+      "physics_fields_compared": 75,
+      "physics_rows_compared": 360,
+      "physics_mismatches": {},
+      "common_state_fields_compared": 226,
+      "common_state_mismatches": {},
+      "before": {
+        "frames": 144000,
+        "seconds": 3.0,
+        "rms_fs": 0.1876844639224656,
+        "rms_dbfs": -14.531433515287075,
+        "peak_fs": 0.42620849609375,
+        "full_scale_pcm_samples": 0,
+        "sha256": "34e57d008030cb618537bb476ed7249fb18b1f58fc397c9a6b10723cfd43beab",
+        "pre_saturation_clipped_channel_samples": 0
+      },
+      "after": {
+        "frames": 144000,
+        "seconds": 3.0,
+        "rms_fs": 0.1876844639224656,
+        "rms_dbfs": -14.531433515287075,
+        "peak_fs": 0.42620849609375,
+        "full_scale_pcm_samples": 0,
+        "sha256": "34e57d008030cb618537bb476ed7249fb18b1f58fc397c9a6b10723cfd43beab",
+        "pre_saturation_clipped_channel_samples": 0
+      },
+      "mix_difference": {
+        "frames": 144000,
+        "seconds": 3.0,
+        "rms_fs": 0.0,
+        "rms_dbfs": -240.0,
+        "peak_fs": 0.0,
+        "full_scale_pcm_samples": 0
+      },
+      "required_invariant_fields_compared": 151,
+      "required_invariants_identical": true,
+      "changed_audio_ranges": {},
+      "after_minus_before_rms_db": 0.0
+    },
+    "stop_pause_reset_resume": {
+      "seconds": 6.0,
+      "physics_fields_compared": 75,
+      "physics_rows_compared": 720,
+      "physics_mismatches": {},
+      "common_state_fields_compared": 226,
+      "common_state_mismatches": {
+        "accel_gain": 204,
+        "accel_q15": 220,
+        "decel_gain": 115,
+        "decel_q15": 119,
+        "engine_auxiliary_q15": 351,
+        "engine_bank_param1": 600,
+        "engine_bank_param4": 348,
+        "engine_bank_param5": 348,
+        "engine_bank_voice1_gain": 18,
+        "engine_bank_voice1_pitch": 600,
+        "engine_bank_voice2_gain": 342,
+        "engine_bank_voice2_generation": 5,
+        "engine_bank_voice2_pitch": 600,
+        "engine_bank_voice2_playing": 5,
+        "engine_bank_voice3_gain": 166,
+        "engine_bank_voice3_pitch": 361,
+        "engine_bank_voice4_gain": 352,
+        "engine_bank_voice4_pitch": 361,
+        "engine_bank_voice5_gain": 346,
+        "engine_bank_voice5_generation": 6,
+        "engine_bank_voice5_pitch": 528,
+        "engine_bank_voice5_playing": 9,
+        "engine_bank_voice5_sample": 6,
+        "engine_bank_voice6_gain": 427,
+        "engine_bank_voice6_pitch": 596,
+        "engine_bank_voice7_gain": 218,
+        "engine_bank_voice7_generation": 249,
+        "engine_bank_voice7_pitch": 600,
+        "engine_bank_voice7_playing": 148,
+        "mapped_rpm": 600,
+        "rpm_delta_average": 600
+      },
+      "before": {
+        "frames": 288000,
+        "seconds": 6.0,
+        "rms_fs": 0.298222214808887,
+        "rms_dbfs": -10.509200174764961,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 1210,
+        "sha256": "246f48a1bc9dc6ff092e066d4db0c734bbf2b2d7537544a5aa1f88c492827ec6",
+        "pre_saturation_clipped_channel_samples": 1210
+      },
+      "after": {
+        "frames": 288000,
+        "seconds": 6.0,
+        "rms_fs": 0.29243414051967986,
+        "rms_dbfs": -10.679438532110236,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 1156,
+        "sha256": "ae8858a0fe6ae8a189de80f902d879a5948ae319819e8b4ce0a528ce92601533",
+        "pre_saturation_clipped_channel_samples": 1156
+      },
+      "mix_difference": {
+        "frames": 288000,
+        "seconds": 6.0,
+        "rms_fs": 0.37584901450913905,
+        "rms_dbfs": -8.49973168307125,
+        "peak_fs": 1.974456787109375,
+        "full_scale_pcm_samples": 17094
+      },
+      "required_invariant_fields_compared": 151,
+      "required_invariants_identical": true,
+      "changed_audio_ranges": {
+        "accel_gain": {
+          "before_min": 7.0,
+          "before_max": 99.0,
+          "after_min": 7.0,
+          "after_max": 99.0,
+          "max_absolute_difference": 10.0
+        },
+        "accel_q15": {
+          "before_min": 2040.0,
+          "before_max": 25500.0,
+          "after_min": 2040.0,
+          "after_max": 25500.0,
+          "max_absolute_difference": 2584.0
+        },
+        "decel_gain": {
+          "before_min": 0.0,
+          "before_max": 62.0,
+          "after_min": 0.0,
+          "after_max": 62.0,
+          "max_absolute_difference": 8.0
+        },
+        "decel_q15": {
+          "before_min": 0.0,
+          "before_max": 16000.0,
+          "after_min": 0.0,
+          "after_max": 16000.0,
+          "max_absolute_difference": 1903.0
+        },
+        "engine_auxiliary_q15": {
+          "before_min": 3600.0,
+          "before_max": 22443.0,
+          "after_min": 3600.0,
+          "after_max": 22451.0,
+          "max_absolute_difference": 2376.0
+        },
+        "engine_bank_param1": {
+          "before_min": 1500.0,
+          "before_max": 7615.0,
+          "after_min": 1500.0,
+          "after_max": 7627.0,
+          "max_absolute_difference": 261.0
+        },
+        "engine_bank_param4": {
+          "before_min": -29169.0,
+          "before_max": -10326.0,
+          "after_min": -29169.0,
+          "after_max": -10318.0,
+          "max_absolute_difference": 2362.0
+        },
+        "engine_bank_param5": {
+          "before_min": -29169.0,
+          "before_max": -10326.0,
+          "after_min": -29169.0,
+          "after_max": -10318.0,
+          "max_absolute_difference": 2362.0
+        },
+        "engine_bank_voice1_gain": {
+          "before_min": 3.051851e-05,
+          "before_max": 0.21420942,
+          "after_min": 3.051851e-05,
+          "after_max": 0.21225624,
+          "max_absolute_difference": 0.005737475999999991
+        },
+        "engine_bank_voice1_pitch": {
+          "before_min": 1.0,
+          "before_max": 1.2570801,
+          "after_min": 1.0,
+          "after_max": 1.3129883,
+          "max_absolute_difference": 0.055908199999999963
+        },
+        "engine_bank_voice2_gain": {
+          "before_min": 9.155553e-05,
+          "before_max": 0.3602405,
+          "after_min": 6.103702e-05,
+          "after_max": 0.32959992,
+          "max_absolute_difference": 0.082766201
+        },
+        "engine_bank_voice2_generation": {
+          "before_min": 1.0,
+          "before_max": 3.0,
+          "after_min": 1.0,
+          "after_max": 3.0,
+          "max_absolute_difference": 1.0
+        },
+        "engine_bank_voice2_pitch": {
+          "before_min": 0.52075195,
+          "before_max": 1.6560059,
+          "after_min": 0.52075195,
+          "after_max": 1.6264648,
+          "max_absolute_difference": 0.9990235000000001
+        },
+        "engine_bank_voice2_playing": {
+          "before_min": 0.0,
+          "before_max": 1.0,
+          "after_min": 0.0,
+          "after_max": 1.0,
+          "max_absolute_difference": 1.0
+        },
+        "engine_bank_voice3_gain": {
+          "before_min": 0.0,
+          "before_max": 0.26172674,
+          "after_min": 0.0,
+          "after_max": 0.26172674,
+          "max_absolute_difference": 0.03353984
+        },
+        "engine_bank_voice3_pitch": {
+          "before_min": 0.65112305,
+          "before_max": 1.920166,
+          "after_min": 0.6916504,
+          "after_max": 1.953125,
+          "max_absolute_difference": 0.07788090000000003
+        },
+        "engine_bank_voice4_gain": {
+          "before_min": 0.0,
+          "before_max": 0.3230079,
+          "after_min": 0.0,
+          "after_max": 0.32453382,
+          "max_absolute_difference": 0.06698812999999998
+        },
+        "engine_bank_voice4_pitch": {
+          "before_min": 0.6203613,
+          "before_max": 1.0339355,
+          "after_min": 0.6621094,
+          "after_max": 1.0515137,
+          "max_absolute_difference": 0.041992200000000035
+        },
+        "engine_bank_voice5_gain": {
+          "before_min": 0.0,
+          "before_max": 0.50877404,
+          "after_min": 0.0,
+          "after_max": 0.51423687,
+          "max_absolute_difference": 0.08954132000000001
+        },
+        "engine_bank_voice5_generation": {
+          "before_min": 0.0,
+          "before_max": 2.0,
+          "after_min": 0.0,
+          "after_max": 2.0,
+          "max_absolute_difference": 1.0
+        },
+        "engine_bank_voice5_pitch": {
+          "before_min": 0.49169922,
+          "before_max": 1.1640625,
+          "after_min": 0.52001953,
+          "after_max": 1.1660156,
+          "max_absolute_difference": 0.47998047
+        },
+        "engine_bank_voice5_playing": {
+          "before_min": 0.0,
+          "before_max": 1.0,
+          "after_min": 0.0,
+          "after_max": 1.0,
+          "max_absolute_difference": 1.0
+        },
+        "engine_bank_voice5_sample": {
+          "before_min": 1.0,
+          "before_max": 7.0,
+          "after_min": 1.0,
+          "after_max": 7.0,
+          "max_absolute_difference": 6.0
+        },
+        "engine_bank_voice6_gain": {
+          "before_min": 0.0,
+          "before_max": 0.5292825,
+          "after_min": 0.0,
+          "after_max": 0.5395367,
+          "max_absolute_difference": 0.02569658999999999
+        },
+        "engine_bank_voice6_pitch": {
+          "before_min": 0.46411133,
+          "before_max": 2.2661133,
+          "after_min": 0.46801758,
+          "after_max": 2.2697754,
+          "max_absolute_difference": 0.07788090000000003
+        },
+        "engine_bank_voice7_gain": {
+          "before_min": 0.0,
+          "before_max": 0.35264137,
+          "after_min": 0.0,
+          "after_max": 0.31653798,
+          "max_absolute_difference": 0.053865166000000006
+        },
+        "engine_bank_voice7_generation": {
+          "before_min": 0.0,
+          "before_max": 2.0,
+          "after_min": 0.0,
+          "after_max": 1.0,
+          "max_absolute_difference": 1.0
+        },
+        "engine_bank_voice7_pitch": {
+          "before_min": 0.52612305,
+          "before_max": 1.3361816,
+          "after_min": 0.5275879,
+          "after_max": 1.3344727,
+          "max_absolute_difference": 0.203125
+        },
+        "engine_bank_voice7_playing": {
+          "before_min": 0.0,
+          "before_max": 1.0,
+          "after_min": 0.0,
+          "after_max": 1.0,
+          "max_absolute_difference": 1.0
+        },
+        "mapped_rpm": {
+          "before_min": 1500.0,
+          "before_max": 7615.434082031,
+          "after_min": 1500.0,
+          "after_max": 7627.506347656,
+          "max_absolute_difference": 260.3833007809999
+        },
+        "rpm_delta_average": {
+          "before_min": -160.71436,
+          "before_max": 250.26343,
+          "after_min": -157.65344,
+          "after_max": 250.0,
+          "max_absolute_difference": 25.943513999999993
+        }
+      },
+      "after_minus_before_rms_db": -0.1702383573452746
+    }
+  },
+  "all_physical_telemetry_identical": true,
+  "all_common_state_telemetry_identical": false,
+  "common_state_fields": [
+    "accel_gain",
+    "accel_q15",
+    "brake",
+    "clutch_remaining",
+    "clutch_state",
+    "crank_rpm",
+    "decel_gain",
+    "decel_q15",
+    "engine_auxiliary_q15",
+    "engine_bank_param0",
+    "engine_bank_param1",
+    "engine_bank_param10",
+    "engine_bank_param11",
+    "engine_bank_param12",
+    "engine_bank_param13",
+    "engine_bank_param14",
+    "engine_bank_param15",
+    "engine_bank_param16",
+    "engine_bank_param17",
+    "engine_bank_param18",
+    "engine_bank_param19",
+    "engine_bank_param2",
+    "engine_bank_param20",
+    "engine_bank_param21",
+    "engine_bank_param22",
+    "engine_bank_param23",
+    "engine_bank_param24",
+    "engine_bank_param25",
+    "engine_bank_param3",
+    "engine_bank_param4",
+    "engine_bank_param5",
+    "engine_bank_param6",
+    "engine_bank_param7",
+    "engine_bank_param8",
+    "engine_bank_param9",
+    "engine_bank_voice0_gain",
+    "engine_bank_voice0_generation",
+    "engine_bank_voice0_pitch",
+    "engine_bank_voice0_playing",
+    "engine_bank_voice0_sample",
+    "engine_bank_voice1_gain",
+    "engine_bank_voice1_generation",
+    "engine_bank_voice1_pitch",
+    "engine_bank_voice1_playing",
+    "engine_bank_voice1_sample",
+    "engine_bank_voice2_gain",
+    "engine_bank_voice2_generation",
+    "engine_bank_voice2_pitch",
+    "engine_bank_voice2_playing",
+    "engine_bank_voice2_sample",
+    "engine_bank_voice3_gain",
+    "engine_bank_voice3_generation",
+    "engine_bank_voice3_pitch",
+    "engine_bank_voice3_playing",
+    "engine_bank_voice3_sample",
+    "engine_bank_voice4_gain",
+    "engine_bank_voice4_generation",
+    "engine_bank_voice4_pitch",
+    "engine_bank_voice4_playing",
+    "engine_bank_voice4_sample",
+    "engine_bank_voice5_gain",
+    "engine_bank_voice5_generation",
+    "engine_bank_voice5_pitch",
+    "engine_bank_voice5_playing",
+    "engine_bank_voice5_sample",
+    "engine_bank_voice6_gain",
+    "engine_bank_voice6_generation",
+    "engine_bank_voice6_pitch",
+    "engine_bank_voice6_playing",
+    "engine_bank_voice6_sample",
+    "engine_bank_voice7_gain",
+    "engine_bank_voice7_generation",
+    "engine_bank_voice7_pitch",
+    "engine_bank_voice7_playing",
+    "engine_bank_voice7_sample",
+    "filtered_rpm",
+    "gear",
+    "grain_rejections",
+    "handbrake",
+    "invalid_commands",
+    "mapped_rpm",
+    "net_engine_torque",
+    "paused",
+    "phase",
+    "physics_boundary",
+    "physics_collided",
+    "pitch",
+    "reset_serial",
+    "roll",
+    "rpm_delta_average",
+    "shift_accepted",
+    "shift_delta",
+    "shift_remaining",
+    "skid_front_contact_group",
+    "skid_grip_loss_0",
+    "skid_grip_loss_1",
+    "skid_grip_loss_2",
+    "skid_grip_loss_3",
+    "skid_param0",
+    "skid_param1",
+    "skid_param10",
+    "skid_param11",
+    "skid_param12",
+    "skid_param13",
+    "skid_param14",
+    "skid_param15",
+    "skid_param16",
+    "skid_param17",
+    "skid_param18",
+    "skid_param19",
+    "skid_param2",
+    "skid_param20",
+    "skid_param21",
+    "skid_param3",
+    "skid_param4",
+    "skid_param5",
+    "skid_param6",
+    "skid_param7",
+    "skid_param8",
+    "skid_param9",
+    "skid_rear_contact_group",
+    "skid_scaled_lateral_0",
+    "skid_scaled_lateral_1",
+    "skid_scaled_lateral_2",
+    "skid_scaled_lateral_3",
+    "skid_scaled_load_0",
+    "skid_scaled_load_1",
+    "skid_scaled_load_2",
+    "skid_scaled_load_3",
+    "skid_scaled_longitudinal_0",
+    "skid_scaled_longitudinal_1",
+    "skid_scaled_longitudinal_2",
+    "skid_scaled_longitudinal_3",
+    "speed_kmh",
+    "steer",
+    "throttle",
+    "time_s",
+    "voice0_gain",
+    "voice0_generation",
+    "voice0_pitch",
+    "voice0_playing",
+    "voice0_sample",
+    "voice1_gain",
+    "voice1_generation",
+    "voice1_pitch",
+    "voice1_playing",
+    "voice1_sample",
+    "voice2_gain",
+    "voice2_generation",
+    "voice2_pitch",
+    "voice2_playing",
+    "voice2_sample",
+    "voice3_gain",
+    "voice3_generation",
+    "voice3_pitch",
+    "voice3_playing",
+    "voice3_sample",
+    "voice4_gain",
+    "voice4_generation",
+    "voice4_pitch",
+    "voice4_playing",
+    "voice4_sample",
+    "voice5_gain",
+    "voice5_generation",
+    "voice5_pitch",
+    "voice5_playing",
+    "voice5_sample",
+    "voice6_gain",
+    "voice6_generation",
+    "voice6_pitch",
+    "voice6_playing",
+    "voice6_sample",
+    "wheel0_brake_torque",
+    "wheel0_compression",
+    "wheel0_grip_ratio",
+    "wheel0_grounded",
+    "wheel0_handbrake_torque",
+    "wheel0_lat_force",
+    "wheel0_lateral_velocity",
+    "wheel0_load",
+    "wheel0_locked",
+    "wheel0_long_force",
+    "wheel0_omega",
+    "wheel0_slip_velocity",
+    "wheel1_brake_torque",
+    "wheel1_compression",
+    "wheel1_grip_ratio",
+    "wheel1_grounded",
+    "wheel1_handbrake_torque",
+    "wheel1_lat_force",
+    "wheel1_lateral_velocity",
+    "wheel1_load",
+    "wheel1_locked",
+    "wheel1_long_force",
+    "wheel1_omega",
+    "wheel1_slip_velocity",
+    "wheel2_brake_torque",
+    "wheel2_compression",
+    "wheel2_grip_ratio",
+    "wheel2_grounded",
+    "wheel2_handbrake_torque",
+    "wheel2_lat_force",
+    "wheel2_lateral_velocity",
+    "wheel2_load",
+    "wheel2_locked",
+    "wheel2_long_force",
+    "wheel2_omega",
+    "wheel2_slip_velocity",
+    "wheel3_brake_torque",
+    "wheel3_compression",
+    "wheel3_grip_ratio",
+    "wheel3_grounded",
+    "wheel3_handbrake_torque",
+    "wheel3_lat_force",
+    "wheel3_lateral_velocity",
+    "wheel3_load",
+    "wheel3_locked",
+    "wheel3_long_force",
+    "wheel3_omega",
+    "wheel3_slip_velocity",
+    "wx",
+    "wy",
+    "wz",
+    "x",
+    "y",
+    "z"
+  ],
+  "required_invariant_fields": [
+    "brake",
+    "clutch_remaining",
+    "clutch_state",
+    "crank_rpm",
+    "filtered_rpm",
+    "gear",
+    "handbrake",
+    "net_engine_torque",
+    "paused",
+    "phase",
+    "physics_boundary",
+    "physics_collided",
+    "pitch",
+    "reset_serial",
+    "roll",
+    "shift_accepted",
+    "shift_delta",
+    "shift_remaining",
+    "skid_front_contact_group",
+    "skid_grip_loss_0",
+    "skid_grip_loss_1",
+    "skid_grip_loss_2",
+    "skid_grip_loss_3",
+    "skid_param0",
+    "skid_param1",
+    "skid_param10",
+    "skid_param11",
+    "skid_param12",
+    "skid_param13",
+    "skid_param14",
+    "skid_param15",
+    "skid_param16",
+    "skid_param17",
+    "skid_param18",
+    "skid_param19",
+    "skid_param2",
+    "skid_param20",
+    "skid_param21",
+    "skid_param3",
+    "skid_param4",
+    "skid_param5",
+    "skid_param6",
+    "skid_param7",
+    "skid_param8",
+    "skid_param9",
+    "skid_rear_contact_group",
+    "skid_scaled_lateral_0",
+    "skid_scaled_lateral_1",
+    "skid_scaled_lateral_2",
+    "skid_scaled_lateral_3",
+    "skid_scaled_load_0",
+    "skid_scaled_load_1",
+    "skid_scaled_load_2",
+    "skid_scaled_load_3",
+    "skid_scaled_longitudinal_0",
+    "skid_scaled_longitudinal_1",
+    "skid_scaled_longitudinal_2",
+    "skid_scaled_longitudinal_3",
+    "speed_kmh",
+    "steer",
+    "throttle",
+    "time_s",
+    "voice0_gain",
+    "voice0_generation",
+    "voice0_pitch",
+    "voice0_playing",
+    "voice0_sample",
+    "voice1_gain",
+    "voice1_generation",
+    "voice1_pitch",
+    "voice1_playing",
+    "voice1_sample",
+    "voice2_gain",
+    "voice2_generation",
+    "voice2_pitch",
+    "voice2_playing",
+    "voice2_sample",
+    "voice3_gain",
+    "voice3_generation",
+    "voice3_pitch",
+    "voice3_playing",
+    "voice3_sample",
+    "voice4_gain",
+    "voice4_generation",
+    "voice4_pitch",
+    "voice4_playing",
+    "voice4_sample",
+    "voice5_gain",
+    "voice5_generation",
+    "voice5_pitch",
+    "voice5_playing",
+    "voice5_sample",
+    "voice6_gain",
+    "voice6_generation",
+    "voice6_pitch",
+    "voice6_playing",
+    "voice6_sample",
+    "wheel0_brake_torque",
+    "wheel0_compression",
+    "wheel0_grip_ratio",
+    "wheel0_grounded",
+    "wheel0_handbrake_torque",
+    "wheel0_lat_force",
+    "wheel0_lateral_velocity",
+    "wheel0_load",
+    "wheel0_locked",
+    "wheel0_long_force",
+    "wheel0_omega",
+    "wheel0_slip_velocity",
+    "wheel1_brake_torque",
+    "wheel1_compression",
+    "wheel1_grip_ratio",
+    "wheel1_grounded",
+    "wheel1_handbrake_torque",
+    "wheel1_lat_force",
+    "wheel1_lateral_velocity",
+    "wheel1_load",
+    "wheel1_locked",
+    "wheel1_long_force",
+    "wheel1_omega",
+    "wheel1_slip_velocity",
+    "wheel2_brake_torque",
+    "wheel2_compression",
+    "wheel2_grip_ratio",
+    "wheel2_grounded",
+    "wheel2_handbrake_torque",
+    "wheel2_lat_force",
+    "wheel2_lateral_velocity",
+    "wheel2_load",
+    "wheel2_locked",
+    "wheel2_long_force",
+    "wheel2_omega",
+    "wheel2_slip_velocity",
+    "wheel3_brake_torque",
+    "wheel3_compression",
+    "wheel3_grip_ratio",
+    "wheel3_grounded",
+    "wheel3_handbrake_torque",
+    "wheel3_lat_force",
+    "wheel3_lateral_velocity",
+    "wheel3_load",
+    "wheel3_locked",
+    "wheel3_long_force",
+    "wheel3_omega",
+    "wheel3_slip_velocity",
+    "wx",
+    "wy",
+    "wz",
+    "x",
+    "y",
+    "z"
+  ],
+  "all_required_invariants_identical": true,
+  "maximum_paired_mapped_rpm_difference": 260.38330078200033,
+  "pre_saturation_clipped_channel_samples_before": 8104,
+  "pre_saturation_clipped_channel_samples_after": 9080,
+  "total_channel_samples": 5136000
+}

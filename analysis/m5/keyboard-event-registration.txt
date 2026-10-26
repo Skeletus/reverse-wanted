@@ -1,0 +1,55 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+00635650 <.text+0x234650>:
+  635650:	a1 54 0e 92 00       	mov    eax,ds:0x920e54
+  635655:	56                   	push   esi
+  635656:	8b f1                	mov    esi,ecx
+  635658:	3b 05 50 0e 92 00    	cmp    eax,DWORD PTR ds:0x920e50
+  63565e:	72 1f                	jb     0x63567f
+  635660:	40                   	inc    eax
+  635661:	50                   	push   eax
+  635662:	a1 48 0e 92 00       	mov    eax,ds:0x920e48
+  635667:	b9 48 0e 92 00       	mov    ecx,0x920e48
+  63566c:	ff 50 0c             	call   DWORD PTR [eax+0xc]
+  63566f:	50                   	push   eax
+  635670:	b9 48 0e 92 00       	mov    ecx,0x920e48
+  635675:	e8 06 fa ff ff       	call   0x635080
+  63567a:	a1 54 0e 92 00       	mov    eax,ds:0x920e54
+  63567f:	8b 0d 4c 0e 92 00    	mov    ecx,DWORD PTR ds:0x920e4c
+  635685:	8d 0c 81             	lea    ecx,[ecx+eax*4]
+  635688:	85 c9                	test   ecx,ecx
+  63568a:	74 07                	je     0x635693
+  63568c:	89 31                	mov    DWORD PTR [ecx],esi
+  63568e:	a1 54 0e 92 00       	mov    eax,ds:0x920e54
+  635693:	40                   	inc    eax
+  635694:	a3 54 0e 92 00       	mov    ds:0x920e54,eax
+  635699:	8b c6                	mov    eax,esi
+  63569b:	5e                   	pop    esi
+  63569c:	c3                   	ret
+  63569d:	cc                   	int3
+  63569e:	cc                   	int3
+  63569f:	cc                   	int3
+  6356a0:	83 ec 24             	sub    esp,0x24
+  6356a3:	8b 4c 24 28          	mov    ecx,DWORD PTR [esp+0x28]
+  6356a7:	33 c0                	xor    eax,eax
+  6356a9:	89 04 24             	mov    DWORD PTR [esp],eax
+  6356ac:	89 44 24 04          	mov    DWORD PTR [esp+0x4],eax
+  6356b0:	89 44 24 08          	mov    DWORD PTR [esp+0x8],eax
+  6356b4:	89 44 24 0c          	mov    DWORD PTR [esp+0xc],eax
+  6356b8:	89 44 24 10          	mov    DWORD PTR [esp+0x10],eax
+  6356bc:	c7 44 24 14 00 00 00 	mov    DWORD PTR [esp+0x14],0x0
+  6356c3:	00 
+  6356c4:	89 44 24 14          	mov    DWORD PTR [esp+0x14],eax
+  6356c8:	89 44 24 18          	mov    DWORD PTR [esp+0x18],eax
+  6356cc:	8d 54 24 28          	lea    edx,[esp+0x28]
+  6356d0:	89 44 24 1c          	mov    DWORD PTR [esp+0x1c],eax
+  6356d4:	52                   	push   edx
+  6356d5:	89 44 24 24          	mov    DWORD PTR [esp+0x24],eax
+  6356d9:	89 4c 24 04          	mov    DWORD PTR [esp+0x4],ecx
+  6356dd:	c7                   	.byte 0xc7
+  6356de:	44                   	inc    esp
+  6356df:	24                   	.byte 0x24

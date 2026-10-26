@@ -1,0 +1,63 @@
+{
+  "source": "D:\\NFS MW\\Need for Speed Most Wanted 2005\\SOUND\\ENGINE\\CAR_WHINE_00.abk",
+  "bytes": 21236,
+  "sha256": "f71088bef4160a7d0d9329af45d6db1012d771c2663caf9325ceb5ee5d979110",
+  "container": "ABKC + embedded BNKl v5",
+  "bank_offset": 2048,
+  "samples": [
+    {
+      "index": 1,
+      "header_file_offset": 2076,
+      "sample_rate": 44100,
+      "channels": 1,
+      "platform": 0,
+      "version": 2,
+      "codec2": 10,
+      "encoding": "EA-XA version2 with PCM escape blocks",
+      "samples": 34903,
+      "duration_seconds": 0.7914512471655328,
+      "sample_data_offset": 2132,
+      "loop_half_open": [
+        0,
+        34903
+      ],
+      "patches": {
+        "0x06": 60,
+        "0x13": 127,
+        "0x1a": 0,
+        "0x80": 2,
+        "0x85": 34903,
+        "0x84": 44100,
+        "0x86": 0,
+        "0x87": 34902,
+        "0x8a": 0,
+        "0x88": 84
+      }
+    }
+  ],
+  "modules": [
+    {
+      "index": 0,
+      "table_file_offset": 92,
+      "module_data_offset": 416,
+      "players": 1,
+      "class_controllers": 0,
+      "sound_tables": [
+        {
+          "player_index": 0,
+          "player_relative": 268,
+          "table_file_offset": 800,
+          "entries": [
+            {
+              "type": 0,
+              "priority": 255,
+              "bank_sample_or_stream_offset": 1,
+              "loop_stream_offset": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "controller_semantics": "Unresolved here; raw sound tables do not prove event selection."
+}

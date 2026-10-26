@@ -1,0 +1,49 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00823e53
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00823e53, 00823e82]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+uint M5_0x823e53(int param_1)
+
+{
+  int *piVar1;
+  
+  if (((-1 < param_1) && (param_1 < (int)(uint)_DAT_009c2044)) &&
+     (piVar1 = (int *)(_DAT_009c21f8 + param_1 * 8), *piVar1 != 0)) {
+    return -(uint)((char)piVar1[1] != '\0') & 0xffffffee;
+  }
+  return 0xfffffff8;
+}
+
+
+ASSEMBLY AND REFERENCES
+00823e53 MOV EAX,dword ptr [ESP + 0x4]
+00823e57 TEST EAX,EAX
+00823e59 JL 0x00823e7f
+  CONDITIONAL_JUMP -> 00823e7f
+00823e5b MOVZX ECX,word ptr [0x009c2044]
+  READ -> 009c2044
+00823e62 CMP EAX,ECX
+00823e64 JGE 0x00823e7f
+  CONDITIONAL_JUMP -> 00823e7f
+00823e66 MOV ECX,dword ptr [0x009c21f8]
+  READ -> 009c21f8
+00823e6c LEA EAX,[ECX + EAX*0x8]
+00823e6f CMP dword ptr [EAX],0x0
+00823e72 JZ 0x00823e7f
+  CONDITIONAL_JUMP -> 00823e7f
+00823e74 MOV AL,byte ptr [EAX + 0x4]
+00823e77 NEG AL
+00823e79 SBB EAX,EAX
+00823e7b AND EAX,0xffffffee
+00823e7e RET
+00823e7f PUSH -0x8
+00823e81 POP EAX
+00823e82 RET
+
+ENTRY XREFS (bounded to decoded seeds)

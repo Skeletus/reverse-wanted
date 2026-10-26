@@ -1,0 +1,64 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 0045f640
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[0045f640, 0045f672]]
+Type provenance: Assembly-supported ECX auto-this / stack argument counts and float widths from camera constructor and callers; semantics remain analyst inferences.
+
+
+void __cdecl M5_0x45f640(void *arg0,void *arg1,void *arg2,float arg3)
+
+{
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  
+  fVar1 = *(float *)((int)arg2 + 4);
+  fVar2 = *(float *)((int)arg1 + 4);
+  fVar3 = *(float *)((int)arg2 + 8);
+  fVar4 = *(float *)((int)arg1 + 8);
+  *(float *)arg0 = arg3 * *(float *)arg2 + *(float *)arg1;
+  *(float *)((int)arg0 + 4) = arg3 * fVar1 + fVar2;
+  *(float *)((int)arg0 + 8) = arg3 * fVar3 + fVar4;
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+0045f640 MOV EAX,dword ptr [ESP + 0xc]
+0045f644 FLD float ptr [ESP + 0x10]
+0045f648 FMUL float ptr [EAX + 0x4]
+0045f64b MOV ECX,dword ptr [ESP + 0x8]
+0045f64f FADD float ptr [ECX + 0x4]
+0045f652 FLD float ptr [ESP + 0x10]
+0045f656 FMUL float ptr [EAX + 0x8]
+0045f659 FADD float ptr [ECX + 0x8]
+0045f65c FLD float ptr [ESP + 0x10]
+0045f660 FMUL float ptr [EAX]
+0045f662 MOV EAX,dword ptr [ESP + 0x4]
+0045f666 FADD float ptr [ECX]
+0045f668 FSTP float ptr [EAX]
+0045f66a FXCH
+0045f66c FSTP float ptr [EAX + 0x4]
+0045f66f FSTP float ptr [EAX + 0x8]
+0045f672 RET
+
+ENTRY XREFS (bounded to decoded seeds)
+0046ad50 UNCONDITIONAL_CALL
+0046ad63 UNCONDITIONAL_CALL
+0046ad79 UNCONDITIONAL_CALL
+0046ad8c UNCONDITIONAL_CALL
+0046ada5 UNCONDITIONAL_CALL
+0046adb8 UNCONDITIONAL_CALL
+0046adcb UNCONDITIONAL_CALL
+0046ade7 UNCONDITIONAL_CALL
+0046ae06 UNCONDITIONAL_CALL
+0046ae22 UNCONDITIONAL_CALL
+00471043 UNCONDITIONAL_CALL
+00470d72 UNCONDITIONAL_CALL
+00470d95 UNCONDITIONAL_CALL
+00470e0e UNCONDITIONAL_CALL
+0046b279 UNCONDITIONAL_CALL
+0046b2ed UNCONDITIONAL_CALL
+0047c6bd UNCONDITIONAL_CALL

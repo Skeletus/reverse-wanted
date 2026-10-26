@@ -1,0 +1,448 @@
+{
+  "original_sha256": "04cf05f9a613f525165af122560e360d3b3e593bef2c7421bc1b68b05b4c8a8a",
+  "rust_wav": "D:\\Repositorios Github\\reverse-most-wanted\\analysis\\m5\\vehicle-audio-transformation-corrected\\manual_79_128_kmh_shifts.wav",
+  "rust_sha256": "e94f00736366d8cd89611a5d2212c7f00cbc099f1796ef8cbc9cb42bcb2a99d6",
+  "rpm_annotation": "Manual visual HUD bands, at least\u00b1500RPM uncertainty; animation, sample cadence, glow and HUD filtering add uncertainty. Not original physical engine telemetry.",
+  "original_inputs": "Manual Q/E throughout, keyboard, stock tuning, close chase. Exact keys/throttle/load/NOS timestamps unknown.",
+  "limitations": [
+    "Matching broad RPM/gear bands is not matching engine load, acceleration, clutch state, audio latency, road, mixer gain or environment.",
+    "No exact RPM/pitch conversion can be recovered from mix peaks: unknown engine harmonic order, layered sample harmonics and potential whine overlap.",
+    "The gear-ratio community hypothesis is not verified by this video. RPM/speed cannot separate clutch slip, wheel slip, effective rolling radius or transient coupling.",
+    "Missing whine versus RPM-map error is not identifiable from whole-mix spectrum alone. Native enable/parameter chain and isolated layer captures are required."
+  ],
+  "windows": [
+    {
+      "name": "spawn_zero_candidate",
+      "start": 27.0,
+      "end": 27.5,
+      "gear": null,
+      "rpm_band": [
+        500,
+        1500
+      ],
+      "clip": "spawn-launch-026-036.wav",
+      "clip_start": 26,
+      "status": "Spawn/zero-speed candidate only: not a confirmed settled idle; gear glyph not used for matching.",
+      "original_mix": {
+        "frames": 24000,
+        "seconds": 0.5,
+        "rms_fs": 0.03847382878713472,
+        "rms_dbfs": -28.29669184007994,
+        "peak_fs": 0.17645263671875,
+        "full_scale_pcm_samples": 0,
+        "spectral_peaks_hz": [
+          46.875,
+          128.90625,
+          304.6875,
+          832.03125,
+          726.5625,
+          269.53125,
+          1136.71875,
+          410.15625
+        ],
+        "band_power_fs2": {
+          "20-250": 0.0012233386583358967,
+          "250-1000": 0.0001898989854761241,
+          "1000-4000": 6.653553330684073e-05,
+          "4000-10000": 1.7161617090182316e-06
+        },
+        "warning": "Whole-mix local PSD maxima. No fundamental, engine harmonic order, whine identity or RPM inferred."
+      }
+    },
+    {
+      "name": "first_gear_upper_region",
+      "start": 32.0,
+      "end": 32.3,
+      "gear": 1,
+      "rpm_band": [
+        8000,
+        9000
+      ],
+      "phase": "pre_upshift",
+      "clip": "spawn-launch-026-036.wav",
+      "clip_start": 26,
+      "status": "Upper HUD needle, first gear, before bounded manual1\u21922. Limiter activity not proved.",
+      "original_mix": {
+        "frames": 14400,
+        "seconds": 0.3,
+        "rms_fs": 0.09534497762192874,
+        "rms_dbfs": -20.414043576959283,
+        "peak_fs": 0.311492919921875,
+        "full_scale_pcm_samples": 0,
+        "spectral_peaks_hz": [
+          58.59375,
+          128.90625,
+          210.9375,
+          750.0,
+          316.40625,
+          1488.28125,
+          679.6875,
+          269.53125
+        ],
+        "band_power_fs2": {
+          "20-250": 0.006722205685112013,
+          "250-1000": 0.0010047938504195494,
+          "1000-4000": 0.0008834170147124566,
+          "4000-10000": 0.00016751032167791898
+        },
+        "warning": "Whole-mix local PSD maxima. No fundamental, engine harmonic order, whine identity or RPM inferred."
+      },
+      "rust_window": {
+        "start_frame": 84800,
+        "end_frame": 99200,
+        "start": 1.7666666666666666,
+        "end": 2.066666667,
+        "gear": 1,
+        "crank_rpm_range": [
+          8214.461914062,
+          8500.0
+        ],
+        "filtered_rpm_range": [
+          8189.03515625,
+          8499.998046875
+        ],
+        "mapped_rpm_range": [
+          7548.711425781,
+          7783.997558594
+        ],
+        "throttle_range": [
+          1.0,
+          1.0
+        ],
+        "speed_kmh_range": [
+          69.418212891,
+          79.435409546
+        ],
+        "clutch_states": [
+          "0"
+        ],
+        "selection": "Contiguous equal-duration window in visible gear and broad physical-RPM band; unpaused, engaged clutch, shift complete. Last eligible before first next-gear upshift for pre-upshift references; first otherwise. No pitch/loudness/speed optimization."
+      },
+      "rust_mix": {
+        "frames": 14400,
+        "seconds": 0.3,
+        "rms_fs": 0.3838903924614761,
+        "rms_dbfs": -8.315855134738502,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 86,
+        "spectral_peaks_hz": [
+          128.90625,
+          257.8125,
+          949.21875,
+          70.3125,
+          878.90625,
+          902.34375,
+          996.09375,
+          1031.25
+        ],
+        "band_power_fs2": {
+          "20-250": 0.0801062473700293,
+          "250-1000": 0.0458066634418263,
+          "1000-4000": 0.019801619881385093,
+          "4000-10000": 0.003252791118015588
+        },
+        "warning": "Whole-mix local PSD maxima. No fundamental, engine harmonic order, whine identity or RPM inferred."
+      }
+    },
+    {
+      "name": "second_gear_upper_region",
+      "start": 33.6,
+      "end": 33.9,
+      "gear": 2,
+      "rpm_band": [
+        8000,
+        9000
+      ],
+      "phase": "pre_upshift",
+      "clip": "spawn-launch-026-036.wav",
+      "clip_start": 26,
+      "status": "Upper HUD needle, second gear, before bounded manual2\u21923.",
+      "original_mix": {
+        "frames": 14400,
+        "seconds": 0.3,
+        "rms_fs": 0.07874159808684249,
+        "rms_dbfs": -22.07591550611661,
+        "peak_fs": 0.286346435546875,
+        "full_scale_pcm_samples": 0,
+        "spectral_peaks_hz": [
+          246.09375,
+          128.90625,
+          58.59375,
+          855.46875,
+          304.6875,
+          492.1875,
+          1722.65625,
+          574.21875
+        ],
+        "band_power_fs2": {
+          "20-250": 0.0030232344688170664,
+          "250-1000": 0.0012795602344555215,
+          "1000-4000": 0.0011603512025700616,
+          "4000-10000": 0.00021495938073315754
+        },
+        "warning": "Whole-mix local PSD maxima. No fundamental, engine harmonic order, whine identity or RPM inferred."
+      },
+      "rust_window": {
+        "start_frame": 148000,
+        "end_frame": 162400,
+        "start": 3.083333333666667,
+        "end": 3.383333333,
+        "gear": 2,
+        "crank_rpm_range": [
+          8195.7734375,
+          8500.0
+        ],
+        "filtered_rpm_range": [
+          8181.884277344,
+          8499.939453125
+        ],
+        "mapped_rpm_range": [
+          7543.322265625,
+          7783.8984375
+        ],
+        "throttle_range": [
+          1.0,
+          1.0
+        ],
+        "speed_kmh_range": [
+          121.207221985,
+          128.258758545
+        ],
+        "clutch_states": [
+          "0"
+        ],
+        "selection": "Contiguous equal-duration window in visible gear and broad physical-RPM band; unpaused, engaged clutch, shift complete. Last eligible before first next-gear upshift for pre-upshift references; first otherwise. No pitch/loudness/speed optimization."
+      },
+      "rust_mix": {
+        "frames": 14400,
+        "seconds": 0.3,
+        "rms_fs": 0.2703424955976489,
+        "rms_dbfs": -11.361713628907165,
+        "peak_fs": 0.896240234375,
+        "full_scale_pcm_samples": 0,
+        "spectral_peaks_hz": [
+          128.90625,
+          257.8125,
+          82.03125,
+          503.90625,
+          316.40625,
+          386.71875,
+          902.34375,
+          644.53125
+        ],
+        "band_power_fs2": {
+          "20-250": 0.03399817423496763,
+          "250-1000": 0.020751700715503064,
+          "1000-4000": 0.011949249837892374,
+          "4000-10000": 0.0031349465747191672
+        },
+        "warning": "Whole-mix local PSD maxima. No fundamental, engine harmonic order, whine identity or RPM inferred."
+      }
+    },
+    {
+      "name": "third_gear_acceleration",
+      "start": 34.5,
+      "end": 35.0,
+      "gear": 3,
+      "rpm_band": [
+        7000,
+        8500
+      ],
+      "clip": "spawn-launch-026-036.wav",
+      "clip_start": 26,
+      "status": "Third gear following second upshift. Broad needle band includes animation/reading uncertainty.",
+      "original_mix": {
+        "frames": 24000,
+        "seconds": 0.5,
+        "rms_fs": 0.09561828867320867,
+        "rms_dbfs": -20.38918066698427,
+        "peak_fs": 0.36383056640625,
+        "full_scale_pcm_samples": 0,
+        "spectral_peaks_hz": [
+          105.46875,
+          210.9375,
+          58.59375,
+          914.0625,
+          421.875,
+          632.8125,
+          843.75,
+          140.625
+        ],
+        "band_power_fs2": {
+          "20-250": 0.006387754353448871,
+          "250-1000": 0.0010322281698168954,
+          "1000-4000": 0.0011075534077563507,
+          "4000-10000": 0.00022679737489841344
+        },
+        "warning": "Whole-mix local PSD maxima. No fundamental, engine harmonic order, whine identity or RPM inferred."
+      },
+      "rust_window": {
+        "start_frame": 208000,
+        "end_frame": 232000,
+        "start": 4.333333333666666,
+        "end": 4.833333333,
+        "gear": 3,
+        "crank_rpm_range": [
+          7000.121582031,
+          7480.061035156
+        ],
+        "filtered_rpm_range": [
+          6993.442382812,
+          7473.425292969
+        ],
+        "mapped_rpm_range": [
+          6656.057128906,
+          7006.934570312
+        ],
+        "throttle_range": [
+          1.0,
+          1.0
+        ],
+        "speed_kmh_range": [
+          156.350997925,
+          168.425247192
+        ],
+        "clutch_states": [
+          "0"
+        ],
+        "selection": "Contiguous equal-duration window in visible gear and broad physical-RPM band; unpaused, engaged clutch, shift complete. Last eligible before first next-gear upshift for pre-upshift references; first otherwise. No pitch/loudness/speed optimization."
+      },
+      "rust_mix": {
+        "frames": 24000,
+        "seconds": 0.5,
+        "rms_fs": 0.4338334568501864,
+        "rms_dbfs": -7.2535391725255725,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 126,
+        "spectral_peaks_hz": [
+          117.1875,
+          222.65625,
+          58.59375,
+          281.25,
+          457.03125,
+          902.34375,
+          679.6875,
+          574.21875
+        ],
+        "band_power_fs2": {
+          "20-250": 0.1592985609523559,
+          "250-1000": 0.013343969985954192,
+          "1000-4000": 0.014033958179117016,
+          "4000-10000": 0.002468512419745379
+        },
+        "warning": "Whole-mix local PSD maxima. No fundamental, engine harmonic order, whine identity or RPM inferred."
+      }
+    },
+    {
+      "name": "corner_deceleration",
+      "start": 38.0,
+      "end": 40.0,
+      "gear": null,
+      "rpm_band": null,
+      "clip": "early-turn-brake-036-044.wav",
+      "clip_start": 36,
+      "status": "Visible deceleration and4\u21923 within(38,39]; road/steering/brake/impact/load mixed. Throttle release not established.",
+      "original_mix": {
+        "frames": 96000,
+        "seconds": 2.0,
+        "rms_fs": 0.09198524408645906,
+        "rms_dbfs": -20.72563669782911,
+        "peak_fs": 0.56732177734375,
+        "full_scale_pcm_samples": 0,
+        "spectral_peaks_hz": [
+          93.75,
+          152.34375,
+          46.875,
+          175.78125,
+          679.6875,
+          738.28125,
+          925.78125,
+          890.625
+        ],
+        "band_power_fs2": {
+          "20-250": 0.00464784089811283,
+          "250-1000": 0.0022692251695362554,
+          "1000-4000": 0.0008360299546418461,
+          "4000-10000": 6.0623305694449584e-05
+        },
+        "warning": "Whole-mix local PSD maxima. No fundamental, engine harmonic order, whine identity or RPM inferred."
+      }
+    },
+    {
+      "name": "high_speed_sixth",
+      "start": 128.0,
+      "end": 135.0,
+      "gear": 6,
+      "rpm_band": [
+        7500,
+        8500
+      ],
+      "clip": "high-speed-123-136.wav",
+      "clip_start": 123,
+      "status": "Gear6 needle around7.5\u20138.5k; no matching Rust gear6 capture. Grade/NOS/throttle/environment not established.",
+      "original_mix": {
+        "frames": 336000,
+        "seconds": 7.0,
+        "rms_fs": 0.0957406703484634,
+        "rms_dbfs": -20.378070720783224,
+        "peak_fs": 0.606292724609375,
+        "full_scale_pcm_samples": 0,
+        "spectral_peaks_hz": [
+          117.1875,
+          234.375,
+          58.59375,
+          164.0625,
+          1664.0625,
+          2074.21875,
+          292.96875,
+          585.9375
+        ],
+        "band_power_fs2": {
+          "20-250": 0.003950056121500536,
+          "250-1000": 0.0012485833131773505,
+          "1000-4000": 0.0031696980942708996,
+          "4000-10000": 0.00013554466801383866
+        },
+        "warning": "Whole-mix local PSD maxima. No fundamental, engine harmonic order, whine identity or RPM inferred."
+      }
+    },
+    {
+      "name": "displayed_zero_high_rpm",
+      "start": 277.0,
+      "end": 278.0,
+      "gear": null,
+      "rpm_band": [
+        2500,
+        3500
+      ],
+      "clip": "late-stop-restart-274-283.wav",
+      "clip_start": 274,
+      "status": "HUD0 with elevated RPM: cannot be used as an idle reference. Rounded speed and exact input unknown.",
+      "original_mix": {
+        "frames": 48000,
+        "seconds": 1.0,
+        "rms_fs": 0.09116002269519784,
+        "rms_dbfs": -20.803911507394023,
+        "peak_fs": 0.366943359375,
+        "full_scale_pcm_samples": 0,
+        "spectral_peaks_hz": [
+          93.75,
+          140.625,
+          199.21875,
+          257.8125,
+          398.4375,
+          585.9375,
+          328.125,
+          445.3125
+        ],
+        "band_power_fs2": {
+          "20-250": 0.005981073849723229,
+          "250-1000": 0.0018219705419070143,
+          "1000-4000": 0.0004682035816240317,
+          "4000-10000": 6.168356658592272e-05
+        },
+        "warning": "Whole-mix local PSD maxima. No fundamental, engine harmonic order, whine identity or RPM inferred."
+      }
+    }
+  ]
+}

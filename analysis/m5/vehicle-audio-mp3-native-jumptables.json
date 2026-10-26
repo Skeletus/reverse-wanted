@@ -1,0 +1,87 @@
+{
+  "sha256": "80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c",
+  "authority": "Read SHA-bound camera image words and raw pointer candidates; no execution.\n\nByte matches are not decoded cross-references. Bounded Ghidra must establish\ninstruction ownership and call semantics before a candidate is evidence of use.\n",
+  "rows": [
+    {
+      "address": "0x4c54e8",
+      "raw_hex": "3b4f4c00b6514c0020524c0055524c004c534c002d544c00cf544c00cccccccc",
+      "words": [
+        "0x4c4f3b",
+        "0x4c51b6",
+        "0x4c5220",
+        "0x4c5255",
+        "0x4c534c",
+        "0x4c542d",
+        "0x4c54cf",
+        "0xcccccccc"
+      ],
+      "floats": [
+        "7.007920244759232e-39",
+        "7.008810069284079e-39",
+        "7.008958606921297e-39",
+        "7.009032875739906e-39",
+        "7.009378996460594e-39",
+        "7.009694288615068e-39",
+        "7.009921298966288e-39",
+        "-107374176.0"
+      ],
+      "raw_pointer_candidates": [
+        "0x4c4f37"
+      ]
+    },
+    {
+      "address": "0x4bbb44",
+      "raw_hex": "fbba4b000dbb4b0000010100000001cccccccccccccccccccccccccc538b5c24",
+      "words": [
+        "0x4bbafb",
+        "0x4bbb0d",
+        "0x10100",
+        "0xcc010000",
+        "0xcccccccc",
+        "0xcccccccc",
+        "0xcccccccc",
+        "0x245c8b53"
+      ],
+      "floats": [
+        "6.954738165441177e-39",
+        "6.954763388813535e-39",
+        "9.219422856485836e-41",
+        "-33816576.0",
+        "-107374176.0",
+        "-107374176.0",
+        "-107374176.0",
+        "4.782290779299391e-17"
+      ],
+      "raw_pointer_candidates": [
+        "0x4bbaf7"
+      ]
+    },
+    {
+      "address": "0x4bbbfc",
+      "raw_hex": "b7bb4b00c8bb4b0000000100000001cccccccccc83ec085333db568bf18b4e28",
+      "words": [
+        "0x4bbbb7",
+        "0x4bbbc8",
+        "0x10000",
+        "0xcc010000",
+        "0xcccccccc",
+        "0x5308ec83",
+        "0x8b56db33",
+        "0x284e8bf1"
+      ],
+      "floats": [
+        "6.95500160955247e-39",
+        "6.955025431626363e-39",
+        "9.183549615799121e-41",
+        "-33816576.0",
+        "-107374176.0",
+        "588083560448.0",
+        "-4.137980797362783e-32",
+        "1.1465642108974498e-14"
+      ],
+      "raw_pointer_candidates": [
+        "0x4bbbb3"
+      ]
+    }
+  ]
+}

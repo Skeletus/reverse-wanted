@@ -1,0 +1,61 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00826710
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00826710, 00826748]]
+Type provenance: No analyst type refinements
+
+
+void M5_0x826710(float *param_1,int param_2,int param_3,int param_4)
+
+{
+  float fVar1;
+  bool bVar2;
+  int iVar3;
+  
+  fVar1 = *param_1;
+  iVar3 = param_2 * -4;
+  do {
+    fVar1 = param_1[2] * *(float *)(iVar3 + param_3 + param_2 * 4) + fVar1 * param_1[1];
+    *(float *)(iVar3 + param_4 + param_2 * 4) = fVar1;
+    bVar2 = iVar3 < -4;
+    iVar3 = iVar3 + 4;
+  } while (bVar2);
+  *param_1 = fVar1;
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+00826710 PUSH EBP
+00826711 MOV EBP,ESP
+00826713 PUSH EBX
+00826714 PUSH ECX
+00826715 PUSH ESI
+00826716 PUSH EDI
+00826717 MOV ECX,dword ptr [EBP + 0xc]
+0082671a MOV EDI,dword ptr [EBP + 0x8]
+0082671d SHL ECX,0x2
+00826720 MOV EBX,dword ptr [EBP + 0x14]
+00826723 MOV ESI,dword ptr [EBP + 0x10]
+00826726 ADD EBX,ECX
+00826728 ADD ESI,ECX
+0082672a NEG ECX
+0082672c FLD float ptr [EDI]
+0082672e FMUL float ptr [EDI + 0x4]
+00826731 FLD float ptr [EDI + 0x8]
+00826734 FMUL float ptr [ECX + ESI*0x1]
+00826737 FADDP
+00826739 FST float ptr [ECX + EBX*0x1]
+0082673c ADD ECX,0x4
+0082673f JL 0x0082672e
+  CONDITIONAL_JUMP -> 0082672e
+00826741 FSTP float ptr [EDI]
+00826743 POP EDI
+00826744 POP ESI
+00826745 POP ECX
+00826746 POP EBX
+00826747 LEAVE
+00826748 RET
+
+ENTRY XREFS (bounded to decoded seeds)

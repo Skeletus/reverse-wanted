@@ -1,0 +1,128 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"evidence_id\":\"ev_2d1c5fdb3862ef9a1ab33eaea04a31a488f5e3938f2d3db4be71ad28de2ccbc5\",\"subject\":{\"name\":\"D:\\\\NFS MW\\\\Need for Speed Most Wanted 2005\\\\speed.exe\",\"digest\":{\"sha256\":\"80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c\"},\"format\":\"pe\",\"architecture\":\"x86\",\"local_path\":\"D:\\\\NFS MW\\\\Need for Speed Most Wanted 2005\\\\speed.exe\"},\"provider\":{\"id\":\"rea-workflow\",\"name\":\"REA composed investigation workflow\",\"version\":\"1\"},\"analysis_profile\":{\"provider\":{\"id\":\"rea-workflow\",\"name\":\"REA composed investigation workflow\",\"version\":\"1\"},\"parameters\":{\"upstream_analysis_profile\":{\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"parameters\":{\"target_kind\":\"executable\",\"target_format\":\"pe\",\"architecture\":\"x86\",\"available_architectures\":[\"x86\"],\"import_mode\":\"ephemeral-source-immutable\",\"annotation_policy\":\"atomic-function-entry-metadata-v1\",\"load_image_observations\":\"source-mappings-entry-context-v2\",\"function_body_evidence\":\"complete-inclusive-ranges-v1\",\"function_references\":\"complete-body-and-entry-reference-manager-v2\",\"location_resolution\":\"explicit-address-exact-entry-symbol-first-v3\",\"instruction_flow_evidence\":\"decoded-return-pcode-v1\",\"process_launch\":\"official-headless-script-v1\",\"jump_table_evidence\":\"typed-case-default-blocks-v1\",\"decompiler_jump_loads\":true,\"loader\":\"auto-from-header\",\"language_id\":\"auto-from-header\",\"compiler_spec_id\":\"auto-default\",\"analyzer_preset\":\"ghidra-default\"},\"digest\":\"147197ae9bfae42dc35826e4b23e5989fee5d5139aab74b13dcab0515e145825\"},\"workflow_revision\":2},\"digest\":\"2df79137a8e46f9c2f96e06910c6b05499091bffde5ff0d411c4db0672a8a0c5\"},\"predicate_type\":\"rea.analysis\",\"operation\":\"binary_overview\",\"parameters\":{},\"raw_result\":null,\"normalized_result\":{\"document\":\"target-80774c2e5d61.exe\",\"segments\":[{\"name\":\"Headers\",\"start\":\"0x400000\",\"end\":\"0x401000\",\"length\":4096},{\"name\":\".text\",\"start\":\"0x401000\",\"end\":\"0x890000\",\"length\":4780032},{\"name\":\".rdata\",\"start\":\"0x890000\",\"end\":\"0x8ea000\",\"length\":368640},{\"name\":\".data\",\"start\":\"0x8ea000\",\"end\":\"0x9c6e10\",\"length\":904720},{\"name\":\".rsrc\",\"start\":\"0x9c7000\",\"end\":\"0xa38000\",\"length\":462848},{\"name\":\"SECTION.4\",\"start\":\"0xa38000\",\"end\":\"0xa79000\",\"length\":266240},{\"name\":\"tdb\",\"start\":\"0xffdff000\",\"end\":\"0xffe00000\",\"length\":4096}],\"segment_count\":7,\"procedure_count\":26067,\"string_count\":5613},\"confidence\":\"derived\",\"authority\":\"shipped-artifact\",\"environment\":null,\"limitations\":[\"Derived by an REA composed workflow.\"],\"locations\":[],\"evidence_links\":[]}"
+    }
+  ],
+  "structuredContent": {
+    "evidence_id": "ev_2d1c5fdb3862ef9a1ab33eaea04a31a488f5e3938f2d3db4be71ad28de2ccbc5",
+    "subject": {
+      "name": "D:\\NFS MW\\Need for Speed Most Wanted 2005\\speed.exe",
+      "digest": {
+        "sha256": "80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c"
+      },
+      "format": "pe",
+      "architecture": "x86",
+      "local_path": "D:\\NFS MW\\Need for Speed Most Wanted 2005\\speed.exe"
+    },
+    "provider": {
+      "id": "rea-workflow",
+      "name": "REA composed investigation workflow",
+      "version": "1"
+    },
+    "analysis_profile": {
+      "provider": {
+        "id": "rea-workflow",
+        "name": "REA composed investigation workflow",
+        "version": "1"
+      },
+      "parameters": {
+        "upstream_analysis_profile": {
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.4"
+          },
+          "parameters": {
+            "target_kind": "executable",
+            "target_format": "pe",
+            "architecture": "x86",
+            "available_architectures": [
+              "x86"
+            ],
+            "import_mode": "ephemeral-source-immutable",
+            "annotation_policy": "atomic-function-entry-metadata-v1",
+            "load_image_observations": "source-mappings-entry-context-v2",
+            "function_body_evidence": "complete-inclusive-ranges-v1",
+            "function_references": "complete-body-and-entry-reference-manager-v2",
+            "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+            "instruction_flow_evidence": "decoded-return-pcode-v1",
+            "process_launch": "official-headless-script-v1",
+            "jump_table_evidence": "typed-case-default-blocks-v1",
+            "decompiler_jump_loads": true,
+            "loader": "auto-from-header",
+            "language_id": "auto-from-header",
+            "compiler_spec_id": "auto-default",
+            "analyzer_preset": "ghidra-default"
+          },
+          "digest": "147197ae9bfae42dc35826e4b23e5989fee5d5139aab74b13dcab0515e145825"
+        },
+        "workflow_revision": 2
+      },
+      "digest": "2df79137a8e46f9c2f96e06910c6b05499091bffde5ff0d411c4db0672a8a0c5"
+    },
+    "predicate_type": "rea.analysis",
+    "operation": "binary_overview",
+    "parameters": {},
+    "raw_result": null,
+    "normalized_result": {
+      "document": "target-80774c2e5d61.exe",
+      "segments": [
+        {
+          "name": "Headers",
+          "start": "0x400000",
+          "end": "0x401000",
+          "length": 4096
+        },
+        {
+          "name": ".text",
+          "start": "0x401000",
+          "end": "0x890000",
+          "length": 4780032
+        },
+        {
+          "name": ".rdata",
+          "start": "0x890000",
+          "end": "0x8ea000",
+          "length": 368640
+        },
+        {
+          "name": ".data",
+          "start": "0x8ea000",
+          "end": "0x9c6e10",
+          "length": 904720
+        },
+        {
+          "name": ".rsrc",
+          "start": "0x9c7000",
+          "end": "0xa38000",
+          "length": 462848
+        },
+        {
+          "name": "SECTION.4",
+          "start": "0xa38000",
+          "end": "0xa79000",
+          "length": 266240
+        },
+        {
+          "name": "tdb",
+          "start": "0xffdff000",
+          "end": "0xffe00000",
+          "length": 4096
+        }
+      ],
+      "segment_count": 7,
+      "procedure_count": 26067,
+      "string_count": 5613
+    },
+    "confidence": "derived",
+    "authority": "shipped-artifact",
+    "environment": null,
+    "limitations": [
+      "Derived by an REA composed workflow."
+    ],
+    "locations": [],
+    "evidence_links": []
+  }
+}

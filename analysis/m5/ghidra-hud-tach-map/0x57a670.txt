@@ -1,0 +1,86 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 0057a670
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[0057a670, 0057a6df]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+float10 M5_0x57a670(float param_1,undefined4 param_2)
+
+{
+  float10 fVar1;
+  
+  fVar1 = (float10)func_0x00569730(param_2);
+  fVar1 = (float10)param_1 / fVar1;
+  if ((float10)_DAT_00890968 <= fVar1) {
+    if ((float10)_DAT_0089096c < fVar1) {
+      fVar1 = (float10)_DAT_0089096c;
+    }
+  }
+  else {
+    fVar1 = (float10)_DAT_00890968;
+  }
+  fVar1 = fVar1 * (float10)_DAT_008a0d78 + (float10)_DAT_008a0d74;
+  if ((float10)_DAT_00890960 < fVar1) {
+    fVar1 = fVar1 - (float10)_DAT_00890960;
+  }
+  if (fVar1 < (float10)_DAT_00890968) {
+    fVar1 = (float10)_DAT_00890960 - fVar1;
+  }
+  return fVar1;
+}
+
+
+ASSEMBLY AND REFERENCES
+0057a670 MOV EAX,dword ptr [ESP + 0x8]
+0057a674 PUSH EAX
+0057a675 CALL 0x00569730
+  UNCONDITIONAL_CALL -> 00569730
+0057a67a FDIVR float ptr [ESP + 0x8]
+0057a67e ADD ESP,0x4
+0057a681 FCOM float ptr [0x00890968]
+  READ -> 00890968
+0057a687 FNSTSW AX
+0057a689 TEST AH,0x5
+0057a68c JP 0x0057a698
+  CONDITIONAL_JUMP -> 0057a698
+0057a68e FSTP ST0
+0057a690 FLD float ptr [0x00890968]
+  READ -> 00890968
+0057a696 JMP 0x0057a6ad
+  UNCONDITIONAL_JUMP -> 0057a6ad
+0057a698 FCOM float ptr [0x0089096c]
+  READ -> 0089096c
+0057a69e FNSTSW AX
+0057a6a0 TEST AH,0x41
+0057a6a3 JNZ 0x0057a6ad
+  CONDITIONAL_JUMP -> 0057a6ad
+0057a6a5 FSTP ST0
+0057a6a7 FLD float ptr [0x0089096c]
+  READ -> 0089096c
+0057a6ad FMUL float ptr [0x008a0d78]
+  READ -> 008a0d78
+0057a6b3 FADD float ptr [0x008a0d74]
+  READ -> 008a0d74
+0057a6b9 FCOM float ptr [0x00890960]
+  READ -> 00890960
+0057a6bf FNSTSW AX
+0057a6c1 TEST AH,0x41
+0057a6c4 JNZ 0x0057a6cc
+  CONDITIONAL_JUMP -> 0057a6cc
+0057a6c6 FSUB float ptr [0x00890960]
+  READ -> 00890960
+0057a6cc FCOM float ptr [0x00890968]
+  READ -> 00890968
+0057a6d2 FNSTSW AX
+0057a6d4 TEST AH,0x5
+0057a6d7 JP 0x0057a6df
+  CONDITIONAL_JUMP -> 0057a6df
+0057a6d9 FSUBR float ptr [0x00890960]
+  READ -> 00890960
+0057a6df RET
+
+ENTRY XREFS (bounded to decoded seeds)

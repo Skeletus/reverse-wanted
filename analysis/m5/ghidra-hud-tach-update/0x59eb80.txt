@@ -1,0 +1,38 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 0059eb80
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[0059eb80, 0059eba9]]
+Type provenance: No analyst type refinements
+
+
+void __thiscall M5_0x59eb80(int param_1,int param_2,uint param_3,char param_4)
+
+{
+  if (param_2 != *(int *)(param_1 + 0x30)) {
+    *(int *)(param_1 + 0x30) = param_2;
+    *(undefined4 *)(param_1 + 0x38) = 0;
+    return;
+  }
+  *(uint *)(param_1 + 0x38) = -(uint)(param_4 != '\0') & param_3;
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+0059eb80 MOV EAX,dword ptr [ESP + 0x4]
+0059eb84 CMP EAX,dword ptr [ECX + 0x30]
+0059eb87 JZ 0x0059eb96
+  CONDITIONAL_JUMP -> 0059eb96
+0059eb89 MOV dword ptr [ECX + 0x30],EAX
+0059eb8c MOV dword ptr [ECX + 0x38],0x0
+0059eb93 RET 0xc
+0059eb96 MOV AL,byte ptr [ESP + 0xc]
+0059eb9a MOV EDX,dword ptr [ESP + 0x8]
+0059eb9e NEG AL
+0059eba0 SBB EAX,EAX
+0059eba2 AND EAX,EDX
+0059eba4 MOV dword ptr [ECX + 0x38],EAX
+0059eba7 RET 0xc
+
+ENTRY XREFS (bounded to decoded seeds)

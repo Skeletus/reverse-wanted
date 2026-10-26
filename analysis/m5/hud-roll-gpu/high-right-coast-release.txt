@@ -1,0 +1,7 @@
+GPU: AdapterInfo { name: "AMD Radeon(TM) Vega 8 Graphics", vendor: 4098, device: 5592, device_type: IntegratedGpu, driver: "AMD proprietary driver", driver_info: "23.10.24.05 (AMD proprietary shader compiler)", backend: Vulkan }
+Capture: high-right-coast-release
+Scripted captures exercise renderer/simulation code; they do not inject OS input or establish original-game equivalence.
+Camera: Camera { target: Vec3(310.63123, 167.05318, -2576.8054), yaw: 0.360853, pitch: 0.08609985, distance: 8.140114, limits: CameraLimits { near: 0.05, far: 1500.0, min_distance: 0.1, max_distance: 2000.0 }, vertical_fov_degrees: 50.0 }
+View-projection (column-major): [1.1285955, -0.06511138, -0.35177627, -0.35176453, 0.0, 2.136563, -0.085996374, -0.085993506, -0.42590597, -0.17253669, -0.9321614, -0.9321303, -1448.0538, -781.2875, -2270.2695, -2270.1438]
+Meshes: 71
+Triangles: 15842

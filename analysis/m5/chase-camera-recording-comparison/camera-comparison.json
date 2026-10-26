@@ -1,0 +1,1615 @@
+{
+  "source": "D:\\Repositorios Github\\reverse-most-wanted\\analysis\\m5\\chase-camera-recording-current",
+  "dimensions": [
+    1280,
+    720
+  ],
+  "limitations": "Projected bounds include all transformed original car vertices; Rust reference/active pairs share the identical body pose. Original-video comparisons are illustrative, not synchronized or world-space calibrated. Original FOV/distance must be verified separately from executable evidence.",
+  "scenarios": {
+    "stationary": {
+      "active": {
+        "fixture": "native_driving",
+        "samples": 1201,
+        "metrics": {
+          "speed_kmh": {
+            "min": -0.0,
+            "max": -0.0,
+            "final": -0.0,
+            "final_one_second_median": -0.0
+          },
+          "boom_horizontal_m": {
+            "min": 4.700018406,
+            "max": 4.700018406,
+            "final": 4.700018406,
+            "final_one_second_median": 4.700018406
+          },
+          "eye_height_m": {
+            "min": 1.619995117,
+            "max": 1.619995117,
+            "final": 1.619995117,
+            "final_one_second_median": 1.619995117
+          },
+          "vertical_fov_deg": {
+            "min": 68.409255981,
+            "max": 68.409255981,
+            "final": 68.409255981,
+            "final_one_second_median": 68.409255981
+          },
+          "car_width_px": {
+            "min": 401.073852539,
+            "max": 401.073944092,
+            "final": 401.073944092,
+            "final_one_second_median": 401.07389831549995
+          },
+          "car_height_px": {
+            "min": 270.379547119,
+            "max": 270.379547119,
+            "final": 270.379547119,
+            "final_one_second_median": 270.379547119
+          },
+          "heading_error_rad": {
+            "min": -1.669e-06,
+            "max": -1.431e-06,
+            "final": -1.431e-06,
+            "final_one_second_median": -1.55e-06
+          },
+          "look_pitch_rad": {
+            "min": 0.0,
+            "max": 0.0,
+            "final": 0.0,
+            "final_one_second_median": 0.0
+          }
+        },
+        "guard_samples": 0
+      },
+      "previous_host": {
+        "fixture": "native_driving",
+        "samples": 1201,
+        "metrics": {
+          "speed_kmh": {
+            "min": -0.0,
+            "max": -0.0,
+            "final": -0.0,
+            "final_one_second_median": -0.0
+          },
+          "boom_horizontal_m": {
+            "min": 5.799916267,
+            "max": 5.799916267,
+            "final": 5.799916267,
+            "final_one_second_median": 5.799916267
+          },
+          "eye_height_m": {
+            "min": 2.050003052,
+            "max": 2.050003052,
+            "final": 2.050003052,
+            "final_one_second_median": 2.050003052
+          },
+          "vertical_fov_deg": {
+            "min": 50.0,
+            "max": 50.0,
+            "final": 50.0,
+            "final_one_second_median": 50.0
+          },
+          "car_width_px": {
+            "min": 368.462280273,
+            "max": 368.462341309,
+            "final": 368.462341309,
+            "final_one_second_median": 368.462310791
+          },
+          "car_height_px": {
+            "min": 285.636322021,
+            "max": 285.636322021,
+            "final": 285.636322021,
+            "final_one_second_median": 285.636322021
+          },
+          "heading_error_rad": {
+            "min": 1.1265e-05,
+            "max": 1.1504e-05,
+            "final": 1.1504e-05,
+            "final_one_second_median": 1.13845e-05
+          },
+          "look_pitch_rad": {
+            "min": -0.089505292,
+            "max": -0.089505292,
+            "final": -0.089505292,
+            "final_one_second_median": -0.089505292
+          }
+        },
+        "guard_samples": 0
+      }
+    },
+    "launch": {
+      "active": {
+        "fixture": "native_driving",
+        "samples": 1201,
+        "metrics": {
+          "speed_kmh": {
+            "min": -7.06e-07,
+            "max": 200.348983765,
+            "final": 119.305053711,
+            "final_one_second_median": 128.242393494
+          },
+          "boom_horizontal_m": {
+            "min": 3.767361164,
+            "max": 7.233243942,
+            "final": 3.820592403,
+            "final_one_second_median": 4.239190102
+          },
+          "eye_height_m": {
+            "min": 1.619857788,
+            "max": 1.625244141,
+            "final": 1.619995117,
+            "final_one_second_median": 1.6199417115
+          },
+          "vertical_fov_deg": {
+            "min": 68.409255981,
+            "max": 68.409255981,
+            "final": 68.409255981,
+            "final_one_second_median": 68.409255981
+          },
+          "car_width_px": {
+            "min": 200.647460938,
+            "max": 661.856933594,
+            "final": 638.3203125,
+            "final_one_second_median": 500.5772705075
+          },
+          "car_height_px": {
+            "min": 125.272827148,
+            "max": 464.859680176,
+            "final": 446.859863281,
+            "final_one_second_median": 343.82353210450003
+          },
+          "heading_error_rad": {
+            "min": -0.002803683,
+            "max": 0.000757873,
+            "final": 0.000108898,
+            "final_one_second_median": 0.000105798
+          },
+          "look_pitch_rad": {
+            "min": 0.0,
+            "max": 0.0,
+            "final": 0.0,
+            "final_one_second_median": 0.0
+          }
+        },
+        "guard_samples": 0
+      },
+      "previous_host": {
+        "fixture": "native_driving",
+        "samples": 1201,
+        "metrics": {
+          "speed_kmh": {
+            "min": -7.06e-07,
+            "max": 200.348983765,
+            "final": 119.305053711,
+            "final_one_second_median": 128.242393494
+          },
+          "boom_horizontal_m": {
+            "min": 5.799916267,
+            "max": 7.58945179,
+            "final": 6.133930206,
+            "final_one_second_median": 6.581645727
+          },
+          "eye_height_m": {
+            "min": 2.049865723,
+            "max": 2.055252075,
+            "final": 2.050003052,
+            "final_one_second_median": 2.049949646
+          },
+          "vertical_fov_deg": {
+            "min": 50.0,
+            "max": 50.0,
+            "final": 50.0,
+            "final_one_second_median": 50.0
+          },
+          "car_width_px": {
+            "min": 252.626647949,
+            "max": 368.462341309,
+            "final": 336.870117188,
+            "final_one_second_median": 303.995437622
+          },
+          "car_height_px": {
+            "min": 181.652038574,
+            "max": 285.925262451,
+            "final": 258.777099609,
+            "final_one_second_median": 229.1114959715
+          },
+          "heading_error_rad": {
+            "min": -0.001874268,
+            "max": 0.000384212,
+            "final": 1.5676e-05,
+            "final_one_second_median": -2.98e-06
+          },
+          "look_pitch_rad": {
+            "min": -0.089505292,
+            "max": -0.085153989,
+            "final": -0.085844867,
+            "final_one_second_median": -0.08572527
+          }
+        },
+        "guard_samples": 0
+      }
+    },
+    "braking": {
+      "active": {
+        "fixture": "native_driving",
+        "samples": 1201,
+        "metrics": {
+          "speed_kmh": {
+            "min": -86.465423584,
+            "max": 200.348983765,
+            "final": -86.465423584,
+            "final_one_second_median": -60.147851943999996
+          },
+          "boom_horizontal_m": {
+            "min": 3.244231224,
+            "max": 7.233243942,
+            "final": 5.783896446,
+            "final_one_second_median": 5.081842422499999
+          },
+          "eye_height_m": {
+            "min": 1.619338989,
+            "max": 1.625244141,
+            "final": 1.619995117,
+            "final_one_second_median": 1.620056152
+          },
+          "vertical_fov_deg": {
+            "min": 68.409255981,
+            "max": 68.409255981,
+            "final": 68.409255981,
+            "final_one_second_median": 68.409255981
+          },
+          "car_width_px": {
+            "min": 200.647460938,
+            "max": 1042.105957031,
+            "final": 275.19317627,
+            "final_one_second_median": 345.38166809100005
+          },
+          "car_height_px": {
+            "min": 125.273101807,
+            "max": 754.447875977,
+            "final": 179.427459717,
+            "final_one_second_median": 228.91986083950002
+          },
+          "heading_error_rad": {
+            "min": -0.002794206,
+            "max": 0.005408167,
+            "final": -0.000313878,
+            "final_one_second_median": -6.18995e-05
+          },
+          "look_pitch_rad": {
+            "min": 0.0,
+            "max": 0.0,
+            "final": 0.0,
+            "final_one_second_median": 0.0
+          }
+        },
+        "guard_samples": 0
+      },
+      "previous_host": {
+        "fixture": "native_driving",
+        "samples": 1201,
+        "metrics": {
+          "speed_kmh": {
+            "min": -86.465423584,
+            "max": 200.348983765,
+            "final": -86.465423584,
+            "final_one_second_median": -60.147851943999996
+          },
+          "boom_horizontal_m": {
+            "min": 5.460847855,
+            "max": 7.58759737,
+            "final": 6.05903244,
+            "final_one_second_median": 5.791410208
+          },
+          "eye_height_m": {
+            "min": 2.049346924,
+            "max": 2.055252075,
+            "final": 2.050003052,
+            "final_one_second_median": 2.050064087
+          },
+          "vertical_fov_deg": {
+            "min": 50.0,
+            "max": 50.0,
+            "final": 50.0,
+            "final_one_second_median": 50.0
+          },
+          "car_width_px": {
+            "min": 252.700317383,
+            "max": 407.526275635,
+            "final": 343.395843506,
+            "final_one_second_median": 369.368118286
+          },
+          "car_height_px": {
+            "min": 181.714660645,
+            "max": 318.734222412,
+            "final": 262.977905273,
+            "final_one_second_median": 285.07498168949996
+          },
+          "heading_error_rad": {
+            "min": -0.001874268,
+            "max": 0.003535509,
+            "final": 0.000310779,
+            "final_one_second_median": 0.0002708735
+          },
+          "look_pitch_rad": {
+            "min": -0.089505292,
+            "max": -0.085159607,
+            "final": -0.086642645,
+            "final_one_second_median": -0.087346986
+          }
+        },
+        "guard_samples": 0
+      }
+    },
+    "turn-left": {
+      "active": {
+        "fixture": "native_driving",
+        "samples": 1201,
+        "metrics": {
+          "speed_kmh": {
+            "min": -7.06e-07,
+            "max": 200.348983765,
+            "final": 108.40032196,
+            "final_one_second_median": 120.79529953
+          },
+          "boom_horizontal_m": {
+            "min": 3.704857826,
+            "max": 7.233243942,
+            "final": 3.785508394,
+            "final_one_second_median": 4.198606968
+          },
+          "eye_height_m": {
+            "min": 1.619689941,
+            "max": 1.625244141,
+            "final": 1.619995117,
+            "final_one_second_median": 1.619934082
+          },
+          "vertical_fov_deg": {
+            "min": 68.409255981,
+            "max": 68.409255981,
+            "final": 68.409255981,
+            "final_one_second_median": 68.409255981
+          },
+          "car_width_px": {
+            "min": 200.647460938,
+            "max": 691.220825195,
+            "final": 653.596191406,
+            "final_one_second_median": 510.4763793945
+          },
+          "car_height_px": {
+            "min": 125.272827148,
+            "max": 487.55178833,
+            "final": 458.137664795,
+            "final_one_second_median": 350.9743804935
+          },
+          "heading_error_rad": {
+            "min": -0.213518858,
+            "max": 0.000743985,
+            "final": -7.2718e-05,
+            "final_one_second_median": -0.000140011
+          },
+          "look_pitch_rad": {
+            "min": 0.0,
+            "max": 0.0,
+            "final": 0.0,
+            "final_one_second_median": 0.0
+          }
+        },
+        "guard_samples": 0
+      },
+      "previous_host": {
+        "fixture": "native_driving",
+        "samples": 1201,
+        "metrics": {
+          "speed_kmh": {
+            "min": -7.06e-07,
+            "max": 200.348983765,
+            "final": 108.40032196,
+            "final_one_second_median": 120.79529953
+          },
+          "boom_horizontal_m": {
+            "min": 5.799916267,
+            "max": 7.589492321,
+            "final": 6.121140003,
+            "final_one_second_median": 6.537212372
+          },
+          "eye_height_m": {
+            "min": 2.049697876,
+            "max": 2.055252075,
+            "final": 2.050003052,
+            "final_one_second_median": 2.049942017
+          },
+          "vertical_fov_deg": {
+            "min": 50.0,
+            "max": 50.0,
+            "final": 50.0,
+            "final_one_second_median": 50.0
+          },
+          "car_width_px": {
+            "min": 252.636962891,
+            "max": 368.462341309,
+            "final": 337.967163086,
+            "final_one_second_median": 306.70870971650004
+          },
+          "car_height_px": {
+            "min": 181.662322998,
+            "max": 285.925262451,
+            "final": 259.528686523,
+            "final_one_second_median": 231.630783081
+          },
+          "heading_error_rad": {
+            "min": -0.171973154,
+            "max": 0.000384212,
+            "final": -1.1802e-05,
+            "final_one_second_median": -0.0001084805
+          },
+          "look_pitch_rad": {
+            "min": -0.089505292,
+            "max": -0.085157529,
+            "final": -0.08598122,
+            "final_one_second_median": -0.085821837
+          }
+        },
+        "guard_samples": 0
+      }
+    },
+    "turn-right": {
+      "active": {
+        "fixture": "native_driving",
+        "samples": 1201,
+        "metrics": {
+          "speed_kmh": {
+            "min": -7.06e-07,
+            "max": 200.348983765,
+            "final": 108.399291992,
+            "final_one_second_median": 120.79429245
+          },
+          "boom_horizontal_m": {
+            "min": 3.704704523,
+            "max": 7.233243942,
+            "final": 3.785532951,
+            "final_one_second_median": 4.1986615655
+          },
+          "eye_height_m": {
+            "min": 1.619689941,
+            "max": 1.625244141,
+            "final": 1.619995117,
+            "final_one_second_median": 1.619934082
+          },
+          "vertical_fov_deg": {
+            "min": 68.409255981,
+            "max": 68.409255981,
+            "final": 68.409255981,
+            "final_one_second_median": 68.409255981
+          },
+          "car_width_px": {
+            "min": 200.647460938,
+            "max": 691.239562988,
+            "final": 653.504516602,
+            "final_one_second_median": 510.403137207
+          },
+          "car_height_px": {
+            "min": 125.272827148,
+            "max": 487.566558838,
+            "final": 458.101257324,
+            "final_one_second_median": 350.93397522
+          },
+          "heading_error_rad": {
+            "min": -0.002801478,
+            "max": 0.213550434,
+            "final": 0.000117034,
+            "final_one_second_median": 0.0001400115
+          },
+          "look_pitch_rad": {
+            "min": 0.0,
+            "max": 0.0,
+            "final": 0.0,
+            "final_one_second_median": 0.0
+          }
+        },
+        "guard_samples": 0
+      },
+      "previous_host": {
+        "fixture": "native_driving",
+        "samples": 1201,
+        "metrics": {
+          "speed_kmh": {
+            "min": -7.06e-07,
+            "max": 200.348983765,
+            "final": 108.399291992,
+            "final_one_second_median": 120.79429245
+          },
+          "boom_horizontal_m": {
+            "min": 5.799916267,
+            "max": 7.589603901,
+            "final": 6.121170521,
+            "final_one_second_median": 6.537248373
+          },
+          "eye_height_m": {
+            "min": 2.049697876,
+            "max": 2.055252075,
+            "final": 2.050003052,
+            "final_one_second_median": 2.049942017
+          },
+          "vertical_fov_deg": {
+            "min": 50.0,
+            "max": 50.0,
+            "final": 50.0,
+            "final_one_second_median": 50.0
+          },
+          "car_width_px": {
+            "min": 252.616149902,
+            "max": 368.462341309,
+            "final": 337.953338623,
+            "final_one_second_median": 306.703765869
+          },
+          "car_height_px": {
+            "min": 181.644256592,
+            "max": 285.925262451,
+            "final": 259.518280029,
+            "final_one_second_median": 231.624832153
+          },
+          "heading_error_rad": {
+            "min": -0.001874268,
+            "max": 0.171991169,
+            "final": 4.3541e-05,
+            "final_one_second_median": 9.742400000000001e-05
+          },
+          "look_pitch_rad": {
+            "min": -0.089505292,
+            "max": -0.085155062,
+            "final": -0.08597704,
+            "final_one_second_median": -0.085813709
+          }
+        },
+        "guard_samples": 0
+      }
+    },
+    "recovery": {
+      "active": {
+        "fixture": "native_driving",
+        "samples": 1201,
+        "metrics": {
+          "speed_kmh": {
+            "min": -7.06e-07,
+            "max": 200.348983765,
+            "final": 108.40032196,
+            "final_one_second_median": 120.79529953
+          },
+          "boom_horizontal_m": {
+            "min": 3.704857826,
+            "max": 7.233243942,
+            "final": 3.785508394,
+            "final_one_second_median": 4.198606968
+          },
+          "eye_height_m": {
+            "min": 1.619689941,
+            "max": 1.625244141,
+            "final": 1.619995117,
+            "final_one_second_median": 1.619934082
+          },
+          "vertical_fov_deg": {
+            "min": 68.409255981,
+            "max": 68.409255981,
+            "final": 68.409255981,
+            "final_one_second_median": 68.409255981
+          },
+          "car_width_px": {
+            "min": 200.647460938,
+            "max": 691.220825195,
+            "final": 653.596191406,
+            "final_one_second_median": 510.4763793945
+          },
+          "car_height_px": {
+            "min": 125.272827148,
+            "max": 487.546783447,
+            "final": 458.13293457,
+            "final_one_second_median": 350.972015381
+          },
+          "heading_error_rad": {
+            "min": -0.213518858,
+            "max": 0.000760138,
+            "final": -7.2718e-05,
+            "final_one_second_median": -0.000140011
+          },
+          "look_pitch_rad": {
+            "min": 0.0,
+            "max": 0.0,
+            "final": 0.0,
+            "final_one_second_median": 0.0
+          }
+        },
+        "guard_samples": 0
+      },
+      "previous_host": {
+        "fixture": "native_driving",
+        "samples": 1201,
+        "metrics": {
+          "speed_kmh": {
+            "min": -7.06e-07,
+            "max": 200.348983765,
+            "final": 108.40032196,
+            "final_one_second_median": 120.79529953
+          },
+          "boom_horizontal_m": {
+            "min": 5.799916267,
+            "max": 7.589492321,
+            "final": 6.121140003,
+            "final_one_second_median": 6.537212372
+          },
+          "eye_height_m": {
+            "min": 2.049697876,
+            "max": 2.055252075,
+            "final": 2.050003052,
+            "final_one_second_median": 2.049942017
+          },
+          "vertical_fov_deg": {
+            "min": 50.0,
+            "max": 50.0,
+            "final": 50.0,
+            "final_one_second_median": 50.0
+          },
+          "car_width_px": {
+            "min": 252.636962891,
+            "max": 368.462341309,
+            "final": 337.967163086,
+            "final_one_second_median": 306.70870971650004
+          },
+          "car_height_px": {
+            "min": 181.662322998,
+            "max": 285.925262451,
+            "final": 259.528686523,
+            "final_one_second_median": 231.630783081
+          },
+          "heading_error_rad": {
+            "min": -0.171973154,
+            "max": 0.000384212,
+            "final": -1.1802e-05,
+            "final_one_second_median": -0.0001084805
+          },
+          "look_pitch_rad": {
+            "min": -0.089505292,
+            "max": -0.085157529,
+            "final": -0.08598122,
+            "final_one_second_median": -0.085821837
+          }
+        },
+        "guard_samples": 0
+      }
+    },
+    "reset": {
+      "active": {
+        "fixture": "native_driving",
+        "samples": 1201,
+        "metrics": {
+          "speed_kmh": {
+            "min": -5.131e-06,
+            "max": 200.348983765,
+            "final": -0.0,
+            "final_one_second_median": -0.0
+          },
+          "boom_horizontal_m": {
+            "min": 3.768481016,
+            "max": 7.233243942,
+            "final": 4.676969051,
+            "final_one_second_median": 4.574519157
+          },
+          "eye_height_m": {
+            "min": 1.619857788,
+            "max": 1.625244141,
+            "final": 1.619995117,
+            "final_one_second_median": 1.619995117
+          },
+          "vertical_fov_deg": {
+            "min": 68.409255981,
+            "max": 68.409255981,
+            "final": 68.409255981,
+            "final_one_second_median": 68.409255981
+          },
+          "car_width_px": {
+            "min": 200.647460938,
+            "max": 661.527832031,
+            "final": 405.04107666,
+            "final_one_second_median": 423.514678955
+          },
+          "car_height_px": {
+            "min": 125.272827148,
+            "max": 464.619445801,
+            "final": 273.2706604,
+            "final_one_second_median": 286.762420654
+          },
+          "heading_error_rad": {
+            "min": -0.002801478,
+            "max": 0.000748098,
+            "final": 6.557e-06,
+            "final_one_second_median": 2.384e-06
+          },
+          "look_pitch_rad": {
+            "min": 0.0,
+            "max": 0.0,
+            "final": 0.0,
+            "final_one_second_median": 0.0
+          }
+        },
+        "guard_samples": 0
+      },
+      "previous_host": {
+        "fixture": "native_driving",
+        "samples": 1201,
+        "metrics": {
+          "speed_kmh": {
+            "min": -5.131e-06,
+            "max": 200.348983765,
+            "final": -0.0,
+            "final_one_second_median": -0.0
+          },
+          "boom_horizontal_m": {
+            "min": 5.799916267,
+            "max": 7.58945179,
+            "final": 5.799916267,
+            "final_one_second_median": 5.799916267
+          },
+          "eye_height_m": {
+            "min": 2.049865723,
+            "max": 2.055252075,
+            "final": 2.050003052,
+            "final_one_second_median": 2.050003052
+          },
+          "vertical_fov_deg": {
+            "min": 50.0,
+            "max": 50.0,
+            "final": 50.0,
+            "final_one_second_median": 50.0
+          },
+          "car_width_px": {
+            "min": 252.626647949,
+            "max": 368.47467041,
+            "final": 368.462341309,
+            "final_one_second_median": 368.462310791
+          },
+          "car_height_px": {
+            "min": 181.652038574,
+            "max": 285.925262451,
+            "final": 285.636322021,
+            "final_one_second_median": 285.636322021
+          },
+          "heading_error_rad": {
+            "min": -0.001874268,
+            "max": 0.000384212,
+            "final": 1.1504e-05,
+            "final_one_second_median": 1.13845e-05
+          },
+          "look_pitch_rad": {
+            "min": -0.089505292,
+            "max": -0.085153989,
+            "final": -0.089505292,
+            "final_one_second_median": -0.089505292
+          }
+        },
+        "guard_samples": 0
+      }
+    },
+    "constant-low": {
+      "active": {
+        "fixture": "imposed_camera_state",
+        "samples": 361,
+        "metrics": {
+          "speed_kmh": {
+            "min": 10.0,
+            "max": 10.0,
+            "final": 10.0,
+            "final_one_second_median": 10.0
+          },
+          "boom_horizontal_m": {
+            "min": 4.699951172,
+            "max": 4.76953125,
+            "final": 4.699951172,
+            "final_one_second_median": 4.7346191404999995
+          },
+          "eye_height_m": {
+            "min": 1.619995117,
+            "max": 1.619995117,
+            "final": 1.619995117,
+            "final_one_second_median": 1.619995117
+          },
+          "vertical_fov_deg": {
+            "min": 68.409255981,
+            "max": 68.409255981,
+            "final": 68.409255981,
+            "final_one_second_median": 68.409255981
+          },
+          "car_width_px": {
+            "min": 389.665039062,
+            "max": 401.114501953,
+            "final": 401.114501953,
+            "final_one_second_median": 395.335998535
+          },
+          "car_height_px": {
+            "min": 262.077697754,
+            "max": 270.407897949,
+            "final": 270.407897949,
+            "final_one_second_median": 266.201385498
+          },
+          "heading_error_rad": {
+            "min": -0.0,
+            "max": -0.0,
+            "final": -0.0,
+            "final_one_second_median": -0.0
+          },
+          "look_pitch_rad": {
+            "min": 0.0,
+            "max": 0.0,
+            "final": 0.0,
+            "final_one_second_median": 0.0
+          }
+        },
+        "guard_samples": 0
+      },
+      "previous_host": {
+        "fixture": "imposed_camera_state",
+        "samples": 361,
+        "metrics": {
+          "speed_kmh": {
+            "min": 10.0,
+            "max": 10.0,
+            "final": 10.0,
+            "final_one_second_median": 10.0
+          },
+          "boom_horizontal_m": {
+            "min": 5.847412109,
+            "max": 5.916992188,
+            "final": 5.847412109,
+            "final_one_second_median": 5.8820800785
+          },
+          "eye_height_m": {
+            "min": 2.050003052,
+            "max": 2.050003052,
+            "final": 2.050003052,
+            "final_one_second_median": 2.050003052
+          },
+          "vertical_fov_deg": {
+            "min": 50.0,
+            "max": 50.0,
+            "final": 50.0,
+            "final_one_second_median": 50.0
+          },
+          "car_width_px": {
+            "min": 356.698028564,
+            "max": 363.615844727,
+            "final": 363.615844727,
+            "final_one_second_median": 360.1394653325
+          },
+          "car_height_px": {
+            "min": 275.491271973,
+            "max": 281.484680176,
+            "final": 281.48236084,
+            "final_one_second_median": 278.471786499
+          },
+          "heading_error_rad": {
+            "min": -0.0,
+            "max": -0.0,
+            "final": -0.0,
+            "final_one_second_median": -0.0
+          },
+          "look_pitch_rad": {
+            "min": -0.088965528,
+            "max": -0.088965528,
+            "final": -0.088965528,
+            "final_one_second_median": -0.088965528
+          }
+        },
+        "guard_samples": 0
+      }
+    },
+    "constant-medium": {
+      "active": {
+        "fixture": "imposed_camera_state",
+        "samples": 361,
+        "metrics": {
+          "speed_kmh": {
+            "min": 100.0,
+            "max": 100.0,
+            "final": 100.0,
+            "final_one_second_median": 100.0
+          },
+          "boom_horizontal_m": {
+            "min": 4.702392578,
+            "max": 5.396972656,
+            "final": 4.702392578,
+            "final_one_second_median": 5.049682617
+          },
+          "eye_height_m": {
+            "min": 1.619995117,
+            "max": 1.619995117,
+            "final": 1.619995117,
+            "final_one_second_median": 1.619995117
+          },
+          "vertical_fov_deg": {
+            "min": 68.409255981,
+            "max": 68.409255981,
+            "final": 68.409255981,
+            "final_one_second_median": 68.409255981
+          },
+          "car_width_px": {
+            "min": 309.897705078,
+            "max": 400.701416016,
+            "final": 400.701416016,
+            "final_one_second_median": 350.1314086915
+          },
+          "car_height_px": {
+            "min": 204.793365479,
+            "max": 270.106964111,
+            "final": 270.106964111,
+            "final_one_second_median": 233.5365448
+          },
+          "heading_error_rad": {
+            "min": -0.0,
+            "max": -0.0,
+            "final": -0.0,
+            "final_one_second_median": -0.0
+          },
+          "look_pitch_rad": {
+            "min": 0.0,
+            "max": 0.0,
+            "final": 0.0,
+            "final_one_second_median": 0.0
+          }
+        },
+        "guard_samples": 0
+      },
+      "previous_host": {
+        "fixture": "imposed_camera_state",
+        "samples": 361,
+        "metrics": {
+          "speed_kmh": {
+            "min": 100.0,
+            "max": 100.0,
+            "final": 100.0,
+            "final_one_second_median": 100.0
+          },
+          "boom_horizontal_m": {
+            "min": 6.101806641,
+            "max": 6.796386719,
+            "final": 6.101806641,
+            "final_one_second_median": 6.44909668
+          },
+          "eye_height_m": {
+            "min": 2.050003052,
+            "max": 2.050003052,
+            "final": 2.050003052,
+            "final_one_second_median": 2.050003052
+          },
+          "vertical_fov_deg": {
+            "min": 50.0,
+            "max": 50.0,
+            "final": 50.0,
+            "final_one_second_median": 50.0
+          },
+          "car_width_px": {
+            "min": 291.254882812,
+            "max": 339.659301758,
+            "final": 339.659301758,
+            "final_one_second_median": 312.60615539549997
+          },
+          "car_height_px": {
+            "min": 216.621948242,
+            "max": 261.00567627,
+            "final": 261.003479004,
+            "final_one_second_median": 237.078216553
+          },
+          "heading_error_rad": {
+            "min": -0.0,
+            "max": -0.0,
+            "final": -0.0,
+            "final_one_second_median": -0.0
+          },
+          "look_pitch_rad": {
+            "min": -0.086186074,
+            "max": -0.086186074,
+            "final": -0.086186074,
+            "final_one_second_median": -0.086186074
+          }
+        },
+        "guard_samples": 0
+      }
+    },
+    "constant-high": {
+      "active": {
+        "fixture": "imposed_camera_state",
+        "samples": 361,
+        "metrics": {
+          "speed_kmh": {
+            "min": 350.0,
+            "max": 350.0,
+            "final": 350.0,
+            "final_one_second_median": 350.0
+          },
+          "boom_horizontal_m": {
+            "min": 5.495849609,
+            "max": 7.926513672,
+            "final": 5.495849609,
+            "final_one_second_median": 6.7110595705
+          },
+          "eye_height_m": {
+            "min": 1.619995117,
+            "max": 1.619995117,
+            "final": 1.619995117,
+            "final_one_second_median": 1.619995117
+          },
+          "vertical_fov_deg": {
+            "min": 68.409255981,
+            "max": 68.409255981,
+            "final": 68.409255981,
+            "final_one_second_median": 68.409255981
+          },
+          "car_width_px": {
+            "min": 178.132446289,
+            "max": 300.213012695,
+            "final": 300.213012695,
+            "final_one_second_median": 223.37640380850002
+          },
+          "car_height_px": {
+            "min": 108.929199219,
+            "max": 197.922912598,
+            "final": 197.922912598,
+            "final_one_second_median": 141.481964111
+          },
+          "heading_error_rad": {
+            "min": -0.0,
+            "max": -0.0,
+            "final": -0.0,
+            "final_one_second_median": -0.0
+          },
+          "look_pitch_rad": {
+            "min": 0.0,
+            "max": 0.0,
+            "final": 0.0,
+            "final_one_second_median": 0.0
+          }
+        },
+        "guard_samples": 0
+      },
+      "previous_host": {
+        "fixture": "imposed_camera_state",
+        "samples": 361,
+        "metrics": {
+          "speed_kmh": {
+            "min": 350.0,
+            "max": 350.0,
+            "final": 350.0,
+            "final_one_second_median": 350.0
+          },
+          "boom_horizontal_m": {
+            "min": 6.240722656,
+            "max": 8.671386719,
+            "final": 6.240722656,
+            "final_one_second_median": 7.4559326175
+          },
+          "eye_height_m": {
+            "min": 2.050003052,
+            "max": 2.050003052,
+            "final": 2.050003052,
+            "final_one_second_median": 2.050003052
+          },
+          "vertical_fov_deg": {
+            "min": 50.0,
+            "max": 50.0,
+            "final": 50.0,
+            "final_one_second_median": 50.0
+          },
+          "car_width_px": {
+            "min": 213.962280273,
+            "max": 327.870178223,
+            "final": 327.850067139,
+            "final_one_second_median": 259.71975708
+          },
+          "car_height_px": {
+            "min": 148.033325195,
+            "max": 250.967651367,
+            "final": 250.949737549,
+            "final_one_second_median": 187.4930877685
+          },
+          "heading_error_rad": {
+            "min": -0.0,
+            "max": -0.0,
+            "final": -0.0,
+            "final_one_second_median": -0.0
+          },
+          "look_pitch_rad": {
+            "min": -0.084740214,
+            "max": -0.084740214,
+            "final": -0.084740214,
+            "final_one_second_median": -0.084740214
+          }
+        },
+        "guard_samples": 0
+      }
+    },
+    "lateral-left": {
+      "active": {
+        "fixture": "imposed_camera_state",
+        "samples": 361,
+        "metrics": {
+          "speed_kmh": {
+            "min": 100.0,
+            "max": 100.0,
+            "final": 100.0,
+            "final_one_second_median": 100.0
+          },
+          "boom_horizontal_m": {
+            "min": 4.70628643,
+            "max": 5.429090977,
+            "final": 4.70628643,
+            "final_one_second_median": 5.0676887035
+          },
+          "eye_height_m": {
+            "min": 1.619995117,
+            "max": 1.619995117,
+            "final": 1.619995117,
+            "final_one_second_median": 1.619995117
+          },
+          "vertical_fov_deg": {
+            "min": 68.409255981,
+            "max": 68.409255981,
+            "final": 68.409255981,
+            "final_one_second_median": 68.409255981
+          },
+          "car_width_px": {
+            "min": 357.554412842,
+            "max": 436.004547119,
+            "final": 435.988342285,
+            "final_one_second_median": 393.0437011715
+          },
+          "car_height_px": {
+            "min": 206.698181152,
+            "max": 276.592559814,
+            "final": 276.592559814,
+            "final_one_second_median": 237.275085449
+          },
+          "heading_error_rad": {
+            "min": 0.280415952,
+            "max": 0.280415952,
+            "final": 0.280415952,
+            "final_one_second_median": 0.280415952
+          },
+          "look_pitch_rad": {
+            "min": 0.0,
+            "max": 0.0,
+            "final": 0.0,
+            "final_one_second_median": 0.0
+          }
+        },
+        "guard_samples": 0
+      },
+      "previous_host": {
+        "fixture": "imposed_camera_state",
+        "samples": 361,
+        "metrics": {
+          "speed_kmh": {
+            "min": 100.0,
+            "max": 100.0,
+            "final": 100.0,
+            "final_one_second_median": 100.0
+          },
+          "boom_horizontal_m": {
+            "min": 6.101806641,
+            "max": 6.799329281,
+            "final": 6.101806641,
+            "final_one_second_median": 6.449949264500001
+          },
+          "eye_height_m": {
+            "min": 2.050003052,
+            "max": 2.050003052,
+            "final": 2.050003052,
+            "final_one_second_median": 2.050003052
+          },
+          "vertical_fov_deg": {
+            "min": 50.0,
+            "max": 50.0,
+            "final": 50.0,
+            "final_one_second_median": 50.0
+          },
+          "car_width_px": {
+            "min": 293.727783203,
+            "max": 339.659301758,
+            "final": 339.659301758,
+            "final_one_second_median": 314.48236083999996
+          },
+          "car_height_px": {
+            "min": 216.621948242,
+            "max": 261.00567627,
+            "final": 261.003479004,
+            "final_one_second_median": 237.078216553
+          },
+          "heading_error_rad": {
+            "min": -0.0,
+            "max": -0.0,
+            "final": -0.0,
+            "final_one_second_median": -0.0
+          },
+          "look_pitch_rad": {
+            "min": -0.086186074,
+            "max": -0.086186074,
+            "final": -0.086186074,
+            "final_one_second_median": -0.086186074
+          }
+        },
+        "guard_samples": 0
+      }
+    },
+    "lateral-right": {
+      "active": {
+        "fixture": "imposed_camera_state",
+        "samples": 361,
+        "metrics": {
+          "speed_kmh": {
+            "min": 100.0,
+            "max": 100.0,
+            "final": 100.0,
+            "final_one_second_median": 100.0
+          },
+          "boom_horizontal_m": {
+            "min": 4.70628643,
+            "max": 5.429090977,
+            "final": 4.70628643,
+            "final_one_second_median": 5.0676887035
+          },
+          "eye_height_m": {
+            "min": 1.619995117,
+            "max": 1.619995117,
+            "final": 1.619995117,
+            "final_one_second_median": 1.619995117
+          },
+          "vertical_fov_deg": {
+            "min": 68.409255981,
+            "max": 68.409255981,
+            "final": 68.409255981,
+            "final_one_second_median": 68.409255981
+          },
+          "car_width_px": {
+            "min": 357.560119629,
+            "max": 436.004577637,
+            "final": 435.996459961,
+            "final_one_second_median": 393.04367065400004
+          },
+          "car_height_px": {
+            "min": 206.697479248,
+            "max": 276.591339111,
+            "final": 276.591339111,
+            "final_one_second_median": 237.274093628
+          },
+          "heading_error_rad": {
+            "min": -0.280415952,
+            "max": -0.280415952,
+            "final": -0.280415952,
+            "final_one_second_median": -0.280415952
+          },
+          "look_pitch_rad": {
+            "min": 0.0,
+            "max": 0.0,
+            "final": 0.0,
+            "final_one_second_median": 0.0
+          }
+        },
+        "guard_samples": 0
+      },
+      "previous_host": {
+        "fixture": "imposed_camera_state",
+        "samples": 361,
+        "metrics": {
+          "speed_kmh": {
+            "min": 100.0,
+            "max": 100.0,
+            "final": 100.0,
+            "final_one_second_median": 100.0
+          },
+          "boom_horizontal_m": {
+            "min": 6.101806641,
+            "max": 6.799329281,
+            "final": 6.101806641,
+            "final_one_second_median": 6.449949264500001
+          },
+          "eye_height_m": {
+            "min": 2.050003052,
+            "max": 2.050003052,
+            "final": 2.050003052,
+            "final_one_second_median": 2.050003052
+          },
+          "vertical_fov_deg": {
+            "min": 50.0,
+            "max": 50.0,
+            "final": 50.0,
+            "final_one_second_median": 50.0
+          },
+          "car_width_px": {
+            "min": 293.727844238,
+            "max": 339.659301758,
+            "final": 339.659301758,
+            "final_one_second_median": 314.482345581
+          },
+          "car_height_px": {
+            "min": 216.621948242,
+            "max": 261.00567627,
+            "final": 261.003479004,
+            "final_one_second_median": 237.078216553
+          },
+          "heading_error_rad": {
+            "min": -0.0,
+            "max": -0.0,
+            "final": -0.0,
+            "final_one_second_median": -0.0
+          },
+          "look_pitch_rad": {
+            "min": -0.086186074,
+            "max": -0.086186074,
+            "final": -0.086186074,
+            "final_one_second_median": -0.086186074
+          }
+        },
+        "guard_samples": 0
+      }
+    },
+    "heading-left": {
+      "active": {
+        "fixture": "imposed_camera_state",
+        "samples": 361,
+        "metrics": {
+          "speed_kmh": {
+            "min": 100.0,
+            "max": 100.0,
+            "final": 100.0,
+            "final_one_second_median": 100.0
+          },
+          "boom_horizontal_m": {
+            "min": 4.702392578,
+            "max": 5.396972656,
+            "final": 4.702392578,
+            "final_one_second_median": 5.049682617
+          },
+          "eye_height_m": {
+            "min": 1.619995117,
+            "max": 1.619995117,
+            "final": 1.619995117,
+            "final_one_second_median": 1.619995117
+          },
+          "vertical_fov_deg": {
+            "min": 68.409255981,
+            "max": 68.409255981,
+            "final": 68.409255981,
+            "final_one_second_median": 68.409255981
+          },
+          "car_width_px": {
+            "min": 309.642913818,
+            "max": 552.44140625,
+            "final": 552.44140625,
+            "final_one_second_median": 489.591003418
+          },
+          "car_height_px": {
+            "min": 196.825378418,
+            "max": 277.066650391,
+            "final": 249.007415771,
+            "final_one_second_median": 225.74050903300002
+          },
+          "heading_error_rad": {
+            "min": -0.75,
+            "max": -0.0,
+            "final": -0.75,
+            "final_one_second_median": -0.6260417105
+          },
+          "look_pitch_rad": {
+            "min": 0.0,
+            "max": 0.0,
+            "final": 0.0,
+            "final_one_second_median": 0.0
+          }
+        },
+        "guard_samples": 0
+      },
+      "previous_host": {
+        "fixture": "imposed_camera_state",
+        "samples": 361,
+        "metrics": {
+          "speed_kmh": {
+            "min": 100.0,
+            "max": 100.0,
+            "final": 100.0,
+            "final_one_second_median": 100.0
+          },
+          "boom_horizontal_m": {
+            "min": 6.09542942,
+            "max": 6.796185017,
+            "final": 6.095588207,
+            "final_one_second_median": 6.3802762035
+          },
+          "eye_height_m": {
+            "min": 2.050003052,
+            "max": 2.050003052,
+            "final": 2.050003052,
+            "final_one_second_median": 2.050003052
+          },
+          "vertical_fov_deg": {
+            "min": 50.0,
+            "max": 50.0,
+            "final": 50.0,
+            "final_one_second_median": 50.0
+          },
+          "car_width_px": {
+            "min": 291.248291016,
+            "max": 344.735412598,
+            "final": 344.713378906,
+            "final_one_second_median": 327.73919677749996
+          },
+          "car_height_px": {
+            "min": 216.60848999,
+            "max": 261.604400635,
+            "final": 261.588745117,
+            "final_one_second_median": 241.79063415500002
+          },
+          "heading_error_rad": {
+            "min": -0.047656775,
+            "max": -0.0,
+            "final": -0.041397095,
+            "final_one_second_median": -0.044509381
+          },
+          "look_pitch_rad": {
+            "min": -0.08627633,
+            "max": -0.086185984,
+            "final": -0.086272731,
+            "final_one_second_median": -0.086273424
+          }
+        },
+        "guard_samples": 0
+      }
+    },
+    "heading-right": {
+      "active": {
+        "fixture": "imposed_camera_state",
+        "samples": 361,
+        "metrics": {
+          "speed_kmh": {
+            "min": 100.0,
+            "max": 100.0,
+            "final": 100.0,
+            "final_one_second_median": 100.0
+          },
+          "boom_horizontal_m": {
+            "min": 4.702392578,
+            "max": 5.396972656,
+            "final": 4.702392578,
+            "final_one_second_median": 5.049682617
+          },
+          "eye_height_m": {
+            "min": 1.619995117,
+            "max": 1.619995117,
+            "final": 1.619995117,
+            "final_one_second_median": 1.619995117
+          },
+          "vertical_fov_deg": {
+            "min": 68.409255981,
+            "max": 68.409255981,
+            "final": 68.409255981,
+            "final_one_second_median": 68.409255981
+          },
+          "car_width_px": {
+            "min": 309.642974854,
+            "max": 552.441345215,
+            "final": 552.441345215,
+            "final_one_second_median": 489.591003418
+          },
+          "car_height_px": {
+            "min": 196.871948242,
+            "max": 277.066650391,
+            "final": 249.007415771,
+            "final_one_second_median": 225.74050903300002
+          },
+          "heading_error_rad": {
+            "min": 0.0,
+            "max": 0.75,
+            "final": 0.75,
+            "final_one_second_median": 0.6260417105
+          },
+          "look_pitch_rad": {
+            "min": 0.0,
+            "max": 0.0,
+            "final": 0.0,
+            "final_one_second_median": 0.0
+          }
+        },
+        "guard_samples": 0
+      },
+      "previous_host": {
+        "fixture": "imposed_camera_state",
+        "samples": 361,
+        "metrics": {
+          "speed_kmh": {
+            "min": 100.0,
+            "max": 100.0,
+            "final": 100.0,
+            "final_one_second_median": 100.0
+          },
+          "boom_horizontal_m": {
+            "min": 6.09542942,
+            "max": 6.796185017,
+            "final": 6.095588207,
+            "final_one_second_median": 6.3802762035
+          },
+          "eye_height_m": {
+            "min": 2.050003052,
+            "max": 2.050003052,
+            "final": 2.050003052,
+            "final_one_second_median": 2.050003052
+          },
+          "vertical_fov_deg": {
+            "min": 50.0,
+            "max": 50.0,
+            "final": 50.0,
+            "final_one_second_median": 50.0
+          },
+          "car_width_px": {
+            "min": 291.247680664,
+            "max": 344.733398438,
+            "final": 344.715942383,
+            "final_one_second_median": 327.7513427735
+          },
+          "car_height_px": {
+            "min": 216.60848999,
+            "max": 261.606445312,
+            "final": 261.586608887,
+            "final_one_second_median": 241.802810669
+          },
+          "heading_error_rad": {
+            "min": 0.0,
+            "max": 0.047656775,
+            "final": 0.041397095,
+            "final_one_second_median": 0.044509381
+          },
+          "look_pitch_rad": {
+            "min": -0.08627633,
+            "max": -0.086185984,
+            "final": -0.086272731,
+            "final_one_second_median": -0.086273424
+          }
+        },
+        "guard_samples": 0
+      }
+    }
+  },
+  "gpu_pairs": [
+    "stationary-1200-before-after.jpg",
+    "launch-0720-before-after.jpg",
+    "braking-0780-before-after.jpg",
+    "turn-left-0752-before-after.jpg",
+    "turn-right-0752-before-after.jpg",
+    "recovery-1200-before-after.jpg",
+    "reset-0960-before-after.jpg",
+    "constant-high-0360-before-after.jpg",
+    "lateral-left-0240-before-after.jpg",
+    "heading-right-0240-before-after.jpg"
+  ],
+  "original_video_pairs": [
+    {
+      "requested_seconds": 27.0,
+      "frame_index": 810,
+      "rust_capture": "analysis\\m5\\chase-camera-recording-current\\stationary-1200-active.png",
+      "comparison": "original-27.000-stationary-1200.jpg"
+    },
+    {
+      "requested_seconds": 31.0,
+      "frame_index": 930,
+      "rust_capture": "analysis\\m5\\chase-camera-recording-current\\launch-0360-active.png",
+      "comparison": "original-31.000-launch-0360.jpg"
+    },
+    {
+      "requested_seconds": 130.0,
+      "frame_index": 3900,
+      "rust_capture": "analysis\\m5\\chase-camera-recording-current\\constant-high-0360-active.png",
+      "comparison": "original-130.000-constant-high-0360.jpg"
+    }
+  ],
+  "original_video": {
+    "path": "D:\\Repositorios Github\\reverse-most-wanted\\video-gameplay\\gameplay-video.mp4",
+    "sha256": "04cf05f9a613f525165af122560e360d3b3e593bef2c7421bc1b68b05b4c8a8a",
+    "fps": 30.0
+  }
+}

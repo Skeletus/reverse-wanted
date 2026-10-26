@@ -1,0 +1,23 @@
+
+running 18 tests
+test audio_native::tests::engine_bank_packet_preserves_original_attenuation_and_field_domains ... ok
+test audio_native::tests::envelope_clamps_and_uses_original_plateau ... ok
+test audio_native::tests::airborne_packet_clears_audible_slip_inputs_and_deadzone_comes_from_tire ... ok
+test audio_native::tests::installed_player_bezier_uses_y_only_before_both_rpm_consumers ... ok
+test audio_native::tests::hybrid_zero_history_has_four_entries_at_first_update ... ok
+test audio_native::tests::installed_rpm_mapping_is_audio_domain_and_throttle_does_not_change_it ... ok
+test audio_native::tests::native_motion_ratios_preserve_steering_sign_and_owner_gate ... ok
+test audio_native::tests::original_filled_throttle_history_preserves_start_and_release_transients ... ok
+test audio_native::tests::source_normalization_uses_idle_and_limiter_not_road_speed ... ok
+test audio_native::tests::wheel_bridge_preserves_permutation_and_pair_averages ... ok
+test audio_shift::tests::hybrid_delta_source_is_not_equivalent_to_overriding_normalized_rpm ... ok
+test audio_shift::tests::native_envelope_completion_is_strict_and_zero_duration_is_ten_ms ... ok
+test audio_shift::tests::native_lookup_interpolates_before_squaring_with_q15_arithmetic ... ok
+test audio_shift::tests::original_sampled_upcurve_has_220ms_500rpm_drop ... ok
+test audio_shift_assets::tests::original_bmw_audio_shifting_uses_aligned_arrays ... ignored, requires original NFS_MW_ROOT installation
+test audio_shift_assets::tests::malformed_shift_carriers_fail ... ok
+test audio_shift_assets::tests::shift_curve_and_pair_preserve_bits_and_sign ... ok
+test original_shift_rpm_load_gain_and_hybrid_delta_take_distinct_paths ... ok
+
+test result: ok. 17 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.13s
+

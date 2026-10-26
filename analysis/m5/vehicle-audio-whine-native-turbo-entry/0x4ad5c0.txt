@@ -1,0 +1,25 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 004ad5c0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[004ad5c0, 004ad5c1]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Control flow encountered bad instruction data */
+
+void __fastcall M5_0x4ad5c0(char param_1)
+
+{
+  char *unaff_EBX;
+  
+  *unaff_EBX = *unaff_EBX + param_1;
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+ASSEMBLY AND REFERENCES
+004ad5c0 ADD byte ptr [EBX],CL
+
+ENTRY XREFS (bounded to decoded seeds)

@@ -1,0 +1,55 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+0065c5a0 <.text+0x25b5a0>:
+  65c5a0:	6a ff                	push   $0xffffffff
+  65c5a2:	68 d8 a0 87 00       	push   $0x87a0d8
+  65c5a7:	64 a1 00 00 00 00    	mov    %fs:0x0,%eax
+  65c5ad:	50                   	push   %eax
+  65c5ae:	64 89 25 00 00 00 00 	mov    %esp,%fs:0x0
+  65c5b5:	51                   	push   %ecx
+  65c5b6:	d9 44 24 14          	flds   0x14(%esp)
+  65c5ba:	56                   	push   %esi
+  65c5bb:	d8 4c 24 1c          	fmuls  0x1c(%esp)
+  65c5bf:	8b f1                	mov    %ecx,%esi
+  65c5c1:	57                   	push   %edi
+  65c5c2:	89 74 24 08          	mov    %esi,0x8(%esp)
+  65c5c6:	d8 05 d4 33 89 00    	fadds  0x8933d4
+  65c5cc:	e8 af 85 16 00       	call   0x7c4b80
+  65c5d1:	50                   	push   %eax
+  65c5d2:	8b ce                	mov    %esi,%ecx
+  65c5d4:	e8 67 ff ff ff       	call   0x65c540
+  65c5d9:	0f b6 46 05          	movzbl 0x5(%esi),%eax
+  65c5dd:	33 c9                	xor    %ecx,%ecx
+  65c5df:	89 4c 24 14          	mov    %ecx,0x14(%esp)
+  65c5e3:	89 4e 2c             	mov    %ecx,0x2c(%esi)
+  65c5e6:	8b 4c 24 1c          	mov    0x1c(%esp),%ecx
+  65c5ea:	c1 e0 02             	shl    $0x2,%eax
+  65c5ed:	68 c4 8a 8a 00       	push   $0x8a8ac4
+  65c5f2:	89 4e 28             	mov    %ecx,0x28(%esi)
+  65c5f5:	50                   	push   %eax
+  65c5f6:	b9 30 5b 92 00       	mov    $0x925b30,%ecx
+  65c5fb:	c7 06 dc 8a 8a 00    	movl   $0x8a8adc,(%esi)
+  65c601:	89 46 34             	mov    %eax,0x34(%esi)
+  65c604:	e8 c7 63 f7 ff       	call   0x5d29d0
+  65c609:	0f b6 4e 05          	movzbl 0x5(%esi),%ecx
+  65c60d:	c1 e1 02             	shl    $0x2,%ecx
+  65c610:	8b d1                	mov    %ecx,%edx
+  65c612:	8b f8                	mov    %eax,%edi
+  65c614:	c1 e9 02             	shr    $0x2,%ecx
+  65c617:	89 7e 30             	mov    %edi,0x30(%esi)
+  65c61a:	33 c0                	xor    %eax,%eax
+  65c61c:	f3 ab                	rep stos %eax,%es:(%edi)
+  65c61e:	8b ca                	mov    %edx,%ecx
+  65c620:	83 e1 03             	and    $0x3,%ecx
+  65c623:	f3 aa                	rep stos %al,%es:(%edi)
+  65c625:	8b 4c 24 0c          	mov    0xc(%esp),%ecx
+  65c629:	5f                   	pop    %edi
+  65c62a:	8b c6                	mov    %esi,%eax
+  65c62c:	5e                   	pop    %esi
+  65c62d:	64 89 0d 00 00 00 00 	mov    %ecx,%fs:0x0
+  65c634:	83 c4 10             	add    $0x10,%esp
+  65c637:	c2 08 00             	ret    $0x8

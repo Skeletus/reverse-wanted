@@ -1,0 +1,95 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 006927a0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[006927a0, 00692839]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+float10 M5_0x6927a0(char param_1,int param_2,float param_3,float param_4,float param_5,float param_6
+                   )
+
+{
+  float fVar1;
+  byte bVar2;
+  float10 fVar3;
+  
+  if (((param_1 == '\0') || (param_2 < 3)) && (param_2 != 1)) {
+    bVar2 = 0;
+  }
+  else {
+    bVar2 = 1;
+  }
+  fVar3 = (float10)param_5;
+  fVar1 = (-*(float *)(&UNK_008aae0c + (uint)bVar2 * 4) / param_6) * _DAT_00894200;
+  if (((_DAT_00890968 < param_3) && ((param_5 - param_4) / param_3 < fVar1)) &&
+     (fVar1 = fVar1 * param_3 + param_4, param_5 <= fVar1)) {
+    fVar3 = (float10)fVar1;
+  }
+  return (float10)param_4 * (float10)_DAT_00899d6c + fVar3 * (float10)_DAT_008ab24c;
+}
+
+
+ASSEMBLY AND REFERENCES
+006927a0 MOV AL,byte ptr [ESP + 0x4]
+006927a4 TEST AL,AL
+006927a6 MOV EAX,dword ptr [ESP + 0x8]
+006927aa JZ 0x006927b1
+  CONDITIONAL_JUMP -> 006927b1
+006927ac CMP EAX,0x2
+006927af JG 0x006927ba
+  CONDITIONAL_JUMP -> 006927ba
+006927b1 CMP EAX,0x1
+006927b4 JZ 0x006927ba
+  CONDITIONAL_JUMP -> 006927ba
+006927b6 XOR AL,AL
+006927b8 JMP 0x006927bc
+  UNCONDITIONAL_JUMP -> 006927bc
+006927ba MOV AL,0x1
+006927bc FLD float ptr [ESP + 0x14]
+006927c0 XOR ECX,ECX
+006927c2 TEST AL,AL
+006927c4 SETNZ CL
+006927c7 FLD float ptr [ECX*0x4 + 0x8aae0c]
+006927ce FCHS
+006927d0 FDIV float ptr [ESP + 0x18]
+006927d4 FMUL float ptr [0x00894200]
+  READ -> 00894200
+006927da FSTP float ptr [ESP + 0x4]
+006927de FLD float ptr [ESP + 0xc]
+006927e2 FCOMP float ptr [0x00890968]
+  READ -> 00890968
+006927e8 FNSTSW AX
+006927ea TEST AH,0x41
+006927ed JNZ 0x00692827
+  CONDITIONAL_JUMP -> 00692827
+006927ef FLD float ptr [ESP + 0x14]
+006927f3 FSUB float ptr [ESP + 0x10]
+006927f7 FDIV float ptr [ESP + 0xc]
+006927fb FCOMP float ptr [ESP + 0x4]
+006927ff FNSTSW AX
+00692801 TEST AH,0x5
+00692804 JP 0x00692827
+  CONDITIONAL_JUMP -> 00692827
+00692806 FLD float ptr [ESP + 0x4]
+0069280a FMUL float ptr [ESP + 0xc]
+0069280e FADD float ptr [ESP + 0x10]
+00692812 FST float ptr [ESP + 0x4]
+00692816 FCOMP float ptr [ESP + 0x14]
+0069281a FNSTSW AX
+0069281c TEST AH,0x5
+0069281f JNP 0x00692827
+  CONDITIONAL_JUMP -> 00692827
+00692821 FSTP ST0
+00692823 FLD float ptr [ESP + 0x4]
+00692827 FMUL float ptr [0x008ab24c]
+  READ -> 008ab24c
+0069282d FLD float ptr [ESP + 0x10]
+00692831 FMUL float ptr [0x00899d6c]
+  READ -> 00899d6c
+00692837 FADDP
+00692839 RET
+
+ENTRY XREFS (bounded to decoded seeds)

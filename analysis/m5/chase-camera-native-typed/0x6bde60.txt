@@ -1,0 +1,155 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 006bde60
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[006bde60, 006bdf97]]
+Type provenance: Assembly-supported ECX auto-this / stack argument counts and float widths from camera constructor and callers; semantics remain analyst inferences.
+
+
+undefined4 M5_0x6bde60(undefined4 param_1,undefined4 *param_2)
+
+{
+  undefined4 uStack_90;
+  undefined4 uStack_8c;
+  undefined4 uStack_88;
+  undefined4 uStack_84;
+  undefined4 uStack_80;
+  undefined4 uStack_7c;
+  undefined4 uStack_78;
+  undefined4 uStack_74;
+  undefined4 uStack_70;
+  undefined4 uStack_6c;
+  undefined4 uStack_68;
+  undefined4 uStack_64;
+  undefined4 uStack_60;
+  undefined4 uStack_5c;
+  undefined4 uStack_58;
+  undefined4 uStack_54;
+  undefined4 uStack_50;
+  undefined4 uStack_4c;
+  undefined4 uStack_48;
+  undefined4 uStack_44;
+  undefined4 uStack_40;
+  undefined4 uStack_3c;
+  undefined4 uStack_38;
+  undefined4 uStack_34;
+  undefined4 uStack_30;
+  undefined4 uStack_2c;
+  undefined4 uStack_28;
+  undefined4 uStack_24;
+  float fStack_20;
+  float fStack_1c;
+  float fStack_18;
+  undefined4 uStack_14;
+  
+  uStack_8c = param_2[4];
+  uStack_90 = *param_2;
+  fStack_20 = -(float)param_2[0xc];
+  uStack_80 = param_2[1];
+  fStack_1c = -(float)param_2[0xd];
+  uStack_88 = param_2[8];
+  uStack_78 = param_2[9];
+  fStack_18 = -(float)param_2[0xe];
+  uStack_7c = param_2[5];
+  uStack_6c = param_2[6];
+  uStack_70 = param_2[2];
+  uStack_68 = param_2[10];
+  uStack_84 = 0;
+  uStack_74 = 0;
+  uStack_64 = 0;
+  uStack_60 = 0;
+  uStack_5c = 0;
+  uStack_58 = 0;
+  uStack_54 = 0x3f800000;
+  uStack_50 = 0x3f800000;
+  uStack_4c = 0;
+  uStack_48 = 0;
+  uStack_44 = 0;
+  uStack_40 = 0;
+  uStack_3c = 0x3f800000;
+  uStack_38 = 0;
+  uStack_34 = 0;
+  uStack_30 = 0;
+  uStack_2c = 0;
+  uStack_28 = 0x3f800000;
+  uStack_24 = 0;
+  uStack_14 = 0x3f800000;
+  func_0x007e7d5e(param_1,&uStack_50,&uStack_90);
+  return param_1;
+}
+
+
+ASSEMBLY AND REFERENCES
+006bde60 PUSH EBP
+006bde61 MOV EBP,ESP
+006bde63 AND ESP,0xfffffff0
+006bde66 SUB ESP,0x8c
+006bde6c PUSH ESI
+006bde6d MOV EAX,dword ptr [EBP + 0xc]
+006bde70 MOV EDX,dword ptr [EAX + 0x10]
+006bde73 FLD float ptr [EAX + 0x30]
+006bde76 MOV ECX,dword ptr [EAX]
+006bde78 FCHS
+006bde7a MOV dword ptr [ESP + 0x14],EDX
+006bde7e FSTP float ptr [ESP + 0x80]
+006bde85 MOV EDX,dword ptr [EAX + 0x4]
+006bde88 FLD float ptr [EAX + 0x34]
+006bde8b MOV dword ptr [ESP + 0x10],ECX
+006bde8f FCHS
+006bde91 MOV ECX,dword ptr [EAX + 0x20]
+006bde94 FSTP float ptr [ESP + 0x84]
+006bde9b FLD float ptr [EAX + 0x38]
+006bde9e MOV dword ptr [ESP + 0x20],EDX
+006bdea2 MOV EDX,dword ptr [EAX + 0x24]
+006bdea5 FCHS
+006bdea7 MOV dword ptr [ESP + 0x18],ECX
+006bdeab FSTP float ptr [ESP + 0x88]
+006bdeb2 MOV ECX,dword ptr [EAX + 0x14]
+006bdeb5 MOV dword ptr [ESP + 0x28],EDX
+006bdeb9 MOV EDX,dword ptr [EAX + 0x18]
+006bdebc MOV dword ptr [ESP + 0x24],ECX
+006bdec0 MOV ECX,dword ptr [EAX + 0x8]
+006bdec3 MOV ESI,dword ptr [EBP + 0x8]
+006bdec6 MOV dword ptr [ESP + 0x34],EDX
+006bdeca MOV dword ptr [ESP + 0x30],ECX
+006bdece MOV ECX,dword ptr [EAX + 0x28]
+006bded1 LEA EDX,[ESP + 0x10]
+006bded5 PUSH EDX
+006bded6 LEA EAX,[ESP + 0x54]
+006bdeda PUSH EAX
+006bdedb PUSH ESI
+006bdedc MOV dword ptr [ESP + 0x28],0x0
+006bdee4 MOV dword ptr [ESP + 0x38],0x0
+006bdeec MOV dword ptr [ESP + 0x44],ECX
+006bdef0 MOV dword ptr [ESP + 0x48],0x0
+006bdef8 MOV dword ptr [ESP + 0x4c],0x0
+006bdf00 MOV dword ptr [ESP + 0x50],0x0
+006bdf08 MOV dword ptr [ESP + 0x54],0x0
+006bdf10 MOV dword ptr [ESP + 0x58],0x3f800000
+006bdf18 MOV dword ptr [ESP + 0x5c],0x3f800000
+006bdf20 MOV dword ptr [ESP + 0x60],0x0
+006bdf28 MOV dword ptr [ESP + 0x64],0x0
+006bdf30 MOV dword ptr [ESP + 0x68],0x0
+006bdf38 MOV dword ptr [ESP + 0x6c],0x0
+006bdf40 MOV dword ptr [ESP + 0x70],0x3f800000
+006bdf48 MOV dword ptr [ESP + 0x74],0x0
+006bdf50 MOV dword ptr [ESP + 0x78],0x0
+006bdf58 MOV dword ptr [ESP + 0x7c],0x0
+006bdf60 MOV dword ptr [ESP + 0x80],0x0
+006bdf6b MOV dword ptr [ESP + 0x84],0x3f800000
+006bdf76 MOV dword ptr [ESP + 0x88],0x0
+006bdf81 MOV dword ptr [ESP + 0x98],0x3f800000
+006bdf8c CALL 0x007e7d5e
+  UNCONDITIONAL_CALL -> 007e7d5e
+006bdf91 MOV EAX,ESI
+006bdf93 POP ESI
+006bdf94 MOV ESP,EBP
+006bdf96 POP EBP
+006bdf97 RET
+
+ENTRY XREFS (bounded to decoded seeds)
+00470ffa UNCONDITIONAL_CALL
+00468b41 UNCONDITIONAL_CALL
+0047c70d UNCONDITIONAL_CALL
+0047c35f UNCONDITIONAL_CALL
+0047cf8d UNCONDITIONAL_CALL

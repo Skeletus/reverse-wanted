@@ -1,0 +1,134 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 004866c0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[004866c0, 0048676b]]
+Type provenance: No analyst type refinements
+
+
+void M5_0x4866c0(float *param_1,float *param_2,float *param_3)
+
+{
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  float fVar7;
+  float fVar8;
+  float fVar9;
+  float fVar10;
+  float fVar11;
+  float fVar12;
+  float fVar13;
+  float fVar14;
+  float fVar15;
+  float fVar16;
+  float fVar17;
+  float fVar18;
+  float fVar19;
+  float fVar20;
+  float fVar21;
+  float fVar22;
+  float fVar23;
+  float fVar24;
+  
+  fVar1 = *param_1;
+  fVar2 = param_2[2];
+  fVar3 = *param_2;
+  fVar4 = param_1[2];
+  fVar5 = param_1[3];
+  fVar6 = param_2[1];
+  fVar7 = param_2[3];
+  fVar8 = param_1[1];
+  fVar9 = *param_2;
+  fVar10 = param_1[1];
+  fVar11 = *param_1;
+  fVar12 = param_2[1];
+  fVar13 = param_1[3];
+  fVar14 = param_2[2];
+  fVar15 = param_2[3];
+  fVar16 = param_1[2];
+  fVar17 = param_1[3];
+  fVar18 = param_2[3];
+  fVar19 = *param_1;
+  fVar20 = *param_2;
+  fVar21 = param_2[1];
+  fVar22 = param_1[1];
+  fVar23 = param_2[2];
+  fVar24 = param_1[2];
+  *param_3 = param_1[3] * *param_2 +
+             *param_1 * param_2[3] + (param_2[1] * param_1[2] - param_2[2] * param_1[1]);
+  param_3[1] = fVar7 * fVar8 + fVar5 * fVar6 + (fVar1 * fVar2 - fVar3 * fVar4);
+  param_3[2] = fVar15 * fVar16 + fVar13 * fVar14 + (fVar9 * fVar10 - fVar11 * fVar12);
+  param_3[3] = ((fVar17 * fVar18 - fVar19 * fVar20) - fVar21 * fVar22) - fVar23 * fVar24;
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+004866c0 SUB ESP,0x10
+004866c3 MOV ECX,dword ptr [ESP + 0x18]
+004866c7 MOV EAX,dword ptr [ESP + 0x14]
+004866cb FLD float ptr [ECX + 0x4]
+004866ce FMUL float ptr [EAX + 0x8]
+004866d1 FLD float ptr [ECX + 0x8]
+004866d4 FMUL float ptr [EAX + 0x4]
+004866d7 FSUBP
+004866d9 FLD float ptr [EAX]
+004866db FMUL float ptr [ECX + 0xc]
+004866de FADDP
+004866e0 FLD float ptr [EAX + 0xc]
+004866e3 FMUL float ptr [ECX]
+004866e5 FADDP
+004866e7 FSTP float ptr [ESP]
+004866ea FLD float ptr [EAX]
+004866ec FMUL float ptr [ECX + 0x8]
+004866ef FLD float ptr [ECX]
+004866f1 FMUL float ptr [EAX + 0x8]
+004866f4 FSUBP
+004866f6 FLD float ptr [EAX + 0xc]
+004866f9 FMUL float ptr [ECX + 0x4]
+004866fc FADDP
+004866fe FLD float ptr [ECX + 0xc]
+00486701 FMUL float ptr [EAX + 0x4]
+00486704 FADDP
+00486706 FSTP float ptr [ESP + 0x4]
+0048670a FLD float ptr [ECX]
+0048670c MOV EDX,dword ptr [ESP + 0x4]
+00486710 FMUL float ptr [EAX + 0x4]
+00486713 FLD float ptr [EAX]
+00486715 FMUL float ptr [ECX + 0x4]
+00486718 FSUBP
+0048671a FLD float ptr [EAX + 0xc]
+0048671d FMUL float ptr [ECX + 0x8]
+00486720 FADDP
+00486722 FLD float ptr [ECX + 0xc]
+00486725 FMUL float ptr [EAX + 0x8]
+00486728 FADDP
+0048672a FSTP float ptr [ESP + 0x8]
+0048672e FLD float ptr [EAX + 0xc]
+00486731 FMUL float ptr [ECX + 0xc]
+00486734 FLD float ptr [EAX]
+00486736 FMUL float ptr [ECX]
+00486738 FSUBP
+0048673a FLD float ptr [ECX + 0x4]
+0048673d FMUL float ptr [EAX + 0x4]
+00486740 FSUBP
+00486742 FLD float ptr [ECX + 0x8]
+00486745 MOV ECX,dword ptr [ESP]
+00486748 FMUL float ptr [EAX + 0x8]
+0048674b MOV EAX,dword ptr [ESP + 0x1c]
+0048674f MOV dword ptr [EAX],ECX
+00486751 MOV ECX,dword ptr [ESP + 0x8]
+00486755 FSUBP
+00486757 MOV dword ptr [EAX + 0x4],EDX
+0048675a MOV dword ptr [EAX + 0x8],ECX
+0048675d FSTP float ptr [ESP + 0xc]
+00486761 MOV EDX,dword ptr [ESP + 0xc]
+00486765 MOV dword ptr [EAX + 0xc],EDX
+00486768 ADD ESP,0x10
+0048676b RET
+
+ENTRY XREFS (bounded to decoded seeds)

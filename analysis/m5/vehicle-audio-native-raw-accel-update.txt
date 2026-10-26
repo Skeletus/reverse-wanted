@@ -1,0 +1,128 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+004c5860 <.text+0xc4860>:
+  4c5860:	56                   	push   esi
+  4c5861:	8b f1                	mov    esi,ecx
+  4c5863:	8b 46 14             	mov    eax,DWORD PTR [esi+0x14]
+  4c5866:	83 78 14 03          	cmp    DWORD PTR [eax+0x14],0x3
+  4c586a:	0f 84 86 00 00 00    	je     0x4c58f6
+  4c5870:	8a 8e 8c 00 00 00    	mov    cl,BYTE PTR [esi+0x8c]
+  4c5876:	8b 56 18             	mov    edx,DWORD PTR [esi+0x18]
+  4c5879:	c6 86 94 00 00 00 00 	mov    BYTE PTR [esi+0x94],0x0
+  4c5880:	88 8e 8d 00 00 00    	mov    BYTE PTR [esi+0x8d],cl
+  4c5886:	8a 42 68             	mov    al,BYTE PTR [edx+0x68]
+  4c5889:	84 c0                	test   al,al
+  4c588b:	88 86 8c 00 00 00    	mov    BYTE PTR [esi+0x8c],al
+  4c5891:	c6 86 94 00 00 00 00 	mov    BYTE PTR [esi+0x94],0x0
+  4c5898:	74 34                	je     0x4c58ce
+  4c589a:	8a c1                	mov    al,cl
+  4c589c:	84 c0                	test   al,al
+  4c589e:	75 24                	jne    0x4c58c4
+  4c58a0:	8b ce                	mov    ecx,esi
+  4c58a2:	e8 c9 76 ff ff       	call   0x4bcf70
+  4c58a7:	84 c0                	test   al,al
+  4c58a9:	8b ce                	mov    ecx,esi
+  4c58ab:	74 07                	je     0x4c58b4
+  4c58ad:	e8 7e ef fe ff       	call   0x4b4830
+  4c58b2:	eb 10                	jmp    0x4c58c4
+  4c58b4:	e8 47 f0 fe ff       	call   0x4b4900
+  4c58b9:	84 c0                	test   al,al
+  4c58bb:	74 07                	je     0x4c58c4
+  4c58bd:	8b ce                	mov    ecx,esi
+  4c58bf:	e8 dc ee fe ff       	call   0x4b47a0
+  4c58c4:	8a 86 8c 00 00 00    	mov    al,BYTE PTR [esi+0x8c]
+  4c58ca:	84 c0                	test   al,al
+  4c58cc:	75 1c                	jne    0x4c58ea
+  4c58ce:	8a 86 8d 00 00 00    	mov    al,BYTE PTR [esi+0x8d]
+  4c58d4:	84 c0                	test   al,al
+  4c58d6:	74 12                	je     0x4c58ea
+  4c58d8:	8b ce                	mov    ecx,esi
+  4c58da:	e8 b1 f0 fe ff       	call   0x4b4990
+  4c58df:	84 c0                	test   al,al
+  4c58e1:	74 07                	je     0x4c58ea
+  4c58e3:	8b 4e 2c             	mov    ecx,DWORD PTR [esi+0x2c]
+  4c58e6:	c6 41 30 01          	mov    BYTE PTR [ecx+0x30],0x1
+  4c58ea:	8b 54 24 08          	mov    edx,DWORD PTR [esp+0x8]
+  4c58ee:	52                   	push   edx
+  4c58ef:	8b ce                	mov    ecx,esi
+  4c58f1:	e8 ca 74 ff ff       	call   0x4bcdc0
+  4c58f6:	5e                   	pop    esi
+  4c58f7:	c2 04 00             	ret    0x4
+  4c58fa:	cc                   	int3
+  4c58fb:	cc                   	int3
+  4c58fc:	cc                   	int3
+  4c58fd:	cc                   	int3
+  4c58fe:	cc                   	int3
+  4c58ff:	cc                   	int3
+  4c5900:	51                   	push   ecx
+  4c5901:	56                   	push   esi
+  4c5902:	8b f1                	mov    esi,ecx
+  4c5904:	8b 46 18             	mov    eax,DWORD PTR [esi+0x18]
+  4c5907:	8b 88 d4 00 00 00    	mov    ecx,DWORD PTR [eax+0xd4]
+  4c590d:	85 c9                	test   ecx,ecx
+  4c590f:	0f 84 ac 00 00 00    	je     0x4c59c1
+  4c5915:	8b ce                	mov    ecx,esi
+  4c5917:	e8 84 f3 fe ff       	call   0x4b4ca0
+  4c591c:	8b 4e 28             	mov    ecx,DWORD PTR [esi+0x28]
+  4c591f:	8b 11                	mov    edx,DWORD PTR [ecx]
+  4c5921:	ff 52 44             	call   DWORD PTR [edx+0x44]
+  4c5924:	d9 54 24 04          	fst    DWORD PTR [esp+0x4]
+  4c5928:	d8 1d 80 64 89 00    	fcomp  DWORD PTR ds:0x896480
+  4c592e:	df e0                	fnstsw ax
+  4c5930:	f6 c4 41             	test   ah,0x41
+  4c5933:	75 71                	jne    0x4c59a6
+  4c5935:	d9 44 24 04          	fld    DWORD PTR [esp+0x4]
+  4c5939:	d9 05 28 6d 89 00    	fld    DWORD PTR ds:0x896d28
+  4c593f:	d8 5c 24 04          	fcomp  DWORD PTR [esp+0x4]
+  4c5943:	df e0                	fnstsw ax
+  4c5945:	f6 c4 05             	test   ah,0x5
+  4c5948:	7a 08                	jp     0x4c5952
+  4c594a:	dd d8                	fstp   st(0)
+  4c594c:	d9 05 28 6d 89 00    	fld    DWORD PTR ds:0x896d28
+  4c5952:	8b 4e 18             	mov    ecx,DWORD PTR [esi+0x18]
+  4c5955:	8b 81 d8 00 00 00    	mov    eax,DWORD PTR [ecx+0xd8]
+  4c595b:	d9 80 9c 00 00 00    	fld    DWORD PTR [eax+0x9c]
+  4c5961:	d8 a0 98 00 00 00    	fsub   DWORD PTR [eax+0x98]
+  4c5967:	d9 c9                	fxch   st(1)
+  4c5969:	d8 25 80 64 89 00    	fsub   DWORD PTR ds:0x896480
+  4c596f:	d8 0d c8 70 89 00    	fmul   DWORD PTR ds:0x8970c8
+  4c5975:	de c9                	fmulp  st(1),st
+  4c5977:	d8 80 98 00 00 00    	fadd   DWORD PTR [eax+0x98]
+  4c597d:	d9 9e b8 00 00 00    	fstp   DWORD PTR [esi+0xb8]
+  4c5983:	8b 81 a8 00 00 00    	mov    eax,DWORD PTR [ecx+0xa8]
+  4c5989:	83 f8 01             	cmp    eax,0x1
+  4c598c:	75 20                	jne    0x4c59ae
+  4c598e:	8b 44 24 0c          	mov    eax,DWORD PTR [esp+0xc]
+  4c5992:	50                   	push   eax
+  4c5993:	8b ce                	mov    ecx,esi
+  4c5995:	e8 c6 77 ff ff       	call   0x4bd160
+  4c599a:	8b ce                	mov    ecx,esi
+  4c599c:	e8 2f f4 fe ff       	call   0x4b4dd0
+  4c59a1:	5e                   	pop    esi
+  4c59a2:	59                   	pop    ecx
+  4c59a3:	c2 04 00             	ret    0x4
+  4c59a6:	d9 05 80 64 89 00    	fld    DWORD PTR ds:0x896480
+  4c59ac:	eb a4                	jmp    0x4c5952
+  4c59ae:	8b 4c 24 0c          	mov    ecx,DWORD PTR [esp+0xc]
+  4c59b2:	51                   	push   ecx
+  4c59b3:	8b ce                	mov    ecx,esi
+  4c59b5:	e8 96 7c ff ff       	call   0x4bd650
+  4c59ba:	8b ce                	mov    ecx,esi
+  4c59bc:	e8 0f f4 fe ff       	call   0x4b4dd0
+  4c59c1:	5e                   	pop    esi
+  4c59c2:	59                   	pop    ecx
+  4c59c3:	c2 04 00             	ret    0x4
+  4c59c6:	cc                   	int3
+  4c59c7:	cc                   	int3
+  4c59c8:	cc                   	int3
+  4c59c9:	cc                   	int3
+  4c59ca:	cc                   	int3
+  4c59cb:	cc                   	int3
+  4c59cc:	cc                   	int3
+  4c59cd:	cc                   	int3
+  4c59ce:	cc                   	int3
+  4c59cf:	cc                   	int3

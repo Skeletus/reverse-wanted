@@ -1,0 +1,97 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+006f9110 <.text+0x2f8110>:
+  6f9110:	8b 4c 24 08          	mov    ecx,DWORD PTR [esp+0x8]
+  6f9114:	5e                   	pop    esi
+  6f9115:	64 89 0d 00 00 00 00 	mov    DWORD PTR fs:0x0,ecx
+  6f911c:	83 c4 10             	add    esp,0x10
+  6f911f:	c3                   	ret
+  6f9120:	8b 44 24 04          	mov    eax,DWORD PTR [esp+0x4]
+  6f9124:	85 c0                	test   eax,eax
+  6f9126:	56                   	push   esi
+  6f9127:	8b f1                	mov    esi,ecx
+  6f9129:	89 46 08             	mov    DWORD PTR [esi+0x8],eax
+  6f912c:	74 12                	je     0x6f9140
+  6f912e:	8b 46 a0             	mov    eax,DWORD PTR [esi-0x60]
+  6f9131:	8d 4e a0             	lea    ecx,[esi-0x60]
+  6f9134:	ff 50 0c             	call   DWORD PTR [eax+0xc]
+  6f9137:	8b 4e 08             	mov    ecx,DWORD PTR [esi+0x8]
+  6f913a:	50                   	push   eax
+  6f913b:	e8 c0 75 06 00       	call   0x760700
+  6f9140:	5e                   	pop    esi
+  6f9141:	c2 04 00             	ret    0x4
+  6f9144:	cc                   	int3
+  6f9145:	cc                   	int3
+  6f9146:	cc                   	int3
+  6f9147:	cc                   	int3
+  6f9148:	cc                   	int3
+  6f9149:	cc                   	int3
+  6f914a:	cc                   	int3
+  6f914b:	cc                   	int3
+  6f914c:	cc                   	int3
+  6f914d:	cc                   	int3
+  6f914e:	cc                   	int3
+  6f914f:	cc                   	int3
+  6f9150:	8b 41 08             	mov    eax,DWORD PTR [ecx+0x8]
+  6f9153:	c3                   	ret
+  6f9154:	cc                   	int3
+  6f9155:	cc                   	int3
+  6f9156:	cc                   	int3
+  6f9157:	cc                   	int3
+  6f9158:	cc                   	int3
+  6f9159:	cc                   	int3
+  6f915a:	cc                   	int3
+  6f915b:	cc                   	int3
+  6f915c:	cc                   	int3
+  6f915d:	cc                   	int3
+  6f915e:	cc                   	int3
+  6f915f:	cc                   	int3
+  6f9160:	8b 41 08             	mov    eax,DWORD PTR [ecx+0x8]
+  6f9163:	85 c0                	test   eax,eax
+  6f9165:	74 11                	je     0x6f9178
+  6f9167:	8a 88 9d 0f 00 00    	mov    cl,BYTE PTR [eax+0xf9d]
+  6f916d:	fe c1                	inc    cl
+  6f916f:	80 e1 03             	and    cl,0x3
+  6f9172:	88 88 9d 0f 00 00    	mov    BYTE PTR [eax+0xf9d],cl
+  6f9178:	c3                   	ret
+  6f9179:	cc                   	int3
+  6f917a:	cc                   	int3
+  6f917b:	cc                   	int3
+  6f917c:	cc                   	int3
+  6f917d:	cc                   	int3
+  6f917e:	cc                   	int3
+  6f917f:	cc                   	int3
+  6f9180:	83 e9 08             	sub    ecx,0x8
+  6f9183:	e9 b8 1a 00 00       	jmp    0x6fac40
+  6f9188:	cc                   	int3
+  6f9189:	cc                   	int3
+  6f918a:	cc                   	int3
+  6f918b:	cc                   	int3
+  6f918c:	cc                   	int3
+  6f918d:	cc                   	int3
+  6f918e:	cc                   	int3
+  6f918f:	cc                   	int3
+  6f9190:	83 e9 2c             	sub    ecx,0x2c
+  6f9193:	e9 a8 1a 00 00       	jmp    0x6fac40
+  6f9198:	cc                   	int3
+  6f9199:	cc                   	int3
+  6f919a:	cc                   	int3
+  6f919b:	cc                   	int3
+  6f919c:	cc                   	int3
+  6f919d:	cc                   	int3
+  6f919e:	cc                   	int3
+  6f919f:	cc                   	int3
+  6f91a0:	83 e9 38             	sub    ecx,0x38
+  6f91a3:	e9 98 1a 00 00       	jmp    0x6fac40
+  6f91a8:	cc                   	int3
+  6f91a9:	cc                   	int3
+  6f91aa:	cc                   	int3
+  6f91ab:	cc                   	int3
+  6f91ac:	cc                   	int3
+  6f91ad:	cc                   	int3
+  6f91ae:	cc                   	int3
+  6f91af:	cc                   	int3

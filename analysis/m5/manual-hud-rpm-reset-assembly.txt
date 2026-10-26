@@ -1,0 +1,34 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+006a0760 <.text+0x29f760>:
+  6a0760:	8b 91 4c 01 00 00    	mov    edx,DWORD PTR [ecx+0x14c]
+  6a0766:	33 c0                	xor    eax,eax
+  6a0768:	89 81 80 00 00 00    	mov    DWORD PTR [ecx+0x80],eax
+  6a076e:	d9 42 5c             	fld    DWORD PTR [edx+0x5c]
+  6a0771:	d8 0d 98 93 8a 00    	fmul   DWORD PTR ds:0x8a9398
+  6a0777:	89 81 f0 00 00 00    	mov    DWORD PTR [ecx+0xf0],eax
+  6a077d:	d9 99 ec 00 00 00    	fstp   DWORD PTR [ecx+0xec]
+  6a0783:	8b 52 5c             	mov    edx,DWORD PTR [edx+0x5c]
+  6a0786:	89 91 80 01 00 00    	mov    DWORD PTR [ecx+0x180],edx
+  6a078c:	89 81 f4 00 00 00    	mov    DWORD PTR [ecx+0xf4],eax
+  6a0792:	89 81 98 01 00 00    	mov    DWORD PTR [ecx+0x198],eax
+  6a0798:	89 81 9c 01 00 00    	mov    DWORD PTR [ecx+0x19c],eax
+  6a079e:	89 81 88 00 00 00    	mov    DWORD PTR [ecx+0x88],eax
+  6a07a4:	89 81 90 00 00 00    	mov    DWORD PTR [ecx+0x90],eax
+  6a07aa:	89 81 94 00 00 00    	mov    DWORD PTR [ecx+0x94],eax
+  6a07b0:	89 81 98 00 00 00    	mov    DWORD PTR [ecx+0x98],eax
+  6a07b6:	89 81 84 01 00 00    	mov    DWORD PTR [ecx+0x184],eax
+  6a07bc:	89 81 88 01 00 00    	mov    DWORD PTR [ecx+0x188],eax
+  6a07c2:	c7 81 84 00 00 00 02 	mov    DWORD PTR [ecx+0x84],0x2
+  6a07c9:	00 00 00 
+  6a07cc:	89 81 00 01 00 00    	mov    DWORD PTR [ecx+0x100],eax
+  6a07d2:	89 81 04 01 00 00    	mov    DWORD PTR [ecx+0x104],eax
+  6a07d8:	89 81 8c 00 00 00    	mov    DWORD PTR [ecx+0x8c],eax
+  6a07de:	c7 81 fc 00 00 00 00 	mov    DWORD PTR [ecx+0xfc],0x3f800000
+  6a07e5:	00 80 3f 
+  6a07e8:	89 81 0c 01 00 00    	mov    DWORD PTR [ecx+0x10c],eax
+  6a07ee:	e9 dd 16 ff ff       	jmp    0x691ed0

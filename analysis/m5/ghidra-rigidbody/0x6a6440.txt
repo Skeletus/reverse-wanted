@@ -1,0 +1,92 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 006a6440
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[006a6440, 006a64a1]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void __fastcall M5_0x6a6440(int *param_1)
+
+{
+  int iVar1;
+  uint uVar2;
+  int *piVar3;
+  
+  *param_1 = 0;
+  uVar2 = 0;
+  do {
+    if (*(int *)(uVar2 * 4 + 0x9383b0) == 0) {
+      piVar3 = (int *)(uVar2 * 4 + 0x9383b0);
+      if (_DAT_009383a8 == 0) {
+        *piVar3 = uVar2 * 0xb0 + 0x9386c8;
+      }
+      else {
+        *piVar3 = uVar2 * 0xb0 + _DAT_009383a8;
+      }
+      goto LAB_006a6461;
+    }
+    uVar2 = uVar2 + 1;
+  } while (uVar2 < 0x40);
+  piVar3 = (int *)0x0;
+LAB_006a6461:
+  *param_1 = (int)piVar3;
+  iVar1 = *piVar3;
+  if (iVar1 != 0) {
+    *(undefined4 *)(iVar1 + 0x40) = 0;
+    *(undefined4 *)(iVar1 + 0x44) = 0;
+    *(undefined4 *)(iVar1 + 0x48) = 0;
+  }
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+006a6440 MOV EAX,ECX
+006a6442 XOR ECX,ECX
+006a6444 MOV dword ptr [EAX],ECX
+006a6446 XOR EDX,EDX
+006a6448 PUSH ESI
+006a6449 LEA ESP,[ESP]
+006a6450 CMP dword ptr [EDX*0x4 + 0x9383b0],ECX
+006a6457 JZ 0x006a6474
+  CONDITIONAL_JUMP -> 006a6474
+006a6459 INC EDX
+006a645a CMP EDX,0x40
+006a645d JC 0x006a6450
+  CONDITIONAL_JUMP -> 006a6450
+006a645f XOR EDX,EDX
+006a6461 MOV dword ptr [EAX],EDX
+006a6463 MOV EDX,dword ptr [EDX]
+006a6465 CMP EDX,ECX
+006a6467 POP ESI
+006a6468 JZ 0x006a6473
+  CONDITIONAL_JUMP -> 006a6473
+006a646a MOV dword ptr [EDX + 0x40],ECX
+006a646d MOV dword ptr [EDX + 0x44],ECX
+006a6470 MOV dword ptr [EDX + 0x48],ECX
+006a6473 RET
+006a6474 PUSH EDI
+006a6475 MOV EDI,dword ptr [0x009383a8]
+  READ -> 009383a8
+006a647b LEA ESI,[EDX*0x4 + 0x9383b0]
+006a6482 IMUL EDX,EDX,0xb0
+006a6488 CMP EDI,ECX
+006a648a JNZ 0x006a6499
+  CONDITIONAL_JUMP -> 006a6499
+006a648c ADD EDX,0x9386c8
+006a6492 MOV dword ptr [ESI],EDX
+006a6494 MOV EDX,ESI
+006a6496 POP EDI
+006a6497 JMP 0x006a6461
+  UNCONDITIONAL_JUMP -> 006a6461
+006a6499 ADD EDX,EDI
+006a649b MOV dword ptr [ESI],EDX
+006a649d MOV EDX,ESI
+006a649f POP EDI
+006a64a0 JMP 0x006a6461
+  UNCONDITIONAL_JUMP -> 006a6461
+
+ENTRY XREFS (bounded to decoded seeds)

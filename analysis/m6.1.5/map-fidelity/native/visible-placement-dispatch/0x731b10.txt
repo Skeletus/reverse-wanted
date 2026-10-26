@@ -1,0 +1,81 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00731b10
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00731b10, 00731b39] [00731b40, 00731b78]]
+Type provenance: No analyst type refinements
+
+
+void M5_0x731b10(undefined4 param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  undefined1 auStack_100 [256];
+  
+  iVar2 = func_0x00731870(auStack_100,0x80,param_1);
+  iVar3 = 0;
+  if (0 < iVar2) {
+    do {
+      if ((((-1 < *(short *)(auStack_100 + iVar3 * 2 + -0xc)) &&
+           (iVar1 = *(int *)(*(short *)(auStack_100 + iVar3 * 2 + -0xc) * 4 + 0x9a3bb0), iVar1 != 0)
+           ) && (iVar1 = *(int *)(iVar1 + 4), iVar1 != 0)) && (*(int *)(iVar1 + 0x28) != 0)) {
+        M5_0x729640(param_1);
+      }
+      iVar3 = iVar3 + 1;
+    } while (iVar3 < iVar2);
+  }
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+00731b10 SUB ESP,0x100
+00731b16 PUSH EBX
+00731b17 MOV EBX,dword ptr [ESP + 0x108]
+00731b1e PUSH ESI
+00731b1f PUSH EDI
+00731b20 PUSH EBX
+00731b21 PUSH 0x80
+00731b26 LEA EAX,[ESP + 0x14]
+00731b2a PUSH EAX
+00731b2b CALL 0x00731870
+  UNCONDITIONAL_CALL -> 00731870
+00731b30 MOV EDI,EAX
+00731b32 XOR ESI,ESI
+00731b34 TEST EDI,EDI
+00731b36 JLE 0x00731b6d
+  CONDITIONAL_JUMP -> 00731b6d
+00731b38 JMP 0x00731b40
+  UNCONDITIONAL_JUMP -> 00731b40
+00731b40 MOVSX EAX,word ptr [ESP + ESI*0x2 + 0xc]
+00731b45 TEST EAX,EAX
+00731b47 JL 0x00731b68
+  CONDITIONAL_JUMP -> 00731b68
+00731b49 MOV EAX,dword ptr [EAX*0x4 + 0x9a3bb0]
+00731b50 TEST EAX,EAX
+00731b52 JZ 0x00731b68
+  CONDITIONAL_JUMP -> 00731b68
+00731b54 MOV ECX,dword ptr [EAX + 0x4]
+00731b57 TEST ECX,ECX
+00731b59 JZ 0x00731b68
+  CONDITIONAL_JUMP -> 00731b68
+00731b5b MOV EAX,dword ptr [ECX + 0x28]
+00731b5e TEST EAX,EAX
+00731b60 JZ 0x00731b68
+  CONDITIONAL_JUMP -> 00731b68
+00731b62 PUSH EBX
+00731b63 CALL 0x00729640
+  UNCONDITIONAL_CALL -> 00729640
+00731b68 INC ESI
+00731b69 CMP ESI,EDI
+00731b6b JL 0x00731b40
+  CONDITIONAL_JUMP -> 00731b40
+00731b6d POP EDI
+00731b6e POP ESI
+00731b6f POP EBX
+00731b70 ADD ESP,0x100
+00731b76 RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)

@@ -1,0 +1,20 @@
+{
+  "operation": "binary_session",
+  "date": "2026-10-18",
+  "open": false,
+  "providers": [
+    {
+      "id": "ghidra",
+      "status": "available"
+    },
+    {
+      "id": "hopper",
+      "status": "unavailable"
+    },
+    {
+      "id": "ida",
+      "status": "unavailable"
+    }
+  ],
+  "method": "Read-only retained exports plus bounded standalone Ghidra explicit seeds; no full-program connector analysis or original process capture."
+}

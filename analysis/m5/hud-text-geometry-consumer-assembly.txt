@@ -1,0 +1,112 @@
+
+D:\NFS MW\Need for Speed Most Wanted 2005\speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+00514fd0 <.text+0x113fd0>:
+  514fd0:	81 ec 08 08 00 00    	sub    esp,0x808
+  514fd6:	56                   	push   esi
+  514fd7:	8b b4 24 10 08 00 00 	mov    esi,DWORD PTR [esp+0x810]
+  514fde:	85 f6                	test   esi,esi
+  514fe0:	0f 84 06 01 00 00    	je     0x5150ec
+  514fe6:	8b 46 18             	mov    eax,DWORD PTR [esi+0x18]
+  514fe9:	48                   	dec    eax
+  514fea:	83 f8 0b             	cmp    eax,0xb
+  514fed:	57                   	push   edi
+  514fee:	8b 7e 2c             	mov    edi,DWORD PTR [esi+0x2c]
+  514ff1:	0f 87 fd 00 00 00    	ja     0x5150f4
+  514ff7:	0f b6 80 28 51 51 00 	movzx  eax,BYTE PTR [eax+0x515128]
+  514ffe:	ff 24 85 18 51 51 00 	jmp    DWORD PTR [eax*4+0x515118]
+  515005:	d9 47 38             	fld    DWORD PTR [edi+0x38]
+  515008:	8b 8c 24 18 08 00 00 	mov    ecx,DWORD PTR [esp+0x818]
+  51500f:	d8 0d d4 33 89 00    	fmul   DWORD PTR ds:0x8933d4
+  515015:	8b 94 24 1c 08 00 00 	mov    edx,DWORD PTR [esp+0x81c]
+  51501c:	d8 6f 1c             	fsubr  DWORD PTR [edi+0x1c]
+  51501f:	d9 19                	fstp   DWORD PTR [ecx]
+  515021:	d9 47 3c             	fld    DWORD PTR [edi+0x3c]
+  515024:	d8 0d d4 33 89 00    	fmul   DWORD PTR ds:0x8933d4
+  51502a:	d8 6f 20             	fsubr  DWORD PTR [edi+0x20]
+  51502d:	5f                   	pop    edi
+  51502e:	5e                   	pop    esi
+  51502f:	d9 1a                	fstp   DWORD PTR [edx]
+  515031:	81 c4 08 08 00 00    	add    esp,0x808
+  515037:	c3                   	ret
+  515038:	8b 46 24             	mov    eax,DWORD PTR [esi+0x24]
+  51503b:	53                   	push   ebx
+  51503c:	50                   	push   eax
+  51503d:	e8 0e 0b 07 00       	call   0x585b50
+  515042:	8b d8                	mov    ebx,eax
+  515044:	83 c4 04             	add    esp,0x4
+  515047:	85 db                	test   ebx,ebx
+  515049:	0f 84 9b 00 00 00    	je     0x5150ea
+  51504f:	f6 46 1c 02          	test   BYTE PTR [esi+0x1c],0x2
+  515053:	8b 46 60             	mov    eax,DWORD PTR [esi+0x60]
+  515056:	55                   	push   ebp
+  515057:	75 1b                	jne    0x515074
+  515059:	50                   	push   eax
+  51505a:	8d 4c 24 1c          	lea    ecx,[esp+0x1c]
+  51505e:	68 00 08 00 00       	push   0x800
+  515063:	51                   	push   ecx
+  515064:	e8 b7 98 06 00       	call   0x57e920
+  515069:	83 c4 0c             	add    esp,0xc
+  51506c:	84 c0                	test   al,al
+  51506e:	8d 6c 24 18          	lea    ebp,[esp+0x18]
+  515072:	75 03                	jne    0x515077
+  515074:	8b 6e 64             	mov    ebp,DWORD PTR [esi+0x64]
+  515077:	8b 56 1c             	mov    edx,DWORD PTR [esi+0x1c]
+  51507a:	52                   	push   edx
+  51507b:	55                   	push   ebp
+  51507c:	8b cb                	mov    ecx,ebx
+  51507e:	e8 8d 11 07 00       	call   0x586210
+  515083:	d8 4f 38             	fmul   DWORD PTR [edi+0x38]
+  515086:	8b 46 6c             	mov    eax,DWORD PTR [esi+0x6c]
+  515089:	8b 4e 74             	mov    ecx,DWORD PTR [esi+0x74]
+  51508c:	8b 56 1c             	mov    edx,DWORD PTR [esi+0x1c]
+  51508f:	d9 5c 24 14          	fstp   DWORD PTR [esp+0x14]
+  515093:	c1 e8 04             	shr    eax,0x4
+  515096:	25 01 ff ff ff       	and    eax,0xffffff01
+  51509b:	50                   	push   eax
+  51509c:	8b 46 70             	mov    eax,DWORD PTR [esi+0x70]
+  51509f:	51                   	push   ecx
+  5150a0:	52                   	push   edx
+  5150a1:	50                   	push   eax
+  5150a2:	55                   	push   ebp
+  5150a3:	8b cb                	mov    ecx,ebx
+  5150a5:	e8 26 cf 07 00       	call   0x591fd0
+  5150aa:	d8 4f 3c             	fmul   DWORD PTR [edi+0x3c]
+  5150ad:	8b 4c 24 14          	mov    ecx,DWORD PTR [esp+0x14]
+  5150b1:	8b 56 6c             	mov    edx,DWORD PTR [esi+0x6c]
+  5150b4:	51                   	push   ecx
+  5150b5:	d9 5c 24 14          	fstp   DWORD PTR [esp+0x14]
+  5150b9:	52                   	push   edx
+  5150ba:	8b cb                	mov    ecx,ebx
+  5150bc:	e8 3f d2 05 00       	call   0x572300
+  5150c1:	d8 47 1c             	fadd   DWORD PTR [edi+0x1c]
+  5150c4:	8b 84 24 20 08 00 00 	mov    eax,DWORD PTR [esp+0x820]
+  5150cb:	8b 4c 24 10          	mov    ecx,DWORD PTR [esp+0x10]
+  5150cf:	d9 18                	fstp   DWORD PTR [eax]
+  5150d1:	8b 56 6c             	mov    edx,DWORD PTR [esi+0x6c]
+  5150d4:	51                   	push   ecx
+  5150d5:	52                   	push   edx
+  5150d6:	8b cb                	mov    ecx,ebx
+  5150d8:	e8 53 d2 05 00       	call   0x572330
+  5150dd:	d8 47 20             	fadd   DWORD PTR [edi+0x20]
+  5150e0:	8b 84 24 24 08 00 00 	mov    eax,DWORD PTR [esp+0x824]
+  5150e7:	5d                   	pop    ebp
+  5150e8:	d9 18                	fstp   DWORD PTR [eax]
+  5150ea:	5b                   	pop    ebx
+  5150eb:	5f                   	pop    edi
+  5150ec:	5e                   	pop    esi
+  5150ed:	81 c4 08 08 00 00    	add    esp,0x808
+  5150f3:	c3                   	ret
+  5150f4:	8b 4f 1c             	mov    ecx,DWORD PTR [edi+0x1c]
+  5150f7:	8b 94 24 18 08 00 00 	mov    edx,DWORD PTR [esp+0x818]
+  5150fe:	89 0a                	mov    DWORD PTR [edx],ecx
+  515100:	8b 47 20             	mov    eax,DWORD PTR [edi+0x20]
+  515103:	8b 8c 24 1c 08 00 00 	mov    ecx,DWORD PTR [esp+0x81c]
+  51510a:	5f                   	pop    edi
+  51510b:	89 01                	mov    DWORD PTR [ecx],eax
+  51510d:	5e                   	pop    esi
+  51510e:	81                   	.byte 0x81
+  51510f:	c4                   	.byte 0xc4

@@ -1,0 +1,70 @@
+{
+  "input": "D:\\NFS MW\\Need for Speed Most Wanted 2005\\GLOBAL\\attributes.bin",
+  "sha256": "3d0362f2c052b2f93576852f504cb7806b14eefbf83b8531d45dc1d430ec6337",
+  "size": 689728,
+  "count": 1,
+  "names_offset": 64,
+  "names_size": 3,
+  "rows": [
+    {
+      "index": 0,
+      "entry_file_offset": 16,
+      "name": "db",
+      "name_table_offset": 0,
+      "A": {
+        "offset": 128,
+        "size": 351103,
+        "end": 351231,
+        "header_hex": "45 72 74 53 a0 79 00 00 64 65 66 61 75 6c 74 00 64 65 73 74 72 75 63 74 69 6f 6e 00 78 65 63 73",
+        "sha256": "d925a797714a8c98b88e5e3100d5f8e3af6b5e0c4917faa7e768b8241142b37a"
+      },
+      "B": {
+        "offset": 351232,
+        "size": 338448,
+        "end": 689680,
+        "header_hex": "4e 70 65 44 30 00 00 00 02 00 00 00 de 8a 22 18 0b e1 0c 61 00 00 00 00 07 00 00 00 64 62 2e 76",
+        "sha256": "91933fd4bd1ad50dcf16acfa08591aef2aa7cc6d45d0bb603d9f69d48f7beaba",
+        "chunk_framing": {
+          "exact_end": true,
+          "stopped_at": 338448,
+          "chunks": [
+            {
+              "offset_in_B": 0,
+              "tag_hex": "4e 70 65 44",
+              "tag_ascii": "NpeD",
+              "total_bytes": 48
+            },
+            {
+              "offset_in_B": 48,
+              "tag_hex": "4e 72 74 53",
+              "tag_ascii": "NrtS",
+              "total_bytes": 16
+            },
+            {
+              "offset_in_B": 64,
+              "tag_hex": "4e 74 61 44",
+              "tag_ascii": "NtaD",
+              "total_bytes": 162592
+            },
+            {
+              "offset_in_B": 162656,
+              "tag_hex": "4e 70 78 45",
+              "tag_ascii": "NpxE",
+              "total_bytes": 47360
+            },
+            {
+              "offset_in_B": 210016,
+              "tag_hex": "4e 72 74 50",
+              "tag_ascii": "NrtP",
+              "total_bytes": 128432
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "overlaps": [],
+  "limitations": [
+    "Empirical directory layout; payload A/B semantics, record schema and hashes not interpreted."
+  ]
+}

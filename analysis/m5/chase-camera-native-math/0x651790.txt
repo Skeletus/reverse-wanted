@@ -1,0 +1,35 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00651790
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00651790, 006517a6]]
+Type provenance: Assembly-supported ECX auto-this / stack argument counts and float widths from camera constructor and callers; semantics remain analyst inferences.
+
+
+void __thiscall M5_0x651790(void *this,void *arg1)
+
+{
+  func_0x00649cb0(*(undefined4 *)arg1,*(undefined4 *)((int)arg1 + 4),*(undefined4 *)((int)arg1 + 8))
+  ;
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+00651790 MOV EAX,dword ptr [ESP + 0x4]
+00651794 MOV EDX,dword ptr [EAX + 0x8]
+00651797 PUSH EDX
+00651798 MOV EDX,dword ptr [EAX + 0x4]
+0065179b MOV EAX,dword ptr [EAX]
+0065179d PUSH EDX
+0065179e PUSH EAX
+0065179f CALL 0x00649cb0
+  UNCONDITIONAL_CALL -> 00649cb0
+006517a4 RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)
+0047d114 UNCONDITIONAL_CALL
+0047d189 UNCONDITIONAL_CALL
+0047d270 UNCONDITIONAL_CALL
+0046b37b UNCONDITIONAL_CALL
+0046b3b6 UNCONDITIONAL_CALL

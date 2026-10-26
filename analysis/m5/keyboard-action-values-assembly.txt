@@ -1,0 +1,94 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+00642c90 <.text+0x241c90>:
+  642c90:	51                   	push   ecx
+  642c91:	8b 89 70 02 00 00    	mov    ecx,DWORD PTR [ecx+0x270]
+  642c97:	8b 41 04             	mov    eax,DWORD PTR [ecx+0x4]
+  642c9a:	56                   	push   esi
+  642c9b:	8b 30                	mov    esi,DWORD PTR [eax]
+  642c9d:	3b f0                	cmp    esi,eax
+  642c9f:	89 4c 24 04          	mov    DWORD PTR [esp+0x4],ecx
+  642ca3:	0f 84 a1 00 00 00    	je     0x642d4a
+  642ca9:	53                   	push   ebx
+  642caa:	8b 5c 24 10          	mov    ebx,DWORD PTR [esp+0x10]
+  642cae:	55                   	push   ebp
+  642caf:	57                   	push   edi
+  642cb0:	33 ed                	xor    ebp,ebp
+  642cb2:	8b 7e 18             	mov    edi,DWORD PTR [esi+0x18]
+  642cb5:	3b fd                	cmp    edi,ebp
+  642cb7:	7c 17                	jl     0x642cd0
+  642cb9:	8b 03                	mov    eax,DWORD PTR [ebx]
+  642cbb:	8b cb                	mov    ecx,ebx
+  642cbd:	ff 50 14             	call   DWORD PTR [eax+0x14]
+  642cc0:	3b f8                	cmp    edi,eax
+  642cc2:	7d 0c                	jge    0x642cd0
+  642cc4:	8b 4b 18             	mov    ecx,DWORD PTR [ebx+0x18]
+  642cc7:	c1 e7 04             	shl    edi,0x4
+  642cca:	03 f9                	add    edi,ecx
+  642ccc:	3b fd                	cmp    edi,ebp
+  642cce:	75 0d                	jne    0x642cdd
+  642cd0:	b8 00 00 80 bf       	mov    eax,0xbf800000
+  642cd5:	89 46 1c             	mov    DWORD PTR [esi+0x1c],eax
+  642cd8:	89 46 20             	mov    DWORD PTR [esi+0x20],eax
+  642cdb:	eb 5b                	jmp    0x642d38
+  642cdd:	8b 46 08             	mov    eax,DWORD PTR [esi+0x8]
+  642ce0:	83 f8 04             	cmp    eax,0x4
+  642ce3:	77 53                	ja     0x642d38
+  642ce5:	ff 24 85 50 2d 64 00 	jmp    DWORD PTR [eax*4+0x642d50]
+  642cec:	d9 05 6c 09 89 00    	fld    DWORD PTR ds:0x89096c
+  642cf2:	8b 57 0c             	mov    edx,DWORD PTR [edi+0xc]
+  642cf5:	d8 66 10             	fsub   DWORD PTR [esi+0x10]
+  642cf8:	8b 02                	mov    eax,DWORD PTR [edx]
+  642cfa:	51                   	push   ecx
+  642cfb:	8b 4e 0c             	mov    ecx,DWORD PTR [esi+0xc]
+  642cfe:	d9 1c 24             	fstp   DWORD PTR [esp]
+  642d01:	51                   	push   ecx
+  642d02:	50                   	push   eax
+  642d03:	e8 d8 ed db ff       	call   0x401ae0
+  642d08:	d9 5e 20             	fstp   DWORD PTR [esi+0x20]
+  642d0b:	83 c4 0c             	add    esp,0xc
+  642d0e:	eb 28                	jmp    0x642d38
+  642d10:	8b 4f 0c             	mov    ecx,DWORD PTR [edi+0xc]
+  642d13:	d9 01                	fld    DWORD PTR [ecx]
+  642d15:	d8 1d d4 33 89 00    	fcomp  DWORD PTR ds:0x8933d4
+  642d1b:	eb 08                	jmp    0x642d25
+  642d1d:	8b 57 0c             	mov    edx,DWORD PTR [edi+0xc]
+  642d20:	d9 02                	fld    DWORD PTR [edx]
+  642d22:	d8 5e 0c             	fcomp  DWORD PTR [esi+0xc]
+  642d25:	df e0                	fnstsw ax
+  642d27:	f6 c4 01             	test   ah,0x1
+  642d2a:	75 09                	jne    0x642d35
+  642d2c:	c7 46 20 00 00 80 3f 	mov    DWORD PTR [esi+0x20],0x3f800000
+  642d33:	eb 03                	jmp    0x642d38
+  642d35:	89 6e 20             	mov    DWORD PTR [esi+0x20],ebp
+  642d38:	8b 44 24 10          	mov    eax,DWORD PTR [esp+0x10]
+  642d3c:	8b 36                	mov    esi,DWORD PTR [esi]
+  642d3e:	3b 70 04             	cmp    esi,DWORD PTR [eax+0x4]
+  642d41:	0f 85 6b ff ff ff    	jne    0x642cb2
+  642d47:	5f                   	pop    edi
+  642d48:	5d                   	pop    ebp
+  642d49:	5b                   	pop    ebx
+  642d4a:	5e                   	pop    esi
+  642d4b:	59                   	pop    ecx
+  642d4c:	c2 04 00             	ret    0x4
+  642d4f:	90                   	nop
+  642d50:	ec                   	in     al,dx
+  642d51:	2c 64                	sub    al,0x64
+  642d53:	00 10                	add    BYTE PTR [eax],dl
+  642d55:	2d 64 00 10 2d       	sub    eax,0x2d100064
+  642d5a:	64 00 1d 2d 64 00 1d 	add    BYTE PTR fs:0x1d00642d,bl
+  642d61:	2d 64 00 cc cc       	sub    eax,0xcccc0064
+  642d66:	cc                   	int3
+  642d67:	cc                   	int3
+  642d68:	cc                   	int3
+  642d69:	cc                   	int3
+  642d6a:	cc                   	int3
+  642d6b:	cc                   	int3
+  642d6c:	cc                   	int3
+  642d6d:	cc                   	int3
+  642d6e:	cc                   	int3
+  642d6f:	cc                   	int3

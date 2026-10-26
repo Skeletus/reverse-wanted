@@ -1,0 +1,42 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00515d70
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00515d70, 00515d92]]
+Type provenance: No analyst type refinements
+
+
+undefined4 M5_0x515d70(int param_1)
+
+{
+  undefined4 uVar1;
+  
+  if ((param_1 != 0) && (*(int *)(param_1 + 100) != 0)) {
+    uVar1 = func_0x00515d20();
+    return uVar1;
+  }
+  return 0;
+}
+
+
+ASSEMBLY AND REFERENCES
+00515d70 PUSH ESI
+00515d71 MOV ESI,dword ptr [ESP + 0x8]
+00515d75 TEST ESI,ESI
+00515d77 JZ 0x00515d8f
+  CONDITIONAL_JUMP -> 00515d8f
+00515d79 MOV EAX,dword ptr [ESI + 0x64]
+00515d7c TEST EAX,EAX
+00515d7e JZ 0x00515d8f
+  CONDITIONAL_JUMP -> 00515d8f
+00515d80 MOV ECX,dword ptr [ESP + 0xc]
+00515d84 LEA EAX,[ESP + 0x10]
+00515d88 CALL 0x00515d20
+  UNCONDITIONAL_CALL -> 00515d20
+00515d8d POP ESI
+00515d8e RET
+00515d8f XOR EAX,EAX
+00515d91 POP ESI
+00515d92 RET
+
+ENTRY XREFS (bounded to decoded seeds)

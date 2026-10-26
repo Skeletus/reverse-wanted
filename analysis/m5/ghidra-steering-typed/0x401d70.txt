@@ -1,0 +1,43 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00401d70
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00401d70, 00401d9c]]
+Type provenance: Assembly-supported ECX auto-this and x87 return signatures from tools/M5SteeringTyped.java; semantic parameter names inferred.
+
+
+float __cdecl M5_0x401d70(float arg0,float arg1,float arg2)
+
+{
+  if (arg0 < arg2) {
+    arg2 = arg0;
+  }
+  if (arg2 < arg1) {
+    arg2 = arg1;
+  }
+  return arg2;
+}
+
+
+ASSEMBLY AND REFERENCES
+00401d70 FLD float ptr [ESP + 0x4]
+00401d74 FCOMP float ptr [ESP + 0xc]
+00401d78 FNSTSW AX
+00401d7a TEST AH,0x5
+00401d7d JP 0x00401d85
+  CONDITIONAL_JUMP -> 00401d85
+00401d7f FLD float ptr [ESP + 0x4]
+00401d83 JMP 0x00401d89
+  UNCONDITIONAL_JUMP -> 00401d89
+00401d85 FLD float ptr [ESP + 0xc]
+00401d89 FLD float ptr [ESP + 0x8]
+00401d8d FCOMP
+00401d8f FNSTSW AX
+00401d91 TEST AH,0x41
+00401d94 JNZ 0x00401d9c
+  CONDITIONAL_JUMP -> 00401d9c
+00401d96 FSTP ST0
+00401d98 FLD float ptr [ESP + 0x8]
+00401d9c RET
+
+ENTRY XREFS (bounded to decoded seeds)

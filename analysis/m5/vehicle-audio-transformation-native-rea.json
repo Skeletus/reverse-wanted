@@ -1,0 +1,26 @@
+{
+  "operation": "binary_session",
+  "date": "2026-10-18",
+  "result": {
+    "open": false,
+    "providers": [
+      {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "status": "available",
+        "version": "12.1.4"
+      },
+      {
+        "id": "hopper",
+        "name": "Hopper Disassembler",
+        "status": "unavailable"
+      },
+      {
+        "id": "ida",
+        "name": "IDA Pro MCP adapter",
+        "status": "unavailable"
+      }
+    ],
+    "note": "No target open; used bounded standalone Ghidra seed exports to avoid default full-program auto-analysis required by connector. Original installation remained read-only."
+  }
+}

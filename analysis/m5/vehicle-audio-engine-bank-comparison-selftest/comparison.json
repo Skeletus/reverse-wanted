@@ -1,0 +1,394 @@
+{
+  "selftest_same_input_directory": true,
+  "before": "D:\\Repositorios Github\\reverse-most-wanted\\analysis\\m5\\vehicle-audio-current",
+  "after": "D:\\Repositorios Github\\reverse-most-wanted\\analysis\\m5\\vehicle-audio-current",
+  "note": "Same deterministic Rust scenarios. Whole mix amplitude unchanged; no gain normalization. Original recording is not a matched run.",
+  "scenarios": {
+    "automatic_accel_coast_brake": {
+      "seconds": 10.0,
+      "physics_fields_compared": 75,
+      "physics_rows_compared": 1200,
+      "physics_mismatches": {},
+      "before": {
+        "frames": 480000,
+        "seconds": 10.0,
+        "rms_fs": 0.245510048359346,
+        "rms_dbfs": -12.198614563063837,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 18,
+        "sha256": "2d5032d3f885fc5e79433b9631e8f3a0ffa86076e6f1b053dc2018f6fe042af3",
+        "pre_saturation_clipped_channel_samples": 18
+      },
+      "after": {
+        "frames": 480000,
+        "seconds": 10.0,
+        "rms_fs": 0.245510048359346,
+        "rms_dbfs": -12.198614563063837,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 18,
+        "sha256": "2d5032d3f885fc5e79433b9631e8f3a0ffa86076e6f1b053dc2018f6fe042af3",
+        "pre_saturation_clipped_channel_samples": 18
+      },
+      "mix_difference": {
+        "frames": 480000,
+        "seconds": 10.0,
+        "rms_fs": 0.0,
+        "rms_dbfs": -240.0,
+        "peak_fs": 0.0,
+        "full_scale_pcm_samples": 0
+      },
+      "after_minus_before_rms_db": 0.0
+    },
+    "brake_wheel_lock_handbrake": {
+      "seconds": 5.0,
+      "physics_fields_compared": 75,
+      "physics_rows_compared": 600,
+      "physics_mismatches": {},
+      "before": {
+        "frames": 240000,
+        "seconds": 5.0,
+        "rms_fs": 0.18881850791386776,
+        "rms_dbfs": -14.479108771636504,
+        "peak_fs": 0.780914306640625,
+        "full_scale_pcm_samples": 0,
+        "sha256": "532c3610f1752132119b797a82015d909525894b5a36a61bfc4a547b8a23ac8d",
+        "pre_saturation_clipped_channel_samples": 0
+      },
+      "after": {
+        "frames": 240000,
+        "seconds": 5.0,
+        "rms_fs": 0.18881850791386776,
+        "rms_dbfs": -14.479108771636504,
+        "peak_fs": 0.780914306640625,
+        "full_scale_pcm_samples": 0,
+        "sha256": "532c3610f1752132119b797a82015d909525894b5a36a61bfc4a547b8a23ac8d",
+        "pre_saturation_clipped_channel_samples": 0
+      },
+      "mix_difference": {
+        "frames": 240000,
+        "seconds": 5.0,
+        "rms_fs": 0.0,
+        "rms_dbfs": -240.0,
+        "peak_fs": 0.0,
+        "full_scale_pcm_samples": 0
+      },
+      "after_minus_before_rms_db": 0.0
+    },
+    "corner_100_kmh": {
+      "seconds": 2.5,
+      "physics_fields_compared": 75,
+      "physics_rows_compared": 300,
+      "physics_mismatches": {},
+      "before": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.19592221826585676,
+        "rms_dbfs": -14.15832621393806,
+        "peak_fs": 0.810516357421875,
+        "full_scale_pcm_samples": 0,
+        "sha256": "01d8e4546588717feda927e04b4fcf44204346b9ceec0ea026f312144047884f",
+        "pre_saturation_clipped_channel_samples": 0
+      },
+      "after": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.19592221826585676,
+        "rms_dbfs": -14.15832621393806,
+        "peak_fs": 0.810516357421875,
+        "full_scale_pcm_samples": 0,
+        "sha256": "01d8e4546588717feda927e04b4fcf44204346b9ceec0ea026f312144047884f",
+        "pre_saturation_clipped_channel_samples": 0
+      },
+      "mix_difference": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.0,
+        "rms_dbfs": -240.0,
+        "peak_fs": 0.0,
+        "full_scale_pcm_samples": 0
+      },
+      "after_minus_before_rms_db": 0.0
+    },
+    "corner_160_kmh": {
+      "seconds": 2.5,
+      "physics_fields_compared": 75,
+      "physics_rows_compared": 300,
+      "physics_mismatches": {},
+      "before": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.1666361557590027,
+        "rms_dbfs": -15.564615239495922,
+        "peak_fs": 0.48931884765625,
+        "full_scale_pcm_samples": 0,
+        "sha256": "fc349c51703acdfcc833a22d3fd1ab8c1a0ada6c385386d982b836d69c261b77",
+        "pre_saturation_clipped_channel_samples": 0
+      },
+      "after": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.1666361557590027,
+        "rms_dbfs": -15.564615239495922,
+        "peak_fs": 0.48931884765625,
+        "full_scale_pcm_samples": 0,
+        "sha256": "fc349c51703acdfcc833a22d3fd1ab8c1a0ada6c385386d982b836d69c261b77",
+        "pre_saturation_clipped_channel_samples": 0
+      },
+      "mix_difference": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.0,
+        "rms_dbfs": -240.0,
+        "peak_fs": 0.0,
+        "full_scale_pcm_samples": 0
+      },
+      "after_minus_before_rms_db": 0.0
+    },
+    "corner_40_kmh": {
+      "seconds": 2.5,
+      "physics_fields_compared": 75,
+      "physics_rows_compared": 300,
+      "physics_mismatches": {},
+      "before": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.15410405405466007,
+        "rms_dbfs": -16.24371872071156,
+        "peak_fs": 0.937255859375,
+        "full_scale_pcm_samples": 0,
+        "sha256": "874b1261671bc0806e73f08a7d3368dfa1fa8993c29d29ac73520915427897ab",
+        "pre_saturation_clipped_channel_samples": 0
+      },
+      "after": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.15410405405466007,
+        "rms_dbfs": -16.24371872071156,
+        "peak_fs": 0.937255859375,
+        "full_scale_pcm_samples": 0,
+        "sha256": "874b1261671bc0806e73f08a7d3368dfa1fa8993c29d29ac73520915427897ab",
+        "pre_saturation_clipped_channel_samples": 0
+      },
+      "mix_difference": {
+        "frames": 120000,
+        "seconds": 2.5,
+        "rms_fs": 0.0,
+        "rms_dbfs": -240.0,
+        "peak_fs": 0.0,
+        "full_scale_pcm_samples": 0
+      },
+      "after_minus_before_rms_db": 0.0
+    },
+    "first_gear_high_rpm": {
+      "seconds": 6.0,
+      "physics_fields_compared": 75,
+      "physics_rows_compared": 720,
+      "physics_mismatches": {},
+      "before": {
+        "frames": 288000,
+        "seconds": 6.0,
+        "rms_fs": 0.21390870030481185,
+        "rms_dbfs": -13.395431020348001,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 12,
+        "sha256": "c966c5cd0420b383a4b6367b8281ad918e1c58c535f013ec25b7f08f4c090a74",
+        "pre_saturation_clipped_channel_samples": 12
+      },
+      "after": {
+        "frames": 288000,
+        "seconds": 6.0,
+        "rms_fs": 0.21390870030481185,
+        "rms_dbfs": -13.395431020348001,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 12,
+        "sha256": "c966c5cd0420b383a4b6367b8281ad918e1c58c535f013ec25b7f08f4c090a74",
+        "pre_saturation_clipped_channel_samples": 12
+      },
+      "mix_difference": {
+        "frames": 288000,
+        "seconds": 6.0,
+        "rms_fs": 0.0,
+        "rms_dbfs": -240.0,
+        "peak_fs": 0.0,
+        "full_scale_pcm_samples": 0
+      },
+      "after_minus_before_rms_db": 0.0
+    },
+    "gentle_acceleration": {
+      "seconds": 5.0,
+      "physics_fields_compared": 75,
+      "physics_rows_compared": 600,
+      "physics_mismatches": {},
+      "before": {
+        "frames": 240000,
+        "seconds": 5.0,
+        "rms_fs": 0.14845703642004873,
+        "rms_dbfs": -16.567984266380137,
+        "peak_fs": 0.37396240234375,
+        "full_scale_pcm_samples": 0,
+        "sha256": "474a5a953a4338c3ab2563fa41ce633e02389d166b9bb0035dd22f7a9cbf228f",
+        "pre_saturation_clipped_channel_samples": 0
+      },
+      "after": {
+        "frames": 240000,
+        "seconds": 5.0,
+        "rms_fs": 0.14845703642004873,
+        "rms_dbfs": -16.567984266380137,
+        "peak_fs": 0.37396240234375,
+        "full_scale_pcm_samples": 0,
+        "sha256": "474a5a953a4338c3ab2563fa41ce633e02389d166b9bb0035dd22f7a9cbf228f",
+        "pre_saturation_clipped_channel_samples": 0
+      },
+      "mix_difference": {
+        "frames": 240000,
+        "seconds": 5.0,
+        "rms_fs": 0.0,
+        "rms_dbfs": -240.0,
+        "peak_fs": 0.0,
+        "full_scale_pcm_samples": 0
+      },
+      "after_minus_before_rms_db": 0.0
+    },
+    "idle": {
+      "seconds": 3.0,
+      "physics_fields_compared": 75,
+      "physics_rows_compared": 360,
+      "physics_mismatches": {},
+      "before": {
+        "frames": 144000,
+        "seconds": 3.0,
+        "rms_fs": 0.03306772099891658,
+        "rms_dbfs": -29.61191470571787,
+        "peak_fs": 0.0550537109375,
+        "full_scale_pcm_samples": 0,
+        "sha256": "1fafd657ff54c1dcec081800678918625a55429eadf51552d7848035cd3809cc",
+        "pre_saturation_clipped_channel_samples": 0
+      },
+      "after": {
+        "frames": 144000,
+        "seconds": 3.0,
+        "rms_fs": 0.03306772099891658,
+        "rms_dbfs": -29.61191470571787,
+        "peak_fs": 0.0550537109375,
+        "full_scale_pcm_samples": 0,
+        "sha256": "1fafd657ff54c1dcec081800678918625a55429eadf51552d7848035cd3809cc",
+        "pre_saturation_clipped_channel_samples": 0
+      },
+      "mix_difference": {
+        "frames": 144000,
+        "seconds": 3.0,
+        "rms_fs": 0.0,
+        "rms_dbfs": -240.0,
+        "peak_fs": 0.0,
+        "full_scale_pcm_samples": 0
+      },
+      "after_minus_before_rms_db": 0.0
+    },
+    "manual_79_128_kmh_shifts": {
+      "seconds": 8.0,
+      "physics_fields_compared": 75,
+      "physics_rows_compared": 960,
+      "physics_mismatches": {},
+      "before": {
+        "frames": 384000,
+        "seconds": 8.0,
+        "rms_fs": 0.245066691747283,
+        "rms_dbfs": -12.214314237900755,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 12,
+        "sha256": "ca102f105e781e1c2db9f8e9b947dfc3b9420fd5c639acda356718bd089f94cf",
+        "pre_saturation_clipped_channel_samples": 12
+      },
+      "after": {
+        "frames": 384000,
+        "seconds": 8.0,
+        "rms_fs": 0.245066691747283,
+        "rms_dbfs": -12.214314237900755,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 12,
+        "sha256": "ca102f105e781e1c2db9f8e9b947dfc3b9420fd5c639acda356718bd089f94cf",
+        "pre_saturation_clipped_channel_samples": 12
+      },
+      "mix_difference": {
+        "frames": 384000,
+        "seconds": 8.0,
+        "rms_fs": 0.0,
+        "rms_dbfs": -240.0,
+        "peak_fs": 0.0,
+        "full_scale_pcm_samples": 0
+      },
+      "after_minus_before_rms_db": 0.0
+    },
+    "stationary_steering": {
+      "seconds": 3.0,
+      "physics_fields_compared": 75,
+      "physics_rows_compared": 360,
+      "physics_mismatches": {},
+      "before": {
+        "frames": 144000,
+        "seconds": 3.0,
+        "rms_fs": 0.03306772099891658,
+        "rms_dbfs": -29.61191470571787,
+        "peak_fs": 0.0550537109375,
+        "full_scale_pcm_samples": 0,
+        "sha256": "1fafd657ff54c1dcec081800678918625a55429eadf51552d7848035cd3809cc",
+        "pre_saturation_clipped_channel_samples": 0
+      },
+      "after": {
+        "frames": 144000,
+        "seconds": 3.0,
+        "rms_fs": 0.03306772099891658,
+        "rms_dbfs": -29.61191470571787,
+        "peak_fs": 0.0550537109375,
+        "full_scale_pcm_samples": 0,
+        "sha256": "1fafd657ff54c1dcec081800678918625a55429eadf51552d7848035cd3809cc",
+        "pre_saturation_clipped_channel_samples": 0
+      },
+      "mix_difference": {
+        "frames": 144000,
+        "seconds": 3.0,
+        "rms_fs": 0.0,
+        "rms_dbfs": -240.0,
+        "peak_fs": 0.0,
+        "full_scale_pcm_samples": 0
+      },
+      "after_minus_before_rms_db": 0.0
+    },
+    "stop_pause_reset_resume": {
+      "seconds": 6.0,
+      "physics_fields_compared": 75,
+      "physics_rows_compared": 720,
+      "physics_mismatches": {},
+      "before": {
+        "frames": 288000,
+        "seconds": 6.0,
+        "rms_fs": 0.23977137019024816,
+        "rms_dbfs": -12.404053498195307,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 28,
+        "sha256": "1f93bc392c47bf0aa27c2d4a2a2b37cbb8902292c738d1051f15bceb167069b0",
+        "pre_saturation_clipped_channel_samples": 28
+      },
+      "after": {
+        "frames": 288000,
+        "seconds": 6.0,
+        "rms_fs": 0.23977137019024816,
+        "rms_dbfs": -12.404053498195307,
+        "peak_fs": 1.0,
+        "full_scale_pcm_samples": 28,
+        "sha256": "1f93bc392c47bf0aa27c2d4a2a2b37cbb8902292c738d1051f15bceb167069b0",
+        "pre_saturation_clipped_channel_samples": 28
+      },
+      "mix_difference": {
+        "frames": 288000,
+        "seconds": 6.0,
+        "rms_fs": 0.0,
+        "rms_dbfs": -240.0,
+        "peak_fs": 0.0,
+        "full_scale_pcm_samples": 0
+      },
+      "after_minus_before_rms_db": 0.0
+    }
+  },
+  "all_physical_telemetry_identical": true
+}

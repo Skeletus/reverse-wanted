@@ -1,0 +1,23 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 0045ed20
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[0045ed20, 0045ed24]]
+Type provenance: Assembly-supported ECX auto-this / stack argument counts and float widths from camera constructor and callers; semantics remain analyst inferences.
+
+
+void thunk_FUN_006bd940(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+
+{
+  func_0x007e7d6a(param_1,param_3,param_2);
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+0045ed20 JMP 0x006bd940
+  UNCONDITIONAL_JUMP -> 006bd940
+
+ENTRY XREFS (bounded to decoded seeds)
+0047dbec UNCONDITIONAL_CALL
+0047dc01 UNCONDITIONAL_CALL

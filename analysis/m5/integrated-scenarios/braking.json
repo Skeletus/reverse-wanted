@@ -1,0 +1,43 @@
+{
+  "candidate": "analysis\\m5\\integrated-scenarios\\braking.csv",
+  "candidate_metrics": {
+    "duration_s": 15.0,
+    "distance_m": 15.813794136,
+    "initial_speed_mps": 27.777778625,
+    "zero_to_60_kmh_s": null,
+    "zero_to_100_kmh_s": null,
+    "stop_time_s": 1.241666667,
+    "stop_distance_m": 15.813794136,
+    "mean_path_radius_after_3s_m": null,
+    "mean_yaw_rate_after_3s_radps": null,
+    "mean_kinematic_lateral_accel_after_3s_mps2": null,
+    "peak_steering_rad": 0.0,
+    "time_to_90_percent_observed_peak_steering_s": null,
+    "mean_abs_path_slip_angle_rad": 0.0
+  },
+  "original_comparison": "not measured",
+  "parity": "not established",
+  "reference_rust": "analysis\\m5\\baseline\\braking.csv",
+  "reference_rust_metrics": {
+    "duration_s": 15.0,
+    "distance_m": 23.540716171,
+    "initial_speed_mps": 27.777778625,
+    "zero_to_60_kmh_s": null,
+    "zero_to_100_kmh_s": null,
+    "stop_time_s": 1.741666667,
+    "stop_distance_m": 23.540716171,
+    "mean_path_radius_after_3s_m": null,
+    "mean_yaw_rate_after_3s_radps": null,
+    "mean_kinematic_lateral_accel_after_3s_mps2": null,
+    "peak_steering_rad": 0.0,
+    "time_to_90_percent_observed_peak_steering_s": null,
+    "mean_abs_path_slip_angle_rad": 0.0
+  },
+  "rust_regression_errors": {
+    "speed_mps_rmse": 1.72140634364794,
+    "steering_rad_rmse": 0.0,
+    "yaw_rad_rmse": 0.0,
+    "position_m_rmse": 7.420686325692696
+  },
+  "comparison_authority": "Rust before/after only; no original-game measurements"
+}

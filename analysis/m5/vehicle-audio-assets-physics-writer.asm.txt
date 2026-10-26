@@ -1,0 +1,325 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+00694700 <.text+0x293700>:
+  694700:	56                   	push   %esi
+  694701:	57                   	push   %edi
+  694702:	8b 7c 24 0c          	mov    0xc(%esp),%edi
+  694706:	57                   	push   %edi
+  694707:	8b f1                	mov    %ecx,%esi
+  694709:	e8 52 fa ff ff       	call   0x694160
+  69470e:	8b 86 98 00 00 00    	mov    0x98(%esi),%eax
+  694714:	85 c0                	test   %eax,%eax
+  694716:	74 2e                	je     0x694746
+  694718:	8b c8                	mov    %eax,%ecx
+  69471a:	8b 01                	mov    (%ecx),%eax
+  69471c:	ff 50 04             	call   *0x4(%eax)
+  69471f:	84 c0                	test   %al,%al
+  694721:	74 0a                	je     0x69472d
+  694723:	c7 87 dc 00 00 00 01 	movl   $0x1,0xdc(%edi)
+  69472a:	00 00 00 
+  69472d:	8b 8e 98 00 00 00    	mov    0x98(%esi),%ecx
+  694733:	8b 11                	mov    (%ecx),%edx
+  694735:	ff 52 10             	call   *0x10(%edx)
+  694738:	84 c0                	test   %al,%al
+  69473a:	74 0a                	je     0x694746
+  69473c:	c7 87 dc 00 00 00 02 	movl   $0x2,0xdc(%edi)
+  694743:	00 00 00 
+  694746:	5f                   	pop    %edi
+  694747:	5e                   	pop    %esi
+  694748:	c2 04 00             	ret    $0x4
+  69474b:	cc                   	int3
+  69474c:	cc                   	int3
+  69474d:	cc                   	int3
+  69474e:	cc                   	int3
+  69474f:	cc                   	int3
+  694750:	8d 41 0c             	lea    0xc(%ecx),%eax
+  694753:	c3                   	ret
+  694754:	cc                   	int3
+  694755:	cc                   	int3
+  694756:	cc                   	int3
+  694757:	cc                   	int3
+  694758:	cc                   	int3
+  694759:	cc                   	int3
+  69475a:	cc                   	int3
+  69475b:	cc                   	int3
+  69475c:	cc                   	int3
+  69475d:	cc                   	int3
+  69475e:	cc                   	int3
+  69475f:	cc                   	int3
+  694760:	8d 41 04             	lea    0x4(%ecx),%eax
+  694763:	c3                   	ret
+  694764:	cc                   	int3
+  694765:	cc                   	int3
+  694766:	cc                   	int3
+  694767:	cc                   	int3
+  694768:	cc                   	int3
+  694769:	cc                   	int3
+  69476a:	cc                   	int3
+  69476b:	cc                   	int3
+  69476c:	cc                   	int3
+  69476d:	cc                   	int3
+  69476e:	cc                   	int3
+  69476f:	cc                   	int3
+  694770:	8a 51 10             	mov    0x10(%ecx),%dl
+  694773:	33 c0                	xor    %eax,%eax
+  694775:	84 d2                	test   %dl,%dl
+  694777:	0f 95 c0             	setne  %al
+  69477a:	c3                   	ret
+  69477b:	cc                   	int3
+  69477c:	cc                   	int3
+  69477d:	cc                   	int3
+  69477e:	cc                   	int3
+  69477f:	cc                   	int3
+  694780:	8b 44 24 08          	mov    0x8(%esp),%eax
+  694784:	8b 54 24 04          	mov    0x4(%esp),%edx
+  694788:	50                   	push   %eax
+  694789:	52                   	push   %edx
+  69478a:	8d 41 08             	lea    0x8(%ecx),%eax
+  69478d:	50                   	push   %eax
+  69478e:	51                   	push   %ecx
+  69478f:	e8 ec e1 08 00       	call   0x722980
+  694794:	83 c4 10             	add    $0x10,%esp
+  694797:	c2 08 00             	ret    $0x8
+  69479a:	cc                   	int3
+  69479b:	cc                   	int3
+  69479c:	cc                   	int3
+  69479d:	cc                   	int3
+  69479e:	cc                   	int3
+  69479f:	cc                   	int3
+  6947a0:	8b 81 84 04 00 00    	mov    0x484(%ecx),%eax
+  6947a6:	c3                   	ret
+  6947a7:	cc                   	int3
+  6947a8:	cc                   	int3
+  6947a9:	cc                   	int3
+  6947aa:	cc                   	int3
+  6947ab:	cc                   	int3
+  6947ac:	cc                   	int3
+  6947ad:	cc                   	int3
+  6947ae:	cc                   	int3
+  6947af:	cc                   	int3
+  6947b0:	8b 44 24 04          	mov    0x4(%esp),%eax
+  6947b4:	8b 89 88 04 00 00    	mov    0x488(%ecx),%ecx
+  6947ba:	8d 04 40             	lea    (%eax,%eax,2),%eax
+  6947bd:	8d 04 c1             	lea    (%ecx,%eax,8),%eax
+  6947c0:	c2 04 00             	ret    $0x4
+  6947c3:	cc                   	int3
+  6947c4:	cc                   	int3
+  6947c5:	cc                   	int3
+  6947c6:	cc                   	int3
+  6947c7:	cc                   	int3
+  6947c8:	cc                   	int3
+  6947c9:	cc                   	int3
+  6947ca:	cc                   	int3
+  6947cb:	cc                   	int3
+  6947cc:	cc                   	int3
+  6947cd:	cc                   	int3
+  6947ce:	cc                   	int3
+  6947cf:	cc                   	int3
+  6947d0:	64 a1 00 00 00 00    	mov    %fs:0x0,%eax
+  6947d6:	6a ff                	push   $0xffffffff
+  6947d8:	68 58 c0 87 00       	push   $0x87c058
+  6947dd:	50                   	push   %eax
+  6947de:	64 89 25 00 00 00 00 	mov    %esp,%fs:0x0
+  6947e5:	83 ec 14             	sub    $0x14,%esp
+  6947e8:	56                   	push   %esi
+  6947e9:	8b f1                	mov    %ecx,%esi
+  6947eb:	8b 86 ec 00 00 00    	mov    0xec(%esi),%eax
+  6947f1:	57                   	push   %edi
+  6947f2:	33 ff                	xor    %edi,%edi
+  6947f4:	3b c7                	cmp    %edi,%eax
+  6947f6:	0f 84 9d 00 00 00    	je     0x694899
+  6947fc:	8b 4e 34             	mov    0x34(%esi),%ecx
+  6947ff:	8b 01                	mov    (%ecx),%eax
+  694801:	ff 50 4c             	call   *0x4c(%eax)
+  694804:	8b 40 38             	mov    0x38(%eax),%eax
+  694807:	50                   	push   %eax
+  694808:	8d 4c 24 0c          	lea    0xc(%esp),%ecx
+  69480c:	e8 4f 4e 05 00       	call   0x6e9660
+  694811:	8b 4c 24 0c          	mov    0xc(%esp),%ecx
+  694815:	3b 0d 84 8e 98 00    	cmp    0x988e84,%ecx
+  69481b:	89 7c 24 24          	mov    %edi,0x24(%esp)
+  69481f:	75 67                	jne    0x694888
+  694821:	8b 8e ec 00 00 00    	mov    0xec(%esi),%ecx
+  694827:	8b 11                	mov    (%ecx),%edx
+  694829:	53                   	push   %ebx
+  69482a:	33 db                	xor    %ebx,%ebx
+  69482c:	ff 52 08             	call   *0x8(%edx)
+  69482f:	85 c0                	test   %eax,%eax
+  694831:	76 28                	jbe    0x69485b
+  694833:	8b 8e ec 00 00 00    	mov    0xec(%esi),%ecx
+  694839:	8b 01                	mov    (%ecx),%eax
+  69483b:	57                   	push   %edi
+  69483c:	ff 50 44             	call   *0x44(%eax)
+  69483f:	8b 40 04             	mov    0x4(%eax),%eax
+  694842:	3b 05 84 8e 98 00    	cmp    0x988e84,%eax
+  694848:	75 01                	jne    0x69484b
+  69484a:	43                   	inc    %ebx
+  69484b:	8b 8e ec 00 00 00    	mov    0xec(%esi),%ecx
+  694851:	8b 11                	mov    (%ecx),%edx
+  694853:	47                   	inc    %edi
+  694854:	ff 52 08             	call   *0x8(%edx)
+  694857:	3b f8                	cmp    %eax,%edi
+  694859:	72 d8                	jb     0x694833
+  69485b:	3b 5c 24 30          	cmp    0x30(%esp),%ebx
+  69485f:	5b                   	pop    %ebx
+  694860:	72 26                	jb     0x694888
+  694862:	8d 4c 24 08          	lea    0x8(%esp),%ecx
+  694866:	c7 44 24 24 ff ff ff 	movl   $0xffffffff,0x24(%esp)
+  69486d:	ff 
+  69486e:	e8 bd 5b dc ff       	call   0x45a430
+  694873:	5f                   	pop    %edi
+  694874:	32 c0                	xor    %al,%al
+  694876:	5e                   	pop    %esi
+  694877:	8b 4c 24 14          	mov    0x14(%esp),%ecx
+  69487b:	64 89 0d 00 00 00 00 	mov    %ecx,%fs:0x0
+  694882:	83 c4 20             	add    $0x20,%esp
+  694885:	c2 04 00             	ret    $0x4
+  694888:	8d 4c 24 08          	lea    0x8(%esp),%ecx
+  69488c:	c7 44 24 24 ff ff ff 	movl   $0xffffffff,0x24(%esp)
+  694893:	ff 
+  694894:	e8 97 5b dc ff       	call   0x45a430
+  694899:	8b 4c 24 1c          	mov    0x1c(%esp),%ecx
+  69489d:	5f                   	pop    %edi
+  69489e:	b0 01                	mov    $0x1,%al
+  6948a0:	5e                   	pop    %esi
+  6948a1:	64 89 0d 00 00 00 00 	mov    %ecx,%fs:0x0
+  6948a8:	83 c4 20             	add    $0x20,%esp
+  6948ab:	c2 04 00             	ret    $0x4
+  6948ae:	cc                   	int3
+  6948af:	cc                   	int3
+  6948b0:	56                   	push   %esi
+  6948b1:	8b f1                	mov    %ecx,%esi
+  6948b3:	8b 86 ec 00 00 00    	mov    0xec(%esi),%eax
+  6948b9:	85 c0                	test   %eax,%eax
+  6948bb:	57                   	push   %edi
+  6948bc:	0f 84 89 00 00 00    	je     0x69494b
+  6948c2:	8b f8                	mov    %eax,%edi
+  6948c4:	8b 07                	mov    (%edi),%eax
+  6948c6:	53                   	push   %ebx
+  6948c7:	8b cf                	mov    %edi,%ecx
+  6948c9:	ff 50 4c             	call   *0x4c(%eax)
+  6948cc:	8b 17                	mov    (%edi),%edx
+  6948ce:	8b cf                	mov    %edi,%ecx
+  6948d0:	8b d8                	mov    %eax,%ebx
+  6948d2:	ff 52 08             	call   *0x8(%edx)
+  6948d5:	3b d8                	cmp    %eax,%ebx
+  6948d7:	5b                   	pop    %ebx
+  6948d8:	74 71                	je     0x69494b
+  6948da:	8b 8e e8 00 00 00    	mov    0xe8(%esi),%ecx
+  6948e0:	85 c9                	test   %ecx,%ecx
+  6948e2:	74 67                	je     0x69494b
+  6948e4:	8b 01                	mov    (%ecx),%eax
+  6948e6:	ff 50 1c             	call   *0x1c(%eax)
+  6948e9:	84 c0                	test   %al,%al
+  6948eb:	74 5e                	je     0x69494b
+  6948ed:	8b 8e e8 00 00 00    	mov    0xe8(%esi),%ecx
+  6948f3:	8b 11                	mov    (%ecx),%edx
+  6948f5:	ff 92 a0 00 00 00    	call   *0xa0(%edx)
+  6948fb:	8b 8e e8 00 00 00    	mov    0xe8(%esi),%ecx
+  694901:	8b f8                	mov    %eax,%edi
+  694903:	8b 01                	mov    (%ecx),%eax
+  694905:	ff 90 80 00 00 00    	call   *0x80(%eax)
+  69490b:	d9 40 08             	flds   0x8(%eax)
+  69490e:	d8 4f 08             	fmuls  0x8(%edi)
+  694911:	d9 40 04             	flds   0x4(%eax)
+  694914:	d8 4f 04             	fmuls  0x4(%edi)
+  694917:	de c1                	faddp  %st,%st(1)
+  694919:	d9 00                	flds   (%eax)
+  69491b:	d8 0f                	fmuls  (%edi)
+  69491d:	de c1                	faddp  %st,%st(1)
+  69491f:	d8 1d d4 33 89 00    	fcomps 0x8933d4
+  694925:	df e0                	fnstsw %ax
+  694927:	f6 c4 05             	test   $0x5,%ah
+  69492a:	7a 1f                	jp     0x69494b
+  69492c:	d9 47 04             	flds   0x4(%edi)
+  69492f:	d8 1d d4 33 89 00    	fcomps 0x8933d4
+  694935:	df e0                	fnstsw %ax
+  694937:	f6 c4 05             	test   $0x5,%ah
+  69493a:	7a 0f                	jp     0x69494b
+  69493c:	d9 44 24 0c          	flds   0xc(%esp)
+  694940:	5f                   	pop    %edi
+  694941:	d8 46 54             	fadds  0x54(%esi)
+  694944:	d9 5e 54             	fstps  0x54(%esi)
+  694947:	5e                   	pop    %esi
+  694948:	c2 04 00             	ret    $0x4
+  69494b:	5f                   	pop    %edi
+  69494c:	c7 46 54 00 00 00 00 	movl   $0x0,0x54(%esi)
+  694953:	5e                   	pop    %esi
+  694954:	c2 04 00             	ret    $0x4
+  694957:	cc                   	int3
+  694958:	cc                   	int3
+  694959:	cc                   	int3
+  69495a:	cc                   	int3
+  69495b:	cc                   	int3
+  69495c:	cc                   	int3
+  69495d:	cc                   	int3
+  69495e:	cc                   	int3
+  69495f:	cc                   	int3
+  694960:	c2 04 00             	ret    $0x4
+  694963:	cc                   	int3
+  694964:	cc                   	int3
+  694965:	cc                   	int3
+  694966:	cc                   	int3
+  694967:	cc                   	int3
+  694968:	cc                   	int3
+  694969:	cc                   	int3
+  69496a:	cc                   	int3
+  69496b:	cc                   	int3
+  69496c:	cc                   	int3
+  69496d:	cc                   	int3
+  69496e:	cc                   	int3
+  69496f:	cc                   	int3
+  694970:	c2 04 00             	ret    $0x4
+  694973:	cc                   	int3
+  694974:	cc                   	int3
+  694975:	cc                   	int3
+  694976:	cc                   	int3
+  694977:	cc                   	int3
+  694978:	cc                   	int3
+  694979:	cc                   	int3
+  69497a:	cc                   	int3
+  69497b:	cc                   	int3
+  69497c:	cc                   	int3
+  69497d:	cc                   	int3
+  69497e:	cc                   	int3
+  69497f:	cc                   	int3
+  694980:	8b 44 24 04          	mov    0x4(%esp),%eax
+  694984:	3b 41 54             	cmp    0x54(%ecx),%eax
+  694987:	75 0c                	jne    0x694995
+  694989:	8a 41 2d             	mov    0x2d(%ecx),%al
+  69498c:	84 c0                	test   %al,%al
+  69498e:	75 05                	jne    0x694995
+  694990:	b0 01                	mov    $0x1,%al
+  694992:	c2 08 00             	ret    $0x8
+  694995:	32 c0                	xor    %al,%al
+  694997:	c2 08 00             	ret    $0x8
+  69499a:	cc                   	int3
+  69499b:	cc                   	int3
+  69499c:	cc                   	int3
+  69499d:	cc                   	int3
+  69499e:	cc                   	int3
+  69499f:	cc                   	int3
+  6949a0:	8b 44 24 04          	mov    0x4(%esp),%eax
+  6949a4:	6a 00                	push   $0x0
+  6949a6:	50                   	push   %eax
+  6949a7:	b9 30 5b 92 00       	mov    $0x925b30,%ecx
+  6949ac:	e8 1f e0 f3 ff       	call   0x5d29d0
+  6949b1:	c3                   	ret
+  6949b2:	cc                   	int3
+  6949b3:	cc                   	int3
+  6949b4:	cc                   	int3
+  6949b5:	cc                   	int3
+  6949b6:	cc                   	int3
+  6949b7:	cc                   	int3
+  6949b8:	cc                   	int3
+  6949b9:	cc                   	int3
+  6949ba:	cc                   	int3
+  6949bb:	cc                   	int3
+  6949bc:	cc                   	int3
+  6949bd:	cc                   	int3
+  6949be:	cc                   	int3
+  6949bf:	cc                   	int3

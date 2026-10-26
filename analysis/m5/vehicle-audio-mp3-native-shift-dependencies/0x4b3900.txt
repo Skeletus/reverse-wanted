@@ -1,0 +1,38 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 004b3900
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[004b3900, 004b3920]]
+Type provenance: No analyst type refinements
+
+
+void __fastcall M5_0x4b3900(int param_1)
+
+{
+  *(undefined4 *)(param_1 + 0x148) = 0;
+  *(undefined4 *)(param_1 + 0x40) = 0;
+  *(undefined4 *)(param_1 + 0x44) = 0;
+  *(undefined4 *)(param_1 + 0x48) = 0;
+  *(undefined4 *)(param_1 + 0x4c) = 0;
+  *(undefined4 *)(param_1 + 0x50) = 0;
+  *(undefined4 *)(param_1 + 0x54) = 0;
+  *(undefined4 *)(param_1 + 0x38) = 0;
+  *(undefined4 *)(param_1 + 0x3c) = 0;
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+004b3900 XOR EAX,EAX
+004b3902 MOV dword ptr [ECX + 0x148],EAX
+004b3908 MOV dword ptr [ECX + 0x40],EAX
+004b390b MOV dword ptr [ECX + 0x44],EAX
+004b390e MOV dword ptr [ECX + 0x48],EAX
+004b3911 MOV dword ptr [ECX + 0x4c],EAX
+004b3914 MOV dword ptr [ECX + 0x50],EAX
+004b3917 MOV dword ptr [ECX + 0x54],EAX
+004b391a MOV dword ptr [ECX + 0x38],EAX
+004b391d MOV dword ptr [ECX + 0x3c],EAX
+004b3920 RET
+
+ENTRY XREFS (bounded to decoded seeds)

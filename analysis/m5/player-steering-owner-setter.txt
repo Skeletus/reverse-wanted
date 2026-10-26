@@ -1,0 +1,136 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+00686b20 <.text+0x285b20>:
+  686b20:	8b 41 7c             	mov    eax,DWORD PTR [ecx+0x7c]
+  686b23:	85 c0                	test   eax,eax
+  686b25:	74 04                	je     0x686b2b
+  686b27:	83 c0 04             	add    eax,0x4
+  686b2a:	c3                   	ret
+  686b2b:	33 c0                	xor    eax,eax
+  686b2d:	c3                   	ret
+  686b2e:	cc                   	int3
+  686b2f:	cc                   	int3
+  686b30:	83 e9 08             	sub    ecx,0x8
+  686b33:	e9 f8 1a 00 00       	jmp    0x688630
+  686b38:	cc                   	int3
+  686b39:	cc                   	int3
+  686b3a:	cc                   	int3
+  686b3b:	cc                   	int3
+  686b3c:	cc                   	int3
+  686b3d:	cc                   	int3
+  686b3e:	cc                   	int3
+  686b3f:	cc                   	int3
+  686b40:	83 e9 2c             	sub    ecx,0x2c
+  686b43:	e9 e8 1a 00 00       	jmp    0x688630
+  686b48:	cc                   	int3
+  686b49:	cc                   	int3
+  686b4a:	cc                   	int3
+  686b4b:	cc                   	int3
+  686b4c:	cc                   	int3
+  686b4d:	cc                   	int3
+  686b4e:	cc                   	int3
+  686b4f:	cc                   	int3
+  686b50:	83 e9 38             	sub    ecx,0x38
+  686b53:	e9 d8 1a 00 00       	jmp    0x688630
+  686b58:	cc                   	int3
+  686b59:	cc                   	int3
+  686b5a:	cc                   	int3
+  686b5b:	cc                   	int3
+  686b5c:	cc                   	int3
+  686b5d:	cc                   	int3
+  686b5e:	cc                   	int3
+  686b5f:	cc                   	int3
+  686b60:	83 e9 0c             	sub    ecx,0xc
+  686b63:	e9 b8 29 fe ff       	jmp    0x669520
+  686b68:	cc                   	int3
+  686b69:	cc                   	int3
+  686b6a:	cc                   	int3
+  686b6b:	cc                   	int3
+  686b6c:	cc                   	int3
+  686b6d:	cc                   	int3
+  686b6e:	cc                   	int3
+  686b6f:	cc                   	int3
+  686b70:	83 e9 0c             	sub    ecx,0xc
+  686b73:	e9 18 2a fe ff       	jmp    0x669590
+  686b78:	cc                   	int3
+  686b79:	cc                   	int3
+  686b7a:	cc                   	int3
+  686b7b:	cc                   	int3
+  686b7c:	cc                   	int3
+  686b7d:	cc                   	int3
+  686b7e:	cc                   	int3
+  686b7f:	cc                   	int3
+  686b80:	83 e9 0c             	sub    ecx,0xc
+  686b83:	e9 58 2a fe ff       	jmp    0x6695e0
+  686b88:	cc                   	int3
+  686b89:	cc                   	int3
+  686b8a:	cc                   	int3
+  686b8b:	cc                   	int3
+  686b8c:	cc                   	int3
+  686b8d:	cc                   	int3
+  686b8e:	cc                   	int3
+  686b8f:	cc                   	int3
+  686b90:	83 e9 0c             	sub    ecx,0xc
+  686b93:	e9 a8 fe ff ff       	jmp    0x686a40
+  686b98:	cc                   	int3
+  686b99:	cc                   	int3
+  686b9a:	cc                   	int3
+  686b9b:	cc                   	int3
+  686b9c:	cc                   	int3
+  686b9d:	cc                   	int3
+  686b9e:	cc                   	int3
+  686b9f:	cc                   	int3
+  686ba0:	83 e9 0c             	sub    ecx,0xc
+  686ba3:	e9 48 ff ff ff       	jmp    0x686af0
+  686ba8:	cc                   	int3
+  686ba9:	cc                   	int3
+  686baa:	cc                   	int3
+  686bab:	cc                   	int3
+  686bac:	cc                   	int3
+  686bad:	cc                   	int3
+  686bae:	cc                   	int3
+  686baf:	cc                   	int3
+  686bb0:	83 e9 40             	sub    ecx,0x40
+  686bb3:	e9 78 1a 00 00       	jmp    0x688630
+  686bb8:	cc                   	int3
+  686bb9:	cc                   	int3
+  686bba:	cc                   	int3
+  686bbb:	cc                   	int3
+  686bbc:	cc                   	int3
+  686bbd:	cc                   	int3
+  686bbe:	cc                   	int3
+  686bbf:	cc                   	int3
+  686bc0:	83 e9 14             	sub    ecx,0x14
+  686bc3:	e9 f8 2b fe ff       	jmp    0x6697c0
+  686bc8:	cc                   	int3
+  686bc9:	cc                   	int3
+  686bca:	cc                   	int3
+  686bcb:	cc                   	int3
+  686bcc:	cc                   	int3
+  686bcd:	cc                   	int3
+  686bce:	cc                   	int3
+  686bcf:	cc                   	int3
+  686bd0:	83 e9 14             	sub    ecx,0x14
+  686bd3:	e9 48 ff ff ff       	jmp    0x686b20
+  686bd8:	cc                   	int3
+  686bd9:	cc                   	int3
+  686bda:	cc                   	int3
+  686bdb:	cc                   	int3
+  686bdc:	cc                   	int3
+  686bdd:	cc                   	int3
+  686bde:	cc                   	int3
+  686bdf:	cc                   	int3
+  686be0:	83 e9 14             	sub    ecx,0x14
+  686be3:	e9 38 9c fe ff       	jmp    0x670820
+  686be8:	cc                   	int3
+  686be9:	cc                   	int3
+  686bea:	cc                   	int3
+  686beb:	cc                   	int3
+  686bec:	cc                   	int3
+  686bed:	cc                   	int3
+  686bee:	cc                   	int3
+  686bef:	cc                   	int3

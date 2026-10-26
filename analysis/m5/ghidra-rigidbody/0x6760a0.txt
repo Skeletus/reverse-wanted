@@ -1,0 +1,56 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 006760a0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[006760a0, 006760da]]
+Type provenance: No analyst type refinements
+
+
+int __thiscall M5_0x6760a0(int *param_1,int param_2)
+
+{
+  int *piStack_4;
+  
+  piStack_4 = param_1;
+  func_0x00668650(&piStack_4);
+  if (param_1[1] == param_2) {
+    if ((int *)*param_1 == piStack_4) {
+      return param_1[2];
+    }
+    func_0x0045cd20();
+  }
+  return iRam00000008;
+}
+
+
+ASSEMBLY AND REFERENCES
+006760a0 PUSH ECX
+006760a1 PUSH ESI
+006760a2 LEA EAX,[ESP + 0x4]
+006760a6 PUSH EAX
+006760a7 MOV ESI,ECX
+006760a9 CALL 0x00668650
+  UNCONDITIONAL_CALL -> 00668650
+006760ae MOV ECX,dword ptr [ESI + 0x4]
+006760b1 MOV EAX,dword ptr [ESP + 0x10]
+006760b5 ADD ESP,0x4
+006760b8 CMP ECX,EAX
+006760ba JNZ 0x006760d1
+  CONDITIONAL_JUMP -> 006760d1
+006760bc MOV EDX,dword ptr [ESI]
+006760be CMP EDX,dword ptr [ESP + 0x4]
+006760c2 JNZ 0x006760cc
+  CONDITIONAL_JUMP -> 006760cc
+006760c4 MOV EAX,dword ptr [ESI + 0x8]
+006760c7 POP ESI
+006760c8 POP ECX
+006760c9 RET 0x4
+006760cc CALL 0x0045cd20
+  UNCONDITIONAL_CALL -> 0045cd20
+006760d1 XOR EAX,EAX
+006760d3 MOV EAX,dword ptr [EAX + 0x8]
+006760d6 POP ESI
+006760d7 POP ECX
+006760d8 RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)
