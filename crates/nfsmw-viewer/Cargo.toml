@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
+rockport-assets = { path = "../rockport-assets" }
 nfsmw-formats = { path = "../nfsmw-formats" }
 nfsmw-render = { path = "../nfsmw-render" }
 

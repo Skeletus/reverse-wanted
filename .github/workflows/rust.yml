@@ -1,0 +1,11 @@
+name: Rust Windows regression
+on: [push, pull_request]
+jobs:
+  synthetic:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --workspace --locked
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+# Original assets, GPU captures and audio-device tests are explicit local gates.

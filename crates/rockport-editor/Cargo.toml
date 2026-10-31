@@ -1,0 +1,22 @@
+[package]
+name = "rockport-editor"
+version = "0.1.0"
+edition.workspace = true
+[dependencies]
+rockport-runtime = { path = "../rockport-runtime" }
+rockport-assets = { path = "../rockport-assets" }
+rockport-world = { path = "../rockport-world" }
+rockport-document = { path = "../rockport-document" }
+rockport-desktop = { path = "../rockport-desktop" }
+nfsmw-render = { path = "../nfsmw-render" }
+glam = "0.27"
+wgpu = "=0.19.4"
+winit = "=0.29.15"
+egui = "=0.27.2"
+egui-wgpu = "=0.27.2"
+egui-winit = "=0.27.2"
+pollster = "0.3"
+uuid = { version = "1", features = ["v4"] }
+serde_json = "1"
+[lints]
+workspace = true

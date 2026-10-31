@@ -1,0 +1,347 @@
+//! Explicit 120 Hz lifecycle. No wall-clock debt is retained across pause/resume.
+use bevy_ecs::{prelude::*, schedule::ExecutorKind};
+use nfsmw_render::{Driver, DrivingFrame, DrivingInput, SceneUpdate};
+use rockport_document::Document;
+use std::collections::BTreeMap;
+use uuid::Uuid;
+
+pub const FIXED_DT: f64 = 1.0 / 120.0;
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SessionState {
+    Running,
+    Paused,
+    Stopped,
+}
+#[derive(Resource, Default)]
+struct Tick(u64);
+#[derive(Resource, Default)]
+struct PendingInput(DrivingInput);
+struct Host<D: Driver>(D);
+#[derive(Component)]
+pub struct PersistentIdentity(pub Uuid);
+#[derive(Component)]
+pub struct AuthoredEntity(pub rockport_document::Entity);
+
+fn step<D: Driver>(
+    mut host: NonSendMut<Host<D>>,
+    input: Res<PendingInput>,
+    mut tick: ResMut<Tick>,
+) {
+    host.0.step(input.0, FIXED_DT as f32);
+    tick.0 += 1;
+}
+pub struct RuntimeSession<D: Driver> {
+    _driver: std::marker::PhantomData<D>,
+    world: World,
+    schedule: Schedule,
+    state: SessionState,
+    accumulator: f64,
+    identities: BTreeMap<Uuid, bevy_ecs::entity::Entity>,
+    generation: Uuid,
+    shifts: std::collections::VecDeque<i8>,
+}
+#[derive(Clone, Debug)]
+pub struct RuntimeInspectionSnapshot {
+    pub generation: Uuid,
+    pub ticks: u64,
+    pub simulated_seconds: f64,
+    pub state: SessionState,
+    pub entities: usize,
+}
+impl<D: Driver> RuntimeSession<D> {
+    pub fn new(mut driver: D, document: &Document) -> Result<Self, String> {
+        document.validate()?;
+        driver.presentation_started();
+        let mut world = World::new();
+        world.insert_non_send_resource(Host(driver));
+        world.insert_resource(Tick::default());
+        world.insert_resource(PendingInput::default());
+        let mut identities = BTreeMap::new();
+        for layer in document.layers.values().filter(|l| l.include_in_play) {
+            for entity in &layer.entities {
+                let id = world
+                    .spawn((
+                        PersistentIdentity(entity.id),
+                        AuthoredEntity(entity.clone()),
+                    ))
+                    .id();
+                identities.insert(entity.id, id);
+            }
+        }
+        let mut schedule = Schedule::default();
+        schedule.set_executor_kind(ExecutorKind::SingleThreaded);
+        schedule.add_systems(step::<D>);
+        Ok(Self {
+            _driver: std::marker::PhantomData,
+            world,
+            schedule,
+            state: SessionState::Running,
+            accumulator: 0.,
+            identities,
+            generation: Uuid::new_v4(),
+            shifts: std::collections::VecDeque::new(),
+        })
+    }
+    pub fn pause(&mut self) {
+        if self.state == SessionState::Running {
+            self.state = SessionState::Paused;
+            self.accumulator = 0.;
+            self.shifts.clear();
+            self.world.resource_mut::<PendingInput>().0 = DrivingInput::default();
+            self.world
+                .non_send_resource_mut::<Host<D>>()
+                .0
+                .presentation_paused(true);
+        }
+    }
+    pub fn resume(&mut self) {
+        if self.state == SessionState::Paused {
+            self.accumulator = 0.;
+            self.world
+                .non_send_resource_mut::<Host<D>>()
+                .0
+                .presentation_paused(false);
+            self.state = SessionState::Running;
+        }
+    }
+    pub fn stop(&mut self) {
+        if self.state != SessionState::Stopped {
+            self.world
+                .non_send_resource_mut::<Host<D>>()
+                .0
+                .presentation_paused(true);
+            self.world.remove_non_send_resource::<Host<D>>();
+            self.world.clear_entities();
+            self.identities.clear();
+            self.state = SessionState::Stopped;
+            self.accumulator = 0.;
+        }
+    }
+    pub fn advance(&mut self, elapsed: f64, mut input: DrivingInput) -> u32 {
+        if self.state != SessionState::Running {
+            return 0;
+        }
+        if input.shift_delta != 0 {
+            self.shifts.push_back(input.shift_delta);
+        }
+        self.accumulator += if elapsed.is_finite() {
+            elapsed.clamp(0., 0.1)
+        } else {
+            0.
+        };
+        let mut count = 0;
+        while self.accumulator + 1e-10 >= FIXED_DT && count < 12 {
+            input.shift_delta = self.shifts.pop_front().unwrap_or(0);
+            self.world.resource_mut::<PendingInput>().0 = input;
+            self.schedule.run(&mut self.world);
+            input.shift_delta = 0;
+            self.accumulator = (self.accumulator - FIXED_DT).max(0.);
+            count += 1;
+        }
+        if count == 12 {
+            self.accumulator = 0.;
+        }
+        count
+    }
+    pub fn step_once(&mut self) -> Result<(), String> {
+        if self.state != SessionState::Paused {
+            return Err("Step requires Pause".into());
+        }
+        self.world.resource_mut::<PendingInput>().0 = DrivingInput::default();
+        self.schedule.run(&mut self.world);
+        Ok(())
+    }
+    /// Called after the renderer has admitted streaming updates, once per frame.
+    pub fn present(&mut self, ticks: u32) {
+        if self.state != SessionState::Stopped && ticks > 0 {
+            self.world
+                .non_send_resource_mut::<Host<D>>()
+                .0
+                .update_visuals(ticks as f32 * FIXED_DT as f32);
+        }
+    }
+    pub fn scene_updates(&mut self) -> Vec<SceneUpdate> {
+        if self.state == SessionState::Stopped {
+            Vec::new()
+        } else {
+            self.world
+                .non_send_resource_mut::<Host<D>>()
+                .0
+                .take_scene_updates()
+        }
+    }
+    pub fn sectors_ready(&mut self, ids: &[u32]) {
+        if self.state != SessionState::Stopped {
+            self.world
+                .non_send_resource_mut::<Host<D>>()
+                .0
+                .sectors_ready(ids);
+        }
+    }
+    pub fn frame(&self) -> Option<DrivingFrame> {
+        self.world
+            .get_non_send_resource::<Host<D>>()
+            .map(|d| d.0.frame())
+    }
+    pub fn hud_assets(&self) -> Option<nfsmw_render::hud::HudAssets> {
+        self.world
+            .get_non_send_resource::<Host<D>>()
+            .and_then(|d| d.0.hud_assets())
+    }
+    pub fn hud_frame(&self) -> nfsmw_render::hud::HudState {
+        self.world
+            .get_non_send_resource::<Host<D>>()
+            .map(|d| d.0.hud_frame())
+            .unwrap_or_default()
+    }
+    pub fn inspect(&self) -> RuntimeInspectionSnapshot {
+        let ticks = self.world.resource::<Tick>().0;
+        RuntimeInspectionSnapshot {
+            generation: self.generation,
+            ticks,
+            simulated_seconds: ticks as f64 * FIXED_DT,
+            state: self.state,
+            entities: self.identities.len(),
+        }
+    }
+}
+impl<D: Driver> Drop for RuntimeSession<D> {
+    fn drop(&mut self) {
+        self.stop();
+    }
+}
+
+/// Adapts the legacy desktop host to the same isolated ECS session as the editor.
+/// The desktop already supplies fixed ticks; this adapter adds no wall-clock debt.
+pub struct SessionDriver<D: Driver> {
+    session: RuntimeSession<D>,
+    pending_presentation_ticks: u32,
+}
+impl<D: Driver> SessionDriver<D> {
+    pub fn new(driver: D, document: &Document) -> Result<Self, String> {
+        Ok(Self {
+            session: RuntimeSession::new(driver, document)?,
+            pending_presentation_ticks: 0,
+        })
+    }
+}
+impl<D: Driver> Driver for SessionDriver<D> {
+    fn reset(&mut self) {
+        self.session
+            .world
+            .non_send_resource_mut::<Host<D>>()
+            .0
+            .reset();
+    }
+    fn step(&mut self, input: DrivingInput, dt: f32) {
+        debug_assert_eq!(dt, FIXED_DT as f32);
+        self.pending_presentation_ticks += self.session.advance(FIXED_DT, input);
+    }
+    fn frame(&self) -> DrivingFrame {
+        self.session.frame().expect("active desktop session")
+    }
+    fn presentation_paused(&mut self, paused: bool) {
+        self.pending_presentation_ticks = 0;
+        if paused {
+            self.session.pause();
+        } else {
+            self.session.resume();
+        }
+    }
+    fn update_visuals(&mut self, _dt: f32) {
+        self.session
+            .present(std::mem::take(&mut self.pending_presentation_ticks));
+    }
+    fn hud_assets(&self) -> Option<nfsmw_render::hud::HudAssets> {
+        self.session.hud_assets()
+    }
+    fn hud_frame(&self) -> nfsmw_render::hud::HudState {
+        self.session.hud_frame()
+    }
+    fn sectors_ready(&mut self, ids: &[u32]) {
+        self.session.sectors_ready(ids);
+    }
+    fn take_scene_updates(&mut self) -> Vec<SceneUpdate> {
+        self.session.scene_updates()
+    }
+    fn telemetry(&self) -> String {
+        self.session
+            .world
+            .non_send_resource::<Host<D>>()
+            .0
+            .telemetry()
+    }
+    fn status(&self) -> &'static str {
+        self.session.world.non_send_resource::<Host<D>>().0.status()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::{cell::RefCell, rc::Rc};
+    #[derive(Default)]
+    struct State {
+        ticks: u64,
+        visual_time: f32,
+        paused: bool,
+        inputs: Vec<DrivingInput>,
+        drops: u32,
+    }
+    struct Mock(Rc<RefCell<State>>);
+    impl Drop for Mock {
+        fn drop(&mut self) {
+            self.0.borrow_mut().drops += 1;
+        }
+    }
+    impl Driver for Mock {
+        fn reset(&mut self) {}
+        fn step(&mut self, input: DrivingInput, dt: f32) {
+            assert_eq!(dt, 1. / 120.);
+            let mut s = self.0.borrow_mut();
+            s.ticks += 1;
+            s.inputs.push(input);
+        }
+        fn frame(&self) -> DrivingFrame {
+            panic!("not needed by lifecycle tests")
+        }
+        fn update_visuals(&mut self, dt: f32) {
+            self.0.borrow_mut().visual_time += dt;
+        }
+        fn presentation_paused(&mut self, p: bool) {
+            self.0.borrow_mut().paused = p;
+        }
+    }
+    #[test]
+    fn exactly_one_hundred_neutral_steps_and_no_pause_debt() {
+        let state = Rc::new(RefCell::new(State::default()));
+        let mut session = RuntimeSession::new(Mock(state.clone()), &Document::default()).unwrap();
+        session.pause();
+        assert_eq!(session.advance(60., DrivingInput::default()), 0);
+        for _ in 0..100 {
+            session.step_once().unwrap();
+            session.present(1);
+        }
+        assert_eq!(session.inspect().ticks, 100);
+        assert!(state.borrow().paused);
+        assert!(state
+            .borrow()
+            .inputs
+            .iter()
+            .all(|i| i.throttle == 0. && i.shift_delta == 0));
+        session.resume();
+        assert_eq!(session.advance(0., DrivingInput::default()), 0);
+        assert!(!state.borrow().paused);
+        session.stop();
+        assert_eq!(state.borrow().drops, 1);
+        assert!(session.frame().is_none());
+    }
+    #[test]
+    fn twenty_sessions_release_the_driver() {
+        let state = Rc::new(RefCell::new(State::default()));
+        for _ in 0..20 {
+            let _session = RuntimeSession::new(Mock(state.clone()), &Document::default()).unwrap();
+        }
+        assert_eq!(state.borrow().drops, 20);
+    }
+}

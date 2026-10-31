@@ -1,0 +1,10 @@
+[package]
+name = "rockport-assets"
+version = "0.1.0"
+edition.workspace = true
+[dependencies]
+nfsmw-formats = { path = "../nfsmw-formats" }
+nfsmw-render = { path = "../nfsmw-render" }
+glam = "0.27"
+[lints]
+workspace = true

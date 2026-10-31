@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "a7ad75d7-e3a6-4c0f-87ac-d417e403f699",
+  "name": "Gizmo validation",
+  "visible": true,
+  "locked": false,
+  "include_in_play": true,
+  "entities": [
+    {
+      "id": "387b465e-c06d-4012-a77b-77a4c5dd0533",
+      "name": "Test transform",
+      "components": {
+        "rockport.transform": {
+          "version": 1,
+          "data": {
+            "position": [
+              373,
+              168,
+              -2468
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ]
+          }
+        },
+        "rockport.marker": {
+          "version": 1,
+          "data": {
+            "description": "H8 synthetic authoring fixture"
+          }
+        }
+      }
+    }
+  ]
+}

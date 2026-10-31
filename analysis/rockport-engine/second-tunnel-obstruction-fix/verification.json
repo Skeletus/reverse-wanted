@@ -1,0 +1,341 @@
+{
+  "driving": {
+    "before-edge-lane": {
+      "success": true,
+      "ticks": 26833,
+      "seconds": 223.60833333333332,
+      "runtime_distance_m": 626.7206,
+      "maximum_step_m": 0.027361213423327882,
+      "start": [
+        -105.0,
+        230.3376,
+        -2099.777
+      ],
+      "end": [
+        458.02686,
+        206.62392,
+        -1877.8995
+      ],
+      "minimum_grounded_after_settle": 4,
+      "invalid_query_samples": 0,
+      "obstacle_ticks": 0,
+      "boundary_ticks": 0
+    },
+    "before-edge-lane-reverse": {
+      "success": true,
+      "ticks": 26974,
+      "seconds": 224.78333333333333,
+      "runtime_distance_m": 626.964,
+      "maximum_step_m": 0.02842518777423531,
+      "start": [
+        460.0,
+        206.5074,
+        -1877.6825
+      ],
+      "end": [
+        -103.02565,
+        230.26546,
+        -2099.9976
+      ],
+      "minimum_grounded_after_settle": 4,
+      "invalid_query_samples": 0,
+      "obstacle_ticks": 0,
+      "boundary_ticks": 0
+    },
+    "after-edge-lane": {
+      "success": true,
+      "ticks": 26833,
+      "seconds": 223.60833333333332,
+      "runtime_distance_m": 626.7206,
+      "maximum_step_m": 0.027361213423327882,
+      "start": [
+        -105.0,
+        230.3376,
+        -2099.777
+      ],
+      "end": [
+        458.02686,
+        206.62392,
+        -1877.8995
+      ],
+      "minimum_grounded_after_settle": 4,
+      "invalid_query_samples": 0,
+      "obstacle_ticks": 0,
+      "boundary_ticks": 0
+    },
+    "after-edge-lane-reverse": {
+      "success": true,
+      "ticks": 26974,
+      "seconds": 224.78333333333333,
+      "runtime_distance_m": 626.964,
+      "maximum_step_m": 0.02842518777423531,
+      "start": [
+        460.0,
+        206.5074,
+        -1877.6825
+      ],
+      "end": [
+        -103.02565,
+        230.26546,
+        -2099.9976
+      ],
+      "minimum_grounded_after_settle": 4,
+      "invalid_query_samples": 0,
+      "obstacle_ticks": 0,
+      "boundary_ticks": 0
+    },
+    "upper-road-ready": {
+      "success": true,
+      "ticks": 6215,
+      "seconds": 51.791666666666664,
+      "runtime_distance_m": 142.57791,
+      "maximum_step_m": 0.027426011376232583,
+      "start": [
+        -235.0,
+        236.41502,
+        -2168.4856
+      ],
+      "end": [
+        -122.989845,
+        230.72697,
+        -2098.5032
+      ],
+      "minimum_grounded_after_settle": 4,
+      "invalid_query_samples": 0,
+      "obstacle_ticks": 0,
+      "boundary_ticks": 0
+    },
+    "upper-reverse": {
+      "success": true,
+      "ticks": 6250,
+      "seconds": 52.083333333333336,
+      "runtime_distance_m": 142.69392,
+      "maximum_step_m": 0.026655522879888358,
+      "start": [
+        -121.0,
+        230.70793,
+        -2098.5713
+      ],
+      "end": [
+        -234.16814,
+        236.3461,
+        -2166.6792
+      ],
+      "minimum_grounded_after_settle": 4,
+      "invalid_query_samples": 0,
+      "obstacle_ticks": 0,
+      "boundary_ticks": 0
+    },
+    "previous-forward": {
+      "success": true,
+      "ticks": 27413,
+      "seconds": 228.44166666666666,
+      "runtime_distance_m": 640.14667,
+      "maximum_step_m": 0.027277639194121493,
+      "start": [
+        1860.0,
+        230.10222,
+        -4290.9946
+      ],
+      "end": [
+        1251.9786,
+        214.46857,
+        -4379.766
+      ],
+      "minimum_grounded_after_settle": 4,
+      "invalid_query_samples": 0,
+      "obstacle_ticks": 0,
+      "boundary_ticks": 0
+    },
+    "previous-reverse": {
+      "success": true,
+      "ticks": 27549,
+      "seconds": 229.575,
+      "runtime_distance_m": 640.0892,
+      "maximum_step_m": 0.027233400448852915,
+      "start": [
+        1250.0,
+        214.51523,
+        -4379.9883
+      ],
+      "end": [
+        1858.0458,
+        230.06593,
+        -4290.593
+      ],
+      "minimum_grounded_after_settle": 3,
+      "invalid_query_samples": 1,
+      "obstacle_ticks": 0,
+      "boundary_ticks": 0
+    }
+  },
+  "physical_before_after_comparison": {
+    "before-edge-lane -> after-edge-lane": {
+      "supported_lane_vehicle_states_identical": true,
+      "observed_reflection_caused_chassis_stop": false
+    },
+    "before-edge-lane-reverse -> after-edge-lane-reverse": {
+      "supported_lane_vehicle_states_identical": true,
+      "observed_reflection_caused_chassis_stop": false
+    }
+  },
+  "geometry_integrity": {
+    "unchanged_mesh_draws": 3104,
+    "removed_primary_view_draws": [
+      [
+        "944",
+        "904:104:RFL_CT_REFWALL_28:OBJ_BarrierCONCRETE_01"
+      ],
+      [
+        "944",
+        "904:104:RFL_CT_REFWALL_28:TUN_tile"
+      ]
+    ],
+    "original_collision_triangles_unchanged": 4614,
+    "sectors": [
+      141,
+      744,
+      749,
+      944,
+      1052,
+      1053
+    ]
+  },
+  "native_flagged_reflection_placements": 45,
+  "editor_reload": [
+    {
+      "arrival": "direct relocation",
+      "bytes": 129628348,
+      "diagnostic": null,
+      "eye": [
+        151.33,
+        222.22,
+        -2030.25
+      ],
+      "failed": [],
+      "loads": 13,
+      "registered": 605,
+      "resident": 13,
+      "resident_sectors": [
+        141,
+        143,
+        146,
+        164,
+        170,
+        181,
+        183,
+        184,
+        198,
+        199,
+        943,
+        944,
+        1053
+      ],
+      "seconds": 6.1648874,
+      "sector": 1053,
+      "unloads": 0
+    },
+    {
+      "arrival": "direct relocation",
+      "bytes": 286523520,
+      "diagnostic": null,
+      "eye": [
+        1684.7104,
+        911.9214,
+        -4149.689
+      ],
+      "failed": [],
+      "loads": 37,
+      "registered": 605,
+      "resident": 25,
+      "resident_sectors": [
+        191,
+        192,
+        195,
+        197,
+        199,
+        297,
+        651,
+        701,
+        708,
+        741,
+        744,
+        748,
+        749,
+        750,
+        751,
+        760,
+        761,
+        762,
+        763,
+        764,
+        770,
+        810,
+        850,
+        913,
+        953
+      ],
+      "seconds": 10.875371,
+      "sector": 749,
+      "unloads": 12
+    },
+    {
+      "arrival": "direct relocation",
+      "bytes": 131197720,
+      "diagnostic": null,
+      "eye": [
+        151.33,
+        222.22,
+        -2030.25
+      ],
+      "failed": [],
+      "loads": 49,
+      "registered": 605,
+      "resident": 14,
+      "resident_sectors": [
+        141,
+        143,
+        146,
+        164,
+        170,
+        181,
+        183,
+        184,
+        197,
+        198,
+        199,
+        943,
+        944,
+        1053
+      ],
+      "seconds": 5.8497696,
+      "sector": 1053,
+      "unloads": 35
+    }
+  ],
+  "editor_revisit_image_sha256": "7a7187356b1b7a16de29417dc6b57f441d46209919d5354444e262851863bc04",
+  "checks": {
+    "build": {
+      "passed": true,
+      "log": "build-final.log"
+    },
+    "strict_clippy": {
+      "passed": true,
+      "log": "clippy.log"
+    },
+    "workspace_tests": {
+      "passed": true,
+      "log": "tests.log",
+      "tests_passed": 269,
+      "failed": 0,
+      "ignored": 54
+    },
+    "installed_tunnel_tests": {
+      "passed": true,
+      "log": "tunnel-regressions.log",
+      "tests_passed": 2,
+      "failed": 0,
+      "ignored": 0
+    }
+  }
+}

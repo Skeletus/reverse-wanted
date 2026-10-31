@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/nfsmw-formats", "crates/nfsmw-inspect", "crates/nfsmw-render", "crates/nfsmw-viewer", "crates/nfsmw-sector-viewer", "crates/nfsmw-vehicle", "crates/nfsmw-drive"]
+members = ["crates/rockport-desktop", "crates/rockport-editor", "crates/rockport-runtime", "crates/rockport-document", "crates/rockport-world", "crates/rockport-assets", "crates/nfsmw-formats", "crates/nfsmw-inspect", "crates/nfsmw-render", "crates/nfsmw-viewer", "crates/nfsmw-sector-viewer", "crates/nfsmw-vehicle", "crates/nfsmw-drive"]
 resolver = "2"
 
 [workspace.package]
@@ -26,4 +26,12 @@ opt-level = 2
 [profile.dev.package.wgpu-core]
 opt-level = 2
 [profile.dev.package.wgpu-hal]
+opt-level = 2
+
+[profile.dev.package.rockport-assets]
+opt-level = 2
+[profile.dev.package.rockport-world]
+opt-level = 2
+
+[profile.dev.package.rockport-runtime]
 opt-level = 2

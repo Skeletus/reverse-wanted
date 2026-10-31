@@ -1,0 +1,11 @@
+[package]
+name = "rockport-desktop"
+version = "0.1.0"
+edition.workspace = true
+[dependencies]
+wgpu = "=0.19.4"
+pollster = "0.3"
+nfsmw-render = { path = "../nfsmw-render" }
+winit = "=0.29.15"
+[lints]
+workspace = true

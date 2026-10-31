@@ -1,0 +1,12 @@
+[package]
+name = "rockport-world"
+version = "0.1.0"
+edition.workspace = true
+[dependencies]
+rockport-assets = { path = "../rockport-assets" }
+nfsmw-formats = { path = "../nfsmw-formats" }
+nfsmw-render = { path = "../nfsmw-render" }
+nfsmw-vehicle = { path = "../nfsmw-vehicle" }
+glam = "0.27"
+[lints]
+workspace = true

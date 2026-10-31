@@ -1,0 +1,53 @@
+
+D:\NFS MW\Need for Speed Most Wanted 2005\speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+004fae40 <.text+0xf9e40>:
+  4fae40:	56                   	push   %esi
+  4fae41:	57                   	push   %edi
+  4fae42:	e8 e9 46 1c 00       	call   0x6bf530
+  4fae47:	8b 54 24 0c          	mov    0xc(%esp),%edx
+  4fae4b:	8b 74 24 14          	mov    0x14(%esp),%esi
+  4fae4f:	8b 4a 04             	mov    0x4(%edx),%ecx
+  4fae52:	83 ce 10             	or     $0x10,%esi
+  4fae55:	83 f9 01             	cmp    $0x1,%ecx
+  4fae58:	74 05                	je     0x4fae5f
+  4fae5a:	83 f9 02             	cmp    $0x2,%ecx
+  4fae5d:	75 03                	jne    0x4fae62
+  4fae5f:	83 ce 02             	or     $0x2,%esi
+  4fae62:	83 f8 04             	cmp    $0x4,%eax
+  4fae65:	74 05                	je     0x4fae6c
+  4fae67:	83 f8 03             	cmp    $0x3,%eax
+  4fae6a:	75 03                	jne    0x4fae6f
+  4fae6c:	83 ce 01             	or     $0x1,%esi
+  4fae6f:	83 f9 12             	cmp    $0x12,%ecx
+  4fae72:	7c 0b                	jl     0x4fae7f
+  4fae74:	83 f9 17             	cmp    $0x17,%ecx
+  4fae77:	7f 06                	jg     0x4fae7f
+  4fae79:	81 ce 00 01 00 00    	or     $0x100,%esi
+  4fae7f:	a1 00 e0 91 00       	mov    0x91e000,%eax
+  4fae84:	85 c0                	test   %eax,%eax
+  4fae86:	74 0c                	je     0x4fae94
+  4fae88:	83 b8 60 19 00 00 01 	cmpl   $0x1,0x1960(%eax)
+  4fae8f:	75 03                	jne    0x4fae94
+  4fae91:	83 ce 04             	or     $0x4,%esi
+  4fae94:	f7 c6 00 18 00 00    	test   $0x1800,%esi
+  4fae9a:	74 06                	je     0x4faea2
+  4fae9c:	81 ce 40 00 00 08    	or     $0x8000040,%esi
+  4faea2:	f7 c6 00 10 00 00    	test   $0x1000,%esi
+  4faea8:	74 03                	je     0x4faead
+  4faeaa:	83 ce 02             	or     $0x2,%esi
+  4faead:	83 f9 03             	cmp    $0x3,%ecx
+  4faeb0:	75 03                	jne    0x4faeb5
+  4faeb2:	83 ce 20             	or     $0x20,%esi
+  4faeb5:	8b 7c 24 10          	mov    0x10(%esp),%edi
+  4faeb9:	57                   	push   %edi
+  4faeba:	52                   	push   %edx
+  4faebb:	e8 40 4e 1c 00       	call   0x6bfd00
+  4faec0:	83 c4 08             	add    $0x8,%esp
+  4faec3:	89 b7 84 00 00 00    	mov    %esi,0x84(%edi)
+  4faec9:	5f                   	pop    %edi
+  4faeca:	5e                   	pop    %esi
+  4faecb:	c3                   	ret

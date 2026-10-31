@@ -527,7 +527,7 @@ fn validate_stream_budget(count: usize, bytes: u64) -> Result<()> {
     }
     Ok(())
 }
-struct Renderer {
+pub struct Renderer {
     hud: Option<hud::HudRenderer>,
     surface: wgpu::Surface<'static>,
     device: wgpu::Device,
@@ -538,6 +538,7 @@ struct Renderer {
     camera_buffer: wgpu::Buffer,
     camera_group: wgpu::BindGroup,
     depth: wgpu::TextureView,
+    depth_size: [u32; 2],
     meshes: Vec<GpuMesh>,
     sectors: BTreeMap<u32, GpuSector>,
     active_world_scenes: Option<std::collections::HashSet<u32>>,
@@ -597,8 +598,11 @@ fn validate(scene: &Scene) -> Result<(Vec3, f32)> {
     Ok(((min + max) * 0.5, (max - min).length().max(0.01) * 0.5))
 }
 
+pub fn validate_scene_options(scene:&Scene,options:&Options)->Result<()> {
+    let (center,radius)=validate(scene)?;Camera::configured(center,radius,options)?;Ok(())
+}
 impl Renderer {
-    async fn new(window: Arc<Window>, scene: Scene, options: &Options) -> Result<Self> {
+    pub async fn new(window: Arc<Window>, scene: Scene, options: &Options) -> Result<Self> {
         let (center, radius) = validate(&scene)?;
         let camera = Camera::configured(center, radius, options)?;
         let instance = wgpu::Instance::default();
@@ -738,12 +742,13 @@ impl Renderer {
             surface,
             device,
             queue,
-            config,
+            config: config.clone(),
             opaque,
             transparent,
             camera_buffer,
             camera_group,
             depth,
+            depth_size: [config.width, config.height],
             meshes,
             sectors: BTreeMap::new(),
             active_world_scenes: None,
@@ -912,7 +917,7 @@ impl Renderer {
             bounds: indexed_bounds(m),
         })
     }
-    fn scene_updates(&mut self, updates: Vec<SceneUpdate>) -> Result<()> {
+    pub fn scene_updates(&mut self, updates: Vec<SceneUpdate>) -> Result<()> {
         let updates = latest_scene_updates(updates);
         // Eviction cancels both partial GPU work and its CPU texture cache.
         for update in &updates {
@@ -955,12 +960,14 @@ impl Renderer {
                 self.pending_uploads.remove(id);
                 // Reserve complete GPU payload plus the CPU batch retained during upload.
                 // Existing sector replacement allocation also remains inside this bound.
-                let resident = self.sectors.values().map(|s| s.bytes).sum::<u64>();
+                let custom = id & 0x80000000 != 0;
+                let resident = self.sectors.iter().filter(|(key, _)| (**key & 0x80000000 != 0) == custom).map(|(_, s)| s.bytes).sum::<u64>();
                 let pending = self
                     .pending_uploads
                     .sectors
-                    .values()
-                    .map(|s| s.bytes + s.cpu_bytes)
+                    .iter()
+                    .filter(|(key, _)| (**key & 0x80000000 != 0) == custom)
+                    .map(|(_, s)| s.bytes + s.cpu_bytes)
                     .sum::<u64>();
                 let count = self
                     .sectors
@@ -968,9 +975,12 @@ impl Renderer {
                     .chain(self.pending_uploads.sectors.keys())
                     .copied()
                     .chain([id])
+                    .filter(|key| (*key & 0x80000000 != 0) == custom)
                     .collect::<std::collections::BTreeSet<_>>()
                     .len();
-                validate_stream_budget(count, resident + pending + bytes * 2)?;
+                if custom {
+                    if resident + pending + bytes * 2 > 128 * 1024 * 1024 { return Err("Custom instance upload budget exceeded (128 MiB)".into()); }
+                } else { validate_stream_budget(count, resident + pending + bytes * 2)?; }
                 self.pending_uploads.insert(
                     id,
                     PendingGpuSector {
@@ -992,7 +1002,7 @@ impl Renderer {
         }
         Ok(())
     }
-    fn pump_stream_uploads(&mut self) -> Result<Vec<u32>> {
+    pub fn pump_stream_uploads(&mut self) -> Result<Vec<u32>> {
         let _span = profile::span("render.upload_chunk");
         let start = std::time::Instant::now();
         let mut uploaded = 0usize;
@@ -1072,12 +1082,13 @@ impl Renderer {
             })
             .create_view(&Default::default())
     }
-    fn resize(&mut self, size: PhysicalSize<u32>) {
+    pub fn resize(&mut self, size: PhysicalSize<u32>) {
         if size.width > 0 && size.height > 0 {
             self.config.width = size.width;
             self.config.height = size.height;
             self.surface.configure(&self.device, &self.config);
             self.depth = Self::depth(&self.device, &self.config);
+            self.depth_size = [size.width,size.height];
         }
     }
     fn draw(&self, encoder: &mut wgpu::CommandEncoder, view: &wgpu::TextureView) {
@@ -1175,7 +1186,54 @@ impl Renderer {
             hud.draw(encoder, view);
         }
     }
-    fn render(&mut self) -> std::result::Result<(), wgpu::SurfaceError> {
+    /// Device/queue are shared with the editor UI; no second graphics backend.
+    pub fn replace_scene(&mut self,scene:Scene)->Result<()> {
+        self.meshes=Self::upload_scene(&self.device,&self.queue,&self.model_layout,&self.material_layout,scene)?;
+        self.sectors.clear();self.active_world_scenes=None;self.pending_uploads=UploadQueue::default();self.hud=None;Ok(())
+    }
+    pub fn adapter_name(&self)->&str { &self.adapter }
+    pub fn set_default_fov(&mut self,degrees:f32) { self.camera.vertical_fov_degrees=degrees; }
+    pub fn has_pending_uploads(&self)->bool { self.pending_uploads.front().is_some() }
+    pub fn device(&self) -> &wgpu::Device { &self.device }
+    pub fn queue(&self) -> &wgpu::Queue { &self.queue }
+    pub fn format(&self) -> wgpu::TextureFormat { self.config.format }
+    pub fn surface_frame(&self) -> std::result::Result<wgpu::SurfaceTexture, wgpu::SurfaceError> { self.surface.get_current_texture() }
+    pub fn set_hud(&mut self, assets: Option<hud::HudAssets>) -> Result<()> {
+        self.hud = assets.map(|a| hud::HudRenderer::new(&self.device, &self.queue, self.config.format, a)).transpose()?;
+        Ok(())
+    }
+    pub fn set_free_camera(&mut self, eye: [f32;3], target: [f32;3]) {
+        let delta=Vec3::from(eye)-Vec3::from(target);
+        self.camera.target=target.into(); self.camera.distance=delta.length().max(0.01);
+        self.camera.yaw=delta.x.atan2(delta.z); self.camera.pitch=(delta.y/self.camera.distance).clamp(-1.,1.).asin();
+        self.camera.up=Vec3::Y; self.camera.native_fov_turns=None; self.camera.recording_fov=false;
+    }
+    pub fn view_projection(&self, size:[u32;2]) -> [[f32;4];4] { self.camera.matrix(size[0].max(1) as f32/size[1].max(1) as f32).to_cols_array_2d() }
+    pub fn capture_texture(&self, texture:&wgpu::Texture, path:&std::path::Path)->Result<()> {
+        let size=texture.size();let stride=(size.width*4).div_ceil(256)*256;
+        let buffer=self.device.create_buffer(&wgpu::BufferDescriptor{label:Some("viewport readback"),size:stride as u64*size.height as u64,usage:wgpu::BufferUsages::MAP_READ|wgpu::BufferUsages::COPY_DST,mapped_at_creation:false});
+        let mut encoder=self.device.create_command_encoder(&Default::default());
+        encoder.copy_texture_to_buffer(texture.as_image_copy(),wgpu::ImageCopyBuffer{buffer:&buffer,layout:wgpu::ImageDataLayout{offset:0,bytes_per_row:Some(stride),rows_per_image:Some(size.height)}},size);
+        self.queue.submit(Some(encoder.finish()));let slice=buffer.slice(..);let(tx,rx)=std::sync::mpsc::channel();
+        slice.map_async(wgpu::MapMode::Read,move|r|{let _=tx.send(r);});self.device.poll(wgpu::Maintain::Wait);rx.recv()??;
+        let bytes=slice.get_mapped_range();let mut rgba=Vec::with_capacity((size.width*size.height*4)as usize);
+        for row in bytes.chunks(stride as usize){rgba.extend_from_slice(&row[..size.width as usize*4]);}
+        if matches!(texture.format(),wgpu::TextureFormat::Bgra8Unorm|wgpu::TextureFormat::Bgra8UnormSrgb){for pixel in rgba.chunks_exact_mut(4){pixel.swap(0,2);}}
+        image::save_buffer(path,&rgba,size.width,size.height,image::ColorType::Rgba8)?;drop(bytes);buffer.unmap();Ok(())
+    }
+    /// Render the unchanged world/HUD passes into an externally owned viewport.
+    pub fn render_target(&mut self, encoder:&mut wgpu::CommandEncoder, view:&wgpu::TextureView, size:[u32;2], hud_state:hud::HudState) {
+        let previous=[self.config.width,self.config.height];
+        self.config.width=size[0].max(1); self.config.height=size[1].max(1);
+        if self.depth_size!=[self.config.width,self.config.height] {
+            self.depth=Self::depth(&self.device,&self.config); self.depth_size=[self.config.width,self.config.height];
+        }
+        let uniform=CameraUniform {matrix:self.camera.matrix(self.config.width as f32/self.config.height as f32).to_cols_array_2d(),eye:self.camera.eye().extend(1.).to_array()};
+        self.queue.write_buffer(&self.camera_buffer,0,bytemuck::bytes_of(&uniform));
+        self.hud_frame(hud_state); self.draw(encoder,view);
+        self.config.width=previous[0]; self.config.height=previous[1];
+    }
+    pub fn render(&mut self) -> std::result::Result<(), wgpu::SurfaceError> {
         let started = std::time::Instant::now();
         let uniform = CameraUniform {
             matrix: self
@@ -1228,7 +1286,7 @@ impl Renderer {
             }
         }
     }
-    fn capture(&self, directory: &std::path::Path, name: &str) -> Result<()> {
+    pub fn capture(&self, directory: &std::path::Path, name: &str) -> Result<()> {
         let _capture = profile::span("capture.total");
         profile::event("capture.begin", name);
         // A screenshot key can arrive before the next requested redraw.
@@ -1864,7 +1922,7 @@ pub fn capture_streaming_driver<D: Driver>(
     }
 }
 
-fn validate_driving_frame(frame: &DrivingFrame, mesh_count: usize) -> Result<()> {
+pub fn validate_driving_frame(frame: &DrivingFrame, mesh_count: usize) -> Result<()> {
     let eye = Vec3::from(frame.camera_eye);
     let target = Vec3::from(frame.camera_target);
     let up = Vec3::from(frame.camera_up);
@@ -1908,12 +1966,12 @@ fn validate_driving_frame(frame: &DrivingFrame, mesh_count: usize) -> Result<()>
     Ok(())
 }
 impl Renderer {
-    fn hud_frame(&mut self, state: hud::HudState) {
+    pub fn hud_frame(&mut self, state: hud::HudState) {
         if let Some(hud) = &mut self.hud {
             hud.update(&self.queue, [self.config.width, self.config.height], state);
         }
     }
-    fn driving_frame(&mut self, frame: &DrivingFrame) -> Result<()> {
+    pub fn driving_frame(&mut self, frame: &DrivingFrame) -> Result<()> {
         validate_driving_frame(frame, self.meshes.len())?;
         for transform in &frame.mesh_transforms {
             let m = &mut self.meshes[transform.mesh_index];

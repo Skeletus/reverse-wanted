@@ -1,0 +1,212 @@
+{
+  "route": {
+    "before-lane": {
+      "success": false,
+      "ticks": 5487,
+      "seconds": 45.725,
+      "start": [
+        1860.0,
+        230.10222,
+        -4290.9946
+      ],
+      "end": [
+        1751.0197,
+        228.79506,
+        -4297.1714
+      ],
+      "path_m_from_csv": 111.01577162691618,
+      "maximum_step_m": 0.02661811601141595,
+      "obstacle_ticks": 306,
+      "boundary_ticks": 0,
+      "min_grounded_after_settle": 4,
+      "invalid_query_samples_after_settle": 0,
+      "invalid_rows": []
+    },
+    "before-lane-reverse": {
+      "success": false,
+      "ticks": 23662,
+      "seconds": 197.18333333333334,
+      "start": [
+        1250.0,
+        214.51523,
+        -4379.9883
+      ],
+      "end": [
+        1747.1033,
+        228.50638,
+        -4298.5405
+      ],
+      "path_m_from_csv": 527.0181276178824,
+      "maximum_step_m": 0.027233400448852915,
+      "obstacle_ticks": 311,
+      "boundary_ticks": 0,
+      "min_grounded_after_settle": 3,
+      "invalid_query_samples_after_settle": 1,
+      "invalid_rows": [
+        {
+          "tick": "2113",
+          "target": "10",
+          "x": "1296.0521",
+          "y": "214.38249",
+          "z": "-4378.512",
+          "yaw": "-1.5158349",
+          "speed": "2.6357412",
+          "grounded": "3",
+          "invalid": "1",
+          "obstacle": "false",
+          "boundary": "false",
+          "ready": "false"
+        }
+      ]
+    },
+    "after-lane": {
+      "success": true,
+      "ticks": 27413,
+      "seconds": 228.44166666666666,
+      "start": [
+        1860.0,
+        230.10222,
+        -4290.9946
+      ],
+      "end": [
+        1251.9786,
+        214.46857,
+        -4379.766
+      ],
+      "path_m_from_csv": 640.1729872435856,
+      "maximum_step_m": 0.027277639194121493,
+      "obstacle_ticks": 0,
+      "boundary_ticks": 0,
+      "min_grounded_after_settle": 4,
+      "invalid_query_samples_after_settle": 0,
+      "invalid_rows": []
+    },
+    "after-lane-reverse": {
+      "success": true,
+      "ticks": 27549,
+      "seconds": 229.575,
+      "start": [
+        1250.0,
+        214.51523,
+        -4379.9883
+      ],
+      "end": [
+        1858.0458,
+        230.06593,
+        -4290.593
+      ],
+      "path_m_from_csv": 640.1151839342043,
+      "maximum_step_m": 0.027233400448852915,
+      "obstacle_ticks": 0,
+      "boundary_ticks": 0,
+      "min_grounded_after_settle": 3,
+      "invalid_query_samples_after_settle": 1,
+      "invalid_rows": [
+        {
+          "tick": "2113",
+          "target": "10",
+          "x": "1296.0521",
+          "y": "214.38249",
+          "z": "-4378.512",
+          "yaw": "-1.5158349",
+          "speed": "2.6357412",
+          "grounded": "3",
+          "invalid": "1",
+          "obstacle": "false",
+          "boundary": "false",
+          "ready": "false"
+        }
+      ]
+    }
+  },
+  "checks": {
+    "build": {
+      "log": "build-final.log",
+      "successful": true
+    },
+    "clippy": {
+      "log": "clippy-final.log",
+      "successful": true
+    },
+    "workspace_tests": {
+      "log": "tests-final.log",
+      "successful": true,
+      "passed": 268,
+      "failed": 0,
+      "ignored": 53
+    },
+    "installed_tunnel_regression": {
+      "log": "tunnel-regression-final.log",
+      "successful": true,
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0
+    }
+  },
+  "wall_controls": {
+    "inward": {
+      "obstacle_ticks": 101,
+      "final_grounded": 4,
+      "invalid_samples": 0
+    },
+    "outward": {
+      "obstacle_ticks": 72,
+      "final_grounded": 4,
+      "invalid_samples": 0
+    }
+  },
+  "editor_reload": [
+    {
+      "arrival": "direct relocation",
+      "bytes": 250453712,
+      "diagnostic": null,
+      "eye": [
+        1713.98,
+        229.13,
+        -4314.65
+      ],
+      "failed": [],
+      "loads": 21,
+      "registered": 605,
+      "resident": 20,
+      "seconds": 7.4840083,
+      "sector": 749,
+      "unloads": 1
+    },
+    {
+      "arrival": "direct relocation",
+      "bytes": 351126312,
+      "diagnostic": null,
+      "eye": [
+        335.78003,
+        291.0194,
+        -2365.6982
+      ],
+      "failed": [],
+      "loads": 45,
+      "registered": 605,
+      "resident": 27,
+      "seconds": 14.458651,
+      "sector": 141,
+      "unloads": 18
+    },
+    {
+      "arrival": "direct relocation",
+      "bytes": 250453712,
+      "diagnostic": null,
+      "eye": [
+        1713.98,
+        229.13,
+        -4314.65
+      ],
+      "failed": [],
+      "loads": 62,
+      "registered": 605,
+      "resident": 20,
+      "seconds": 7.194777,
+      "sector": 749,
+      "unloads": 42
+    }
+  ],
+  "editor_revisit_image_sha256": "c20a4d456249f88027b8333959700aebbd4ad2b9587d60ac320aab263e213f4c"
+}

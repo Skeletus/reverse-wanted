@@ -1,18 +1,8 @@
 [package]
 name = "nfsmw-drive"
 version = "0.1.0"
-edition = "2021"
-
+edition.workspace = true
 [dependencies]
-nfsmw-viewer = { path = "../nfsmw-viewer" }
-nfsmw-sector-viewer = { path = "../nfsmw-sector-viewer" }
-nfsmw-render = { path = "../nfsmw-render" }
-nfsmw-formats = { path = "../nfsmw-formats" }
-nfsmw-vehicle = { path = "../nfsmw-vehicle" }
-glam = "0.27"
-# 0.15.3's WASAPI fallback casts a thread ID to a HANDLE. Use the supported
-# multimedia scheduling path before callbacks, without application unsafe code.
-cpal = { version = "=0.16.0", default-features = false, features = ["audio_thread_priority"] }
-
-[lints.rust]
-unsafe_code = "forbid"
+rockport-runtime = { path = "../rockport-runtime" }
+[lints]
+workspace = true

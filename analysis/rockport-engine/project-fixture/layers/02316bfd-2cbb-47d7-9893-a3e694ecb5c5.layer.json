@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "02316bfd-2cbb-47d7-9893-a3e694ecb5c5",
+  "name": "Excluded future data",
+  "visible": true,
+  "locked": false,
+  "include_in_play": false,
+  "entities": [
+    {
+      "id": "1db55e26-766f-4399-b493-959a45c076ea",
+      "name": "Future system",
+      "components": {
+        "future.example": {
+          "version": 19,
+          "data": {
+            "opaque": 123456789012345678901234567890
+          }
+        }
+      }
+    }
+  ]
+}

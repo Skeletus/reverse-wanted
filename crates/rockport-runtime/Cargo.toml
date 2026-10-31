@@ -1,0 +1,23 @@
+[package]
+name = "rockport-runtime"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+rockport-desktop = { path = "../rockport-desktop" }
+rockport-document = { path = "../rockport-document" }
+bevy_ecs = { version = "=0.18.1", default-features = false, features = ["std"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+serde_json = "1"
+rockport-assets = { path = "../rockport-assets" }
+rockport-world = { path = "../rockport-world" }
+nfsmw-render = { path = "../nfsmw-render" }
+nfsmw-formats = { path = "../nfsmw-formats" }
+nfsmw-vehicle = { path = "../nfsmw-vehicle" }
+glam = "0.27"
+# 0.15.3's WASAPI fallback casts a thread ID to a HANDLE. Use the supported
+# multimedia scheduling path before callbacks, without application unsafe code.
+cpal = { version = "=0.16.0", default-features = false, features = ["audio_thread_priority"] }
+
+[lints.rust]
+unsafe_code = "forbid"
