@@ -1,0 +1,52 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00779430
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00779430, 00779454]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 M5_0x779430(int param_1)
+
+{
+  int *piVar1;
+  undefined4 uVar2;
+  
+  piVar1 = _DAT_00913be4;
+  while( true ) {
+    if (piVar1 == (int *)0x0) {
+      return 0;
+    }
+    if (*piVar1 == *(int *)(param_1 + 0x34)) break;
+    piVar1 = (int *)piVar1[2];
+  }
+                    /* WARNING: Could not recover jumptable at 0x00779452. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  uVar2 = (*(code *)piVar1[1])();
+  return uVar2;
+}
+
+
+ASSEMBLY AND REFERENCES
+00779430 MOV EAX,[0x00913be4]
+  READ -> 00913be4
+00779435 TEST EAX,EAX
+00779437 MOV EDX,dword ptr [ESP + 0x4]
+0077943b MOV ECX,dword ptr [EDX + 0x34]
+0077943e JZ 0x0077944b
+  CONDITIONAL_JUMP -> 0077944b
+00779440 CMP dword ptr [EAX],ECX
+00779442 JZ 0x0077944e
+  CONDITIONAL_JUMP -> 0077944e
+00779444 MOV EAX,dword ptr [EAX + 0x8]
+00779447 TEST EAX,EAX
+00779449 JNZ 0x00779440
+  CONDITIONAL_JUMP -> 00779440
+0077944b XOR EAX,EAX
+0077944d RET
+0077944e MOV dword ptr [ESP + 0x4],EDX
+00779452 JMP dword ptr [EAX + 0x4]
+
+ENTRY XREFS (bounded to decoded seeds)

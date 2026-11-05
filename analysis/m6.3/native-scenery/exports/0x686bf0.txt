@@ -1,0 +1,51 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00686bf0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00686bf0, 00686c1a]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 __fastcall M5_0x686bf0(int param_1)
+
+{
+  int iVar1;
+  
+  if (*(int *)(param_1 + 0x34) != 0) {
+    iVar1 = func_0x005d51f0(_DAT_0092feb4,_DAT_0092feb4 + _DAT_0092febc * 8,*(int *)(param_1 + 0x34)
+                           );
+    if (iVar1 != 0) {
+      return *(undefined4 *)(iVar1 + 4);
+    }
+  }
+  return 0;
+}
+
+
+ASSEMBLY AND REFERENCES
+00686bf0 MOV EAX,dword ptr [ECX + 0x34]
+00686bf3 TEST EAX,EAX
+00686bf5 JZ 0x00686c18
+  CONDITIONAL_JUMP -> 00686c18
+00686bf7 MOV ECX,dword ptr [0x0092febc]
+  READ -> 0092febc
+00686bfd PUSH EAX
+00686bfe MOV EAX,[0x0092feb4]
+  READ -> 0092feb4
+00686c03 LEA EDX,[EAX + ECX*0x8]
+00686c06 PUSH EDX
+00686c07 PUSH EAX
+00686c08 CALL 0x005d51f0
+  UNCONDITIONAL_CALL -> 005d51f0
+00686c0d ADD ESP,0xc
+00686c10 TEST EAX,EAX
+00686c12 JZ 0x00686c18
+  CONDITIONAL_JUMP -> 00686c18
+00686c14 MOV EAX,dword ptr [EAX + 0x4]
+00686c17 RET
+00686c18 XOR EAX,EAX
+00686c1a RET
+
+ENTRY XREFS (bounded to decoded seeds)

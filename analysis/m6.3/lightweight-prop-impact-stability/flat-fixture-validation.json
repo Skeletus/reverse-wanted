@@ -1,0 +1,34 @@
+{
+  "scope": "Final unaffected-vehicle policy on an explicitly synthetic floor registered as tire support AND body/static geometry. Original BMW/source archetype parameters; diagnostic placements. Not original-world road geometry or synchronized original-game parity.",
+  "vertices": [
+    [
+      -200,
+      0,
+      200
+    ],
+    [
+      200,
+      0,
+      200
+    ],
+    [
+      200,
+      0,
+      -1000
+    ],
+    [
+      -200,
+      0,
+      -1000
+    ]
+  ],
+  "tire_support_triangles": 2,
+  "body_static_triangles": 2,
+  "floor_y": 0,
+  "minimum_recorded_prop_com_y": 0.35554653,
+  "all_60_before_after_runs_have_prop_contacts": true,
+  "all_120_runs_have_zero_bmw_static_contacts": true,
+  "actual_impact_no_prop_exact_paired_ticks": 7200,
+  "far_prop_no_prop_exact_paired_ticks": 7200,
+  "data_sha256": "a9d91c841dc361f982a499d0da9ba509009f6c194f2ed4169b13f41446b3a5d1"
+}

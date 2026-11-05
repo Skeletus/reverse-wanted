@@ -1,0 +1,90 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+0068b9d0 <.text+0x28a9d0>:
+  68b9d0:	c3                   	ret
+  68b9d1:	cc                   	int3
+  68b9d2:	cc                   	int3
+  68b9d3:	cc                   	int3
+  68b9d4:	cc                   	int3
+  68b9d5:	cc                   	int3
+  68b9d6:	cc                   	int3
+  68b9d7:	cc                   	int3
+  68b9d8:	cc                   	int3
+  68b9d9:	cc                   	int3
+  68b9da:	cc                   	int3
+  68b9db:	cc                   	int3
+  68b9dc:	cc                   	int3
+  68b9dd:	cc                   	int3
+  68b9de:	cc                   	int3
+  68b9df:	cc                   	int3
+  68b9e0:	8b 81 84 00 00 00    	mov    eax,DWORD PTR [ecx+0x84]
+  68b9e6:	8b 50 20             	mov    edx,DWORD PTR [eax+0x20]
+  68b9e9:	8b 4c 24 0c          	mov    ecx,DWORD PTR [esp+0xc]
+  68b9ed:	83 c0 20             	add    eax,0x20
+  68b9f0:	89 91 bc 00 00 00    	mov    DWORD PTR [ecx+0xbc],edx
+  68b9f6:	8b 50 04             	mov    edx,DWORD PTR [eax+0x4]
+  68b9f9:	89 91 c0 00 00 00    	mov    DWORD PTR [ecx+0xc0],edx
+  68b9ff:	8b 40 08             	mov    eax,DWORD PTR [eax+0x8]
+  68ba02:	89 81 c4 00 00 00    	mov    DWORD PTR [ecx+0xc4],eax
+  68ba08:	c2 0c 00             	ret    0xc
+  68ba0b:	cc                   	int3
+  68ba0c:	cc                   	int3
+  68ba0d:	cc                   	int3
+  68ba0e:	cc                   	int3
+  68ba0f:	cc                   	int3
+  68ba10:	c2 04 00             	ret    0x4
+  68ba13:	cc                   	int3
+  68ba14:	cc                   	int3
+  68ba15:	cc                   	int3
+  68ba16:	cc                   	int3
+  68ba17:	cc                   	int3
+  68ba18:	cc                   	int3
+  68ba19:	cc                   	int3
+  68ba1a:	cc                   	int3
+  68ba1b:	cc                   	int3
+  68ba1c:	cc                   	int3
+  68ba1d:	cc                   	int3
+  68ba1e:	cc                   	int3
+  68ba1f:	cc                   	int3
+  68ba20:	c3                   	ret
+  68ba21:	cc                   	int3
+  68ba22:	cc                   	int3
+  68ba23:	cc                   	int3
+  68ba24:	cc                   	int3
+  68ba25:	cc                   	int3
+  68ba26:	cc                   	int3
+  68ba27:	cc                   	int3
+  68ba28:	cc                   	int3
+  68ba29:	cc                   	int3
+  68ba2a:	cc                   	int3
+  68ba2b:	cc                   	int3
+  68ba2c:	cc                   	int3
+  68ba2d:	cc                   	int3
+  68ba2e:	cc                   	int3
+  68ba2f:	cc                   	int3
+  68ba30:	8b 44 24 04          	mov    eax,DWORD PTR [esp+0x4]
+  68ba34:	83 f8 40             	cmp    eax,0x40
+  68ba37:	73 0f                	jae    0x68ba48
+  68ba39:	8b 04 85 c8 76 93 00 	mov    eax,DWORD PTR [eax*4+0x9376c8]
+  68ba40:	85 c0                	test   eax,eax
+  68ba42:	74 04                	je     0x68ba48
+  68ba44:	83 c0 48             	add    eax,0x48
+  68ba47:	c3                   	ret
+  68ba48:	33 c0                	xor    eax,eax
+  68ba4a:	c3                   	ret
+  68ba4b:	cc                   	int3
+  68ba4c:	cc                   	int3
+  68ba4d:	cc                   	int3
+  68ba4e:	cc                   	int3
+  68ba4f:	cc                   	int3
+  68ba50:	33 c0                	xor    eax,eax
+  68ba52:	8b 0c 85 c8 76 93 00 	mov    ecx,DWORD PTR [eax*4+0x9376c8]
+  68ba59:	85 c9                	test   ecx,ecx
+  68ba5b:	74 09                	je     0x68ba66
+  68ba5d:	40                   	inc    eax
+  68ba5e:	83                   	.byte 0x83
+  68ba5f:	f8                   	clc

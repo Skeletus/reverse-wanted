@@ -29,6 +29,8 @@ pub struct Diagnostics {
 }
 
 pub struct Realtime {
+    environment: Option<crate::audio_environment::EnvironmentRenderer>,
+    environment_sender: Option<crate::audio_environment::EnvironmentSender>,
     pub mixer: Mixer,
     pub source_description: String,
     mailbox: Arc<Mailbox>,
@@ -118,7 +120,17 @@ impl Realtime {
         };
         let source_description = format!("{source_description} CAR_TRANNY enabled={tranny_enabled}: separate native speed/shift-controlled three-player graph; centered listener/open-air adapters.");
         let last_packet = Self::wheel_packet(initial, surface_class);
+        let (environment, environment_sender) =
+            match crate::audio_environment::EnvironmentRenderer::load(root, sample_rate) {
+                Ok((renderer, sender)) => (Some(renderer), Some(sender)),
+                Err(error) => {
+                    eprintln!("Environmental audio unavailable: {error}");
+                    (None, None)
+                }
+            };
         Ok(Self {
+            environment,
+            environment_sender,
             mixer,
             source_description,
             mailbox,
@@ -383,6 +395,10 @@ impl Render for Realtime {
             self.resetting = true;
         }
         self.mixer.paused(self.state.paused || self.resetting);
+        if let Some(environment) = &mut self.environment {
+            environment.set_paused(self.state.paused || self.resetting);
+            environment.begin_buffer();
+        }
     }
     fn next_stereo(&mut self) -> [f32; 2] {
         if self.resetting && self.mixer.silent() {
@@ -401,6 +417,10 @@ impl Render for Realtime {
                     ),
                 ));
             self.mixer.reset(rpm);
+            if let Some(environment) = &mut self.environment {
+                environment.reset();
+                environment.set_paused(self.state.paused);
+            }
             self.skid_controller.reset();
             self.engine_bank.reset();
             if let Some(controller) = &mut self.tranny_bank {
@@ -438,29 +458,58 @@ impl Render for Realtime {
             }
             self.skid_clock += 50;
         }
-        self.mixer.next_stereo()
+        let mut pair = self.mixer.next_stereo();
+        if let Some(environment) = &mut self.environment {
+            let effect = environment.next_stereo();
+            if effect != [0.; 2] {
+                pair[0] += effect[0];
+                pair[1] += effect[1];
+            }
+        }
+        pair
     }
 }
 
 pub struct Audio {
+    environment_sender: Option<crate::audio_environment::EnvironmentSender>,
+    glass_profile: Option<crate::audio_environment::GlassAudioProfile>,
     mailbox: Arc<Mailbox>,
     output: Output,
     diagnostics: Arc<Diagnostics>,
 }
 impl Audio {
     pub fn start(root: &Path, initial: State) -> Result<Self, String> {
+        Self::start_with_master(root, initial, crate::audio_output::MasterGain::new(1.))
+    }
+    pub fn start_with_master(
+        root: &Path,
+        initial: State,
+        master: crate::audio_output::MasterGain,
+    ) -> Result<Self, String> {
         let mailbox = Arc::new(Mailbox::new(initial));
         let diagnostics = Arc::new(Diagnostics::default());
         let mut source_description = String::new();
-        let output = Output::start(|rate| {
-            let renderer =
-                Realtime::load(root, rate, mailbox.clone(), initial, diagnostics.clone())?;
-            source_description.clone_from(&renderer.source_description);
-            Ok(renderer)
-        })?;
+        let mut environment_sender = None;
+        let output = Output::start_with_master(
+            |rate| {
+                let renderer =
+                    Realtime::load(root, rate, mailbox.clone(), initial, diagnostics.clone())?;
+                source_description.clone_from(&renderer.source_description);
+                environment_sender = renderer.environment_sender.clone();
+                Ok(renderer)
+            },
+            master,
+        )?;
         println!("Vehicle audio: {}. Original BMW profile/player RPM Bezier, ordinary audio shifting, native dual-Ginsu, float-decoded CAR66 and original CAR_TRANNY; host control clock60Hz. Evidence and remaining dependencies: analysis/m5/vehicle-audio-whine-pass.md", output.description);
         println!("{source_description}");
         Ok(Self {
+            environment_sender,
+            glass_profile: crate::audio_environment::GlassAudioProfile::load(root, 1)
+                .map_err(|error| {
+                    eprintln!("Original glass audio mapping unavailable: {error}");
+                    error
+                })
+                .ok(),
             mailbox,
             output,
             diagnostics,
@@ -468,6 +517,29 @@ impl Audio {
     }
     pub fn publish(&self, state: State) {
         self.mailbox.publish(state);
+    }
+    pub fn reset_environment(&mut self) {
+        if let Some(profile) = &mut self.glass_profile {
+            profile.reset();
+        }
+    }
+    /// Original glass sample selection/graph with the existing centered/open-air
+    /// host transport boundary. Native spatial/channel policy is not claimed.
+    pub fn glass_impact(&mut self, position: [f32; 3], strength: f32) -> Result<bool, String> {
+        let (Some(profile), Some(sender)) = (&mut self.glass_profile, &self.environment_sender)
+        else {
+            return Ok(false);
+        };
+        let controls = crate::audio_environment_event::EnvironmentOwnerControls {
+            gain_q15: 32767,
+            pitch_offset_q12: 0,
+            pan_offset: 0,
+            raw_control7: 0,
+        };
+        let strength = profile.strength_for_magnitude(strength).ok_or("invalid glass effect magnitude")?;
+        Ok(profile
+            .prepare_glass(position, strength, controls, [1.; 2])?
+            .is_some_and(|request| sender.publish(request)))
     }
     pub fn telemetry(&self) -> String {
         let d = &self.diagnostics;

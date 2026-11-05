@@ -1,0 +1,96 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00486da0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00486da0, 00486e24]]
+Type provenance: No analyst type refinements
+
+
+void __thiscall
+M5_0x486da0(int param_1,float *param_2,float *param_3,undefined4 param_4,float *param_5,
+           float *param_6)
+
+{
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  float fVar7;
+  float fVar8;
+  
+  fVar1 = *(float *)(param_1 + 0xd4);
+  *param_5 = fVar1 * *param_2;
+  param_5[1] = fVar1 * param_2[1];
+  param_5[2] = fVar1 * param_2[2];
+  fVar1 = *param_2;
+  fVar2 = param_3[2];
+  fVar3 = *param_3;
+  fVar4 = param_2[2];
+  fVar5 = param_2[1];
+  fVar6 = *param_3;
+  fVar7 = param_3[1];
+  fVar8 = *param_2;
+  *param_6 = param_3[1] * param_2[2] - param_2[1] * param_3[2];
+  param_6[1] = fVar1 * fVar2 - fVar3 * fVar4;
+  param_6[2] = fVar5 * fVar6 - fVar7 * fVar8;
+  func_0x00401670(param_6,param_4,param_6);
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+00486da0 SUB ESP,0xc
+00486da3 FLD float ptr [ECX + 0xd4]
+00486da9 MOV EAX,dword ptr [ESP + 0x10]
+00486dad MOV ECX,dword ptr [ESP + 0x1c]
+00486db1 FLD ST0
+00486db3 FMUL float ptr [EAX]
+00486db5 FSTP float ptr [ECX]
+00486db7 FLD ST0
+00486db9 FMUL float ptr [EAX + 0x4]
+00486dbc FSTP float ptr [ECX + 0x4]
+00486dbf FMUL float ptr [EAX + 0x8]
+00486dc2 FSTP float ptr [ECX + 0x8]
+00486dc5 MOV ECX,dword ptr [ESP + 0x14]
+00486dc9 FLD float ptr [ECX + 0x4]
+00486dcc FMUL float ptr [EAX + 0x8]
+00486dcf FLD float ptr [EAX + 0x4]
+00486dd2 FMUL float ptr [ECX + 0x8]
+00486dd5 FSUBP
+00486dd7 FSTP float ptr [ESP]
+00486dda MOV EDX,dword ptr [ESP]
+00486ddd FLD float ptr [EAX]
+00486ddf FMUL float ptr [ECX + 0x8]
+00486de2 FLD float ptr [ECX]
+00486de4 FMUL float ptr [EAX + 0x8]
+00486de7 FSUBP
+00486de9 FSTP float ptr [ESP + 0x4]
+00486ded FLD float ptr [EAX + 0x4]
+00486df0 FMUL float ptr [ECX]
+00486df2 FLD float ptr [ECX + 0x4]
+00486df5 FMUL float ptr [EAX]
+00486df7 MOV EAX,dword ptr [ESP + 0x20]
+00486dfb MOV ECX,EAX
+00486dfd MOV dword ptr [ECX],EDX
+00486dff MOV EDX,dword ptr [ESP + 0x4]
+00486e03 FSUBP
+00486e05 MOV dword ptr [ECX + 0x4],EDX
+00486e08 PUSH EAX
+00486e09 FSTP float ptr [ESP + 0xc]
+00486e0d MOV EDX,dword ptr [ESP + 0xc]
+00486e11 MOV dword ptr [ECX + 0x8],EDX
+00486e14 MOV ECX,dword ptr [ESP + 0x1c]
+00486e18 PUSH ECX
+00486e19 PUSH EAX
+00486e1a CALL 0x00401670
+  UNCONDITIONAL_CALL -> 00401670
+00486e1f ADD ESP,0x18
+00486e22 RET 0x14
+
+ENTRY XREFS (bounded to decoded seeds)
+00489973 UNCONDITIONAL_CALL
+0048999c UNCONDITIONAL_CALL
+00489c80 UNCONDITIONAL_CALL
+00489ca9 UNCONDITIONAL_CALL

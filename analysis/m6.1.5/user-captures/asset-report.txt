@@ -3,7 +3,7 @@ Original assets; independent Rust runtime.
 Collision triangles: 3659. Car render parts: 70. Body ground lift: 0.0600.
 Wheelbase 2.7300, track 1.8200, radius 0.3300 from original BMW attribute data.
 Driving dynamics, collision selection and chase camera are provisional reconstruction rules; original behavioral equivalence is not established.
-Original CARP collision strips supply wheel support and surface keys. Host spatial selection and render-based chassis/camera obstacles remain approximate; convex collision records are unresolved. All scene data is local/read-only.
+Original CARP collision strips supply wheel support and surface keys. M6.2 decodes original wall rectangles and uses a provisional swept oriented chassis and impulse response. Camera obstruction still uses visual meshes; native impact parity remains unmeasured. All scene data is local/read-only.
 
 Rockport section 141
 Stream offset 0x95d0800, bytes 207200
@@ -149,7 +149,7 @@ Original engine layout 0x132f0, transmission layout 0x1e7ac, pvehicle layout 0x2
 Base torque lb-ft [170.0, 251.0, 340.0, 428.0, 467.0, 452.0, 411.0, 375.0, 350.0]; sample RPM range 800..9500, native input clamp 8500.
 Original forward ratios [4.1, 2.53, 1.67, 1.23, 1.0, 0.83], reverse 3.2, final drive 3.4.
 Mass 1300kg is verified through the racer rigid-body initializer; drivetrain efficiency 0.85 remains provisional. Shifting, grip and response policies are not native-equivalent.
-Native BMW body: pvehicle layout 0x2eb00, collision key 0xcae3e635, GLOBALB model record 0x2340b0; signed bounds [938, 621, 2284], half-extents [0.938, 0.62100005, 2.2840002]. Mass 1300, inertia scales [1.0, 2.0, 1.0], local inertia [2427.6624, 5283.6343, 548.3769]; inherited racers rigidbodyspecs layout 0x119e0, initial local COM [0.0, 0.0, 0.0]. Consumers 0x689820/0x685240/0x6e8f50/0x6b59f0; x87 bit parity and matched driving parity unmeasured.
+Native BMW body: pvehicle layout 0x2eb00, collision key 0xcae3e635, GLOBALB model record 0x2340b0; signed bounds [938, 621, 2284], half-extents [0.938, 0.62100005, 2.2840002]. Mass 1300, inertia scales [1.0, 2.0, 1.0], local inertia [2427.6624, 5283.6343, 548.3769]; inherited racers rigidbodyspecs layout 0x119e0, initial local COM [0.0, 0.0, 0.0]. 8 original world-contact child primitives; box padding Vec3(0.0, 0.0, 0.0). Consumers 0x689820/0x685240/0x6e8f50/0x6b59f0/0x672050/0x66a890/0x6a6da0; x87 bit parity and matched driving parity unmeasured.
 
 Native tire/suspension force inputs loaded. Spatial triangle selection and missing-material mapping use declared host adapters (original fallback material 0x90a4d09a). Runtime-only tire globals use retained initialized samples; driving parity unmeasured.
 Camera index2: ECAR field0x0c2da793, inherited through[4e085fb3, a6abc921, eec2271a]; camerainfo node0xc6eceb8c, layout file0x2b0b0; ChaseProfile { index: 2, distance: -4.7, lateral_offset: 0.0, height: 1.62, pitch_degrees: 0.0, fov_degrees: 78.0, acceleration_up: true }; other state+dc parameter0.5.

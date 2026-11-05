@@ -47,7 +47,7 @@ fn publish_headless(stream: &mut crate::streaming::Streaming) {
         .iter()
         .filter_map(|u| match u {
             SceneUpdate::Load { id, .. } | SceneUpdate::PreparedLoad { id, .. } => Some(*id),
-            SceneUpdate::Unload { .. } | SceneUpdate::Visibility { .. } => None,
+            SceneUpdate::Unload { .. } | SceneUpdate::Visibility { .. } | SceneUpdate::InstanceTransforms { .. } | SceneUpdate::Particles { .. } => None,
         })
         .collect();
     stream.mark_visual_ready(&ids);

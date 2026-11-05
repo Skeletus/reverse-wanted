@@ -170,10 +170,16 @@ pub struct SectorLoader {
     texture_packs: Vec<(usize, Vec<u8>)>,
     resource_index: Option<ResourceIndex>,
     global_textures: Vec<u8>,
+    prop_catalog: Arc<crate::props::PropCatalog>,
+    last_prop_registrations: Option<(u32, Vec<crate::props::OriginalProp>)>,
 }
 impl SectorLoader {
     pub fn new(root: &Path) -> Result<Self> {
         let track = std::fs::read(root.join("TRACKS/L2RA.BUN"))?;
+        let prop_catalog = Arc::new(crate::props::PropCatalog::from_sources(
+            &track,
+            &std::fs::read(root.join("GLOBAL/attributes.bin"))?,
+        )?);
         let mut file = File::open(root.join("TRACKS/STREAML2RA.BUN"))?;
         let directory = scenery::directory(&track, file.metadata()?.len() as usize)?;
         let global = directory
@@ -221,7 +227,33 @@ impl SectorLoader {
             texture_packs,
             resource_index: None,
             global_textures: std::fs::read(root.join("GLOBAL/GLOBALB.BUN"))?,
+            prop_catalog,
+            last_prop_registrations: None,
         })
+    }
+    /// Immutable verified archetypes and exact original handle table.
+    pub fn prop_catalog(&self) -> Arc<crate::props::PropCatalog> {
+        Arc::clone(&self.prop_catalog)
+    }
+    /// Metadata only. The same exact visual identity gates mesh tagging in load.
+    pub fn load_prop_registrations(&mut self, sector: u32) -> Result<Vec<crate::props::OriginalProp>> {
+        if let Some((loaded, records)) = &self.last_prop_registrations {
+            if *loaded == sector {
+                return Ok(records.clone());
+            }
+        }
+        let section = self
+            .directory
+            .iter()
+            .find(|s| s.id == sector)
+            .ok_or("prop section absent")?
+            .clone();
+        let bytes = read_region(&mut self.file, section.stream_offset, section.stream_bytes)?;
+        let records = self
+            .prop_catalog
+            .sector_records(sector, &bytes, section.stream_offset)?;
+        self.last_prop_registrations = Some((sector, records.clone()));
+        Ok(records)
     }
     // Cross-sector resources share keys but may be stored outside global packs.
     fn ensure_resource_index(&mut self) -> Result<()> {
@@ -397,6 +429,15 @@ impl SectorLoader {
         )?;
         let _parse_profile = nfsmw_render::profile::span("assets.scenery_parse");
         let scenery = scenery::parse(&bytes, selected.stream_offset)?;
+        let prop_batch = self
+            .prop_catalog
+            .sector_records_with_diagnostics(sector, &bytes, selected.stream_offset)?;
+        let prop_visuals: HashSet<_> = prop_batch
+            .props
+            .iter()
+            .map(|prop| (prop.identity.scene_id, prop.identity.placement_index))
+            .collect();
+        self.last_prop_registrations = Some((sector, prop_batch.props));
         drop(_parse_profile);
         if scenery.is_empty() {
             return Err("selected section has no scenery".into());
@@ -408,7 +449,7 @@ impl SectorLoader {
         let shared: HashMap<_, _> = shared_solids.iter().map(|s| (s.key, s)).collect();
         let mut decoded = HashMap::new();
         let mut omitted = HashSet::new();
-        let mut limitations = Vec::new();
+        let mut limitations = prop_batch.diagnostics;
         let mut needed = HashSet::new();
         for scene in &scenery {
             for p in &scene.placements {
@@ -729,8 +770,15 @@ impl SectorLoader {
                     }
                     meshes.push(Mesh {
                         name: format!(
-                            "{}:{instance}:{}:{}",
-                            scene.section_id, solid.name, draw.name
+                            "{}:{instance}:{}:{}{}",
+                            scene.section_id,
+                            solid.name,
+                            draw.name,
+                            if prop_visuals.contains(&(scene.section_id, instance)) {
+                                ":m63"
+                            } else {
+                                ""
+                            }
                         ),
                         vertices,
                         indices,
@@ -787,6 +835,37 @@ pub fn load(root: &Path, sector: u32) -> Result<(Scene, String, [f32; 3])> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    #[ignore = "requires original installed game assets"]
+    fn original_prop_draws_keep_exact_ownership_and_unsupported_scales() {
+        let root = std::env::var_os("NFS_MW_ROOT").expect("set NFS_MW_ROOT");
+        let mut loader = SectorLoader::new(Path::new(&root)).unwrap();
+        for sector in [171, 1848] {
+            let (scene, report, _) = loader.load(sector).unwrap();
+            let props = loader.load_prop_registrations(sector).unwrap();
+            let identities: HashSet<_> = props
+                .iter()
+                .map(|p| (p.identity.scene_id, p.identity.placement_index))
+                .collect();
+            let mut observed = HashSet::new();
+            for mesh in scene.meshes {
+                let mut parts = mesh.name.split(':');
+                let identity = (
+                    parts.next().unwrap().parse::<u32>().unwrap(),
+                    parts.next().unwrap().parse::<usize>().unwrap(),
+                );
+                assert_eq!(mesh.name.ends_with(":m63"), identities.contains(&identity));
+                if mesh.name.ends_with(":m63") {
+                    observed.insert(identity);
+                }
+            }
+            assert_eq!(observed, identities);
+            if sector == 1848 {
+                assert!(report.contains("unsupported prop scale preserved visually"));
+            }
+        }
+    }
 
     #[test]
     #[ignore = "requires original installed game assets"]

@@ -1,0 +1,77 @@
+{
+  "sha256": "80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c",
+  "strings": {
+    "RBSmackable": [
+      {
+        "address": "0x8aaa04",
+        "raw_pointer_occurrences_not_verified_xrefs": [
+          "0x688c7a",
+          "0x8878d1"
+        ]
+      }
+    ],
+    "SimpleRigidBody": [
+      {
+        "address": "0x8aa4cc",
+        "raw_pointer_occurrences_not_verified_xrefs": [
+          "0x684d2f",
+          "0x6873bd",
+          "0x688b15",
+          "0x887ec1"
+        ]
+      }
+    ],
+    "RigidBody": [
+      {
+        "address": "0x8aa4d2",
+        "raw_pointer_occurrences_not_verified_xrefs": []
+      },
+      {
+        "address": "0x8aaa10",
+        "raw_pointer_occurrences_not_verified_xrefs": [
+          "0x688c2b",
+          "0x887dd1",
+          "0x887ded",
+          "0x887e81"
+        ]
+      }
+    ],
+    "Smackable": [
+      {
+        "address": "0x8a75de",
+        "raw_pointer_occurrences_not_verified_xrefs": []
+      },
+      {
+        "address": "0x8a7c9c",
+        "raw_pointer_occurrences_not_verified_xrefs": [
+          "0x63b499",
+          "0x63b8f0",
+          "0x67779b",
+          "0x688e66",
+          "0x887891"
+        ]
+      },
+      {
+        "address": "0x8aa9f7",
+        "raw_pointer_occurrences_not_verified_xrefs": []
+      },
+      {
+        "address": "0x8aaa06",
+        "raw_pointer_occurrences_not_verified_xrefs": []
+      }
+    ],
+    "smackable": []
+  },
+  "call_candidates": {
+    "0x688660": [
+      "0x6897db"
+    ],
+    "0x669910": [
+      "0x6887ce"
+    ]
+  },
+  "0x8aa4cc": "SimpleRigidBody",
+  "0x8aaa04": "RBSmackable",
+  "0x8aaa10": "RigidBody",
+  "0x8aa9f0": "EffectsSmackable"
+}

@@ -3,10 +3,16 @@ mod audio;
 mod audio_assets;
 mod audio_bank_mix;
 mod audio_engine_bank;
+pub mod audio_environment_bank;
+pub mod audio_environment_event;
+pub mod audio_environment;
+pub mod destruction;
+pub mod prop_effect_dispatch;
 mod audio_ginsu;
 mod audio_mix;
 mod audio_native;
 mod audio_output;
+pub use audio_output::MasterGain;
 mod audio_scenarios;
 mod audio_shift;
 mod audio_shift_assets;
@@ -19,6 +25,7 @@ mod camera_framing;
 mod camera_profile;
 mod camera_scenarios;
 mod cli;
+pub mod collision_inspection;
 pub mod drive;
 mod ground_contract_scenarios;
 mod ground_materials;
@@ -33,6 +40,8 @@ mod native_chase;
 mod native_handling;
 mod powertrain;
 pub mod project;
+pub mod project_colliders;
+pub mod project_props;
 mod rockport_validation;
 mod roll_captures;
 mod roll_scenarios;
@@ -47,3 +56,7 @@ pub fn run_cli() -> Result<(), Box<dyn std::error::Error>> {
         cli::run()
     }
 }
+pub mod props;
+pub mod fragment_effects;
+pub mod environment_particles;
+mod particle_render;

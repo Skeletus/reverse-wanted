@@ -1,0 +1,33 @@
+{
+  "scope": "Accepted synthetic planar-road fixture. Same two triangles registered as tire support AND explicit body/static geometry. Original BMW/source archetype; diagnostic placements. Not original-world road geometry or original-game parity.",
+  "vertices": [
+    [
+      -200,
+      0,
+      200
+    ],
+    [
+      200,
+      0,
+      200
+    ],
+    [
+      200,
+      0,
+      -1000
+    ],
+    [
+      -200,
+      0,
+      -1000
+    ]
+  ],
+  "tire_support_triangles": 2,
+  "body_static_triangles": 2,
+  "floor_y": 0,
+  "minimum_recorded_prop_com_y": 0.36979488,
+  "all_60_before_after_runs_have_prop_contacts": true,
+  "all_120_runs_have_zero_bmw_static_contacts": true,
+  "far_prop_no_prop_bit_equal_ticks": 7200,
+  "data_sha256": "52b69ca47381bd54226cb488b6ebfaa6c28f425148ad66972e9f9452c31a844c"
+}

@@ -32,6 +32,13 @@ preserves the selected mode. See the [manual transmission evidence](analysis/m5/
 and [recording analysis](analysis/m5/gameplay-video/README.md). Suspension and map
 boundaries are unchanged; original handling parity remains unmeasured.
 
+Rockport Editor's **Audio** menu provides **Master Volume** (0–100%, default
+50%) and **Mute/Unmute**, available during Play and Pause. Changes take effect
+at the audio output with a short click-free ramp; muting preserves the selected
+volume. Preferences are saved separately from projects in
+`%APPDATA%/RockportEditor/audio.json` on Windows. All existing game sounds share
+the final output gain; original assets and relative mix levels are unchanged.
+
 M5 vehicle audio now connects the original BMW-selected Ginsu recordings,
 the recovered eight-player CAR66 engine bank and skid-bank controls to the
 simulated drivetrain and wheel state. Interactive

@@ -1,0 +1,39 @@
+{
+  "controlled_cases_each": 90,
+  "identical_physical_mass_inertia": true,
+  "single_light_max_before_peak_yaw": 0.33566564,
+  "single_light_max_after_peak_yaw": 0.022661388,
+  "row5_max_before_peak_yaw": 0.49944755,
+  "row5_max_after_peak_yaw": 0.0324196,
+  "first_light_pair_yaw_ratio_minmax": [
+    0.06667561240520795,
+    0.06705836158217818
+  ],
+  "first_light_prop_launch_ratio_minmax": [
+    1.0001341655214775,
+    1.0058754637565357
+  ],
+  "first_light_impulse_ratio_minmax": [
+    1.0001341655214773,
+    1.0058754538522132
+  ],
+  "assertions_passed": [
+    "physical masses/inertias unchanged",
+    "first-pair yaw ratio equals impulse ratio / recovered yaw contact inertia scale15",
+    "light prop first-launch speed and angular impulse retain at least90percent",
+    "heavy controls retain stronger first-contact yaw feedback",
+    "equal/opposite pair linear impulses",
+    "at most one contact per prop per tick; one normal iteration",
+    "controlled after replay byte-identical"
+  ],
+  "mirror_first_yaw_abs_error": 0.038838037,
+  "mirror_peak_yaw_abs_error": 0.04984993699999999,
+  "deterministic_repeat_sha256": "90d7e87577c87f21f11789f6e64ef2e0c3e06b7a4475cc840ade7d91b41171f7",
+  "accepted_input_sha256": {
+    "before-controlled.json": "bbe94888cd7a506a09582c0637791974b4188a118d067ccfdba97701e8533852",
+    "after-controlled.json": "90d7e87577c87f21f11789f6e64ef2e0c3e06b7a4475cc840ade7d91b41171f7"
+  },
+  "mirror_single_first_yaw_error": 0.0058529540000000005,
+  "mirror_row5_first_yaw_error": 0.0058529540000000005,
+  "mirror_heavy_control_first_yaw_error": 0.038838037
+}

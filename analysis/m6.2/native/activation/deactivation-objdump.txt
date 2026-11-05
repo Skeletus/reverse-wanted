@@ -1,0 +1,51 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+0072c620 <.text+0x32b620>:
+  72c620:	56                   	push   esi
+  72c621:	8b 35 4c b2 9a 00    	mov    esi,DWORD PTR ds:0x9ab24c
+  72c627:	81 fe 4c b2 9a 00    	cmp    esi,0x9ab24c
+  72c62d:	74 27                	je     0x72c656
+  72c62f:	8b 44 24 08          	mov    eax,DWORD PTR [esp+0x8]
+  72c633:	39 46 08             	cmp    DWORD PTR [esi+0x8],eax
+  72c636:	74 0c                	je     0x72c644
+  72c638:	8b 36                	mov    esi,DWORD PTR [esi]
+  72c63a:	81 fe 4c b2 9a 00    	cmp    esi,0x9ab24c
+  72c640:	75 f1                	jne    0x72c633
+  72c642:	5e                   	pop    esi
+  72c643:	c3                   	ret
+  72c644:	8b ce                	mov    ecx,esi
+  72c646:	e8 e5 f3 ff ff       	call   0x72ba30
+  72c64b:	0f bf 46 0c          	movsx  eax,WORD PTR [esi+0xc]
+  72c64f:	c6 80 60 21 90 00 00 	mov    BYTE PTR [eax+0x902160],0x0
+  72c656:	5e                   	pop    esi
+  72c657:	c3                   	ret
+  72c658:	cc                   	int3
+  72c659:	cc                   	int3
+  72c65a:	cc                   	int3
+  72c65b:	cc                   	int3
+  72c65c:	cc                   	int3
+  72c65d:	cc                   	int3
+  72c65e:	cc                   	int3
+  72c65f:	cc                   	int3
+  72c660:	56                   	push   esi
+  72c661:	8b 35 4c b2 9a 00    	mov    esi,DWORD PTR ds:0x9ab24c
+  72c667:	81 fe 4c b2 9a 00    	cmp    esi,0x9ab24c
+  72c66d:	74 2b                	je     0x72c69a
+  72c66f:	90                   	nop
+  72c670:	0f bf 46 0c          	movsx  eax,WORD PTR [esi+0xc]
+  72c674:	8a 88 60 21 90 00    	mov    cl,BYTE PTR [eax+0x902160]
+  72c67a:	84 c9                	test   cl,cl
+  72c67c:	74 12                	je     0x72c690
+  72c67e:	8b ce                	mov    ecx,esi
+  72c680:	e8 ab f3 ff ff       	call   0x72ba30
+  72c685:	0f bf 4e 0c          	movsx  ecx,WORD PTR [esi+0xc]
+  72c689:	c6 81 60 21 90 00 00 	mov    BYTE PTR [ecx+0x902160],0x0
+  72c690:	8b 36                	mov    esi,DWORD PTR [esi]
+  72c692:	81 fe 4c b2 9a 00    	cmp    esi,0x9ab24c
+  72c698:	75 d6                	jne    0x72c670
+  72c69a:	5e                   	pop    esi
+  72c69b:	c3                   	ret

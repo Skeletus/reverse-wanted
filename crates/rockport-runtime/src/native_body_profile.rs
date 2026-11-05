@@ -1,4 +1,6 @@
 //! Checked race BMW native rigid-body inputs. See analysis/m5/rigidbody-findings.md.
+use glam::{Quat, Vec3};
+use nfsmw_vehicle::static_collision::Primitive;
 use std::error::Error;
 
 type Result<T> = std::result::Result<T, Box<dyn Error>>;
@@ -8,7 +10,11 @@ pub(crate) struct NativeBodyProfile {
     pub mass: f32,
     pub half_extents: [f32; 3],
     pub local_inertia: [f32; 3],
+    pub prop_collision_response: nfsmw_vehicle::dynamic_props::CollisionResponse,
     pub local_com: [f32; 3],
+    /// Original world-contact child volumes (672050 -> 66a890 -> 6a6da0).
+    pub collision_primitives: Vec<Primitive>,
+    pub ground_probes: Vec<Vec3>,
 }
 
 fn region(b: &[u8], p: usize, n: usize) -> Result<&[u8]> {
@@ -140,7 +146,7 @@ impl<'a> Attributes<'a> {
     }
 }
 
-fn collision_model(b: &[u8], key: u32) -> Result<([i16; 3], usize)> {
+fn collision_model(b: &[u8], key: u32) -> Result<([i16; 3], usize, usize, usize)> {
     if b.len() > 64 * 1024 * 1024 {
         return Err("native collision container too large".into());
     }
@@ -183,7 +189,7 @@ fn collision_model(b: &[u8], key: u32) -> Result<([i16; 3], usize)> {
                         let values = std::array::from_fn(|i| {
                             i16::from_le_bytes([raw[i * 2], raw[i * 2 + 1]])
                         });
-                        found = Some((values, first));
+                        found = Some((values, first, count, stop));
                     }
                 }
                 child = stop;
@@ -192,6 +198,120 @@ fn collision_model(b: &[u8], key: u32) -> Result<([i16; 3], usize)> {
         p = end;
     }
     found.ok_or_else(|| "BMW native collision model missing".into())
+}
+
+fn signed_word(b: &[u8], offset: usize) -> Result<i16> {
+    Ok(i16::from_le_bytes(region(b, offset, 2)?.try_into()?))
+}
+
+/// 66a730 selects the extra point list by the signed byte at child +0x17.
+/// The BMW's child list is already in body space (66a890 child branch).
+fn ground_probes(model: &[u8], count: usize) -> Result<Vec<Vec3>> {
+    let parent = region(model, 0, 0x30)?;
+    let start = usize::try_from(signed_word(parent, 0x1e)?)?;
+    let end = start + usize::from(parent[0x16]);
+    if end > count {
+        return Err("collision child index outside model".into());
+    }
+    let mut lists = count * 0x30;
+    let list_count = word(model, lists)? as usize;
+    lists += 0x10;
+    let mut probes = Vec::new();
+    for index in 0..list_count {
+        let len = word(model, lists)? as usize;
+        let points = lists + 0x10;
+        let bytes = len.checked_mul(0x10).ok_or("ground probe list size overflow")?;
+        region(model, points, bytes)?;
+        for child in start..end {
+            let record = region(model, child * 0x30, 0x30)?;
+            if record[0xe] & 0x30 != 0x10 || usize::from(record[0x17]) != index {
+                continue;
+            }
+            if len == 0 || len > 16 || !probes.is_empty() {
+                return Err("unsupported BMW ground probe layout".into());
+            }
+            for offset in (points..points + bytes).step_by(0x10) {
+                probes.push(Vec3::new(
+                    scalar(model, offset)?,
+                    scalar(model, offset + 4)?,
+                    scalar(model, offset + 8)?,
+                ));
+            }
+        }
+        lists = points + bytes;
+    }
+    if probes.is_empty() {
+        return Err("BMW ground probe list missing".into());
+    }
+    Ok(probes)
+}
+
+/// Decode world-contact children only. Raw flag2 maps to runtime flag1;
+/// raw flag1 disables participation and raw flag20 excludes child construction.
+/// The separately registered extra mesh (flag10) is not relabeled a body volume.
+fn world_primitives(b: &[u8], first: usize, count: usize, padding: Vec3) -> Result<Vec<Primitive>> {
+    let parent = region(b, first, 0x30)?;
+    let child_count = parent[0x16] as usize;
+    let child_start = signed_word(parent, 0x1e)?;
+    if child_count == 0 || child_start < 0 {
+        return Err("BMW world collision child list absent".into());
+    }
+    let start = child_start as usize;
+    let end = start
+        .checked_add(child_count)
+        .ok_or("collision child index overflow")?;
+    if end > count {
+        return Err("collision child index outside model".into());
+    }
+    let mut result = Vec::new();
+    for index in start..end {
+        let record = region(b, first + index * 0x30, 0x30)?;
+        let flags = u16::from_le_bytes(record[14..16].try_into()?);
+        if flags & 2 == 0 || flags & (1 | 0x20) != 0 {
+            continue;
+        }
+        let center = Vec3::new(
+            signed_word(record, 8)? as f32 * 0.001,
+            signed_word(record, 10)? as f32 * 0.001,
+            signed_word(record, 12)? as f32 * 0.001,
+        );
+        if flags & 0x40 != 0 {
+            let half = Vec3::new(
+                signed_word(record, 16)? as f32 * 0.001,
+                signed_word(record, 18)? as f32 * 0.001,
+                signed_word(record, 20)? as f32 * 0.001,
+            ) + padding;
+            // Original float896ab8 = 1/32767, x/y/z/w packed quaternion.
+            let q = Quat::from_xyzw(
+                signed_word(record, 0)? as f32 / 32767.,
+                signed_word(record, 2)? as f32 / 32767.,
+                signed_word(record, 4)? as f32 / 32767.,
+                signed_word(record, 6)? as f32 / 32767.,
+            );
+            if !half.is_finite() || half.min_element() <= 0. || q.length_squared() < 1e-8 {
+                return Err("invalid BMW child box".into());
+            }
+            result.push(Primitive::Box {
+                center,
+                rotation: q.normalize(),
+                half,
+            });
+        } else if flags & 0x80 != 0 {
+            // 66a890 passes the float at+20, not the quantized extent, to
+            // 6a6da0 ->699e50. Retain the full original sphere radius precision.
+            let radius = scalar(record, 0x20)?;
+            if radius <= 0. {
+                return Err("invalid BMW child sphere".into());
+            }
+            result.push(Primitive::Sphere { center, radius });
+        } else {
+            return Err("unsupported BMW world-contact child primitive".into());
+        }
+    }
+    if result.is_empty() {
+        return Err("BMW has no supported world-contact child primitives".into());
+    }
+    Ok(result)
 }
 
 pub(crate) fn read(attributes: &[u8], global_b: &[u8]) -> Result<(NativeBodyProfile, String)> {
@@ -203,7 +323,7 @@ pub(crate) fn read(attributes: &[u8], global_b: &[u8]) -> Result<(NativeBodyProf
         scalar(pvehicle, 4)?,
         scalar(pvehicle, 8)?,
     ];
-    let (encoded, model_offset) = collision_model(global_b, key)?;
+    let (encoded, model_offset, model_count, model_end) = collision_model(global_b, key)?;
     let half_extents = nfsmw_vehicle::native_rigidbody::native_model_half_extents(encoded);
     if mass <= 0. || half_extents.iter().chain(scales.iter()).any(|v| *v <= 0.) {
         return Err("invalid native body mass/extents/inertia scale".into());
@@ -214,13 +334,29 @@ pub(crate) fn read(attributes: &[u8], global_b: &[u8]) -> Result<(NativeBodyProf
         return Err("invalid native body inertia".into());
     }
     let (local_com, com_offset) = Attributes::new(attributes)?.bmw_com()?;
+    let (specs, _) = crate::powertrain::record_layout(attributes, 0xa6abc921, 0x7c90bb38, 0x40)?;
+    // 698650 calls the dynamic-pair +38 hook (6982a0), which copies these
+    // contact inertia coefficients. The static-wall +34 hook is distinct.
+    let prop_collision_response = nfsmw_vehicle::dynamic_props::CollisionResponse {
+        inertia_scale: Vec3::new(scalar(specs, 0x30)?, scalar(specs, 0x34)?, scalar(specs, 0x38)?),
+    };
+    if !prop_collision_response.valid_for_inertia(local_inertia) || scalar(specs, 0x3c)? != 0. {
+        return Err("unsupported racer dynamic-contact response".into());
+    }
+    let padding = Vec3::new(scalar(specs, 0)?, scalar(specs, 4)?, scalar(specs, 8)?);
+    let collision_primitives = world_primitives(global_b, model_offset, model_count, padding)?;
+    let primitive_count = collision_primitives.len();
     let profile = NativeBodyProfile {
         mass,
         half_extents,
         local_inertia,
+        prop_collision_response,
         local_com,
+        collision_primitives,
+        ground_probes: ground_probes(&global_b[model_offset..model_end], model_count)?,
     };
-    let report = format!("Native BMW body: pvehicle layout {offset:#x}, collision key {key:#x}, GLOBALB model record {model_offset:#x}; signed bounds {encoded:?}, half-extents {half_extents:?}. Mass {mass}, inertia scales {scales:?}, local inertia {local_inertia:?}; inherited racers rigidbodyspecs layout {com_offset:#x}, initial local COM {local_com:?}. Consumers 0x689820/0x685240/0x6e8f50/0x6b59f0; x87 bit parity and matched driving parity unmeasured.\n");
+    let report = format!("Native BMW body: pvehicle layout {offset:#x}, collision key {key:#x}, GLOBALB model record {model_offset:#x}; signed bounds {encoded:?}, half-extents {half_extents:?}. Mass {mass}, inertia scales {scales:?}, local inertia {local_inertia:?}; inherited racers rigidbodyspecs layout {com_offset:#x}, initial local COM {local_com:?}. {primitive_count} original world-contact child primitives; box padding {padding:?}. Consumers 0x689820/0x685240/0x6e8f50/0x6b59f0/0x672050/0x66a890/0x6a6da0; x87 bit parity and matched driving parity unmeasured.\n");
+    let report = format!("{report}Dynamic-pair collision inertia coefficients {:?} from inherited rigidbodyspecs +0x30/+0x34/+0x38 (6982a0 -> 488f70); driving inertia and static-wall response unchanged.\n", prop_collision_response.inertia_scale.to_array());
     Ok((profile, report))
 }
 
@@ -246,6 +382,16 @@ mod tests {
         let global_b = std::fs::read(root.join("GLOBAL/GLOBALB.BUN")).unwrap();
         let (profile, report) = read(&attributes, &global_b).unwrap();
         assert_eq!(profile.mass, 1300.);
+        assert_eq!(profile.prop_collision_response.inertia_scale, Vec3::new(4., 15., 3.));
+        let (_, response_offset) = crate::powertrain::record_layout(
+            &attributes, 0xa6abc921, 0x7c90bb38, 0x40,
+        ).unwrap();
+        for (field, value) in [(0x30, 0_f32), (0x34, f32::NAN), (0x38, -1.), (0x3c, 0.5), (0x34, f32::MAX)] {
+            let mut invalid = attributes.clone();
+            invalid[response_offset + field..response_offset + field + 4]
+                .copy_from_slice(&value.to_le_bytes());
+            assert!(read(&invalid, &global_b).is_err());
+        }
         assert_eq!(profile.local_com, [0.; 3]);
         assert_eq!(
             profile.half_extents,
@@ -253,7 +399,48 @@ mod tests {
         );
         assert!((profile.local_inertia[1] - 5283.6343).abs() < 0.001);
         assert!(report.contains("0x2340b0"));
-        let (_, record) = collision_model(&global_b, 0xcae3e635).unwrap();
+        assert_eq!(profile.collision_primitives.len(), 8);
+        assert_eq!(
+            profile
+                .collision_primitives
+                .iter()
+                .filter(|p| matches!(p, Primitive::Box { .. }))
+                .count(),
+            2
+        );
+        assert_eq!(
+            profile
+                .collision_primitives
+                .iter()
+                .filter(|p| matches!(p, Primitive::Sphere { .. }))
+                .count(),
+            6
+        );
+        let (_, record, count, _) = collision_model(&global_b, 0xcae3e635).unwrap();
+        assert_eq!(profile.ground_probes.len(), 16);
+        assert_eq!(
+            profile.ground_probes[0],
+            Vec3::new(-0.7959075, 0.064247966, -2.2809117)
+        );
+        match profile.collision_primitives[2] {
+            Primitive::Sphere { center, radius } => {
+                assert_eq!(
+                    radius.to_bits(),
+                    word(&global_b, record + 3 * 0x30 + 0x20).unwrap()
+                );
+                assert_eq!(
+                    center,
+                    Vec3::new(747. * 0.001, -440. * 0.001, 2105. * 0.001)
+                );
+            }
+            _ => panic!("expected first original sphere"),
+        }
+        let mut unknown = global_b.clone();
+        unknown[record + 0x30 + 14..record + 0x30 + 16].copy_from_slice(&2u16.to_le_bytes());
+        assert!(world_primitives(&unknown, record, count, Vec3::ZERO).is_err());
+        let mut invalid_child = global_b.clone();
+        invalid_child[record + 0x1e..record + 0x20].copy_from_slice(&9i16.to_le_bytes());
+        assert!(world_primitives(&invalid_child, record, count, Vec3::ZERO).is_err());
         let mut broken = global_b.clone();
         broken[record - 12..record - 8].copy_from_slice(&0u32.to_le_bytes());
         assert!(read(&attributes, &broken).is_err());

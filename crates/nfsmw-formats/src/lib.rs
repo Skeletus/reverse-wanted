@@ -2,11 +2,15 @@
 //! This is a partial asset interpretation, not a renderer or a complete game engine.
 pub mod chunk;
 pub mod dxt;
+pub mod effect_registry;
 pub mod geometry;
 pub mod huff;
 pub mod jdlz;
 pub mod mesh;
 pub mod plain_tpk;
+pub mod props;
+pub mod prop_sequence;
+pub mod prop_hierarchy;
 pub mod scenery;
 pub mod texture;
 

@@ -1,0 +1,42 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00697020
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00697020, 0069704a]]
+Type provenance: No analyst type refinements
+
+
+void __thiscall M5_0x697020(int param_1,char param_2,undefined4 param_3)
+
+{
+  byte *pbVar1;
+  
+  if (param_2 != '\0') {
+    pbVar1 = (byte *)(**(int **)(param_1 + 0x28) + 0x1c);
+    *pbVar1 = *pbVar1 | 2;
+    *(undefined4 *)(param_1 + 0xbc) = param_3;
+    return;
+  }
+  pbVar1 = (byte *)(**(int **)(param_1 + 0x28) + 0x1c);
+  *pbVar1 = *pbVar1 & 0xfd;
+  *(undefined4 *)(param_1 + 0xbc) = param_3;
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+00697020 MOV AL,byte ptr [ESP + 0x4]
+00697024 MOV EDX,dword ptr [ESP + 0x8]
+00697028 TEST AL,AL
+0069702a MOV EAX,dword ptr [ECX + 0x28]
+0069702d MOV EAX,dword ptr [EAX]
+0069702f JZ 0x0069703e
+  CONDITIONAL_JUMP -> 0069703e
+00697031 OR byte ptr [EAX + 0x1c],0x2
+00697035 MOV dword ptr [ECX + 0xbc],EDX
+0069703b RET 0x8
+0069703e AND byte ptr [EAX + 0x1c],0xfd
+00697042 MOV dword ptr [ECX + 0xbc],EDX
+00697048 RET 0x8
+
+ENTRY XREFS (bounded to decoded seeds)

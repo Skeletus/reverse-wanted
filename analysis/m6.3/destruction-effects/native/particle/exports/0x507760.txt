@@ -1,0 +1,59 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00507760
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00506300, 00506330] [00507760, 00507767]]
+Type provenance: No analyst type refinements
+
+
+void __fastcall M5_0x507760(int param_1)
+
+{
+  int *piVar1;
+  int iVar2;
+  int *piVar3;
+  int *piVar4;
+  
+  piVar4 = (int *)(param_1 + 0x58);
+  piVar1 = (int *)*piVar4;
+  while (piVar1 != piVar4) {
+    iVar2 = *piVar1;
+    piVar3 = (int *)piVar1[1];
+    *piVar3 = iVar2;
+    *(int **)(iVar2 + 4) = piVar3;
+    func_0x005d0370(piVar1,0x30,0);
+    piVar1 = (int *)*piVar4;
+  }
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+00506300 PUSH ESI
+00506301 MOV ESI,ECX
+00506303 MOV EAX,dword ptr [ESI]
+00506305 CMP EAX,ESI
+00506307 JZ 0x0050632f
+  CONDITIONAL_JUMP -> 0050632f
+00506309 LEA ESP,[ESP]
+00506310 MOV ECX,dword ptr [EAX]
+00506312 MOV EDX,dword ptr [EAX + 0x4]
+00506315 PUSH 0x0
+00506317 MOV dword ptr [EDX],ECX
+00506319 PUSH 0x30
+0050631b MOV dword ptr [ECX + 0x4],EDX
+0050631e PUSH EAX
+0050631f MOV ECX,0x925b30
+00506324 CALL 0x005d0370
+  UNCONDITIONAL_CALL -> 005d0370
+00506329 MOV EAX,dword ptr [ESI]
+0050632b CMP EAX,ESI
+0050632d JNZ 0x00506310
+  CONDITIONAL_JUMP -> 00506310
+0050632f POP ESI
+00506330 RET
+00507760 ADD ECX,0x58
+00507763 JMP 0x00506300
+  UNCONDITIONAL_JUMP -> 00506300
+
+ENTRY XREFS (bounded to decoded seeds)

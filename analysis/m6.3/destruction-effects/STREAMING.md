@@ -1,0 +1,15 @@
+# Streaming and restoration
+
+Destruction lives in `PropRuntime`, owned by the temporary runtime session. It never writes the editor document, source scenery, or installed game files. Original IDs use the source registration offset plus scene/placement identity, independently of temporary ECS entities. The accepted cone/pylon lifecycle remains separate from pinned storefront release.
+
+The two storefront source registrations retain their original spatial sector ownership (757/771), even though their shared fragment geometry loads from resource sector2268. Six immutable fragment scenes are decoded before admission. Fragment body IDs and renderer IDs use separate reserved ranges; repeated sector synchronization cannot spawn them again. Fragment GPU updates use the existing load/unload queue and original instance transform mechanism.
+
+A successful final configured fragment spawn hides the whole source and removes its intact runtime body. A hidden source remains hidden while resident. On departure its changed state enters the existing180-second hidden-state cache; returning within that window retains the hidden state. A later reload outside the cache can restore the original placement. This is an implementation of the recovered native hidden-cache policy, not measured original-game timing parity or a promise that every native game-state override is reproduced.
+
+Fragment retirement is conditional invisibility, not the sequence's3-second duration. Original c141f7f8 is8seconds for this subset. Actual renderer draw submission resets the countdown; a ready fragment not submitted decrements it on simulation ticks. Expiry removes its body and GPU draw. Before renderer readiness, or in a headless run without visibility feedback, missing feedback is not treated as proof of invisibility. The host uses one view and a120Hz scheduler; the original multi-view/render-frame scheduling remains a fidelity gap.
+
+Owner unload removes its fragment resources and associated particles. Source assets stay shared and immutable; effect requests carry copied transforms and values, not borrowed collision buffers. Particle pools have explicit limits and expose dropped-capacity diagnostics. Resource pressure does not fabricate effects or expand the set of supported archetypes.
+
+Pause stops simulation clocks, fragment state, particles and audio progression. Neutral Step advances one physics tick; Resume continues the same runtime state. Stop disposes the session, resets queued environment audio, and restores editor rendering. Starting a new Play session recreates the intact source placements. Standalone runtime uses the same Drive/PropRuntime path.
+
+Exact native persistence of promoted fragments across source-sector unload, multi-view visibility, resource admission distances, and restoration overrides remain unresolved. Cleanup on owner unload is an explicit bounded host policy. See VALIDATION.md for executed lifecycle tests; headless trajectory runs do not validate render-driven expiry.

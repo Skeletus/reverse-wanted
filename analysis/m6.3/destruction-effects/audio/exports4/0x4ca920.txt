@@ -1,0 +1,150 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 004ca920
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[004ca920, 004caa09]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 M5_0x4ca920(int param_1)
+
+{
+  int iVar1;
+  undefined4 *puVar2;
+  int *piVar3;
+  int *unaff_FS_OFFSET;
+  float10 fVar4;
+  int iStack_c;
+  undefined *puStack_8;
+  undefined4 uStack_4;
+  
+  uStack_4 = 0xffffffff;
+  puStack_8 = &UNK_0086c124;
+  iStack_c = *unaff_FS_OFFSET;
+  *unaff_FS_OFFSET = (int)&iStack_c;
+  if (_DAT_008f86f8 == 0) {
+    *unaff_FS_OFFSET = iStack_c;
+    return 0;
+  }
+  fVar4 = (float10)M5_0x4ba050(param_1);
+  if ((fVar4 <= (float10)_DAT_00890fc8) && (*(int *)(param_1 + 0x38) != 0)) {
+    iVar1 = func_0x00652ad0(0x110);
+    uStack_4 = 0;
+    if (iVar1 == 0) {
+      puVar2 = (undefined4 *)0x0;
+    }
+    else {
+      puVar2 = (undefined4 *)func_0x004c7650(param_1,1);
+    }
+    uStack_4 = 0xffffffff;
+    if (((puVar2[0x36] != 0) && (_DAT_00911fa8 != 0)) && (_DAT_00911f7c != (int *)0x0)) {
+      piVar3 = (int *)(**(code **)(*_DAT_00911f7c + 0xc))(puVar2);
+      if (piVar3 != (int *)0x0) {
+        (**(code **)(*piVar3 + 0xc))(puVar2);
+        *unaff_FS_OFFSET = iVar1;
+        return 0;
+      }
+    }
+    (**(code **)*puVar2)(1);
+  }
+  *unaff_FS_OFFSET = iStack_c;
+  return 0;
+}
+
+
+ASSEMBLY AND REFERENCES
+004ca920 PUSH -0x1
+004ca922 PUSH 0x86c124
+004ca927 MOV EAX,FS:[0x0]
+004ca92d PUSH EAX
+004ca92e MOV dword ptr FS:[0x0],ESP
+004ca935 PUSH ECX
+004ca936 MOV EAX,[0x008f86f8]
+  READ -> 008f86f8
+004ca93b TEST EAX,EAX
+004ca93d JZ 0x004ca9f9
+  CONDITIONAL_JUMP -> 004ca9f9
+004ca943 PUSH ESI
+004ca944 MOV ESI,dword ptr [ESP + 0x18]
+004ca948 PUSH ESI
+004ca949 CALL 0x004ba050
+  UNCONDITIONAL_CALL -> 004ba050
+004ca94e FCOMP float ptr [0x00890fc8]
+  READ -> 00890fc8
+004ca954 ADD ESP,0x4
+004ca957 FNSTSW AX
+004ca959 TEST AH,0x41
+004ca95c JZ 0x004ca9e7
+  CONDITIONAL_JUMP -> 004ca9e7
+004ca962 MOV EAX,dword ptr [ESI + 0x38]
+004ca965 TEST EAX,EAX
+004ca967 JZ 0x004ca9e7
+  CONDITIONAL_JUMP -> 004ca9e7
+004ca969 PUSH 0x110
+004ca96e CALL 0x00652ad0
+  UNCONDITIONAL_CALL -> 00652ad0
+004ca973 ADD ESP,0x4
+004ca976 MOV dword ptr [ESP + 0x4],EAX
+004ca97a TEST EAX,EAX
+004ca97c MOV dword ptr [ESP + 0x10],0x0
+004ca984 JZ 0x004ca994
+  CONDITIONAL_JUMP -> 004ca994
+004ca986 PUSH 0x1
+004ca988 PUSH ESI
+004ca989 MOV ECX,EAX
+004ca98b CALL 0x004c7650
+  UNCONDITIONAL_CALL -> 004c7650
+004ca990 MOV ESI,EAX
+004ca992 JMP 0x004ca996
+  UNCONDITIONAL_JUMP -> 004ca996
+004ca994 XOR ESI,ESI
+004ca996 MOV EAX,dword ptr [ESI + 0xd8]
+004ca99c TEST EAX,EAX
+004ca99e MOV dword ptr [ESP + 0x10],0xffffffff
+004ca9a6 JZ 0x004ca9df
+  CONDITIONAL_JUMP -> 004ca9df
+004ca9a8 MOV EAX,[0x00911fa8]
+  READ -> 00911fa8
+004ca9ad TEST EAX,EAX
+004ca9af JZ 0x004ca9df
+  CONDITIONAL_JUMP -> 004ca9df
+004ca9b1 MOV ECX,dword ptr [0x00911f7c]
+  READ -> 00911f7c
+004ca9b7 TEST ECX,ECX
+004ca9b9 JZ 0x004ca9df
+  CONDITIONAL_JUMP -> 004ca9df
+004ca9bb MOV EAX,dword ptr [ECX]
+004ca9bd PUSH ESI
+004ca9be CALL dword ptr [EAX + 0xc]
+004ca9c1 TEST EAX,EAX
+004ca9c3 JZ 0x004ca9df
+  CONDITIONAL_JUMP -> 004ca9df
+004ca9c5 MOV EDX,dword ptr [EAX]
+004ca9c7 PUSH ESI
+004ca9c8 MOV ECX,EAX
+004ca9ca CALL dword ptr [EDX + 0xc]
+004ca9cd XOR EAX,EAX
+004ca9cf POP ESI
+004ca9d0 MOV ECX,dword ptr [ESP + 0x4]
+004ca9d4 MOV dword ptr FS:[0x0],ECX
+004ca9db ADD ESP,0x10
+004ca9de RET
+004ca9df MOV EAX,dword ptr [ESI]
+004ca9e1 PUSH 0x1
+004ca9e3 MOV ECX,ESI
+004ca9e5 CALL dword ptr [EAX]
+004ca9e7 XOR EAX,EAX
+004ca9e9 POP ESI
+004ca9ea MOV ECX,dword ptr [ESP + 0x4]
+004ca9ee MOV dword ptr FS:[0x0],ECX
+004ca9f5 ADD ESP,0x10
+004ca9f8 RET
+004ca9f9 MOV ECX,dword ptr [ESP + 0x4]
+004ca9fd XOR EAX,EAX
+004ca9ff MOV dword ptr FS:[0x0],ECX
+004caa06 ADD ESP,0x10
+004caa09 RET
+
+ENTRY XREFS (bounded to decoded seeds)

@@ -1,0 +1,40 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 006eec60
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[006eec60, 006eec84]]
+Type provenance: No analyst type refinements
+
+
+uint __thiscall M5_0x6eec60(int *param_1,uint param_2,undefined4 param_3)
+
+{
+  uint uVar1;
+  
+  if ((param_2 == param_1[0x20]) &&
+     (param_2 = CONCAT31((int3)(param_2 >> 8),(char)param_1[0x12]), (char)param_1[0x12] == '\0')) {
+    uVar1 = (**(code **)(*param_1 + 0x14))(param_3);
+    return uVar1;
+  }
+  return param_2 & 0xffffff00;
+}
+
+
+ASSEMBLY AND REFERENCES
+006eec60 MOV EAX,dword ptr [ESP + 0x4]
+006eec64 CMP EAX,dword ptr [ECX + 0x80]
+006eec6a JNZ 0x006eec80
+  CONDITIONAL_JUMP -> 006eec80
+006eec6c MOV AL,byte ptr [ECX + 0x48]
+006eec6f TEST AL,AL
+006eec71 JNZ 0x006eec80
+  CONDITIONAL_JUMP -> 006eec80
+006eec73 MOV EAX,dword ptr [ESP + 0x8]
+006eec77 MOV EDX,dword ptr [ECX]
+006eec79 PUSH EAX
+006eec7a CALL dword ptr [EDX + 0x14]
+006eec7d RET 0x8
+006eec80 XOR AL,AL
+006eec82 RET 0x8
+
+ENTRY XREFS (bounded to decoded seeds)

@@ -1,0 +1,31 @@
+{
+  "source": "GLOBAL/attributes.bin",
+  "class": "ce70d7db",
+  "record": "fe7c4618",
+  "name": "glass_frag",
+  "dense_layout_A_offset": 102352,
+  "dense_layout_file_offset": 102480,
+  "sequence_hash_at_08": "a82f4fcb",
+  "sequence_name_slot_at_0c": {
+    "raw_word": 0,
+    "relocation_source_section": 1,
+    "relocation_source_offset": 102364,
+    "relocation_target_section": 1,
+    "relocation_target_offset": 5916,
+    "target_file_offset": 6044,
+    "null_terminated_ASCII": "glasswindow_frag_seq",
+    "first_byte": 103
+  },
+  "native_binding": [
+    "688780 selects owner+D0 attribute wrapper;6887ce calls669910 with original fragment attribute instance",
+    "669932 calls4523c0 instance copy;669937 reads wrapper+8 (owner+D8) dense layout;669946 fallback size32",
+    "688e48 reads owner+D8;688e4e reads dense+C;688e55 tests pointed first byte;688e72 registers collision observer when nonempty"
+  ],
+  "conclusion": "Installed glass_frag passes native collision-observer registration gate. Raw zero is a relocation placeholder, not null. Ordinary contact IMPACT_1 sequence dispatch is eligible; trigger semantics remain native-consumer evidence.",
+  "comparison": {
+    "glass_parent_sequence_name_A_offset": 5799,
+    "glass_parent_sequence_name": "glasswindow_seq",
+    "default_sequence_name_A_offset": 2035,
+    "default_sequence_name": ""
+  }
+}

@@ -66,6 +66,17 @@ pub struct CrankDiagnostics {
 }
 
 impl Vehicle {
+    /// Snapshot for controlled collision diagnostics; cannot mutate live handling.
+    pub fn diagnostic_native_body(&self) -> Option<rb::NativeRigidBody> {
+        self.native_handling.as_ref().map(|n| n.force.body.clone())
+    }
+
+    pub fn diagnostic_collision_response(&self) -> Option<crate::dynamic_props::CollisionResponse> {
+        self.native_handling
+            .as_ref()
+            .map(|n| n.settings.prop_collision_response)
+    }
+
     pub fn native_wheel_diagnostics(&self) -> Option<[WheelDiagnostics; 4]> {
         let native = self.native_handling.as_ref()?;
         Some(std::array::from_fn(|i| {
@@ -188,6 +199,7 @@ impl Vehicle {
 /// Exact native chassis pose and inertial data; diagnostics only.
 #[derive(Clone, Copy, Debug)]
 pub struct PoseDiagnostics {
+    pub world_com: [f32; 3],
     pub quaternion: [f32; 4],
     pub local_com_offset: [f32; 3],
     pub local_inertia: [f32; 3],
@@ -196,6 +208,10 @@ impl Vehicle {
     pub fn native_pose_diagnostics(&self) -> Option<PoseDiagnostics> {
         let body = &self.native_handling.as_ref()?.force.body;
         Some(PoseDiagnostics {
+            world_com: {
+                let offset = rb::native_transform(body.local_com_offset, &body.orientation);
+                std::array::from_fn(|axis| body.position[axis] + offset[axis])
+            },
             quaternion: body.quaternion,
             local_com_offset: body.local_com_offset,
             local_inertia: body.local_inertia,

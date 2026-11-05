@@ -1,0 +1,75 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 0066ac90
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[0066ac90, 0066ad07]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 * M5_0x66ac90(undefined4 *param_1)
+
+{
+  uint uVar1;
+  undefined4 *unaff_FS_OFFSET;
+  undefined4 uStack_c;
+  undefined *puStack_8;
+  undefined4 uStack_4;
+  
+  uStack_c = *unaff_FS_OFFSET;
+  puStack_8 = &UNK_0087a63e;
+  uVar1 = _DAT_0092c6e8 & 1;
+  *unaff_FS_OFFSET = &uStack_c;
+  if (uVar1 == 0) {
+    _DAT_0092c6e8 = _DAT_0092c6e8 | 1;
+    uStack_4 = 0;
+    _DAT_0092c6e4 = func_0x005cc240(&UNK_008a94d0);
+    *param_1 = _DAT_0092c6e4;
+    *unaff_FS_OFFSET = uStack_c;
+    return param_1;
+  }
+  *param_1 = _DAT_0092c6e4;
+  *unaff_FS_OFFSET = uStack_c;
+  return param_1;
+}
+
+
+ASSEMBLY AND REFERENCES
+0066ac90 MOV EAX,FS:[0x0]
+0066ac96 MOV CL,byte ptr [0x0092c6e8]
+  READ -> 0092c6e8
+0066ac9c PUSH -0x1
+0066ac9e PUSH 0x87a63e
+0066aca3 PUSH EAX
+0066aca4 MOV EAX,0x1
+0066aca9 TEST AL,CL
+0066acab MOV dword ptr FS:[0x0],ESP
+0066acb2 JNZ 0x0066acec
+  CONDITIONAL_JUMP -> 0066acec
+0066acb4 OR dword ptr [0x0092c6e8],EAX
+  READ_WRITE -> 0092c6e8
+0066acba PUSH 0x8a94d0
+0066acbf MOV dword ptr [ESP + 0xc],0x0
+0066acc7 CALL 0x005cc240
+  UNCONDITIONAL_CALL -> 005cc240
+0066accc MOV ECX,dword ptr [ESP + 0x14]
+0066acd0 MOV [0x0092c6e4],EAX
+  WRITE -> 0092c6e4
+0066acd5 MOV dword ptr [ECX],EAX
+0066acd7 ADD ESP,0x4
+0066acda MOV EAX,ECX
+0066acdc MOV ECX,dword ptr [ESP]
+0066acdf MOV dword ptr FS:[0x0],ECX
+0066ace6 ADD ESP,0xc
+0066ace9 RET 0x4
+0066acec MOV ECX,dword ptr [0x0092c6e4]
+  READ -> 0092c6e4
+0066acf2 MOV EAX,dword ptr [ESP + 0x10]
+0066acf6 MOV dword ptr [EAX],ECX
+0066acf8 MOV ECX,dword ptr [ESP]
+0066acfb MOV dword ptr FS:[0x0],ECX
+0066ad02 ADD ESP,0xc
+0066ad05 RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)

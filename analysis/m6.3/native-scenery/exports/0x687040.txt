@@ -1,0 +1,45 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00687040
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00687040, 00687047] [00688ea0, 00688eca]]
+Type provenance: No analyst type refinements
+
+
+int __thiscall M5_0x687040(int param_1,byte param_2)
+
+{
+  param_1 = param_1 + -0x2c;
+  func_0x00686de0();
+  if (((param_2 & 1) != 0) && (param_1 != 0)) {
+    func_0x005d0370(param_1,0x14c,0);
+  }
+  return param_1;
+}
+
+
+ASSEMBLY AND REFERENCES
+00687040 SUB ECX,0x2c
+00687043 JMP 0x00688ea0
+  UNCONDITIONAL_JUMP -> 00688ea0
+00688ea0 PUSH ESI
+00688ea1 MOV ESI,ECX
+00688ea3 CALL 0x00686de0
+  UNCONDITIONAL_CALL -> 00686de0
+00688ea8 TEST byte ptr [ESP + 0x8],0x1
+00688ead JZ 0x00688ec5
+  CONDITIONAL_JUMP -> 00688ec5
+00688eaf TEST ESI,ESI
+00688eb1 JZ 0x00688ec5
+  CONDITIONAL_JUMP -> 00688ec5
+00688eb3 PUSH 0x0
+00688eb5 PUSH 0x14c
+00688eba PUSH ESI
+00688ebb MOV ECX,0x925b30
+00688ec0 CALL 0x005d0370
+  UNCONDITIONAL_CALL -> 005d0370
+00688ec5 MOV EAX,ESI
+00688ec7 POP ESI
+00688ec8 RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)

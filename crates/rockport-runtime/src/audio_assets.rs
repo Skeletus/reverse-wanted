@@ -219,14 +219,14 @@ fn read_attributes(root: &Path) -> Result<Vec<u8>, String> {
     fs::read(path).map_err(|e| e.to_string())
 }
 
-struct AudioVlt<'a> {
-    a: &'a [u8],
-    v: &'a [u8],
+pub(crate) struct AudioVlt<'a> {
+    pub(crate) a: &'a [u8],
+    pub(crate) v: &'a [u8],
     relocations: std::collections::BTreeMap<(u32, usize), (u32, usize)>,
 }
 
 impl<'a> AudioVlt<'a> {
-    fn parse(data: &'a [u8]) -> Result<Self, String> {
+    pub(crate) fn parse(data: &'a [u8]) -> Result<Self, String> {
         if data.get(..8) != Some(b"VPAK\x01\0\0\0") {
             return Err("Unsupported original audio attributes VPAK".into());
         }
@@ -272,7 +272,7 @@ impl<'a> AudioVlt<'a> {
         Ok(Self { a, v, relocations })
     }
 
-    fn record(&self, node: u32, class: u32) -> Result<usize, String> {
+    pub(crate) fn record(&self, node: u32, class: u32) -> Result<usize, String> {
         let mut needle = node.to_le_bytes().to_vec();
         needle.extend(class.to_le_bytes());
         let mut matches = self
@@ -289,7 +289,7 @@ impl<'a> AudioVlt<'a> {
         Ok(record)
     }
 
-    fn resolve(&self, section: u32, slot: usize, size: usize) -> Result<usize, String> {
+    pub(crate) fn resolve(&self, section: u32, slot: usize, size: usize) -> Result<usize, String> {
         let &(target_section, target) = self
             .relocations
             .get(&(section, slot))

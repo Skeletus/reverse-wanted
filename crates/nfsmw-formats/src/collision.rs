@@ -1,7 +1,7 @@
 //! Original CARP collision triangle strips (M6.1).
 //! Native evidence: 7639b0/763960 (resources), 762530/762640 (vertices),
-//! 7632b0/763b40 (inverse instance transform). Convex records are retained as
-//! an unsupported count; these are not visual meshes or complete collision parity.
+//! 7632b0/763b40 (inverse instance transform). M6.2: 7844f0/772da0 prove
+//! the formerly unsupported second model region contains finite wall rectangles.
 use crate::{chunk::Chunks, u32le, Error, Result};
 
 #[derive(Debug, Clone)]
@@ -12,14 +12,34 @@ pub struct Triangle {
     pub flags: u8,
     pub strip_flags: u16,
     pub instance_flags: u32,
+    /// Native instance +0x18 activation group; zero is unconditional. Nonzero
+    /// groups require the original runtime enable table (783b80), not a mesh-name guess.
+    pub activation_group: u16,
     pub instance_index: usize,
     pub model_id: u16,
 }
 #[derive(Debug, Clone, Default)]
 pub struct CollisionGeometry {
     pub triangles: Vec<Triangle>,
+    pub walls: Vec<Wall>,
     pub instances: usize,
     pub unsupported_convex_records: usize,
+}
+#[derive(Debug, Clone)]
+pub struct Wall {
+    /// Native physical world coordinates, ordered around the finite rectangle.
+    /// 7844f0 transforms only the two stored endpoints; 772da0 builds a vertical
+    /// world rectangle from those endpoints, including for tilted instances.
+    pub vertices: [[f32; 3]; 4],
+    pub material_key: u32,
+    pub flags: u8,
+    pub instance_flags: u32,
+    pub activation_group: u16,
+    pub instance_index: usize,
+    pub model_id: u16,
+    pub wall_index: usize,
+    /// Authored reciprocal XZ segment length at wall+0x1c.
+    pub reciprocal_length: f32,
 }
 fn u16le(d: &[u8], o: usize) -> Result<u16> {
     Ok(u16::from_le_bytes(
@@ -178,7 +198,33 @@ pub fn parse_sector(bytes: &[u8], file_offset: usize) -> Result<CollisionGeometr
                     {
                         return Err(Error("collision model table outside payload"));
                     }
-                    out.unsupported_convex_records += convex;
+                    if convex.checked_mul(32).is_none_or(|n| n > convex_bytes) {
+                        return Err(Error("collision wall records outside region"));
+                    }
+                    for w in 0..convex {
+                        let record = 16 + strip_bytes + w * 32;
+                        let a = transform(vec3(model, record)?);
+                        let b = transform(vec3(model, record + 16)?);
+                        let material = model[record + 12] as usize;
+                        if material >= material_count {
+                            return Err(Error("collision wall material outside table"));
+                        }
+                        let reciprocal_length = f32::from_bits(u32le(model, record + 28)?);
+                        if !reciprocal_length.is_finite() || reciprocal_length < 0. {
+                            return Err(Error("invalid collision wall reciprocal length"));
+                        }
+                        out.walls.push(Wall {
+                            vertices: [a, [b[0], a[1], b[2]], b, [a[0], b[1], a[2]]],
+                            material_key: u32le(model, material_start + material * 4)?,
+                            flags: model[record + 13],
+                            instance_flags: flags,
+                            activation_group: u16le(inst, 24)?,
+                            instance_index: out.instances,
+                            model_id: id,
+                            wall_index: w,
+                            reciprocal_length,
+                        });
+                    }
                     for s in 0..strips {
                         let desc = 16 + s * 16;
                         let center = vec3(model, desc)?;
@@ -212,6 +258,7 @@ pub fn parse_sector(bytes: &[u8], file_offset: usize) -> Result<CollisionGeometr
                                 flags: triangle_flags,
                                 strip_flags,
                                 instance_flags: flags,
+                                activation_group: u16le(inst, 24)?,
                                 instance_index: out.instances,
                                 model_id: id,
                             });
@@ -248,7 +295,14 @@ mod tests {
         f.read_exact(&mut d).unwrap();
         let g = parse_sector(&d, 0x95d0800).unwrap();
         assert_eq!(g.instances, 10);
-        assert_eq!(g.unsupported_convex_records, 45);
+        assert_eq!(g.unsupported_convex_records, 0);
+        assert_eq!(g.walls.len(), 45);
+        assert!(g
+            .walls
+            .iter()
+            .flat_map(|w| w.vertices)
+            .flatten()
+            .all(f32::is_finite));
         assert!(!g.triangles.is_empty());
         assert!(g
             .triangles
@@ -257,10 +311,10 @@ mod tests {
             .flatten()
             .all(f32::is_finite));
         eprintln!(
-            "original collision: {} triangles, {} instances, {} convex records",
+            "original collision: {} triangles, {} instances, {} wall rectangles",
             g.triangles.len(),
             g.instances,
-            g.unsupported_convex_records
+            g.walls.len()
         );
     }
     #[test]
@@ -290,7 +344,7 @@ mod tests {
             match parse_sector(&d, e.stream_offset) {
                 Ok(g) => {
                     triangles += g.triangles.len();
-                    convex += g.unsupported_convex_records;
+                    convex += g.walls.len();
                     if g.instances > 0 {
                         populated += 1;
                     }
@@ -298,7 +352,7 @@ mod tests {
                 Err(err) => failures.push((id, err)),
             }
         }
-        eprintln!("Rosewood collision: {triangles} triangles, {convex} unsupported convex records, {populated} populated sectors; failures={failures:?}");
+        eprintln!("Rosewood collision: {triangles} triangles, {convex} wall rectangles, {populated} populated sectors; failures={failures:?}");
         assert!(failures.is_empty());
     }
 }

@@ -1,0 +1,27 @@
+{
+  "algorithm": "native5cc240/5cc090 case-sensitive lookup recurrence seedabcdef00; existing VLT recurrence without lowercase conversion",
+  "keys": {
+    "World_OneShotEffect": "fcbe2f4d",
+    "OBJECT_COLLISION": "d59062c8",
+    "IMPACT_1": "4867478b",
+    "EXPLOSION": "ab556d39",
+    "WORLD_DETACHED": "c91b90d9",
+    "start": "669c6d75"
+  },
+  "fragment_sequence": {
+    "key": "a82f4fcb",
+    "source_chunk": 1101792,
+    "transitions": [
+      "IMPACT_1",
+      "EXPLOSION"
+    ],
+    "action_duration_seconds": 3,
+    "actions_run_on": "start, immediately; duration is not emission delay",
+    "effect_markers": [
+      "5f448428",
+      "5c454756",
+      "732ca00f",
+      "30ea62fc"
+    ]
+  }
+}

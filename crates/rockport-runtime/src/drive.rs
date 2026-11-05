@@ -14,6 +14,8 @@ pub struct Drive {
     initial_sector: u32,
     pub vehicle: Vehicle,
     pub world: CollisionWorld,
+    pub props: crate::props::PropRuntime,
+    custom_collision: Option<std::sync::Arc<CollisionWorld>>,
     parts: Vec<CarPart>,
     camera_eye: Vec3,
     camera_target: Vec3,
@@ -44,6 +46,8 @@ pub struct PreparedDrive {
     initial_sector: u32,
     pub vehicle: Vehicle,
     pub world: CollisionWorld,
+    pub props: crate::props::PropRuntime,
+    custom_collision: Option<std::sync::Arc<CollisionWorld>>,
     parts: Vec<CarPart>,
     camera_eye: Vec3,
     camera_target: Vec3,
@@ -69,6 +73,35 @@ pub struct PreparedDrive {
     audio_throttle: f32,
 }
 impl Drive {
+    /// Session-owned immutable authored colliders, retained across world streaming.
+    pub fn set_custom_colliders(
+        &mut self,
+        geometry: Vec<nfsmw_vehicle::static_collision::CollisionTriangle>,
+    ) -> Result<(), String> {
+        if self.custom_collision.is_some() {
+            return Err("custom colliders already installed in this session".into());
+        }
+        if geometry.is_empty() {
+            return Ok(());
+        }
+        let mut custom = CollisionWorld::unloaded();
+        custom.set_static_geometry(geometry)?;
+        self.custom_collision = Some(std::sync::Arc::new(custom));
+        let original = std::mem::replace(&mut self.world, CollisionWorld::unloaded());
+        self.replace_collision_world(original);
+        Ok(())
+    }
+    fn replace_collision_world(&mut self, original: CollisionWorld) {
+        self.world = if let Some(custom) = &self.custom_collision {
+            CollisionWorld::from_sectors(vec![
+                std::sync::Arc::new(original),
+                std::sync::Arc::clone(custom),
+            ])
+            .expect("two collision resources")
+        } else {
+            original
+        };
+    }
     pub fn into_prepared(self) -> Result<PreparedDrive, String> {
         if self.audio.is_some() {
             return Err("cannot transfer a drive with an active audio device".into());
@@ -77,6 +110,8 @@ impl Drive {
             initial_sector,
             vehicle,
             world,
+            custom_collision,
+            props,
             parts,
             camera_eye,
             camera_target,
@@ -106,6 +141,8 @@ impl Drive {
             initial_sector,
             vehicle,
             world,
+            custom_collision,
+            props,
             parts,
             camera_eye,
             camera_target,
@@ -138,6 +175,8 @@ impl PreparedDrive {
             initial_sector,
             vehicle,
             world,
+            custom_collision,
+            props,
             parts,
             camera_eye,
             camera_target,
@@ -166,6 +205,8 @@ impl PreparedDrive {
             initial_sector,
             vehicle,
             world,
+            custom_collision,
+            props,
             parts,
             camera_eye,
             camera_target,
@@ -320,10 +361,15 @@ pub fn load_at(
         crate::camera_profile::read_response_keys(&std::fs::read(root.join("speed.exe"))?, 2)?;
     powertrain_report.push_str(&camera_report);
     powertrain_report.push_str(&format!("Native force adapter ACTIVE: per-wheel suspension, tire slip/grip/braking, differential, force/torque accumulation, body integration and aero. Independent front-wheel directions use native split with chassis wheelbase {wheelbase}, track {track}. Native crank/clutch coupling and induction spool are active. Native central player steering is active; ordinary original automatic decisions, shift timers and clutch transitions are active. Original pedal/direction/idle-brake arithmetic is active with declared host signed-speed input; original speed cache/device override, spatial collision selection remains provisional; original collision strips and surface collections are active; original driving parity is unmeasured.\n"));
+    let mut props = crate::props::PropRuntime::default();
+    props.preload_destruction(root, std::sync::Arc::clone(&loader.prop_catalog().destruction))?;
+    props.sync(loader.load_prop_registrations(initial_sector)?, 0.);
     let mut drive = Drive {
         initial_sector,
         vehicle,
         world,
+        custom_collision: None,
+        props,
         parts,
         camera_eye: Vec3::ZERO,
         camera_target: Vec3::ZERO,
@@ -350,7 +396,7 @@ pub fn load_at(
         audio_throttle: 0.,
     };
     drive.update_camera(1.0);
-    let report = format!("M3 BMW M3 GTR / Rockport 141\nOriginal assets; independent Rust runtime.\nCollision triangles: {}. Car render parts: {}. Body ground lift: {lift:.4}.\nWheelbase {:.4}, track {:.4}, radius {:.4} from original BMW attribute data.\nDriving dynamics, collision selection and chase camera are provisional reconstruction rules; original behavioral equivalence is not established.\nOriginal CARP collision strips supply wheel support and surface keys. Host spatial selection and render-based chassis/camera obstacles remain approximate; convex collision records are unresolved. All scene data is local/read-only.\n\n{sector_report}\n{car_report}", drive.world.triangle_count(),drive.parts.len(),wheels.vectors[0][0]-wheels.vectors[2][0],(wheels.vectors[0][1]-wheels.vectors[1][1]).abs(),wheels.vectors[0][3]);
+    let report = format!("M3 BMW M3 GTR / Rockport 141\nOriginal assets; independent Rust runtime.\nCollision triangles: {}. Car render parts: {}. Body ground lift: {lift:.4}.\nWheelbase {:.4}, track {:.4}, radius {:.4} from original BMW attribute data.\nDriving dynamics, collision selection and chase camera are provisional reconstruction rules; original behavioral equivalence is not established.\nOriginal CARP collision strips supply wheel support and surface keys. M6.2 decodes original wall rectangles and uses a provisional swept oriented chassis and impulse response. Camera obstruction still uses visual meshes; native impact parity remains unmeasured. All scene data is local/read-only.\n\n{sector_report}\n{car_report}", drive.world.triangle_count(),drive.parts.len(),wheels.vectors[0][0]-wheels.vectors[2][0],(wheels.vectors[0][1]-wheels.vectors[1][1]).abs(),wheels.vectors[0][3]);
     Ok((scene, drive, format!("{report}\nDriving visual width scale: {WIDTH_SCALE}; height and length unchanged. Wheel support track uses the same lateral scale.\n{powertrain_report}")))
 }
 
@@ -369,14 +415,25 @@ impl Drive {
         }
     }
     pub fn enable_audio(&mut self, root: &Path) -> Result<(), String> {
+        self.enable_audio_with_master(root, crate::MasterGain::new(1.))
+    }
+    pub fn enable_audio_with_master(
+        &mut self,
+        root: &Path,
+        master: crate::MasterGain,
+    ) -> Result<(), String> {
         if !self.vehicle.native_forces_active() {
             return Err("vehicle audio requires the native BMW diagnostics".into());
         }
-        self.audio = Some(crate::audio::Audio::start(root, self.audio_snapshot())?);
+        self.audio = Some(crate::audio::Audio::start_with_master(
+            root,
+            self.audio_snapshot(),
+            master,
+        )?);
         Ok(())
     }
     /// Isolated capture fixture; never used by the playable Rosewood path.
-    pub(crate) fn diagnostic_flat_scene(&mut self, scene: &mut Scene) -> Result<(), String> {
+    pub fn diagnostic_flat_scene(&mut self, scene: &mut Scene) -> Result<(), String> {
         let start = self.parts.first().ok_or("car has no parts")?.index;
         scene.meshes = scene.meshes.split_off(start);
         for part in &mut self.parts {
@@ -510,7 +567,7 @@ impl Drive {
         ) {
             let _rebuild_profile = nfsmw_render::profile::span("drive.collision_rebuild");
             match stream.collision_world() {
-                Ok(world) => self.world = world,
+                Ok(world) => self.replace_collision_world(world),
                 Err(error) => stream.error = Some(error),
             }
         }
@@ -626,16 +683,27 @@ impl Driver for Drive {
         }
     }
     fn sectors_ready(&mut self, ids: &[u32]) {
+        self.props.mark_visual_ready(ids, self.elapsed);
         if ids.is_empty() {
             return;
         }
         if let Some(stream) = &mut self.streaming {
             stream.mark_visual_ready(ids);
+            let sources = stream
+                .props
+                .iter()
+                .filter(|(id, _)| stream.visually_ready(**id))
+                .flat_map(|(_, props)| props.iter().cloned())
+                .collect::<Vec<_>>();
+            self.props.sync(sources, self.elapsed);
             match stream.collision_world() {
-                Ok(world) => self.world = world,
+                Ok(world) => self.replace_collision_world(world),
                 Err(error) => stream.error = Some(error),
             }
         }
+    }
+    fn rendered_props(&mut self, instances: &[(u32, usize)]) {
+        self.props.rendered_props(instances);
     }
     fn take_scene_updates(&mut self) -> Vec<nfsmw_render::SceneUpdate> {
         self.stream_tick();
@@ -656,10 +724,30 @@ impl Driver for Drive {
                 ),
             );
         }
-        self.streaming
+        if let Some(stream) = &self.streaming {
+            let sources = stream
+                .props
+                .iter()
+                .filter(|(id, _)| stream.visually_ready(**id))
+                .flat_map(|(_, props)| props.iter().cloned())
+                .collect::<Vec<_>>();
+            self.props.sync(sources, self.elapsed);
+        }
+        let mut updates = self
+            .streaming
             .as_mut()
             .map(|s| s.take_updates())
-            .unwrap_or_default()
+            .unwrap_or_default();
+        updates.extend(self.props.take_render_updates());
+        let forward = (self.camera_target - self.camera_eye).normalize_or_zero();
+        let right = forward.cross(self.camera_up).normalize_or_zero();
+        let up = right.cross(forward).normalize_or_zero();
+        updates.push(self.props.particle_render_updates(right, up));
+        updates
+    }
+
+    fn residency_scene_updates(&self) -> Vec<nfsmw_render::SceneUpdate> {
+        self.props.render_updates()
     }
 
     fn status(&self) -> &'static str {
@@ -683,6 +771,8 @@ impl Driver for Drive {
     }
     fn reset(&mut self) {
         self.vehicle.reset();
+        self.props.reset();
+        if let Some(audio) = &mut self.audio { audio.reset_environment(); }
         self.camera_pending_time = 0.;
         self.last_input = DrivingInput::default();
         self.last_shift_accepted = None;
@@ -710,7 +800,29 @@ impl Driver for Drive {
             handbrake: input.handbrake,
         });
         let physics_profile = nfsmw_render::profile::span("drive.vehicle_step");
-        self.vehicle.step(prepared, dt, &self.world);
+        let gravity_y = self
+            .props
+            .originals
+            .values()
+            .next()
+            .map_or(0., |p| p.gravity_y);
+        let report = self.vehicle.step_with_props(
+            prepared,
+            dt,
+            &self.world,
+            &mut self.props.bodies,
+            gravity_y,
+        );
+        self.props.record(report);
+        for effect in self.props.take_named_effect_requests("sfx_glass_shatter") {
+            if let Some(audio) = &mut self.audio {
+                // Native single-band glass resource; spatial/channel feedback is
+                // the explicit centered host audio adapter, not measured parity.
+                if let Err(error) = audio.glass_impact(effect.source_body_pose.w_axis.truncate().to_array(), f32::from_bits(effect.raw_words[3]).clamp(0., 1.)) {
+                    eprintln!("Original glass audio request rejected: {error}");
+                }
+            }
+        }
         self.audio_throttle = prepared.throttle;
         self.publish_audio();
         drop(physics_profile);

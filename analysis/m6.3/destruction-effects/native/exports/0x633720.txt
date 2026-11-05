@@ -1,0 +1,51 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00633720
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00633720, 00633727] [00633730, 0063375b]]
+Type provenance: No analyst type refinements
+
+
+undefined4 M5_0x633720(uint param_1)
+
+{
+  uint uVar1;
+  
+  uVar1 = 0;
+  do {
+    if (*(uint *)(&UNK_008a5418 + uVar1 * 4) == param_1) {
+      if (0xa0 < uVar1) {
+        return 0;
+      }
+      return *(undefined4 *)(uVar1 * 4 + 0x8f5f40);
+    }
+    uVar1 = (*(uint *)(&UNK_008a5418 + uVar1 * 4) < param_1) + 1 + uVar1 * 2;
+  } while (uVar1 < 0xa1);
+  return 0;
+}
+
+
+ASSEMBLY AND REFERENCES
+00633720 MOV EDX,dword ptr [ESP + 0x4]
+00633724 XOR EAX,EAX
+00633726 JMP 0x00633730
+  UNCONDITIONAL_JUMP -> 00633730
+00633730 MOV ECX,dword ptr [EAX*0x4 + 0x8a5418]
+00633737 CMP ECX,EDX
+00633739 JZ 0x0063374d
+  CONDITIONAL_JUMP -> 0063374d
+0063373b SBB ECX,ECX
+0063373d NEG ECX
+0063373f LEA EAX,[ECX + EAX*0x2 + 0x1]
+00633743 CMP EAX,0xa1
+00633748 JC 0x00633730
+  CONDITIONAL_JUMP -> 00633730
+0063374a XOR EAX,EAX
+0063374c RET
+0063374d CMP EAX,0xa1
+00633752 JNC 0x0063374a
+  CONDITIONAL_JUMP -> 0063374a
+00633754 MOV EAX,dword ptr [EAX*0x4 + 0x8f5f40]
+0063375b RET
+
+ENTRY XREFS (bounded to decoded seeds)

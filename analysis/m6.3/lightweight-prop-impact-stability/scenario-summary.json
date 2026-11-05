@@ -1,0 +1,53 @@
+{
+  "controlled_cases_per_version": 120,
+  "light_single_max_before_peak_yaw": 0.33566564,
+  "light_single_max_after_peak_yaw": 0.0,
+  "row5_max_before_peak_yaw": 0.49944755,
+  "row5_max_after_peak_yaw": 0.0,
+  "first_light_prop_launch_ratio_minmax": [
+    1.057057832966777,
+    1.0836263704891622
+  ],
+  "first_light_prop_angular_delta_ratio_minmax": [
+    1.057057837174767,
+    1.0836385893839586
+  ],
+  "assertions_passed": [
+    "physical mass and integration inertia unchanged",
+    "baseline original90case values preserved",
+    "verified unaffected props apply zero actual BMW linear/angular impulse while receiving positive prop impulse",
+    "light launch/spin retained at least90percent",
+    "two-way controls retain equal/opposite linear impulses and recovered angular contact tensor",
+    "matched-policy heavier controls produce stronger feedback",
+    "one normal iteration per admitted pair; no duplicate same-body events in a tick"
+  ],
+  "original_world": {
+    "runs": 120,
+    "before_after_pairs": 30,
+    "actual_impact_no_prop_exact_paired_ticks": 7200,
+    "far_prop_no_prop_exact_paired_ticks": 7200,
+    "control_pairs_with_static_contacts": 28,
+    "max_abs_before_heading": 155.60983,
+    "max_abs_after_heading": 174.59122,
+    "max_abs_no_prop_heading": 174.59122,
+    "max_after_peak_yaw": 5.6085925
+  },
+  "flat_road": {
+    "runs": 120,
+    "before_after_pairs": 30,
+    "actual_impact_no_prop_exact_paired_ticks": 7200,
+    "far_prop_no_prop_exact_paired_ticks": 7200,
+    "control_pairs_with_static_contacts": 0,
+    "max_abs_before_heading": 79.89291,
+    "max_abs_after_heading": 3.967719e-05,
+    "max_abs_no_prop_heading": 3.967719e-05,
+    "max_after_peak_yaw": 1.165703e-06
+  },
+  "deterministic_repeat_sha256": "3d8ee6dd75366af627ede3560793c421a5b5f17df709d5502d7f9b5022766061",
+  "accepted_input_sha256": {
+    "before-controlled.json": "c1cc949fb43143156415c4aef8844a4430a67c2bb48e88211ca8c31729b4d156",
+    "after-controlled.json": "3d8ee6dd75366af627ede3560793c421a5b5f17df709d5502d7f9b5022766061",
+    "original-world-comparison.json": "546e99247e9a939b8a5fefd9991a650c484dd39fceaf14ec6a81805e4fdd50c0",
+    "flat-road-comparison.json": "a9d91c841dc361f982a499d0da9ba509009f6c194f2ed4169b13f41446b3a5d1"
+  }
+}

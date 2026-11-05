@@ -1,0 +1,239 @@
+Source SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Bounded fresh read-only objdump; interpreted with retained Ghidra exports.
+
+D:\NFS MW\Need for Speed Most Wanted 2005\speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+0069abf0 <.text+0x299bf0>:
+  69abf0:	83 ec 24             	sub    esp,0x24
+  69abf3:	8b 44 24 2c          	mov    eax,DWORD PTR [esp+0x2c]
+  69abf7:	53                   	push   ebx
+  69abf8:	8b 5c 24 2c          	mov    ebx,DWORD PTR [esp+0x2c]
+  69abfc:	55                   	push   ebp
+  69abfd:	56                   	push   esi
+  69abfe:	8b 74 24 3c          	mov    esi,DWORD PTR [esp+0x3c]
+  69ac02:	57                   	push   edi
+  69ac03:	56                   	push   esi
+  69ac04:	50                   	push   eax
+  69ac05:	53                   	push   ebx
+  69ac06:	8b e9                	mov    ebp,ecx
+  69ac08:	e8 93 d6 ff ff       	call   0x6982a0
+  69ac0d:	8b 53 48             	mov    edx,DWORD PTR [ebx+0x48]
+  69ac10:	8d 7b 48             	lea    edi,[ebx+0x48]
+  69ac13:	8b cf                	mov    ecx,edi
+  69ac15:	ff 52 10             	call   DWORD PTR [edx+0x10]
+  69ac18:	8b 8d 38 01 00 00    	mov    ecx,DWORD PTR [ebp+0x138]
+  69ac1e:	89 44 24 40          	mov    DWORD PTR [esp+0x40],eax
+  69ac22:	8b 01                	mov    eax,DWORD PTR [ecx]
+  69ac24:	ff 90 bc 00 00 00    	call   DWORD PTR [eax+0xbc]
+  69ac2a:	84 c0                	test   al,al
+  69ac2c:	0f 85 ed 01 00 00    	jne    0x69ae1f
+  69ac32:	8b 44 24 40          	mov    eax,DWORD PTR [esp+0x40]
+  69ac36:	83 f8 01             	cmp    eax,0x1
+  69ac39:	0f 85 a2 01 00 00    	jne    0x69ade1
+  69ac3f:	8b 55 48             	mov    edx,DWORD PTR [ebp+0x48]
+  69ac42:	8d 5d 48             	lea    ebx,[ebp+0x48]
+  69ac45:	8b cb                	mov    ecx,ebx
+  69ac47:	ff 52 04             	call   DWORD PTR [edx+0x4]
+  69ac4a:	8b 10                	mov    edx,DWORD PTR [eax]
+  69ac4c:	8b c8                	mov    ecx,eax
+  69ac4e:	ff 52 24             	call   DWORD PTR [edx+0x24]
+  69ac51:	84 c0                	test   al,al
+  69ac53:	0f 84 95 00 00 00    	je     0x69acee
+  69ac59:	8b 85 3c 01 00 00    	mov    eax,DWORD PTR [ebp+0x13c]
+  69ac5f:	85 c0                	test   eax,eax
+  69ac61:	0f 84 c9 01 00 00    	je     0x69ae30
+  69ac67:	8b c8                	mov    ecx,eax
+  69ac69:	8b 01                	mov    eax,DWORD PTR [ecx]
+  69ac6b:	ff 50 4c             	call   DWORD PTR [eax+0x4c]
+  69ac6e:	83 f8 02             	cmp    eax,0x2
+  69ac71:	0f 8e b9 01 00 00    	jle    0x69ae30
+  69ac77:	8b 17                	mov    edx,DWORD PTR [edi]
+  69ac79:	8d 4c 24 40          	lea    ecx,[esp+0x40]
+  69ac7d:	51                   	push   ecx
+  69ac7e:	8b cf                	mov    ecx,edi
+  69ac80:	ff 52 04             	call   DWORD PTR [edx+0x4]
+  69ac83:	8b c8                	mov    ecx,eax
+  69ac85:	e8 56 38 d7 ff       	call   0x40e4e0
+  69ac8a:	84 c0                	test   al,al
+  69ac8c:	0f 84 9e 01 00 00    	je     0x69ae30
+  69ac92:	8b 4c 24 40          	mov    ecx,DWORD PTR [esp+0x40]
+  69ac96:	8b 01                	mov    eax,DWORD PTR [ecx]
+  69ac98:	ff 50 4c             	call   DWORD PTR [eax+0x4c]
+  69ac9b:	83 f8 02             	cmp    eax,0x2
+  69ac9e:	0f 8e 8c 01 00 00    	jle    0x69ae30
+  69aca4:	8b 8e 8c 00 00 00    	mov    ecx,DWORD PTR [esi+0x8c]
+  69acaa:	8b 96 90 00 00 00    	mov    edx,DWORD PTR [esi+0x90]
+  69acb0:	8b 86 94 00 00 00    	mov    eax,DWORD PTR [esi+0x94]
+  69acb6:	89 4c 24 10          	mov    DWORD PTR [esp+0x10],ecx
+  69acba:	89 54 24 14          	mov    DWORD PTR [esp+0x14],edx
+  69acbe:	8b 13                	mov    edx,DWORD PTR [ebx]
+  69acc0:	8b cb                	mov    ecx,ebx
+  69acc2:	89 44 24 18          	mov    DWORD PTR [esp+0x18],eax
+  69acc6:	ff 52 20             	call   DWORD PTR [edx+0x20]
+  69acc9:	8b 4c 24 3c          	mov    ecx,DWORD PTR [esp+0x3c]
+  69accd:	d9 41 04             	fld    DWORD PTR [ecx+0x4]
+  69acd0:	8d 54 24 10          	lea    edx,[esp+0x10]
+  69acd4:	d8 60 04             	fsub   DWORD PTR [eax+0x4]
+  69acd7:	52                   	push   edx
+  69acd8:	8b ce                	mov    ecx,esi
+  69acda:	d8 25 14 0f 89 00    	fsub   DWORD PTR ds:0x890f14
+  69ace0:	d9 5c 24 18          	fstp   DWORD PTR [esp+0x18]
+  69ace4:	e8 47 c6 de ff       	call   0x487330
+  69ace9:	e9 42 01 00 00       	jmp    0x69ae30
+  69acee:	8b 85 84 01 00 00    	mov    eax,DWORD PTR [ebp+0x184]
+  69acf4:	85 c0                	test   eax,eax
+  69acf6:	0f 84 34 01 00 00    	je     0x69ae30
+  69acfc:	8b 07                	mov    eax,DWORD PTR [edi]
+  69acfe:	8b cf                	mov    ecx,edi
+  69ad00:	ff 50 04             	call   DWORD PTR [eax+0x4]
+  69ad03:	8b 48 04             	mov    ecx,DWORD PTR [eax+0x4]
+  69ad06:	68 e0 40 40 00       	push   0x4040e0
+  69ad0b:	e8 e0 ac f3 ff       	call   0x5d59f0
+  69ad10:	85 c0                	test   eax,eax
+  69ad12:	0f 84 18 01 00 00    	je     0x69ae30
+  69ad18:	8b 10                	mov    edx,DWORD PTR [eax]
+  69ad1a:	8b c8                	mov    ecx,eax
+  69ad1c:	ff 52 58             	call   DWORD PTR [edx+0x58]
+  69ad1f:	83 f8 03             	cmp    eax,0x3
+  69ad22:	74 08                	je     0x69ad2c
+  69ad24:	85 c0                	test   eax,eax
+  69ad26:	0f 85 04 01 00 00    	jne    0x69ae30
+  69ad2c:	8b 44 24 3c          	mov    eax,DWORD PTR [esp+0x3c]
+  69ad30:	50                   	push   eax
+  69ad31:	8b cd                	mov    ecx,ebp
+  69ad33:	e8 b8 11 ff ff       	call   0x68bef0
+  69ad38:	8b f8                	mov    edi,eax
+  69ad3a:	d9 07                	fld    DWORD PTR [edi]
+  69ad3c:	68 00 00 80 3f       	push   0x3f800000
+  69ad41:	d8 86 0c 01 00 00    	fadd   DWORD PTR [esi+0x10c]
+  69ad47:	6a 00                	push   0x0
+  69ad49:	51                   	push   ecx
+  69ad4a:	d9 1c 24             	fstp   DWORD PTR [esp]
+  69ad4d:	e8 1e 70 d6 ff       	call   0x401d70
+  69ad52:	d9 9e 0c 01 00 00    	fstp   DWORD PTR [esi+0x10c]
+  69ad58:	83 c4 0c             	add    esp,0xc
+  69ad5b:	d9 47 0c             	fld    DWORD PTR [edi+0xc]
+  69ad5e:	d8 1d 68 09 89 00    	fcomp  DWORD PTR ds:0x890968
+  69ad64:	df e0                	fnstsw ax
+  69ad66:	f6 c4 41             	test   ah,0x41
+  69ad69:	75 34                	jne    0x69ad9f
+  69ad6b:	8b 4f 0c             	mov    ecx,DWORD PTR [edi+0xc]
+  69ad6e:	51                   	push   ecx
+  69ad6f:	8d 96 80 00 00 00    	lea    edx,[esi+0x80]
+  69ad75:	52                   	push   edx
+  69ad76:	8d 44 24 30          	lea    eax,[esp+0x30]
+  69ad7a:	50                   	push   eax
+  69ad7b:	e8 00 a1 da ff       	call   0x444e80
+  69ad80:	83 c4 0c             	add    esp,0xc
+  69ad83:	50                   	push   eax
+  69ad84:	8b ce                	mov    ecx,esi
+  69ad86:	e8 55 c5 de ff       	call   0x4872e0
+  69ad8b:	d9 86 d0 00 00 00    	fld    DWORD PTR [esi+0xd0]
+  69ad91:	d8 4f 0c             	fmul   DWORD PTR [edi+0xc]
+  69ad94:	51                   	push   ecx
+  69ad95:	8b ce                	mov    ecx,esi
+  69ad97:	d9 1c 24             	fstp   DWORD PTR [esp]
+  69ad9a:	e8 71 c5 de ff       	call   0x487310
+  69ad9f:	8b 96 90 00 00 00    	mov    edx,DWORD PTR [esi+0x90]
+  69ada5:	8b 8e 8c 00 00 00    	mov    ecx,DWORD PTR [esi+0x8c]
+  69adab:	8b 86 94 00 00 00    	mov    eax,DWORD PTR [esi+0x94]
+  69adb1:	89 54 24 14          	mov    DWORD PTR [esp+0x14],edx
+  69adb5:	d9 44 24 14          	fld    DWORD PTR [esp+0x14]
+  69adb9:	89 4c 24 10          	mov    DWORD PTR [esp+0x10],ecx
+  69adbd:	89 44 24 18          	mov    DWORD PTR [esp+0x18],eax
+  69adc1:	d8 47 04             	fadd   DWORD PTR [edi+0x4]
+  69adc4:	8d 4c 24 10          	lea    ecx,[esp+0x10]
+  69adc8:	51                   	push   ecx
+  69adc9:	d9 5c 24 18          	fstp   DWORD PTR [esp+0x18]
+  69adcd:	8b ce                	mov    ecx,esi
+  69adcf:	d9 44 24 1c          	fld    DWORD PTR [esp+0x1c]
+  69add3:	d8 47 08             	fadd   DWORD PTR [edi+0x8]
+  69add6:	d9 5c 24 1c          	fstp   DWORD PTR [esp+0x1c]
+  69adda:	e8 51 c5 de ff       	call   0x487330
+  69addf:	eb 4f                	jmp    0x69ae30
+  69ade1:	83 f8 02             	cmp    eax,0x2
+  69ade4:	75 4a                	jne    0x69ae30
+  69ade6:	8b 53 60             	mov    edx,DWORD PTR [ebx+0x60]
+  69ade9:	8d 4b 60             	lea    ecx,[ebx+0x60]
+  69adec:	ff 52 34             	call   DWORD PTR [edx+0x34]
+  69adef:	84 c0                	test   al,al
+  69adf1:	75 3d                	jne    0x69ae30
+  69adf3:	88 44 24 3c          	mov    BYTE PTR [esp+0x3c],al
+  69adf7:	8b 07                	mov    eax,DWORD PTR [edi]
+  69adf9:	8b cf                	mov    ecx,edi
+  69adfb:	ff 50 04             	call   DWORD PTR [eax+0x4]
+  69adfe:	8b 10                	mov    edx,DWORD PTR [eax]
+  69ae00:	8b c8                	mov    ecx,eax
+  69ae02:	ff 52 44             	call   DWORD PTR [edx+0x44]
+  69ae05:	6a 00                	push   0x0
+  69ae07:	8d 4c 24 40          	lea    ecx,[esp+0x40]
+  69ae0b:	51                   	push   ecx
+  69ae0c:	8b c8                	mov    ecx,eax
+  69ae0e:	e8 6d b3 ff ff       	call   0x696180
+  69ae13:	84 c0                	test   al,al
+  69ae15:	74 19                	je     0x69ae30
+  69ae17:	8a 44 24 3c          	mov    al,BYTE PTR [esp+0x3c]
+  69ae1b:	84 c0                	test   al,al
+  69ae1d:	74 11                	je     0x69ae30
+  69ae1f:	c6 86 c8 00 00 00 01 	mov    BYTE PTR [esi+0xc8],0x1
+  69ae26:	c7 86 cc 00 00 00 00 	mov    DWORD PTR [esi+0xcc],0x0
+  69ae2d:	00 00 00 
+  69ae30:	d9 85 6c 01 00 00    	fld    DWORD PTR [ebp+0x16c]
+  69ae36:	d8 1d e0 ab 8a 00    	fcomp  DWORD PTR ds:0x8aabe0
+  69ae3c:	df e0                	fnstsw ax
+  69ae3e:	f6 c4 41             	test   ah,0x41
+  69ae41:	75 7d                	jne    0x69aec0
+  69ae43:	8a 86 c8 00 00 00    	mov    al,BYTE PTR [esi+0xc8]
+  69ae49:	84 c0                	test   al,al
+  69ae4b:	75 73                	jne    0x69aec0
+  69ae4d:	d9 86 d0 00 00 00    	fld    DWORD PTR [esi+0xd0]
+  69ae53:	d8 1d 68 09 89 00    	fcomp  DWORD PTR ds:0x890968
+  69ae59:	df e0                	fnstsw ax
+  69ae5b:	f6 c4 41             	test   ah,0x41
+  69ae5e:	75 0e                	jne    0x69ae6e
+  69ae60:	d9 05 6c 09 89 00    	fld    DWORD PTR ds:0x89096c
+  69ae66:	d8 b6 d0 00 00 00    	fdiv   DWORD PTR [esi+0xd0]
+  69ae6c:	eb 06                	jmp    0x69ae74
+  69ae6e:	d9 05 68 09 89 00    	fld    DWORD PTR ds:0x890968
+  69ae74:	d8 8d 6c 01 00 00    	fmul   DWORD PTR [ebp+0x16c]
+  69ae7a:	8d 44 24 10          	lea    eax,[esp+0x10]
+  69ae7e:	50                   	push   eax
+  69ae7f:	8b ce                	mov    ecx,esi
+  69ae81:	d9 c0                	fld    st(0)
+  69ae83:	d8 8e 80 00 00 00    	fmul   DWORD PTR [esi+0x80]
+  69ae89:	d9 c1                	fld    st(1)
+  69ae8b:	d8 8e 84 00 00 00    	fmul   DWORD PTR [esi+0x84]
+  69ae91:	d9 ca                	fxch   st(2)
+  69ae93:	d8 8e 88 00 00 00    	fmul   DWORD PTR [esi+0x88]
+  69ae99:	d9 5c 24 34          	fstp   DWORD PTR [esp+0x34]
+  69ae9d:	8b 54 24 34          	mov    edx,DWORD PTR [esp+0x34]
+  69aea1:	89 54 24 1c          	mov    DWORD PTR [esp+0x1c],edx
+  69aea5:	d9 5c 24 14          	fstp   DWORD PTR [esp+0x14]
+  69aea9:	d9 5c 24 18          	fstp   DWORD PTR [esp+0x18]
+  69aead:	e8 2e c4 de ff       	call   0x4872e0
+  69aeb2:	8b 8d 6c 01 00 00    	mov    ecx,DWORD PTR [ebp+0x16c]
+  69aeb8:	51                   	push   ecx
+  69aeb9:	8b ce                	mov    ecx,esi
+  69aebb:	e8 50 c4 de ff       	call   0x487310
+  69aec0:	d9 85 60 01 00 00    	fld    DWORD PTR [ebp+0x160]
+  69aec6:	8d 54 24 1c          	lea    edx,[esp+0x1c]
+  69aeca:	d8 86 8c 00 00 00    	fadd   DWORD PTR [esi+0x8c]
+  69aed0:	52                   	push   edx
+  69aed1:	8b ce                	mov    ecx,esi
+  69aed3:	d9 5c 24 20          	fstp   DWORD PTR [esp+0x20]
+  69aed7:	d9 86 90 00 00 00    	fld    DWORD PTR [esi+0x90]
+  69aedd:	d8 85 64 01 00 00    	fadd   DWORD PTR [ebp+0x164]
+  69aee3:	d9 5c 24 24          	fstp   DWORD PTR [esp+0x24]
+  69aee7:	d9 86 94 00 00 00    	fld    DWORD PTR [esi+0x94]
+  69aeed:	d8 85 68 01 00 00    	fadd   DWORD PTR [ebp+0x168]
+  69aef3:	d9 5c 24 28          	fstp   DWORD PTR [esp+0x28]
+  69aef7:	e8 34 c4 de ff       	call   0x487330
+  69aefc:	5f                   	pop    edi
+  69aefd:	5e                   	pop    esi
+  69aefe:	5d                   	pop    ebp
+  69aeff:	5b                   	pop    ebx
+  69af00:	83 c4 24             	add    esp,0x24
+  69af03:	c2 0c 00             	ret    0xc

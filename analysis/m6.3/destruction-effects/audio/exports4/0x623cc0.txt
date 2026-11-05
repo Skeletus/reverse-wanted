@@ -1,0 +1,53 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00623cc0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00623cc0, 00623d08]]
+Type provenance: No analyst type refinements
+
+
+void M5_0x623cc0(int param_1,undefined4 param_2)
+
+{
+  undefined4 *unaff_FS_OFFSET;
+  undefined4 uStack_c;
+  undefined *puStack_8;
+  undefined4 uStack_4;
+  
+  puStack_8 = &UNK_00877214;
+  uStack_c = *unaff_FS_OFFSET;
+  *unaff_FS_OFFSET = &uStack_c;
+  uStack_4 = 0;
+  if (param_1 + 4 != 0) {
+    func_0x005d0df0(param_2,param_1 + 4);
+  }
+  *unaff_FS_OFFSET = uStack_c;
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+00623cc0 PUSH -0x1
+00623cc2 PUSH 0x877214
+00623cc7 MOV EAX,FS:[0x0]
+00623ccd PUSH EAX
+00623cce MOV dword ptr FS:[0x0],ESP
+00623cd5 PUSH ECX
+00623cd6 MOV EAX,dword ptr [ESP + 0x14]
+00623cda LEA ECX,[EAX + 0x4]
+00623cdd MOV dword ptr [ESP + 0x14],EAX
+00623ce1 MOV dword ptr [ESP],ECX
+00623ce4 TEST ECX,ECX
+00623ce6 MOV dword ptr [ESP + 0xc],0x0
+00623cee JZ 0x00623cfa
+  CONDITIONAL_JUMP -> 00623cfa
+00623cf0 MOV EAX,dword ptr [ESP + 0x18]
+00623cf4 PUSH EAX
+00623cf5 CALL 0x005d0df0
+  UNCONDITIONAL_CALL -> 005d0df0
+00623cfa MOV ECX,dword ptr [ESP + 0x4]
+00623cfe MOV dword ptr FS:[0x0],ECX
+00623d05 ADD ESP,0x10
+00623d08 RET
+
+ENTRY XREFS (bounded to decoded seeds)

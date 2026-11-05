@@ -1,0 +1,110 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 006982a0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[006982a0, 0069835c]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void __thiscall M5_0x6982a0(int param_1,int param_2,undefined4 param_3,int param_4)
+
+{
+  int iVar1;
+  int iVar2;
+  char cVar3;
+  
+  iVar1 = **(int **)(param_1 + 0x78);
+  cVar3 = (**(code **)(*(int *)(param_2 + 0x60) + 0x34))();
+  if (cVar3 == '\0') {
+    if (*(char *)(*(int *)(param_1 + 0x84) + 0xfd) == '\0') {
+      if ((*(byte *)(iVar1 + 0x1c) >> 1 & 1) == 0) goto LAB_006982f8;
+      *(undefined4 *)(param_4 + 0xcc) = *(undefined4 *)(param_1 + 0x10c);
+    }
+    else {
+      *(undefined4 *)(param_4 + 0xcc) = 0;
+    }
+    *(undefined1 *)(param_4 + 200) = 1;
+  }
+LAB_006982f8:
+  iVar2 = *(int *)(param_1 + 0x84);
+  *(undefined4 *)(param_4 + 0xbc) = *(undefined4 *)(iVar2 + 0x30);
+  *(undefined4 *)(param_4 + 0xc0) = *(undefined4 *)(iVar2 + 0x34);
+  *(undefined4 *)(param_4 + 0xc4) = *(undefined4 *)(iVar2 + 0x38);
+  if (_DAT_00890968 < *(float *)(*(int *)(param_1 + 0x84) + 0x3c)) {
+    func_0x00487310(*(float *)(param_4 + 0xd0) * *(float *)(*(int *)(param_1 + 0x84) + 0x3c));
+  }
+  if (*(char *)(iVar1 + 0x1c) < '\0') {
+    *(undefined1 *)(param_4 + 0x110) = 1;
+  }
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+006982a0 PUSH EBP
+006982a1 PUSH ESI
+006982a2 PUSH EDI
+006982a3 MOV EDI,ECX
+006982a5 MOV ECX,dword ptr [ESP + 0x10]
+006982a9 MOV EAX,dword ptr [EDI + 0x78]
+006982ac MOV EDX,dword ptr [ECX + 0x60]
+006982af MOV EBP,dword ptr [EAX]
+006982b1 ADD ECX,0x60
+006982b4 CALL dword ptr [EDX + 0x34]
+006982b7 TEST AL,AL
+006982b9 MOV ESI,dword ptr [ESP + 0x18]
+006982bd JNZ 0x006982f8
+  CONDITIONAL_JUMP -> 006982f8
+006982bf MOV EAX,dword ptr [EDI + 0x84]
+006982c5 MOV CL,byte ptr [EAX + 0xfd]
+006982cb TEST CL,CL
+006982cd JZ 0x006982db
+  CONDITIONAL_JUMP -> 006982db
+006982cf MOV dword ptr [ESI + 0xcc],0x0
+006982d9 JMP 0x006982f1
+  UNCONDITIONAL_JUMP -> 006982f1
+006982db MOV CL,byte ptr [EBP + 0x1c]
+006982de SHR CL,0x1
+006982e0 TEST CL,0x1
+006982e3 JZ 0x006982f8
+  CONDITIONAL_JUMP -> 006982f8
+006982e5 FLD float ptr [EDI + 0x10c]
+006982eb FSTP float ptr [ESI + 0xcc]
+006982f1 MOV byte ptr [ESI + 0xc8],0x1
+006982f8 MOV EAX,dword ptr [EDI + 0x84]
+006982fe MOV EDX,dword ptr [EAX + 0x30]
+00698301 ADD EAX,0x30
+00698304 MOV dword ptr [ESI + 0xbc],EDX
+0069830a MOV ECX,dword ptr [EAX + 0x4]
+0069830d MOV dword ptr [ESI + 0xc0],ECX
+00698313 MOV EDX,dword ptr [EAX + 0x8]
+00698316 MOV dword ptr [ESI + 0xc4],EDX
+0069831c MOV EDI,dword ptr [EDI + 0x84]
+00698322 FLD float ptr [EDI + 0x3c]
+00698325 FCOMP float ptr [0x00890968]
+  READ -> 00890968
+0069832b FNSTSW AX
+0069832d TEST AH,0x41
+00698330 JNZ 0x00698346
+  CONDITIONAL_JUMP -> 00698346
+00698332 FLD float ptr [ESI + 0xd0]
+00698338 PUSH ECX
+00698339 FMUL float ptr [EDI + 0x3c]
+0069833c MOV ECX,ESI
+0069833e FSTP float ptr [ESP]
+00698341 CALL 0x00487310
+  UNCONDITIONAL_CALL -> 00487310
+00698346 MOV AL,byte ptr [EBP + 0x1c]
+00698349 SHR AL,0x7
+0069834c TEST AL,0x1
+0069834e JZ 0x00698357
+  CONDITIONAL_JUMP -> 00698357
+00698350 MOV byte ptr [ESI + 0x110],0x1
+00698357 POP EDI
+00698358 POP ESI
+00698359 POP EBP
+0069835a RET 0xc
+
+ENTRY XREFS (bounded to decoded seeds)

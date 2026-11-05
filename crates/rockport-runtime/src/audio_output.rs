@@ -2,13 +2,87 @@
 //! CPAL owns the device callback; it never reads files, logs, locks, or calls physics.
 use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
 use std::sync::{
-    atomic::{AtomicU64, Ordering},
+    atomic::{AtomicU32, AtomicU64, Ordering},
     Arc,
 };
 
 pub trait Render: Send + 'static {
     fn begin_buffer(&mut self);
     fn next_stereo(&mut self) -> [f32; 2];
+}
+
+/// Shared output gain; independent of simulation transport and original sound controls.
+#[derive(Clone)]
+pub struct MasterGain(Arc<AtomicU32>);
+impl MasterGain {
+    pub fn new(gain: f32) -> Self {
+        let result = Self(Arc::new(AtomicU32::new(0)));
+        result.set(gain);
+        result
+    }
+    pub fn set(&self, gain: f32) {
+        let gain = if gain.is_finite() {
+            gain.clamp(0., 1.)
+        } else {
+            0.
+        };
+        self.0.store(gain.to_bits(), Ordering::Relaxed);
+    }
+    pub fn get(&self) -> f32 {
+        f32::from_bits(self.0.load(Ordering::Relaxed))
+    }
+}
+
+/// Final mixed stereo gain, before device conversion/clipping. Rendering keeps
+/// advancing while muted. A five millisecond ramp avoids discontinuities.
+struct MasterRender<R> {
+    source: R,
+    master: MasterGain,
+    current: f32,
+    target: f32,
+    increment: f32,
+    remaining: u32,
+    ramp_frames: u32,
+}
+impl<R: Render> MasterRender<R> {
+    fn new(source: R, master: MasterGain, rate: u32) -> Self {
+        let current = master.get();
+        Self {
+            source,
+            master,
+            current,
+            target: current,
+            increment: 0.,
+            remaining: 0,
+            ramp_frames: (rate / 200).max(1),
+        }
+    }
+}
+impl<R: Render> Render for MasterRender<R> {
+    fn begin_buffer(&mut self) {
+        self.source.begin_buffer();
+        let target = self.master.get();
+        if target != self.target {
+            self.target = target;
+            self.remaining = self.ramp_frames;
+            self.increment = (target - self.current) / self.remaining as f32;
+        }
+    }
+    fn next_stereo(&mut self) -> [f32; 2] {
+        let pair = self.source.next_stereo();
+        if self.remaining > 0 {
+            self.remaining -= 1;
+            self.current += self.increment;
+            if self.remaining == 0 {
+                self.current = self.target;
+            }
+        }
+        if self.current == 0. {
+            [0.; 2]
+        } else {
+            pair.map(|v| v * self.current)
+        }
+    }
 }
 
 #[derive(Default)]
@@ -28,7 +102,14 @@ pub struct Output {
 }
 
 impl Output {
+    #[cfg(test)]
     pub fn start<R: Render>(build: impl FnOnce(u32) -> Result<R, String>) -> Result<Self, String> {
+        Self::start_with_master(build, MasterGain::new(1.))
+    }
+    pub fn start_with_master<R: Render>(
+        build: impl FnOnce(u32) -> Result<R, String>,
+        master: MasterGain,
+    ) -> Result<Self, String> {
         let host = cpal::default_host();
         let device = host
             .default_output_device()
@@ -39,14 +120,15 @@ impl Output {
         if config.channels == 0 || config.sample_rate.0 == 0 {
             return Err("invalid audio output configuration".into());
         }
-        let renderer = build(config.sample_rate.0)?;
+        let renderer =
+            MasterRender::new(build(config.sample_rate.0)?, master, config.sample_rate.0);
         let stats = Arc::new(Statistics::default());
         let stream = match format {
-            cpal::SampleFormat::F32 => stream::<f32, R>(&device, &config, renderer, stats.clone()),
-            cpal::SampleFormat::I16 => stream::<i16, R>(&device, &config, renderer, stats.clone()),
-            cpal::SampleFormat::U16 => stream::<u16, R>(&device, &config, renderer, stats.clone()),
-            cpal::SampleFormat::I32 => stream::<i32, R>(&device, &config, renderer, stats.clone()),
-            cpal::SampleFormat::F64 => stream::<f64, R>(&device, &config, renderer, stats.clone()),
+            cpal::SampleFormat::F32 => stream::<f32, _>(&device, &config, renderer, stats.clone()),
+            cpal::SampleFormat::I16 => stream::<i16, _>(&device, &config, renderer, stats.clone()),
+            cpal::SampleFormat::U16 => stream::<u16, _>(&device, &config, renderer, stats.clone()),
+            cpal::SampleFormat::I32 => stream::<i32, _>(&device, &config, renderer, stats.clone()),
+            cpal::SampleFormat::F64 => stream::<f64, _>(&device, &config, renderer, stats.clone()),
             other => return Err(format!("unsupported output sample format {other:?}")),
         }
         .map_err(|e| e.to_string())?;
@@ -123,6 +205,100 @@ where
 #[cfg(test)]
 mod tests {
     use super::*;
+    struct Signal {
+        frames: usize,
+    }
+    impl Render for Signal {
+        fn begin_buffer(&mut self) {}
+        fn next_stereo(&mut self) -> [f32; 2] {
+            self.frames += 1;
+            [0.8, -0.4]
+        }
+    }
+    #[test]
+    fn master_scales_final_stereo_and_mute_keeps_rendering() {
+        let gain = MasterGain::new(0.5);
+        let mut render = MasterRender::new(Signal { frames: 0 }, gain.clone(), 48000);
+        assert_eq!(render.next_stereo(), [0.4, -0.2]);
+        for target in [0., 1., 0.23, 0.5] {
+            gain.set(target);
+            render.begin_buffer();
+            let previous = render.current;
+            let first = render.next_stereo();
+            assert!((first[0] - previous * 0.8).abs() < 0.004);
+            for _ in 1..240 {
+                render.next_stereo();
+            }
+            assert_eq!(render.next_stereo(), [0.8 * target, -0.4 * target]);
+        }
+        assert_eq!(render.source.frames, 965);
+        for (input, expected) in [(2., 1.), (-1., 0.), (f32::NAN, 0.)] {
+            gain.set(input);
+            assert_eq!(gain.get(), expected);
+        }
+    }
+
+    #[test]
+    #[ignore = "requires original installed audio assets"]
+    fn installed_game_audio_live_gain_preserves_mix_and_pause() {
+        use crate::{
+            audio::{Diagnostics, Realtime},
+            audio_state::{Mailbox, State},
+        };
+        let root = std::env::var_os("NFS_MW_ROOT")
+            .map(std::path::PathBuf::from)
+            .unwrap_or_else(|| "D:/NFS MW/Need for Speed Most Wanted 2005".into());
+        let mut state = State {
+            rpm: 3000.,
+            sound_rpm: 3000.,
+            throttle: 0.7,
+            gear: 2,
+            speed: 15.,
+            ..Default::default()
+        };
+        let mailbox = Arc::new(Mailbox::new(state));
+        let build = || {
+            Realtime::load(
+                &root,
+                48000,
+                mailbox.clone(),
+                state,
+                Arc::new(Diagnostics::default()),
+            )
+            .unwrap()
+        };
+        let mut reference = build();
+        let gain = MasterGain::new(0.5);
+        let mut controlled = MasterRender::new(build(), gain.clone(), 48000);
+        let mut audible = 0;
+        for (target, paused) in [
+            (0.5, false),
+            (0., false),
+            (1., false),
+            (0.23, true),
+            (0., true),
+            (0.5, false),
+        ] {
+            state.paused = paused;
+            mailbox.publish(state);
+            gain.set(target);
+            reference.begin_buffer();
+            controlled.begin_buffer();
+            for frame in 0..4800 {
+                let original = reference.next_stereo();
+                let output = controlled.next_stereo();
+                if frame >= 240 {
+                    assert_eq!(output, original.map(|v| v * target));
+                    audible += usize::from(output[0].abs() > 0.00001);
+                }
+                if paused && frame > 500 {
+                    assert_eq!(output, [0.; 2]);
+                }
+            }
+        }
+        assert!(audible > 0);
+    }
+
     struct Silence;
     impl Render for Silence {
         fn begin_buffer(&mut self) {}

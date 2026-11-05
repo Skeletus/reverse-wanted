@@ -1,0 +1,75 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00686bc0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[006697c0, 00669810] [00686bc0, 00686bc7]]
+Type provenance: No analyst type refinements
+
+
+uint __thiscall M5_0x686bc0(int param_1,int param_2)
+
+{
+  uint uVar1;
+  
+  if (*(int *)(param_1 + 0x68) == 0) {
+    return param_1 - 0x14U & 0xffffff00;
+  }
+  if (*(int *)(param_1 + 0x40) == 0) {
+    if (param_2 != 0) {
+      uVar1 = func_0x006fc060(param_2);
+      return uVar1;
+    }
+  }
+  else if ((param_2 == 0) || (*(int *)(*(int *)(param_1 + 0x40) + 4) != *(int *)(param_2 + 4)))
+  goto LAB_006697f9;
+  *(undefined4 *)(param_1 + 0x40) = 0;
+  *(undefined4 *)(param_1 + 0x44) = 0;
+LAB_006697f9:
+  uVar1 = func_0x006fc060(param_2);
+  return uVar1;
+}
+
+
+ASSEMBLY AND REFERENCES
+006697c0 MOV EAX,ECX
+006697c2 MOV ECX,dword ptr [EAX + 0x7c]
+006697c5 TEST ECX,ECX
+006697c7 JNZ 0x006697ce
+  CONDITIONAL_JUMP -> 006697ce
+006697c9 XOR AL,AL
+006697cb RET 0x4
+006697ce MOV EDX,dword ptr [EAX + 0x54]
+006697d1 TEST EDX,EDX
+006697d3 PUSH ESI
+006697d4 MOV ESI,dword ptr [ESP + 0x8]
+006697d8 JZ 0x00669803
+  CONDITIONAL_JUMP -> 00669803
+006697da TEST ESI,ESI
+006697dc JZ 0x006697f9
+  CONDITIONAL_JUMP -> 006697f9
+006697de MOV EDX,dword ptr [EDX + 0x4]
+006697e1 CMP EDX,dword ptr [ESI + 0x4]
+006697e4 SETZ DL
+006697e7 TEST DL,DL
+006697e9 JZ 0x006697f9
+  CONDITIONAL_JUMP -> 006697f9
+006697eb MOV dword ptr [EAX + 0x54],0x0
+006697f2 MOV dword ptr [EAX + 0x58],0x0
+006697f9 PUSH ESI
+006697fa CALL 0x006fc060
+  UNCONDITIONAL_CALL -> 006fc060
+006697ff POP ESI
+00669800 RET 0x4
+00669803 TEST ESI,ESI
+00669805 JZ 0x006697eb
+  CONDITIONAL_JUMP -> 006697eb
+00669807 PUSH ESI
+00669808 CALL 0x006fc060
+  UNCONDITIONAL_CALL -> 006fc060
+0066980d POP ESI
+0066980e RET 0x4
+00686bc0 SUB ECX,0x14
+00686bc3 JMP 0x006697c0
+  UNCONDITIONAL_JUMP -> 006697c0
+
+ENTRY XREFS (bounded to decoded seeds)

@@ -1,0 +1,44 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 006bdd20
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[006bdd20, 006bdd4e]]
+Type provenance: No analyst type refinements
+
+
+void M5_0x6bdd20(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+
+{
+  undefined1 auStack_50 [76];
+  
+  func_0x006bdb50(auStack_50,param_3);
+  func_0x007e7d5e(param_1,param_2,auStack_50);
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+006bdd20 PUSH EBP
+006bdd21 MOV EBP,ESP
+006bdd23 AND ESP,0xfffffff0
+006bdd26 SUB ESP,0x40
+006bdd29 MOV EAX,dword ptr [EBP + 0x10]
+006bdd2c PUSH EAX
+006bdd2d LEA ECX,[ESP + 0x4]
+006bdd31 PUSH ECX
+006bdd32 CALL 0x006bdb50
+  UNCONDITIONAL_CALL -> 006bdb50
+006bdd37 MOV EAX,dword ptr [EBP + 0xc]
+006bdd3a MOV ECX,dword ptr [EBP + 0x8]
+006bdd3d ADD ESP,0x8
+006bdd40 LEA EDX,[ESP]
+006bdd43 PUSH EDX
+006bdd44 PUSH EAX
+006bdd45 PUSH ECX
+006bdd46 CALL 0x007e7d5e
+  UNCONDITIONAL_CALL -> 007e7d5e
+006bdd4b MOV ESP,EBP
+006bdd4d POP EBP
+006bdd4e RET
+
+ENTRY XREFS (bounded to decoded seeds)

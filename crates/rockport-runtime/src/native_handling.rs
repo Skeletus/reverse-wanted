@@ -86,8 +86,12 @@ impl HandlingProfile {
     #[allow(clippy::approx_constant)] // Preserve original captured curve samples.
     pub fn into_config(self) -> nfsmw_vehicle::native_playable::NativeHandlingConfig {
         nfsmw_vehicle::native_playable::NativeHandlingConfig {
+            collision_half_extents: self.body.half_extents,
+            ground_probes: self.body.ground_probes,
+            collision_primitives: self.body.collision_primitives,
             forces: self.forces,
             local_inertia: self.body.local_inertia,
+            prop_collision_response: self.body.prop_collision_response,
             initial_com: self.body.local_com,
             radius: self.radius,
             minimum_radius: self.minimum_radius,

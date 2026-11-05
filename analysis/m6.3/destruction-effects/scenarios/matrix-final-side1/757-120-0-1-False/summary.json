@@ -1,0 +1,99 @@
+{
+  "capture_particle_frames": [
+    {
+      "batches": 0,
+      "label": "before",
+      "quads": 0
+    },
+    {
+      "batches": 0,
+      "label": "tick-000",
+      "quads": 0
+    },
+    {
+      "batches": 0,
+      "label": "tick-001",
+      "quads": 0
+    },
+    {
+      "batches": 3,
+      "label": "tick-012",
+      "quads": 44
+    },
+    {
+      "batches": 3,
+      "label": "tick-060",
+      "quads": 50
+    },
+    {
+      "batches": 0,
+      "label": "tick-180",
+      "quads": 0
+    }
+  ],
+  "capture_requested": false,
+  "control_windows_filtered": false,
+  "drive_step_max_us": 5709.0,
+  "drive_step_mean_us": 613.4144444444443,
+  "first_release_tick": 0,
+  "fragment_loads": 6,
+  "full_stream_ground": false,
+  "initial_aligned_position": [
+    779.43756,
+    207.5664,
+    -3658.2512
+  ],
+  "inspection": [
+    "XO_Campus_BreakDoor01_1 | StorefrontWindow | disk 757 scene 717 instance 89 | UUID None | attr cc712dd6 collision b49b5a9f | mass 100 half Vec3(4.4420004, 2.154, 0.031000001) inertia Vec3(464.06772, 1973.2329, 2437.1084) | vehicle unaffected false | awaiting sector reset | position None rotation None | v None w None | effects [a816216e, ed9dbd4d, f99c8d72, 82492b58]",
+    "M6.3C owner 264200704: OwnerRemoved, pinned false, fragments 6, pending effect requests 0; supported consumers: original glass SFX and resolved fragment glasstrail1; shared box contact adapter is provisional; sequence duration is not debris lifetime",
+    "Original glasstrail1: 44 active particles, 0 capacity drops, 4 source nonpositive-rate emitter suppressions; bounded host120Hz scheduler",
+    "glass fragment 4611686021917048832: owner 264200704, collision part 6, IMPACT_1 sequence Active { remaining_ticks: 85 }, v Some([-6.355057e-7, -0.10833694, 9.1041215e-7]), w Some([5.7057214e-6, 7.6321406e-8, 4.012064e-6]), rendered None, invisible 0.000s; original glasstrail1 requires its immediate child marker",
+    "glass fragment 4611686021917048833: owner 264200704, collision part 5, IMPACT_1 sequence Active { remaining_ticks: 269 }, v Some([0.07330993, -0.65000004, -0.037283584]), w Some([-0.19271366, -0.00595143, -0.37892884]), rendered None, invisible 0.000s; original glasstrail1 requires its immediate child marker",
+    "glass fragment 4611686021917048834: owner 264200704, collision part 4, IMPACT_1 sequence Active { remaining_ticks: 2 }, v Some([0.35251322, -3.1359448, 4.749663]), w Some([2.0950615, 2.063413, -2.1823318]), rendered None, invisible 0.000s; original glasstrail1 requires its immediate child marker",
+    "glass fragment 4611686021917048835: owner 264200704, collision part 3, IMPACT_1 sequence Active { remaining_ticks: 2 }, v Some([0.12446363, -0.325, 2.93576]), w Some([0.7463075, -2.2209435, 0.4966883]), rendered None, invisible 0.000s; original glasstrail1 requires its immediate child marker",
+    "glass fragment 4611686021917048836: owner 264200704, collision part 2, IMPACT_1 sequence Active { remaining_ticks: 289 }, v Some([0.038368832, -0.43333337, -0.02572996]), w Some([-0.20810048, 0.0034813406, -0.31032202]), rendered None, invisible 0.000s; original glasstrail1 requires its immediate child marker",
+    "glass fragment 4611686021917048837: owner 264200704, collision part 1, IMPACT_1 sequence Active { remaining_ticks: 85 }, v Some([3.9451547e-7, -1.3725512e-6, 8.7303414e-7]), w Some([7.432021e-6, 5.7502997e-10, -3.3556025e-6]), rendered None, invisible 0.000s; original glasstrail1 requires its immediate child marker"
+  ],
+  "load_anchor": [
+    780.4828,
+    207.5664,
+    -3656.0872
+  ],
+  "load_preload_ms": 1286.9291,
+  "low_contact_at_start": false,
+  "offset": 0.0,
+  "original_position": [
+    780.4828,
+    207.5664,
+    -3656.0872
+  ],
+  "peak_heading_change": 0.010453939,
+  "peak_yaw_rate": 0.0304455,
+  "registration": 264200704,
+  "scope": "Original installed placement and full Drive step. No original-game parity; retained CARP may obstruct approach. Headless visibility feedback absent, so native invisible cleanup is not evaluated here.",
+  "sector": 757,
+  "settled_position": [
+    779.43744,
+    207.56194,
+    -3658.2517
+  ],
+  "settling_drift": 0.004499066,
+  "side": 1.0,
+  "source_contacts": 1,
+  "source_hidden": true,
+  "source_inertia": [
+    464.06772,
+    1973.2329,
+    2437.1084
+  ],
+  "source_mass": 100.0,
+  "speed_kmh": 120.0,
+  "static_triangle_count_after": 17186,
+  "static_triangle_count_before": 17186,
+  "vehicle_inertia": [
+    2427.6624,
+    5283.6343,
+    548.3769
+  ],
+  "vehicle_mass": 1300.0
+}

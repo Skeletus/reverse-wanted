@@ -1,0 +1,132 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 0067f600
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[0067f600, 0067f6f4]]
+Type provenance: No analyst type refinements
+
+
+undefined4 M5_0x67f600(int *param_1)
+
+{
+  undefined4 uVar1;
+  int *piVar2;
+  undefined4 uVar3;
+  undefined4 *puVar4;
+  undefined4 *unaff_FS_OFFSET;
+  undefined4 uStack_c;
+  undefined *puStack_8;
+  int iStack_4;
+  
+  piVar2 = param_1;
+  uStack_c = *unaff_FS_OFFSET;
+  iStack_4 = 0xffffffff;
+  puStack_8 = &UNK_0087b1b2;
+  *unaff_FS_OFFSET = &uStack_c;
+  puVar4 = (undefined4 *)*param_1;
+  func_0x00668650(&param_1);
+  if (puVar4[1] == -0x594b8054) {
+    if ((int *)*puVar4 == param_1) goto LAB_0067f646;
+    func_0x0045cd20();
+  }
+  puVar4 = (undefined4 *)0x0;
+LAB_0067f646:
+  uVar1 = *(undefined4 *)(*(int *)((int)puVar4 + 8) + 0x28);
+  uVar3 = *(undefined4 *)(*(int *)((int)puVar4 + 8) + 0x30);
+  iStack_4 = func_0x005d29d0(0x148,0);
+  uStack_c = 0;
+  if (iStack_4 != 0) {
+    uVar3 = func_0x0067b7d0(piVar2,&stack0xffffffb4);
+    *unaff_FS_OFFSET = uVar1;
+    return uVar3;
+  }
+  *unaff_FS_OFFSET = uVar3;
+  return 0;
+}
+
+
+ASSEMBLY AND REFERENCES
+0067f600 MOV EAX,FS:[0x0]
+0067f606 PUSH -0x1
+0067f608 PUSH 0x87b1b2
+0067f60d PUSH EAX
+0067f60e MOV dword ptr FS:[0x0],ESP
+0067f615 SUB ESP,0x38
+0067f618 PUSH ESI
+0067f619 PUSH EDI
+0067f61a MOV EDI,dword ptr [ESP + 0x50]
+0067f61e MOV ESI,dword ptr [EDI]
+0067f620 LEA EAX,[ESP + 0x50]
+0067f624 PUSH EAX
+0067f625 CALL 0x00668650
+  UNCONDITIONAL_CALL -> 00668650
+0067f62a MOV EAX,dword ptr [ESI + 0x4]
+0067f62d ADD ESP,0x4
+0067f630 CMP EAX,0xa6b47fac
+0067f635 JNZ 0x0067f644
+  CONDITIONAL_JUMP -> 0067f644
+0067f637 MOV EAX,dword ptr [ESI]
+0067f639 CMP EAX,dword ptr [ESP + 0x50]
+0067f63d JZ 0x0067f646
+  CONDITIONAL_JUMP -> 0067f646
+0067f63f CALL 0x0045cd20
+  UNCONDITIONAL_CALL -> 0045cd20
+0067f644 XOR ESI,ESI
+0067f646 MOV EAX,dword ptr [ESI + 0x8]
+0067f649 MOV ECX,dword ptr [EAX]
+0067f64b MOV dword ptr [ESP + 0x8],ECX
+0067f64f MOV EDX,dword ptr [EAX + 0x4]
+0067f652 MOV dword ptr [ESP + 0xc],EDX
+0067f656 MOV ECX,dword ptr [EAX + 0x8]
+0067f659 MOV dword ptr [ESP + 0x10],ECX
+0067f65d MOV EDX,dword ptr [EAX + 0x10]
+0067f660 MOV dword ptr [ESP + 0x18],EDX
+0067f664 MOV ECX,dword ptr [EAX + 0x14]
+0067f667 MOV dword ptr [ESP + 0x1c],ECX
+0067f66b MOV EDX,dword ptr [EAX + 0x18]
+0067f66e MOV dword ptr [ESP + 0x20],EDX
+0067f672 MOV ECX,dword ptr [EAX + 0x1c]
+0067f675 MOV dword ptr [ESP + 0x24],ECX
+0067f679 MOV EDX,dword ptr [EAX + 0x20]
+0067f67c MOV dword ptr [ESP + 0x28],EDX
+0067f680 MOV ECX,dword ptr [EAX + 0x24]
+0067f683 MOV dword ptr [ESP + 0x2c],ECX
+0067f687 MOV EDX,dword ptr [EAX + 0x28]
+0067f68a MOV dword ptr [ESP + 0x30],EDX
+0067f68e MOV CL,byte ptr [EAX + 0x2c]
+0067f691 MOV byte ptr [ESP + 0x34],CL
+0067f695 MOV EDX,dword ptr [EAX + 0x30]
+0067f698 MOV dword ptr [ESP + 0x38],EDX
+0067f69c MOV EAX,dword ptr [EAX + 0x34]
+0067f69f PUSH 0x0
+0067f6a1 PUSH 0x148
+0067f6a6 MOV ECX,0x925b30
+0067f6ab MOV dword ptr [ESP + 0x44],EAX
+0067f6af CALL 0x005d29d0
+  UNCONDITIONAL_CALL -> 005d29d0
+0067f6b4 MOV dword ptr [ESP + 0x50],EAX
+0067f6b8 TEST EAX,EAX
+0067f6ba MOV dword ptr [ESP + 0x48],0x0
+0067f6c2 JZ 0x0067f6e2
+  CONDITIONAL_JUMP -> 0067f6e2
+0067f6c4 LEA ECX,[ESP + 0x8]
+0067f6c8 PUSH ECX
+0067f6c9 PUSH EDI
+0067f6ca MOV ECX,EAX
+0067f6cc CALL 0x0067b7d0
+  UNCONDITIONAL_CALL -> 0067b7d0
+0067f6d1 POP EDI
+0067f6d2 POP ESI
+0067f6d3 MOV ECX,dword ptr [ESP + 0x38]
+0067f6d7 MOV dword ptr FS:[0x0],ECX
+0067f6de ADD ESP,0x44
+0067f6e1 RET
+0067f6e2 MOV ECX,dword ptr [ESP + 0x40]
+0067f6e6 POP EDI
+0067f6e7 XOR EAX,EAX
+0067f6e9 POP ESI
+0067f6ea MOV dword ptr FS:[0x0],ECX
+0067f6f1 ADD ESP,0x44
+0067f6f4 RET
+
+ENTRY XREFS (bounded to decoded seeds)

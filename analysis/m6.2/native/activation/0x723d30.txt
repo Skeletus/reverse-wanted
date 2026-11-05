@@ -1,0 +1,56 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00723d30
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00723d30, 00723d69]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 M5_0x723d30(int *param_1)
+
+{
+  undefined4 uVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  
+  uVar1 = 0;
+  if (*param_1 == 0x34109) {
+    puVar3 = (undefined4 *)&DAT_00902160;
+    for (iVar2 = 0x400; iVar2 != 0; iVar2 = iVar2 + -1) {
+      *puVar3 = 0;
+      puVar3 = puVar3 + 1;
+    }
+    _DAT_009ab24c = &DAT_009ab24c;
+    _DAT_009ab250 = &DAT_009ab24c;
+    DAT_00902160 = 1;
+    uVar1 = 1;
+  }
+  return uVar1;
+}
+
+
+ASSEMBLY AND REFERENCES
+00723d30 MOV EAX,dword ptr [ESP + 0x4]
+00723d34 MOV ECX,dword ptr [EAX]
+00723d36 XOR EAX,EAX
+00723d38 CMP ECX,0x34109
+00723d3e JNZ 0x00723d69
+  CONDITIONAL_JUMP -> 00723d69
+00723d40 PUSH EDI
+00723d41 MOV ECX,0x400
+00723d46 MOV EDI,0x902160
+00723d4b STOSD.REP ES:EDI
+00723d4d MOV EAX,0x9ab24c
+00723d52 MOV [0x009ab24c],EAX
+  WRITE -> 009ab24c
+00723d57 MOV [0x009ab250],EAX
+  WRITE -> 009ab250
+00723d5c MOV byte ptr [0x00902160],0x1
+  WRITE -> 00902160
+00723d63 MOV EAX,0x1
+00723d68 POP EDI
+00723d69 RET
+
+ENTRY XREFS (bounded to decoded seeds)

@@ -1,0 +1,284 @@
+{
+  "source_executable_sha256": "80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c",
+  "source_attributes_sha256": "3d0362f2c052b2f93576852f504cb7806b14eefbf83b8531d45dc1d430ec6337",
+  "evidence_type": "read-only source bytes with retained matching Ghidra consumers; not runtime measurement",
+  "primary_callback_slots": [
+    {
+      "vtable": "0x8ac448",
+      "slot": "0x34",
+      "target": "0x68b9e0"
+    },
+    {
+      "vtable": "0x8ac448",
+      "slot": "0x38",
+      "target": "0x6982a0"
+    },
+    {
+      "vtable": "0x8a98d0",
+      "slot": "0x34",
+      "target": "0x68b9e0"
+    },
+    {
+      "vtable": "0x8a98d0",
+      "slot": "0x38",
+      "target": "0x6982a0"
+    },
+    {
+      "vtable": "0x8ac938",
+      "slot": "0x34",
+      "target": "0x68bd60"
+    },
+    {
+      "vtable": "0x8ac938",
+      "slot": "0x38",
+      "target": "0x69abf0"
+    }
+  ],
+  "records": [
+    {
+      "identity": "ce70d7db",
+      "names": [
+        "smackable"
+      ],
+      "layout_file_offset": "0x105b0",
+      "fields": {
+        "world_collision_inertia_scale": {
+          "layout_offset": "0x20",
+          "file_offset": "0x105d0",
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bits": [
+            "3f800000",
+            "3f800000",
+            "3f800000"
+          ]
+        },
+        "body_pair_collision_inertia_scale": {
+          "layout_offset": "0x30",
+          "file_offset": "0x105e0",
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bits": [
+            "3f800000",
+            "3f800000",
+            "3f800000"
+          ]
+        },
+        "optional_collision_mass_factor": {
+          "layout_offset": "0x3c",
+          "file_offset": "0x105ec",
+          "values": [
+            0.0
+          ],
+          "bits": [
+            "00000000"
+          ]
+        }
+      }
+    },
+    {
+      "identity": "a6abc921",
+      "names": [
+        "racers"
+      ],
+      "layout_file_offset": "0x119e0",
+      "fields": {
+        "world_collision_inertia_scale": {
+          "layout_offset": "0x20",
+          "file_offset": "0x11a00",
+          "values": [
+            3.0,
+            1.5,
+            3.0
+          ],
+          "bits": [
+            "40400000",
+            "3fc00000",
+            "40400000"
+          ]
+        },
+        "body_pair_collision_inertia_scale": {
+          "layout_offset": "0x30",
+          "file_offset": "0x11a10",
+          "values": [
+            4.0,
+            15.0,
+            3.0
+          ],
+          "bits": [
+            "40800000",
+            "41700000",
+            "40400000"
+          ]
+        },
+        "optional_collision_mass_factor": {
+          "layout_offset": "0x3c",
+          "file_offset": "0x11a1c",
+          "values": [
+            0.0
+          ],
+          "bits": [
+            "00000000"
+          ]
+        }
+      }
+    }
+  ],
+  "schema_fields_at_relevant_offsets": [
+    {
+      "key": "048fa05d",
+      "candidate_names": [],
+      "type": {
+        "key": "34fde6bb",
+        "candidate_names": []
+      },
+      "layout_offset": 32,
+      "size": 16,
+      "raw_u16_0c": 1,
+      "flags": "0406"
+    },
+    {
+      "key": "d4167df9",
+      "candidate_names": [],
+      "type": {
+        "key": "34fde6bb",
+        "candidate_names": []
+      },
+      "layout_offset": 48,
+      "size": 16,
+      "raw_u16_0c": 1,
+      "flags": "0406"
+    }
+  ],
+  "consumer_chain": [
+    "0x698650 calls both primary+0x38 at 0x69897e/0x69899f",
+    "0x6982a0 copies spec+0x30/34/38 to packet+0xbc/c0/c4",
+    "0x698aa9 invokes 0x488f70 with 32 iterations",
+    "0x48901d..0x48905a and 0x48908f..0x4890cc multiply packet inertia by scales",
+    "0x486bd0 reciprocates scaled diagonal and rotates to world inverse inertia",
+    "0x486da0 applies normal and tangent dv and domega",
+    "0x698bda..0x698c1c / 0x698c52..0x698c98 commit both body velocities when not fixed"
+  ],
+  "limitations": [
+    "No matched original-game impact measurement.",
+    "Original 32-pass momentum/friction solver differs from the host analytic impulse solver.",
+    "Derived RBVehicle hook implements source-flag-gated one-way response; unrelated vehicle gameplay branches are not reconstructed."
+  ],
+  "bmw_body_selection": [
+    {
+      "node": "0x4e085fb3",
+      "record_v_offset": "0x19690"
+    },
+    {
+      "node": "0xa6abc921",
+      "record_v_offset": "0x18cd8"
+    },
+    {
+      "node": "0xe3df4bfd",
+      "record_v_offset": "0x189b0"
+    },
+    {
+      "node": "0xeec2271a",
+      "record_v_offset": "0x188a8",
+      "rigidbody_component": {
+        "field_key": "0x8ba55001",
+        "field_v_offset": "0x18998",
+        "target_section": 1,
+        "target_offset": "0x2d570",
+        "component": "0x3109b00f",
+        "name": "RBVehicle"
+      }
+    }
+  ],
+  "current_placement_binding": "All 284 supported original registrations use smackable/cone 390ca828, including XO_RWPilon visual; separate pylon collection is corroboration only.",
+  "smackable_response_flag_schema": [
+    {
+      "key": "1f989f01",
+      "candidate_names": [],
+      "type": {
+        "key": "064bec37",
+        "candidate_names": []
+      },
+      "layout_offset": 28,
+      "size": 1,
+      "raw_u16_0c": 1,
+      "flags": "0006"
+    }
+  ],
+  "supported_prop_flags": [
+    {
+      "names": [
+        "pylon"
+      ],
+      "key": "eb88e132",
+      "parent": {
+        "key": "33e71d24",
+        "candidate_names": [
+          "mediumplasticobject"
+        ]
+      },
+      "layout_file_offset": "0x1b2e0",
+      "response_flag_1c": 1,
+      "release_threshold_18": 0.0
+    },
+    {
+      "names": [
+        "cone"
+      ],
+      "key": "390ca828",
+      "parent": {
+        "key": "1c2cdf86",
+        "candidate_names": [
+          "lightplasticobject"
+        ]
+      },
+      "layout_file_offset": "0x1bf90",
+      "response_flag_1c": 1,
+      "release_threshold_18": 0.0
+    }
+  ],
+  "interface_slots": [
+    {
+      "vtable": "0x8a9818",
+      "slot": "0x10",
+      "target": "0x670e10"
+    },
+    {
+      "vtable": "0x8a9730",
+      "slot": "0x34",
+      "target": "0x698270"
+    },
+    {
+      "vtable": "0x8aa638",
+      "slot": "0x4",
+      "target": "0x686a30"
+    },
+    {
+      "vtable": "0x8aa638",
+      "slot": "0x44",
+      "target": "0x686a40"
+    },
+    {
+      "vtable": "0x8a9770",
+      "slot": "0x60",
+      "target": "0x697020"
+    }
+  ],
+  "smackable_spec_permanent_pin_byte_fd": 0,
+  "vehicle_specialization": {
+    "factory": "0x887fe0 registers RBVehicle / 0x3109b00f -> 0x6b9490 -> constructor 0x6b7ad0",
+    "vtable_install": "0x6b7b4b writes primary 0x8ac938; slot+0x38 = 0x69abf0",
+    "base_hook": "0x69ac08 calls 0x6982a0 first",
+    "guard": "other kind == 2, other 0x698270 pinned query false, attribute 0x1f989f01 exists and true",
+    "effect": "0x69ae1f writes OWN vehicle collision packet+0xc8=1 and +0xcc=0",
+    "kind_binding": "0x688660 passes 2 to 0x6883e0; owner+0x5c read by 0x686a30, copied to body+0x108 in 0x6b59f0, read by 0x670e10",
+    "solver": "0x488f70 retains both initial v and omega; fixed side excludes its mass from reduced mass and skips its velocity updates; 0x698650 skips fixed-side writeback",
+    "tail": "0x69ae30 positive mass override requires packet not fixed; 0x69aec0 applies COM offset but cannot unpin vehicle"
+  }
+}

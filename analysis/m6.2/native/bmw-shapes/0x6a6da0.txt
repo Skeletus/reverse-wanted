@@ -1,0 +1,120 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 006a6da0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[006a6da0, 006a6e2d]]
+Type provenance: No analyst type refinements
+
+
+undefined4
+M5_0x6a6da0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+           undefined4 param_5,undefined4 param_6,byte param_7)
+
+{
+  char cVar1;
+  uint uVar2;
+  
+  uVar2 = 0;
+  if ((param_7 & 1) != 0) {
+    uVar2 = 8;
+  }
+  if ((param_7 & 0xe) != 0) {
+    if ((param_7 & 8) != 0) {
+      uVar2 = uVar2 | 4;
+    }
+    if ((param_7 & 2) != 0) {
+      uVar2 = uVar2 | 1;
+    }
+    if ((param_7 & 4) != 0) {
+      uVar2 = uVar2 | 2;
+    }
+    if ((param_7 & 0x40) == 0) {
+      if ((char)param_7 < '\0') {
+        cVar1 = func_0x00699e50(param_3,param_4,param_5,uVar2,&param_1);
+        if (cVar1 != '\0') {
+          return 1;
+        }
+      }
+    }
+    else {
+      cVar1 = func_0x00699ea0(param_2,param_4,param_5,param_6,uVar2,&param_1);
+      if (cVar1 != '\0') {
+        return 1;
+      }
+    }
+  }
+  return 0;
+}
+
+
+ASSEMBLY AND REFERENCES
+006a6da0 MOV DL,byte ptr [ESP + 0x1c]
+006a6da4 PUSH EBX
+006a6da5 XOR BL,BL
+006a6da7 XOR EAX,EAX
+006a6da9 TEST DL,0x1
+006a6dac JZ 0x006a6db3
+  CONDITIONAL_JUMP -> 006a6db3
+006a6dae MOV EAX,0x8
+006a6db3 TEST DL,0xe
+006a6db6 JZ 0x006a6e28
+  CONDITIONAL_JUMP -> 006a6e28
+006a6db8 TEST DL,0x8
+006a6dbb JZ 0x006a6dc0
+  CONDITIONAL_JUMP -> 006a6dc0
+006a6dbd OR EAX,0x4
+006a6dc0 TEST DL,0x2
+006a6dc3 JZ 0x006a6dc8
+  CONDITIONAL_JUMP -> 006a6dc8
+006a6dc5 OR EAX,0x1
+006a6dc8 TEST DL,0x4
+006a6dcb JZ 0x006a6dd0
+  CONDITIONAL_JUMP -> 006a6dd0
+006a6dcd OR EAX,0x2
+006a6dd0 TEST DL,0x40
+006a6dd3 JZ 0x006a6e01
+  CONDITIONAL_JUMP -> 006a6e01
+006a6dd5 LEA EDX,[ESP + 0x8]
+006a6dd9 PUSH EDX
+006a6dda MOV EDX,dword ptr [ESP + 0x1c]
+006a6dde PUSH EAX
+006a6ddf MOV EAX,dword ptr [ESP + 0x24]
+006a6de3 PUSH EAX
+006a6de4 MOV EAX,dword ptr [ESP + 0x20]
+006a6de8 PUSH EDX
+006a6de9 MOV EDX,dword ptr [ESP + 0x1c]
+006a6ded PUSH EAX
+006a6dee PUSH EDX
+006a6def ADD ECX,-0x68
+006a6df2 CALL 0x00699ea0
+  UNCONDITIONAL_CALL -> 00699ea0
+006a6df7 TEST AL,AL
+006a6df9 JZ 0x006a6e28
+  CONDITIONAL_JUMP -> 006a6e28
+006a6dfb MOV AL,0x1
+006a6dfd POP EBX
+006a6dfe RET 0x1c
+006a6e01 TEST DL,DL
+006a6e03 JNS 0x006a6e28
+  CONDITIONAL_JUMP -> 006a6e28
+006a6e05 LEA EDX,[ESP + 0x8]
+006a6e09 PUSH EDX
+006a6e0a MOV EDX,dword ptr [ESP + 0x18]
+006a6e0e PUSH EAX
+006a6e0f MOV EAX,dword ptr [ESP + 0x20]
+006a6e13 PUSH EAX
+006a6e14 MOV EAX,dword ptr [ESP + 0x1c]
+006a6e18 PUSH EDX
+006a6e19 PUSH EAX
+006a6e1a ADD ECX,-0x68
+006a6e1d CALL 0x00699e50
+  UNCONDITIONAL_CALL -> 00699e50
+006a6e22 TEST AL,AL
+006a6e24 MOV AL,0x1
+006a6e26 JNZ 0x006a6e2a
+  CONDITIONAL_JUMP -> 006a6e2a
+006a6e28 MOV AL,BL
+006a6e2a POP EBX
+006a6e2b RET 0x1c
+
+ENTRY XREFS (bounded to decoded seeds)

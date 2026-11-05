@@ -1,0 +1,23 @@
+Source SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Bounded fresh read-only objdump; interpreted with retained Ghidra exports.
+
+D:\NFS MW\Need for Speed Most Wanted 2005\speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+00698270 <.text+0x297270>:
+  698270:	8b 41 24             	mov    eax,DWORD PTR [ecx+0x24]
+  698273:	8a 90 fd 00 00 00    	mov    dl,BYTE PTR [eax+0xfd]
+  698279:	84 d2                	test   dl,dl
+  69827b:	75 11                	jne    0x69828e
+  69827d:	8b 49 18             	mov    ecx,DWORD PTR [ecx+0x18]
+  698280:	8b 11                	mov    edx,DWORD PTR [ecx]
+  698282:	8a 42 1c             	mov    al,BYTE PTR [edx+0x1c]
+  698285:	d0 e8                	shr    al,1
+  698287:	a8 01                	test   al,0x1
+  698289:	75 03                	jne    0x69828e
+  69828b:	32 c0                	xor    al,al
+  69828d:	c3                   	ret
+  69828e:	b0 01                	mov    al,0x1
+  698290:	c3                   	ret

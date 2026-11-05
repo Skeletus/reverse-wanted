@@ -1,0 +1,32 @@
+Source SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Bounded fresh read-only objdump; interpreted with retained Ghidra exports.
+
+D:\NFS MW\Need for Speed Most Wanted 2005\speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+006b5bd0 <.text+0x2b4bd0>:
+  6b5bd0:	85 10                	test   DWORD PTR [eax],edx
+  6b5bd2:	01 00                	add    DWORD PTR [eax],eax
+  6b5bd4:	00 89 b5 0c 01 00    	add    BYTE PTR [ecx+0x10cb5],cl
+  6b5bda:	00 89 00 89 40 04    	add    BYTE PTR [ecx+0x4408900],cl
+  6b5be0:	89 70 08             	mov    DWORD PTR [eax+0x8],esi
+  6b5be3:	89 70 0c             	mov    DWORD PTR [eax+0xc],esi
+  6b5be6:	8d 85 20 01 00 00    	lea    eax,[ebp+0x120]
+  6b5bec:	89 00                	mov    DWORD PTR [eax],eax
+  6b5bee:	89 40 04             	mov    DWORD PTR [eax+0x4],eax
+  6b5bf1:	89 70 08             	mov    DWORD PTR [eax+0x8],esi
+  6b5bf4:	89 70 0c             	mov    DWORD PTR [eax+0xc],esi
+  6b5bf7:	8b 4d 34             	mov    ecx,DWORD PTR [ebp+0x34]
+  6b5bfa:	8b 11                	mov    edx,DWORD PTR [ecx]
+  6b5bfc:	c6 44 24 2c 08       	mov    BYTE PTR [esp+0x2c],0x8
+  6b5c01:	ff 52 04             	call   DWORD PTR [edx+0x4]
+  6b5c04:	89 85 08 01 00 00    	mov    DWORD PTR [ebp+0x108],eax
+  6b5c0a:	8b 0d f0 82 93 00    	mov    ecx,DWORD PTR ds:0x9382f0
+  6b5c10:	8d 45 70             	lea    eax,[ebp+0x70]
+  6b5c13:	89 01                	mov    DWORD PTR [ecx],eax
+  6b5c15:	a3 f0 82 93 00       	mov    ds:0x9382f0,eax
+  6b5c1a:	89 48 04             	mov    DWORD PTR [eax+0x4],ecx
+  6b5c1d:	c7                   	.byte 0xc7
+  6b5c1e:	00 ec                	add    ah,ch

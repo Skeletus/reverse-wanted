@@ -1,0 +1,77 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 0072c5c0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[0072c5c0, 0072c61f]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void M5_0x72c5c0(int param_1,undefined4 param_2)
+
+{
+  undefined4 *puVar1;
+  
+  puVar1 = _DAT_009ab24c;
+  if (_DAT_009ab24c != (undefined4 *)&DAT_009ab24c) {
+    while (puVar1[2] != param_1) {
+      puVar1 = (undefined4 *)*puVar1;
+      if (puVar1 == (undefined4 *)&DAT_009ab24c) {
+        return;
+      }
+    }
+    func_0x0072b9c0(param_2);
+    (&DAT_00902160)[*(short *)(puVar1 + 3)] = 1;
+    if ((char)param_2 != '\0') {
+      (&DAT_00902160)[*(short *)(puVar1 + 3)] = (&DAT_00902160)[*(short *)(puVar1 + 3)] | 2;
+    }
+    if (*(char *)((int)puVar1 + 0x11) != '\0') {
+      (&DAT_00902160)[*(short *)(puVar1 + 3)] = (&DAT_00902160)[*(short *)(puVar1 + 3)] | 4;
+    }
+  }
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+0072c5c0 PUSH ESI
+0072c5c1 MOV ESI,dword ptr [0x009ab24c]
+  READ -> 009ab24c
+0072c5c7 CMP ESI,0x9ab24c
+0072c5cd JZ 0x0072c61e
+  CONDITIONAL_JUMP -> 0072c61e
+0072c5cf MOV EAX,dword ptr [ESP + 0x8]
+0072c5d3 CMP dword ptr [ESI + 0x8],EAX
+0072c5d6 JZ 0x0072c5e4
+  CONDITIONAL_JUMP -> 0072c5e4
+0072c5d8 MOV ESI,dword ptr [ESI]
+0072c5da CMP ESI,0x9ab24c
+0072c5e0 JNZ 0x0072c5d3
+  CONDITIONAL_JUMP -> 0072c5d3
+0072c5e2 POP ESI
+0072c5e3 RET
+0072c5e4 PUSH EBX
+0072c5e5 MOV EBX,dword ptr [ESP + 0x10]
+0072c5e9 PUSH EBX
+0072c5ea MOV ECX,ESI
+0072c5ec CALL 0x0072b9c0
+  UNCONDITIONAL_CALL -> 0072b9c0
+0072c5f1 MOVSX EAX,word ptr [ESI + 0xc]
+0072c5f5 TEST BL,BL
+0072c5f7 MOV byte ptr [EAX + 0x902160],0x1
+0072c5fe POP EBX
+0072c5ff JZ 0x0072c60c
+  CONDITIONAL_JUMP -> 0072c60c
+0072c601 MOVSX EAX,word ptr [ESI + 0xc]
+0072c605 OR byte ptr [EAX + 0x902160],0x2
+0072c60c MOV AL,byte ptr [ESI + 0x11]
+0072c60f TEST AL,AL
+0072c611 JZ 0x0072c61e
+  CONDITIONAL_JUMP -> 0072c61e
+0072c613 MOVSX EAX,word ptr [ESI + 0xc]
+0072c617 OR byte ptr [EAX + 0x902160],0x4
+0072c61e POP ESI
+0072c61f RET
+
+ENTRY XREFS (bounded to decoded seeds)

@@ -1,0 +1,61 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 006453c0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[006453c0, 006453eb]]
+Type provenance: No analyst type refinements
+
+
+void __fastcall M5_0x6453c0(int param_1)
+
+{
+  uint uVar1;
+  int iVar2;
+  bool bVar3;
+  
+  bVar3 = false;
+  uVar1 = 0;
+  if (*(uint *)(param_1 + 0x28) != 0) {
+    iVar2 = 0;
+    do {
+      if (bVar3) {
+        return;
+      }
+      bVar3 = *(int *)(*(int *)(param_1 + 0x24) + 0xc + iVar2) != 0;
+      uVar1 = uVar1 + 1;
+      iVar2 = iVar2 + 0x40;
+    } while (uVar1 < *(uint *)(param_1 + 0x28));
+  }
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+006453c0 PUSH EDI
+006453c1 MOV EDI,dword ptr [ECX + 0x28]
+006453c4 XOR AL,AL
+006453c6 XOR EDX,EDX
+006453c8 TEST EDI,EDI
+006453ca JBE 0x006453ea
+  CONDITIONAL_JUMP -> 006453ea
+006453cc PUSH ESI
+006453cd XOR ESI,ESI
+006453cf PUSH EBX
+006453d0 TEST AL,AL
+006453d2 JNZ 0x006453e8
+  CONDITIONAL_JUMP -> 006453e8
+006453d4 MOV EAX,dword ptr [ECX + 0x24]
+006453d7 MOV EBX,dword ptr [EAX + ESI*0x1 + 0xc]
+006453db TEST EBX,EBX
+006453dd SETNZ AL
+006453e0 INC EDX
+006453e1 ADD ESI,0x40
+006453e4 CMP EDX,EDI
+006453e6 JC 0x006453d0
+  CONDITIONAL_JUMP -> 006453d0
+006453e8 POP EBX
+006453e9 POP ESI
+006453ea POP EDI
+006453eb RET
+
+ENTRY XREFS (bounded to decoded seeds)

@@ -1,0 +1,538 @@
+{
+  "before": [
+    {
+      "case": "centered30",
+      "speed_before": "8.333334",
+      "speed_after_first_contact": "1.4090178",
+      "max_yaw": "0.5718616",
+      "heading_change": "-0.08180809",
+      "normal_impulse": "11857.993",
+      "angular_impulse_approx": "Vec3(549.34766, -2397.6033, -9.030841)",
+      "max_penetration": "0",
+      "final_speed": "0",
+      "contact_count": "9",
+      "angular_impulse_exact": [
+        521.9725545499999,
+        -2296.1310049999997,
+        -10.644735140000005
+      ],
+      "heading_degrees": -4.687255065727256,
+      "wall_normal_speed_after_first_contact": 0.4076193
+    },
+    {
+      "case": "centered90",
+      "speed_before": "25",
+      "speed_after_first_contact": "4.1845245",
+      "max_yaw": "1.7175226",
+      "heading_change": "-1.0768745",
+      "normal_impulse": "34179.31",
+      "angular_impulse_approx": "Vec3(1078.123, -9630.6455, -53.060986)",
+      "max_penetration": "0",
+      "final_speed": "0",
+      "contact_count": "4",
+      "angular_impulse_exact": [
+        933.83511640532,
+        -8974.236312316283,
+        -53.18917522183999
+      ],
+      "heading_degrees": -61.70035534682367,
+      "wall_normal_speed_after_first_contact": 1.2368935
+    },
+    {
+      "case": "centered180",
+      "speed_before": "50",
+      "speed_after_first_contact": "8.369055",
+      "max_yaw": "3.435085",
+      "heading_change": "-3.2051759",
+      "normal_impulse": "69298.39",
+      "angular_impulse_approx": "Vec3(2596.8345, -19961.693, -94.08201)",
+      "max_penetration": "0.001001358",
+      "final_speed": "0.007999906",
+      "contact_count": "7",
+      "angular_impulse_exact": [
+        1816.04815081064,
+        -16541.64326463257,
+        -94.07987224368001
+      ],
+      "heading_degrees": -183.64302972957594,
+      "wall_normal_speed_after_first_contact": 2.4736934
+    },
+    {
+      "case": "centered220",
+      "speed_before": "61.111115",
+      "speed_after_first_contact": "10.228846",
+      "max_yaw": "4.198437",
+      "heading_change": "-4.6080484",
+      "normal_impulse": "83374.89",
+      "angular_impulse_approx": "Vec3(3432.996, -27508.629, -121.85254)",
+      "max_penetration": "0",
+      "final_speed": "0.4109603",
+      "contact_count": "3",
+      "angular_impulse_exact": [
+        2211.07009534027,
+        -22182.30116403198,
+        -121.84931380111703
+      ],
+      "heading_degrees": -264.0217317524415,
+      "wall_normal_speed_after_first_contact": 3.0234036
+    },
+    {
+      "case": "slight_left",
+      "speed_before": "50",
+      "speed_after_first_contact": "9.291273",
+      "max_yaw": "3.8210275",
+      "heading_change": "2.035228",
+      "normal_impulse": "66663.42",
+      "angular_impulse_approx": "Vec3(3369.4663, 17128.727, -26.227995)",
+      "max_penetration": "0.000000029802322",
+      "final_speed": "0",
+      "contact_count": "11",
+      "angular_impulse_exact": [
+        2678.1778903415,
+        13089.97422681152,
+        -21.28581680030004
+      ],
+      "heading_degrees": 116.60997751639675,
+      "wall_normal_speed_after_first_contact": 2.9410834
+    },
+    {
+      "case": "slight_right",
+      "speed_before": "50",
+      "speed_after_first_contact": "9.431775",
+      "max_yaw": "3.8717566",
+      "heading_change": "-2.2937753",
+      "normal_impulse": "66612.336",
+      "angular_impulse_approx": "Vec3(3343.7732, -18144.426, -10.669546)",
+      "max_penetration": "0.000000029802322",
+      "final_speed": "0.0057286127",
+      "contact_count": "11",
+      "angular_impulse_exact": [
+        2642.7625459367423,
+        -13984.165339809877,
+        -13.477409725396997
+      ],
+      "heading_degrees": -131.42363886903365,
+      "wall_normal_speed_after_first_contact": 3.0255015
+    },
+    {
+      "case": "strong_left",
+      "speed_before": "50",
+      "speed_after_first_contact": "9.291286",
+      "max_yaw": "3.8210328",
+      "heading_change": "3.9848392",
+      "normal_impulse": "62329.84",
+      "angular_impulse_approx": "Vec3(2656.4846, 20854.67, 270.0684)",
+      "max_penetration": "0.0010002255",
+      "final_speed": "0.73231703",
+      "contact_count": "6",
+      "angular_impulse_exact": [
+        2006.30187391633,
+        17087.969207717582,
+        270.06708384394506
+      ],
+      "heading_degrees": 228.31449382514776,
+      "wall_normal_speed_after_first_contact": 2.941091
+    },
+    {
+      "case": "strong_right",
+      "speed_before": "50",
+      "speed_after_first_contact": "9.431774",
+      "max_yaw": "3.8717563",
+      "heading_change": "-4.088436",
+      "normal_impulse": "61066.85",
+      "angular_impulse_approx": "Vec3(2661.2764, -24300.264, -273.62146)",
+      "max_penetration": "0",
+      "final_speed": "0.2189524",
+      "contact_count": "2",
+      "angular_impulse_exact": [
+        2009.56897588348,
+        -20456.95914305115,
+        -273.6203433107
+      ],
+      "heading_degrees": -234.25014122722126,
+      "wall_normal_speed_after_first_contact": 3.0254996
+    },
+    {
+      "case": "oblique_left",
+      "speed_before": "50",
+      "speed_after_first_contact": "10.408188",
+      "max_yaw": "4.2173944",
+      "heading_change": "1.848506",
+      "normal_impulse": "67358.54",
+      "angular_impulse_approx": "Vec3(1640.3971, 12965.864, 728.88226)",
+      "max_penetration": "0.001001358",
+      "final_speed": "0",
+      "contact_count": "68",
+      "angular_impulse_exact": [
+        803.2157558117771,
+        8696.791307278738,
+        727.3509080657507
+      ],
+      "heading_degrees": 105.911608253008,
+      "wall_normal_speed_after_first_contact": 3.644617
+    },
+    {
+      "case": "oblique_right",
+      "speed_before": "50",
+      "speed_after_first_contact": "10.499686",
+      "max_yaw": "4.267349",
+      "heading_change": "-1.8961747",
+      "normal_impulse": "67411.05",
+      "angular_impulse_approx": "Vec3(1708.8104, -13177.805, -668.32153)",
+      "max_penetration": "0.0010014772",
+      "final_speed": "0",
+      "contact_count": "71",
+      "angular_impulse_exact": [
+        870.9277212796203,
+        -8902.544198349871,
+        -668.0196815790556
+      ],
+      "heading_degrees": -108.64281876064712,
+      "wall_normal_speed_after_first_contact": 3.7181594
+    },
+    {
+      "case": "side_left",
+      "speed_before": "25",
+      "speed_after_first_contact": "11.850761",
+      "max_yaw": "5.459724",
+      "heading_change": "0.036839724",
+      "normal_impulse": "32424.967",
+      "angular_impulse_approx": "Vec3(1449.8582, 1221.892, 489.01956)",
+      "max_penetration": "0.0010012388",
+      "final_speed": "0",
+      "contact_count": "5",
+      "angular_impulse_exact": [
+        1202.1502451501499,
+        290.6057212524397,
+        445.6256723706055
+      ],
+      "heading_degrees": 2.1107465934731158,
+      "wall_normal_speed_after_first_contact": 10.750231
+    },
+    {
+      "case": "side_right",
+      "speed_before": "25",
+      "speed_after_first_contact": "11.852385",
+      "max_yaw": "5.46636",
+      "heading_change": "-0.03722334",
+      "normal_impulse": "32499.684",
+      "angular_impulse_approx": "Vec3(474.45496, -1504.7788, -1085.1105)",
+      "max_penetration": "0.0011847019",
+      "final_speed": "0",
+      "contact_count": "8",
+      "angular_impulse_exact": [
+        258.31242125144,
+        -575.3186306155982,
+        -1055.9902135147306
+      ],
+      "heading_degrees": -2.1327381450800162,
+      "wall_normal_speed_after_first_contact": 10.752339
+    },
+    {
+      "case": "sector_duplicate",
+      "speed_before": "50",
+      "speed_after_first_contact": "8.369055",
+      "max_yaw": "3.435085",
+      "heading_change": "-3.2051759",
+      "normal_impulse": "69298.39",
+      "angular_impulse_approx": "Vec3(2596.8345, -19961.693, -94.08201)",
+      "max_penetration": "0.001001358",
+      "final_speed": "0.007999906",
+      "contact_count": "7",
+      "angular_impulse_exact": [
+        1816.04815081064,
+        -16541.64326463257,
+        -94.07987224368001
+      ],
+      "heading_degrees": -183.64302972957594,
+      "wall_normal_speed_after_first_contact": 2.4736934
+    },
+    {
+      "case": "persistent",
+      "speed_before": "2",
+      "speed_after_first_contact": "0.48719862",
+      "max_yaw": "0.12568885",
+      "heading_change": "-0.0012907982",
+      "normal_impulse": "34995.582",
+      "angular_impulse_approx": "Vec3(2705.4194, -115.951836, -58.831257)",
+      "max_penetration": "0",
+      "final_speed": "0.046036564",
+      "contact_count": "248",
+      "angular_impulse_exact": [
+        2698.3054221999996,
+        -111.2057670000001,
+        -59.45683843450004
+      ],
+      "heading_degrees": -0.07395302514083736,
+      "wall_normal_speed_after_first_contact": 0.16855219
+    }
+  ],
+  "after": [
+    {
+      "case": "centered30",
+      "speed_before": "8.333334",
+      "speed_after_first_contact": "0.57073545",
+      "max_yaw": "0.1658716",
+      "heading_change": "-0.0029661655",
+      "normal_impulse": "10845.996",
+      "angular_impulse_approx": "Vec3(557.4983, -697.1682, -85.71612)",
+      "max_penetration": "0",
+      "final_speed": "0",
+      "contact_count": "5",
+      "angular_impulse_exact": [
+        527.64656291687,
+        -669.25816025803,
+        -86.029635
+      ],
+      "heading_degrees": -0.16993663117226357,
+      "wall_normal_speed_after_first_contact": 0.19324438
+    },
+    {
+      "case": "centered90",
+      "speed_before": "25",
+      "speed_after_first_contact": "1.0572265",
+      "max_yaw": "0.24835718",
+      "heading_change": "-0.004558325",
+      "normal_impulse": "32793.51",
+      "angular_impulse_approx": "Vec3(1286.7787, -696.76587, -318.354)",
+      "max_penetration": "0",
+      "final_speed": "0",
+      "contact_count": "7",
+      "angular_impulse_exact": [
+        1146.8778243737797,
+        -602.1303260816983,
+        -318.218045
+      ],
+      "heading_degrees": -0.2611623503171049,
+      "wall_normal_speed_after_first_contact": 0.34546056
+    },
+    {
+      "case": "centered180",
+      "speed_before": "50",
+      "speed_after_first_contact": "2.5499997",
+      "max_yaw": "0.1891768",
+      "heading_change": "-0.0023782253",
+      "normal_impulse": "65957.69",
+      "angular_impulse_approx": "Vec3(6378.4893, -886.0819, -1398.1875)",
+      "max_penetration": "0",
+      "final_speed": "0",
+      "contact_count": "16",
+      "angular_impulse_exact": [
+        5314.248714311359,
+        -629.3148060809241,
+        -1398.6716899762662
+      ],
+      "heading_degrees": -0.13624986052473645,
+      "wall_normal_speed_after_first_contact": 0.36125755
+    },
+    {
+      "case": "centered220",
+      "speed_before": "61.111115",
+      "speed_after_first_contact": "3.105452",
+      "max_yaw": "0.21473183",
+      "heading_change": "-0.0024981499",
+      "normal_impulse": "80293.38",
+      "angular_impulse_approx": "Vec3(7961.3696, -930.9395, -1696.6151)",
+      "max_penetration": "0",
+      "final_speed": "0",
+      "contact_count": "17",
+      "angular_impulse_exact": [
+        6299.325359550485,
+        -566.5483987955246,
+        -1696.8388706443463
+      ],
+      "heading_degrees": -0.14312611983735735,
+      "wall_normal_speed_after_first_contact": 0.42828724
+    },
+    {
+      "case": "slight_left",
+      "speed_before": "50",
+      "speed_after_first_contact": "9.3863",
+      "max_yaw": "3.6272357",
+      "heading_change": "0.7217338",
+      "normal_impulse": "68335.125",
+      "angular_impulse_approx": "Vec3(6642.89, 12995.722, -469.0061)",
+      "max_penetration": "0.0000005066395",
+      "final_speed": "0",
+      "contact_count": "18",
+      "angular_impulse_exact": [
+        4992.822046562136,
+        9258.098972530042,
+        -447.1539372522601
+      ],
+      "heading_degrees": 41.35231386817733,
+      "wall_normal_speed_after_first_contact": 2.9691515
+    },
+    {
+      "case": "slight_right",
+      "speed_before": "50",
+      "speed_after_first_contact": "9.066807",
+      "max_yaw": "3.4755542",
+      "heading_change": "-0.75194144",
+      "normal_impulse": "68524.01",
+      "angular_impulse_approx": "Vec3(6566.958, -12821.804, 330.72107)",
+      "max_penetration": "0.000000029802322",
+      "final_speed": "0",
+      "contact_count": "18",
+      "angular_impulse_exact": [
+        4951.1308031997705,
+        -9175.869055058112,
+        310.1407864795393
+      ],
+      "heading_degrees": -43.08305905779951,
+      "wall_normal_speed_after_first_contact": 2.8979967
+    },
+    {
+      "case": "strong_left",
+      "speed_before": "50",
+      "speed_after_first_contact": "9.847721",
+      "max_yaw": "3.8344424",
+      "heading_change": "1.6064603",
+      "normal_impulse": "66560.73",
+      "angular_impulse_approx": "Vec3(5612.465, 15036.788, -1271.283)",
+      "max_penetration": "0.0010001659",
+      "final_speed": "0",
+      "contact_count": "36",
+      "angular_impulse_exact": [
+        4050.6265574426525,
+        11305.133475904027,
+        -1280.4742917424487
+      ],
+      "heading_degrees": 92.04339126074221,
+      "wall_normal_speed_after_first_contact": 3.2025113
+    },
+    {
+      "case": "strong_right",
+      "speed_before": "50",
+      "speed_after_first_contact": "9.979255",
+      "max_yaw": "3.885155",
+      "heading_change": "-1.6952469",
+      "normal_impulse": "66336.06",
+      "angular_impulse_approx": "Vec3(5618.171, -15659.214, 1268.1354)",
+      "max_penetration": "0.0010004044",
+      "final_speed": "0",
+      "contact_count": "34",
+      "angular_impulse_exact": [
+        4049.8356075844863,
+        -11850.383293186813,
+        1276.8536916028872
+      ],
+      "heading_degrees": -97.13048264375203,
+      "wall_normal_speed_after_first_contact": 3.2923405
+    },
+    {
+      "case": "oblique_left",
+      "speed_before": "50",
+      "speed_after_first_contact": "10.83684",
+      "max_yaw": "4.22888",
+      "heading_change": "2.6090212",
+      "normal_impulse": "63441.367",
+      "angular_impulse_approx": "Vec3(3360.4143, 18254.662, 592.28265)",
+      "max_penetration": "0.0010006428",
+      "final_speed": "0",
+      "contact_count": "14",
+      "angular_impulse_exact": [
+        1793.2739009553788,
+        14101.767166753249,
+        592.8582037149472
+      ],
+      "heading_degrees": 149.48589985421086,
+      "wall_normal_speed_after_first_contact": 3.8921387
+    },
+    {
+      "case": "oblique_right",
+      "speed_before": "50",
+      "speed_after_first_contact": "10.923156",
+      "max_yaw": "4.2780643",
+      "heading_change": "-2.5613685",
+      "normal_impulse": "63597.082",
+      "angular_impulse_approx": "Vec3(3322.4312, -17833.416, -622.3478)",
+      "max_penetration": "0.0010004044",
+      "final_speed": "0",
+      "contact_count": "17",
+      "angular_impulse_exact": [
+        1758.8154857312593,
+        -13710.10939665095,
+        -622.3008769154206
+      ],
+      "heading_degrees": -146.7555920635567,
+      "wall_normal_speed_after_first_contact": 3.9663548
+    },
+    {
+      "case": "side_left",
+      "speed_before": "25",
+      "speed_after_first_contact": "11.837416",
+      "max_yaw": "5.4625173",
+      "heading_change": "0.03801298",
+      "normal_impulse": "32391.639",
+      "angular_impulse_approx": "Vec3(801.29126, 1403.8213, 881.82574)",
+      "max_penetration": "0.0010014772",
+      "final_speed": "0",
+      "contact_count": "8",
+      "angular_impulse_exact": [
+        609.52998624115,
+        472.05931252139817,
+        855.6847331389771
+      ],
+      "heading_degrees": 2.1779822576000356,
+      "wall_normal_speed_after_first_contact": 10.732588
+    },
+    {
+      "case": "side_right",
+      "speed_before": "25",
+      "speed_after_first_contact": "11.839815",
+      "max_yaw": "5.4690547",
+      "heading_change": "-0.03703332",
+      "normal_impulse": "32382.969",
+      "angular_impulse_approx": "Vec3(803.93976, -1394.1357, -894.3214)",
+      "max_penetration": "0.0010008812",
+      "final_speed": "0",
+      "contact_count": "8",
+      "angular_impulse_exact": [
+        609.4926976776899,
+        -460.5674584999997,
+        -867.49836299518
+      ],
+      "heading_degrees": -2.121848985910948,
+      "wall_normal_speed_after_first_contact": 10.735749
+    },
+    {
+      "case": "sector_duplicate",
+      "speed_before": "50",
+      "speed_after_first_contact": "2.5499997",
+      "max_yaw": "0.1891768",
+      "heading_change": "-0.0023782253",
+      "normal_impulse": "65957.69",
+      "angular_impulse_approx": "Vec3(6378.4893, -886.0819, -1398.1875)",
+      "max_penetration": "0",
+      "final_speed": "0",
+      "contact_count": "16",
+      "angular_impulse_exact": [
+        5314.248714311359,
+        -629.3148060809241,
+        -1398.6716899762662
+      ],
+      "heading_degrees": -0.13624986052473645,
+      "wall_normal_speed_after_first_contact": 0.36125755
+    },
+    {
+      "case": "persistent",
+      "speed_before": "2",
+      "speed_after_first_contact": "0.39127657",
+      "max_yaw": "0.12170634",
+      "heading_change": "-0.0013027191",
+      "normal_impulse": "35124.11",
+      "angular_impulse_approx": "Vec3(2257.711, -5.8492317, -60.383293)",
+      "max_penetration": "0",
+      "final_speed": "0.045900274",
+      "contact_count": "751",
+      "angular_impulse_exact": [
+        2253.1182845624585,
+        -1.6209193574396188,
+        -60.840539610135714
+      ],
+      "heading_degrees": -0.07463722163892256,
+      "wall_normal_speed_after_first_contact": 0.13247168
+    }
+  ]
+}

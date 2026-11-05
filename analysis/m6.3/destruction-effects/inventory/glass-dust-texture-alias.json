@@ -1,0 +1,83 @@
+{
+  "scope": "Read-only installed GLOBALB.BUN bytes; native interpretation pending consumer confirmation",
+  "emitter_key": "746d82d5",
+  "emitter_name": "emmisc_glassmed_dust1",
+  "native_emitter_texture_key": "0384c271",
+  "source": "GLOBAL/GLOBALB.BUN",
+  "containing_leaf": "0003bd00",
+  "leaf_header_offset": "00256990",
+  "leaf_payload_bytes": 1480,
+  "payload_padding_bytes": 8,
+  "rows": 46,
+  "row_stride": 32,
+  "matching_row_offset": "00256e00",
+  "raw_floats_00_0c": [
+    0.75,
+    0.810546875,
+    0.6875,
+    0.748046875
+  ],
+  "raw_word_10": 0,
+  "raw_word_14": "0384c271",
+  "raw_word_18": 0,
+  "raw_word_1c": 0,
+  "interpretation": "GLOBALB contains an atlas alias, but native direct lookup resolves actual standalone texture from InGameB.bun. Atlas alias is not the selected runtime carrier.",
+  "pending": [
+    "native direct lookup consumer confirmation retained in ORIGINAL-ROUTINES"
+  ],
+  "atlas_candidate": {
+    "descriptor_offset": "00257064",
+    "name": "EMITTER_SYSTEM_TEXTURE_",
+    "key": "98524749",
+    "width": 512,
+    "height": 512,
+    "raw_descriptor_byte_55_hex": 2,
+    "raw_descriptor_byte_56_hex": 2,
+    "status": "Adjacent original TPK; native association not yet confirmed"
+  },
+  "resolved_direct_texture": {
+    "source": "GLOBAL/InGameB.bun",
+    "also_present": "GLOBAL/InGameC.BUN",
+    "descriptor_offset": "0000024c",
+    "key": "0384c271",
+    "name": "FX_SMK06_BLEND",
+    "width": 32,
+    "height": 32,
+    "descriptor_byte_55_hex": 2,
+    "descriptor_byte_56_hex": 1,
+    "blend": "SRCALPHA / INVSRCALPHA per native6c6cc0"
+  },
+  "resolved_direct_textures": [
+    {
+      "key": "0384c271",
+      "name": "FX_SMK06_BLEND",
+      "descriptor_offset": "0000024c",
+      "dimensions": [
+        32,
+        32
+      ],
+      "blend_byte_56": 1
+    },
+    {
+      "key": "8aa12c5f",
+      "name": "FX_GLASS01_BLEND_ANIM",
+      "descriptor_offset": "00000c78",
+      "dimensions": [
+        128,
+        128
+      ],
+      "blend_byte_56": 1
+    },
+    {
+      "key": "c9678ba8",
+      "name": "FX_SPARK02_ADDITIVE",
+      "descriptor_offset": "00001340",
+      "dimensions": [
+        32,
+        32
+      ],
+      "blend_byte_56": 2
+    }
+  ],
+  "decoder": "crates/rockport-assets/src/destruction_particle_textures.rs; readsactualInGameB plain TPK, no atlas substitution"
+}

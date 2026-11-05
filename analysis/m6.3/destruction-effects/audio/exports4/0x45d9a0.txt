@@ -1,0 +1,57 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 0045d9a0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[0045d9a0, 0045d9d6]]
+Type provenance: No analyst type refinements
+
+
+uint M5_0x45d9a0(uint param_1,uint *param_2)
+
+{
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
+  
+  if (param_1 == 0) {
+    return 0;
+  }
+  uVar1 = *param_2;
+  uVar2 = uVar1 ^ 0x1d872b41;
+  uVar3 = uVar2 >> 5 ^ uVar2;
+  *param_2 = uVar3 << 0x1b ^ uVar3 ^ uVar2;
+  return uVar1 % param_1;
+}
+
+
+ASSEMBLY AND REFERENCES
+0045d9a0 PUSH ESI
+0045d9a1 MOV ESI,dword ptr [ESP + 0x8]
+0045d9a5 TEST ESI,ESI
+0045d9a7 JNZ 0x0045d9ad
+  CONDITIONAL_JUMP -> 0045d9ad
+0045d9a9 XOR EAX,EAX
+0045d9ab POP ESI
+0045d9ac RET
+0045d9ad PUSH EDI
+0045d9ae MOV EDI,dword ptr [ESP + 0x10]
+0045d9b2 MOV ECX,dword ptr [EDI]
+0045d9b4 XOR EDX,EDX
+0045d9b6 MOV EAX,ECX
+0045d9b8 DIV ESI
+0045d9ba XOR ECX,0x1d872b41
+0045d9c0 MOV ESI,ECX
+0045d9c2 SHR ECX,0x5
+0045d9c5 XOR ECX,ESI
+0045d9c7 MOV EAX,EDX
+0045d9c9 MOV EDX,ECX
+0045d9cb SHL EDX,0x1b
+0045d9ce XOR EDX,ECX
+0045d9d0 XOR EDX,ESI
+0045d9d2 MOV dword ptr [EDI],EDX
+0045d9d4 POP EDI
+0045d9d5 POP ESI
+0045d9d6 RET
+
+ENTRY XREFS (bounded to decoded seeds)
+004aecfa UNCONDITIONAL_CALL

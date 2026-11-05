@@ -178,6 +178,15 @@ impl<D: Driver> RuntimeSession<D> {
                 .sectors_ready(ids);
         }
     }
+    pub fn residency_scene_updates(&self) -> Vec<SceneUpdate> {
+        self.world.get_non_send_resource::<Host<D>>()
+            .map(|host| host.0.residency_scene_updates()).unwrap_or_default()
+    }
+    pub fn rendered_props(&mut self, instances: &[(u32, usize)]) {
+        if self.state != SessionState::Stopped {
+            self.world.non_send_resource_mut::<Host<D>>().0.rendered_props(instances);
+        }
+    }
     pub fn frame(&self) -> Option<DrivingFrame> {
         self.world
             .get_non_send_resource::<Host<D>>()
@@ -208,6 +217,37 @@ impl<D: Driver> RuntimeSession<D> {
 impl<D: Driver> Drop for RuntimeSession<D> {
     fn drop(&mut self) {
         self.stop();
+    }
+}
+
+impl RuntimeSession<crate::drive::Drive> {
+    pub fn prop_inspection(&self) -> Vec<String> {
+        self.world.get_non_send_resource::<Host<crate::drive::Drive>>()
+            .map(|host| host.0.props.inspection()).unwrap_or_default()
+    }
+    /// Snapshot the isolated runtime without advancing its schedule, including while paused.
+    pub fn collision_inspection(
+        &self,
+        geometry: bool,
+        radius: f32,
+    ) -> crate::collision_inspection::CollisionInspection {
+        let Some(host) = self
+            .world
+            .get_non_send_resource::<Host<crate::drive::Drive>>()
+        else {
+            return Default::default();
+        };
+        let mut snapshot = if geometry {
+            crate::collision_inspection::CollisionInspection::geometry(
+                &host.0.world,
+                host.0.vehicle.state.position,
+                radius,
+            )
+        } else {
+            Default::default()
+        };
+        snapshot.capture_vehicle(&host.0.vehicle);
+        snapshot
     }
 }
 
@@ -261,8 +301,14 @@ impl<D: Driver> Driver for SessionDriver<D> {
     fn sectors_ready(&mut self, ids: &[u32]) {
         self.session.sectors_ready(ids);
     }
+    fn rendered_props(&mut self, instances: &[(u32, usize)]) {
+        self.session.rendered_props(instances);
+    }
     fn take_scene_updates(&mut self) -> Vec<SceneUpdate> {
         self.session.scene_updates()
+    }
+    fn residency_scene_updates(&self) -> Vec<SceneUpdate> {
+        self.session.residency_scene_updates()
     }
     fn telemetry(&self) -> String {
         self.session

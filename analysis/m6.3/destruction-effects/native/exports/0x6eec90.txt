@@ -1,0 +1,71 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 006eec90
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[006eec90, 006eecde]]
+Type provenance: No analyst type refinements
+
+
+void __fastcall M5_0x6eec90(int param_1)
+
+{
+  int *piVar1;
+  
+  piVar1 = *(int **)(param_1 + 0x4c);
+  if (piVar1 != (int *)0x0) {
+    *(int *)(param_1 + -0xc) = *(int *)(param_1 + -0xc) + -1;
+    if ((char)piVar1[3] != '\x01') {
+      *(undefined1 *)(piVar1 + 3) = 1;
+      (**(code **)(*piVar1 + 4))();
+    }
+    *(undefined4 *)(param_1 + 0x4c) = 0;
+    (**(code **)(*(int *)(param_1 + -0x34) + 0x18))();
+    *(undefined1 *)(param_1 + 0x34) = 0;
+    *(undefined4 *)(param_1 + 0x30) = 0;
+  }
+  if (*(int *)(param_1 + 0x28) != 0) {
+    (**(code **)(*(int *)(param_1 + -8) + 8))(*(int *)(param_1 + 0x28));
+    *(undefined4 *)(param_1 + 0x28) = 0;
+  }
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+006eec90 PUSH EBX
+006eec91 PUSH ESI
+006eec92 LEA ESI,[ECX + -0x34]
+006eec95 MOV ECX,dword ptr [ESI + 0x80]
+006eec9b XOR EBX,EBX
+006eec9d CMP ECX,EBX
+006eec9f JZ 0x006eecc8
+  CONDITIONAL_JUMP -> 006eecc8
+006eeca1 DEC dword ptr [ESI + 0x28]
+006eeca4 MOV DL,byte ptr [ECX + 0xc]
+006eeca7 MOV AL,0x1
+006eeca9 CMP DL,AL
+006eecab JZ 0x006eecb5
+  CONDITIONAL_JUMP -> 006eecb5
+006eecad MOV byte ptr [ECX + 0xc],AL
+006eecb0 MOV EAX,dword ptr [ECX]
+006eecb2 CALL dword ptr [EAX + 0x4]
+006eecb5 MOV EDX,dword ptr [ESI]
+006eecb7 MOV ECX,ESI
+006eecb9 MOV dword ptr [ESI + 0x80],EBX
+006eecbf CALL dword ptr [EDX + 0x18]
+006eecc2 MOV byte ptr [ESI + 0x68],BL
+006eecc5 MOV dword ptr [ESI + 0x64],EBX
+006eecc8 MOV EAX,dword ptr [ESI + 0x5c]
+006eeccb CMP EAX,EBX
+006eeccd JZ 0x006eecdc
+  CONDITIONAL_JUMP -> 006eecdc
+006eeccf MOV EDX,dword ptr [ESI + 0x2c]
+006eecd2 LEA ECX,[ESI + 0x2c]
+006eecd5 PUSH EAX
+006eecd6 CALL dword ptr [EDX + 0x8]
+006eecd9 MOV dword ptr [ESI + 0x5c],EBX
+006eecdc POP ESI
+006eecdd POP EBX
+006eecde RET
+
+ENTRY XREFS (bounded to decoded seeds)

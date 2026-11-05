@@ -1,0 +1,16 @@
+Original sector141 geometry + installed BMW native drivetrain/suspension; provisional collision adapter. Source CollisionTriangle { owner: None, triangle: Triangle { a: Vec3(350.64, 165.11, -2516.3), b: Vec3(357.85, 165.11, -2508.84), c: Vec3(357.85, 229.1, -2508.84) }, sector: 141, resource: 0, triangle_id: 2147483648, material: 1822584731 }, anchor Vec3(355.44666, 166.15582, -2511.327), normal Vec3(-0.7190512, 0.0, 0.6949571)
+frontal_low: contacts=78 max_penetration=0.0015389919 max_omega=0.56685305 final_position=Vec3(353.73495, 166.1394, -2509.679) final_velocity=Vec3(0.05762495, 0.36764124, 0.05466332) forward=Vec3(0.72386384, 0.0, -0.68994284) pass=true
+frontal_high: contacts=204 max_penetration=0.0010004044 max_omega=4.395923 final_position=Vec3(351.81644, 167.16232, -2511.0212) final_velocity=Vec3(-11.167344, -0.25476834, -6.045229) forward=Vec3(0.9772769, 0.0, -0.21196663) pass=true
+rear: contacts=314 max_penetration=0.0010411739 max_omega=0.5656835 final_position=Vec3(353.7607, 166.15211, -2509.6792) final_velocity=Vec3(0.0, -0.0, 0.0) forward=Vec3(-0.71916914, 0.0, 0.69483507) pass=true
+left_side: contacts=9 max_penetration=0.0010108948 max_omega=1.6877202 final_position=Vec3(354.74884, 166.14536, -2510.5786) final_velocity=Vec3(0.0, 0.0, 0.0) forward=Vec3(-0.71938014, 0.0, -0.6946166) pass=true
+right_side: contacts=266 max_penetration=0.0010000467 max_omega=1.8913503 final_position=Vec3(354.69748, 166.1759, -2510.6494) final_velocity=Vec3(0.066423036, -5.4408097, 0.055167552) forward=Vec3(0.6706797, 0.0, 0.7417471) pass=true
+oblique: contacts=192 max_penetration=0.0010000467 max_omega=2.9672928 final_position=Vec3(354.20294, 166.32124, -2509.1755) final_velocity=Vec3(-0.41797405, -2.595815, 0.3525717) forward=Vec3(0.6914862, 0.0, -0.7223897) pass=true
+wall_slide: contacts=3 max_penetration=0.0012157261 max_omega=0.6484606 final_position=Vec3(356.70636, 166.0722, -2506.5637) final_velocity=Vec3(0.0, 0.0, 0.0) forward=Vec3(0.69279534, 0.0, -0.72113425) pass=true
+persistent_acceleration: contacts=593 max_penetration=0.0017525256 max_omega=14.177803 final_position=Vec3(353.7359, 166.14493, -2509.679) final_velocity=Vec3(2.0337527, -18.312304, 0.4825079) forward=Vec3(0.7230055, 0.0, -0.69084233) pass=true
+airborne_then_landing: contacts=894 max_penetration=0.0010003448 max_omega=31.602005 final_position=Vec3(352.99054, 166.15688, -2509.964) final_velocity=Vec3(-1.99848, 25.031042, -2.9596078) forward=Vec3(0.92128575, 0.0, -0.38888636) pass=true
+tunnel-highlands--1: contacts=15 boundaries=0 progress=19.673962 pass=false
+tunnel-highlands-1: contacts=14 boundaries=0 progress=12.601435 pass=false
+tunnel-highway4--1: contacts=0 boundaries=0 progress=14.202477 pass=true
+tunnel-highway4-1: contacts=0 boundaries=0 progress=18.49781 pass=true
+full native driving tick ns p50=397100 p95=2078900 max=3816900 samples=1620
+failures=2; no matched original executable measurements

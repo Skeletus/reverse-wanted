@@ -53,6 +53,9 @@ pub struct Model {
     pub name: String,
     /// Four native solid keys. Runtime LOD selection is not implemented here.
     pub keys: [u32; 4],
+    /// Raw little-endian words at model offsets 0x38, 0x3c, 0x40, 0x44.
+    /// Retained losslessly; no physics or runtime-pointer semantics are assigned.
+    pub raw_tail: [u32; 4],
 }
 
 #[derive(Debug, Clone)]
@@ -60,6 +63,8 @@ pub struct Placement {
     pub bounds_min: [f32; 3],
     pub bounds_max: [f32; 3],
     pub flags: u32,
+    /// Opaque disk word at placement +0x1c; not a collision reference contract.
+    pub raw_word_1c: u32,
     pub translation: [f32; 3],
     /// Native signed fixed-point matrix, in stored order; scale is 1/8192.
     pub matrix: [i16; 9],
@@ -153,7 +158,15 @@ pub fn parse(bytes: &[u8], base_offset: usize) -> Result<Vec<Scenery>> {
                         for (n, key) in keys.iter_mut().enumerate() {
                             *key = u32le(row, 24 + n * 4)?;
                         }
-                        rows.push(Model { name, keys });
+                        let mut raw_tail = [0; 4];
+                        for (n, word) in raw_tail.iter_mut().enumerate() {
+                            *word = u32le(row, 0x38 + n * 4)?;
+                        }
+                        rows.push(Model {
+                            name,
+                            keys,
+                            raw_tail,
+                        });
                     }
                     models = Some(rows);
                 }
@@ -191,6 +204,7 @@ pub fn parse(bytes: &[u8], base_offset: usize) -> Result<Vec<Scenery>> {
                             translation,
                             matrix,
                             flags: u32le(row, 24)?,
+                            raw_word_1c: u32le(row, 28)?,
                             model_index: u16::from_le_bytes([row[62], row[63]]) as usize,
                         });
                     }
@@ -260,6 +274,37 @@ mod tests {
         rows[12 + 44..12 + 46].copy_from_slice(&8192i16.to_le_bytes());
         payload.extend_from_slice(&chunk(0x34103, &rows));
         assert!(parse(&chunk(0x80034100, &payload), 0).is_err());
+    }
+
+    #[test]
+    fn preserves_raw_model_tail_without_interpretation() {
+        let mut payload = chunk(0x34101, &[0; 60]);
+        let mut model = [0; 72];
+        model[..4].copy_from_slice(b"test");
+        // Include a NaN-shaped word: this field is opaque, not a validated float.
+        let tail = [0x7fc0_0123_u32, 0xcc91_ddbe, 0x0123_4567, 0xfedc_ba98];
+        for (n, word) in tail.iter().enumerate() {
+            model[0x38 + n * 4..0x3c + n * 4].copy_from_slice(&word.to_le_bytes());
+        }
+        payload.extend_from_slice(&chunk(0x34102, &model));
+        let scenes = parse(&chunk(0x80034100, &payload), 0).unwrap();
+        assert_eq!(scenes[0].models[0].name, "test");
+        assert_eq!(scenes[0].models[0].raw_tail, tail);
+        assert_eq!(scenes[0].models[0].keys, [0; 4]);
+        assert!(scenes[0].placements.is_empty());
+    }
+
+    #[test]
+    fn preserves_raw_placement_word_without_activation_semantics() {
+        let mut payload = chunk(0x34101, &[0; 60]);
+        payload.extend_from_slice(&chunk(0x34102, &[0; 72]));
+        let mut records = vec![0; 12 + 64];
+        records[12 + 28..12 + 32].copy_from_slice(&0xabcd_1234_u32.to_le_bytes());
+        payload.extend_from_slice(&chunk(0x34103, &records));
+        let scenes = parse(&chunk(0x80034100, &payload), 0).unwrap();
+        assert_eq!(scenes[0].placements[0].raw_word_1c, 0xabcd_1234);
+        assert_eq!(scenes[0].placements[0].flags, 0);
+        assert_eq!(scenes[0].placements[0].model_index, 0);
     }
 
     #[test]

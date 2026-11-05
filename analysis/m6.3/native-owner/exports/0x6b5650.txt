@@ -1,0 +1,62 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 006b5650
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[006b5650, 006b56ae]]
+Type provenance: No analyst type refinements
+
+
+undefined4 * __thiscall M5_0x6b5650(undefined4 *param_1,undefined4 param_2)
+
+{
+  undefined4 unaff_ESI;
+  undefined4 *unaff_FS_OFFSET;
+  undefined4 uStack_c;
+  undefined *puStack_8;
+  undefined4 uStack_4;
+  
+  uStack_4 = 0xffffffff;
+  puStack_8 = &UNK_0087d6b8;
+  uStack_c = *unaff_FS_OFFSET;
+  *unaff_FS_OFFSET = &uStack_c;
+  *param_1 = &UNK_00890970;
+  param_1[1] = param_2;
+  func_0x005d7930(&UNK_004039c0,param_1);
+  uStack_c = 0;
+  func_0x006b1190();
+  *param_1 = &UNK_008ac148;
+  *unaff_FS_OFFSET = unaff_ESI;
+  return param_1;
+}
+
+
+ASSEMBLY AND REFERENCES
+006b5650 PUSH -0x1
+006b5652 PUSH 0x87d6b8
+006b5657 MOV EAX,FS:[0x0]
+006b565d PUSH EAX
+006b565e MOV dword ptr FS:[0x0],ESP
+006b5665 PUSH ECX
+006b5666 PUSH ESI
+006b5667 MOV ESI,ECX
+006b5669 MOV ECX,dword ptr [ESP + 0x18]
+006b566d PUSH ESI
+006b566e PUSH 0x4039c0
+006b5673 MOV dword ptr [ESP + 0xc],ESI
+006b5677 MOV dword ptr [ESI],0x890970
+006b567d MOV dword ptr [ESI + 0x4],ECX
+006b5680 CALL 0x005d7930
+  UNCONDITIONAL_CALL -> 005d7930
+006b5685 LEA ECX,[ESI + 0x8]
+006b5688 MOV dword ptr [ESP + 0x10],0x0
+006b5690 CALL 0x006b1190
+  UNCONDITIONAL_CALL -> 006b1190
+006b5695 MOV ECX,dword ptr [ESP + 0x8]
+006b5699 MOV dword ptr [ESI],0x8ac148
+006b569f MOV EAX,ESI
+006b56a1 POP ESI
+006b56a2 MOV dword ptr FS:[0x0],ECX
+006b56a9 ADD ESP,0x10
+006b56ac RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)

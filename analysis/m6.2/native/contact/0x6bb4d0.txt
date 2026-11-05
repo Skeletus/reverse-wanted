@@ -1,0 +1,89 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 006bb4d0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[006bb4d0, 006bb53e]]
+Type provenance: No analyst type refinements
+
+
+void __thiscall M5_0x6bb4d0(int *param_1,undefined4 param_2)
+
+{
+  int iVar1;
+  char cVar2;
+  
+  cVar2 = (**(code **)(*param_1 + 0x4c))();
+  if (cVar2 != '\0') {
+    func_0x006a7290(param_2);
+    func_0x006a7110(param_2);
+  }
+  cVar2 = (**(code **)(*param_1 + 0x50))();
+  if (cVar2 != '\0') {
+    iVar1 = *(int *)(param_1[0x3b] + 0x40);
+    if ((iVar1 != 0) && (*(int *)(param_1[0x3b] + 0x44) - iVar1 >> 2 != 0)) {
+      if (*(char *)(param_1[0x21] + 0xff) == '\0') {
+        func_0x006ba510();
+        return;
+      }
+      func_0x00699cc0(param_2);
+    }
+  }
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+006bb4d0 PUSH ESI
+006bb4d1 MOV ESI,ECX
+006bb4d3 MOV EAX,dword ptr [ESI]
+006bb4d5 PUSH EDI
+006bb4d6 CALL dword ptr [EAX + 0x4c]
+006bb4d9 TEST AL,AL
+006bb4db MOV EDI,dword ptr [ESP + 0xc]
+006bb4df JZ 0x006bb4f1
+  CONDITIONAL_JUMP -> 006bb4f1
+006bb4e1 PUSH EDI
+006bb4e2 MOV ECX,ESI
+006bb4e4 CALL 0x006a7290
+  UNCONDITIONAL_CALL -> 006a7290
+006bb4e9 PUSH EDI
+006bb4ea MOV ECX,ESI
+006bb4ec CALL 0x006a7110
+  UNCONDITIONAL_CALL -> 006a7110
+006bb4f1 MOV EDX,dword ptr [ESI]
+006bb4f3 MOV ECX,ESI
+006bb4f5 CALL dword ptr [EDX + 0x50]
+006bb4f8 TEST AL,AL
+006bb4fa JZ 0x006bb53a
+  CONDITIONAL_JUMP -> 006bb53a
+006bb4fc MOV EAX,dword ptr [ESI + 0xec]
+006bb502 MOV ECX,dword ptr [EAX + 0x40]
+006bb505 ADD EAX,0x3c
+006bb508 TEST ECX,ECX
+006bb50a JZ 0x006bb53a
+  CONDITIONAL_JUMP -> 006bb53a
+006bb50c MOV EAX,dword ptr [EAX + 0x8]
+006bb50f SUB EAX,ECX
+006bb511 SAR EAX,0x2
+006bb514 TEST EAX,EAX
+006bb516 JZ 0x006bb53a
+  CONDITIONAL_JUMP -> 006bb53a
+006bb518 MOV EAX,dword ptr [ESI + 0x84]
+006bb51e MOV CL,byte ptr [EAX + 0xff]
+006bb524 TEST CL,CL
+006bb526 PUSH EDI
+006bb527 MOV ECX,ESI
+006bb529 JNZ 0x006bb535
+  CONDITIONAL_JUMP -> 006bb535
+006bb52b CALL 0x006ba510
+  UNCONDITIONAL_CALL -> 006ba510
+006bb530 POP EDI
+006bb531 POP ESI
+006bb532 RET 0x4
+006bb535 CALL 0x00699cc0
+  UNCONDITIONAL_CALL -> 00699cc0
+006bb53a POP EDI
+006bb53b POP ESI
+006bb53c RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)

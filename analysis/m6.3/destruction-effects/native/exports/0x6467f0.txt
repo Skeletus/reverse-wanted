@@ -1,0 +1,82 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 006467f0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[006467f0, 00646849]]
+Type provenance: No analyst type refinements
+
+
+uint __thiscall
+M5_0x6467f0(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,undefined4 param_5)
+
+{
+  undefined1 uVar1;
+  char cVar2;
+  uint in_EAX;
+  uint uVar3;
+  uint uVar4;
+  
+  uVar3 = in_EAX & 0xffffff00;
+  uVar4 = 0;
+  uVar1 = 0;
+  if (*(int *)(param_1 + 0x28) != 0) {
+    do {
+      cVar2 = func_0x00645a40(param_2,param_3,param_4,param_5);
+      if (cVar2 != '\0') {
+        uVar1 = 1;
+      }
+      uVar4 = uVar4 + 1;
+    } while (uVar4 < *(uint *)(param_1 + 0x28));
+    uVar3 = CONCAT31((int3)(*(uint *)(param_1 + 0x28) >> 8),uVar1);
+  }
+  return uVar3;
+}
+
+
+ASSEMBLY AND REFERENCES
+006467f0 PUSH ECX
+006467f1 PUSH EBP
+006467f2 PUSH ESI
+006467f3 MOV ESI,ECX
+006467f5 MOV ECX,dword ptr [ESI + 0x28]
+006467f8 XOR AL,AL
+006467fa XOR EBP,EBP
+006467fc TEST ECX,ECX
+006467fe MOV byte ptr [ESP + 0xb],AL
+00646802 JBE 0x00646844
+  CONDITIONAL_JUMP -> 00646844
+00646804 PUSH EBX
+00646805 MOV EBX,dword ptr [ESP + 0x20]
+00646809 PUSH EDI
+0064680a XOR EDI,EDI
+0064680c LEA ESP,[ESP]
+00646810 MOV EAX,dword ptr [ESP + 0x20]
+00646814 MOV ECX,dword ptr [ESP + 0x1c]
+00646818 MOV EDX,dword ptr [ESP + 0x18]
+0064681c PUSH EBX
+0064681d PUSH EAX
+0064681e PUSH ECX
+0064681f MOV ECX,dword ptr [ESI + 0x24]
+00646822 PUSH EDX
+00646823 ADD ECX,EDI
+00646825 CALL 0x00645a40
+  UNCONDITIONAL_CALL -> 00645a40
+0064682a TEST AL,AL
+0064682c JZ 0x00646833
+  CONDITIONAL_JUMP -> 00646833
+0064682e MOV byte ptr [ESP + 0x13],0x1
+00646833 MOV EAX,dword ptr [ESI + 0x28]
+00646836 INC EBP
+00646837 ADD EDI,0x40
+0064683a CMP EBP,EAX
+0064683c JC 0x00646810
+  CONDITIONAL_JUMP -> 00646810
+0064683e MOV AL,byte ptr [ESP + 0x13]
+00646842 POP EDI
+00646843 POP EBX
+00646844 POP ESI
+00646845 POP EBP
+00646846 POP ECX
+00646847 RET 0x10
+
+ENTRY XREFS (bounded to decoded seeds)

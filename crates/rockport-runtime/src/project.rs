@@ -3,7 +3,7 @@ use crate::drive::{self, Drive};
 use glam::{Mat4, Quat, Vec3};
 use nfsmw_render::{Scene, SceneUpdate};
 use rockport_assets::catalog::Catalog;
-use rockport_document::{Diagnostic, Document, Severity, SPAWN, TRANSFORM, VISUAL};
+use rockport_document::{Diagnostic, Document, Severity, PROP, SPAWN, TRANSFORM, VISUAL};
 use std::path::Path;
 
 pub struct PreparedPlay {
@@ -130,6 +130,19 @@ pub fn prepare(
         }
     }
     driver.enable_rockport(root, &mut scene)?;
+    let (authored_props, prop_diagnostics) = crate::project_props::prepare(document, catalog);
+    diagnostics.extend(prop_diagnostics);
+    driver.props.add_authored(authored_props);
+    let colliders = crate::project_colliders::prepare(root, document);
+    diagnostics.retain(|d| d.code != "collider.not_implemented");
+    diagnostics.extend(colliders.diagnostics);
+    driver.set_custom_colliders(
+        colliders
+            .colliders
+            .into_iter()
+            .flat_map(|(_, faces)| faces)
+            .collect(),
+    )?;
     Ok(PreparedPlay {
         scene,
         driver,
@@ -143,7 +156,14 @@ pub fn entity_scene(
     entity: &rockport_document::Entity,
     catalog: &Catalog,
 ) -> Result<Option<Scene>, String> {
-    let Some(visual) = entity.components.get(VISUAL) else {
+    if entity.components.contains_key(PROP) {
+        crate::project_props::source(entity, catalog, 0xc000_0000)?;
+    }
+    let Some(visual) = entity
+        .components
+        .get(PROP)
+        .or_else(|| entity.components.get(VISUAL))
+    else {
         return Ok(None);
     };
     let value = visual.value()?;
@@ -208,6 +228,7 @@ impl LayerVisuals {
             self.revision = revision;
         }
         let mut wanted = std::collections::HashSet::new();
+        let prop_draw_ids = crate::project_props::draw_ids(document);
         let mut bytes = 0u64;
         for layer in
             document
@@ -216,7 +237,8 @@ impl LayerVisuals {
                 .filter(|l| if play { l.include_in_play } else { l.visible })
         {
             for entity in &layer.entities {
-                if !entity.components.contains_key(VISUAL) {
+                let prop = entity.components.contains_key(PROP);
+                if !prop && !entity.components.contains_key(VISUAL) {
                     continue;
                 }
                 let limit = if self.resident.contains_key(&entity.id) {
@@ -224,7 +246,7 @@ impl LayerVisuals {
                 } else {
                     450.
                 };
-                if Vec3::from(entity.position()).distance(eye) > limit {
+                if !(play && prop) && Vec3::from(entity.position()).distance(eye) > limit {
                     continue;
                 }
                 match entity_scene(entity, catalog) {
@@ -236,8 +258,14 @@ impl LayerVisuals {
                         }
                         wanted.insert(entity.id);
                         if !self.resident.contains_key(&entity.id) {
-                            let id = self.next;
-                            self.next = self.next.checked_add(1).expect("visual handle exhausted");
+                            let id = if prop {
+                                prop_draw_ids[&entity.id]
+                            } else {
+                                let id = self.next;
+                                self.next =
+                                    self.next.checked_add(1).expect("visual handle exhausted");
+                                id
+                            };
                             self.resident.insert(entity.id, id);
                             updates.push(SceneUpdate::Load { id, scene });
                         }
@@ -295,6 +323,9 @@ impl nfsmw_render::Driver for ProjectDriver {
     }
     fn sectors_ready(&mut self, ids: &[u32]) {
         self.driver.sectors_ready(ids);
+    }
+    fn residency_scene_updates(&self) -> Vec<SceneUpdate> {
+        self.driver.residency_scene_updates()
     }
     fn take_scene_updates(&mut self) -> Vec<SceneUpdate> {
         let mut updates = self.driver.take_scene_updates();

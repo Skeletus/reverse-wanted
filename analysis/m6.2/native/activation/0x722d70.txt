@@ -1,0 +1,21 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00722d70
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00722d70, 00722d7b]]
+Type provenance: No analyst type refinements
+
+
+int M5_0x722d70(int param_1)
+
+{
+  return (int)(char)(&DAT_00902160)[param_1];
+}
+
+
+ASSEMBLY AND REFERENCES
+00722d70 MOV EAX,dword ptr [ESP + 0x4]
+00722d74 MOVSX EAX,byte ptr [EAX + 0x902160]
+00722d7b RET
+
+ENTRY XREFS (bounded to decoded seeds)

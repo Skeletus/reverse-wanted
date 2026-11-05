@@ -1,0 +1,69 @@
+Source SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Bounded fresh read-only objdump; interpreted with retained Ghidra exports.
+
+D:\NFS MW\Need for Speed Most Wanted 2005\speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+00696180 <.text+0x295180>:
+  696180:	6a ff                	push   0xffffffff
+  696182:	68 80 c0 87 00       	push   0x87c080
+  696187:	64 a1 00 00 00 00    	mov    eax,fs:0x0
+  69618d:	50                   	push   eax
+  69618e:	64 89 25 00 00 00 00 	mov    DWORD PTR fs:0x0,esp
+  696195:	83 ec 20             	sub    esp,0x20
+  696198:	68 01 9f 98 1f       	push   0x1f989f01
+  69619d:	8d 44 24 14          	lea    eax,[esp+0x14]
+  6961a1:	50                   	push   eax
+  6961a2:	e8 19 e5 db ff       	call   0x4546c0
+  6961a7:	50                   	push   eax
+  6961a8:	8d 4c 24 04          	lea    ecx,[esp+0x4]
+  6961ac:	c7 44 24 2c 00 00 00 	mov    DWORD PTR [esp+0x2c],0x0
+  6961b3:	00 
+  6961b4:	e8 87 c9 db ff       	call   0x452b40
+  6961b9:	8d 4c 24 10          	lea    ecx,[esp+0x10]
+  6961bd:	c6 44 24 28 02       	mov    BYTE PTR [esp+0x28],0x2
+  6961c2:	e8 09 ca db ff       	call   0x452bd0
+  6961c7:	8d 0c 24             	lea    ecx,[esp]
+  6961ca:	e8 81 ca db ff       	call   0x452c50
+  6961cf:	84 c0                	test   al,al
+  6961d1:	74 59                	je     0x69622c
+  6961d3:	8b 44 24 0c          	mov    eax,DWORD PTR [esp+0xc]
+  6961d7:	85 c0                	test   eax,eax
+  6961d9:	74 0a                	je     0x6961e5
+  6961db:	8b 4c 24 34          	mov    ecx,DWORD PTR [esp+0x34]
+  6961df:	85 c9                	test   ecx,ecx
+  6961e1:	75 14                	jne    0x6961f7
+  6961e3:	eb 0e                	jmp    0x6961f3
+  6961e5:	8b 4c 24 34          	mov    ecx,DWORD PTR [esp+0x34]
+  6961e9:	51                   	push   ecx
+  6961ea:	8d 4c 24 04          	lea    ecx,[esp+0x4]
+  6961ee:	e8 3d ea db ff       	call   0x454c30
+  6961f3:	85 c0                	test   eax,eax
+  6961f5:	75 0a                	jne    0x696201
+  6961f7:	6a 01                	push   0x1
+  6961f9:	e8 b2 07 f9 ff       	call   0x6269b0
+  6961fe:	83 c4 04             	add    esp,0x4
+  696201:	8a 10                	mov    dl,BYTE PTR [eax]
+  696203:	8b 44 24 30          	mov    eax,DWORD PTR [esp+0x30]
+  696207:	8d 0c 24             	lea    ecx,[esp]
+  69620a:	88 10                	mov    BYTE PTR [eax],dl
+  69620c:	c7 44 24 28 ff ff ff 	mov    DWORD PTR [esp+0x28],0xffffffff
+  696213:	ff 
+  696214:	e8 b7 c9 db ff       	call   0x452bd0
+  696219:	b0 01                	mov    al,0x1
+  69621b:	8b 4c 24 20          	mov    ecx,DWORD PTR [esp+0x20]
+  69621f:	64 89 0d 00 00 00 00 	mov    DWORD PTR fs:0x0,ecx
+  696226:	83 c4 2c             	add    esp,0x2c
+  696229:	c2 08 00             	ret    0x8
+  69622c:	8d 0c 24             	lea    ecx,[esp]
+  69622f:	c7 44 24 28 ff ff ff 	mov    DWORD PTR [esp+0x28],0xffffffff
+  696236:	ff 
+  696237:	e8 94 c9 db ff       	call   0x452bd0
+  69623c:	8b 4c 24 20          	mov    ecx,DWORD PTR [esp+0x20]
+  696240:	32 c0                	xor    al,al
+  696242:	64 89 0d 00 00 00 00 	mov    DWORD PTR fs:0x0,ecx
+  696249:	83 c4 2c             	add    esp,0x2c
+  69624c:	c2 08 00             	ret    0x8
+  69624f:	cc                   	int3

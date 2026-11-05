@@ -1,0 +1,110 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00684f10
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00684f10, 00684ff0]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void __thiscall M5_0x684f10(int param_1,float param_2)
+
+{
+  float fVar1;
+  undefined1 uVar2;
+  int *piVar3;
+  
+  fVar1 = param_2 + *(float *)(param_1 + 0xe8);
+  *(float *)(param_1 + 0xe8) = fVar1;
+  if (((*(int *)(param_1 + 0x114) != 0) && (_DAT_00890968 < *(float *)(param_1 + 0xfc))) &&
+     (*(float *)(param_1 + 0xfc) < fVar1)) {
+    func_0x00684c60();
+  }
+  uVar2 = func_0x0066a0b0(param_2);
+  *(undefined1 *)(param_1 + 0x110) = uVar2;
+  piVar3 = (int *)(**(code **)(*(int *)(param_1 + 0x2c) + 0x54))();
+  if (*(int *)(param_1 + 0x118) != 0) {
+    (**(code **)(*piVar3 + 0x18))();
+    (**(code **)(*piVar3 + 0x8c))(&stack0xffffffe4);
+  }
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+00684f10 FLD float ptr [ESP + 0x4]
+00684f14 SUB ESP,0x18
+00684f17 PUSH ESI
+00684f18 MOV ESI,ECX
+00684f1a FADD float ptr [ESI + 0xe8]
+00684f20 MOV EAX,dword ptr [ESI + 0x114]
+00684f26 TEST EAX,EAX
+00684f28 PUSH EDI
+00684f29 FST float ptr [ESI + 0xe8]
+00684f2f JZ 0x00684f58
+  CONDITIONAL_JUMP -> 00684f58
+00684f31 FLD float ptr [ESI + 0xfc]
+00684f37 FCOMP float ptr [0x00890968]
+  READ -> 00890968
+00684f3d FNSTSW AX
+00684f3f TEST AH,0x41
+00684f42 JNZ 0x00684f58
+  CONDITIONAL_JUMP -> 00684f58
+00684f44 FCOMP float ptr [ESI + 0xfc]
+00684f4a FNSTSW AX
+00684f4c TEST AH,0x41
+00684f4f JNZ 0x00684f5a
+  CONDITIONAL_JUMP -> 00684f5a
+00684f51 CALL 0x00684c60
+  UNCONDITIONAL_CALL -> 00684c60
+00684f56 JMP 0x00684f5a
+  UNCONDITIONAL_JUMP -> 00684f5a
+00684f58 FSTP ST0
+00684f5a MOV EAX,dword ptr [ESP + 0x24]
+00684f5e PUSH EAX
+00684f5f MOV ECX,ESI
+00684f61 CALL 0x0066a0b0
+  UNCONDITIONAL_CALL -> 0066a0b0
+00684f66 MOV EDX,dword ptr [ESI + 0x2c]
+00684f69 LEA ECX,[ESI + 0x2c]
+00684f6c MOV byte ptr [ESI + 0x110],AL
+00684f72 CALL dword ptr [EDX + 0x54]
+00684f75 MOV EDI,EAX
+00684f77 MOV EAX,dword ptr [ESI + 0x118]
+00684f7d TEST EAX,EAX
+00684f7f JZ 0x00684fe9
+  CONDITIONAL_JUMP -> 00684fe9
+00684f81 MOV EAX,dword ptr [ESI + 0x130]
+00684f87 MOV ECX,dword ptr [EAX + 0xf0]
+00684f8d MOV EAX,ECX
+00684f8f MOV dword ptr [ESP + 0x18],ECX
+00684f93 MOV dword ptr [ESP + 0x14],0x0
+00684f9b MOV EDX,dword ptr [ESP + 0x14]
+00684f9f MOV dword ptr [ESP + 0x1c],0x0
+00684fa7 MOV ECX,dword ptr [ESP + 0x1c]
+00684fab MOV dword ptr [ESP + 0x8],EDX
+00684faf MOV EDX,dword ptr [EDI]
+00684fb1 MOV dword ptr [ESP + 0x10],ECX
+00684fb5 MOV ECX,EDI
+00684fb7 MOV dword ptr [ESP + 0xc],EAX
+00684fbb CALL dword ptr [EDX + 0x18]
+00684fbe FLD float ptr [ESP + 0x8]
+00684fc2 MOV EAX,dword ptr [EDI]
+00684fc4 FMUL ST1
+00684fc6 LEA ECX,[ESP + 0x8]
+00684fca PUSH ECX
+00684fcb FSTP float ptr [ESP + 0xc]
+00684fcf MOV ECX,EDI
+00684fd1 FLD float ptr [ESP + 0x10]
+00684fd5 FMUL ST1
+00684fd7 FSTP float ptr [ESP + 0x10]
+00684fdb FMUL float ptr [ESP + 0x14]
+00684fdf FSTP float ptr [ESP + 0x14]
+00684fe3 CALL dword ptr [EAX + 0x8c]
+00684fe9 POP EDI
+00684fea POP ESI
+00684feb ADD ESP,0x18
+00684fee RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)

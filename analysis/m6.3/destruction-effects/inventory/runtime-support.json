@@ -1,0 +1,76 @@
+{
+  "profile": "storefront_glass_bounded",
+  "runtime_enabled": true,
+  "original_archetypes": 1,
+  "original_placements": 2,
+  "source_attribute": "cc712dd6",
+  "source_collision": "b49b5a9f",
+  "source_solid": "94cdab18",
+  "fragments_per_qualifying_event": 6,
+  "fragment_attribute": "fe7c4618",
+  "fragment_sequence_name": "glasswindow_frag_seq",
+  "fragment_sequence_observer_registered": true,
+  "original_fragment_texture": "51469446",
+  "original_particle_texture_keys": [
+    "0384c271",
+    "8aa12c5f",
+    "c9678ba8"
+  ],
+  "preserved_cone_pylon_placements": 284,
+  "full_native_parity": false,
+  "full_m6_3c_acceptance": "See milestone README and FIDELITY-GAPS; enabled runtime does not imply every original effect or policy is recovered",
+  "placements": [
+    {
+      "disk_owner": 757,
+      "scene": 717,
+      "placement_index": 89,
+      "stable_registration_offset": 264200704,
+      "renderer_position": [
+        780.4827880859375,
+        207.56640625,
+        -3656.087158203125
+      ],
+      "actual_world_impact_validated": true,
+      "actual_world_impact": {
+        "speed_kmh": 60,
+        "source_release_events": 1,
+        "fragment_loads": 6,
+        "source_hidden": true
+      },
+      "ground_residency": "single owner sector sufficient"
+    },
+    {
+      "disk_owner": 771,
+      "scene": 731,
+      "placement_index": 49,
+      "stable_registration_offset": 272640000,
+      "renderer_position": [
+        675.9013671875,
+        207.56640625,
+        -3801.73779296875
+      ],
+      "actual_world_impact_validated": true,
+      "actual_world_impact": {
+        "speed_kmh": 60,
+        "source_release_events": 1,
+        "fragment_loads": 6,
+        "source_hidden": true
+      },
+      "ground_residency": "full Rockport neighboring sectors required; ownership sector alone has no ground at approach"
+    }
+  ],
+  "unsupported_candidate_groups": [
+    "glass",
+    "wood_slat_fence",
+    "picket_fence",
+    "chlink_fnc",
+    "mediummetalpost",
+    "crate"
+  ],
+  "evidence": [
+    "../scenarios/757-60-capture-final/summary.json",
+    "../scenarios/771-60-streamed-capture-final/summary.json",
+    "fragment-sequence-registration.json",
+    "glass-dust-texture-alias.json"
+  ]
+}

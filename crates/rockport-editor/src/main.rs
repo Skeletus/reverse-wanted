@@ -1,3 +1,5 @@
+mod audio_settings;
+mod collision_inspection;
 mod gizmo;
 // Rockport editor. Documents remain independent of temporary gameplay sessions.
 use glam::{Mat4, Quat, Vec3};
@@ -108,7 +110,7 @@ struct Viewport {
 type PreparationReceiver = std::sync::mpsc::Receiver<Result<project::PreparedPlayTransfer>>;
 
 struct Coverage {
-    capture_pose: Option<(u32,Vec3,f32)>,
+    capture_pose: Option<(u32, Vec3, f32)>,
     travel: Option<(Vec3, Vec3, Instant)>,
     dir: PathBuf,
     targets: Vec<u32>,
@@ -118,6 +120,7 @@ struct Coverage {
     document: Vec<u8>,
 }
 struct App {
+    audio_settings: audio_settings::AudioSettings,
     root: PathBuf,
     editor: EditorDocument,
     store: Option<Store>,
@@ -126,6 +129,7 @@ struct App {
     renderer: Renderer,
     world: Option<Streaming>,
     session: Option<RuntimeSession<Drive>>,
+    collision_inspector: collision_inspection::Inspector,
     prepared: Option<PreparedPlay>,
     preparing: Option<PreparationReceiver>,
     visuals: LayerVisuals,
@@ -271,7 +275,9 @@ impl App {
                 }
             }
         }
+        let (audio_settings, audio_error) = audio_settings::AudioSettings::load(audio_settings::AudioSettings::user_path());
         Ok(Self {
+            audio_settings,
             root,
             editor: EditorDocument::new(document)?,
             store,
@@ -280,6 +286,7 @@ impl App {
             renderer,
             world: Some(world),
             session: None,
+            collision_inspector: Default::default(),
             prepared: None,
             preparing: None,
             visuals: LayerVisuals::default(),
@@ -301,7 +308,7 @@ impl App {
             input: InputState::default(),
             viewport_focus: false,
             rect: egui::Rect::NOTHING,
-            messages: Vec::new(),
+            messages: audio_error.into_iter().collect(),
             action: None,
             filter: String::new(),
             new_requested: false,
@@ -456,9 +463,10 @@ impl App {
                     .find(|e| &e.id == asset)
                     .map(|e| e.name.clone())
                     .unwrap_or_else(|| "Object".into());
-                entity
-                    .components
-                    .insert(VISUAL.into(), Component::new(json!({"asset":asset})));
+                let kind = if self.catalog.entries.iter().any(|e| &e.id == asset && e.prop.is_some()) {
+                    rockport_document::PROP
+                } else { VISUAL };
+                entity.components.insert(kind.into(), Component::new(json!({"asset":asset})));
             }
             Tool::Route => {
                 if let (Some(selection), Some(existing)) = (self.selection, self.selected_entity())
@@ -541,6 +549,20 @@ impl App {
                     }
                 });
                 ui.separator();
+                ui.menu_button("Audio", |ui| {
+                    let volume_changed = ui.add(egui::Slider::new(&mut self.audio_settings.volume, 0..=100)
+                        .text("Master Volume").suffix("%")).changed();
+                    let mute_changed = ui.selectable_label(self.audio_settings.muted,
+                        if self.audio_settings.muted { "Unmute" } else { "Mute" }).clicked();
+                    if mute_changed { self.audio_settings.muted = !self.audio_settings.muted; }
+                    if volume_changed || mute_changed {
+                        self.audio_settings.apply();
+                        if let Err(e) = self.audio_settings.save() {
+                            self.message(format!("Could not save audio settings: {e}"));
+                        }
+                    }
+                });
+                ui.checkbox(&mut self.collision_inspector.enabled, "Collisions");
                 if self.session.is_none()
                     && self.prepared.is_none()
                     && self.preparing.is_none()
@@ -719,7 +741,7 @@ if ui.small_button("Delete").clicked(){let mut entity=entity.clone();let mut poi
 if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut points=points.clone();points.swap(i,i-1);let _=entity.components.get_mut(POLYLINE).unwrap().set_field("points",json!(points));self.commit_entity(selection,entity,"Reorder route point");self.selection=Some(Selection{point:Some(i-1),..selection});}
                         if ui.small_button("Insert after").clicked(){let mut entity=entity.clone();let mut points=points.clone();let position=point["position"].clone();points.insert(i+1,json!({"id":Uuid::new_v4(),"position":position}));let _=entity.components.get_mut(POLYLINE).unwrap().set_field("points",json!(points));self.commit_entity(selection,entity,"Insert route point");self.selection=Some(Selection{point:Some(i+1),..selection});}
                         ui.label(point["position"].to_string());});}}}}
-                    for (kind,component) in &entity.components {if kind==COLLIDER{ui.colored_label(egui::Color32::YELLOW,"Collider: no execution support");}else if component.version!=1||![TRANSFORM,VISUAL,MARKER,POLYLINE,SPAWN].contains(&kind.as_str()){ui.colored_label(egui::Color32::YELLOW,format!("Preserved opaque: {kind} v{}",component.version));}}
+                    for (kind,component) in &entity.components {if kind==rockport_document::PROP{ui.colored_label(egui::Color32::YELLOW,"Original movable prop: temporary runtime physics; effects fidelity incomplete");}else if kind==COLLIDER{ui.colored_label(egui::Color32::YELLOW,"Collider: explicit CARP reference validated on Play");}else if component.version!=1||![TRANSFORM,VISUAL,MARKER,POLYLINE,SPAWN].contains(&kind.as_str()){ui.colored_label(egui::Color32::YELLOW,format!("Preserved opaque: {kind} v{}",component.version));}}
                     ui.horizontal(|ui|{
                         if ui.button("Duplicate").clicked(){match entity.duplicate(){Ok(copy)=>{let id=copy.id;let result=self.editor.edit("Duplicate",|d|{d.editable_layer(selection.layer)?.entities.push(copy);Ok(())});if let Err(e)=result{self.message(e);}else{self.selection=Some(Selection{entity:id,point:None,..selection});}},Err(e)=>self.message(e)}}
                         if ui.button("Delete").clicked(){let result=self.editor.edit("Delete",|d|{d.editable_layer(selection.layer)?.entities.retain(|e|e.id!=selection.entity);Ok(())});if let Err(e)=result{self.message(e);}else{self.selection=None;}}
@@ -728,9 +750,41 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
             }
         });
         egui::TopBottomPanel::bottom("diagnostics").default_height(90.).show(ctx,|ui|{
-            ui.label("Rockport original read-only · Custom colliders not executed · Right-drag to look · WASD fly · Q/E down/up · Shift ×8 · F focus · World Y up");
+            ui.label("Rockport original read-only · Colliders validated on Play · Right-drag to look · WASD fly · Q/E down/up · Shift ×8 · F focus · World Y up");
             egui::ScrollArea::vertical().stick_to_bottom(true).show(ui,|ui|{for message in &self.messages{ui.label(message);}});
         });
+        self.collision_inspector.panel(ctx, self.session.is_some());
+        if self.collision_inspector.enabled {
+            if let Some(session) = &self.session {
+                egui::Window::new("Original props (read-only)").default_width(560.).show(ctx, |ui| {
+                    ui.label("Cone/pylon contact adapter is provisional; original effects are not enabled.");
+                    let rows = session.prop_inspection();
+                    ui.label(format!("{} GPU-ready original registrations", rows.len()));
+                    egui::ScrollArea::vertical().max_height(320.).show(ui, |ui| {
+                        for row in rows { ui.label(row); ui.separator(); }
+                    });
+                });
+            }
+        }
+        if self.collision_inspector.enabled {
+            let geometry = self.collision_inspector.geometry || self.collision_inspector.bounds;
+            let radius = self.collision_inspector.radius;
+            self.collision_inspector.snapshot = if let Some(session) = &self.session {
+                session.collision_inspection(geometry, radius)
+            } else if geometry {
+                self.world
+                    .as_ref()
+                    .and_then(|w| w.collision_world().ok())
+                    .map(|world| {
+                        rockport_runtime::collision_inspection::CollisionInspection::geometry(
+                            &world, self.eye, radius,
+                        )
+                    })
+                    .unwrap_or_default()
+            } else {
+                Default::default()
+            };
+        }
         egui::CentralPanel::default().show(ctx, |ui| {
             let response = ui.add(
                 egui::Image::new((self.viewport.id, ui.available_size()))
@@ -781,6 +835,11 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
                     }
                 }
             }
+            self.collision_inspector.paint(
+                ui,
+                Mat4::from_cols_array_2d(&self.renderer.view_projection(self.viewport.size)),
+                self.rect,
+            );
         });
         self.dialogs(ctx);
         if ctx.wants_keyboard_input() {
@@ -1267,7 +1326,7 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
         self.renderer
             .replace_scene(prepared.scene)
             .map_err(|e| e.to_string())?;
-        if let Err(e) = prepared.driver.enable_audio(&self.root) {
+        if let Err(e) = prepared.driver.enable_audio_with_master(&self.root, self.audio_settings.master.clone()) {
             self.message(format!("Audio unavailable: {e}"));
         }
         let session = RuntimeSession::new(prepared.driver, &prepared.document)?;
@@ -1381,17 +1440,36 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
         });
         Ok(())
     }
-    fn start_tunnel_capture(&mut self, dir: PathBuf, sector: u32, away: u32, eye: Vec3, yaw: f32) -> Result<()> {
+    fn start_tunnel_capture(
+        &mut self,
+        dir: PathBuf,
+        sector: u32,
+        away: u32,
+        eye: Vec3,
+        yaw: f32,
+    ) -> Result<()> {
         rockport_document::storage::check_destination(&dir, &self.root)?;
-        if dir.exists() { return Err("tunnel capture output must be new".into()); }
-        std::fs::create_dir_all(&dir).map_err(|e|e.to_string())?;
-        self.world.as_mut().unwrap().navigate_to(sector).ok_or("unknown capture sector")?;
+        if dir.exists() {
+            return Err("tunnel capture output must be new".into());
+        }
+        std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+        self.world
+            .as_mut()
+            .unwrap()
+            .navigate_to(sector)
+            .ok_or("unknown capture sector")?;
         self.eye = eye;
         self.yaw = yaw;
         self.pitch = 0.;
         self.coverage = Some(Coverage {
-            capture_pose: Some((sector,eye,yaw)), travel: None, dir, targets: vec![sector,away,sector], index:0,
-            started:Instant::now(), rows:Vec::new(), document:self.editor.document().bytes(),
+            capture_pose: Some((sector, eye, yaw)),
+            travel: None,
+            dir,
+            targets: vec![sector, away, sector],
+            index: 0,
+            started: Instant::now(),
+            rows: Vec::new(),
+            document: self.editor.document().bytes(),
         });
         Ok(())
     }
@@ -1404,12 +1482,30 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
         let rect =
             egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(size[0] as f32, size[1] as f32));
         let origin = Vec3::new(373., 168., -2468.);
-        for (name, rotate, reference, highlight) in [
-            ("before-reference", false, true, None),
-            ("after-translation", false, false, None),
-            ("after-rotation", true, false, None),
-            ("after-hover", false, false, Some(0)),
-        ] {
+        let captures = if self.collision_inspector.enabled {
+            vec![("collision-inspection", false, false, None)]
+        } else {
+            vec![
+                ("before-reference", false, true, None),
+                ("after-translation", false, false, None),
+                ("after-rotation", true, false, None),
+                ("after-hover", false, false, Some(0)),
+            ]
+        };
+        for (name, rotate, reference, highlight) in captures {
+            let snapshot = self
+                .world
+                .as_ref()
+                .and_then(|w| w.collision_world().ok())
+                .map(|world| {
+                    rockport_runtime::collision_inspection::CollisionInspection::geometry(
+                        &world,
+                        self.eye,
+                        self.collision_inspector.radius,
+                    )
+                })
+                .unwrap_or_default();
+            let mut inspection = collision_inspection::Inspector::for_capture(snapshot);
             let context = egui::Context::default();
             let mut renderer =
                 egui_wgpu::Renderer::new(self.renderer.device(), self.renderer.format(), None, 1);
@@ -1418,12 +1514,49 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
                 &self.viewport.view,
                 wgpu::FilterMode::Linear,
             );
+            if name == "collision-inspection" {
+                // egui measures a new window on its first frame; warm that
+                // layout and upload its fonts before taking the visible frame.
+                let warmup = context.run(
+                    egui::RawInput {
+                        screen_rect: Some(rect),
+                        ..Default::default()
+                    },
+                    |ctx| inspection.panel(ctx, false),
+                );
+                for (id, delta) in warmup.textures_delta.set {
+                    renderer.update_texture(
+                        self.renderer.device(),
+                        self.renderer.queue(),
+                        id,
+                        &delta,
+                    );
+                }
+            }
             let output = context.run(
                 egui::RawInput {
                     screen_rect: Some(rect),
                     ..Default::default()
                 },
                 |ctx| {
+                    if name == "collision-inspection" {
+                        egui::CentralPanel::default()
+                            .frame(egui::Frame::none())
+                            .show(ctx, |ui| {
+                                ui.painter().image(
+                                    id,
+                                    rect,
+                                    egui::Rect::from_min_max(
+                                        egui::pos2(0., 0.),
+                                        egui::pos2(1., 1.),
+                                    ),
+                                    egui::Color32::WHITE,
+                                );
+                                inspection.paint(ui, matrix, rect);
+                            });
+                        inspection.panel(ctx, false);
+                        return;
+                    }
                     let painter = ctx.layer_painter(egui::LayerId::new(
                         egui::Order::Foreground,
                         egui::Id::new("capture"),
@@ -1554,7 +1687,7 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
             && !self.renderer.has_pending_uploads()
             && c.started.elapsed() > Duration::from_secs(3)
         {
-            if c.index == 0 && c.capture_pose.is_none() {
+            if c.index == 0 && (c.capture_pose.is_none() || self.collision_inspector.enabled) {
                 self.capture_gizmo_comparison(&c.dir)?;
             }
             self.renderer.capture_texture(
@@ -1576,8 +1709,11 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
             }
             let previous = self.eye;
             self.navigate_sector(c.targets[c.index])?;
-            if let Some((sector,eye,yaw)) = c.capture_pose.filter(|(id,_,_)|*id==c.targets[c.index]) {
-                debug_assert_eq!(sector,c.targets[c.index]);
+            if let Some((sector, eye, yaw)) = c
+                .capture_pose
+                .filter(|(id, _, _)| *id == c.targets[c.index])
+            {
+                debug_assert_eq!(sector, c.targets[c.index]);
                 self.eye = eye;
                 self.yaw = yaw;
                 self.pitch = 0.;
@@ -1643,6 +1779,7 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
             self.renderer.scene_updates(session.scene_updates())?;
             let ids = self.renderer.pump_stream_uploads()?;
             session.sectors_ready(&ids);
+            self.renderer.scene_updates(session.residency_scene_updates())?;
             session.present(ticks);
             if let Some(frame) = session.frame() {
                 self.renderer.driving_frame(&frame)?;
@@ -1733,6 +1870,7 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
         }
         if let Some(session) = &mut self.session {
             session.sectors_ready(&completed);
+            self.renderer.scene_updates(session.residency_scene_updates())?;
         }
         for e in errors {
             self.message(e);
@@ -1788,6 +1926,9 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
             .unwrap_or_default();
         self.renderer
             .render_target(&mut encoder, &self.viewport.view, self.viewport.size, hud);
+        if let Some(session) = &mut self.session {
+            session.rendered_props(&self.renderer.rendered_props());
+        }
         let buffers = self.ui_renderer.update_buffers(
             self.renderer.device(),
             self.renderer.queue(),
@@ -1866,15 +2007,22 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
                             return Err("smoke Play did not create a session".into());
                         }
                     } else {
+                        self.audio_settings.volume = 25;
+                        self.audio_settings.apply();
                         self.action = Some(Action::Pause);
                     }
                 }
                 92 => {
+                    self.audio_settings.muted = true;
+                    self.audio_settings.apply();
                     self.smoke_ticks = self.session.as_ref().unwrap().inspect().ticks;
                     self.action = Some(Action::Step);
                 }
                 93..=191 => self.action = Some(Action::Step),
                 192 => {
+                    self.audio_settings.volume = 75;
+                    self.audio_settings.muted = false;
+                    self.audio_settings.apply();
                     let current = self.session.as_ref().unwrap().inspect();
                     if current.ticks != self.smoke_ticks + 100
                         || current.state != SessionState::Paused
@@ -1913,16 +2061,18 @@ fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
     let mut project = None;
     let mut coverage: Option<PathBuf> = None;
     let mut tunnel_capture: Option<PathBuf> = None;
-    let mut capture_sector=749u32;
-    let mut capture_away=141u32;
-    let mut capture_eye=Vec3::new(1713.98,229.13,-4314.65);
-    let mut capture_yaw=-1.15f32;
+    let mut capture_sector = 749u32;
+    let mut capture_away = 141u32;
+    let mut capture_eye = Vec3::new(1713.98, 229.13, -4314.65);
+    let mut capture_yaw = -1.15f32;
     let mut smoke: Option<PathBuf> = None;
+    let mut collision_inspection = false;
     let mut args = std::env::args_os().skip(1);
     while let Some(arg) = args.next() {
         match arg.to_str() {
             Some("--game-root") => root = Some(args.next().ok_or("--game-root needs path")?.into()),
             Some("--project") => project = Some(args.next().ok_or("--project needs path")?.into()),
+            Some("--collision-inspection") => collision_inspection = true,
             Some("--h8-capture") => {
                 coverage = Some(
                     args.next()
@@ -1931,15 +2081,47 @@ fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
                 )
             }
             Some("--tunnel-capture") => {
-                tunnel_capture = Some(args.next().ok_or("--tunnel-capture needs output directory")?.into());
+                tunnel_capture = Some(
+                    args.next()
+                        .ok_or("--tunnel-capture needs output directory")?
+                        .into(),
+                );
             }
-            Some("--capture-sector") => {capture_sector=args.next().ok_or("capture sector required")?.to_str().ok_or("sector UTF8")?.parse()?;}
-            Some("--capture-away-sector") => {capture_away=args.next().ok_or("away sector required")?.to_str().ok_or("sector UTF8")?.parse()?;}
+            Some("--capture-sector") => {
+                capture_sector = args
+                    .next()
+                    .ok_or("capture sector required")?
+                    .to_str()
+                    .ok_or("sector UTF8")?
+                    .parse()?;
+            }
+            Some("--capture-away-sector") => {
+                capture_away = args
+                    .next()
+                    .ok_or("away sector required")?
+                    .to_str()
+                    .ok_or("sector UTF8")?
+                    .parse()?;
+            }
             Some("--capture-eye") => {
-                let mut coordinate=||->std::result::Result<f32,Box<dyn std::error::Error>>{Ok(args.next().ok_or("capture XYZ required")?.to_str().ok_or("coordinate UTF8")?.parse()?)};
-                capture_eye=Vec3::new(coordinate()?,coordinate()?,coordinate()?);
+                let mut coordinate = || -> std::result::Result<f32, Box<dyn std::error::Error>> {
+                    Ok(args
+                        .next()
+                        .ok_or("capture XYZ required")?
+                        .to_str()
+                        .ok_or("coordinate UTF8")?
+                        .parse()?)
+                };
+                capture_eye = Vec3::new(coordinate()?, coordinate()?, coordinate()?);
             }
-            Some("--capture-yaw") => {capture_yaw=args.next().ok_or("capture yaw required")?.to_str().ok_or("yaw UTF8")?.parse()?;}
+            Some("--capture-yaw") => {
+                capture_yaw = args
+                    .next()
+                    .ok_or("capture yaw required")?
+                    .to_str()
+                    .ok_or("yaw UTF8")?
+                    .parse()?;
+            }
             Some("--smoke-test") => {
                 smoke = Some(
                     args.next()
@@ -1966,12 +2148,15 @@ fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
     }
     rockport_desktop::run("Rockport Engine — Editor", move |window| {
         let mut app = App::new(window.clone(), root, project, smoke)?;
+        app.collision_inspector.enabled = collision_inspection;
         if let Some(dir) = coverage {
             app.start_coverage(dir)?;
         }
         if let Some(dir) = tunnel_capture {
-            if !capture_eye.is_finite() || !capture_yaw.is_finite() {return Err("nonfinite capture pose".into());}
-            app.start_tunnel_capture(dir,capture_sector,capture_away,capture_eye,capture_yaw)?;
+            if !capture_eye.is_finite() || !capture_yaw.is_finite() {
+                return Err("nonfinite capture pose".into());
+            }
+            app.start_tunnel_capture(dir, capture_sector, capture_away, capture_eye, capture_yaw)?;
         }
         let automated_capture = app.coverage.is_some();
         Ok(

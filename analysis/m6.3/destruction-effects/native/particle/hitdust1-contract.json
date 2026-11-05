@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "effect": "hitdust1",
+  "group": "a6d64ac8",
+  "emitter": "746d82d5",
+  "original_name": "emmisc_glassmed_dust1",
+  "texture": "0384c271",
+  "source_sha256": "80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c",
+  "dispatch_flags_or": "00400000",
+  "active_emission_seconds": 0.1,
+  "emission_count_coefficient": 100,
+  "particle_lifetime_base_seconds": 1,
+  "particle_lifetime_random_range": 0,
+  "initial_velocity_native": [
+    0,
+    0,
+    0
+  ],
+  "position_cube_extent_native": [
+    1,
+    1,
+    1
+  ],
+  "position_offset_native": [
+    0,
+    0,
+    0
+  ],
+  "initial_rotation_range_degrees": [
+    -179.5,
+    179.5
+  ],
+  "drag": 0.45,
+  "gravity_native_z": 0.5,
+  "size_controls": [
+    0,
+    0.5,
+    1,
+    1.5
+  ],
+  "rotation_controls_degrees": [
+    0,
+    22.5,
+    22.5,
+    11.25
+  ],
+  "control_times": [
+    0,
+    0.3333333333333333,
+    0.6666666666666666,
+    1
+  ],
+  "color_controls_native_rgba_hex": [
+    "d4e0de26",
+    "b4c1c433",
+    "abc2c628",
+    "b6c8c900"
+  ],
+  "billboard_vertices": [
+    "P+R-U",
+    "P+R+U",
+    "P-R+U",
+    "P-R-U"
+  ],
+  "uv": [
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "lifetime_units_per_second": 1024,
+  "retirement_alpha_threshold": 0,
+  "atlas_animated": false,
+  "orientation_mode": 0,
+  "verified_routines": [
+    "786c40",
+    "50c260",
+    "50c160",
+    "4fe5e0",
+    "4ff190",
+    "509b30",
+    "508c30",
+    "503d00",
+    "4fef50",
+    "6c1160",
+    "6c1010"
+  ],
+  "remaining_gates": [
+    "installed texture decode and descriptor blend/alpha test",
+    "native random algorithm exact replay",
+    "original update timing versus host120Hz",
+    "matched original rendered capture"
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "before": {
+    "directory": "analysis\\m6.2\\frontal-impact-stability\\before\\gpu-180-verified",
+    "ticks": 240,
+    "initial_speed_kmh": 180.0,
+    "impact_tick": 0,
+    "incoming_impact_speed_kmh": 180.0,
+    "incoming_speed_measurement": "native integrated velocity immediately before collision",
+    "first_contact_point_speeds_kmh": [
+      180.0,
+      180.0,
+      21.10963625567991
+    ],
+    "max_yaw_deflection_degrees": 184.56709155236493,
+    "final_yaw_deflection_degrees": -184.56709155236493,
+    "max_yaw_rate_rad_s": 3.4350061,
+    "max_world_x_speed_m_s": 7.785818,
+    "impact_net_impulse_ns": [
+      -10121.561,
+      -2365.0461,
+      68216.19
+    ],
+    "impact_net_angular_impulse_nms": [
+      1809.1968,
+      -18148.758,
+      -99.601395
+    ],
+    "total_net_impulse_ns": [
+      -10495.80007,
+      -2367.2548111,
+      69285.463
+    ],
+    "total_net_angular_impulse_nms": [
+      1816.140995,
+      -16572.1503,
+      -93.91422299999999
+    ],
+    "boundary_ticks": 0,
+    "max_penetration_m": 0.0010001659,
+    "frames": [
+      "after-001-ticks.png",
+      "after-004-ticks.png",
+      "after-012-ticks.png",
+      "after-060-ticks.png",
+      "after-120-ticks.png",
+      "approach-180kmh.png",
+      "impact-tick-0.png",
+      "preimpact-initial-condition.png"
+    ]
+  },
+  "after": {
+    "directory": "analysis\\m6.2\\frontal-impact-stability\\after\\gpu-180",
+    "ticks": 240,
+    "initial_speed_kmh": 180.0,
+    "impact_tick": 0,
+    "incoming_impact_speed_kmh": 180.0,
+    "incoming_speed_measurement": "native integrated velocity immediately before collision",
+    "first_contact_point_speeds_kmh": [
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      14.067340472241582
+    ],
+    "max_yaw_deflection_degrees": 0.6973076515318464,
+    "final_yaw_deflection_degrees": -0.6973076515318464,
+    "max_yaw_rate_rad_s": 0.16234195,
+    "max_world_x_speed_m_s": 0.5463426,
+    "impact_net_impulse_ns": [
+      -710.2455,
+      -3172.5886,
+      64555.867
+    ],
+    "impact_net_angular_impulse_nms": [
+      4794.6333,
+      -856.76935,
+      -1360.0303
+    ],
+    "total_net_impulse_ns": [
+      -710.2455,
+      -3172.5886,
+      64555.867
+    ],
+    "total_net_angular_impulse_nms": [
+      4794.6333,
+      -856.76935,
+      -1360.0303
+    ],
+    "boundary_ticks": 0,
+    "max_penetration_m": 0.0,
+    "frames": [
+      "after-001-ticks.png",
+      "after-004-ticks.png",
+      "after-012-ticks.png",
+      "after-060-ticks.png",
+      "after-120-ticks.png",
+      "approach-180kmh.png",
+      "impact-tick-0.png",
+      "preimpact-initial-condition.png"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+# Fidelity boundary
+
+The implemented asset set is one original storefront archetype at two original placements, with six source-selected glass fragment meshes. Other candidates in the inventory are excluded from runtime destruction support. The284 accepted cone/pylon placements retain their previous movable policy and are not newly classified as breakable.
+
+Recovered original contracts include pinned-contact release, source/fragment sequence bindings and event gates, immediate-child marker resolution, fragment selection and transforms, zero action-requested launch velocity, whole-source hiding, original shatter-bank mappings, original glass emitter profiles and textures, and conditional invisible retirement. These contracts do not establish complete original-game parity.
+
+Material limitations:
+
+- Collision remains the existing host swept box/static-triangle adapter. The native inertia floor is0.025m; native narrowphase independently reads raw zero-thickness glass geometry. Applying the same floor to host collision boxes is provisional. Exact native sheet manifolds, fragment filtering, fragment-to-fragment contacts and trajectory equivalence are not recovered fully.
+- Source/fragment masses and response attributes are preserved. Glass is not silently assigned the cone vehicle-unaffected flag. Very fast impacts can produce behavior different from the native solver; acceptance depends on the recorded actual-world cases, not visual intuition.
+- Only storefront shatter audio is connected in this increment. Cone/pylon and generic material collision dispatch, and a dedicated debris landing sound mapping, remain unsupported; existing cone movement acceptance does not imply new audio support. Original environmental audio samples, selection and bank graph are used. The host uses centered/open-air stereo controls. Native positional attenuation, occlusion, channel arbitration, shared global random seed/counter ownership and exact gain staging are not matched. No unrelated landing sound is substituted. These limitations exclude a claim of complete spatial-audio parity.
+- Particle fields, curves, original textures, source material blend modes and finite lifetimes are reconstructed. The host120Hz update, integer lifetime decrement, event-local seed, floating-point trigonometry and camera-basis conversion are adapters. Native x87, lookup-table rounding, render-frame timing, alpha-test details and cross-material sorting are not bit-matched. The authored fourth emitter has a nonpositive recovered emission rate and is explicitly counted as suppressed, not replaced.
+- Fragment retirement uses actual single-view draw feedback and fixed simulation ticks. Native multiple-view scheduling and resource persistence across sector unload are not matched. Owner unload clears debris/particles as an explicit bounded host policy. The180-second hidden-cache interpretation has native evidence but no measured original-game restoration capture.
+- Editor and standalone share runtime code. Automated lifecycle checks are distinct from hands-on audiovisual acceptance. Existing user acceptance applies to lightweight cones/pylons, not to these new storefront effects.
+- No synchronized original-game recording, measured original trajectory, or matched original sound/particle timeline was captured. Screenshots and telemetry here show the reconstruction only.
+
+No fences, generic signs, barriers, crates, other29glass placements, traffic, police, missions, or Pursuit Breakers are admitted by resemblance or by sharing an effect name. Supporting another archetype requires its own placement/collider/sequence/mesh/effect contracts and validation.
+
+Final functional acceptance and executed validation are reported in README.md and VALIDATION.md. Unsupported native behavior is not counted as completed solely because a provisional adapter produces a plausible image.

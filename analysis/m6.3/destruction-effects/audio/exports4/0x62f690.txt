@@ -1,0 +1,159 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 0062f690
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[0062f690, 0062f79a]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 M5_0x62f690(undefined4 param_1)
+
+{
+  int iVar1;
+  undefined4 uVar2;
+  undefined4 *unaff_FS_OFFSET;
+  bool bVar3;
+  undefined4 uStack_c;
+  undefined *puStack_8;
+  undefined4 uStack_4;
+  
+  uStack_c = *unaff_FS_OFFSET;
+  uStack_4 = 0xffffffff;
+  puStack_8 = &UNK_0087801f;
+  *unaff_FS_OFFSET = &uStack_c;
+  iVar1 = func_0x00605a50();
+  if (iVar1 == 6) {
+    iVar1 = _DAT_00920390 + 0x40;
+    bVar3 = _DAT_00920390 != 0;
+    uStack_4 = 0;
+    _DAT_00920390 = iVar1;
+    if (bVar3) {
+      func_0x0060b060();
+      func_0x007c4b80();
+      func_0x0060b060();
+      func_0x007c4b80();
+      func_0x00614d10();
+      func_0x005cc240();
+      func_0x0060b060(param_1);
+      uVar2 = func_0x00614d10(param_1);
+      func_0x005cc240(uVar2);
+      uVar2 = func_0x00614d10(param_1,1);
+      func_0x00623c40(uVar2);
+    }
+  }
+  *unaff_FS_OFFSET = uStack_c;
+  return 0;
+}
+
+
+ASSEMBLY AND REFERENCES
+0062f690 MOV EAX,FS:[0x0]
+0062f696 PUSH -0x1
+0062f698 PUSH 0x87801f
+0062f69d PUSH EAX
+0062f69e MOV dword ptr FS:[0x0],ESP
+0062f6a5 SUB ESP,0x8
+0062f6a8 PUSH EBX
+0062f6a9 PUSH ESI
+0062f6aa MOV ESI,dword ptr [ESP + 0x20]
+0062f6ae PUSH EDI
+0062f6af PUSH ESI
+0062f6b0 CALL 0x00605a50
+  UNCONDITIONAL_CALL -> 00605a50
+0062f6b5 ADD ESP,0x4
+0062f6b8 CMP EAX,0x6
+0062f6bb JNZ 0x0062f787
+  CONDITIONAL_JUMP -> 0062f787
+0062f6c1 MOV EAX,[0x00920390]
+  READ -> 00920390
+0062f6c6 MOV EDI,EAX
+0062f6c8 ADD EAX,0x40
+0062f6cb MOV [0x00920390],EAX
+  WRITE -> 00920390
+0062f6d0 MOV dword ptr [ESP + 0xc],EDI
+0062f6d4 TEST EDI,EDI
+0062f6d6 MOV dword ptr [ESP + 0x1c],0x0
+0062f6de JZ 0x0062f787
+  CONDITIONAL_JUMP -> 0062f787
+0062f6e4 MOV ECX,dword ptr [0x0091f190]
+  READ -> 0091f190
+0062f6ea MOV EDX,dword ptr [0x0091f194]
+  READ -> 0091f194
+0062f6f0 SUB ESP,0x10
+0062f6f3 MOV EAX,ESP
+0062f6f5 MOV dword ptr [EAX],ECX
+0062f6f7 MOV ECX,dword ptr [0x0091f198]
+  READ -> 0091f198
+0062f6fd MOV dword ptr [EAX + 0x4],EDX
+0062f700 MOV EDX,dword ptr [0x0091f19c]
+  READ -> 0091f19c
+0062f706 MOV dword ptr [EAX + 0x8],ECX
+0062f709 MOV dword ptr [EAX + 0xc],EDX
+0062f70c MOV EAX,[0x0091f1c4]
+  READ -> 0091f1c4
+0062f711 PUSH EAX
+0062f712 PUSH 0x6
+0062f714 PUSH ESI
+0062f715 CALL 0x0060b060
+  UNCONDITIONAL_CALL -> 0060b060
+0062f71a ADD ESP,0x8
+0062f71d CALL 0x007c4b80
+  UNCONDITIONAL_CALL -> 007c4b80
+0062f722 PUSH EAX
+0062f723 PUSH 0x5
+0062f725 PUSH ESI
+0062f726 CALL 0x0060b060
+  UNCONDITIONAL_CALL -> 0060b060
+0062f72b ADD ESP,0x8
+0062f72e CALL 0x007c4b80
+  UNCONDITIONAL_CALL -> 007c4b80
+0062f733 PUSH EAX
+0062f734 PUSH 0x4
+0062f736 PUSH ESI
+0062f737 CALL 0x00614d10
+  UNCONDITIONAL_CALL -> 00614d10
+0062f73c ADD ESP,0x4
+0062f73f MOV dword ptr [ESP + 0x30],ESP
+0062f743 MOV EBX,ESP
+0062f745 PUSH EAX
+0062f746 CALL 0x005cc240
+  UNCONDITIONAL_CALL -> 005cc240
+0062f74b PUSH 0x3
+0062f74d PUSH ESI
+0062f74e MOV dword ptr [EBX],EAX
+0062f750 CALL 0x0060b060
+  UNCONDITIONAL_CALL -> 0060b060
+0062f755 ADD ESP,0x8
+0062f758 FSTP float ptr [ESP]
+0062f75b PUSH 0x2
+0062f75d PUSH ESI
+0062f75e CALL 0x00614d10
+  UNCONDITIONAL_CALL -> 00614d10
+0062f763 ADD ESP,0x4
+0062f766 MOV dword ptr [ESP + 0x38],ESP
+0062f76a MOV EBX,ESP
+0062f76c PUSH EAX
+0062f76d CALL 0x005cc240
+  UNCONDITIONAL_CALL -> 005cc240
+0062f772 PUSH 0x1
+0062f774 PUSH ESI
+0062f775 MOV dword ptr [EBX],EAX
+0062f777 CALL 0x00614d10
+  UNCONDITIONAL_CALL -> 00614d10
+0062f77c ADD ESP,0xc
+0062f77f PUSH EAX
+0062f780 MOV ECX,EDI
+0062f782 CALL 0x00623c40
+  UNCONDITIONAL_CALL -> 00623c40
+0062f787 MOV ECX,dword ptr [ESP + 0x14]
+0062f78b POP EDI
+0062f78c POP ESI
+0062f78d XOR EAX,EAX
+0062f78f MOV dword ptr FS:[0x0],ECX
+0062f796 POP EBX
+0062f797 ADD ESP,0x14
+0062f79a RET
+
+ENTRY XREFS (bounded to decoded seeds)

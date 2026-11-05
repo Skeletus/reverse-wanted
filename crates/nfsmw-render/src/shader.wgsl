@@ -24,3 +24,8 @@ struct Output { @builtin(position) clip: vec4<f32>, @location(0) normal: vec3<f3
     let specular = pow(max(dot(n, half_direction), 0.0), 48.0) * 0.12;
     return vec4<f32>(texel.rgb * (0.40 + diffuse * 0.53 + secondary * 0.16) + vec3<f32>(specular), texel.a);
 }
+
+// Native environmental quads use texture/color modulation without world lighting.
+@fragment fn fs_particle(v: Output) -> @location(0) vec4<f32> {
+    return textureSample(color_texture, color_sampler, v.uv) * tint * v.color;
+}

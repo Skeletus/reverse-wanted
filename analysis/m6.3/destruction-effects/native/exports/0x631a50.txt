@@ -1,0 +1,109 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00631a50
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00631a50, 00631b14]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void M5_0x631a50(void)
+
+{
+  int iVar1;
+  bool bVar2;
+  
+  iVar1 = _DAT_00920390 + 0x60;
+  bVar2 = _DAT_00920390 != 0;
+  _DAT_00920390 = iVar1;
+  if (bVar2) {
+    M5_0x6254b0();
+  }
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+00631a50 MOV EAX,[0x00920390]
+  READ -> 00920390
+00631a55 MOV ECX,EAX
+00631a57 ADD EAX,0x60
+00631a5a TEST ECX,ECX
+00631a5c PUSH ESI
+00631a5d MOV [0x00920390],EAX
+  WRITE -> 00920390
+00631a62 JZ 0x00631b13
+  CONDITIONAL_JUMP -> 00631b13
+00631a68 MOV EDX,dword ptr [0x0091f1a0]
+  READ -> 0091f1a0
+00631a6e SUB ESP,0x10
+00631a71 MOV EAX,ESP
+00631a73 MOV dword ptr [EAX],EDX
+00631a75 MOV EDX,dword ptr [0x0091f1a4]
+  READ -> 0091f1a4
+00631a7b MOV dword ptr [EAX + 0x4],EDX
+00631a7e MOV EDX,dword ptr [0x0091f1a8]
+  READ -> 0091f1a8
+00631a84 MOV dword ptr [EAX + 0x8],EDX
+00631a87 MOV EDX,dword ptr [0x0091f1ac]
+  READ -> 0091f1ac
+00631a8d MOV dword ptr [EAX + 0xc],EDX
+00631a90 MOV EDX,dword ptr [0x0091f190]
+  READ -> 0091f190
+00631a96 SUB ESP,0x10
+00631a99 MOV EAX,ESP
+00631a9b MOV dword ptr [EAX],EDX
+00631a9d MOV EDX,dword ptr [0x0091f194]
+  READ -> 0091f194
+00631aa3 MOV dword ptr [EAX + 0x4],EDX
+00631aa6 MOV EDX,dword ptr [0x0091f198]
+  READ -> 0091f198
+00631aac MOV dword ptr [EAX + 0x8],EDX
+00631aaf MOV EDX,dword ptr [0x0091f19c]
+  READ -> 0091f19c
+00631ab5 MOV dword ptr [EAX + 0xc],EDX
+00631ab8 MOV EAX,[0x0091f1c4]
+  READ -> 0091f1c4
+00631abd PUSH EAX
+00631abe MOV EAX,dword ptr [ESP + 0x2c]
+00631ac2 MOV EDX,dword ptr [EAX + 0x2c]
+00631ac5 PUSH EDX
+00631ac6 MOV EDX,dword ptr [EAX + 0x28]
+00631ac9 MOV ESI,dword ptr [EAX + 0x10]
+00631acc PUSH EDX
+00631acd MOV EDX,dword ptr [EAX + 0x24]
+00631ad0 PUSH EDX
+00631ad1 MOV EDX,dword ptr [EAX + 0x20]
+00631ad4 PUSH EDX
+00631ad5 MOV EDX,dword ptr [EAX + 0x1c]
+00631ad8 PUSH EDX
+00631ad9 MOV EDX,dword ptr [EAX + 0x18]
+00631adc PUSH EDX
+00631add MOV EDX,dword ptr [EAX + 0x14]
+00631ae0 PUSH EDX
+00631ae1 PUSH ECX
+00631ae2 MOV EDX,ESP
+00631ae4 MOV dword ptr [EDX],ESI
+00631ae6 MOV ESI,dword ptr [EAX + 0xc]
+00631ae9 MOV dword ptr [ESP + 0x4c],ESP
+00631aed PUSH ECX
+00631aee MOV EDX,ESP
+00631af0 MOV dword ptr [EDX],ESI
+00631af2 MOV ESI,dword ptr [EAX + 0x8]
+00631af5 MOV dword ptr [ESP + 0x50],ESP
+00631af9 PUSH ECX
+00631afa MOV EDX,ESP
+00631afc MOV dword ptr [ESP + 0x54],ESP
+00631b00 MOV dword ptr [EDX],ESI
+00631b02 MOV EAX,dword ptr [EAX + 0x4]
+00631b05 PUSH ECX
+00631b06 MOV EDX,ESP
+00631b08 MOV dword ptr [ESP + 0x58],ESP
+00631b0c MOV dword ptr [EDX],EAX
+00631b0e CALL 0x006254b0
+  UNCONDITIONAL_CALL -> 006254b0
+00631b13 POP ESI
+00631b14 RET
+
+ENTRY XREFS (bounded to decoded seeds)

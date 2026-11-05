@@ -7,6 +7,7 @@ pub struct CatalogEntry {
     pub name: String,
     pub meshes: Vec<Mesh>,
     pub bounds: [Vec3; 2],
+    pub prop: Option<crate::props::OriginalProp>,
 }
 pub struct Catalog {
     pub entries: Vec<CatalogEntry>,
@@ -54,6 +55,7 @@ impl Catalog {
                 }
             }
             entries.push(CatalogEntry {
+                prop: None,
                 id,
                 name: meshes[0]
                     .name
@@ -71,6 +73,55 @@ impl Catalog {
         if entries.is_empty() {
             return Err("no compatible static catalog entries in sector141".into());
         }
+        // Exact registered original meshes, rebased to their source pose origin.
+        // These two sectors contain the verified unit-scale cone/pylon models.
+        for sector in [171, 1848, 757] {
+            let (scene, _, _) = loader.load(sector)?;
+            for prop in loader.load_prop_registrations(sector)? {
+                let id = format!(
+                    "nfsmw-prop/{:08x}/{:08x}",
+                    prop.attribute_key, prop.collision_key
+                );
+                if entries.iter().any(|entry| entry.id == id) {
+                    continue;
+                }
+                let prefix = format!(
+                    "{}:{}:",
+                    prop.identity.scene_id, prop.identity.placement_index
+                );
+                let mut meshes: Vec<_> = scene
+                    .meshes
+                    .iter()
+                    .filter(|m| m.name.starts_with(&prefix) && m.name.ends_with(":m63"))
+                    .cloned()
+                    .collect();
+                if meshes.is_empty() {
+                    continue;
+                }
+                let inverse = prop.original_pose.inverse();
+                let mut min = Vec3::splat(f32::INFINITY);
+                let mut max = Vec3::splat(f32::NEG_INFINITY);
+                for mesh in &mut meshes {
+                    for vertex in &mut mesh.vertices {
+                        let position = inverse.transform_point3(vertex.position.into());
+                        vertex.position = position.to_array();
+                        vertex.normal = inverse
+                            .transform_vector3(vertex.normal.into())
+                            .normalize_or_zero()
+                            .to_array();
+                        min = min.min(position);
+                        max = max.max(position);
+                    }
+                }
+                entries.push(CatalogEntry {
+                    id,
+                    name: format!("{} {}", if prop.destruction.is_some() { "Breakable" } else { "Movable" }, prop.model_name),
+                    meshes,
+                    bounds: [min, max],
+                    prop: Some(prop),
+                });
+            }
+        }
         Ok(Self { entries })
     }
     pub fn instance(&self, id: &str, transform: Mat4, label: &str) -> Result<Scene, String> {
@@ -84,7 +135,11 @@ impl Catalog {
             .ok_or_else(|| format!("asset reference unavailable: {id}"))?;
         let mut meshes = entry.meshes.clone();
         for mesh in &mut meshes {
-            mesh.name = format!("entity/{label}/{}", mesh.name);
+            mesh.name = if entry.prop.is_some() {
+                format!("0:0:entity/{label}/{}:m63", mesh.name)
+            } else {
+                format!("entity/{label}/{}", mesh.name)
+            };
             for vertex in &mut mesh.vertices {
                 vertex.position = transform
                     .transform_point3(vertex.position.into())

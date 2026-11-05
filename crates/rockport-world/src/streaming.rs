@@ -58,6 +58,7 @@ pub fn surfaces(scene: &Scene) -> Surfaces {
 }
 
 struct PreparedSector {
+    props: Vec<rockport_assets::props::OriginalProp>,
     pick: Option<crate::picking::PickSector>,
     prepared: PreparedScene,
     source_bytes: u64,
@@ -87,6 +88,7 @@ fn prepare(
     }
     let prepared = nfsmw_render::prepare_stream_scene(scene).map_err(|e| e.to_string())?;
     Ok(PreparedSector {
+        props: Vec::new(),
         pick: None,
         prepared,
         source_bytes,
@@ -94,6 +96,7 @@ fn prepare(
     })
 }
 pub struct Streaming {
+    pub props: BTreeMap<u32, Vec<rockport_assets::props::OriginalProp>>,
     editor_mode: bool,
     editor_target: Option<u32>,
     picking: BTreeMap<u32, crate::picking::PickSector>,
@@ -184,6 +187,7 @@ impl Streaming {
             &attributes,
         )?;
         let worker_inventory = inventory.clone();
+        let initial_props = loader.load_prop_registrations(initial_id).map_err(|e| e.to_string())?;
         thread::Builder::new()
             .name("rockport-assets".into())
             .spawn(move || {
@@ -199,6 +203,7 @@ impl Streaming {
                         let collision = loader.collision_geometry(id).map_err(|e| e.to_string())?;
                         let pick = editor.then(|| crate::picking::PickSector::new(&scene));
                         let mut result = prepare(scene, collision, bounds, &attributes)?;
+                        result.props = loader.load_prop_registrations(id).map_err(|e| e.to_string())?;
                         result.pick = pick;
                         Ok(result)
                     })();
@@ -220,6 +225,7 @@ impl Streaming {
         let initial = initial_prepared;
         resident.insert(initial_id, initial.world);
         Ok(Self {
+            props: BTreeMap::from([(initial_id, initial_props)]),
             editor_mode: editor,
             editor_target: None,
             picking: initial_pick.into_iter().map(|p| (initial_id, p)).collect(),
@@ -307,6 +313,24 @@ impl Streaming {
         }
         // Never let look-ahead priority displace a sector under/around the car.
         let ahead = position + velocity.clamp_length_max(60.) * 3.;
+        // M6.2 host residency guard: a wall owner may have no nearby road and
+        // its geometry can extend outside its visual sector bounds. Retain
+        // existing nearby physical resources independently of camera visibility.
+        // The 4 m body envelope and quarter-second forecast are host scheduling
+        // margins, not native constants; admission limits remain unchanged.
+        let collision_ahead = position + velocity * 0.25;
+        let collision_min = position.min(collision_ahead) - Vec3::splat(4.);
+        let collision_max = position.max(collision_ahead) + Vec3::splat(4.);
+        let collision_pins: HashSet<_> = self
+            .resident
+            .iter()
+            .filter_map(|(&id, world)| {
+                (!world
+                    .static_triangles_near(collision_min, collision_max)
+                    .is_empty())
+                .then_some(id)
+            })
+            .collect();
         let mut road_distances = HashMap::<u32, (f32, f32)>::new();
         if let Some(v) = &self.visibility {
             for region in &v.regions {
@@ -351,6 +375,7 @@ impl Streaming {
             .filter(|s| {
                 eligible.as_ref().is_none_or(|ids| ids.contains(&s.id))
                     || self.region_disks.contains(&s.id)
+                    || collision_pins.contains(&s.id)
             })
             .map(|s| {
                 let (current, forecast) = road_distances.get(&s.id).copied().unwrap_or_else(|| {
@@ -377,7 +402,12 @@ impl Streaming {
                         .iter()
                         .any(|offset| world.ground_contact(position + *offset, 2., 3.).is_some())
                 });
-                (s.id, local_road || contact, forecast, selected)
+                (
+                    s.id,
+                    local_road || contact || collision_pins.contains(&s.id),
+                    forecast,
+                    selected,
+                )
             })
             .collect();
         ranked.sort_by(|a, b| {
@@ -413,6 +443,7 @@ impl Streaming {
         plan
     }
     fn evict(&mut self, id: u32) {
+        self.props.remove(&id);
         self.picking.remove(&id);
         if self.resident.remove(&id).is_some() {
             self.visual_ready.remove(&id);
@@ -484,6 +515,7 @@ impl Streaming {
             }
             match result {
                 Ok(PreparedSector {
+                    props,
                     pick,
                     prepared,
                     source_bytes: bytes,
@@ -530,6 +562,7 @@ impl Streaming {
                             self.error=Some("Editor picking budget exceeded; geometry is visible but not selectable".into());
                         }
                     }
+                    self.props.insert(id, props);
                     self.resident.insert(id, world);
                     nfsmw_render::profile::event(
                         "stream.admit",
@@ -662,6 +695,7 @@ mod tests {
         )?);
         let prepared = nfsmw_render::prepare_stream_scene(scene).map_err(|e| e.to_string())?;
         Ok(PreparedSector {
+            props: Vec::new(),
             pick: None,
             prepared,
             source_bytes,
@@ -707,6 +741,7 @@ mod tests {
         let (responses, results) = mpsc::sync_channel(1);
         (
             Streaming {
+                props: BTreeMap::new(),
                 editor_mode: false,
                 editor_target: None,
                 picking: BTreeMap::new(),
@@ -822,6 +857,31 @@ mod tests {
         s.sizes.insert(1, 100);
         s.failed.insert(2);
         assert_eq!(s.plan(Vec3::ZERO, Vec3::X * 60.), vec![1]);
+    }
+    #[test]
+    fn airborne_wall_owner_is_retained_outside_visual_bounds_until_clear() {
+        let (mut s, _, _) = fixture(vec![info(1, 0.), info(2, 2000.)]);
+        let mut wall = CollisionWorld::unloaded();
+        wall.set_static_geometry(vec![nfsmw_vehicle::static_collision::CollisionTriangle {
+            triangle: Triangle::new(
+                Vec3::new(1., 90., -5.),
+                Vec3::new(1., 110., -5.),
+                Vec3::new(1., 100., 5.),
+            ),
+            sector: 2,
+            resource: 0,
+            triangle_id: 0x8000_0000,
+            material: 0,
+            owner: None,
+        }])
+        .unwrap();
+        s.resident.insert(2, Arc::new(wall));
+        s.sizes.insert(2, RESIDENT_BYTES);
+        s.sizes.insert(1, 100);
+        assert_eq!(s.plan(Vec3::new(0., 100., 0.), Vec3::ZERO), vec![2]);
+        assert!(!s.plan(Vec3::new(30., 100., 0.), Vec3::ZERO).contains(&2));
+        s.editor_mode = true;
+        assert!(!s.plan(Vec3::new(0., 100., 0.), Vec3::ZERO).contains(&2));
     }
     #[test]
     fn prepared_sector_is_not_collision_resident_until_gpu_ready() {

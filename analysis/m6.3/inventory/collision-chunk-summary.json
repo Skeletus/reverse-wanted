@@ -1,0 +1,445 @@
+{
+  "boundary": "All 720 bounded STREAML2RA sections, global L2RA, all GLOBAL .bun/.bin files; .lzc and other directories excluded",
+  "method": "LE chunk framing, bounded high-bit recursion; original inputs opened read-only",
+  "model_chunks": 488,
+  "model_keys": 461,
+  "source_files": [
+    {
+      "source": "TRACKS/L2RA.BUN",
+      "size": 1413824,
+      "sha256": "7973374e53aa079cd4a8ec4011dd9aa11c680ca1868311ca4f4216fbd97b008f",
+      "prefix": "12410300000000009141030060000000"
+    },
+    {
+      "source": "TRACKS/STREAML2RA.BUN",
+      "size": 532663556,
+      "sha256": "0fb369d58b681568897188752bc47df5d93a193317996af377f13c7df5ad806b",
+      "prefix": "00000000040000000000000000401380"
+    },
+    {
+      "source": "GLOBAL/attributes.bin",
+      "size": 689728,
+      "sha256": "3d0362f2c052b2f93576852f504cb7806b14eefbf83b8531d45dc1d430ec6337",
+      "prefix": "5650414b010000004000000003000000"
+    },
+    {
+      "source": "GLOBAL/CardTextures.bin",
+      "size": 19200,
+      "sha256": "86a4e3211154395fc10c8b1f91939092b1bf0c0af64a7e69502e1a7956b5df0f",
+      "prefix": "000030b3f84a00000000000030000000"
+    },
+    {
+      "source": "GLOBAL/DEMO_GLOBAL.BUN",
+      "size": 57220,
+      "sha256": "d9324fc9d53a11016adfd55b01fcb42bdd5adbc9022764f940b8d6af830c9fb2",
+      "prefix": "1002030048120000922765094a444c5a"
+    },
+    {
+      "source": "GLOBAL/DEMO_MARKETING.BUN",
+      "size": 149120,
+      "sha256": "5c84b22afc924691d27cb179f966d5f4750ee06d6a613c42f725123043efc8b7",
+      "prefix": "100203008c060000ac11221b4a444c5a"
+    },
+    {
+      "source": "GLOBAL/DYNTEX.BIN",
+      "size": 10035456,
+      "sha256": "5443514453350607782e34740c90a98a5700dcb14465b710dd744ed960e3953d",
+      "prefix": "000030b3f82099000000000030000000"
+    },
+    {
+      "source": "GLOBAL/FE_ATTRIB.bin",
+      "size": 113088,
+      "sha256": "b4f78df4a83f3d36e961b43cfd635ed1750666a051260e27620cc2f254b9bcca",
+      "prefix": "5650414b010000004000000009000000"
+    },
+    {
+      "source": "GLOBAL/FrontEndMemoryFile.bin",
+      "size": 16,
+      "sha256": "89582e81e15085261454b65c024a4e558e72b8e6d4095bb7a8efdf71149104df",
+      "prefix": "00000000000000009999215300000000"
+    },
+    {
+      "source": "GLOBAL/gameplay.bin",
+      "size": 2105216,
+      "sha256": "6eb317c578ab44176fa0bdd2d1b530bf4dfbae0f648980ee3af72212ae391314",
+      "prefix": "5650414b100100008015000032130000"
+    },
+    {
+      "source": "GLOBAL/GLOBALA.BUN",
+      "size": 429812,
+      "sha256": "cb744bdeb3056d913c275ee2f4d6cf3df520b600c178c2848ecb6f698f760689",
+      "prefix": "000030b3787306000000000030000000"
+    },
+    {
+      "source": "GLOBAL/GLOBALB.BUN",
+      "size": 2803648,
+      "sha256": "a5c9a3d5365117637ab815fb16a28dfc65d6e44857b008fded219f298052e58c",
+      "prefix": "00521300a80000000100000003000000"
+    },
+    {
+      "source": "GLOBAL/GlobalMemoryFile.bin",
+      "size": 2788080,
+      "sha256": "523e4de316b9525ba7edc420803e1a6d2118f835c64b6d02ce42ee2a8c8c3517",
+      "prefix": "00000000000000009999215319000000"
+    },
+    {
+      "source": "GLOBAL/HUDS_Custom_00.bin",
+      "size": 18304,
+      "sha256": "02b8ce1d5cf3acd22b586c1f244dcc801f4e13594432d2a548ff01f9a4610404",
+      "prefix": "000030b3784700000000000030000000"
+    },
+    {
+      "source": "GLOBAL/HUDS_Custom_01.bin",
+      "size": 17344,
+      "sha256": "01a3bcfa8bcce56663a693f7f05bb815543a80e16e636400f5f070e01ca3cec8",
+      "prefix": "000030b3b84300000000000030000000"
+    },
+    {
+      "source": "GLOBAL/HUDS_Custom_02.bin",
+      "size": 15296,
+      "sha256": "81c92e9ada41c2f7a631dc8f63897b7aab456ccb26f9e7cd943de0fc8946b40c",
+      "prefix": "000030b3b83b00000000000030000000"
+    },
+    {
+      "source": "GLOBAL/HUDS_Custom_03.bin",
+      "size": 20096,
+      "sha256": "a0e961a49582624533e38a728c72c97d3904b53c1a8247039698cd5527f407c3",
+      "prefix": "000030b3784e00000000000030000000"
+    },
+    {
+      "source": "GLOBAL/HUDS_Custom_04.bin",
+      "size": 17344,
+      "sha256": "2efddb7a0fe3010567ad8ef923495efd31ce12a624c38459e111a6fb626b39d8",
+      "prefix": "000030b3b84300000000000030000000"
+    },
+    {
+      "source": "GLOBAL/HUDS_Custom_05.bin",
+      "size": 18112,
+      "sha256": "0634817ae2d9068c132d68576b0e1f6cbdbc1a68014c5fb6ae30020b95c2bd8f",
+      "prefix": "000030b3b84600000000000030000000"
+    },
+    {
+      "source": "GLOBAL/HUDS_Custom_06.bin",
+      "size": 19968,
+      "sha256": "22042ba66aa0f5755a35bb0570dd8ca31c8c832e42c29de308b8452476c7580e",
+      "prefix": "000030b3f84d00000000000030000000"
+    },
+    {
+      "source": "GLOBAL/HUDS_Custom_07.bin",
+      "size": 16448,
+      "sha256": "3a572298974303c5cb4c1ef5b18a5ac3061feac12785d767bc5592e3c3a7d8b4",
+      "prefix": "000030b3384000000000000030000000"
+    },
+    {
+      "source": "GLOBAL/HUDS_Custom_08.bin",
+      "size": 21568,
+      "sha256": "35155e71dd4d70c9fa40fed509d97c49bcc3ed572964249d5c8a149a9eccdbcf",
+      "prefix": "000030b3385400000000000030000000"
+    },
+    {
+      "source": "GLOBAL/HUDS_Custom_09.bin",
+      "size": 22144,
+      "sha256": "ebb9eac44740ddc7cd145138766ada2ffb250ebe309c6ab12231c21c7e266bee",
+      "prefix": "000030b3785600000000000030000000"
+    },
+    {
+      "source": "GLOBAL/HUDS_Custom_10.bin",
+      "size": 22720,
+      "sha256": "58a5e9c9dad422c116a28db6a9d2eeca0e6a4934e3844382707783289f4c8af9",
+      "prefix": "000030b3b85800000000000030000000"
+    },
+    {
+      "source": "GLOBAL/HUDTEXDRAG.BIN",
+      "size": 358528,
+      "sha256": "89bb3390760ecea85b2d83f1fdf711d74af8ea7e6109388ec0dcd097f259829b",
+      "prefix": "000030b3787805000000000030000000"
+    },
+    {
+      "source": "GLOBAL/HUDTEXDRAGSPLIT.BIN",
+      "size": 33408,
+      "sha256": "cf3d66ec20dbb7e6139301014774893a65befb8a1c5914f1eb401862de6f66ad",
+      "prefix": "000030b3788200000000000030000000"
+    },
+    {
+      "source": "GLOBAL/HUDTEXRACE.BIN",
+      "size": 157248,
+      "sha256": "7abb2c32c331310258843147668cd2450a10e7d953558b0ecec78f28c175e7e4",
+      "prefix": "000030b3386602000000000030000000"
+    },
+    {
+      "source": "GLOBAL/HUDTEXSPLIT.BIN",
+      "size": 48256,
+      "sha256": "b9999f5fc1697d3997b2b933ef22b844f927ccf1e99bf665bdef02d5e3313e2f",
+      "prefix": "000030b378bc00000000000030000000"
+    },
+    {
+      "source": "GLOBAL/HUDTEXTURESPHOTOFINISH.BIN",
+      "size": 996224,
+      "sha256": "c46f890227598210e6535f1ad0c5564b4949afb951526702da32570f6f6d90c0",
+      "prefix": "000030b378330f000000000030000000"
+    },
+    {
+      "source": "GLOBAL/InGameA.bun",
+      "size": 5918464,
+      "sha256": "f50d14222991765b45603bd8b57a5220a897d8c86f30811a71819e85fcbacb79",
+      "prefix": "000030b3f8ac0b000000000030000000"
+    },
+    {
+      "source": "GLOBAL/InGameB.bun",
+      "size": 946264,
+      "sha256": "934bae4ee1a728af252d65dbabde896eac665103d152b60099b705f499fb0879",
+      "prefix": "000030b338c403000000000030000000"
+    },
+    {
+      "source": "GLOBAL/InGameC.BUN",
+      "size": 946296,
+      "sha256": "26aa4a2ed4430c48db23e9fc0f12c885baccb140e3d7a76b34e7c7757ed0f3ae",
+      "prefix": "000030b338c403000000000030000000"
+    },
+    {
+      "source": "GLOBAL/InGameMemoryFile.bin",
+      "size": 79831,
+      "sha256": "924dfc7a4964d9f261e19078591b710f16c8ff8313f349ecb3bdaa307326f1d7",
+      "prefix": "00000000000000009999215319000000"
+    },
+    {
+      "source": "GLOBAL/InGameSplitScreen.bun",
+      "size": 32056,
+      "sha256": "baa30b9ea08115a09ba46bda47621edb54a097ac2b8050704b9557152796f081",
+      "prefix": "100203000c24000086f7a4e44a444c5a"
+    },
+    {
+      "source": "GLOBAL/PermanentMemoryFile.bin",
+      "size": 3200,
+      "sha256": "655c2b890a73195dcaec6cddf88896b4059436e41d0a52754842af238ddf7554",
+      "prefix": "0000000000000000999921531e000000"
+    },
+    {
+      "source": "GLOBAL/RIVALS.BIN",
+      "size": 21640448,
+      "sha256": "f29d324c471eb9a2c7b9a7fc912351c9439bd22c301ff8bb979c2a204dde693d",
+      "prefix": "000030b3f8344a010000000030000000"
+    },
+    {
+      "source": "GLOBAL/THINSCREEN_GLOBAL.BUN",
+      "size": 55852,
+      "sha256": "7ec6e0ec430f7c79f4d3a7c3f3edecd9058dfa7d204dfe9aefb189b1bf499358",
+      "prefix": "030203004825000046456ee740250000"
+    },
+    {
+      "source": "GLOBAL/WIDESCREEN_GLOBAL.BUN",
+      "size": 63824,
+      "sha256": "5d777156e1e084783bf84ef3159f909650ca330d42afaf50ca3ff0b51e21be1b",
+      "prefix": "03020300b849000046456ee7b0490000"
+    }
+  ],
+  "chunk_counts": {
+    "0x00000000": 9805,
+    "0x00000700": 1,
+    "0x00030201": 3,
+    "0x00030203": 13,
+    "0x00030210": 92,
+    "0x00030220": 1,
+    "0x00034027": 366,
+    "0x00034101": 947,
+    "0x00034102": 947,
+    "0x00034103": 947,
+    "0x00034105": 947,
+    "0x00034106": 377,
+    "0x00034107": 947,
+    "0x00034108": 1,
+    "0x00034109": 1,
+    "0x0003410c": 133,
+    "0x00034110": 1,
+    "0x00034111": 1,
+    "0x00034112": 1,
+    "0x00034113": 1,
+    "0x00034146": 1,
+    "0x0003414a": 1,
+    "0x0003414d": 1,
+    "0x00034151": 1,
+    "0x00034152": 1,
+    "0x00034153": 1,
+    "0x00034155": 1,
+    "0x00034158": 2,
+    "0x00034159": 435,
+    "0x00034191": 1,
+    "0x00034201": 1,
+    "0x00034202": 1,
+    "0x00034250": 1,
+    "0x00034600": 1,
+    "0x00034603": 1,
+    "0x00034604": 1,
+    "0x00034605": 1,
+    "0x00034606": 1,
+    "0x00034607": 1,
+    "0x00034608": 1,
+    "0x00034609": 1,
+    "0x0003460a": 1,
+    "0x0003460b": 1,
+    "0x0003460c": 1,
+    "0x00036001": 415,
+    "0x00036002": 415,
+    "0x00036003": 415,
+    "0x00037060": 2,
+    "0x00037070": 2,
+    "0x00037080": 11,
+    "0x00037090": 1,
+    "0x00037110": 11,
+    "0x00037150": 1,
+    "0x0003b210": 170,
+    "0x0003b211": 2,
+    "0x0003b502": 1440,
+    "0x0003b503": 1440,
+    "0x0003b602": 14,
+    "0x0003b603": 14,
+    "0x0003b604": 14,
+    "0x0003b605": 14,
+    "0x0003b607": 4,
+    "0x0003b608": 4,
+    "0x0003b800": 1,
+    "0x0003b801": 390,
+    "0x0003b811": 73,
+    "0x0003b901": 488,
+    "0x0003bc00": 290,
+    "0x0003bd00": 1,
+    "0x00134002": 3307,
+    "0x00134003": 3307,
+    "0x00134011": 20395,
+    "0x00134012": 20395,
+    "0x00134013": 355,
+    "0x0013401a": 20,
+    "0x00134900": 20395,
+    "0x00134b01": 30222,
+    "0x00134b02": 20395,
+    "0x00134b03": 20395,
+    "0x00134c02": 46369,
+    "0x00135200": 156,
+    "0x00e34009": 2,
+    "0x00e34010": 15,
+    "0x03000000": 1,
+    "0x09000000": 1,
+    "0x30300101": 8,
+    "0x30300102": 8,
+    "0x30300103": 8,
+    "0x33310001": 506,
+    "0x33310002": 506,
+    "0x33310003": 15,
+    "0x33310004": 491,
+    "0x33310005": 491,
+    "0x33320001": 506,
+    "0x33320002": 506,
+    "0x4b415056": 3,
+    "0x53219999": 4,
+    "0x80034100": 947,
+    "0x8003410b": 1,
+    "0x80034147": 1,
+    "0x80034150": 1,
+    "0x80034602": 1,
+    "0x80036000": 415,
+    "0x80037050": 2,
+    "0x8003b000": 1,
+    "0x8003b200": 2,
+    "0x8003b201": 2,
+    "0x8003b202": 2,
+    "0x8003b203": 2,
+    "0x8003b500": 6,
+    "0x8003b600": 1,
+    "0x8003b601": 14,
+    "0x8003b810": 1,
+    "0x8003b900": 2,
+    "0x80134000": 3307,
+    "0x80134001": 3307,
+    "0x80134008": 3307,
+    "0x80134010": 20395,
+    "0x80134100": 20395,
+    "0xb0300100": 8,
+    "0xb3300000": 506,
+    "0xb3310000": 506,
+    "0xb3320000": 506
+  },
+  "model_sources": {
+    "TRACKS/L2RA.BUN": 405,
+    "GLOBAL/GLOBALB.BUN": 83
+  },
+  "candidate_model_matches": [],
+  "key_hit_counts": {
+    "cone_visual": 60,
+    "cone_visual_lod": 60,
+    "cone_model_raw_3c": 29,
+    "additional_seed": 296
+  },
+  "parse_coverage_failures": [
+    {
+      "source": "GLOBAL/attributes.bin",
+      "owner": "global",
+      "offset": 17,
+      "reason": "chunk crosses parent; not assumed chunk-framed",
+      "tag": "0x7f000000",
+      "size": 268436827,
+      "parent_end": 689728
+    },
+    {
+      "source": "GLOBAL/FE_ATTRIB.bin",
+      "owner": "global",
+      "offset": 17,
+      "reason": "chunk crosses parent; not assumed chunk-framed",
+      "tag": "0xdb000000",
+      "size": 268435661,
+      "parent_end": 113088
+    },
+    {
+      "source": "GLOBAL/gameplay.bin",
+      "owner": "global",
+      "offset": 5504,
+      "reason": "chunk crosses parent; not assumed chunk-framed",
+      "tag": "0x325f3031",
+      "size": 1935618399,
+      "parent_end": 2105216
+    },
+    {
+      "source": "GLOBAL/GlobalMemoryFile.bin",
+      "owner": "global",
+      "offset": 41,
+      "reason": "chunk crosses parent; not assumed chunk-framed",
+      "tag": "0x40000003",
+      "size": 1073744518,
+      "parent_end": 2788080
+    },
+    {
+      "source": "GLOBAL/InGameMemoryFile.bin",
+      "owner": "global",
+      "offset": 41,
+      "reason": "chunk crosses parent; not assumed chunk-framed",
+      "tag": "0x1000003e",
+      "size": 268435476,
+      "parent_end": 79831
+    },
+    {
+      "source": "GLOBAL/PermanentMemoryFile.bin",
+      "owner": "global",
+      "offset": 46,
+      "reason": "chunk crosses parent; not assumed chunk-framed",
+      "tag": "0x400000",
+      "size": 1610612736,
+      "parent_end": 3200
+    }
+  ],
+  "limitations": [
+    "No decompression or interpretation of unknown leaf chunks",
+    "A raw key occurrence is a search lead, not a verified collision/behavior association",
+    "The collision header format is reused from the previously recovered GLOBALB path; record semantics remain raw"
+  ],
+  "prop_registration_rows": 13484,
+  "scenery_handle_count": 22340,
+  "prop_join_status": {
+    "exact handle-table identity": 13484
+  },
+  "cone_class_exact_joins": {
+    "XO_TrafficConeA_1b_00": 145,
+    "XO_RWPilonA_1b_00": 149
+  },
+  "carp_entry_count": 8332,
+  "carp_key_hits_both_endians": 0,
+  "scenery_join_evidence": "7311f0/723c90/7313c0: global34108 payload, six-byte handle, signed scene/index; 681620 record+2c handle"
+}

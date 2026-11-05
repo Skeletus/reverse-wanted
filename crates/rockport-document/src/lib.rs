@@ -12,6 +12,7 @@ pub const VERSION: u32 = 1;
 pub const PROJECT_FILE: &str = "project.rockport.json";
 pub const TRANSFORM: &str = "rockport.transform";
 pub const VISUAL: &str = "rockport.static_visual";
+pub const PROP: &str = "nfsmw.prop";
 pub const MARKER: &str = "rockport.marker";
 pub const POLYLINE: &str = "rockport.polyline";
 pub const SPAWN: &str = "rockport.player_spawn";
@@ -203,7 +204,7 @@ impl Document {
                     if component.version != 1 {
                         continue;
                     }
-                    if [TRANSFORM, SPAWN, POLYLINE, VISUAL].contains(&kind.as_str()) {
+                    if [TRANSFORM, SPAWN, POLYLINE, VISUAL, PROP].contains(&kind.as_str()) {
                         let value = component.value()?;
                         if !value.is_object() {
                             return Err(format!("{kind}: expected object"));
@@ -244,7 +245,7 @@ impl Document {
                         {
                             return Err("invalid spawn yaw".into());
                         }
-                        if kind == VISUAL && value["asset"].as_str().is_none() {
+                        if (kind == VISUAL || kind == PROP) && value["asset"].as_str().is_none() {
                             return Err("visual asset reference absent".into());
                         }
                         if kind == POLYLINE {
@@ -298,7 +299,7 @@ impl Document {
             for entity in &layer.entities {
                 for (kind, component) in &entity.components {
                     if component.version != 1
-                        || ![TRANSFORM, VISUAL, MARKER, POLYLINE, SPAWN, COLLIDER]
+                        || ![TRANSFORM, VISUAL, PROP, MARKER, POLYLINE, SPAWN, COLLIDER]
                             .contains(&kind.as_str())
                     {
                         out.push(Diagnostic::error(

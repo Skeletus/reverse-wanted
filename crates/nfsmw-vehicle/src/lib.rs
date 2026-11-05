@@ -5,6 +5,7 @@ use glam::Vec3;
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
+pub mod dynamic_props;
 pub mod native;
 pub mod native_aero;
 pub mod native_automatic;
@@ -19,6 +20,7 @@ pub mod native_launch;
 pub mod native_manual;
 pub mod native_playable;
 pub mod native_powertrain;
+pub mod native_prop_release;
 pub mod native_rigidbody;
 pub mod native_rpm_display;
 pub mod native_steering;
@@ -26,6 +28,7 @@ pub mod native_suspension;
 pub mod native_tire;
 pub mod native_tire_inputs;
 pub mod profile;
+pub mod static_collision;
 
 pub const FIXED_DT: f32 = 1.0 / 120.0;
 const CELL: f32 = 8.0;
@@ -77,8 +80,113 @@ pub struct CollisionWorld {
     support_materials: Vec<Option<native_ground::SurfaceProfile>>,
     residency: Option<(Vec3, Vec3)>,
     original_support: bool,
+    static_geometry: Vec<static_collision::CollisionTriangle>,
+    static_cells: HashMap<(i32, i32), Vec<usize>>,
 }
 impl CollisionWorld {
+    /// Independent physical geometry: visual camera obstructions never enter this index.
+    pub fn set_static_geometry(
+        &mut self,
+        triangles: Vec<static_collision::CollisionTriangle>,
+    ) -> Result<(), String> {
+        let mut cells: HashMap<(i32, i32), Vec<usize>> = HashMap::new();
+        for (i, item) in triangles.iter().enumerate() {
+            let t = item.triangle;
+            if !t.a.is_finite() || !t.b.is_finite() || !t.c.is_finite() {
+                return Err("nonfinite static triangle".into());
+            }
+            let (x0, z0) = cell(t.a.min(t.b).min(t.c));
+            let (x1, z1) = cell(t.a.max(t.b).max(t.c));
+            if (i64::from(x1) - i64::from(x0) + 1)
+                .checked_mul(i64::from(z1) - i64::from(z0) + 1)
+                .is_none_or(|n| n > 100_000)
+            {
+                return Err("static triangle spans excessive grid cells".into());
+            }
+            if t.normal() == Vec3::ZERO {
+                continue;
+            }
+            for x in x0..=x1 {
+                for z in z0..=z1 {
+                    cells.entry((x, z)).or_default().push(i);
+                }
+            }
+        }
+        self.static_geometry = triangles;
+        self.static_cells = cells;
+        Ok(())
+    }
+
+    /// Swept 3D bounds query over resident immutable sector grids. Geometry may
+    /// extend beyond the sector's visual residency bounds. Exact shared faces
+    /// are emitted once, with deterministic first-owner provenance.
+    pub fn static_triangles_near(
+        &self,
+        min: Vec3,
+        max: Vec3,
+    ) -> Vec<static_collision::CollisionTriangle> {
+        if !min.is_finite() || !max.is_finite() || min.cmpgt(max).any() {
+            return Vec::new();
+        }
+        let mut out = Vec::new();
+        self.collect_static(min, max, &mut out);
+        let mut seen = HashSet::new();
+        out.retain(|item| {
+            let t = item.triangle;
+            let mut key = [
+                t.a.to_array().map(f32::to_bits),
+                t.b.to_array().map(f32::to_bits),
+                t.c.to_array().map(f32::to_bits),
+            ];
+            key.sort_unstable();
+            // A referenced strip is a solid authored collider, even if an
+            // original terrain strip has the same vertices.
+            let wall = item.triangle_id & 0x8000_0000 != 0;
+            seen.insert((wall, !wall && item.owner.is_some(), key))
+        });
+        out
+    }
+    fn collect_static(
+        &self,
+        min: Vec3,
+        max: Vec3,
+        out: &mut Vec<static_collision::CollisionTriangle>,
+    ) {
+        for sector in &self.sectors {
+            sector.collect_static(min, max, out);
+        }
+        let (x0, z0) = cell(min);
+        let (x1, z1) = cell(max);
+        let mut indices: Vec<usize> = Vec::new();
+        // Very large debug queries iterate occupied cells, never billions of empty cells.
+        if (i64::from(x1) - i64::from(x0) + 1)
+            .checked_mul(i64::from(z1) - i64::from(z0) + 1)
+            .is_none_or(|n| n > 4096)
+        {
+            for (&(x, z), values) in &self.static_cells {
+                if x >= x0 && x <= x1 && z >= z0 && z <= z1 {
+                    indices.extend(values.iter().copied());
+                }
+            }
+        } else {
+            for x in x0..=x1 {
+                for z in z0..=z1 {
+                    if let Some(values) = self.static_cells.get(&(x, z)) {
+                        indices.extend(values.iter().copied());
+                    }
+                }
+            }
+        }
+        indices.sort_unstable();
+        indices.dedup();
+        for i in indices {
+            let item = &self.static_geometry[i];
+            let t = item.triangle;
+            if t.a.min(t.b).min(t.c).cmple(max).all() && t.a.max(t.b).max(t.c).cmpge(min).all() {
+                out.push(*item);
+            }
+        }
+    }
     /// Cheap resident-sector view over immutable, already indexed collision worlds.
     /// Supply sectors in the same deterministic order as the former concatenation;
     /// equal-height ground contacts retain the last sector's contact.
@@ -94,6 +202,8 @@ impl CollisionWorld {
             support_materials: Vec::new(),
             residency: None,
             original_support: false,
+            static_geometry: Vec::new(),
+            static_cells: HashMap::new(),
         })
     }
     pub fn new(triangles: Vec<Triangle>) -> Result<Self, String> {
@@ -145,6 +255,8 @@ impl CollisionWorld {
             support_materials: vec![None; support_count],
             residency: None,
             original_support: false,
+            static_geometry: Vec::new(),
+            static_cells: HashMap::new(),
         })
     }
     /// Original collision triangles with independently recovered material profiles.
@@ -170,6 +282,8 @@ impl CollisionWorld {
             support_materials: Vec::new(),
             residency: None,
             original_support: true,
+            static_geometry: Vec::new(),
+            static_cells: HashMap::new(),
         }
     }
     /// A valid visual-only sector has residency but contributes no surfaces.
@@ -228,7 +342,9 @@ impl CollisionWorld {
         let mut found = false;
         for i in self.nearby((start + end) * 0.5, length * 0.5) {
             // Camera obstruction remains on its established render geometry.
-            if self.original_support && i < self.support_count { continue; }
+            if self.original_support && i < self.support_count {
+                continue;
+            }
             let t = self.triangles[i];
             let e1 = t.b - t.a;
             let e2 = t.c - t.a;
@@ -297,16 +413,27 @@ impl CollisionWorld {
         self.select_ground(p, max_up, max_down).map(|hit| hit.1)
     }
     pub fn ground_contact_with_surface(
-        &self, p: Vec3, max_up: f32, max_down: f32,
-    ) -> Option<(native_suspension::ContactHit, Option<native_ground::SurfaceProfile>)> {
-        self.select_ground(p, max_up, max_down).map(|hit| (hit.1, hit.2))
+        &self,
+        p: Vec3,
+        max_up: f32,
+        max_down: f32,
+    ) -> Option<(
+        native_suspension::ContactHit,
+        Option<native_ground::SurfaceProfile>,
+    )> {
+        self.select_ground(p, max_up, max_down)
+            .map(|hit| (hit.1, hit.2))
     }
     fn select_ground(
         &self,
         p: Vec3,
         max_up: f32,
         max_down: f32,
-    ) -> Option<(f32, native_suspension::ContactHit, Option<native_ground::SurfaceProfile>)> {
+    ) -> Option<(
+        f32,
+        native_suspension::ContactHit,
+        Option<native_ground::SurfaceProfile>,
+    )> {
         let _profile = profile::Timer::new(profile::Stage::Ground);
         if !self.sectors.is_empty() {
             return self
@@ -359,6 +486,11 @@ impl CollisionWorld {
     }
     fn body_hit(&self, p: Vec3, yaw: f32) -> bool {
         let _profile = profile::Timer::new(profile::Stage::Body);
+        // Original-world bodies use the M6.2 resource index after native body
+        // initialization. Visual camera triangles cannot reject their spawn.
+        if self.original_support {
+            return false;
+        }
         if !self.sectors.is_empty() {
             return self.sectors.iter().any(|sector| sector.body_hit(p, yaw));
         }
@@ -367,7 +499,6 @@ impl CollisionWorld {
             for i in self.nearby(center, BODY_RADIUS) {
                 // This legacy chassis obstacle adapter is separate from the
                 // recovered wheel surfaces; native convex response is unresolved.
-                if self.original_support && i < self.support_count { continue; }
                 let t = self.triangles[i];
                 if t.normal().y.abs() >= 0.6 {
                     continue;
@@ -389,6 +520,84 @@ impl CollisionWorld {
 }
 fn cell(p: Vec3) -> (i32, i32) {
     ((p.x / CELL).floor() as i32, (p.z / CELL).floor() as i32)
+}
+
+#[cfg(test)]
+mod static_index_tests {
+    use super::*;
+    fn resource() -> static_collision::CollisionTriangle {
+        static_collision::CollisionTriangle {
+            triangle: Triangle::new(
+                Vec3::new(7., 0., 0.),
+                Vec3::new(9., 4., 0.),
+                Vec3::new(9., 0., 0.),
+            ),
+            sector: 1,
+            resource: 2,
+            triangle_id: 3,
+            material: 4,
+            owner: None,
+        }
+    }
+    #[test]
+    fn boundary_spanning_geometry_is_deduplicated_and_height_bounded() {
+        let mut sector =
+            CollisionWorld::empty_resident_sector(Vec3::splat(-1.), Vec3::splat(1.)).unwrap();
+        sector.set_static_geometry(vec![resource()]).unwrap();
+        let sector = Arc::new(sector);
+        let world = CollisionWorld::from_sectors(vec![sector.clone(), sector]).unwrap();
+        assert_eq!(
+            world
+                .static_triangles_near(Vec3::new(8., 1., -1.), Vec3::new(10., 3., 1.))
+                .len(),
+            1
+        );
+        assert!(world
+            .static_triangles_near(Vec3::new(8., 10., -1.), Vec3::new(10., 13., 1.))
+            .is_empty());
+        assert!(!world.resident_at(Vec3::new(8., 1., 0.)));
+        assert!(CollisionWorld::unloaded()
+            .static_triangles_near(Vec3::splat(-100.), Vec3::splat(100.))
+            .is_empty());
+    }
+    #[test]
+    fn visual_camera_triangles_never_become_static_body_candidates() {
+        let world = CollisionWorld::new(vec![resource().triangle]).unwrap();
+        assert_eq!(world.triangle_count(), 1);
+        assert!(world
+            .static_triangles_near(Vec3::splat(-100.), Vec3::splat(100.))
+            .is_empty());
+    }
+    #[test]
+    fn coincident_wall_and_strip_keep_distinct_shape_policies() {
+        let strip = resource();
+        let mut wall = strip;
+        wall.triangle_id |= 0x8000_0000;
+        let mut world = CollisionWorld::unloaded();
+        world.set_static_geometry(vec![strip, wall, wall]).unwrap();
+        let faces = world.static_triangles_near(Vec3::splat(-20.), Vec3::splat(20.));
+        assert_eq!(faces.len(), 2);
+        assert_eq!(faces[0].triangle_id & 0x8000_0000, 0);
+        assert_ne!(faces[1].triangle_id & 0x8000_0000, 0);
+    }
+    #[test]
+    fn extreme_finite_bounds_do_not_overflow_grid_span() {
+        let mut world = CollisionWorld::unloaded();
+        world.set_static_geometry(vec![resource()]).unwrap();
+        assert_eq!(
+            world
+                .static_triangles_near(Vec3::splat(-f32::MAX), Vec3::splat(f32::MAX))
+                .len(),
+            1
+        );
+        let mut invalid = resource();
+        invalid.triangle = Triangle::new(
+            Vec3::new(-f32::MAX, 0., -f32::MAX),
+            Vec3::new(f32::MAX, 0., -f32::MAX),
+            Vec3::new(0., 1., f32::MAX),
+        );
+        assert!(world.set_static_geometry(vec![invalid]).is_err());
+    }
 }
 pub fn forward(yaw: f32) -> Vec3 {
     Vec3::new(-yaw.sin(), 0., -yaw.cos())

@@ -1,0 +1,92 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 006d7f10
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[006d7f10, 006d7f62]]
+Type provenance: No analyst type refinements
+
+
+void __thiscall M5_0x6d7f10(int *param_1,int param_2)
+
+{
+  int iVar1;
+  int *piVar2;
+  int *piVar3;
+  
+  if (*param_1 == 0) {
+    piVar3 = (int *)0x0;
+  }
+  else {
+    piVar3 = (int *)(*param_1 + -0x10);
+  }
+  while( true ) {
+    if (piVar3 == param_1 + -4) {
+      return;
+    }
+    if (piVar3[6] == *(int *)(param_2 + 0xc)) break;
+    if (piVar3[4] == 0) {
+      piVar3 = (int *)0x0;
+    }
+    else {
+      piVar3 = (int *)(piVar3[4] + -0x10);
+    }
+  }
+  iVar1 = piVar3[4];
+  piVar2 = (int *)piVar3[5];
+  *piVar2 = iVar1;
+  *(int **)(iVar1 + 4) = piVar2;
+  if (piVar3 == (int *)0x0) {
+    return;
+  }
+                    /* WARNING: Could not recover jumptable at 0x006d7f5d. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)*piVar3)();
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+006d7f10 MOV EAX,dword ptr [ECX]
+006d7f12 TEST EAX,EAX
+006d7f14 JZ 0x006d7f1b
+  CONDITIONAL_JUMP -> 006d7f1b
+006d7f16 ADD EAX,-0x10
+006d7f19 JMP 0x006d7f1d
+  UNCONDITIONAL_JUMP -> 006d7f1d
+006d7f1b XOR EAX,EAX
+006d7f1d MOV EDX,dword ptr [ESP + 0x4]
+006d7f21 PUSH ESI
+006d7f22 ADD ECX,-0x10
+006d7f25 CMP EAX,ECX
+006d7f27 JZ 0x006d7f5f
+  CONDITIONAL_JUMP -> 006d7f5f
+006d7f29 MOV ESI,dword ptr [EAX + 0x18]
+006d7f2c CMP ESI,dword ptr [EDX + 0xc]
+006d7f2f JZ 0x006d7f41
+  CONDITIONAL_JUMP -> 006d7f41
+006d7f31 MOV EAX,dword ptr [EAX + 0x10]
+006d7f34 TEST EAX,EAX
+006d7f36 JZ 0x006d7f3d
+  CONDITIONAL_JUMP -> 006d7f3d
+006d7f38 ADD EAX,-0x10
+006d7f3b JMP 0x006d7f25
+  UNCONDITIONAL_JUMP -> 006d7f25
+006d7f3d XOR EAX,EAX
+006d7f3f JMP 0x006d7f25
+  UNCONDITIONAL_JUMP -> 006d7f25
+006d7f41 MOV ECX,dword ptr [EAX + 0x10]
+006d7f44 MOV EDX,dword ptr [EAX + 0x14]
+006d7f47 MOV dword ptr [EDX],ECX
+006d7f49 MOV dword ptr [ECX + 0x4],EDX
+006d7f4c MOV ECX,EAX
+006d7f4e TEST ECX,ECX
+006d7f50 JZ 0x006d7f5f
+  CONDITIONAL_JUMP -> 006d7f5f
+006d7f52 MOV EAX,dword ptr [ECX]
+006d7f54 POP ESI
+006d7f55 MOV dword ptr [ESP + 0x4],0x1
+006d7f5d JMP dword ptr [EAX]
+006d7f5f POP ESI
+006d7f60 RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)

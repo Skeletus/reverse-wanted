@@ -1,0 +1,17 @@
+# Original-world storefront scenarios
+
+The harness `crates/rockport-runtime/examples/m63_destruction_scenarios.rs` uses the installed placements in sectors 757 and 771, their actual orientation, original road queries, and the full fixed-step BMW pipeline. It never removes CARP triangles, creates replacement ground, or directly dispatches destruction. A blocked approach is a diagnostic result, not a successful destruction test.
+
+Build with `cargo build -p rockport-runtime --example m63_destruction_scenarios`. Set `NFS_MW_ROOT` to the installed game directory. Run the executable with arguments `OUTPUT_NEW_DIR SECTOR SPEED_KMH OFFSET SIDE`, optionally `--control` or `--capture`. SIDE is 1 or -1 along the original window normal; OFFSET is the lateral distance in metres. Outputs must be outside the installation and their parent directory must already exist.
+
+`run-matrix.ps1 -OutputDirectory NEW_DIR -Side 1` runs both placements, 0.36/60/120/180/220/250 km/h, offsets -0.6/0/+0.6 m, and matched controls with only the storefront dynamic registrations removed. 0.36 km/h is 0.1 m/s. Repeat with Side -1 to investigate the other approach. Each control retains original geometry and static collision. It is not a before-version recording.
+
+Every run writes per-tick impulses, native release flags, actual fragment motion, BMW heading/yaw, static contact identity/material/owner and a summary of source contacts, source hiding and fragment Load events. A successful destructive scenario requires an actual release, exactly six fragment loads, hidden source and unchanged static triangle counts. A valid nondestructive scenario requires actual source contact, not merely absence of release. Inspect `settling_drift`, boundary blocking and the static contacts when evaluating approach validity. Process exit zero only means telemetry completed, not acceptance.
+
+`--capture` renders actual captured simulation poses. It refuses destruction captures if no real release occurred. Six original fragment scenes are appended to the capture scene; earlier frames explicitly hide meshes that were not yet spawned. Fragment transforms and source visibility come from the same runtime updates as live rendering. Capture retains the runtime chase camera and is not original-game footage. Current captures also snapshot camera-facing original particle batches into the same unlit alpha/additive renderer used live. Per-frame batch and quad counts are recorded; the earlier `matrix-side1` binary predates this transport and is physics evidence only. Captures do not claim original-game audio or particle parity.
+
+Headless scenarios deliberately do not fake GPU acknowledgements or visibility. Native invisible-fragment retirement is covered by runtime lifecycle tests instead. No synchronized original-executable measurements are supplied by this harness. Results have to be generated and reviewed before they can be reported as validation evidence.
+
+The first `matrix-side1` pass retained a 2 mm approach gap. Its 0.1 m/s neutral-input runs stop before contact and are not nondestructive-contact evidence. The current low-speed fixture explicitly starts the actual settled BMW primitive 0.5 mm into the pane, labeled `low_contact_at_start`, to exercise contact below the native release gate. Sector 771 overlaps sector 757 in the loader AABB inventory; the current harness chooses a nearby original-ground load anchor selecting owner 771, then places the BMW at the exact original window. Older 771 setup failures remain preserved in the initial matrix logs.
+
+

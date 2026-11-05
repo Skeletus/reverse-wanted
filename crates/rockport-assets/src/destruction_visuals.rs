@@ -1,0 +1,267 @@
+//! Original storefront fragment meshes and textures, preloaded independently of
+//! the source object's streamed draw. Vertices stay in parent model coordinates
+//! converted to renderer [x,z,-y]; no child translation is applied here.
+//!
+//! Rendering uses the existing world primary-texture/vertex-RGB and exposure
+//! policy. This is not a reconstruction of the native glass multipass shader.
+use crate::destruction::StorefrontResources;
+use nfsmw_formats::{chunk, plain_tpk, scenery, texture::Limits, world_mesh};
+use nfsmw_render::{Mesh, Scene, Texture, Vertex};
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    error::Error,
+    fs::File,
+    io::{Read, Seek, SeekFrom},
+    path::Path,
+    sync::Arc,
+};
+type Result<T> = std::result::Result<T, Box<dyn Error>>;
+
+fn read_region(file: &mut File, offset: usize, length: usize) -> Result<Vec<u8>> {
+    if length > 64 * 1024 * 1024 {
+        return Err("fragment resource region exceeds cap".into());
+    }
+    file.seek(SeekFrom::Start(offset as u64))?;
+    let mut bytes = vec![0; length];
+    file.read_exact(&mut bytes)?;
+    Ok(bytes)
+}
+fn add_textures(
+    bytes: &[u8],
+    base: usize,
+    needed: &BTreeSet<u32>,
+    out: &mut BTreeMap<u32, Texture>,
+) -> Result<()> {
+    let missing: Vec<_> = needed
+        .iter()
+        .filter(|k| !out.contains_key(k))
+        .copied()
+        .collect();
+    if missing.is_empty() {
+        return Ok(());
+    }
+    for t in plain_tpk::parse_selected_at(bytes, base, Some(&missing), Limits::default())? {
+        if needed.contains(&t.key) {
+            out.entry(t.key).or_insert(Texture {
+                width: t.width as u32,
+                height: t.height as u32,
+                rgba: t.rgba.into(),
+            });
+        }
+    }
+    Ok(())
+}
+fn section_textures(
+    file: &mut File,
+    section: &scenery::Section,
+    needed: &BTreeSet<u32>,
+    out: &mut BTreeMap<u32, Texture>,
+) -> Result<()> {
+    let mut at = section.stream_offset;
+    let end = at
+        .checked_add(section.stream_bytes)
+        .ok_or("fragment texture region overflow")?;
+    while at < end {
+        let header = read_region(file, at, 8)?;
+        let tag = u32::from_le_bytes(header[..4].try_into()?);
+        let length = (u32::from_le_bytes(header[4..].try_into()?) as usize)
+            .checked_add(8)
+            .ok_or("fragment texture chunk overflow")?;
+        if at
+            .checked_add(length)
+            .ok_or("fragment texture offset overflow")?
+            > end
+        {
+            return Err("fragment texture chunk outside section".into());
+        }
+        if tag == 0xb3300000 && out.len() < needed.len() {
+            let bytes = read_region(file, at, length)?;
+            // Same original key-index framing used by SectorLoader's resource
+            // index. Unrelated pixel data is never decoded to locate a key.
+            let mut matches = false;
+            chunk::walk(&bytes, 16, 100_000, |c, _| {
+                if c.id == 0x33310002 {
+                    if !c.payload.len().is_multiple_of(8) {
+                        return Err(nfsmw_formats::Error("invalid fragment texture key index"));
+                    }
+                    for row in c.payload.chunks_exact(8) {
+                        let key = u32::from_le_bytes(
+                            row[..4]
+                                .try_into()
+                                .map_err(|_| nfsmw_formats::Error("texture key width"))?,
+                        );
+                        if needed.contains(&key) && !out.contains_key(&key) {
+                            matches = true;
+                        }
+                    }
+                }
+                Ok(())
+            })?;
+            if matches {
+                add_textures(&bytes, at, needed, out)?;
+            }
+        }
+        at += length;
+    }
+    Ok(())
+}
+
+/// Six scenes in `resources.fragments` execution order. Loading fails when an
+/// original primary texture is unavailable; there is no white fallback.
+pub fn load(root: &Path, resources: &StorefrontResources) -> Result<Vec<Scene>> {
+    if resources.fragments.len() != 6 {
+        return Err("unsupported fragment visual count".into());
+    }
+    let track = std::fs::read(root.join("TRACKS/L2RA.BUN"))?;
+    let mut file = File::open(root.join("TRACKS/STREAML2RA.BUN"))?;
+    let directory = scenery::directory(&track, file.metadata()?.len() as usize)?;
+    let section = directory
+        .iter()
+        .find(|s| s.id == resources.geometry_section.id)
+        .ok_or("fragment geometry owner missing")?;
+    if section.stream_offset != resources.geometry_section.stream_offset
+        || section.stream_bytes != resources.geometry_section.stream_bytes
+    {
+        return Err("fragment geometry ownership changed".into());
+    }
+    let geometry = read_region(&mut file, section.stream_offset, section.stream_bytes)?;
+    resources.validate_geometry(&geometry)?;
+    let solids = world_mesh::parse(&geometry, section.stream_offset)?;
+    let mut selected = Vec::new();
+    let mut needed = BTreeSet::new();
+    for fragment in &resources.fragments {
+        let mut matches = solids.iter().filter(|s| s.key == fragment.solid_key);
+        let solid = matches.next().ok_or("original fragment solid missing")?;
+        if matches.next().is_some() {
+            return Err("ambiguous fragment solid".into());
+        }
+        let decoded = world_mesh::decode(solid)?;
+        for draw in &decoded.draws {
+            needed.insert(solid.texture_keys[draw.texture_slots[0] as usize]);
+        }
+        selected.push((solid, decoded));
+    }
+    let mut textures = BTreeMap::new();
+    // Match existing world resource priorities: shared streaming textures, the
+    // owner region, GLOBALB, then cross-sector key-index dependencies.
+    if let Some(shared) = directory.iter().find(|s| s.id == 2500) {
+        section_textures(&mut file, shared, &needed, &mut textures)?;
+    }
+    section_textures(&mut file, section, &needed, &mut textures)?;
+    if textures.len() < needed.len() {
+        add_textures(
+            &std::fs::read(root.join("GLOBAL/GLOBALB.BUN"))?,
+            0,
+            &needed,
+            &mut textures,
+        )?;
+    }
+    for section in &directory {
+        if textures.len() == needed.len() {
+            break;
+        }
+        section_textures(&mut file, section, &needed, &mut textures)?;
+    }
+    let missing: Vec<_> = needed
+        .iter()
+        .filter(|key| !textures.contains_key(key))
+        .collect();
+    if !missing.is_empty() {
+        return Err(format!("original fragment primary textures unresolved: {missing:x?}").into());
+    }
+    let mut scenes = Vec::new();
+    for (solid, decoded) in selected {
+        let mut meshes = Vec::new();
+        for draw in &decoded.draws {
+            let stream = &decoded.streams[draw.stream];
+            let key = solid.texture_keys[draw.texture_slots[0] as usize];
+            let mut texture = textures[&key].clone();
+            if matches!(stream.format, 1 | 3 | 5) {
+                for pixel in Arc::make_mut(&mut texture.rgba).chunks_exact_mut(4) {
+                    pixel[3] = 255;
+                }
+            }
+            let vertices = stream
+                .vertices
+                .iter()
+                .map(|v| {
+                    let [x, y, z] = v.position;
+                    let [nx, ny, nz] = v.normal;
+                    let c = v.color_argb;
+                    Vertex {
+                        position: [x, z, -y],
+                        normal: glam::Vec3::new(nx, nz, -ny).normalize_or_zero().to_array(),
+                        uv: v.uv,
+                        color: [
+                            ((c >> 16) & 255) as f32 / 255.,
+                            ((c >> 8) & 255) as f32 / 255.,
+                            (c & 255) as f32 / 255.,
+                            1.,
+                        ],
+                    }
+                })
+                .collect();
+            meshes.push(Mesh {
+                name: format!(
+                    "m63-fragment:{:08x}:{}:{}",
+                    solid.key, solid.name, draw.name
+                ),
+                vertices,
+                indices: draw.indices.iter().map(|i| *i as u32).collect(),
+                texture,
+                tint: [2., 2., 2., 1.],
+                transparent: false,
+            });
+        }
+        if meshes.is_empty() {
+            return Err("original fragment has no render draws".into());
+        }
+        scenes.push(Scene { meshes });
+    }
+    Ok(scenes)
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    #[ignore = "requires installed original game and NFS_MW_ROOT"]
+    fn original_six_fragment_scenes_use_real_textures_and_parent_model_coordinates() {
+        let root = std::path::PathBuf::from(std::env::var_os("NFS_MW_ROOT").unwrap());
+        let resources = StorefrontResources::from_sources(
+            &std::fs::read(root.join("TRACKS/L2RA.BUN")).unwrap(),
+            &std::fs::read(root.join("GLOBAL/attributes.bin")).unwrap(),
+        )
+        .unwrap();
+        let scenes = load(&root, &resources).unwrap();
+        assert_eq!(scenes.len(), 6);
+        for (scene, fragment) in scenes.iter().zip(&resources.fragments) {
+            assert_eq!(scene.meshes.len(), 1);
+            for mesh in &scene.meshes {
+                assert!(mesh.name.contains(&format!("{:08x}", fragment.solid_key)));
+                assert!(!mesh.vertices.is_empty() && !mesh.indices.is_empty());
+                assert!(mesh.texture.width > 1 && mesh.texture.height > 1);
+                assert_eq!(
+                    mesh.texture.rgba.len(),
+                    mesh.texture.width as usize * mesh.texture.height as usize * 4
+                );
+                assert!(mesh.texture.rgba.windows(2).any(|p| p[0] != p[1]));
+                for v in &mesh.vertices {
+                    assert!(v
+                        .position
+                        .iter()
+                        .chain(&v.normal)
+                        .chain(&v.uv)
+                        .all(|v| v.is_finite()));
+                    assert!(v.position.iter().all(|v| v.abs() < 10.));
+                    // Original sheet plane -modelY becomes +rendererZ. Child
+                    // translation has deliberately not been added a second time.
+                    assert!((v.position[2] - 0.03149414).abs() < 0.00001);
+                }
+            }
+        }
+        let first = &scenes[0].meshes[0].texture;
+        assert!(scenes
+            .iter()
+            .all(|s| s.meshes[0].texture.rgba.as_ref() == first.rgba.as_ref()));
+    }
+}

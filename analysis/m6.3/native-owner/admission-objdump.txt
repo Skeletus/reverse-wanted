@@ -1,0 +1,130 @@
+
+D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe:     file format pei-i386
+
+
+Disassembly of section .text:
+
+00684c60 <.text+0x283c60>:
+  684c60:	81 ec 9c 00 00 00    	sub    esp,0x9c
+  684c66:	53                   	push   ebx
+  684c67:	8b d9                	mov    ebx,ecx
+  684c69:	8b 83 14 01 00 00    	mov    eax,DWORD PTR [ebx+0x114]
+  684c6f:	85 c0                	test   eax,eax
+  684c71:	56                   	push   esi
+  684c72:	57                   	push   edi
+  684c73:	74 24                	je     0x684c99
+  684c75:	8a 83 11 01 00 00    	mov    al,BYTE PTR [ebx+0x111]
+  684c7b:	84 c0                	test   al,al
+  684c7d:	75 1a                	jne    0x684c99
+  684c7f:	8b 43 2c             	mov    eax,DWORD PTR [ebx+0x2c]
+  684c82:	8d 73 2c             	lea    esi,[ebx+0x2c]
+  684c85:	6a 01                	push   0x1
+  684c87:	8b ce                	mov    ecx,esi
+  684c89:	ff 50 60             	call   DWORD PTR [eax+0x60]
+  684c8c:	50                   	push   eax
+  684c8d:	e8 fe 86 06 00       	call   0x6ed390
+  684c92:	83 c4 08             	add    esp,0x8
+  684c95:	84 c0                	test   al,al
+  684c97:	75 0c                	jne    0x684ca5
+  684c99:	32 c0                	xor    al,al
+  684c9b:	5f                   	pop    edi
+  684c9c:	5e                   	pop    esi
+  684c9d:	5b                   	pop    ebx
+  684c9e:	81 c4 9c 00 00 00    	add    esp,0x9c
+  684ca4:	c3                   	ret
+  684ca5:	8b 16                	mov    edx,DWORD PTR [esi]
+  684ca7:	8b ce                	mov    ecx,esi
+  684ca9:	ff 52 54             	call   DWORD PTR [edx+0x54]
+  684cac:	8b f0                	mov    esi,eax
+  684cae:	8b 06                	mov    eax,DWORD PTR [esi]
+  684cb0:	8b ce                	mov    ecx,esi
+  684cb2:	ff 50 20             	call   DWORD PTR [eax+0x20]
+  684cb5:	8b 08                	mov    ecx,DWORD PTR [eax]
+  684cb7:	89 4c 24 28          	mov    DWORD PTR [esp+0x28],ecx
+  684cbb:	8b 50 04             	mov    edx,DWORD PTR [eax+0x4]
+  684cbe:	89 54 24 2c          	mov    DWORD PTR [esp+0x2c],edx
+  684cc2:	8b 40 08             	mov    eax,DWORD PTR [eax+0x8]
+  684cc5:	89 44 24 30          	mov    DWORD PTR [esp+0x30],eax
+  684cc9:	8b 16                	mov    edx,DWORD PTR [esi]
+  684ccb:	8b ce                	mov    ecx,esi
+  684ccd:	ff 52 24             	call   DWORD PTR [edx+0x24]
+  684cd0:	8b 08                	mov    ecx,DWORD PTR [eax]
+  684cd2:	89 4c 24 34          	mov    DWORD PTR [esp+0x34],ecx
+  684cd6:	8b 50 04             	mov    edx,DWORD PTR [eax+0x4]
+  684cd9:	89 54 24 38          	mov    DWORD PTR [esp+0x38],edx
+  684cdd:	8b 40 08             	mov    eax,DWORD PTR [eax+0x8]
+  684ce0:	89 44 24 3c          	mov    DWORD PTR [esp+0x3c],eax
+  684ce4:	8b 16                	mov    edx,DWORD PTR [esi]
+  684ce6:	8b ce                	mov    ecx,esi
+  684ce8:	ff 52 28             	call   DWORD PTR [edx+0x28]
+  684ceb:	8b 08                	mov    ecx,DWORD PTR [eax]
+  684ced:	89 4c 24 1c          	mov    DWORD PTR [esp+0x1c],ecx
+  684cf1:	8b 50 04             	mov    edx,DWORD PTR [eax+0x4]
+  684cf4:	89 54 24 20          	mov    DWORD PTR [esp+0x20],edx
+  684cf8:	8b 40 08             	mov    eax,DWORD PTR [eax+0x8]
+  684cfb:	89 44 24 24          	mov    DWORD PTR [esp+0x24],eax
+  684cff:	8b 16                	mov    edx,DWORD PTR [esi]
+  684d01:	8b ce                	mov    ecx,esi
+  684d03:	ff 52 14             	call   DWORD PTR [edx+0x14]
+  684d06:	d9 5c 24 0c          	fstp   DWORD PTR [esp+0xc]
+  684d0a:	8b 06                	mov    eax,DWORD PTR [esi]
+  684d0c:	8b ce                	mov    ecx,esi
+  684d0e:	ff 50 18             	call   DWORD PTR [eax+0x18]
+  684d11:	d9 5c 24 14          	fstp   DWORD PTR [esp+0x14]
+  684d15:	8b 8b 14 01 00 00    	mov    ecx,DWORD PTR [ebx+0x114]
+  684d1b:	8b 11                	mov    edx,DWORD PTR [ecx]
+  684d1d:	ff 92 a4 00 00 00    	call   DWORD PTR [edx+0xa4]
+  684d23:	8b f0                	mov    esi,eax
+  684d25:	b9 10 00 00 00       	mov    ecx,0x10
+  684d2a:	8d 7c 24 40          	lea    edi,[esp+0x40]
+  684d2e:	68 cc a4 8a 00       	push   0x8aa4cc
+  684d33:	f3 a5                	rep movs DWORD PTR es:[edi],DWORD PTR ds:[esi]
+  684d35:	e8 06 75 f4 ff       	call   0x5cc240
+  684d3a:	8b 4c 24 18          	mov    ecx,DWORD PTR [esp+0x18]
+  684d3e:	8b 54 24 10          	mov    edx,DWORD PTR [esp+0x10]
+  684d42:	83 c4 04             	add    esp,0x4
+  684d45:	51                   	push   ecx
+  684d46:	89 44 24 14          	mov    DWORD PTR [esp+0x14],eax
+  684d4a:	a1 e0 c5 92 00       	mov    eax,ds:0x92c5e0
+  684d4f:	52                   	push   edx
+  684d50:	89 44 24 20          	mov    DWORD PTR [esp+0x20],eax
+  684d54:	8d 44 24 48          	lea    eax,[esp+0x48]
+  684d58:	50                   	push   eax
+  684d59:	8d 4c 24 28          	lea    ecx,[esp+0x28]
+  684d5d:	51                   	push   ecx
+  684d5e:	8d 54 24 44          	lea    edx,[esp+0x44]
+  684d62:	52                   	push   edx
+  684d63:	8d 44 24 3c          	lea    eax,[esp+0x3c]
+  684d67:	50                   	push   eax
+  684d68:	8d 8c 24 98 00 00 00 	lea    ecx,[esp+0x98]
+  684d6f:	e8 dc af fe ff       	call   0x66fd50
+  684d74:	8b 10                	mov    edx,DWORD PTR [eax]
+  684d76:	83 ec 10             	sub    esp,0x10
+  684d79:	8b cc                	mov    ecx,esp
+  684d7b:	89 11                	mov    DWORD PTR [ecx],edx
+  684d7d:	8b 50 04             	mov    edx,DWORD PTR [eax+0x4]
+  684d80:	89 51 04             	mov    DWORD PTR [ecx+0x4],edx
+  684d83:	8b 40 08             	mov    eax,DWORD PTR [eax+0x8]
+  684d86:	89 41 08             	mov    DWORD PTR [ecx+0x8],eax
+  684d89:	8d 4c 24 20          	lea    ecx,[esp+0x20]
+  684d8d:	51                   	push   ecx
+  684d8e:	8d 54 24 2c          	lea    edx,[esp+0x2c]
+  684d92:	52                   	push   edx
+  684d93:	8b cb                	mov    ecx,ebx
+  684d95:	e8 16 fe ff ff       	call   0x684bb0
+  684d9a:	b0 01                	mov    al,0x1
+  684d9c:	5f                   	pop    edi
+  684d9d:	5e                   	pop    esi
+  684d9e:	5b                   	pop    ebx
+  684d9f:	81 c4 9c 00 00 00    	add    esp,0x9c
+  684da5:	c3                   	ret
+  684da6:	cc                   	int3
+  684da7:	cc                   	int3
+  684da8:	cc                   	int3
+  684da9:	cc                   	int3
+  684daa:	cc                   	int3
+  684dab:	cc                   	int3
+  684dac:	cc                   	int3
+  684dad:	cc                   	int3
+  684dae:	cc                   	int3
+  684daf:	cc                   	int3
