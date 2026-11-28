@@ -1,0 +1,86 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 006f2650
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[006f2650, 006f26a1]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+int * __thiscall M5_0x6f2650(int param_1,int param_2)
+
+{
+  int *piVar1;
+  int iVar2;
+  int *piVar3;
+  undefined4 *puVar4;
+  
+  iVar2 = param_2;
+  if (param_2 == _DAT_0091ddbc) {
+    return (int *)0x0;
+  }
+  puVar4 = *(undefined4 **)(param_1 + 0x40);
+  if (puVar4 != *(undefined4 **)(param_1 + 0x44)) {
+    do {
+      piVar1 = (int *)*puVar4;
+      piVar3 = (int *)(**(code **)(*piVar1 + 8))(&param_2);
+      if (*piVar3 == iVar2) {
+        return piVar1;
+      }
+      puVar4 = puVar4 + 1;
+    } while (puVar4 != *(undefined4 **)(param_1 + 0x44));
+  }
+  return (int *)0x0;
+}
+
+
+ASSEMBLY AND REFERENCES
+006f2650 MOV EAX,[0x0091ddbc]
+  READ -> 0091ddbc
+006f2655 PUSH EBX
+006f2656 PUSH EBP
+006f2657 MOV EBP,dword ptr [ESP + 0xc]
+006f265b CMP EBP,EAX
+006f265d MOV EBX,ECX
+006f265f JNZ 0x006f2668
+  CONDITIONAL_JUMP -> 006f2668
+006f2661 POP EBP
+006f2662 XOR EAX,EAX
+006f2664 POP EBX
+006f2665 RET 0x4
+006f2668 MOV EAX,dword ptr [EBX + 0x44]
+006f266b PUSH ESI
+006f266c PUSH EDI
+006f266d MOV EDI,dword ptr [EBX + 0x40]
+006f2670 CMP EDI,EAX
+006f2672 JZ 0x006f2690
+  CONDITIONAL_JUMP -> 006f2690
+006f2674 MOV ESI,dword ptr [EDI]
+006f2676 MOV EAX,dword ptr [ESI]
+006f2678 LEA ECX,[ESP + 0x14]
+006f267c PUSH ECX
+006f267d MOV ECX,ESI
+006f267f CALL dword ptr [EAX + 0x8]
+006f2682 CMP dword ptr [EAX],EBP
+006f2684 JZ 0x006f2699
+  CONDITIONAL_JUMP -> 006f2699
+006f2686 MOV EAX,dword ptr [EBX + 0x44]
+006f2689 ADD EDI,0x4
+006f268c CMP EDI,EAX
+006f268e JNZ 0x006f2674
+  CONDITIONAL_JUMP -> 006f2674
+006f2690 POP EDI
+006f2691 POP ESI
+006f2692 POP EBP
+006f2693 XOR EAX,EAX
+006f2695 POP EBX
+006f2696 RET 0x4
+006f2699 POP EDI
+006f269a MOV EAX,ESI
+006f269c POP ESI
+006f269d POP EBP
+006f269e POP EBX
+006f269f RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)

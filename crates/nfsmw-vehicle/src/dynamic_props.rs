@@ -62,6 +62,13 @@ pub struct DynamicBody {
     pub vehicle_feedback: VehicleFeedback,
     /// Native fixed-contact state, only for explicitly configured original props.
     pub pin: Option<crate::native_prop_release::PinState>,
+    /// Explicit body-local original child boxes. None retains the established
+    /// single-box path; Some(empty) means no admitted contacts for that mask.
+    pub contact_shapes: Option<Vec<Primitive>>,
+    pub world_shapes: Option<Vec<Primitive>>,
+    pub ground_probes: Option<Vec<Vec3>>,
+    /// Original SIMPLE smackable (684df0), flags 0x20b.
+    pub simple_body: bool,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -73,6 +80,15 @@ pub enum VehicleFeedback {
     Unaffected,
 }
 impl DynamicBody {
+    fn radius(&self) -> f32 {
+        self.contact_shapes
+            .iter()
+            .chain(self.world_shapes.iter())
+            .flatten()
+            .map(|p| p.bounding_radius())
+            .chain(self.ground_probes.iter().flatten().map(|p| p.length()))
+            .fold(self.half.length(), f32::max)
+    }
     pub fn new(id: u64, body: NativeRigidBody, half: Vec3) -> Self {
         Self {
             id,
@@ -81,8 +97,52 @@ impl DynamicBody {
             quiet_ticks: 0,
             vehicle_feedback: VehicleFeedback::TwoWay,
             pin: None,
+            contact_shapes: None,
+            world_shapes: None,
+            ground_probes: None,
+            simple_body: false,
         }
     }
+}
+
+fn prop_hit(
+    a0: Pose,
+    a1: Pose,
+    primitives: &[Primitive],
+    b0: Pose,
+    b1: Pose,
+    prop: &DynamicBody,
+) -> Option<Hit> {
+    let Some(shapes) = &prop.contact_shapes else {
+        return vehicle_hit(a0, a1, primitives, b0, b1, prop.half);
+    };
+    shapes
+        .iter()
+        .filter_map(|shape| {
+            let Primitive::Box {
+                center,
+                rotation,
+                half,
+            } = *shape
+            else {
+                return None;
+            };
+            let local = |pose: Pose| Pose {
+                p: pose.p + pose.q * center,
+                q: pose.q * rotation,
+            };
+            vehicle_hit(a0, a1, primitives, local(b0), local(b1), half)
+        })
+        .min_by(|a, b| a.t.total_cmp(&b.t))
+}
+
+fn valid_prop_shapes(shapes: &Option<Vec<Primitive>>) -> bool {
+    shapes.as_ref().is_none_or(|shapes| {
+        shapes.len() <= 32
+            && shapes
+                .iter()
+                .all(|s| matches!(s, Primitive::Box { .. }) && s.valid_with_planar(true))
+    })
 }
 
 #[derive(Clone, Debug)]
@@ -106,6 +166,8 @@ pub struct PropImpact {
 
 #[derive(Clone, Debug, Default)]
 pub struct StepReport {
+    pub broadphase_candidates: usize,
+    pub narrowphase_hits: usize,
     pub impacts: Vec<PropImpact>,
     pub world_contacts: Vec<(u64, Contact)>,
     pub rejected_ids: Vec<u64>,
@@ -471,21 +533,46 @@ fn world_step(
 ) -> Vec<Contact> {
     let start = Vec3::from(previous.position);
     let end = Vec3::from(prop.body.position);
-    let reach = Vec3::from(prop.body.velocity).length() * dt + prop.half.length() + 0.02;
+    let reach = Vec3::from(prop.body.velocity).length() * dt + prop.radius() + 0.02;
     let radius = Vec3::splat(reach);
     let triangles = world.static_triangles_near(start.min(end) - radius, start.max(end) + radius);
-    static_collision::resolve_world(
-        &mut prop.body,
-        previous,
-        &[Primitive::Box {
-            center: Vec3::ZERO,
-            rotation: Quat::IDENTITY,
-            half: prop.half,
-        }],
-        prop.half,
-        &triangles,
-        dt,
-    )
+    let fallback = [Primitive::Box {
+        center: Vec3::ZERO,
+        rotation: Quat::IDENTITY,
+        half: prop.half,
+    }];
+    let shapes = prop.world_shapes.as_deref().unwrap_or(&fallback);
+    if let Some(probes) = &prop.ground_probes {
+        let (terrain, obstacles): (Vec<_>, Vec<_>) = triangles
+            .into_iter()
+            .partition(|source| source.owner.is_none() && source.triangle_id & 0x8000_0000 == 0);
+        let mut contacts = static_collision::resolve_world(
+            &mut prop.body,
+            previous,
+            shapes,
+            prop.half,
+            &obstacles,
+            dt,
+        );
+        contacts.extend(static_collision::resolve_ground(
+            &mut prop.body,
+            prop.half,
+            probes,
+            &terrain,
+            dt,
+        ));
+        return contacts;
+    }
+    if shapes.iter().any(|shape| shape.planar_box()) {
+        return static_collision::resolve_planar_prop(
+            &mut prop.body,
+            previous,
+            shapes,
+            &triangles,
+            dt,
+        );
+    }
+    static_collision::resolve_world(&mut prop.body, previous, shapes, prop.half, &triangles, dt)
 }
 fn resident_sweep(world: &CollisionWorld, start: Vec3, end: Vec3, radius: f32) -> bool {
     // Residency is XZ ownership, never a ground-height test: falling from a
@@ -560,7 +647,15 @@ pub fn step_with_vehicle_response(
     }
     let mut order: Vec<_> = (0..props.len()).collect();
     order.sort_by_key(|&i| props[i].id);
-    let mut previous = vec![None; props.len()];
+    let a0 = Pose::of(previous_vehicle);
+    let a1 = Pose::of(vehicle);
+    let vehicle_radius = primitives
+        .iter()
+        .map(|p| p.bounding_radius())
+        .fold(0., f32::max);
+    let swept_min = a0.p.min(a1.p);
+    let swept_max = a0.p.max(a1.p);
+    let mut hits = Vec::new();
     for (slot, &i) in order.iter().enumerate() {
         let duplicate = (slot > 0 && props[order[slot - 1]].id == props[i].id)
             || (slot + 1 < order.len() && props[order[slot + 1]].id == props[i].id);
@@ -569,6 +664,12 @@ pub fn step_with_vehicle_response(
             || !valid(&prop.body)
             || !prop.half.is_finite()
             || prop.half.min_element() <= 0.
+            || !valid_prop_shapes(&prop.contact_shapes)
+            || !valid_prop_shapes(&prop.world_shapes)
+            || prop
+                .ground_probes
+                .as_ref()
+                .is_some_and(|p| p.len() > 64 || p.iter().any(|v| !v.is_finite()))
             || prop
                 .pin
                 .is_some_and(|p| !p.threshold.is_finite() || p.threshold < 0.)
@@ -576,9 +677,29 @@ pub fn step_with_vehicle_response(
             report.rejected_ids.push(prop.id);
             continue;
         }
-        let old = prop.body.clone();
-        previous[i] = Some(old.clone());
+        let b0 = Pose::of(&prop.body);
+        if prop.simple_body {
+            // 684f10 applies gravity. Flags 8 and 0x200 advance position and
+            // orientation; flags 1 and 2 suppress both rigid-body pair maps.
+            if prop.body.awake {
+                let mut velocity = Vec3::from(prop.body.velocity);
+                velocity.y += gravity_y * dt;
+                let next = b0.p + velocity * dt;
+                if !resident_sweep(world, b0.p, next, prop.radius()) {
+                    report.residency_blocked_ids.push(prop.id);
+                    continue;
+                }
+                prop.body.velocity = velocity.to_array();
+                prop.body.position = next.to_array();
+                let omega = Vec3::from(prop.body.angular_velocity) * dt;
+                let dq = Quat::from_xyzw(omega.x, omega.y, omega.z, 0.) * b0.q;
+                prop.body.quaternion = (b0.q + dq * 0.5).normalize().to_array();
+                prop.body.refresh_orientation();
+            }
+            continue;
+        }
         if prop.body.awake && !prop.pin.is_some_and(|p| p.pinned) {
+            let old = prop.body.clone();
             prop.body.forces = NativeForceAccumulator {
                 force: [0., gravity_y / prop.body.inverse_mass, 0.],
                 torque: [0.; 3],
@@ -588,10 +709,9 @@ pub fn step_with_vehicle_response(
                 world,
                 old.position.into(),
                 prop.body.position.into(),
-                prop.half.length(),
+                prop.radius(),
             ) {
                 prop.body = old;
-                previous[i] = None;
                 report.residency_blocked_ids.push(prop.id);
                 continue;
             }
@@ -619,38 +739,25 @@ pub fn step_with_vehicle_response(
                 .world_contacts
                 .extend(contacts.into_iter().map(|c| (prop.id, c)));
         }
-    }
-    let a0 = Pose::of(previous_vehicle);
-    let a1 = Pose::of(vehicle);
-    let mut hits = Vec::new();
-    for &i in &order {
-        let Some(old) = previous[i].as_ref() else {
-            continue;
-        };
-        let prop = &props[i];
         // Bound candidate work before the compound narrow phase.
-        let radius = primitives
-            .iter()
-            .map(|p| p.bounding_radius())
-            .fold(0., f32::max)
-            + prop.half.length();
-        let min = a0.p.min(a1.p) - Vec3::splat(radius);
-        let max = a0.p.max(a1.p) + Vec3::splat(radius);
-        let b0 = Pose::of(old);
+        let radius = Vec3::splat(vehicle_radius + prop.radius());
+        let min = swept_min - radius;
+        let max = swept_max + radius;
         let b1 = Pose::of(&prop.body);
         if b0.p.min(b1.p).cmpgt(max).any() || b0.p.max(b1.p).cmplt(min).any() {
             continue;
         }
-        if let Some(hit) = vehicle_hit(a0, a1, primitives, b0, b1, prop.half) {
-            hits.push((i, hit));
+        report.broadphase_candidates += 1;
+        if let Some(hit) = prop_hit(a0, a1, primitives, b0, b1, prop) {
+            hits.push((i, hit, b0));
         }
     }
-    hits.sort_by(|(i, a), (j, b)| a.t.total_cmp(&b.t).then(props[*i].id.cmp(&props[*j].id)));
-    for (i, hit) in hits {
+    report.narrowphase_hits = hits.len();
+    hits.sort_by(|(i, a, _), (j, b, _)| a.t.total_cmp(&b.t).then(props[*i].id.cmp(&props[*j].id)));
+    for (i, hit, b0) in hits {
         let prop = &mut props[i];
-        let old = previous[i].as_ref().expect("validated candidate");
         let ap = a0.lerp(a1, hit.t);
-        let bp = Pose::of(old).lerp(Pose::of(&prop.body), hit.t);
+        let bp = b0.lerp(Pose::of(&prop.body), hit.t);
         let ra = hit.point - ap.com(vehicle);
         let rb = hit.point - bp.com(&prop.body);
         let va = Vec3::from(vehicle.velocity) + Vec3::from(vehicle.angular_velocity).cross(ra);
@@ -750,7 +857,7 @@ pub fn step_with_vehicle_response(
                 world,
                 at_impact.position.into(),
                 prop.body.position.into(),
-                prop.half.length(),
+                prop.radius(),
             ) {
                 *vehicle = vehicle_before;
                 prop.body = prop_before;
@@ -791,6 +898,174 @@ pub fn step_with_vehicle_response(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn explicit_child_boxes_preserve_gaps_and_local_rotation() {
+        let half = Vec3::new(3., 1., 1.);
+        let mut prop = DynamicBody::new(99, body(Vec3::ZERO, Vec3::ZERO, 100., half), half);
+        let b = Pose {
+            p: Vec3::ZERO,
+            q: Quat::IDENTITY,
+        };
+        let a0 = Pose {
+            p: Vec3::new(0., 0., -4.),
+            q: Quat::IDENTITY,
+        };
+        let a1 = Pose {
+            p: Vec3::new(0., 0., 4.),
+            q: Quat::IDENTITY,
+        };
+        let vehicle = [Primitive::Box {
+            center: Vec3::ZERO,
+            rotation: Quat::IDENTITY,
+            half: Vec3::splat(0.2),
+        }];
+        assert!(prop_hit(a0, a1, &vehicle, b, b, &prop).is_some());
+        prop.contact_shapes = Some(
+            [-2., 2.]
+                .into_iter()
+                .map(|x| Primitive::Box {
+                    center: Vec3::X * x,
+                    rotation: Quat::from_rotation_y(0.4),
+                    half: Vec3::splat(0.3),
+                })
+                .collect(),
+        );
+        assert!(
+            prop_hit(a0, a1, &vehicle, b, b, &prop).is_none(),
+            "aggregate bounds must not fill child gaps"
+        );
+        let offset = |p: Pose| Pose {
+            p: p.p + Vec3::X * 2.,
+            ..p
+        };
+        assert!(prop_hit(offset(a0), offset(a1), &vehicle, b, b, &prop).is_some());
+        prop.contact_shapes = Some(vec![]);
+        assert!(prop_hit(offset(a0), offset(a1), &vehicle, b, b, &prop).is_none());
+    }
+    #[test]
+    fn planar_prop_contacts_keep_zero_thickness_for_bmw_and_terrain() {
+        let native_half = Vec3::new(0.45, 0.025, 0.47);
+        let sheet = Primitive::Box {
+            center: Vec3::ZERO,
+            rotation: Quat::IDENTITY,
+            half: Vec3::new(native_half.x, 0., native_half.z),
+        };
+        assert!(!sheet.valid());
+        assert!(sheet.valid_with_planar(true));
+        assert!(!Primitive::Box {
+            center: Vec3::ZERO,
+            rotation: Quat::IDENTITY,
+            half: Vec3::new(1., 0., 0.)
+        }
+        .valid_with_planar(true));
+        let at = |y| Pose {
+            p: Vec3::Y * y,
+            q: Quat::IDENTITY,
+        };
+        let mut prop = DynamicBody::new(
+            7,
+            body(Vec3::ZERO, Vec3::ZERO, 100., native_half),
+            native_half,
+        );
+        prop.contact_shapes = Some(vec![sheet]);
+        prop.world_shapes = Some(vec![sheet]);
+        for vehicle in [
+            Primitive::Sphere {
+                center: Vec3::ZERO,
+                radius: 0.1,
+            },
+            Primitive::Box {
+                center: Vec3::ZERO,
+                rotation: Quat::IDENTITY,
+                half: Vec3::splat(0.1),
+            },
+        ] {
+            for side in [-1., 1.] {
+                assert!(prop_hit(
+                    at(side * 0.12),
+                    at(side * 0.11),
+                    &[vehicle],
+                    at(0.),
+                    at(0.),
+                    &prop
+                )
+                .is_none());
+                let hit = prop_hit(
+                    at(side * 0.12),
+                    at(side * 0.08),
+                    &[vehicle],
+                    at(0.),
+                    at(0.),
+                    &prop,
+                )
+                .unwrap();
+                assert!((hit.t - 0.5).abs() < 1e-5);
+                assert!(hit.point.is_finite() && hit.normal.is_finite());
+            }
+        }
+        for triangle_id in [0, 0x8000_0000] {
+            let mut world = empty();
+            world
+                .set_static_geometry(vec![CollisionTriangle {
+                    owner: None,
+                    triangle: Triangle::new(
+                        Vec3::new(-10., 0., -10.),
+                        Vec3::new(0., 0., 10.),
+                        Vec3::new(10., 0., -10.),
+                    ),
+                    sector: 1,
+                    resource: 1,
+                    triangle_id,
+                    material: 0,
+                }])
+                .unwrap();
+            let previous = body(Vec3::Y * 0.03, -Vec3::Y * 3., 100., native_half);
+            prop.body = previous.clone();
+            prop.body.position[1] = 0.01;
+            assert!(world_step(&mut prop, &previous, &world, DT).is_empty());
+            prop.body.position[1] = -0.01;
+            let contacts = world_step(&mut prop, &previous, &world, DT);
+            assert!(contacts.iter().any(|c| c.normal_impulse > 0.));
+            assert!(contacts
+                .iter()
+                .all(|c| c.point.is_finite() && c.normal.is_finite()));
+            assert!(prop
+                .body
+                .position
+                .iter()
+                .chain(&prop.body.velocity)
+                .all(|v| v.is_finite()));
+        }
+    }
+
+    #[test]
+    fn fragment_ground_points_select_terrain_without_filling_box_gaps() {
+        let mut world = empty();
+        world
+            .set_static_geometry(vec![static_collision::CollisionTriangle {
+                owner: None,
+                triangle: crate::Triangle::new(
+                    Vec3::new(-10., 0., -10.),
+                    Vec3::new(10., 0., -10.),
+                    Vec3::new(0., 0., 10.),
+                ),
+                sector: 1,
+                resource: 1,
+                triangle_id: 0,
+                material: 0,
+            }])
+            .unwrap();
+        let half = Vec3::splat(0.1);
+        let native = body(Vec3::new(0., 0.2, 0.), -Vec3::Y, 100., half);
+        let mut prop = DynamicBody::new(7, native.clone(), half);
+        prop.world_shapes = Some(vec![]);
+        prop.ground_probes = Some(vec![Vec3::new(0., -0.5, 0.)]);
+        let contacts = world_step(&mut prop, &native, &world, 1. / 120.);
+        assert_eq!(contacts.len(), 1);
+        assert!(contacts[0].normal.abs_diff_eq(Vec3::Y, 1e-6));
+        assert!((prop.body.position[1] - 0.5).abs() < 1e-6);
+        assert!(contacts[0].normal_impulse > 0.);
+    }
     use crate::{static_collision::CollisionTriangle, Triangle};
     const DT: f32 = 1. / 120.;
     fn body(p: Vec3, v: Vec3, mass: f32, half: Vec3) -> NativeRigidBody {
@@ -845,6 +1120,36 @@ mod tests {
         car.integrate(DT);
         (old, car, vec![cone(1, Vec3::new(x, 0., 0.))])
     }
+    #[test]
+    #[ignore = "release-mode timing benchmark"]
+    fn sleeping_prop_tick_cost() {
+        let (old, car, _) = fixture(0., 0.);
+        let world = empty();
+        let shapes = shape();
+        for count in [100, 1000] {
+            let mut props: Vec<_> = (0..count)
+                .map(|i| cone(i, Vec3::new(10. + i as f32, 0., 0.)))
+                .collect();
+            let mut samples = Vec::new();
+            let mut current = car.clone();
+            for tick in 0..5200 {
+                let start = std::time::Instant::now();
+                let report = step(&mut props, &mut current, &old, &shapes, &world, DT, -9.81);
+                let ns = start.elapsed().as_nanos();
+                assert_eq!(report.broadphase_candidates, 0);
+                assert!(report.rejected_ids.is_empty());
+                if tick >= 200 {
+                    samples.push(ns);
+                }
+            }
+            samples.sort_unstable();
+            eprintln!(
+                "{count} sleeping props: p50={} p95={} p99={} ns/tick",
+                samples[2500], samples[4750], samples[4950]
+            );
+        }
+    }
+
     fn energy(b: &NativeRigidBody) -> f32 {
         let w = Quat::from_array(b.quaternion).conjugate() * Vec3::from(b.angular_velocity);
         0.5 * (Vec3::from(b.velocity).length_squared() / b.inverse_mass

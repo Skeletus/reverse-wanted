@@ -2347,6 +2347,7 @@ dependencies = [
  "glam 0.27.0",
  "nfsmw-formats",
  "nfsmw-render",
+ "nfsmw-vehicle",
 ]
 
 [[package]]
@@ -2396,6 +2397,7 @@ version = "0.1.0"
 dependencies = [
  "bevy_ecs",
  "cpal",
+ "crossbeam-queue",
  "glam 0.27.0",
  "nfsmw-formats",
  "nfsmw-render",

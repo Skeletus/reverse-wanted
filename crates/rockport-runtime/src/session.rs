@@ -179,12 +179,17 @@ impl<D: Driver> RuntimeSession<D> {
         }
     }
     pub fn residency_scene_updates(&self) -> Vec<SceneUpdate> {
-        self.world.get_non_send_resource::<Host<D>>()
-            .map(|host| host.0.residency_scene_updates()).unwrap_or_default()
+        self.world
+            .get_non_send_resource::<Host<D>>()
+            .map(|host| host.0.residency_scene_updates())
+            .unwrap_or_default()
     }
     pub fn rendered_props(&mut self, instances: &[(u32, usize)]) {
         if self.state != SessionState::Stopped {
-            self.world.non_send_resource_mut::<Host<D>>().0.rendered_props(instances);
+            self.world
+                .non_send_resource_mut::<Host<D>>()
+                .0
+                .rendered_props(instances);
         }
     }
     pub fn frame(&self) -> Option<DrivingFrame> {
@@ -221,9 +226,19 @@ impl<D: Driver> Drop for RuntimeSession<D> {
 }
 
 impl RuntimeSession<crate::drive::Drive> {
+    pub fn impact_snapshot(&self) -> Option<serde_json::Value> {
+        self.world
+            .get_non_send_resource::<Host<crate::drive::Drive>>()?
+            .0
+            .props
+            .impact_snapshot()
+    }
+
     pub fn prop_inspection(&self) -> Vec<String> {
-        self.world.get_non_send_resource::<Host<crate::drive::Drive>>()
-            .map(|host| host.0.props.inspection()).unwrap_or_default()
+        self.world
+            .get_non_send_resource::<Host<crate::drive::Drive>>()
+            .map(|host| host.0.props.inspection())
+            .unwrap_or_default()
     }
     /// Snapshot the isolated runtime without advancing its schedule, including while paused.
     pub fn collision_inspection(

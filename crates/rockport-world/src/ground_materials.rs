@@ -8,7 +8,8 @@ const UNKNOWN_SURFACE_KEY: u32 = 0x5a0a54bd;
 const SURFACE_CLASS: u32 = 0xfb111fef;
 
 fn profile(attributes: &[u8], key: u32) -> Result<SurfaceProfile, Box<dyn Error>> {
-    let (layout, _) = rockport_assets::attribute_layout::record_layout(attributes, key, SURFACE_CLASS, 0xf8)?;
+    let (layout, _) =
+        rockport_assets::attribute_layout::record_layout(attributes, key, SURFACE_CLASS, 0xf8)?;
     let (tire, hold_seconds) = surface_profile(layout)?;
     Ok(SurfaceProfile {
         key,
@@ -61,7 +62,9 @@ mod tests {
     #[test]
     #[ignore = "requires original installed attributes"]
     fn original_world_material_keys_and_null_collection() {
-        let root = std::env::var("NFS_MW_ROOT").or_else(|_| std::env::var("NFSMW_GAME_ROOT")).expect("set NFS_MW_ROOT");
+        let root = std::env::var("NFS_MW_ROOT")
+            .or_else(|_| std::env::var("NFSMW_GAME_ROOT"))
+            .expect("set NFS_MW_ROOT");
         let mut attributes =
             std::fs::read(std::path::Path::new(&root).join("GLOBAL/ATTRIBUTES.BIN")).unwrap();
         // Complete collision material key set from the 720-section inventory.

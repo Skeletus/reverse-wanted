@@ -1,0 +1,104 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00454810
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00454190, 00454208] [00454810, 00454820]]
+Type provenance: No analyst type refinements
+
+
+int __thiscall M5_0x454810(int param_1,undefined4 param_2)
+
+{
+  byte bVar1;
+  int iVar2;
+  undefined4 unaff_retaddr;
+  int in_stack_0000001c;
+  
+  if (*(int *)(param_1 + 4) == 0) {
+    return 0;
+  }
+  iVar2 = func_0x00454030(param_2);
+  if (iVar2 == 0) {
+    return 0;
+  }
+  bVar1 = *(byte *)(iVar2 + 0xb);
+  if ((bVar1 & 2) != 0) {
+    if ((bVar1 & 0x10) != 0) {
+      iVar2 = func_0x00453890(unaff_retaddr);
+      return iVar2;
+    }
+    iVar2 = func_0x00453890(unaff_retaddr);
+    return iVar2;
+  }
+  if ((bVar1 & 0x20) != 0) {
+    return iVar2 + 4;
+  }
+  if ((bVar1 & 0x10) != 0) {
+    return in_stack_0000001c + *(int *)(iVar2 + 4);
+  }
+  return *(int *)(iVar2 + 4);
+}
+
+
+ASSEMBLY AND REFERENCES
+00454190 MOV EDX,dword ptr [ESP + 0x4]
+00454194 LEA EAX,[ESP + 0x4]
+00454198 PUSH EAX
+00454199 PUSH EDX
+0045419a CALL 0x00454030
+  UNCONDITIONAL_CALL -> 00454030
+0045419f TEST EAX,EAX
+004541a1 JZ 0x00454204
+  CONDITIONAL_JUMP -> 00454204
+004541a3 MOV CL,byte ptr [EAX + 0xb]
+004541a6 TEST CL,0x2
+004541a9 JZ 0x004541d9
+  CONDITIONAL_JUMP -> 004541d9
+004541ab TEST CL,0x10
+004541ae JZ 0x004541c9
+  CONDITIONAL_JUMP -> 004541c9
+004541b0 MOV ECX,dword ptr [ESP + 0x4]
+004541b4 MOV EDX,dword ptr [EAX + 0x4]
+004541b7 MOV ECX,dword ptr [ECX + 0x18]
+004541ba ADD ECX,EDX
+004541bc MOV EDX,dword ptr [ESP + 0x8]
+004541c0 PUSH EDX
+004541c1 CALL 0x00453890
+  UNCONDITIONAL_CALL -> 00453890
+004541c6 RET 0x8
+004541c9 MOV EDX,dword ptr [ESP + 0x8]
+004541cd MOV ECX,dword ptr [EAX + 0x4]
+004541d0 PUSH EDX
+004541d1 CALL 0x00453890
+  UNCONDITIONAL_CALL -> 00453890
+004541d6 RET 0x8
+004541d9 TEST CL,0x20
+004541dc JZ 0x004541e6
+  CONDITIONAL_JUMP -> 004541e6
+004541de LEA ECX,[EAX + 0x4]
+004541e1 MOV EAX,ECX
+004541e3 RET 0x8
+004541e6 TEST CL,0x10
+004541e9 JZ 0x004541fc
+  CONDITIONAL_JUMP -> 004541fc
+004541eb MOV ECX,dword ptr [ESP + 0x4]
+004541ef MOV EDX,dword ptr [EAX + 0x4]
+004541f2 MOV ECX,dword ptr [ECX + 0x18]
+004541f5 ADD ECX,EDX
+004541f7 MOV EAX,ECX
+004541f9 RET 0x8
+004541fc MOV ECX,dword ptr [EAX + 0x4]
+004541ff MOV EAX,ECX
+00454201 RET 0x8
+00454204 XOR EAX,EAX
+00454206 RET 0x8
+00454810 MOV ECX,dword ptr [ECX + 0x4]
+00454813 TEST ECX,ECX
+00454815 JZ 0x0045481c
+  CONDITIONAL_JUMP -> 0045481c
+00454817 JMP 0x00454190
+  UNCONDITIONAL_JUMP -> 00454190
+0045481c XOR EAX,EAX
+0045481e RET 0x8
+
+ENTRY XREFS (bounded to decoded seeds)

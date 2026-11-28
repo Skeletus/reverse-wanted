@@ -1,0 +1,9 @@
+# Physics diagnostics
+
+With NFS_MW_PROFILE_DIR enabled, props.tick records body and awake counts, candidates that survived the swept bounds test, candidate pairs with a narrowphase hit, resolved impacts and prop/world contacts. It also records rejected body IDs, residency blocks, and current fragment and particle counts at the report boundary. props.impact records each resolved ID, impulse, relative normal speed, solver iteration count and release flag. The existing drive.step, frame, collision.snapshot and drive.context rows provide timing, static collision counters and streaming context.
+
+The current tick trace also includes contact-shape counts, world-shape counts, pending render updates, queued effect requests and IDs with nonfinite body components. `render.resources` records live mesh vertex/index/model buffer bytes, streamed GPU payload, pending reserved payload and particle texture cache entries. Buffer payload excludes texture allocations, HUD, render targets and driver overhead.
+
+The stress trace checks unique body IDs and finite position, velocity, angular velocity and quaternion values every tick. Reports record contact archetype counts to distinguish simultaneous contacts from sequential hits. The original-placement loop requires contact with the selected registration. Testing Grounds acceptance additionally requires actual floor contacts through its installed-asset regression and rejects cones or pylons below the authored surface.
+
+The writer flushes periodically. Its bounded queue can drop records under load, and the newest buffered data can be lost on hard termination. The external process log survives child exit. Prop counters cover this vehicle/prop kernel and do not represent a complete manifold or audio inventory. The stress harness verifies unique dynamic IDs and finite body state every tick, validates the same affine invariants as the renderer, and records ECS identity counts before and after Stop.

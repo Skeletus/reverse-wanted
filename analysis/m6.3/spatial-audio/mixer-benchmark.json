@@ -1,0 +1,14 @@
+{
+  "fixture": "Idle environmental PCM mixer, original Stich_Collision_MB.abk",
+  "compiler": "rustc --edition=2021 -C opt-level=3, Windows x86-64",
+  "measurement": "Each elapsed-time sample renders 48,000 stereo frames through 100 buffers. Working set is sampled after timing. The BMW renderer and the audio device are outside this fixture.",
+  "runner": "crates/rockport-runtime/examples/m63_environment_mix_bench.rs",
+  "comparison": "A matching standalone harness compiled the saved pre-change and final environmental renderer sources with the same compiler settings. Both executables ran consecutively in the order shown while other system activity continued.",
+  "samples_per_process": 60,
+  "run_order": [
+    { "version": "before", "median_ns": 4176500, "p95_ns": 18848800, "working_set_bytes": 63205376 },
+    { "version": "after", "median_ns": 831700, "p95_ns": 1779200, "working_set_bytes": 12472320 },
+    { "version": "after", "median_ns": 803700, "p95_ns": 1253100, "working_set_bytes": 12472320 },
+    { "version": "before", "median_ns": 3904000, "p95_ns": 5185800, "working_set_bytes": 63205376 }
+  ]
+}

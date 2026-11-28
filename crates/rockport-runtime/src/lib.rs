@@ -3,15 +3,15 @@ mod audio;
 mod audio_assets;
 mod audio_bank_mix;
 mod audio_engine_bank;
+pub mod audio_environment;
 pub mod audio_environment_bank;
 pub mod audio_environment_event;
-pub mod audio_environment;
-pub mod destruction;
-pub mod prop_effect_dispatch;
 mod audio_ginsu;
 mod audio_mix;
 mod audio_native;
 mod audio_output;
+pub mod destruction;
+pub mod prop_effect_dispatch;
 pub use audio_output::MasterGain;
 mod audio_scenarios;
 mod audio_shift;
@@ -56,7 +56,8 @@ pub fn run_cli() -> Result<(), Box<dyn std::error::Error>> {
         cli::run()
     }
 }
-pub mod props;
-pub mod fragment_effects;
 pub mod environment_particles;
+pub mod fragment_effects;
 mod particle_render;
+pub mod props;
+pub mod testing_grounds;

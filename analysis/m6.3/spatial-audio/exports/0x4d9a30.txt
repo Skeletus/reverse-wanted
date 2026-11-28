@@ -1,0 +1,211 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 004d9a30
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[004d9a30, 004d9b74]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+int * __thiscall M5_0x4d9a30(int param_1,int param_2)
+
+{
+  int *piVar1;
+  undefined8 uVar2;
+  int iVar3;
+  int *piVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  
+  piVar1 = *(int **)(param_1 + 0x10);
+  if (piVar1 != (int *)0x0) {
+    piVar4 = piVar1;
+    do {
+      if ((*(uint *)(param_2 + 0xec) & 2) != 2) break;
+      if ((((((char)piVar4[0xe] != '\0') &&
+            (iVar3 = piVar4[0x11],
+            (float)(_DAT_00925ae8 - *(int *)(iVar3 + 0x80)) * _DAT_00890984 <= _DAT_008910f0)) &&
+           ((*(uint *)(iVar3 + 0xec) & 2) != 0)) && ((*(uint *)(iVar3 + 0xec) & 0x200) == 0)) &&
+         (((float)*(int *)(param_2 + 0xd4) <= _DAT_00897d78 ||
+          (_DAT_00897d78 <= (float)*(int *)(iVar3 + 0xd4))))) {
+        if ((*(int *)(param_2 + 0x104) == *(int *)(iVar3 + 0x104)) &&
+           (*(int *)(param_2 + 0x108) == *(int *)(iVar3 + 0x108))) {
+          return (int *)0x0;
+        }
+        if ((*(int *)(param_2 + 0x104) == *(int *)(iVar3 + 0x108)) &&
+           (*(int *)(param_2 + 0x108) == *(int *)(iVar3 + 0x104))) {
+          return (int *)0x0;
+        }
+      }
+      piVar4 = (int *)piVar4[1];
+    } while (piVar4 != (int *)0x0);
+  }
+  for (; piVar1 != (int *)0x0; piVar1 = (int *)piVar1[1]) {
+    if ((char)piVar1[0xe] == '\0') {
+      return piVar1;
+    }
+  }
+  uVar5 = M5_0x4d9960(param_2);
+  iVar3 = (int)((ulonglong)uVar5 >> 0x20);
+  uVar2 = 0xb;
+  while( true ) {
+    piVar1 = (int *)((ulonglong)uVar2 >> 0x20);
+    if (iVar3 == 0) break;
+    if (*(char *)(iVar3 + 0x38) != '\0') {
+      uVar6 = M5_0x4d9960(*(undefined4 *)(iVar3 + 0x44));
+      iVar3 = (int)((ulonglong)uVar6 >> 0x20);
+      if ((int)uVar6 < (int)uVar2) {
+        uVar2 = uVar6;
+      }
+    }
+    iVar3 = *(int *)(iVar3 + 4);
+  }
+  if ((int)uVar5 <= (int)uVar2) {
+    return (int *)0x0;
+  }
+  (**(code **)(*piVar1 + 0x1c))();
+  return piVar1;
+}
+
+
+ASSEMBLY AND REFERENCES
+004d9a30 PUSH ECX
+004d9a31 MOV EDX,dword ptr [ECX + 0x10]
+004d9a34 PUSH EBX
+004d9a35 MOV EBX,dword ptr [ESP + 0xc]
+004d9a39 PUSH EBP
+004d9a3a PUSH ESI
+004d9a3b PUSH EDI
+004d9a3c MOV EDI,EDX
+004d9a3e TEST EDI,EDI
+004d9a40 JZ 0x004d9b06
+  CONDITIONAL_JUMP -> 004d9b06
+004d9a46 MOV EBP,dword ptr [EBX + 0xec]
+004d9a4c AND EBP,0x2
+004d9a4f MOV dword ptr [ESP + 0x10],EBP
+004d9a53 CMP EBP,0x2
+004d9a56 JNZ 0x004d9b06
+  CONDITIONAL_JUMP -> 004d9b06
+004d9a5c MOV AL,byte ptr [EDI + 0x38]
+004d9a5f TEST AL,AL
+004d9a61 JZ 0x004d9afb
+  CONDITIONAL_JUMP -> 004d9afb
+004d9a67 MOV ECX,dword ptr [EDI + 0x44]
+004d9a6a MOV EAX,[0x00925ae8]
+  READ -> 00925ae8
+004d9a6f SUB EAX,dword ptr [ECX + 0x80]
+004d9a75 MOV dword ptr [ESP + 0x18],EAX
+004d9a79 FILD dword ptr [ESP + 0x18]
+004d9a7d FMUL float ptr [0x00890984]
+  READ -> 00890984
+004d9a83 FCOMP float ptr [0x008910f0]
+  READ -> 008910f0
+004d9a89 FNSTSW AX
+004d9a8b TEST AH,0x41
+004d9a8e JZ 0x004d9afb
+  CONDITIONAL_JUMP -> 004d9afb
+004d9a90 MOV EAX,dword ptr [ECX + 0xec]
+004d9a96 TEST AL,0x2
+004d9a98 JZ 0x004d9afb
+  CONDITIONAL_JUMP -> 004d9afb
+004d9a9a TEST AH,0x2
+004d9a9d JNZ 0x004d9afb
+  CONDITIONAL_JUMP -> 004d9afb
+004d9a9f FILD dword ptr [EBX + 0xd4]
+004d9aa5 FCOMP float ptr [0x00897d78]
+  READ -> 00897d78
+004d9aab FNSTSW AX
+004d9aad TEST AH,0x41
+004d9ab0 JNZ 0x004d9ac5
+  CONDITIONAL_JUMP -> 004d9ac5
+004d9ab2 FILD dword ptr [ECX + 0xd4]
+004d9ab8 FCOMP float ptr [0x00897d78]
+  READ -> 00897d78
+004d9abe FNSTSW AX
+004d9ac0 TEST AH,0x5
+004d9ac3 JNP 0x004d9afb
+  CONDITIONAL_JUMP -> 004d9afb
+004d9ac5 MOV ESI,dword ptr [ECX + 0x104]
+004d9acb MOV EAX,dword ptr [EBX + 0x104]
+004d9ad1 CMP EAX,ESI
+004d9ad3 JNZ 0x004d9aeb
+  CONDITIONAL_JUMP -> 004d9aeb
+004d9ad5 MOV EBP,dword ptr [EBX + 0x108]
+004d9adb CMP EBP,dword ptr [ECX + 0x108]
+004d9ae1 JZ 0x004d9b6b
+  CONDITIONAL_JUMP -> 004d9b6b
+004d9ae7 MOV EBP,dword ptr [ESP + 0x10]
+004d9aeb CMP EAX,dword ptr [ECX + 0x108]
+004d9af1 JNZ 0x004d9afb
+  CONDITIONAL_JUMP -> 004d9afb
+004d9af3 CMP dword ptr [EBX + 0x108],ESI
+004d9af9 JZ 0x004d9b6b
+  CONDITIONAL_JUMP -> 004d9b6b
+004d9afb MOV EDI,dword ptr [EDI + 0x4]
+004d9afe TEST EDI,EDI
+004d9b00 JNZ 0x004d9a53
+  CONDITIONAL_JUMP -> 004d9a53
+004d9b06 MOV EAX,EDX
+004d9b08 TEST EAX,EAX
+004d9b0a JZ 0x004d9b1e
+  CONDITIONAL_JUMP -> 004d9b1e
+004d9b0c LEA ESP,[ESP]
+004d9b10 MOV CL,byte ptr [EAX + 0x38]
+004d9b13 TEST CL,CL
+004d9b15 JZ 0x004d9b6d
+  CONDITIONAL_JUMP -> 004d9b6d
+004d9b17 MOV EAX,dword ptr [EAX + 0x4]
+004d9b1a TEST EAX,EAX
+004d9b1c JNZ 0x004d9b10
+  CONDITIONAL_JUMP -> 004d9b10
+004d9b1e PUSH EBX
+004d9b1f CALL 0x004d9960
+  UNCONDITIONAL_CALL -> 004d9960
+004d9b24 ADD ESP,0x4
+004d9b27 XOR EDI,EDI
+004d9b29 TEST EDX,EDX
+004d9b2b MOV EBX,EAX
+004d9b2d MOV ESI,0xb
+004d9b32 JZ 0x004d9b56
+  CONDITIONAL_JUMP -> 004d9b56
+004d9b34 MOV AL,byte ptr [EDX + 0x38]
+004d9b37 TEST AL,AL
+004d9b39 JZ 0x004d9b4f
+  CONDITIONAL_JUMP -> 004d9b4f
+004d9b3b MOV ECX,dword ptr [EDX + 0x44]
+004d9b3e PUSH ECX
+004d9b3f CALL 0x004d9960
+  UNCONDITIONAL_CALL -> 004d9960
+004d9b44 ADD ESP,0x4
+004d9b47 CMP ESI,EAX
+004d9b49 JLE 0x004d9b4f
+  CONDITIONAL_JUMP -> 004d9b4f
+004d9b4b MOV EDI,EDX
+004d9b4d MOV ESI,EAX
+004d9b4f MOV EDX,dword ptr [EDX + 0x4]
+004d9b52 TEST EDX,EDX
+004d9b54 JNZ 0x004d9b34
+  CONDITIONAL_JUMP -> 004d9b34
+004d9b56 CMP EBX,ESI
+004d9b58 JLE 0x004d9b6b
+  CONDITIONAL_JUMP -> 004d9b6b
+004d9b5a MOV EDX,dword ptr [EDI]
+004d9b5c MOV ECX,EDI
+004d9b5e CALL dword ptr [EDX + 0x1c]
+004d9b61 MOV EAX,EDI
+004d9b63 POP EDI
+004d9b64 POP ESI
+004d9b65 POP EBP
+004d9b66 POP EBX
+004d9b67 POP ECX
+004d9b68 RET 0x4
+004d9b6b XOR EAX,EAX
+004d9b6d POP EDI
+004d9b6e POP ESI
+004d9b6f POP EBP
+004d9b70 POP EBX
+004d9b71 POP ECX
+004d9b72 RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)

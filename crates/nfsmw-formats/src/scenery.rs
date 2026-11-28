@@ -234,19 +234,19 @@ mod tests {
     #[test]
     fn original_placement_view_masks_distinguish_player_and_auxiliary_views() {
         // Player views 1/2 unconditionally carry mask 0x12 (4fae40).
-        assert!(!placement_visible_in_view(0x0008_8042,0x12)); // Highlands RFL
-        assert!(!placement_visible_in_view(0x0000_8042,0x12)); // Highway 4 RFL
-        assert!(placement_visible_in_view(0x2000_02e0,0x12)); // authored road
-        assert!(placement_visible_in_view(0,0x12)); // no name-based rejection
-        assert!(!placement_visible_in_view(0x10,0x12));
+        assert!(!placement_visible_in_view(0x0008_8042, 0x12)); // Highlands RFL
+        assert!(!placement_visible_in_view(0x0000_8042, 0x12)); // Highway 4 RFL
+        assert!(placement_visible_in_view(0x2000_02e0, 0x12)); // authored road
+        assert!(placement_visible_in_view(0, 0x12)); // no name-based rejection
+        assert!(!placement_visible_in_view(0x10, 0x12));
         // Required-present bit 0x20 and the native 0x40/0x08000000 alias
         // are independent of player-view rejection bits.
-        assert!(!placement_visible_in_view(0,0x20));
-        assert!(placement_visible_in_view(0x20,0x20));
-        assert!(placement_visible_in_view(0x40,0x0800_0040));
-        assert!(placement_visible_in_view(0x0800_0000,0x0800_0040));
-        assert!(!placement_visible_in_view(0,0x40));
-        assert!(placement_visible_in_view(0x0000_8042,0x40));
+        assert!(!placement_visible_in_view(0, 0x20));
+        assert!(placement_visible_in_view(0x20, 0x20));
+        assert!(placement_visible_in_view(0x40, 0x0800_0040));
+        assert!(placement_visible_in_view(0x0800_0000, 0x0800_0040));
+        assert!(!placement_visible_in_view(0, 0x40));
+        assert!(placement_visible_in_view(0x0000_8042, 0x40));
     }
     fn chunk(id: u32, payload: &[u8]) -> Vec<u8> {
         let mut bytes = id.to_le_bytes().to_vec();

@@ -310,7 +310,13 @@ mod tests {
     #[ignore = "requires an accessible system audio output device"]
     fn installed_default_device_runs_nonblocking_callbacks() {
         let output = Output::start(|_| Ok(Silence)).unwrap();
-        std::thread::sleep(std::time::Duration::from_millis(250));
+        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(3);
+        while output.stats.frames.load(Ordering::Relaxed) == 0
+            && output.stats.errors.load(Ordering::Relaxed) == 0
+            && std::time::Instant::now() < deadline
+        {
+            std::thread::sleep(std::time::Duration::from_millis(20));
+        }
         let frames = output.stats.frames.load(Ordering::Relaxed);
         println!(
             "{}, frames{}, callback_max_ns{}, overruns{}",

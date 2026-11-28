@@ -1,0 +1,35 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 006874e0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[006874e0, 006874f3]]
+Type provenance: No analyst type refinements
+
+
+undefined * __fastcall M5_0x6874e0(int param_1)
+
+{
+  undefined *puVar1;
+  
+  if (*(int **)(param_1 + -0x34) != (int *)0x0) {
+                    /* WARNING: Could not recover jumptable at 0x006874eb. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+    puVar1 = (undefined *)(**(code **)(**(int **)(param_1 + -0x34) + 0x20))();
+    return puVar1;
+  }
+  return &UNK_008a2fb4;
+}
+
+
+ASSEMBLY AND REFERENCES
+006874e0 MOV EAX,dword ptr [ECX + -0x34]
+006874e3 TEST EAX,EAX
+006874e5 JZ 0x006874ee
+  CONDITIONAL_JUMP -> 006874ee
+006874e7 MOV ECX,EAX
+006874e9 MOV EAX,dword ptr [ECX]
+006874eb JMP dword ptr [EAX + 0x20]
+006874ee MOV EAX,0x8a2fb4
+006874f3 RET
+
+ENTRY XREFS (bounded to decoded seeds)

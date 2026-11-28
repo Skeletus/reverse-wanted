@@ -47,7 +47,10 @@ fn publish_headless(stream: &mut crate::streaming::Streaming) {
         .iter()
         .filter_map(|u| match u {
             SceneUpdate::Load { id, .. } | SceneUpdate::PreparedLoad { id, .. } => Some(*id),
-            SceneUpdate::Unload { .. } | SceneUpdate::Visibility { .. } | SceneUpdate::InstanceTransforms { .. } | SceneUpdate::Particles { .. } => None,
+            SceneUpdate::Unload { .. }
+            | SceneUpdate::Visibility { .. }
+            | SceneUpdate::InstanceTransforms { .. }
+            | SceneUpdate::Particles { .. } => None,
         })
         .collect();
     stream.mark_visual_ready(&ids);
@@ -72,26 +75,33 @@ pub(crate) fn run(root: &Path, destination: &Path, options: Options) -> Result<(
         "sector,status,decode_ms,meshes,vertices,indices,source_payload_bytes,error"
     )?;
     let mut decode_failures = 0;
-    let mut limitations = std::io::BufWriter::new(std::fs::File::create(destination.join("instance-exclusions-and-material-limitations.tsv"))?);
+    let mut limitations = std::io::BufWriter::new(std::fs::File::create(
+        destination.join("instance-exclusions-and-material-limitations.tsv"),
+    )?);
     writeln!(limitations, "disk_sector\tdiagnostic")?;
     for sector in &inventory {
         let start = Instant::now();
         match loader.load(sector.id) {
             Ok((scene, report, _)) => {
-                for line in report.lines().filter(|l| l.contains("omitted") || l.contains("not submitted") || l.contains("unresolved primary") || l.contains("lower-detail fallback")) {
+                for line in report.lines().filter(|l| {
+                    l.contains("omitted")
+                        || l.contains("not submitted")
+                        || l.contains("unresolved primary")
+                        || l.contains("lower-detail fallback")
+                }) {
                     writeln!(limitations, "{}\t{}", sector.id, line.replace('\t', " "))?;
                 }
                 writeln!(
-                audit,
-                "{},ok,{},{},{},{},{},",
-                sector.id,
-                start.elapsed().as_millis(),
-                scene.meshes.len(),
-                scene.meshes.iter().map(|m| m.vertices.len()).sum::<usize>(),
-                scene.meshes.iter().map(|m| m.indices.len()).sum::<usize>(),
-                nfsmw_render::scene_payload_bytes(&scene)
-            )?;
-            },
+                    audit,
+                    "{},ok,{},{},{},{},{},",
+                    sector.id,
+                    start.elapsed().as_millis(),
+                    scene.meshes.len(),
+                    scene.meshes.iter().map(|m| m.vertices.len()).sum::<usize>(),
+                    scene.meshes.iter().map(|m| m.indices.len()).sum::<usize>(),
+                    nfsmw_render::scene_payload_bytes(&scene)
+                )?;
+            }
             Err(error) => {
                 decode_failures += 1;
                 eprintln!("Full-world visual decode sector {}: {error}", sector.id);

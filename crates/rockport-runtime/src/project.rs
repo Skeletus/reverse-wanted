@@ -96,8 +96,14 @@ pub fn prepare(
             }
         }
     }
-    let (mut scene, mut driver, _) =
-        drive::load_at(root, spawn).map_err(|e| format!("spawn/world validation: {e}"))?;
+    let kind = document.scene_kind().ok_or("Unsupported scene profile")?;
+    let testing = kind == rockport_document::SceneKind::PropTestingGrounds;
+    if testing && spawn.is_none() {
+        spawn = Some((crate::testing_grounds::SPAWN_POSITION, 0.));
+    }
+    let (authored_props, prop_diagnostics) = crate::project_props::prepare(document, catalog);
+    let (mut scene, mut driver, _) = drive::load_world(root, spawn, kind, &authored_props)
+        .map_err(|e| format!("spawn/world validation: {e}"))?;
     driver.set_recording_projection(true);
     driver
         .vehicle
@@ -129,9 +135,40 @@ pub fn prepare(
             }
         }
     }
-    driver.enable_rockport(root, &mut scene)?;
-    let (authored_props, prop_diagnostics) = crate::project_props::prepare(document, catalog);
+    if !testing {
+        driver.enable_rockport(root, &mut scene)?;
+    }
     diagnostics.extend(prop_diagnostics);
+    if testing {
+        let targets = document
+            .layers
+            .values()
+            .filter(|layer| layer.include_in_play)
+            .flat_map(|layer| &layer.entities)
+            .filter(|entity| {
+                entity
+                    .extra
+                    .get("impact_target")
+                    .and_then(|value| value.as_bool())
+                    == Some(true)
+            });
+        for target in targets.take(1) {
+            let asset = target
+                .components
+                .get(PROP)
+                .or_else(|| target.components.get(VISUAL))
+                .and_then(|component| component.value().ok())
+                .and_then(|value| value["asset"].as_str().map(str::to_owned));
+            if let Some(asset) = asset {
+                let body_id = authored_props
+                    .iter()
+                    .find(|(id, _)| *id == target.id)
+                    .map_or(0, |(_, prop)| prop.identity.registration_offset as u64);
+                driver.props.impact_test =
+                    Some(crate::testing_grounds::ImpactTest::new(asset, body_id));
+            }
+        }
+    }
     driver.props.add_authored(authored_props);
     let colliders = crate::project_colliders::prepare(root, document);
     diagnostics.retain(|d| d.code != "collider.not_implemented");
@@ -195,8 +232,12 @@ pub fn entity_scene(
         .map(Some)
 }
 /// Own visual residency never participates in Rockport native scene visibility.
+struct ResidentVisual {
+    id: u32,
+    bytes: u64,
+}
 pub struct LayerVisuals {
-    resident: std::collections::BTreeMap<uuid::Uuid, u32>,
+    resident: std::collections::BTreeMap<uuid::Uuid, ResidentVisual>,
     next: u32,
     revision: u64,
 }
@@ -222,8 +263,8 @@ impl LayerVisuals {
         let mut errors = Vec::new();
         let changed = self.revision != revision;
         if changed {
-            for (_, id) in std::mem::take(&mut self.resident) {
-                updates.push(SceneUpdate::Unload { id });
+            for (_, resident) in std::mem::take(&mut self.resident) {
+                updates.push(SceneUpdate::Unload { id: resident.id });
             }
             self.revision = revision;
         }
@@ -249,29 +290,38 @@ impl LayerVisuals {
                 if !(play && prop) && Vec3::from(entity.position()).distance(eye) > limit {
                     continue;
                 }
-                match entity_scene(entity, catalog) {
-                    Ok(Some(scene)) => {
-                        bytes += nfsmw_render::scene_payload_bytes(&scene);
-                        if bytes > 64 * 1024 * 1024 {
-                            errors.push("Custom visual budget exceeded (64 MiB payload); remaining objects not rendered".into());
+                // GPU ownership and its payload size survive until revision or
+                // eviction. Reopening the original sector here would decode an
+                // already resident prop on every editor/standalone frame.
+                let (payload, scene) = if let Some(resident) = self.resident.get(&entity.id) {
+                    (resident.bytes, None)
+                } else {
+                    match entity_scene(entity, catalog) {
+                        Ok(Some(scene)) => (nfsmw_render::scene_payload_bytes(&scene), Some(scene)),
+                        Ok(None) => continue,
+                        Err(error) => {
+                            errors.push(error);
                             continue;
                         }
-                        wanted.insert(entity.id);
-                        if !self.resident.contains_key(&entity.id) {
-                            let id = if prop {
-                                prop_draw_ids[&entity.id]
-                            } else {
-                                let id = self.next;
-                                self.next =
-                                    self.next.checked_add(1).expect("visual handle exhausted");
-                                id
-                            };
-                            self.resident.insert(entity.id, id);
-                            updates.push(SceneUpdate::Load { id, scene });
-                        }
                     }
-                    Ok(None) => {}
-                    Err(e) => errors.push(e),
+                };
+                bytes += payload;
+                if bytes > 64 * 1024 * 1024 {
+                    errors.push("Custom visual budget exceeded (64 MiB payload); remaining objects not rendered".into());
+                    continue;
+                }
+                wanted.insert(entity.id);
+                if let Some(scene) = scene {
+                    let id = if prop {
+                        prop_draw_ids[&entity.id]
+                    } else {
+                        let id = self.next;
+                        self.next = self.next.checked_add(1).expect("visual handle exhausted");
+                        id
+                    };
+                    self.resident
+                        .insert(entity.id, ResidentVisual { id, bytes: payload });
+                    updates.push(SceneUpdate::Load { id, scene });
                 }
             }
         }
@@ -282,8 +332,8 @@ impl LayerVisuals {
             .copied()
             .collect();
         for entity in evict {
-            if let Some(id) = self.resident.remove(&entity) {
-                updates.push(SceneUpdate::Unload { id });
+            if let Some(resident) = self.resident.remove(&entity) {
+                updates.push(SceneUpdate::Unload { id: resident.id });
             }
         }
         (updates, errors)
@@ -296,6 +346,7 @@ struct ProjectDriver {
     catalog: Catalog,
     visuals: LayerVisuals,
 }
+
 impl nfsmw_render::Driver for ProjectDriver {
     fn reset(&mut self) {
         self.driver.reset();
@@ -326,6 +377,9 @@ impl nfsmw_render::Driver for ProjectDriver {
     }
     fn residency_scene_updates(&self) -> Vec<SceneUpdate> {
         self.driver.residency_scene_updates()
+    }
+    fn rendered_props(&mut self, instances: &[(u32, usize)]) {
+        self.driver.rendered_props(instances);
     }
     fn take_scene_updates(&mut self) -> Vec<SceneUpdate> {
         let mut updates = self.driver.take_scene_updates();
@@ -447,4 +501,58 @@ pub fn run_cli(args: &[String]) -> Result<(), Box<dyn std::error::Error>> {
         crate::session::SessionDriver::new(driver, &session_document)?,
         false,
     )
+}
+
+#[cfg(test)]
+mod visual_residency_tests {
+    use super::*;
+    use rockport_assets::catalog::CatalogEntry;
+
+    #[test]
+    fn resident_visual_does_not_redecode_and_revision_releases_ownership() {
+        let mut catalog = Catalog {
+            entries: vec![CatalogEntry {
+                id: "fixture/visual".into(),
+                name: "resident visual".into(),
+                original: None,
+                prop: None,
+                bounds: [Vec3::ZERO, Vec3::ONE],
+                meshes: crate::testing_grounds::terrain().0.meshes,
+            }],
+        };
+        let mut document = Document::default();
+        let lane = document.add_layer("visuals");
+        let entity =
+            crate::testing_grounds::asset_entity(&catalog.entries[0], "resident".into(), 0., 0.);
+        let entity_id = entity.id;
+        document
+            .layers
+            .get_mut(&lane)
+            .unwrap()
+            .entities
+            .push(entity);
+        let mut visuals = LayerVisuals::default();
+        let (updates, errors) = visuals.update(&document, &catalog, Vec3::ZERO, false, 0);
+        assert!(errors.is_empty());
+        assert!(matches!(updates.as_slice(), [SceneUpdate::Load { .. }]));
+        let resident = &visuals.resident[&entity_id];
+        let draw_id = resident.id;
+        assert!(resident.bytes > 0);
+
+        // A second decode would fail now. Existing GPU ownership must not
+        // depend on reopening the source until the document changes.
+        catalog.entries[0].meshes.clear();
+        for _ in 0..10 {
+            let (updates, errors) = visuals.update(&document, &catalog, Vec3::ZERO, false, 0);
+            assert!(updates.is_empty());
+            assert!(errors.is_empty());
+        }
+        let (updates, errors) = visuals.update(&document, &catalog, Vec3::X * 600., false, 0);
+        assert!(updates.is_empty());
+        assert!(errors.is_empty());
+        let (updates, errors) = visuals.update(&document, &catalog, Vec3::ZERO, false, 1);
+        assert!(matches!(updates.as_slice(), [SceneUpdate::Unload { id }] if *id == draw_id));
+        assert_eq!(errors.len(), 1);
+        assert!(visuals.resident.is_empty());
+    }
 }

@@ -1,0 +1,64 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 0081fb38
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[0081fb38, 0081fb86]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void M5_0x81fb38(float *param_1,float param_2,float param_3,float param_4)
+
+{
+  float fVar1;
+  float10 fVar2;
+  
+  fVar1 = ((param_4 * _DAT_008c5c94 - param_3 * _DAT_008c5c94) /
+          (param_2 * _DAT_008c5c94 - param_3 * _DAT_008c5c94)) * _DAT_00891654;
+  fVar2 = (float10)M5_0x8243c5(fVar1);
+  *param_1 = (float)fVar2;
+  fVar2 = (float10)M5_0x824349(fVar1);
+  param_1[1] = (float)fVar2;
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+0081fb38 PUSH EBP
+0081fb39 MOV EBP,ESP
+0081fb3b FLD float ptr [0x008c5c94]
+  READ -> 008c5c94
+0081fb41 PUSH ESI
+0081fb42 FLD float ptr [EBP + 0x10]
+0081fb45 PUSH ECX
+0081fb46 FMUL ST1
+0081fb48 FLD float ptr [EBP + 0x14]
+0081fb4b FMUL ST2
+0081fb4d FSUB ST0,ST1
+0081fb4f FLD float ptr [EBP + 0xc]
+0081fb52 FMUL ST3
+0081fb54 FSUB ST0,ST2
+0081fb56 FDIVP
+0081fb58 FMUL float ptr [0x00891654]
+  READ -> 00891654
+0081fb5e FSTP float ptr [EBP + 0x10]
+0081fb61 FSTP ST0
+0081fb63 FSTP ST0
+0081fb65 FLD float ptr [EBP + 0x10]
+0081fb68 FSTP float ptr [ESP]
+0081fb6b CALL 0x008243c5
+  UNCONDITIONAL_CALL -> 008243c5
+0081fb70 MOV ESI,dword ptr [EBP + 0x8]
+0081fb73 FSTP float ptr [ESI]
+0081fb75 FLD float ptr [EBP + 0x10]
+0081fb78 FSTP float ptr [ESP]
+0081fb7b CALL 0x00824349
+  UNCONDITIONAL_CALL -> 00824349
+0081fb80 POP ECX
+0081fb81 FSTP float ptr [ESI + 0x4]
+0081fb84 POP ESI
+0081fb85 POP EBP
+0081fb86 RET
+
+ENTRY XREFS (bounded to decoded seeds)

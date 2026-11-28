@@ -6,6 +6,7 @@ use std::{collections::BTreeMap, error::Error, path::Path};
 
 type Result<T> = std::result::Result<T, Box<dyn Error>>;
 pub const KEYS: [u32; 3] = [0x0384_c271, 0x8aa1_2c5f, 0xc967_8ba8];
+pub const WATER_KEYS: [u32; 3] = [0x0384_c271, 0xa8f0_5a25, 0xcd72_1cc9];
 
 #[derive(Clone, Debug)]
 pub struct ParticleTexture {
@@ -30,15 +31,55 @@ pub fn load(root: &Path) -> Result<BTreeMap<u32, ParticleTexture>> {
 }
 
 pub fn decode(bytes: &[u8]) -> Result<BTreeMap<u32, ParticleTexture>> {
+    decode_selected(bytes, &KEYS)
+}
+
+pub fn load_water(root: &Path) -> Result<BTreeMap<u32, ParticleTexture>> {
+    let path = root.join("GLOBAL/InGameB.bun");
+    if path.metadata()?.len() > 32 * 1024 * 1024 {
+        return Err("particle texture carrier exceeds cap".into());
+    }
+    decode_water(&std::fs::read(path)?)
+}
+
+pub fn load_selected(root: &Path, keys: &[u32]) -> Result<BTreeMap<u32, ParticleTexture>> {
+    let path = root.join("GLOBAL/InGameB.bun");
+    if path.metadata()?.len() > 32 * 1024 * 1024 {
+        return Err("particle texture carrier exceeds cap".into());
+    }
+    decode_selected(&std::fs::read(path)?, keys)
+}
+pub fn load_coin(root: &Path) -> Result<BTreeMap<u32, ParticleTexture>> {
+    load_selected(root, &[0x8d746d76])
+}
+pub fn load_wood_dust(root: &Path) -> Result<BTreeMap<u32, ParticleTexture>> {
+    let path = root.join("GLOBAL/InGameB.bun");
+    if path.metadata()?.len() > 32 * 1024 * 1024 {
+        return Err("particle texture carrier exceeds cap".into());
+    }
+    decode_selected(&std::fs::read(path)?, &[0xfbbc7865])
+}
+pub fn decode_water(bytes: &[u8]) -> Result<BTreeMap<u32, ParticleTexture>> {
+    decode_selected(bytes, &WATER_KEYS)
+}
+
+fn decode_selected(bytes: &[u8], keys: &[u32]) -> Result<BTreeMap<u32, ParticleTexture>> {
     if bytes.len() > 32 * 1024 * 1024 {
         return Err("particle texture carrier exceeds cap".into());
     }
     let mut out = BTreeMap::new();
-    for t in plain_tpk::parse_selected_at(bytes, 0, Some(&KEYS), Limits::default())? {
+    for t in plain_tpk::parse_selected_at(bytes, 0, Some(keys), Limits::default())? {
         let expected = match t.key {
+            0x5799147d => ("FX_LEAF01_BLEND_ANIM", 64, 64, 1),
+            0xea4db8eb => ("FX_SPARK01_ADDITIVE_ANI", 64, 64, 2),
+            0xc55cfa87 => ("FX_SPARK01_ADDITIVE", 32, 32, 2),
+            0xfbbc7865 => ("FX_GRASS01_BLEND_ANIM", 64, 64, 1),
+            0x8d746d76 => ("FX_BEAN_BLEND", 32, 32, 1),
             0x0384_c271 => ("FX_SMK06_BLEND", 32, 32, 1),
             0x8aa1_2c5f => ("FX_GLASS01_BLEND_ANIM", 128, 128, 1),
             0xc967_8ba8 => ("FX_SPARK02_ADDITIVE", 32, 32, 2),
+            0xa8f0_5a25 => ("FX_WATER02_BLEND", 64, 64, 1),
+            0xcd72_1cc9 => ("FX_SPARK03_ADDITIVE", 32, 32, 2),
             _ => return Err("unexpected selected particle texture".into()),
         };
         let end = t
@@ -69,7 +110,7 @@ pub fn decode(bytes: &[u8]) -> Result<BTreeMap<u32, ParticleTexture>> {
             return Err("ambiguous original particle texture".into());
         }
     }
-    if out.len() != KEYS.len() {
+    if out.len() != keys.len() {
         return Err("missing original particle texture".into());
     }
     Ok(out)
@@ -103,5 +144,22 @@ mod tests {
         assert_eq!(textures[&0x0384_c271].descriptor_offset, 0x24c);
         assert_eq!(textures[&0x8aa1_2c5f].descriptor_offset, 0xc78);
         assert_eq!(textures[&0xc967_8ba8].descriptor_offset, 0x1340);
+    }
+
+    #[test]
+    #[ignore = "requires installed original assets via NFS_MW_ROOT"]
+    fn installed_water_textures_and_material_contract() {
+        let root = std::path::PathBuf::from(std::env::var_os("NFS_MW_ROOT").expect("NFS_MW_ROOT"));
+        let bytes = std::fs::read(root.join("GLOBAL/InGameB.bun")).unwrap();
+        let textures = decode_water(&bytes).unwrap();
+        assert_eq!(textures.len(), 3);
+        assert_eq!(textures[&0xa8f0_5a25].descriptor_offset, 3936);
+        assert_eq!(textures[&0xcd72_1cc9].descriptor_offset, 5176);
+        for t in textures.values() {
+            assert!(t.texture.rgba.chunks_exact(4).any(|p| p[3] != 0));
+            let mut changed = bytes.clone();
+            changed[t.descriptor_offset + 0x56] = 9;
+            assert!(decode_water(&changed).is_err());
+        }
     }
 }

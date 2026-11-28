@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import re
 import struct
 from pathlib import Path
 from inspect_m5_audio_mapping import carrier, load_hash, word
@@ -12,6 +13,8 @@ def main():
     parser = argparse.ArgumentParser(__doc__)
     parser.add_argument('--game-root', type=Path, default=Path('D:/NFS MW/Need for Speed Most Wanted 2005'))
     parser.add_argument('--output', type=Path, default=Path('analysis/m6.3/attributes/effect-dependencies.json'))
+    parser.add_argument('--effect', action='append', help='Original Effects collection name; repeatable')
+    parser.add_argument('--all-smackable', action='store_true', help='All effect references from original smackable arrays')
     args = parser.parse_args()
     _, a, v, rel, identity = carrier(args.game_root/'GLOBAL/attributes.bin')
     h = load_hash()
@@ -60,10 +63,46 @@ def main():
             row['fields'].append(field)
         return row
 
-    roots, records = [], {}
-    for name in ['cone_hit_car','cone_hit_world','smackable_break']:
-        cls, key = h('Effects'), h(name)
-        first = record(cls,key)
+    roots, records, unresolved = [], {}, []
+    effect_names = args.effect or ['cone_hit_car','cone_hit_world','smackable_break']
+    effect_keys = {h(name): name for name in effect_names}
+    if args.all_smackable:
+        original_names = {h(m.group().decode('ascii')): m.group().decode('ascii')
+                          for m in re.finditer(rb'[A-Za-z_][A-Za-z0-9_]{2,}', a)}
+        for section, slot in rel:
+            p = slot - 28
+            if section != 0 or p < 0 or p+32 > len(v) or word(v,p+4) != h('smackable'):
+                continue
+            count, prefix = word(v,p+12), word(v,p+24)
+            if count != word(v,p+20) or word(v,p+16) != 0 or count > 256 or prefix > 256:
+                continue
+            for q in range(p+32+4*prefix,p+32+4*prefix+12*count,12):
+                if word(v,q) not in (0x18915735,0xd9c6cdfd,0xe3167336):
+                    continue
+                target = rel.get((0,q+4))
+                if target is None:
+                    unresolved.append({'field_offset':q,'reason':'missing effect-array relocation'})
+                    continue
+                sec, at = target; buf = [v,a][sec]
+                n, cap, stride = struct.unpack_from('<HHI',buf,at)
+                if n > cap or n > 1024 or stride != 32 or at+8+n*stride > len(buf):
+                    unresolved.append({'field_offset':q,'reason':'unsupported effect-array framing'})
+                    continue
+                for index in range(n):
+                    row = at+8+index*stride
+                    cls, node = word(buf,row+12),word(buf,row+16)
+                    if cls == h('Effects') and node:
+                        effect_keys[node] = original_names.get(node)
+                    elif cls or node:
+                        unresolved.append({'field_offset':q,'class':f'{cls:08x}','node':f'{node:08x}',
+                                           'reason':'unknown reference class'})
+    for key, name in sorted(effect_keys.items()):
+        cls = h('Effects')
+        try:
+            first = record(cls,key)
+        except ValueError as error:
+            unresolved.append({'class':f'{cls:08x}','node':f'{key:08x}','reason':str(error)})
+            continue
         roots.append({'name':name,'class':f'{cls:08x}','node':f'{key:08x}'})
         queue = [(cls,key)]
         if 'layout' in first:
@@ -72,7 +111,12 @@ def main():
             cls,key = queue.pop()
             if not cls or not key or (cls,key) in records:
                 continue
-            row = record(cls,key); records[cls,key] = row
+            try:
+                row = record(cls,key)
+            except ValueError as error:
+                unresolved.append({'class':f'{cls:08x}','node':f'{key:08x}','reason':str(error)})
+                continue
+            records[cls,key] = row
             if int(row['parent'],16):queue.append((cls,int(row['parent'],16)))
     banks = []
     for path in sorted((args.game_root/'SOUND/IG_GLOBAL').glob('*.abk')):
@@ -81,7 +125,8 @@ def main():
            'native_class_name': {'source':str(args.game_root/'speed.exe'),
                'sha256':hashlib.sha256(exe).hexdigest(), 'file_offset':literal_offset,
                'va':'008ab3a0','literal':'Effects','vlt_hash':f'{h("Effects"):08x}'},
-           'effect_roots':roots, 'records':list(records.values()),
+           'effect_roots':roots, 'records':list(records.values()), 'unresolved':unresolved,
+           'scope':'all relocated smackable effect arrays' if args.all_smackable else 'explicit effect roots',
            'environmental_banks':banks,
            'limitations':['Effects is the verified class name; a sound-like event name alone does not prove audio behavior.',
               'Numeric arrays from FBFFB107 are not ABK sample indices without the native registry join.',

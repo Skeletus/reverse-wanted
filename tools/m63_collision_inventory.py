@@ -5,6 +5,7 @@ No byte-string hit is promoted to a physical classification. Only known framed
 layout; raw bytes are retained for subsequent interpretation.
 """
 from collections import Counter
+import argparse
 import csv
 import math
 import hashlib
@@ -12,8 +13,14 @@ import json
 from pathlib import Path
 import struct
 
-ROOT = Path(r"D:\NFS MW\Need for Speed Most Wanted 2005")
-OUT = Path(__file__).resolve().parents[1] / "analysis/m6.3/inventory"
+parser = argparse.ArgumentParser(__doc__)
+parser.add_argument('--game-root', type=Path, default=Path(r"D:\NFS MW\Need for Speed Most Wanted 2005"))
+parser.add_argument('--output-dir', type=Path, default=Path(__file__).resolve().parents[1] / "analysis/m6.3/inventory")
+args = parser.parse_args()
+ROOT = args.game_root.resolve()
+OUT = args.output_dir.resolve()
+if OUT == ROOT or ROOT in OUT.parents:
+    raise ValueError('output must be outside read-only original installation')
 KEYS = {"cone_visual": 0x574B391B, "cone_visual_lod": 0x574BC57C,
         "cone_model_raw_3c": 0xCC91DDBE, "additional_seed": 0x390CA828}
 records, key_hits, failures, files, carp_entries, prop_rows = [], [], [], [], [], []

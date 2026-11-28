@@ -1,0 +1,392 @@
+{
+  "executable_sha256": "80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c",
+  "sequence_count": 73,
+  "actions": [
+    {
+      "action": "0713d2fa",
+      "instances": 11,
+      "registry_index": 129,
+      "factory": "0x62cf20",
+      "observed_vtables": [
+        {
+          "name": "EHideObject",
+          "vtable": "0x8a6d04",
+          "consumer": "0x640a80",
+          "name_getter": "0x622390",
+          "name_address": "0x8a6d0c",
+          "vtable_store": "62cf42",
+          "factory_path": [
+            "0x62cf20"
+          ]
+        }
+      ]
+    },
+    {
+      "action": "2554c48a",
+      "instances": 452,
+      "registry_index": 138,
+      "factory": "0x631a50",
+      "observed_vtables": [
+        {
+          "name": "ESpawnFragment",
+          "vtable": "0x8a75c0",
+          "consumer": "0x642390",
+          "name_getter": "0x625560",
+          "name_address": "0x8a75c8",
+          "vtable_store": "6254c1",
+          "factory_path": [
+            "0x631a50",
+            "0x6254b0"
+          ]
+        }
+      ]
+    },
+    {
+      "action": "31bbbae2",
+      "instances": 71,
+      "registry_index": 35,
+      "factory": "0x6318c0",
+      "observed_vtables": [
+        {
+          "name": "ESpawnExplosion",
+          "vtable": "0x8a75a8",
+          "consumer": "0x642360",
+          "name_getter": "0x625490",
+          "name_address": "0x8a75b0",
+          "vtable_store": "631912",
+          "factory_path": [
+            "0x6318c0"
+          ]
+        }
+      ]
+    },
+    {
+      "action": "3338efb8",
+      "instances": 7,
+      "registry_index": 72,
+      "factory": "0x631cc0",
+      "observed_vtables": [
+        {
+          "name": "EStopObjectEffect",
+          "vtable": "0x8a75e8",
+          "consumer": "0x6423f0",
+          "name_getter": "0x6255b0",
+          "name_address": "0x8a75f0",
+          "vtable_store": "631ce9",
+          "factory_path": [
+            "0x631cc0"
+          ]
+        }
+      ]
+    },
+    {
+      "action": "35f52c01",
+      "instances": 1,
+      "registry_index": 17,
+      "factory": "0x62d320",
+      "observed_vtables": [
+        {
+          "name": "EKillJoint",
+          "vtable": "0x8a6da4",
+          "consumer": "0x640b10",
+          "name_getter": "0x622570",
+          "name_address": "0x8a6dac",
+          "vtable_store": "62d342",
+          "factory_path": [
+            "0x62d320"
+          ]
+        }
+      ]
+    },
+    {
+      "action": "4fd8f6dc",
+      "instances": 1,
+      "registry_index": 155,
+      "factory": "0x62b5b0",
+      "observed_vtables": [
+        {
+          "name": "EDamageLights",
+          "vtable": "0x8a69c0",
+          "consumer": "0x640600",
+          "name_getter": "0x621310",
+          "name_address": "0x8a69c8",
+          "vtable_store": "62b5d9",
+          "factory_path": [
+            "0x62b5b0"
+          ]
+        }
+      ]
+    },
+    {
+      "action": "66666dc8",
+      "instances": 21,
+      "registry_index": 81,
+      "factory": "0x641520",
+      "observed_vtables": [
+        {
+          "name": "EPlayRaceNIS",
+          "vtable": "0x8a7d98",
+          "consumer": "0x6414f0",
+          "name_getter": "0x623da0",
+          "name_address": "0x8a71d4",
+          "vtable_store": "640f45",
+          "factory_path": [
+            "0x641520",
+            "0x640f00"
+          ]
+        }
+      ]
+    },
+    {
+      "action": "762442f3",
+      "instances": 16,
+      "registry_index": 4,
+      "factory": "0x62fb90",
+      "observed_vtables": [
+        {
+          "name": "EProcessAreaStimulus",
+          "vtable": "0x8a71e4",
+          "consumer": "0x63ad00",
+          "name_getter": "0x623ec0",
+          "name_address": "0x8a71ec",
+          "vtable_store": "62fbe7",
+          "factory_path": [
+            "0x62fb90"
+          ]
+        }
+      ]
+    },
+    {
+      "action": "7df7f613",
+      "instances": 23,
+      "registry_index": 90,
+      "factory": "0x632080",
+      "observed_vtables": [
+        {
+          "name": "ETriggerMomentNIS",
+          "vtable": "0x8a7688",
+          "consumer": "0x6424b0",
+          "name_getter": "0x6257e0",
+          "name_address": "0x8a7690",
+          "vtable_store": "6320a9",
+          "factory_path": [
+            "0x632080"
+          ]
+        }
+      ]
+    },
+    {
+      "action": "8e60a642",
+      "instances": 5,
+      "registry_index": 98,
+      "factory": "0x632270",
+      "observed_vtables": [
+        {
+          "name": "EWakeObject",
+          "vtable": "0x8a7704",
+          "consumer": "0x642660",
+          "name_getter": "0x625a20",
+          "name_address": "0x8a770c",
+          "vtable_store": "632292",
+          "factory_path": [
+            "0x632270"
+          ]
+        }
+      ]
+    },
+    {
+      "action": "a20e0bf5",
+      "instances": 3,
+      "registry_index": 5,
+      "factory": "0x630620",
+      "observed_vtables": [
+        {
+          "name": "EResetSequencer",
+          "vtable": "0x8a7378",
+          "consumer": "0x641e90",
+          "name_getter": "0x6249c0",
+          "name_address": "0x8a7380",
+          "vtable_store": "630642",
+          "factory_path": [
+            "0x630620"
+          ]
+        }
+      ]
+    },
+    {
+      "action": "a3cfbfec",
+      "instances": 11,
+      "registry_index": 103,
+      "factory": "0x638640",
+      "observed_vtables": [
+        {
+          "name": "EFireEventList",
+          "vtable": "0x8a7c20",
+          "consumer": "0x640910",
+          "name_getter": "0x621f10",
+          "name_address": "0x8a6c5c",
+          "vtable_store": "63857a",
+          "factory_path": [
+            "0x638640",
+            "0x638540"
+          ]
+        }
+      ]
+    },
+    {
+      "action": "a629b821",
+      "instances": 3,
+      "registry_index": 104,
+      "factory": "0x62d740",
+      "observed_vtables": [
+        {
+          "name": "ELoadLost",
+          "vtable": "0x8a6e14",
+          "consumer": "0x640d20",
+          "name_getter": "0x6226d0",
+          "name_address": "0x8a6e1c",
+          "vtable_store": "62d762",
+          "factory_path": [
+            "0x62d740"
+          ]
+        }
+      ]
+    },
+    {
+      "action": "aa6e2cdb",
+      "instances": 2,
+      "registry_index": 52,
+      "factory": "0x62bda0",
+      "observed_vtables": [
+        {
+          "name": "EDynamicRegion",
+          "vtable": "0x8a6a8c",
+          "consumer": "0x62bd70",
+          "name_getter": "0x6217c0",
+          "name_address": "0x8a6a94",
+          "vtable_store": "62170e",
+          "factory_path": [
+            "0x62bda0",
+            "0x6216a0"
+          ]
+        }
+      ]
+    },
+    {
+      "action": "c1af4fdd",
+      "instances": 287,
+      "registry_index": 111,
+      "factory": "0x62f610",
+      "observed_vtables": [
+        {
+          "name": "EPlayObjectEffect",
+          "vtable": "0x8a71a8",
+          "consumer": "0x640ed0",
+          "name_getter": "0x623cb0",
+          "name_address": "0x8a71b0",
+          "vtable_store": "623c58",
+          "factory_path": [
+            "0x62f610",
+            "0x623c40"
+          ]
+        }
+      ]
+    },
+    {
+      "action": "d84ab50f",
+      "instances": 2,
+      "registry_index": 115,
+      "factory": "0x630e40",
+      "observed_vtables": [
+        {
+          "name": "EShockObject",
+          "vtable": "0x8a7484",
+          "consumer": "0x641fb0",
+          "name_getter": "0x624f30",
+          "name_address": "0x8a748c",
+          "vtable_store": "630e6c",
+          "factory_path": [
+            "0x630e40"
+          ]
+        }
+      ]
+    },
+    {
+      "action": "dda7829b",
+      "instances": 21,
+      "registry_index": 57,
+      "factory": "0x62af90",
+      "observed_vtables": [
+        {
+          "name": "EBreakerStopCops",
+          "vtable": "0x8a68cc",
+          "consumer": "0x62af60",
+          "name_getter": "0x620ee0",
+          "name_address": "0x8a68d4",
+          "vtable_store": "62afd7",
+          "factory_path": [
+            "0x62af90"
+          ]
+        }
+      ]
+    },
+    {
+      "action": "e3c86f4c",
+      "instances": 18,
+      "registry_index": 118,
+      "factory": "0x62fd20",
+      "observed_vtables": [
+        {
+          "name": "EProcessStimulus",
+          "vtable": "0x8a7204",
+          "consumer": "0x646ff0",
+          "name_getter": "0x623f20",
+          "name_address": "0x8a720c",
+          "vtable_store": "62fd58",
+          "factory_path": [
+            "0x62fd20"
+          ]
+        }
+      ]
+    },
+    {
+      "action": "f07a31ac",
+      "instances": 15,
+      "registry_index": 29,
+      "factory": "0x62d8a0",
+      "observed_vtables": [
+        {
+          "name": "EMomentStrm",
+          "vtable": "0x8a6e5c",
+          "consumer": "0x62d870",
+          "name_getter": "0x622950",
+          "name_address": "0x8a6e64",
+          "vtable_store": "622842",
+          "factory_path": [
+            "0x62d8a0",
+            "0x6227d0"
+          ]
+        }
+      ]
+    },
+    {
+      "action": "f650fa09",
+      "instances": 1,
+      "registry_index": 123,
+      "factory": "0x62bb40",
+      "observed_vtables": [
+        {
+          "name": "EDestroyVehicle",
+          "vtable": "0x8a6a24",
+          "consumer": "0x640630",
+          "name_getter": "0x621510",
+          "name_address": "0x8a6a2c",
+          "vtable_store": "62bb62",
+          "factory_path": [
+            "0x62bb40"
+          ]
+        }
+      ]
+    }
+  ]
+}

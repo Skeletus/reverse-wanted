@@ -1,0 +1,207 @@
+{
+  "executable_sha256": "80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c",
+  "mxb_sha256": "66c448bacfa141a99f399c112083236e203cd5bdcc4bca705b0a6b98b95c9742",
+  "state_offset": "0x1f60",
+  "controllers": [
+    {
+      "offset": "0x200c",
+      "input": "0x81070000",
+      "route": "0x90071000",
+      "curves": "0x4644",
+      "sound_speed": 340,
+      "ranges": [
+        [
+          4,
+          70
+        ],
+        [
+          4,
+          40
+        ],
+        [
+          4,
+          35
+        ],
+        [
+          4,
+          40
+        ]
+      ]
+    },
+    {
+      "offset": "0x2028",
+      "input": "0x81070000",
+      "route": "0x90070001",
+      "curves": "0x4444",
+      "sound_speed": 340,
+      "ranges": [
+        [
+          10,
+          60
+        ],
+        [
+          10,
+          25
+        ],
+        [
+          10,
+          25
+        ],
+        [
+          10,
+          25
+        ]
+      ]
+    },
+    {
+      "offset": "0x2044",
+      "input": "0x81070010",
+      "route": "0x90071002",
+      "curves": "0x4444",
+      "sound_speed": 340,
+      "ranges": [
+        [
+          4,
+          40
+        ],
+        [
+          4,
+          40
+        ],
+        [
+          4,
+          40
+        ],
+        [
+          4,
+          40
+        ]
+      ]
+    },
+    {
+      "offset": "0x2060",
+      "input": "0x81070000",
+      "route": "0x90070003",
+      "curves": "0x8888",
+      "sound_speed": 340,
+      "ranges": [
+        [
+          10,
+          65
+        ],
+        [
+          10,
+          65
+        ],
+        [
+          10,
+          65
+        ],
+        [
+          10,
+          65
+        ]
+      ]
+    }
+  ],
+  "channels": [
+    {
+      "channel": "0xc0030700",
+      "inputs": [
+        "0x90070000",
+        "0x30070000",
+        "0xb200300a"
+      ],
+      "outputs": [
+        "0xc03ff0c",
+        "0x1004fe2e",
+        "0x1405fe71",
+        "0x1806fcb4",
+        "0x1c070000",
+        "0x2008ff7b",
+        "0x80000000"
+      ]
+    },
+    {
+      "channel": "0xc1010701",
+      "inputs": [
+        "0xb2003002"
+      ],
+      "outputs": [
+        "0x40100000"
+      ]
+    },
+    {
+      "channel": "0xc0050702",
+      "inputs": [
+        "0x90070002",
+        "0x30070000",
+        "0xb2003001",
+        "0xb200300e",
+        "0xb1003003"
+      ],
+      "outputs": [
+        "0x300cffbe",
+        "0x84010000"
+      ]
+    },
+    {
+      "channel": "0xc1010703",
+      "inputs": [
+        "0xb200300b"
+      ],
+      "outputs": [
+        "0x48120000"
+      ]
+    },
+    {
+      "channel": "0xc0050704",
+      "inputs": [
+        "0x90070001",
+        "0x90070003",
+        "0x30070000",
+        "0xb200300a",
+        "0x8026006"
+      ],
+      "outputs": [
+        "0x2c0bff4f",
+        "0x282a0000",
+        "0x24290000",
+        "0x88020000"
+      ]
+    },
+    {
+      "channel": "0xc1010705",
+      "inputs": [
+        "0xb2003002"
+      ],
+      "outputs": [
+        "0x44110000"
+      ]
+    },
+    {
+      "channel": "0xc0020706",
+      "inputs": [
+        "0x30070000",
+        "0x8020018"
+      ],
+      "outputs": [
+        "0x3c0f0000",
+        "0x380e0000",
+        "0x340d0000"
+      ]
+    }
+  ],
+  "cosine_table_offset": "0x4f1550",
+  "cosine_table_sha256": "fc4f1678ffd1327262f5c0ad4c8c998036afdbba97cb428cb121aa89ca9af9ec",
+  "distinct_audioimpact_nodes_in_prop_contact_and_release_rows": 97,
+  "description_hashes": {
+    "": 1,
+    "0x47645fb 0x57f6e227": 1,
+    "0x15562639 0x336fcacf 0x3e275e32": 1,
+    "0x15562639 0x336fcacf 0xfdc476a6": 1,
+    "0x336fcacf 0x3e275e32 0xd5add1aa": 1,
+    "0x336fcacf 0x57f6e227": 49,
+    "0x3e275e32 0x57f6e227": 43
+  }
+}

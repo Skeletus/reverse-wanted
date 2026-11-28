@@ -51,12 +51,46 @@ fn add_textures(
     }
     Ok(())
 }
-fn section_textures(
-    file: &mut File,
-    section: &scenery::Section,
-    needed: &BTreeSet<u32>,
-    out: &mut BTreeMap<u32, Texture>,
-) -> Result<()> {
+/// Shared roadside material from the leading plain TPK in GLOBAL/InGameA.bun.
+pub(crate) const GRAY_MID_A: u32 = 0x8c58_916b;
+
+pub(crate) fn gray_mid_a(root: &Path) -> Result<Texture> {
+    let mut file = File::open(root.join("GLOBAL/InGameA.bun"))?;
+    let header = read_region(&mut file, 0, 8)?;
+    if header[..4] != 0xb3300000u32.to_le_bytes() {
+        return Err("missing InGameA material pack".into());
+    }
+    let pack_size = u32::from_le_bytes(header[4..].try_into()?) as usize;
+    let pack = read_region(
+        &mut file,
+        0,
+        pack_size.checked_add(8).ok_or("material pack overflow")?,
+    )?;
+    let materials = plain_tpk::parse_selected_at(&pack, 0, Some(&[GRAY_MID_A]), Limits::default())?;
+    let [material] =
+        <[_; 1]>::try_from(materials).map_err(|_| "missing or ambiguous GRAY_MID_A")?;
+    if material.name != "GRAY_MID_A" || (material.width, material.height) != (128, 128) {
+        return Err("unexpected GRAY_MID_A descriptor".into());
+    }
+    Ok(Texture {
+        width: 128,
+        height: 128,
+        rgba: material.rgba.into(),
+    })
+}
+
+// Only pack metadata lives for the duration of one multi-owner preload.
+#[derive(Default)]
+pub(crate) struct FragmentTextureIndex {
+    sections: BTreeMap<usize, Vec<FragmentPack>>,
+}
+struct FragmentPack {
+    offset: usize,
+    bytes: usize,
+    keys: BTreeSet<u32>,
+}
+fn index_section(file: &mut File, section: &scenery::Section) -> Result<Vec<FragmentPack>> {
+    let mut packs = Vec::new();
     let mut at = section.stream_offset;
     let end = at
         .checked_add(section.stream_bytes)
@@ -74,11 +108,11 @@ fn section_textures(
         {
             return Err("fragment texture chunk outside section".into());
         }
-        if tag == 0xb3300000 && out.len() < needed.len() {
+        if tag == 0xb3300000 {
             let bytes = read_region(file, at, length)?;
             // Same original key-index framing used by SectorLoader's resource
             // index. Unrelated pixel data is never decoded to locate a key.
-            let mut matches = false;
+            let mut keys = BTreeSet::new();
             chunk::walk(&bytes, 16, 100_000, |c, _| {
                 if c.id == 0x33310002 {
                     if !c.payload.len().is_multiple_of(8) {
@@ -90,20 +124,50 @@ fn section_textures(
                                 .try_into()
                                 .map_err(|_| nfsmw_formats::Error("texture key width"))?,
                         );
-                        if needed.contains(&key) && !out.contains_key(&key) {
-                            matches = true;
-                        }
+                        keys.insert(key);
                     }
                 }
                 Ok(())
             })?;
-            if matches {
-                add_textures(&bytes, at, needed, out)?;
-            }
+            packs.push(FragmentPack {
+                offset: at,
+                bytes: length,
+                keys,
+            });
         }
         at += length;
     }
-    Ok(())
+    Ok(packs)
+}
+
+impl FragmentTextureIndex {
+    fn add_section(
+        &mut self,
+        file: &mut File,
+        section: &scenery::Section,
+        needed: &BTreeSet<u32>,
+        out: &mut BTreeMap<u32, Texture>,
+    ) -> Result<()> {
+        if out.len() == needed.len() {
+            return Ok(());
+        }
+        let packs = match self.sections.entry(section.stream_offset) {
+            std::collections::btree_map::Entry::Occupied(entry) => entry.into_mut(),
+            std::collections::btree_map::Entry::Vacant(entry) => {
+                entry.insert(index_section(file, section)?)
+            }
+        };
+        for pack in packs {
+            if needed
+                .iter()
+                .any(|key| !out.contains_key(key) && pack.keys.contains(key))
+            {
+                let bytes = read_region(file, pack.offset, pack.bytes)?;
+                add_textures(&bytes, pack.offset, needed, out)?;
+            }
+        }
+        Ok(())
+    }
 }
 
 /// Six scenes in `resources.fragments` execution order. Loading fails when an
@@ -112,25 +176,51 @@ pub fn load(root: &Path, resources: &StorefrontResources) -> Result<Vec<Scene>> 
     if resources.fragments.len() != 6 {
         return Err("unsupported fragment visual count".into());
     }
+    let mut file = File::open(root.join("TRACKS/STREAML2RA.BUN"))?;
+    let geometry = read_region(
+        &mut file,
+        resources.geometry_section.stream_offset,
+        resources.geometry_section.stream_bytes,
+    )?;
+    resources.validate_geometry(&geometry)?;
+    load_keys(
+        root,
+        &resources.geometry_section,
+        &resources
+            .fragments
+            .iter()
+            .map(|f| f.solid_key)
+            .collect::<Vec<_>>(),
+    )
+}
+
+/// Shared exact-solid texture/mesh decoder; source-owner selection stays with
+/// each resource-specific adapter and no replacement geometry is generated.
+pub(crate) fn load_keys(root: &Path, owner: &scenery::Section, keys: &[u32]) -> Result<Vec<Scene>> {
+    load_keys_with_index(root, owner, keys, &mut FragmentTextureIndex::default())
+}
+pub(crate) fn load_keys_with_index(
+    root: &Path,
+    owner: &scenery::Section,
+    keys: &[u32],
+    index: &mut FragmentTextureIndex,
+) -> Result<Vec<Scene>> {
     let track = std::fs::read(root.join("TRACKS/L2RA.BUN"))?;
     let mut file = File::open(root.join("TRACKS/STREAML2RA.BUN"))?;
     let directory = scenery::directory(&track, file.metadata()?.len() as usize)?;
     let section = directory
         .iter()
-        .find(|s| s.id == resources.geometry_section.id)
+        .find(|s| s.id == owner.id)
         .ok_or("fragment geometry owner missing")?;
-    if section.stream_offset != resources.geometry_section.stream_offset
-        || section.stream_bytes != resources.geometry_section.stream_bytes
-    {
+    if section.stream_offset != owner.stream_offset || section.stream_bytes != owner.stream_bytes {
         return Err("fragment geometry ownership changed".into());
     }
     let geometry = read_region(&mut file, section.stream_offset, section.stream_bytes)?;
-    resources.validate_geometry(&geometry)?;
     let solids = world_mesh::parse(&geometry, section.stream_offset)?;
     let mut selected = Vec::new();
     let mut needed = BTreeSet::new();
-    for fragment in &resources.fragments {
-        let mut matches = solids.iter().filter(|s| s.key == fragment.solid_key);
+    for key in keys {
+        let mut matches = solids.iter().filter(|s| s.key == *key);
         let solid = matches.next().ok_or("original fragment solid missing")?;
         if matches.next().is_some() {
             return Err("ambiguous fragment solid".into());
@@ -145,9 +235,9 @@ pub fn load(root: &Path, resources: &StorefrontResources) -> Result<Vec<Scene>> 
     // Match existing world resource priorities: shared streaming textures, the
     // owner region, GLOBALB, then cross-sector key-index dependencies.
     if let Some(shared) = directory.iter().find(|s| s.id == 2500) {
-        section_textures(&mut file, shared, &needed, &mut textures)?;
+        index.add_section(&mut file, shared, &needed, &mut textures)?;
     }
-    section_textures(&mut file, section, &needed, &mut textures)?;
+    index.add_section(&mut file, section, &needed, &mut textures)?;
     if textures.len() < needed.len() {
         add_textures(
             &std::fs::read(root.join("GLOBAL/GLOBALB.BUN"))?,
@@ -156,11 +246,14 @@ pub fn load(root: &Path, resources: &StorefrontResources) -> Result<Vec<Scene>> 
             &mut textures,
         )?;
     }
+    if needed.contains(&GRAY_MID_A) && !textures.contains_key(&GRAY_MID_A) {
+        textures.insert(GRAY_MID_A, gray_mid_a(root)?);
+    }
     for section in &directory {
         if textures.len() == needed.len() {
             break;
         }
-        section_textures(&mut file, section, &needed, &mut textures)?;
+        index.add_section(&mut file, section, &needed, &mut textures)?;
     }
     let missing: Vec<_> = needed
         .iter()

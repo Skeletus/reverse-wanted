@@ -187,7 +187,9 @@ impl Streaming {
             &attributes,
         )?;
         let worker_inventory = inventory.clone();
-        let initial_props = loader.load_prop_registrations(initial_id).map_err(|e| e.to_string())?;
+        let initial_props = loader
+            .load_prop_registrations(initial_id)
+            .map_err(|e| e.to_string())?;
         thread::Builder::new()
             .name("rockport-assets".into())
             .spawn(move || {
@@ -203,7 +205,9 @@ impl Streaming {
                         let collision = loader.collision_geometry(id).map_err(|e| e.to_string())?;
                         let pick = editor.then(|| crate::picking::PickSector::new(&scene));
                         let mut result = prepare(scene, collision, bounds, &attributes)?;
-                        result.props = loader.load_prop_registrations(id).map_err(|e| e.to_string())?;
+                        result.props = loader
+                            .load_prop_registrations(id)
+                            .map_err(|e| e.to_string())?;
                         result.pick = pick;
                         Ok(result)
                     })();

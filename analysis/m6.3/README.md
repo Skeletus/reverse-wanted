@@ -5,6 +5,7 @@ read-only; pre-existing M6.2/frontal-impact work is retained.
 
 The accepted movable subset is traffic cones and unit-scale roadside pylons, including the manually accepted lightweight vehicle-unaffected response. The storefront destruction/effects increment and its separate acceptance boundary are tracked in [M6.3C destruction-effects](destruction-effects/README.md). Matched original-game trajectory and audiovisual parity remain unproven.
 
+- [Performance measurements and spatial audio](PERFORMANCE-AND-SPATIAL-AUDIO.md)
 - [Inventory and supported boundary](PROP-INVENTORY.md)
 - [Executable evidence](REVERSE-ENGINEERING.md)
 - [Motion/contact implementation](DYNAMIC-PHYSICS.md)
@@ -38,3 +39,5 @@ simultaneously resident or were individually driven into.
 No third-party physics engine, BMW handling retuning, replacement meshes, or
 generic effects have been introduced. New contact/sleep policy is explicitly
 provisional even where original mass, shape, gravity and placement are recovered.
+
+[Roadside trees, poles, lamps and cables](thin-props/NATIVE-BEHAVIOR.md) · [Validation](thin-props/VALIDATION.md)

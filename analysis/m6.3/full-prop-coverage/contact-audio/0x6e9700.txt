@@ -1,0 +1,81 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 006e9700
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[006e9700, 006e9769]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 __thiscall M5_0x6e9700(int param_1,undefined4 param_2)
+
+{
+  int iVar1;
+  
+  if (*(int *)(param_1 + 4) == _DAT_00988e84) {
+    func_0x00467c30(_DAT_00988e84,0,0);
+    return param_2;
+  }
+  iVar1 = func_0x00452920(*(int *)(param_1 + 4));
+  if (iVar1 != 0) {
+    M5_0x6e9660(iVar1);
+    return param_2;
+  }
+  func_0x00467c30(_DAT_00988e84,0,0);
+  return param_2;
+}
+
+
+ASSEMBLY AND REFERENCES
+006e9700 PUSH ECX
+006e9701 MOV EAX,dword ptr [ECX + 0x4]
+006e9704 MOV ECX,dword ptr [0x00988e84]
+  READ -> 00988e84
+006e970a CMP EAX,ECX
+006e970c PUSH ESI
+006e970d MOV dword ptr [ESP + 0x4],0x0
+006e9715 JNZ 0x006e972e
+  CONDITIONAL_JUMP -> 006e972e
+006e9717 MOV ESI,dword ptr [ESP + 0xc]
+006e971b PUSH 0x0
+006e971d PUSH 0x0
+006e971f PUSH ECX
+006e9720 MOV ECX,ESI
+006e9722 CALL 0x00467c30
+  UNCONDITIONAL_CALL -> 00467c30
+006e9727 MOV EAX,ESI
+006e9729 POP ESI
+006e972a POP ECX
+006e972b RET 0x4
+006e972e PUSH EAX
+006e972f CALL 0x00452920
+  UNCONDITIONAL_CALL -> 00452920
+006e9734 ADD ESP,0x4
+006e9737 TEST EAX,EAX
+006e9739 JZ 0x006e974e
+  CONDITIONAL_JUMP -> 006e974e
+006e973b MOV ESI,dword ptr [ESP + 0xc]
+006e973f PUSH EAX
+006e9740 MOV ECX,ESI
+006e9742 CALL 0x006e9660
+  UNCONDITIONAL_CALL -> 006e9660
+006e9747 MOV EAX,ESI
+006e9749 POP ESI
+006e974a POP ECX
+006e974b RET 0x4
+006e974e MOV EAX,[0x00988e84]
+  READ -> 00988e84
+006e9753 MOV ESI,dword ptr [ESP + 0xc]
+006e9757 PUSH 0x0
+006e9759 PUSH 0x0
+006e975b PUSH EAX
+006e975c MOV ECX,ESI
+006e975e CALL 0x00467c30
+  UNCONDITIONAL_CALL -> 00467c30
+006e9763 MOV EAX,ESI
+006e9765 POP ESI
+006e9766 POP ECX
+006e9767 RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)

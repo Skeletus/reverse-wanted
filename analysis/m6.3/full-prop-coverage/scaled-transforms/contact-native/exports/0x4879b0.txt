@@ -1,0 +1,973 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 004879b0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[004879b0, 00487a7c] [00487a80, 00488012] [00488020, 00488243]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+uint M5_0x4879b0(float *param_1,float *param_2,float *param_3)
+
+{
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  float fVar7;
+  float fVar8;
+  float fVar9;
+  float fVar10;
+  float fVar11;
+  float fVar12;
+  float fVar13;
+  float fVar14;
+  float fVar15;
+  float fVar16;
+  float fVar17;
+  float fVar18;
+  char cVar19;
+  float *pfVar20;
+  float *pfVar21;
+  float fVar22;
+  float *pfVar23;
+  int iVar24;
+  float *pfVar25;
+  float *pfVar26;
+  float *pfVar27;
+  ushort uVar28;
+  float fStack_e8;
+  float fStack_e4;
+  float fStack_e0;
+  float fStack_d8;
+  float fStack_d4;
+  float fStack_d0;
+  float *pfStack_c4;
+  float fStack_c0;
+  int iStack_bc;
+  int iStack_b8;
+  float fStack_b4;
+  float fStack_b0;
+  float fStack_a0;
+  float afStack_9c [4];
+  float fStack_8c;
+  float fStack_88;
+  float fStack_84;
+  float fStack_7c;
+  float fStack_78;
+  float fStack_74;
+  float fStack_70;
+  float fStack_6c;
+  float fStack_68;
+  float fStack_64;
+  float fStack_60;
+  float fStack_58;
+  float fStack_54;
+  float fStack_50;
+  float fStack_48;
+  float fStack_44;
+  float fStack_40;
+  float fStack_38;
+  float fStack_34;
+  float fStack_30;
+  float afStack_28 [7];
+  float fStack_c;
+  float fStack_8;
+  
+  pfStack_c4 = param_2;
+  pfVar26 = (float *)0x0;
+  fStack_b4 = -100000.0;
+  fStack_b0 = -NAN;
+  fStack_c0 = 0.0;
+  afStack_9c[0] = 0.0;
+  afStack_9c[1] = 2.8026e-45;
+  afStack_9c[2] = 1.4013e-45;
+  pfVar23 = param_1;
+  do {
+    if (fStack_c0 == 1.4013e-45) {
+      pfStack_c4 = param_1;
+      pfVar23 = param_2;
+    }
+    fVar1 = pfVar23[0x28];
+    iStack_bc = 0;
+    fVar2 = pfStack_c4[0x28];
+    fVar3 = pfVar23[0x29];
+    fVar4 = pfStack_c4[0x29];
+    fVar5 = pfVar23[0x2a];
+    fVar6 = pfStack_c4[0x2a];
+    fVar7 = *pfVar23;
+    fVar8 = *pfStack_c4;
+    fVar9 = pfVar23[1];
+    fVar10 = pfStack_c4[1];
+    fStack_60 = pfVar23[2] - pfStack_c4[2];
+    fVar14 = (fVar7 - fVar8) - (fVar1 - fVar2);
+    fVar16 = (fVar9 - fVar10) - (fVar3 - fVar4);
+    fVar22 = fStack_60 - (fVar5 - fVar6);
+    do {
+      fVar11 = afStack_9c[iStack_bc];
+      pfVar20 = pfVar23 + ((int)fVar11 + 1) * 4;
+      fStack_e8 = *pfVar20;
+      fStack_e4 = pfVar20[1];
+      fStack_e0 = pfVar20[2];
+      fVar12 = pfVar20[3];
+      fStack_d8 = *pfStack_c4;
+      fStack_d4 = pfStack_c4[1];
+      fStack_d0 = pfStack_c4[2];
+      fVar13 = pfStack_c4[3];
+      if (fVar14 * fStack_e8 + fVar16 * fStack_e4 + fVar22 * fStack_e0 < _DAT_00890968) {
+        fStack_e8 = -fStack_e8;
+        fStack_e4 = -fStack_e4;
+        fStack_e0 = -fStack_e0;
+      }
+      pfVar20 = pfStack_c4 + 0x10;
+      fVar17 = fStack_e0 * pfStack_c4[0x12] + fStack_e4 * pfStack_c4[0x11] + fStack_e8 * *pfVar20;
+      if (_DAT_00890968 <= fVar17) {
+        if (_DAT_00890968 < fVar17) {
+          fStack_d8 = fStack_d8 + *pfVar20;
+          fStack_d4 = fStack_d4 + pfStack_c4[0x11];
+          fStack_d0 = fStack_d0 + pfStack_c4[0x12];
+        }
+      }
+      else {
+        fStack_d8 = fStack_d8 - *pfVar20;
+        fStack_d4 = fStack_d4 - pfStack_c4[0x11];
+        fStack_d0 = fStack_d0 - pfStack_c4[0x12];
+      }
+      pfVar20 = pfStack_c4 + 0x14;
+      fVar15 = fStack_e0 * pfStack_c4[0x16] + fStack_e4 * pfStack_c4[0x15] + fStack_e8 * *pfVar20;
+      if (_DAT_00890968 <= fVar15) {
+        if (_DAT_00890968 < fVar15) {
+          fStack_d8 = fStack_d8 + *pfVar20;
+          fStack_d4 = fStack_d4 + pfStack_c4[0x15];
+          fStack_d0 = fStack_d0 + pfStack_c4[0x16];
+        }
+      }
+      else {
+        fStack_d8 = fStack_d8 - *pfVar20;
+        fStack_d4 = fStack_d4 - pfStack_c4[0x15];
+        fStack_d0 = fStack_d0 - pfStack_c4[0x16];
+      }
+      pfVar20 = pfStack_c4 + 0x18;
+      fVar18 = fStack_e0 * pfStack_c4[0x1a] + fStack_e4 * pfStack_c4[0x19] + fStack_e8 * *pfVar20;
+      fVar17 = (((((fVar7 - fVar8) * fStack_e8 +
+                  (fVar9 - fVar10) * fStack_e4 + fStack_60 * fStack_e0) -
+                 pfVar23[(int)fVar11 + 0x24]) - ABS(fVar17)) - ABS(fVar15)) - ABS(fVar18);
+      if (_DAT_00890968 <= fVar18) {
+        if (_DAT_00890968 < fVar18) {
+          fStack_d8 = fStack_d8 + *pfVar20;
+          fStack_d4 = fStack_d4 + pfStack_c4[0x19];
+          fStack_d0 = fStack_d0 + pfStack_c4[0x1a];
+        }
+      }
+      else {
+        fStack_d8 = fStack_d8 - *pfVar20;
+        fStack_d4 = fStack_d4 - pfStack_c4[0x19];
+        fStack_d0 = fStack_d0 - pfStack_c4[0x1a];
+      }
+      if (fVar17 >= _DAT_00890968 && (fVar17 == _DAT_00890968) == 0) {
+        return (uint)(ushort)((ushort)(fVar17 < _DAT_00890968) << 8 |
+                              (ushort)(NAN(fVar17) || NAN(_DAT_00890968)) << 10 |
+                             (ushort)(fVar17 == _DAT_00890968) << 0xe);
+      }
+      fVar15 = fVar17 - ((fVar3 - fVar4) * fStack_e4 +
+                        (fVar1 - fVar2) * fStack_e8 + (fVar5 - fVar6) * fStack_e0);
+      if (fStack_b4 < fVar15) {
+        param_3[0x2b] = fVar17;
+        param_3[0x1c] = fStack_d8;
+        param_3[0x1d] = fStack_d4;
+        param_3[0x1e] = fStack_d0;
+        param_3[0x1f] = fVar13;
+        fStack_78 = fStack_e8;
+        fStack_74 = fStack_e4;
+        fStack_70 = fStack_e0;
+        fStack_6c = fVar12;
+        pfVar26 = pfVar23;
+        fStack_b4 = fVar15;
+        fStack_b0 = fVar11;
+        if (param_3 == pfVar23) {
+          param_3[0x20] = fStack_e8;
+          param_3[0x21] = fStack_e4;
+          param_3[0x22] = fStack_e0;
+          *(undefined2 *)((int)param_3 + 0x9e) = 0;
+        }
+        else {
+          *(undefined2 *)((int)param_3 + 0x9e) = 1;
+          param_3[0x20] = -fStack_e8;
+          param_3[0x21] = -fStack_e4;
+          param_3[0x22] = -fStack_e0;
+        }
+      }
+      iStack_bc = iStack_bc + 1;
+    } while (iStack_bc < 3);
+    fStack_c0 = (float)((int)fStack_c0 + 1);
+  } while ((int)fStack_c0 < 2);
+  if ((pfVar26 != (float *)0x0) && (-1 < (int)fStack_b0)) {
+    afStack_28[0] = 1.4013e-45;
+    afStack_28[5] = 1.4013e-45;
+    afStack_28[1] = 2.8026e-45;
+    afStack_28[2] = 0.0;
+    afStack_28[3] = 2.8026e-45;
+    afStack_28[4] = 0.0;
+    if (pfVar26 == param_1) {
+      param_1 = param_2;
+    }
+    pfVar20 = param_3 + 0x1c;
+    pfVar23 = afStack_28 + (int)fStack_b0 * 2;
+    iStack_bc = 0;
+    fStack_8c = pfVar26[0x28] - param_1[0x28];
+    pfStack_c4 = (float *)0x0;
+    fStack_88 = pfVar26[0x29] - param_1[0x29];
+    fStack_84 = pfVar26[0x2a] - param_1[0x2a];
+    afStack_9c[0] = *pfVar20 - *pfVar26;
+    afStack_9c[1] = param_3[0x1d] - pfVar26[1];
+    afStack_9c[2] = param_3[0x1e] - pfVar26[2];
+    fStack_38 = (*pfVar20 - *pfVar26) + (pfVar26[0x28] - param_1[0x28]);
+    fStack_34 = (param_3[0x1d] - pfVar26[1]) + (pfVar26[0x29] - param_1[0x29]);
+    fStack_30 = (param_3[0x1e] - pfVar26[2]) + (pfVar26[0x2a] - param_1[0x2a]);
+    do {
+      fStack_7c = *pfVar23;
+      pfVar25 = pfVar26 + ((int)fStack_7c + 1) * 4;
+      fStack_e8 = *pfVar25;
+      fStack_e4 = pfVar25[1];
+      fStack_e0 = pfVar25[2];
+      if (fStack_38 * fStack_e8 + fStack_e4 * fStack_34 + fStack_e0 * fStack_30 < _DAT_00890968) {
+        fStack_e8 = fStack_e8 * _DAT_00890da8;
+        fStack_e4 = fStack_e4 * _DAT_00890da8;
+        fStack_e0 = fStack_e0 * _DAT_00890da8;
+      }
+      fVar1 = pfVar26[(int)fStack_7c + 0x24];
+      fVar2 = afStack_9c[0] * fStack_e8 + fStack_e4 * afStack_9c[1] + fStack_e0 * afStack_9c[2];
+      if (fVar2 < fVar1 == (fVar2 == fVar1)) {
+        iStack_b8 = 0;
+        pfVar25 = param_1 + 6;
+        fStack_68 = fStack_e8 * fVar1 + *pfVar26;
+        fStack_64 = fStack_e4 * fVar1 + pfVar26[1];
+        fStack_60 = fStack_e0 * fVar1 + pfVar26[2];
+        fStack_58 = *pfVar20 - *param_1;
+        fStack_54 = param_3[0x1d] - param_1[1];
+        fStack_50 = param_3[0x1e] - param_1[2];
+        do {
+          fVar1 = fStack_58 * pfVar25[-2] + fStack_54 * pfVar25[-1] + fStack_50 * *pfVar25;
+          fVar1 = -(fVar1 + fVar1);
+          afStack_28[6] = fVar1 * pfVar25[-2] + *pfVar20;
+          fStack_c = fVar1 * pfVar25[-1] + param_3[0x1d];
+          fStack_8 = fVar1 * *pfVar25 + param_3[0x1e];
+          cVar19 = func_0x004875b0(afStack_28 + 6);
+          if (cVar19 != '\0') {
+            fVar1 = fVar14 - *pfVar26;
+            fVar2 = fVar16 - pfVar26[1];
+            fVar3 = fVar22 - pfVar26[2];
+            fVar4 = -(fVar1 * fStack_78 + fStack_74 * fVar2 + fStack_70 * fVar3);
+            if (fVar4 - pfVar26[(int)fStack_b0 + 0x24] < _DAT_00890968) {
+              iVar24 = 0;
+              pfVar27 = afStack_28 + (int)fStack_7c * 2;
+              fStack_48 = fVar1 + fStack_8c;
+              fStack_44 = fVar2 + fStack_88;
+              fStack_40 = fVar3 + fStack_84;
+              do {
+                fVar5 = *pfVar27;
+                if (fVar5 == fStack_b0) {
+                  uVar28 = (ushort)(fVar4 < pfVar26[(int)fVar5 + 0x24]) << 8 |
+                           (ushort)(fVar4 == pfVar26[(int)fVar5 + 0x24]) << 0xe;
+                }
+                else {
+                  pfVar21 = pfVar26 + ((int)fVar5 + 1) * 4;
+                  fVar6 = fVar1 * *pfVar21 +
+                          fVar3 * pfVar21[2] + fVar2 * pfVar26[((int)fVar5 + 1) * 4 + 1];
+                  if ((fVar1 + fStack_8c) * *pfVar21 +
+                      (fVar3 + fStack_84) * pfVar21[2] + (fVar2 + fStack_88) * pfVar21[1] <
+                      _DAT_00890968) {
+                    fVar6 = fVar6 * _DAT_00890da8;
+                  }
+                  uVar28 = (ushort)(fVar6 < pfVar26[(int)fVar5 + 0x24]) << 8 |
+                           (ushort)(fVar6 == pfVar26[(int)fVar5 + 0x24]) << 0xe;
+                }
+                if (uVar28 == 0) break;
+                iVar24 = iVar24 + 1;
+                pfVar27 = pfVar27 + 1;
+              } while (iVar24 < 2);
+              if (iVar24 == 2) {
+                param_3[0x2b] = fVar4 - pfVar26[(int)fStack_b0 + 0x24];
+                *pfVar20 = fVar14;
+                param_3[0x1d] = fVar16;
+                param_3[0x1e] = fVar22;
+                param_3[0x1f] = fStack_a0;
+                goto LAB_00488237;
+              }
+            }
+          }
+          iStack_b8 = iStack_b8 + 1;
+          pfVar25 = pfVar25 + 4;
+        } while (iStack_b8 < 3);
+      }
+      else {
+        iStack_bc = iStack_bc + 1;
+      }
+      fStack_c0 = (float)((int)pfStack_c4 + 1);
+      pfVar23 = pfVar23 + 1;
+      pfStack_c4 = (float *)fStack_c0;
+    } while ((int)fStack_c0 < 2);
+    fVar22 = fStack_c0;
+    if (iStack_bc == 2) {
+LAB_00488237:
+      return CONCAT31((int3)((uint)fVar22 >> 8),1);
+    }
+  }
+  return (uint)fStack_c0 & 0xffffff00;
+}
+
+
+ASSEMBLY AND REFERENCES
+004879b0 SUB ESP,0xe8
+004879b6 MOV ECX,dword ptr [ESP + 0xf0]
+004879bd MOV EDX,dword ptr [ESP + 0xec]
+004879c4 PUSH EBX
+004879c5 PUSH EBP
+004879c6 XOR EAX,EAX
+004879c8 PUSH ESI
+004879c9 PUSH EDI
+004879ca MOV dword ptr [ESP + 0x34],ECX
+004879ce XOR EBP,EBP
+004879d0 MOV dword ptr [ESP + 0x44],0xc7c35000
+004879d8 MOV dword ptr [ESP + 0x48],0xffffffff
+004879e0 MOV dword ptr [ESP + 0x38],EAX
+004879e4 MOV dword ptr [ESP + 0x5c],EAX
+004879e8 MOV dword ptr [ESP + 0x60],0x2
+004879f0 MOV dword ptr [ESP + 0x64],0x1
+004879f8 JMP 0x00487a00
+  UNCONDITIONAL_JUMP -> 00487a00
+004879fa MOV ECX,dword ptr [ESP + 0x34]
+004879fe XOR EAX,EAX
+00487a00 CMP dword ptr [ESP + 0x38],0x1
+00487a05 JNZ 0x00487a19
+  CONDITIONAL_JUMP -> 00487a19
+00487a07 MOV ECX,dword ptr [ESP + 0xfc]
+00487a0e MOV EDX,dword ptr [ESP + 0x100]
+00487a15 MOV dword ptr [ESP + 0x34],ECX
+00487a19 FLD float ptr [EDX + 0xa0]
+00487a1f MOV dword ptr [ESP + 0x3c],EAX
+00487a23 FSUB float ptr [ECX + 0xa0]
+00487a29 FLD float ptr [EDX + 0xa4]
+00487a2f FSUB float ptr [ECX + 0xa4]
+00487a35 FLD float ptr [EDX + 0xa8]
+00487a3b FSUB float ptr [ECX + 0xa8]
+00487a41 FLD float ptr [EDX]
+00487a43 FSUB float ptr [ECX]
+00487a45 FLD float ptr [EDX + 0x4]
+00487a48 FSUB float ptr [ECX + 0x4]
+00487a4b FLD float ptr [EDX + 0x8]
+00487a4e FSUB float ptr [ECX + 0x8]
+00487a51 FSTP float ptr [ESP + 0x98]
+00487a58 FLD ST1
+00487a5a FSUB ST0,ST5
+00487a5c FSTP float ptr [ESP + 0x4c]
+00487a60 FLD ST0
+00487a62 FSUB ST0,ST4
+00487a64 FSTP float ptr [ESP + 0x50]
+00487a68 FLD float ptr [ESP + 0x98]
+00487a6f FSUB ST0,ST3
+00487a71 FSTP float ptr [ESP + 0x54]
+00487a75 JMP 0x00487a80
+  UNCONDITIONAL_JUMP -> 00487a80
+00487a77 MOV ECX,dword ptr [ESP + 0x34]
+00487a7b JMP 0x00487a80
+  UNCONDITIONAL_JUMP -> 00487a80
+00487a80 MOV EAX,dword ptr [ESP + 0x3c]
+00487a84 FLD float ptr [ESP + 0x54]
+00487a88 MOV ESI,dword ptr [ESP + EAX*0x4 + 0x5c]
+00487a8c LEA EAX,[ESI + 0x1]
+00487a8f SHL EAX,0x4
+00487a92 ADD EAX,EDX
+00487a94 MOV EDI,dword ptr [EAX]
+00487a96 MOV dword ptr [ESP + 0x10],EDI
+00487a9a MOV EDI,dword ptr [EAX + 0x4]
+00487a9d MOV dword ptr [ESP + 0x14],EDI
+00487aa1 MOV EDI,dword ptr [EAX + 0x8]
+00487aa4 MOV dword ptr [ESP + 0x18],EDI
+00487aa8 FMUL float ptr [ESP + 0x18]
+00487aac FLD float ptr [ESP + 0x50]
+00487ab0 MOV EDI,dword ptr [EAX + 0xc]
+00487ab3 FMUL float ptr [ESP + 0x14]
+00487ab7 MOV EAX,ECX
+00487ab9 MOV EBX,dword ptr [EAX]
+00487abb FADDP
+00487abd FLD float ptr [ESP + 0x4c]
+00487ac1 MOV dword ptr [ESP + 0x20],EBX
+00487ac5 FMUL float ptr [ESP + 0x10]
+00487ac9 MOV EBX,dword ptr [EAX + 0x4]
+00487acc MOV dword ptr [ESP + 0x24],EBX
+00487ad0 MOV EBX,dword ptr [EAX + 0x8]
+00487ad3 FADDP
+00487ad5 MOV dword ptr [ESP + 0x28],EBX
+00487ad9 MOV EBX,dword ptr [EAX + 0xc]
+00487adc FCOMP float ptr [0x00890968]
+  READ -> 00890968
+00487ae2 FNSTSW AX
+00487ae4 TEST AH,0x5
+00487ae7 JP 0x00487b07
+  CONDITIONAL_JUMP -> 00487b07
+00487ae9 FLD float ptr [ESP + 0x10]
+00487aed FCHS
+00487aef FSTP float ptr [ESP + 0x10]
+00487af3 FLD float ptr [ESP + 0x14]
+00487af7 FCHS
+00487af9 FSTP float ptr [ESP + 0x14]
+00487afd FLD float ptr [ESP + 0x18]
+00487b01 FCHS
+00487b03 FSTP float ptr [ESP + 0x18]
+00487b07 FLD float ptr [ESP + 0x98]
+00487b0e ADD ECX,0x40
+00487b11 FMUL float ptr [ESP + 0x18]
+00487b15 FLD ST1
+00487b17 FMUL float ptr [ESP + 0x14]
+00487b1b FADDP
+00487b1d FLD ST2
+00487b1f FMUL float ptr [ESP + 0x10]
+00487b23 FADDP
+00487b25 FSUB float ptr [EDX + ESI*0x4 + 0x90]
+00487b2c FLD float ptr [ESP + 0x10]
+00487b30 FMUL float ptr [ECX]
+00487b32 FLD float ptr [ESP + 0x14]
+00487b36 FMUL float ptr [ECX + 0x4]
+00487b39 FADDP
+00487b3b FLD float ptr [ESP + 0x18]
+00487b3f FMUL float ptr [ECX + 0x8]
+00487b42 FADDP
+00487b44 FST float ptr [ESP + 0x40]
+00487b48 FABS
+00487b4a FSUBR ST0,ST1
+00487b4c FSTP float ptr [ESP + 0x30]
+00487b50 FSTP ST0
+00487b52 FLD float ptr [ESP + 0x40]
+00487b56 FCOMP float ptr [0x00890968]
+  READ -> 00890968
+00487b5c FNSTSW AX
+00487b5e TEST AH,0x5
+00487b61 JP 0x00487b81
+  CONDITIONAL_JUMP -> 00487b81
+00487b63 FLD float ptr [ESP + 0x20]
+00487b67 FSUB float ptr [ECX]
+00487b69 FSTP float ptr [ESP + 0x20]
+00487b6d FLD float ptr [ESP + 0x24]
+00487b71 FSUB float ptr [ECX + 0x4]
+00487b74 FSTP float ptr [ESP + 0x24]
+00487b78 FLD float ptr [ESP + 0x28]
+00487b7c FSUB float ptr [ECX + 0x8]
+00487b7f JMP 0x00487bae
+  UNCONDITIONAL_JUMP -> 00487bae
+00487b81 FLD float ptr [ESP + 0x40]
+00487b85 FCOMP float ptr [0x00890968]
+  READ -> 00890968
+00487b8b FNSTSW AX
+00487b8d TEST AH,0x41
+00487b90 JNZ 0x00487bb2
+  CONDITIONAL_JUMP -> 00487bb2
+00487b92 FLD float ptr [ESP + 0x20]
+00487b96 FADD float ptr [ECX]
+00487b98 FSTP float ptr [ESP + 0x20]
+00487b9c FLD float ptr [ESP + 0x24]
+00487ba0 FADD float ptr [ECX + 0x4]
+00487ba3 FSTP float ptr [ESP + 0x24]
+00487ba7 FLD float ptr [ESP + 0x28]
+00487bab FADD float ptr [ECX + 0x8]
+00487bae FSTP float ptr [ESP + 0x28]
+00487bb2 FLD float ptr [ESP + 0x10]
+00487bb6 ADD ECX,0x10
+00487bb9 FMUL float ptr [ECX]
+00487bbb FLD float ptr [ESP + 0x14]
+00487bbf FMUL float ptr [ECX + 0x4]
+00487bc2 FADDP
+00487bc4 FLD float ptr [ESP + 0x18]
+00487bc8 FMUL float ptr [ECX + 0x8]
+00487bcb FADDP
+00487bcd FLD ST0
+00487bcf FABS
+00487bd1 FSUBR float ptr [ESP + 0x30]
+00487bd5 FSTP float ptr [ESP + 0x30]
+00487bd9 FCOM float ptr [0x00890968]
+  READ -> 00890968
+00487bdf FNSTSW AX
+00487be1 TEST AH,0x5
+00487be4 JP 0x00487c06
+  CONDITIONAL_JUMP -> 00487c06
+00487be6 FSTP ST0
+00487be8 FLD float ptr [ESP + 0x20]
+00487bec FSUB float ptr [ECX]
+00487bee FSTP float ptr [ESP + 0x20]
+00487bf2 FLD float ptr [ESP + 0x24]
+00487bf6 FSUB float ptr [ECX + 0x4]
+00487bf9 FSTP float ptr [ESP + 0x24]
+00487bfd FLD float ptr [ESP + 0x28]
+00487c01 FSUB float ptr [ECX + 0x8]
+00487c04 JMP 0x00487c2f
+  UNCONDITIONAL_JUMP -> 00487c2f
+00487c06 FCOMP float ptr [0x00890968]
+  READ -> 00890968
+00487c0c FNSTSW AX
+00487c0e TEST AH,0x41
+00487c11 JNZ 0x00487c33
+  CONDITIONAL_JUMP -> 00487c33
+00487c13 FLD float ptr [ESP + 0x20]
+00487c17 FADD float ptr [ECX]
+00487c19 FSTP float ptr [ESP + 0x20]
+00487c1d FLD float ptr [ESP + 0x24]
+00487c21 FADD float ptr [ECX + 0x4]
+00487c24 FSTP float ptr [ESP + 0x24]
+00487c28 FLD float ptr [ESP + 0x28]
+00487c2c FADD float ptr [ECX + 0x8]
+00487c2f FSTP float ptr [ESP + 0x28]
+00487c33 FLD float ptr [ESP + 0x10]
+00487c37 ADD ECX,0x10
+00487c3a FMUL float ptr [ECX]
+00487c3c FLD float ptr [ESP + 0x14]
+00487c40 FMUL float ptr [ECX + 0x4]
+00487c43 FADDP
+00487c45 FLD float ptr [ESP + 0x18]
+00487c49 FMUL float ptr [ECX + 0x8]
+00487c4c FADDP
+00487c4e FLD ST0
+00487c50 FABS
+00487c52 FSUBR float ptr [ESP + 0x30]
+00487c56 FSTP float ptr [ESP + 0x30]
+00487c5a FCOM float ptr [0x00890968]
+  READ -> 00890968
+00487c60 FNSTSW AX
+00487c62 TEST AH,0x5
+00487c65 JP 0x00487c87
+  CONDITIONAL_JUMP -> 00487c87
+00487c67 FSTP ST0
+00487c69 FLD float ptr [ESP + 0x20]
+00487c6d FSUB float ptr [ECX]
+00487c6f FSTP float ptr [ESP + 0x20]
+00487c73 FLD float ptr [ESP + 0x24]
+00487c77 FSUB float ptr [ECX + 0x4]
+00487c7a FSTP float ptr [ESP + 0x24]
+00487c7e FLD float ptr [ESP + 0x28]
+00487c82 FSUB float ptr [ECX + 0x8]
+00487c85 JMP 0x00487cb0
+  UNCONDITIONAL_JUMP -> 00487cb0
+00487c87 FCOMP float ptr [0x00890968]
+  READ -> 00890968
+00487c8d FNSTSW AX
+00487c8f TEST AH,0x41
+00487c92 JNZ 0x00487cb4
+  CONDITIONAL_JUMP -> 00487cb4
+00487c94 FLD float ptr [ESP + 0x20]
+00487c98 FADD float ptr [ECX]
+00487c9a FSTP float ptr [ESP + 0x20]
+00487c9e FLD float ptr [ESP + 0x24]
+00487ca2 FADD float ptr [ECX + 0x4]
+00487ca5 FSTP float ptr [ESP + 0x24]
+00487ca9 FLD float ptr [ESP + 0x28]
+00487cad FADD float ptr [ECX + 0x8]
+00487cb0 FSTP float ptr [ESP + 0x28]
+00487cb4 FLD float ptr [ESP + 0x30]
+00487cb8 FCOMP float ptr [0x00890968]
+  READ -> 00890968
+00487cbe FNSTSW AX
+00487cc0 TEST AH,0x41
+00487cc3 JZ 0x00487e3d
+  CONDITIONAL_JUMP -> 00487e3d
+00487cc9 FLD ST2
+00487ccb FMUL float ptr [ESP + 0x18]
+00487ccf FLD ST5
+00487cd1 FMUL float ptr [ESP + 0x10]
+00487cd5 FADDP
+00487cd7 FLD ST4
+00487cd9 FMUL float ptr [ESP + 0x14]
+00487cdd FADDP
+00487cdf FSUBR float ptr [ESP + 0x30]
+00487ce3 FCOM float ptr [ESP + 0x44]
+00487ce7 FNSTSW AX
+00487ce9 TEST AH,0x41
+00487cec JNZ 0x00487dab
+  CONDITIONAL_JUMP -> 00487dab
+00487cf2 MOV EAX,dword ptr [ESP + 0x104]
+00487cf9 FSTP float ptr [ESP + 0x44]
+00487cfd CMP EAX,EDX
+00487cff MOV ECX,dword ptr [ESP + 0x30]
+00487d03 MOV EBP,dword ptr [ESP + 0x20]
+00487d07 MOV dword ptr [EAX + 0xac],ECX
+00487d0d LEA ECX,[EAX + 0x70]
+00487d10 MOV dword ptr [ECX],EBP
+00487d12 MOV EBP,dword ptr [ESP + 0x24]
+00487d16 MOV dword ptr [ECX + 0x4],EBP
+00487d19 MOV EBP,dword ptr [ESP + 0x28]
+00487d1d MOV dword ptr [ECX + 0x8],EBP
+00487d20 MOV dword ptr [ECX + 0xc],EBX
+00487d23 MOV ECX,dword ptr [ESP + 0x10]
+00487d27 MOV dword ptr [ESP + 0x80],ECX
+00487d2e MOV ECX,dword ptr [ESP + 0x14]
+00487d32 MOV dword ptr [ESP + 0x84],ECX
+00487d39 MOV ECX,dword ptr [ESP + 0x18]
+00487d3d MOV EBP,EDX
+00487d3f MOV dword ptr [ESP + 0x48],ESI
+00487d43 MOV dword ptr [ESP + 0x88],ECX
+00487d4a MOV dword ptr [ESP + 0x8c],EDI
+00487d51 JZ 0x00487d82
+  CONDITIONAL_JUMP -> 00487d82
+00487d53 FLD float ptr [ESP + 0x10]
+00487d57 MOV word ptr [EAX + 0x9e],0x1
+00487d60 FCHS
+00487d62 FSTP float ptr [EAX + 0x80]
+00487d68 FLD float ptr [ESP + 0x14]
+00487d6c FCHS
+00487d6e FSTP float ptr [EAX + 0x84]
+00487d74 FLD float ptr [ESP + 0x18]
+00487d78 FCHS
+00487d7a FSTP float ptr [EAX + 0x88]
+00487d80 JMP 0x00487dad
+  UNCONDITIONAL_JUMP -> 00487dad
+00487d82 MOV ECX,dword ptr [ESP + 0x10]
+00487d86 MOV dword ptr [EAX + 0x80],ECX
+00487d8c MOV ECX,dword ptr [ESP + 0x14]
+00487d90 MOV dword ptr [EAX + 0x84],ECX
+00487d96 MOV ECX,dword ptr [ESP + 0x18]
+00487d9a MOV dword ptr [EAX + 0x88],ECX
+00487da0 MOV word ptr [EAX + 0x9e],0x0
+00487da9 JMP 0x00487dad
+  UNCONDITIONAL_JUMP -> 00487dad
+00487dab FSTP ST0
+00487dad MOV EAX,dword ptr [ESP + 0x3c]
+00487db1 INC EAX
+00487db2 CMP EAX,0x3
+00487db5 MOV dword ptr [ESP + 0x3c],EAX
+00487db9 JL 0x00487a77
+  CONDITIONAL_JUMP -> 00487a77
+00487dbf MOV EAX,dword ptr [ESP + 0x38]
+00487dc3 FSTP ST0
+00487dc5 FSTP ST0
+00487dc7 INC EAX
+00487dc8 CMP EAX,0x2
+00487dcb FSTP ST0
+00487dcd FSTP ST0
+00487dcf MOV dword ptr [ESP + 0x38],EAX
+00487dd3 FSTP ST0
+00487dd5 JL 0x004879fa
+  CONDITIONAL_JUMP -> 004879fa
+00487ddb XOR EDX,EDX
+00487ddd CMP EBP,EDX
+00487ddf JZ 0x00488202
+  CONDITIONAL_JUMP -> 00488202
+00487de5 MOV ECX,dword ptr [ESP + 0x48]
+00487de9 CMP ECX,EDX
+00487deb JL 0x00488202
+  CONDITIONAL_JUMP -> 00488202
+00487df1 MOV EAX,0x1
+00487df6 MOV dword ptr [ESP + 0xd0],EAX
+00487dfd MOV dword ptr [ESP + 0xe4],EAX
+00487e04 MOV EAX,dword ptr [ESP + 0xfc]
+00487e0b CMP EBP,EAX
+00487e0d MOV ESI,0x2
+00487e12 MOV dword ptr [ESP + 0xd4],ESI
+00487e19 MOV dword ptr [ESP + 0xd8],EDX
+00487e20 MOV dword ptr [ESP + 0xdc],ESI
+00487e27 MOV dword ptr [ESP + 0xe0],EDX
+00487e2e JNZ 0x00487e54
+  CONDITIONAL_JUMP -> 00487e54
+00487e30 MOV EBX,dword ptr [ESP + 0x100]
+00487e37 MOV dword ptr [ESP + 0x38],EBX
+00487e3b JMP 0x00487e5a
+  UNCONDITIONAL_JUMP -> 00487e5a
+00487e3d FSTP ST0
+00487e3f POP EDI
+00487e40 FSTP ST0
+00487e42 POP ESI
+00487e43 FSTP ST0
+00487e45 POP EBP
+00487e46 FSTP ST0
+00487e48 XOR AL,AL
+00487e4a FSTP ST0
+00487e4c POP EBX
+00487e4d ADD ESP,0xe8
+00487e53 RET
+00487e54 MOV dword ptr [ESP + 0x38],EAX
+00487e58 MOV EBX,EAX
+00487e5a FLD float ptr [EBP + 0xa0]
+00487e60 MOV ESI,dword ptr [ESP + 0x104]
+00487e67 FSUB float ptr [EBX + 0xa0]
+00487e6d ADD ESI,0x70
+00487e70 LEA ECX,[ESP + ECX*0x8 + 0xd0]
+00487e77 MOV dword ptr [ESP + 0x3c],EDX
+00487e7b FSTP float ptr [ESP + 0x6c]
+00487e7f MOV dword ptr [ESP + 0x34],EDX
+00487e83 FLD float ptr [EBP + 0xa4]
+00487e89 MOV dword ptr [ESP + 0x30],ECX
+00487e8d FSUB float ptr [EBX + 0xa4]
+00487e93 FSTP float ptr [ESP + 0x70]
+00487e97 FLD float ptr [EBP + 0xa8]
+00487e9d FSUB float ptr [EBX + 0xa8]
+00487ea3 FSTP float ptr [ESP + 0x74]
+00487ea7 FLD float ptr [ESI]
+00487ea9 FSUB float ptr [EBP]
+00487eac FSTP float ptr [ESP + 0x5c]
+00487eb0 FLD float ptr [ESI + 0x4]
+00487eb3 FSUB float ptr [EBP + 0x4]
+00487eb6 FSTP float ptr [ESP + 0x60]
+00487eba FLD float ptr [ESI + 0x8]
+00487ebd FSUB float ptr [EBP + 0x8]
+00487ec0 FSTP float ptr [ESP + 0x64]
+00487ec4 FLD float ptr [ESP + 0x5c]
+00487ec8 FADD float ptr [ESP + 0x6c]
+00487ecc FSTP float ptr [ESP + 0xc0]
+00487ed3 FLD float ptr [ESP + 0x60]
+00487ed7 FADD float ptr [ESP + 0x70]
+00487edb FSTP float ptr [ESP + 0xc4]
+00487ee2 FLD float ptr [ESP + 0x64]
+00487ee6 FADD float ptr [ESP + 0x74]
+00487eea FSTP float ptr [ESP + 0xc8]
+00487ef1 MOV ECX,dword ptr [ECX]
+00487ef3 LEA EAX,[ECX + 0x1]
+00487ef6 SHL EAX,0x4
+00487ef9 ADD EAX,EBP
+00487efb MOV EDI,dword ptr [EAX]
+00487efd MOV dword ptr [ESP + 0x10],EDI
+00487f01 MOV EDI,dword ptr [EAX + 0x4]
+00487f04 MOV dword ptr [ESP + 0x14],EDI
+00487f08 MOV EDI,dword ptr [EAX + 0x8]
+00487f0b MOV EAX,dword ptr [EAX + 0xc]
+00487f0e MOV dword ptr [ESP + 0x18],EDI
+00487f12 FLD float ptr [ESP + 0x18]
+00487f16 FMUL float ptr [ESP + 0xc8]
+00487f1d MOV dword ptr [ESP + 0x1c],EAX
+00487f21 FLD float ptr [ESP + 0x14]
+00487f25 MOV dword ptr [ESP + 0x7c],ECX
+00487f29 FMUL float ptr [ESP + 0xc4]
+00487f30 FADDP
+00487f32 FLD float ptr [ESP + 0xc0]
+00487f39 FMUL float ptr [ESP + 0x10]
+00487f3d FADDP
+00487f3f FCOMP float ptr [0x00890968]
+  READ -> 00890968
+00487f45 FNSTSW AX
+00487f47 TEST AH,0x5
+00487f4a JP 0x00487f76
+  CONDITIONAL_JUMP -> 00487f76
+00487f4c FLD float ptr [ESP + 0x10]
+00487f50 FMUL float ptr [0x00890da8]
+  READ -> 00890da8
+00487f56 FSTP float ptr [ESP + 0x10]
+00487f5a FLD float ptr [ESP + 0x14]
+00487f5e FMUL float ptr [0x00890da8]
+  READ -> 00890da8
+00487f64 FSTP float ptr [ESP + 0x14]
+00487f68 FLD float ptr [ESP + 0x18]
+00487f6c FMUL float ptr [0x00890da8]
+  READ -> 00890da8
+00487f72 FSTP float ptr [ESP + 0x18]
+00487f76 FLD float ptr [EBP + ECX*0x4 + 0x90]
+00487f7d FLD float ptr [ESP + 0x18]
+00487f81 FMUL float ptr [ESP + 0x64]
+00487f85 FLD float ptr [ESP + 0x14]
+00487f89 FMUL float ptr [ESP + 0x60]
+00487f8d FADDP
+00487f8f FLD float ptr [ESP + 0x5c]
+00487f93 FMUL float ptr [ESP + 0x10]
+00487f97 FADDP
+00487f99 FCOMP
+00487f9b FNSTSW AX
+00487f9d TEST AH,0x41
+00487fa0 JP 0x00487fb2
+  CONDITIONAL_JUMP -> 00487fb2
+00487fa2 MOV EAX,dword ptr [ESP + 0x3c]
+00487fa6 FSTP ST0
+00487fa8 INC EAX
+00487fa9 MOV dword ptr [ESP + 0x3c],EAX
+00487fad JMP 0x004881de
+  UNCONDITIONAL_JUMP -> 004881de
+00487fb2 FLD float ptr [ESP + 0x10]
+00487fb6 MOV dword ptr [ESP + 0x40],EDX
+00487fba FMUL ST1
+00487fbc ADD EBX,0x18
+00487fbf FADD float ptr [EBP]
+00487fc2 FSTP float ptr [ESP + 0x90]
+00487fc9 FLD float ptr [ESP + 0x14]
+00487fcd FMUL ST1
+00487fcf FADD float ptr [EBP + 0x4]
+00487fd2 FSTP float ptr [ESP + 0x94]
+00487fd9 FLD float ptr [ESP + 0x18]
+00487fdd FMUL ST1
+00487fdf FADD float ptr [EBP + 0x8]
+00487fe2 FSTP float ptr [ESP + 0x98]
+00487fe9 FSTP ST0
+00487feb FLD float ptr [ESI]
+00487fed FSUB float ptr [EBX + -0x18]
+00487ff0 FSTP float ptr [ESP + 0xa0]
+00487ff7 FLD float ptr [ESI + 0x4]
+00487ffa FSUB float ptr [EBX + -0x14]
+00487ffd FSTP float ptr [ESP + 0xa4]
+00488004 FLD float ptr [ESI + 0x8]
+00488007 FSUB float ptr [EBX + -0x10]
+0048800a FSTP float ptr [ESP + 0xa8]
+00488011 JMP 0x00488020
+  UNCONDITIONAL_JUMP -> 00488020
+00488020 FLD float ptr [ESP + 0xa8]
+00488027 LEA ECX,[ESP + 0xe8]
+0048802e FMUL float ptr [EBX]
+00488030 PUSH ECX
+00488031 FLD float ptr [ESP + 0xa8]
+00488038 LEA EDX,[ESP + 0x50]
+0048803c FMUL float ptr [EBX + -0x4]
+0048803f LEA EDI,[ESP + 0x14]
+00488043 LEA EAX,[ESP + 0x94]
+0048804a FADDP
+0048804c FLD float ptr [ESP + 0xa4]
+00488053 FMUL float ptr [EBX + -0x8]
+00488056 FADDP
+00488058 FADD ST0,ST0
+0048805a FCHS
+0048805c FLD ST0
+0048805e FMUL float ptr [EBX + -0x8]
+00488061 FADD float ptr [ESI]
+00488063 FSTP float ptr [ESP + 0xec]
+0048806a FLD ST0
+0048806c FMUL float ptr [EBX + -0x4]
+0048806f FADD float ptr [ESI + 0x4]
+00488072 FSTP float ptr [ESP + 0xf0]
+00488079 FMUL float ptr [EBX]
+0048807b FADD float ptr [ESI + 0x8]
+0048807e FSTP float ptr [ESP + 0xf4]
+00488085 CALL 0x004875b0
+  UNCONDITIONAL_CALL -> 004875b0
+0048808a ADD ESP,0x4
+0048808d TEST AL,AL
+0048808f JZ 0x004881c3
+  CONDITIONAL_JUMP -> 004881c3
+00488095 FLD float ptr [ESP + 0x4c]
+00488099 MOV EDX,dword ptr [ESP + 0x48]
+0048809d FSUB float ptr [EBP]
+004880a0 FSTP float ptr [ESP + 0x20]
+004880a4 FLD float ptr [ESP + 0x50]
+004880a8 FSUB float ptr [EBP + 0x4]
+004880ab FSTP float ptr [ESP + 0x24]
+004880af FLD float ptr [ESP + 0x54]
+004880b3 FSUB float ptr [EBP + 0x8]
+004880b6 FSTP float ptr [ESP + 0x28]
+004880ba FLD float ptr [ESP + 0x88]
+004880c1 FMUL float ptr [ESP + 0x28]
+004880c5 FLD float ptr [ESP + 0x84]
+004880cc FMUL float ptr [ESP + 0x24]
+004880d0 FADDP
+004880d2 FLD float ptr [ESP + 0x20]
+004880d6 FMUL float ptr [ESP + 0x80]
+004880dd FADDP
+004880df FCHS
+004880e1 FST float ptr [ESP + 0x44]
+004880e5 FSUB float ptr [EBP + EDX*0x4 + 0x90]
+004880ec FCOM float ptr [0x00890968]
+  READ -> 00890968
+004880f2 FNSTSW AX
+004880f4 TEST AH,0x5
+004880f7 JP 0x004881c1
+  CONDITIONAL_JUMP -> 004881c1
+004880fd FLD float ptr [ESP + 0x20]
+00488101 MOV EDI,dword ptr [ESP + 0x7c]
+00488105 FADD float ptr [ESP + 0x6c]
+00488109 XOR EDX,EDX
+0048810b LEA EDI,[ESP + EDI*0x8 + 0xd0]
+00488112 FSTP float ptr [ESP + 0xb0]
+00488119 FLD float ptr [ESP + 0x24]
+0048811d FADD float ptr [ESP + 0x70]
+00488121 FSTP float ptr [ESP + 0xb4]
+00488128 FLD float ptr [ESP + 0x28]
+0048812c FADD float ptr [ESP + 0x74]
+00488130 FSTP float ptr [ESP + 0xb8]
+00488137 MOV ECX,dword ptr [EDI]
+00488139 CMP ECX,dword ptr [ESP + 0x48]
+0048813d JNZ 0x0048814c
+  CONDITIONAL_JUMP -> 0048814c
+0048813f FLD float ptr [ESP + 0x44]
+00488143 FCOMP float ptr [EBP + ECX*0x4 + 0x90]
+0048814a JMP 0x004881a8
+  UNCONDITIONAL_JUMP -> 004881a8
+0048814c FLD float ptr [ESP + 0x24]
+00488150 LEA EAX,[ECX + 0x1]
+00488153 SHL EAX,0x4
+00488156 FMUL float ptr [EAX + EBP*0x1 + 0x4]
+0048815a ADD EAX,EBP
+0048815c FLD float ptr [ESP + 0x28]
+00488160 FMUL float ptr [EAX + 0x8]
+00488163 FADDP
+00488165 FLD float ptr [ESP + 0x20]
+00488169 FMUL float ptr [EAX]
+0048816b FADDP
+0048816d FLD float ptr [ESP + 0xb4]
+00488174 FMUL float ptr [EAX + 0x4]
+00488177 FLD float ptr [ESP + 0xb8]
+0048817e FMUL float ptr [EAX + 0x8]
+00488181 FADDP
+00488183 FLD float ptr [ESP + 0xb0]
+0048818a FMUL float ptr [EAX]
+0048818c FADDP
+0048818e FCOMP float ptr [0x00890968]
+  READ -> 00890968
+00488194 FNSTSW AX
+00488196 TEST AH,0x5
+00488199 JP 0x004881a1
+  CONDITIONAL_JUMP -> 004881a1
+0048819b FMUL float ptr [0x00890da8]
+  READ -> 00890da8
+004881a1 FCOMP float ptr [EBP + ECX*0x4 + 0x90]
+004881a8 FNSTSW AX
+004881aa TEST AH,0x41
+004881ad JZ 0x004881bc
+  CONDITIONAL_JUMP -> 004881bc
+004881af INC EDX
+004881b0 ADD EDI,0x4
+004881b3 CMP EDX,0x2
+004881b6 JL 0x00488137
+  CONDITIONAL_JUMP -> 00488137
+004881bc CMP EDX,0x2
+004881bf JZ 0x0048820f
+  CONDITIONAL_JUMP -> 0048820f
+004881c1 FSTP ST0
+004881c3 MOV EAX,dword ptr [ESP + 0x40]
+004881c7 INC EAX
+004881c8 ADD EBX,0x10
+004881cb CMP EAX,0x3
+004881ce MOV dword ptr [ESP + 0x40],EAX
+004881d2 JL 0x00488020
+  CONDITIONAL_JUMP -> 00488020
+004881d8 MOV EBX,dword ptr [ESP + 0x38]
+004881dc XOR EDX,EDX
+004881de MOV EAX,dword ptr [ESP + 0x34]
+004881e2 MOV ECX,dword ptr [ESP + 0x30]
+004881e6 INC EAX
+004881e7 ADD ECX,0x4
+004881ea CMP EAX,0x2
+004881ed MOV dword ptr [ESP + 0x34],EAX
+004881f1 MOV dword ptr [ESP + 0x30],ECX
+004881f5 JL 0x00487ef1
+  CONDITIONAL_JUMP -> 00487ef1
+004881fb CMP dword ptr [ESP + 0x3c],0x2
+00488200 JZ 0x00488237
+  CONDITIONAL_JUMP -> 00488237
+00488202 POP EDI
+00488203 POP ESI
+00488204 POP EBP
+00488205 XOR AL,AL
+00488207 POP EBX
+00488208 ADD ESP,0xe8
+0048820e RET
+0048820f MOV EAX,dword ptr [ESP + 0x104]
+00488216 MOV ECX,dword ptr [ESP + 0x4c]
+0048821a FSTP float ptr [EAX + 0xac]
+00488220 MOV EDX,dword ptr [ESP + 0x50]
+00488224 MOV EAX,dword ptr [ESP + 0x54]
+00488228 MOV dword ptr [ESI],ECX
+0048822a MOV ECX,dword ptr [ESP + 0x58]
+0048822e MOV dword ptr [ESI + 0x4],EDX
+00488231 MOV dword ptr [ESI + 0x8],EAX
+00488234 MOV dword ptr [ESI + 0xc],ECX
+00488237 POP EDI
+00488238 POP ESI
+00488239 POP EBP
+0048823a MOV AL,0x1
+0048823c POP EBX
+0048823d ADD ESP,0xe8
+00488243 RET
+
+ENTRY XREFS (bounded to decoded seeds)

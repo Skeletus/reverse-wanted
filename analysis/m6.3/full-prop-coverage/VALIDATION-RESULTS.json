@@ -1,0 +1,53 @@
+{
+  "scope": "Reconstruction checks; no matched original-game parity claim",
+  "workspace_tests": {
+    "command": "cargo test --workspace -- --include-ignored",
+    "exit_code": 0,
+    "suites": 35,
+    "passed": 455,
+    "failed": 0,
+    "ignored": 0,
+    "log": "followup/workspace-barrels-tires.log"
+  },
+  "strict_clippy": {
+    "command": "cargo clippy --workspace --all-targets -- -D warnings",
+    "exit_code": 0,
+    "log": "followup/clippy-barrels-tires.log"
+  },
+  "format": {
+    "command": "cargo fmt --all -- --check",
+    "exit_code": 0,
+    "log": "followup/format-barrels-tires.log"
+  },
+  "fresh_workspace_build": {
+    "command": "cargo build --workspace",
+    "exit_code": 0,
+    "log": "followup/build-barrels-tires.log"
+  },
+  "audit_integrity": {
+    "verification_passed": true,
+    "regression_tests_passed": 4,
+    "log": "followup/audit-complete.log"
+  },
+  "impact_summary": "followup/IMPACT-SUMMARY-FINAL.json",
+  "editor_smoke": "followup/editor-smoke/editor-smoke.txt",
+  "visually_inspected_asset_captures": [
+    "catalog-captures-local/XO_WaterBarrelA_1b_00.png",
+    "catalog-captures-local/XO_CrashBarrelA_1b_00.png",
+    "catalog-captures-local/YellowBarrier.png",
+    "followup/editor-smoke/viewport.png"
+  ],
+  "original_game_fidelity_validated": false,
+  "milestone_complete": false,
+  "barrel_impact_summary": "BARREL-IMPACTS.json",
+  "editor_smoke_frames": 306,
+  "admitted_placements": 2147,
+  "admitted_resource_pairs": 43,
+  "barrel_original_road_impact_validated": false,
+  "barrel_audio_tests": {
+    "passed": 3,
+    "log": "barrel-audio/compiled-tests.log",
+    "offline_pcm": true,
+    "original_game_comparison": false
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "capture_particle_frames": [
+    {
+      "batches": 0,
+      "label": "before",
+      "quads": 0
+    },
+    {
+      "batches": 0,
+      "label": "tick-000",
+      "quads": 0
+    },
+    {
+      "batches": 0,
+      "label": "tick-001",
+      "quads": 0
+    },
+    {
+      "batches": 3,
+      "label": "tick-012",
+      "quads": 44
+    },
+    {
+      "batches": 3,
+      "label": "tick-060",
+      "quads": 50
+    },
+    {
+      "batches": 0,
+      "label": "tick-180",
+      "quads": 0
+    }
+  ],
+  "capture_requested": true,
+  "control_windows_filtered": false,
+  "drive_step_max_us": 9260.8,
+  "drive_step_mean_us": 844.4655555555562,
+  "first_release_tick": 0,
+  "fragment_loads": 6,
+  "full_stream_ground": true,
+  "initial_aligned_position": [
+    675.1499,
+    207.5625,
+    -3799.4543
+  ],
+  "inspection": [
+    "XO_TirePileA_1b_00 | GenericMovable | disk 644 scene 604 instance 191 | UUID None | attr 89b6d9fa collision 761d32e0 | mass 100 half Vec3(0.36200002, 0.51500005, 0.48900002) inertia Vec3(50.43461, 37.016502, 39.62691) | vehicle unaffected true | intact | position Some([351.5885, 196.17662, -4040.9995]) rotation Some([-0.063468985, -0.05404069, 0.7183729, 0.690646]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [a6e612ca, d52c5161]",
+    "XO_TirePileA_1b_00 | GenericMovable | disk 644 scene 604 instance 192 | UUID None | attr 89b6d9fa collision 761d32e0 | mass 100 half Vec3(0.36200002, 0.51500005, 0.48900002) inertia Vec3(50.43461, 37.016502, 39.62691) | vehicle unaffected true | intact | position Some([357.33582, 196.32468, -4037.341]) rotation Some([-0.04052242, -0.07781103, 0.71619827, 0.69236076]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [a6e612ca, d52c5161]",
+    "XO_TirePileA_1b_00 | GenericMovable | disk 644 scene 604 instance 193 | UUID None | attr 89b6d9fa collision 761d32e0 | mass 100 half Vec3(0.36200002, 0.51500005, 0.48900002) inertia Vec3(50.43461, 37.016502, 39.62691) | vehicle unaffected true | intact | position Some([453.1282, 196.05269, -4146.5293]) rotation Some([0.49120694, 0.5184953, -0.49084604, -0.49894747]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [a6e612ca, d52c5161]",
+    "XO_Shovel_1b_MK_00 | GenericMovable | disk 652 scene 612 instance 63 | UUID None | attr 7d4f2a2e collision aa672d07 | mass 100 half Vec3(0.19500001, 0.8880001, 0.046000004) inertia Vec3(79.06602, 4.0141, 82.65692) | vehicle unaffected true | intact | position Some([963.48346, 207.18948, -4094.3843]) rotation Some([-0.13014829, -0.10793904, -0.024841499, 0.98528856]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [c5eddbdc, ebf5cb94]",
+    "XO_Shovel_1b_MK_00 | GenericMovable | disk 653 scene 613 instance 0 | UUID None | attr 7d4f2a2e collision aa672d07 | mass 100 half Vec3(0.19500001, 0.8880001, 0.046000004) inertia Vec3(79.06602, 4.0141, 82.65692) | vehicle unaffected true | intact | position Some([732.6438, 212.47704, -4045.175]) rotation Some([-0.1656469, 0.78008866, -0.25839806, -0.54520935]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [c5eddbdc, ebf5cb94]",
+    "XO_Popmachine_Frisky_1b | GenericMovable | disk 757 scene 717 instance 29 | UUID None | attr 13750f5f collision 1f445716 | mass 150 half Vec3(0.68700004, 1.19, 0.44300002) inertia Vec3(241.85236, 100.23271, 283.2104) | vehicle unaffected false | intact | position Some([796.4438, 209.16895, -3640.3013]) rotation Some([0.0, -0.50102955, 0.0, 0.8654301]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [a80dd525, 117acf80]",
+    "XO_LoungeChair_1b_00 | GenericMovable | disk 757 scene 717 instance 78 | UUID None | attr 5837d3b1 collision faa4b4af | mass 100 half Vec3(0.49300003, 0.499, 0.48400003) inertia Vec3(48.32571, 47.730507, 49.205006) | vehicle unaffected true | intact | position Some([762.21, 208.0491, -3676.1028]) rotation Some([0.0, 0.054708157, 0.0, 0.9985024]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [3563291e, 21a11219]",
+    "XO_LoungeChair_1b_00 | GenericMovable | disk 757 scene 717 instance 79 | UUID None | attr 5837d3b1 collision faa4b4af | mass 100 half Vec3(0.49300003, 0.499, 0.48400003) inertia Vec3(48.32571, 47.730507, 49.205006) | vehicle unaffected true | intact | position Some([760.88403, 208.0491, -3672.5205]) rotation Some([0.0, 0.9738167, 0.0, 0.22733466]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [3563291e, 21a11219]",
+    "XO_LoungeChair_1b_00 | GenericMovable | disk 757 scene 717 instance 80 | UUID None | attr 5837d3b1 collision faa4b4af | mass 100 half Vec3(0.49300003, 0.499, 0.48400003) inertia Vec3(48.32571, 47.730507, 49.205006) | vehicle unaffected true | intact | position Some([763.2521, 208.0491, -3673.4036]) rotation Some([0.0, 0.904194, 0.0, -0.4271219]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [3563291e, 21a11219]",
+    "XO_LoungeChair_1b_00 | GenericMovable | disk 757 scene 717 instance 81 | UUID None | attr 5837d3b1 collision faa4b4af | mass 100 half Vec3(0.49300003, 0.499, 0.48400003) inertia Vec3(48.32571, 47.730507, 49.205006) | vehicle unaffected true | intact | position Some([760.11487, 208.0491, -3674.776]) rotation Some([0.0, 0.6403366, 0.0, 0.7680944]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [3563291e, 21a11219]",
+    "XO_LoungeChair_1b_00 | GenericMovable | disk 757 scene 717 instance 82 | UUID None | attr 5837d3b1 collision faa4b4af | mass 100 half Vec3(0.49300003, 0.499, 0.48400003) inertia Vec3(48.32571, 47.730507, 49.205006) | vehicle unaffected true | intact | position Some([713.5643, 208.0491, -3691.2393]) rotation Some([0.0, 0.27650958, 0.0, 0.9610111]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [3563291e, 21a11219]",
+    "XO_LoungeChair_1b_00 | GenericMovable | disk 757 scene 717 instance 83 | UUID None | attr 5837d3b1 collision faa4b4af | mass 100 half Vec3(0.49300003, 0.499, 0.48400003) inertia Vec3(48.32571, 47.730507, 49.205006) | vehicle unaffected true | intact | position Some([713.0748, 208.0491, -3688.7598]) rotation Some([0.0, 0.81385237, 0.0, 0.5810718]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [3563291e, 21a11219]",
+    "XO_Campus_BreakDoor01_1 | StorefrontWindow | disk 757 scene 717 instance 89 | UUID None | attr cc712dd6 collision b49b5a9f | mass 100 half Vec3(4.4420004, 2.154, 0.031000001) inertia Vec3(464.06772, 1973.2329, 2437.1084) | vehicle unaffected false | intact | position Some([780.4828, 209.72041, -3656.0872]) rotation Some([0.0, 0.22308493, 0.0, 0.97479904]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [a816216e, ed9dbd4d, f99c8d72, 82492b58]",
+    "XO_Popmachine_Rush_1b_0 | GenericMovable | disk 757 scene 717 instance 94 | UUID None | attr 13750f5f collision 21f233e2 | mass 150 half Vec3(0.68700004, 1.19, 0.44300002) inertia Vec3(241.85236, 100.23271, 283.2104) | vehicle unaffected false | intact | position Some([797.57214, 209.16895, -3638.1006]) rotation Some([0.0, -0.5172762, 0.0, 0.8558185]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [a80dd525, 117acf80]",
+    "XO_LoungeChair_1b_00 | GenericMovable | disk 771 scene 731 instance 9 | UUID None | attr 5837d3b1 collision faa4b4af | mass 100 half Vec3(0.49300003, 0.499, 0.48400003) inertia Vec3(48.32571, 47.730507, 49.205006) | vehicle unaffected true | intact | position Some([682.3461, 208.03618, -3727.287]) rotation Some([0.0, -0.039335407, 0.0, 0.99922615]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [3563291e, 21a11219]",
+    "XO_LoungeChair_1b_00 | GenericMovable | disk 771 scene 731 instance 10 | UUID None | attr 5837d3b1 collision faa4b4af | mass 100 half Vec3(0.49300003, 0.499, 0.48400003) inertia Vec3(48.32571, 47.730507, 49.205006) | vehicle unaffected true | intact | position Some([682.152, 208.03618, -3724.032]) rotation Some([0.0, 0.9995558, 0.0, -0.029800033]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [3563291e, 21a11219]",
+    "XO_LoungeChair_1b_00 | GenericMovable | disk 771 scene 731 instance 11 | UUID None | attr 5837d3b1 collision faa4b4af | mass 100 half Vec3(0.49300003, 0.499, 0.48400003) inertia Vec3(48.32571, 47.730507, 49.205006) | vehicle unaffected true | intact | position Some([683.94745, 208.03618, -3725.374]) rotation Some([0.0, -0.70047235, 0.0, 0.71367955]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [3563291e, 21a11219]",
+    "XO_LoungeChair_1b_00 | GenericMovable | disk 771 scene 731 instance 12 | UUID None | attr 5837d3b1 collision faa4b4af | mass 100 half Vec3(0.49300003, 0.499, 0.48400003) inertia Vec3(48.32571, 47.730507, 49.205006) | vehicle unaffected true | intact | position Some([666.96027, 208.03523, -3775.7354]) rotation Some([0.0, 0.3052855, 0.0, 0.9522609]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [3563291e, 21a11219]",
+    "XO_LoungeChair_1b_00 | GenericMovable | disk 771 scene 731 instance 13 | UUID None | attr 5837d3b1 collision faa4b4af | mass 100 half Vec3(0.49300003, 0.499, 0.48400003) inertia Vec3(48.32571, 47.730507, 49.205006) | vehicle unaffected true | intact | position Some([669.24347, 208.03523, -3775.7239]) rotation Some([0.0, -0.14755543, 0.0, 0.9890538]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [3563291e, 21a11219]",
+    "XO_LoungeChair_1b_00 | GenericMovable | disk 771 scene 731 instance 14 | UUID None | attr 5837d3b1 collision faa4b4af | mass 100 half Vec3(0.49300003, 0.499, 0.48400003) inertia Vec3(48.32571, 47.730507, 49.205006) | vehicle unaffected true | intact | position Some([680.96216, 208.03618, -3725.7153]) rotation Some([0.0, 0.5653595, 0.0, 0.82484454]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [3563291e, 21a11219]",
+    "XO_Popmachine_Rush_1b_0 | GenericMovable | disk 771 scene 731 instance 29 | UUID None | attr 13750f5f collision 21f233e2 | mass 150 half Vec3(0.68700004, 1.19, 0.44300002) inertia Vec3(241.85236, 100.23271, 283.2104) | vehicle unaffected false | intact | position Some([676.71606, 208.72757, -3722.335]) rotation Some([0.0, 0.85509723, 0.0, 0.5184677]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [a80dd525, 117acf80]",
+    "XO_Campus_BreakDoor01_1 | StorefrontWindow | disk 771 scene 731 instance 49 | UUID None | attr cc712dd6 collision b49b5a9f | mass 100 half Vec3(4.4420004, 2.154, 0.031000001) inertia Vec3(464.06772, 1973.2329, 2437.1084) | vehicle unaffected false | awaiting sector reset | position None rotation None | v None w None | effects [a816216e, ed9dbd4d, f99c8d72, 82492b58]",
+    "XO_TirePileA_1b_00 | GenericMovable | disk 841 scene 801 instance 211 | UUID None | attr 89b6d9fa collision 761d32e0 | mass 100 half Vec3(0.36200002, 0.51500005, 0.48900002) inertia Vec3(50.43461, 37.016502, 39.62691) | vehicle unaffected true | intact | position Some([215.4115, 189.10457, -3764.4624]) rotation Some([0.0, 0.0, 0.6978533, 0.7162408]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [a6e612ca, d52c5161]",
+    "XO_TirePileA_1b_00 | GenericMovable | disk 841 scene 801 instance 212 | UUID None | attr 89b6d9fa collision 761d32e0 | mass 100 half Vec3(0.36200002, 0.51500005, 0.48900002) inertia Vec3(50.43461, 37.016502, 39.62691) | vehicle unaffected true | intact | position Some([251.80298, 191.65408, -3804.0718]) rotation Some([0.0, 0.0, 0.6978533, 0.7162408]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [a6e612ca, d52c5161]",
+    "XO_TirePileA_1b_00 | GenericMovable | disk 841 scene 801 instance 213 | UUID None | attr 89b6d9fa collision 761d32e0 | mass 100 half Vec3(0.36200002, 0.51500005, 0.48900002) inertia Vec3(50.43461, 37.016502, 39.62691) | vehicle unaffected true | intact | position Some([273.8894, 193.08188, -3863.582]) rotation Some([-0.43621704, -0.44766068, 0.544742, 0.5590803]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [a6e612ca, d52c5161]",
+    "XO_CampusChair01_1b_00 | GenericMovable | disk 841 scene 801 instance 214 | UUID None | attr be35a64a collision 4b18f131 | mass 100 half Vec3(0.38200003, 0.671, 0.38000003) inertia Vec3(59.464104, 29.032406, 59.6165) | vehicle unaffected true | intact | position Some([158.75879, 190.23688, -3755.8953]) rotation Some([0.0, 0.0, 0.0, 1.0]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [2e5f870a, e2218c13]",
+    "XO_CampusChair01_1b_00 | GenericMovable | disk 841 scene 801 instance 215 | UUID None | attr be35a64a collision 4b18f131 | mass 100 half Vec3(0.38200003, 0.671, 0.38000003) inertia Vec3(59.464104, 29.032406, 59.6165) | vehicle unaffected true | intact | position Some([164.169, 189.95988, -3761.8596]) rotation Some([0.0, 0.9317599, 0.0, -0.363075]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [2e5f870a, e2218c13]",
+    "XO_CampusChair01_1b_00 | GenericMovable | disk 841 scene 801 instance 216 | UUID None | attr be35a64a collision 4b18f131 | mass 100 half Vec3(0.38200003, 0.671, 0.38000003) inertia Vec3(59.464104, 29.032406, 59.6165) | vehicle unaffected true | intact | position Some([164.59158, 189.67328, -3767.996]) rotation Some([0.0, 0.89858085, 0.0, 0.43880802]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [2e5f870a, e2218c13]",
+    "XO_CampusChair01_1b_00 | GenericMovable | disk 841 scene 801 instance 217 | UUID None | attr be35a64a collision 4b18f131 | mass 100 half Vec3(0.38200003, 0.671, 0.38000003) inertia Vec3(59.464104, 29.032406, 59.6165) | vehicle unaffected true | intact | position Some([166.86736, 189.12054, -3772.7021]) rotation Some([-0.13383618, -0.65538746, 0.7344281, -0.11476231]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [2e5f870a, e2218c13]",
+    "XO_CampusChair01_1b_00 | GenericMovable | disk 841 scene 801 instance 218 | UUID None | attr be35a64a collision 4b18f131 | mass 100 half Vec3(0.38200003, 0.671, 0.38000003) inertia Vec3(59.464104, 29.032406, 59.6165) | vehicle unaffected true | intact | position Some([170.82579, 188.9975, -3768.0586]) rotation Some([0.46106935, -0.5235537, 0.55875534, 0.4484408]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [2e5f870a, e2218c13]",
+    "XO_TrafficConeA_1b_00 | TrafficCone | disk 841 scene 801 instance 237 | UUID None | attr 390ca828 collision 1d7d816e | mass 100 half Vec3(0.263, 0.37, 0.263) inertia Vec3(20.606903, 13.833801, 20.606903) | vehicle unaffected true | intact | position Some([242.3613, 190.74524, -3785.8828]) rotation Some([-0.28843915, 0.0, 0.0, 0.9574982]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [63322181, 32cd2dc3, 60881b5]",
+    "XO_TrafficConeA_1b_00 | TrafficCone | disk 841 scene 801 instance 238 | UUID None | attr 390ca828 collision 1d7d816e | mass 100 half Vec3(0.263, 0.37, 0.263) inertia Vec3(20.606903, 13.833801, 20.606903) | vehicle unaffected true | intact | position Some([278.28403, 191.09839, -3913.2422]) rotation Some([-0.14929089, 0.8192739, 0.24682014, 0.49556258]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [63322181, 32cd2dc3, 60881b5]",
+    "XO_TrafficConeA_1b_00 | TrafficCone | disk 841 scene 801 instance 239 | UUID None | attr 390ca828 collision 1d7d816e | mass 100 half Vec3(0.263, 0.37, 0.263) inertia Vec3(20.606903, 13.833801, 20.606903) | vehicle unaffected true | intact | position Some([277.1194, 191.19469, -3910.6228]) rotation Some([-0.040078215, 0.9479839, 0.00238264, 0.31577602]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [63322181, 32cd2dc3, 60881b5]",
+    "XO_Popmachine_Frisky_1b | GenericMovable | disk 843 scene 803 instance 50 | UUID None | attr 13750f5f collision 1f445716 | mass 150 half Vec3(0.68700004, 1.19, 0.44300002) inertia Vec3(241.85236, 100.23271, 283.2104) | vehicle unaffected false | intact | position Some([907.6978, 209.23859, -3682.9224]) rotation Some([0.0, 0.8449036, 0.0, 0.53491867]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [a80dd525, 117acf80]",
+    "XO_Popmachine_Rush_1b_0 | GenericMovable | disk 843 scene 803 instance 92 | UUID None | attr 13750f5f collision 21f233e2 | mass 150 half Vec3(0.68700004, 1.19, 0.44300002) inertia Vec3(241.85236, 100.23271, 283.2104) | vehicle unaffected false | intact | position Some([906.7781, 209.23859, -3684.8108]) rotation Some([0.0, 0.85460156, 0.0, 0.5192843]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [a80dd525, 117acf80]",
+    "XO_Popmachine_Frisky_1b | GenericMovable | disk 857 scene 817 instance 20 | UUID None | attr 13750f5f collision 1f445716 | mass 150 half Vec3(0.68700004, 1.19, 0.44300002) inertia Vec3(241.85236, 100.23271, 283.2104) | vehicle unaffected false | intact | position Some([890.5553, 206.5293, -3450.6216]) rotation Some([0.0, -0.52308154, 0.0, 0.85228264]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [a80dd525, 117acf80]",
+    "XO_Popmachine_Rush_1b_0 | GenericMovable | disk 857 scene 817 instance 25 | UUID None | attr 13750f5f collision 21f233e2 | mass 150 half Vec3(0.68700004, 1.19, 0.44300002) inertia Vec3(241.85236, 100.23271, 283.2104) | vehicle unaffected false | intact | position Some([891.69794, 206.5293, -3448.365]) rotation Some([0.0, -0.50733215, 0.0, 0.86175054]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [a80dd525, 117acf80]",
+    "XO_Popmachine_Rush_1b_0 | GenericMovable | disk 818 scene 818 instance 13 | UUID None | attr 13750f5f collision 21f233e2 | mass 150 half Vec3(0.68700004, 1.19, 0.44300002) inertia Vec3(241.85236, 100.23271, 283.2104) | vehicle unaffected false | intact | position Some([913.31, 200.325, -3506.1956]) rotation Some([0.0, 0.98626006, 0.0, -0.16520031]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [a80dd525, 117acf80]",
+    "XO_Pilon_1b_CK_00 | GenericMovable | disk 818 scene 818 instance 32 | UUID None | attr eb88e132 collision 2d5373cd | mass 100 half Vec3(0.157, 0.48900002, 0.165) inertia Vec3(26.634605, 5.1874003, 26.377) | vehicle unaffected true | intact | position Some([864.79877, 197.85088, -3551.49]) rotation Some([0.0, 0.0, 0.0, 1.0]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [63322181, 60881b5]",
+    "XO_Pilon_1b_CK_00 | GenericMovable | disk 818 scene 818 instance 33 | UUID None | attr eb88e132 collision 2d5373cd | mass 100 half Vec3(0.157, 0.48900002, 0.165) inertia Vec3(26.634605, 5.1874003, 26.377) | vehicle unaffected true | intact | position Some([864.082, 197.85088, -3552.903]) rotation Some([0.0, 0.0, 0.0, 1.0]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [63322181, 60881b5]",
+    "XO_Popmachine_Frisky_1b | GenericMovable | disk 818 scene 818 instance 39 | UUID None | attr 13750f5f collision 1f445716 | mass 150 half Vec3(0.68700004, 1.19, 0.44300002) inertia Vec3(241.85236, 100.23271, 283.2104) | vehicle unaffected false | intact | position Some([915.7512, 200.325, -3506.9355]) rotation Some([0.0, 0.9891391, 0.0, -0.14698286]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [a80dd525, 117acf80]",
+    "XO_Pilon_1b_CK_00 | GenericMovable | disk 911 scene 911 instance 49 | UUID None | attr eb88e132 collision 2d5373cd | mass 100 half Vec3(0.157, 0.48900002, 0.165) inertia Vec3(26.634605, 5.1874003, 26.377) | vehicle unaffected true | intact | position Some([921.65295, 197.87607, -3617.862]) rotation Some([0.0, -0.009399317, 0.0, 0.9999559]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [63322181, 60881b5]",
+    "XO_Pilon_1b_CK_00 | GenericMovable | disk 911 scene 911 instance 50 | UUID None | attr eb88e132 collision 2d5373cd | mass 100 half Vec3(0.157, 0.48900002, 0.165) inertia Vec3(26.634605, 5.1874003, 26.377) | vehicle unaffected true | intact | position Some([922.343, 197.87607, -3616.4358]) rotation Some([0.0, -0.009399317, 0.0, 0.9999559]) | v Some([0.0, 0.0, 0.0]) w Some([0.0, 0.0, 0.0]) | effects [63322181, 60881b5]",
+    "M6.3C owner 264200704: Default, pinned true, fragments 0, pending effect requests 0; resource-specific glass/water consumers; host contact adapter is provisional; sequence duration is not debris lifetime",
+    "M6.3C owner 272640000: OwnerRemoved, pinned false, fragments 6, pending effect requests 0; resource-specific glass/water consumers; host contact adapter is provisional; sequence duration is not debris lifetime",
+    "Original glass/water emitters: 22 active particles, 0 capacity drops, 4 source nonpositive-rate emitter suppressions; bounded host120Hz scheduler",
+    "original fragment 4611686021917048840: owner 272640000, collision part 6, effect state Active { remaining_ticks: 85 }, v Some([4.820566e-5, -0.1095822, -0.00013784808]), w Some([-0.005497988, -1.0297571e-5, -0.0018295647]), rendered None, invisible 0.000s",
+    "original fragment 4611686021917048841: owner 272640000, collision part 5, effect state Active { remaining_ticks: 205 }, v Some([1.7594994e-5, -0.0047452776, 7.898631e-5]), w Some([0.00319909, 2.686911e-6, -0.00065555295]), rendered None, invisible 0.000s",
+    "original fragment 4611686021917048842: owner 272640000, collision part 4, effect state Active { remaining_ticks: 2 }, v Some([8.362231, 3.13909, -25.261415]), w Some([1.0342919, 17.2331, -4.2274523]), rendered None, invisible 0.000s",
+    "original fragment 4611686021917048843: owner 272640000, collision part 3, effect state Active { remaining_ticks: 2 }, v Some([10.767939, 0.8528547, -23.285028]), w Some([-0.13219361, -11.418004, 5.921109]), rendered None, invisible 0.000s",
+    "original fragment 4611686021917048844: owner 272640000, collision part 2, effect state Active { remaining_ticks: 249 }, v Some([5.2378913e-5, -0.0051031136, 8.410294e-5]), w Some([0.0029762466, -2.1984448e-7, -0.0019257709]), rendered None, invisible 0.000s",
+    "original fragment 4611686021917048845: owner 272640000, collision part 1, effect state Active { remaining_ticks: 85 }, v Some([-3.4787747e-5, -0.108406514, 5.5666118e-5]), w Some([0.0020296825, 6.828679e-6, 0.0012794654]), rendered None, invisible 0.000s"
+  ],
+  "load_anchor": [
+    780.4828,
+    207.5664,
+    -3656.0872
+  ],
+  "load_preload_ms": 11575.016399999999,
+  "low_contact_at_start": false,
+  "offset": 0.0,
+  "original_position": [
+    675.90137,
+    207.5664,
+    -3801.7378
+  ],
+  "peak_heading_change": 0.16228914,
+  "peak_yaw_rate": 0.52793276,
+  "registration": 272640000,
+  "scope": "Original installed placement and full Drive step. No original-game parity; retained CARP may obstruct approach. Headless visibility feedback absent, so native invisible cleanup is not evaluated here.",
+  "sector": 771,
+  "settled_position": [
+    675.1501,
+    207.55426,
+    -3799.4556
+  ],
+  "settling_drift": 0.00833169,
+  "side": 1.0,
+  "source_contacts": 1,
+  "source_hidden": true,
+  "source_inertia": [
+    464.06772,
+    1973.2329,
+    2437.1084
+  ],
+  "source_mass": 100.0,
+  "speed_kmh": 250.0,
+  "static_triangle_count_after": 313668,
+  "static_triangle_count_before": 313668,
+  "vehicle_inertia": [
+    2427.6624,
+    5283.6343,
+    548.3769
+  ],
+  "vehicle_mass": 1300.0
+}

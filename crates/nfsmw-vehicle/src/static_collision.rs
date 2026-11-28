@@ -40,6 +40,13 @@ impl Primitive {
         }
     }
     pub(crate) fn valid(self) -> bool {
+        self.valid_with_planar(false)
+    }
+    pub(crate) fn planar_box(self) -> bool {
+        matches!(self, Self::Box { half, .. } if half.min_element() == 0.
+            && half.to_array().into_iter().filter(|v| *v > 0.).count() == 2)
+    }
+    pub(crate) fn valid_with_planar(self, allow_planar: bool) -> bool {
         match self {
             Self::Box {
                 center,
@@ -50,7 +57,7 @@ impl Primitive {
                     && rotation.is_finite()
                     && (rotation.length_squared() - 1.).abs() < 0.001
                     && half.is_finite()
-                    && half.min_element() > 0.
+                    && (half.min_element() > 0. || (allow_planar && self.planar_box()))
             }
             Self::Sphere { center, radius } => {
                 center.is_finite() && radius.is_finite() && radius > 0.
@@ -751,7 +758,7 @@ pub fn resolve_compound(
     triangles: &[CollisionTriangle],
     dt: f32,
 ) -> Vec<Contact> {
-    resolve_impl(body, previous, primitives, None, triangles, dt)
+    resolve_impl(body, previous, primitives, None, triangles, dt, false)
 }
 
 /// Swept obstacle pass. Wall triangles carry bit31 in triangle_id and use
@@ -776,7 +783,20 @@ pub fn resolve_world(
         }),
         triangles,
         dt,
+        false,
     )
+}
+
+/// Original planar prop contact primitives carry their exact extents on both
+/// terrain and obstacle faces. Rigid-body inertia bounds are independent.
+pub(crate) fn resolve_planar_prop(
+    body: &mut NativeRigidBody,
+    previous: &NativeRigidBody,
+    primitives: &[Primitive],
+    triangles: &[CollisionTriangle],
+    dt: f32,
+) -> Vec<Contact> {
+    resolve_impl(body, previous, primitives, None, triangles, dt, true)
 }
 
 /// BMW terrain pass modeled on 6ba510. Project each decoded chassis probe
@@ -861,12 +881,15 @@ fn resolve_impl(
     strip_proxy: Option<Primitive>,
     triangles: &[CollisionTriangle],
     dt: f32,
+    allow_planar: bool,
 ) -> Vec<Contact> {
     if triangles.is_empty()
         || dt <= 0.
         || !dt.is_finite()
         || primitives.is_empty()
-        || primitives.iter().any(|p| !p.valid())
+        || primitives
+            .iter()
+            .any(|p| !p.valid_with_planar(allow_planar))
         || strip_proxy.is_some_and(|p| !p.valid())
     {
         return Vec::new();

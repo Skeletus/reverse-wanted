@@ -142,7 +142,36 @@ impl Default for Document {
         }
     }
 }
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub enum SceneKind {
+    Rockport,
+    PropTestingGrounds,
+}
+
+impl SceneKind {
+    pub const ALL: [Self; 2] = [Self::Rockport, Self::PropTestingGrounds];
+
+    pub fn title(self) -> &'static str {
+        match self {
+            Self::Rockport => "Rockport",
+            Self::PropTestingGrounds => "Prop Testing Grounds",
+        }
+    }
+
+    pub fn profile(self) -> &'static str {
+        match self {
+            Self::Rockport => "nfsmw-pc-l2ra",
+            Self::PropTestingGrounds => "prop-testing-grounds",
+        }
+    }
+}
+
 impl Document {
+    pub fn scene_kind(&self) -> Option<SceneKind> {
+        SceneKind::ALL
+            .into_iter()
+            .find(|kind| kind.profile() == self.project.world_profile)
+    }
     pub fn add_layer(&mut self, name: impl Into<String>) -> Uuid {
         let id = Uuid::new_v4();
         self.project.layers.push(LayerRef {
@@ -287,7 +316,7 @@ impl Document {
             out.push(Diagnostic::error("document.invalid", None, error));
             return out;
         }
-        if self.project.world_profile != "nfsmw-pc-l2ra" {
+        if self.scene_kind().is_none() {
             out.push(Diagnostic::error(
                 "world.unsupported",
                 None,

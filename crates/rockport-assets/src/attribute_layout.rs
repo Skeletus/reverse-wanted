@@ -14,12 +14,7 @@ fn region(b: &[u8], p: usize, n: usize) -> Result<&[u8]> {
     b.get(p..p.checked_add(n).ok_or("attribute region overflow")?)
         .ok_or_else(|| "attribute region bounds".into())
 }
-pub fn record_layout(
-    b: &[u8],
-    name_hash: u32,
-    class: u32,
-    size: usize,
-) -> Result<(&[u8], usize)> {
+pub fn record_layout(b: &[u8], name_hash: u32, class: u32, size: usize) -> Result<(&[u8], usize)> {
     if b.len() > 64 * 1024 * 1024 || b.get(..4) != Some(b"VPAK") || word(b, 4)? != 1 {
         return Err("unsupported attribute profile".into());
     }

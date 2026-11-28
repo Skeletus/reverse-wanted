@@ -2,6 +2,7 @@
 //! rule and explicitly provisional drivetrain/chassis integration. Collision
 //! accepts original collision strips through a bounded spatial adapter.
 use glam::Vec3;
+use std::borrow::Cow;
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
@@ -340,7 +341,7 @@ impl CollisionWorld {
         let direction = delta / length;
         let mut nearest = length;
         let mut found = false;
-        for i in self.nearby((start + end) * 0.5, length * 0.5) {
+        for &i in self.nearby((start + end) * 0.5, length * 0.5).iter() {
             // Camera obstruction remains on its established render geometry.
             if self.original_support && i < self.support_count {
                 continue;
@@ -372,10 +373,17 @@ impl CollisionWorld {
         }
         found.then_some(nearest)
     }
-    fn nearby(&self, p: Vec3, r: f32) -> Vec<usize> {
+    fn nearby(&self, p: Vec3, r: f32) -> Cow<'_, [usize]> {
         let _profile = profile::Timer::new(profile::Stage::Nearby);
         let (x0, z0) = cell(p - Vec3::splat(r));
         let (x1, z1) = cell(p + Vec3::splat(r));
+        // build() inserts triangle indices in order, once per covered cell.
+        // Wheel and ground probes normally touch just one such list.
+        if (x0, z0) == (x1, z1) {
+            let ids = self.cells.get(&(x0, z0)).map_or(&[][..], Vec::as_slice);
+            profile::lookup(1, ids.len() as u64, ids.len() as u64);
+            return Cow::Borrowed(ids);
+        }
         let mut ids = HashSet::new();
         let mut references = 0;
         for x in x0..=x1 {
@@ -396,7 +404,7 @@ impl CollisionWorld {
             references,
             out.len() as u64,
         );
-        out
+        Cow::Owned(out)
     }
     /// Highest surface in the permitted vertical interval. Triangle winding is ignored.
     pub fn ground_height(&self, p: Vec3, max_up: f32, max_down: f32) -> Option<f32> {
@@ -443,8 +451,8 @@ impl CollisionWorld {
                 .max_by(|a, b| a.0.total_cmp(&b.0));
         }
         self.nearby(p, 0.001)
-            .into_iter()
-            .filter_map(|i| {
+            .iter()
+            .filter_map(|&i| {
                 if i >= self.support_count {
                     return None;
                 }
@@ -496,7 +504,7 @@ impl CollisionWorld {
         }
         for along in [-1.25, 0., 1.25] {
             let center = p + forward(yaw) * along + Vec3::Y * 0.85;
-            for i in self.nearby(center, BODY_RADIUS) {
+            for &i in self.nearby(center, BODY_RADIUS).iter() {
                 // This legacy chassis obstacle adapter is separate from the
                 // recovered wheel surfaces; native convex response is unresolved.
                 let t = self.triangles[i];
@@ -525,6 +533,42 @@ fn cell(p: Vec3) -> (i32, i32) {
 #[cfg(test)]
 mod static_index_tests {
     use super::*;
+
+    #[test]
+    #[ignore = "release-mode timing benchmark"]
+    fn resident_ground_query_cost() {
+        let triangles = (0..64)
+            .map(|i| {
+                let x = (i % 8) as f32;
+                let z = (i / 8) as f32;
+                Triangle::new(
+                    Vec3::new(x, 0., z),
+                    Vec3::new(x, 0., z + 1.),
+                    Vec3::new(x + 1., 0., z),
+                )
+            })
+            .collect();
+        let world = CollisionWorld::new(triangles).unwrap();
+        let mut samples = Vec::new();
+        for iteration in 0..2200 {
+            let start = std::time::Instant::now();
+            for i in 0..64 {
+                let p = Vec3::new((i % 8) as f32 + 0.25, 1., (i / 8) as f32 + 0.25);
+                assert_eq!(
+                    world.ground_height(std::hint::black_box(p), 1., 2.),
+                    Some(0.)
+                );
+            }
+            if iteration >= 200 {
+                samples.push(start.elapsed().as_nanos());
+            }
+        }
+        samples.sort_unstable();
+        eprintln!(
+            "64 ground queries: p50={} p95={} p99={} ns",
+            samples[999], samples[1899], samples[1979]
+        );
+    }
     fn resource() -> static_collision::CollisionTriangle {
         static_collision::CollisionTriangle {
             triangle: Triangle::new(

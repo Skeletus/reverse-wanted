@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "id": "e955d9ce-49df-4dc0-849c-00455ba6196c",
+  "name": "Impact lane",
+  "visible": true,
+  "locked": false,
+  "include_in_play": true,
+  "entities": [
+    {
+      "id": "fedb89f9-e526-4bba-b3a9-e7cb93fcdc7f",
+      "name": "BMW M3 GTR · impact lane start",
+      "components": {
+        "rockport.player_spawn": {
+          "version": 1,
+          "data": {"position":[0.0,0.0,650.0],"yaw":0.0}
+        },
+        "rockport.transform": {
+          "version": 1,
+          "data": {"position":[0.0,0.0,650.0],"rotation":[0.0,0.0,0.0,1.0]}
+        }
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000001000",
+      "name": "stress-0",
+      "components": {
+        "nfsmw.prop": {
+          "version": 1,
+          "data": {"asset":"nfsmw-scenery/584f5f54726166666963436f6e65415f31625f3030/574b391b,574b391b,574bc57c,574bc57c/cc91ddbe,00000000,00000000"}
+        },
+        "rockport.transform": {
+          "version": 1,
+          "data": {"position":[-0.6,0.0,640.0],"rotation":[0.0,0.0,0.0,1.0]}
+        }
+      },
+      "testing_initial_transform": {
+        "position": [
+          -0.6,
+          0.0,
+          640.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000001001",
+      "name": "stress-1",
+      "components": {
+        "nfsmw.prop": {
+          "version": 1,
+          "data": {"asset":"nfsmw-scenery/584f5f525750696c6f6e415f31625f3030/be6c5622,be6c5622,be6c5622,00000000/b2c27f6c,00000000,00000000"}
+        },
+        "rockport.transform": {
+          "version": 1,
+          "data": {"position":[-0.2,-0.013000011,640.0],"rotation":[0.0,0.0,0.0,1.0]}
+        }
+      },
+      "testing_initial_transform": {
+        "position": [
+          -0.2,
+          -0.013000011,
+          640.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000001002",
+      "name": "stress-2",
+      "components": {
+        "nfsmw.prop": {
+          "version": 1,
+          "data": {"asset":"nfsmw-scenery/584f5f576174657242617272656c415f31625f3030/193de0f2,193de0f2,193e6d53,00000000/4c6b5378,00000000,00000000"}
+        },
+        "rockport.transform": {
+          "version": 1,
+          "data": {"position":[0.2,0.0,640.0],"rotation":[0.0,0.0,0.0,1.0]}
+        }
+      },
+      "testing_initial_transform": {
+        "position": [
+          0.2,
+          0.0,
+          640.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000001003",
+      "name": "stress-3",
+      "components": {
+        "nfsmw.prop": {
+          "version": 1,
+          "data": {"asset":"nfsmw-scenery/584f5f437261736842617272656c415f31625f3030/f56f2900,f56f2900,f56fb561,f56fb561/e3e10232,f56f2900,00000000"}
+        },
+        "rockport.transform": {
+          "version": 1,
+          "data": {"position":[0.6,0.026000023,640.0],"rotation":[0.0,0.0,0.0,1.0]}
+        }
+      },
+      "testing_initial_transform": {
+        "position": [
+          0.6,
+          0.026000023,
+          640.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

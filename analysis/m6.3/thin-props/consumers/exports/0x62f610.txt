@@ -1,0 +1,79 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 0062f610
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[0062f610, 0062f684]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void M5_0x62f610(int param_1)
+
+{
+  int iVar1;
+  bool bVar2;
+  
+  iVar1 = _DAT_00920390 + 0x40;
+  bVar2 = _DAT_00920390 != 0;
+  _DAT_00920390 = iVar1;
+  if (bVar2) {
+    M5_0x623c40(*(undefined4 *)(param_1 + 4));
+  }
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+0062f610 MOV EAX,[0x00920390]
+  READ -> 00920390
+0062f615 MOV ECX,EAX
+0062f617 ADD EAX,0x40
+0062f61a TEST ECX,ECX
+0062f61c PUSH ESI
+0062f61d MOV [0x00920390],EAX
+  WRITE -> 00920390
+0062f622 JZ 0x0062f683
+  CONDITIONAL_JUMP -> 0062f683
+0062f624 MOV EDX,dword ptr [0x0091f190]
+  READ -> 0091f190
+0062f62a SUB ESP,0x10
+0062f62d MOV EAX,ESP
+0062f62f MOV dword ptr [EAX],EDX
+0062f631 MOV EDX,dword ptr [0x0091f194]
+  READ -> 0091f194
+0062f637 MOV dword ptr [EAX + 0x4],EDX
+0062f63a MOV EDX,dword ptr [0x0091f198]
+  READ -> 0091f198
+0062f640 MOV dword ptr [EAX + 0x8],EDX
+0062f643 MOV EDX,dword ptr [0x0091f19c]
+  READ -> 0091f19c
+0062f649 MOV dword ptr [EAX + 0xc],EDX
+0062f64c MOV EAX,[0x0091f1c4]
+  READ -> 0091f1c4
+0062f651 PUSH EAX
+0062f652 MOV EAX,dword ptr [ESP + 0x1c]
+0062f656 MOV EDX,dword ptr [EAX + 0x18]
+0062f659 MOV ESI,dword ptr [EAX + 0x10]
+0062f65c PUSH EDX
+0062f65d MOV EDX,dword ptr [EAX + 0x14]
+0062f660 PUSH EDX
+0062f661 PUSH ECX
+0062f662 MOV EDX,ESP
+0062f664 MOV dword ptr [EDX],ESI
+0062f666 MOV EDX,dword ptr [EAX + 0xc]
+0062f669 MOV ESI,dword ptr [EAX + 0x8]
+0062f66c MOV dword ptr [ESP + 0x28],ESP
+0062f670 PUSH EDX
+0062f671 PUSH ECX
+0062f672 MOV EDX,ESP
+0062f674 MOV dword ptr [EDX],ESI
+0062f676 MOV EAX,dword ptr [EAX + 0x4]
+0062f679 MOV dword ptr [ESP + 0x30],ESP
+0062f67d PUSH EAX
+0062f67e CALL 0x00623c40
+  UNCONDITIONAL_CALL -> 00623c40
+0062f683 POP ESI
+0062f684 RET
+
+ENTRY XREFS (bounded to decoded seeds)

@@ -1,0 +1,111 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 006318c0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[006318c0, 0063193f]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void M5_0x6318c0(int param_1)
+
+{
+  undefined4 uVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  undefined4 uVar5;
+  undefined4 uVar6;
+  undefined4 uVar7;
+  undefined4 uVar8;
+  undefined4 uVar9;
+  undefined4 uVar10;
+  undefined4 *puVar11;
+  undefined4 *puVar12;
+  
+  puVar11 = _DAT_00920390;
+  uVar10 = _DAT_0091f1c4;
+  puVar12 = _DAT_00920390 + 0xc;
+  if (_DAT_00920390 != (undefined4 *)0x0) {
+    uVar4 = *(undefined4 *)(param_1 + 0x1c);
+    uVar1 = *(undefined4 *)(param_1 + 0x10);
+    uVar2 = *(undefined4 *)(param_1 + 0xc);
+    uVar5 = *(undefined4 *)(param_1 + 4);
+    uVar6 = *(undefined4 *)(param_1 + 0x24);
+    uVar3 = *(undefined4 *)(param_1 + 8);
+    uVar7 = *(undefined4 *)(param_1 + 0x20);
+    uVar8 = *(undefined4 *)(param_1 + 0x18);
+    uVar9 = *(undefined4 *)(param_1 + 0x14);
+    puVar12 = _DAT_00920390 + 1;
+    _DAT_00920390 = _DAT_00920390 + 0xc;
+    *puVar12 = 0x30;
+    *puVar11 = &UNK_008a75a8;
+    puVar11[2] = uVar5;
+    puVar11[3] = uVar3;
+    puVar11[4] = uVar2;
+    puVar11[6] = uVar9;
+    puVar11[7] = uVar8;
+    puVar11[5] = uVar1;
+    puVar11[8] = uVar4;
+    puVar11[9] = uVar7;
+    puVar11[10] = uVar6;
+    puVar11[0xb] = uVar10;
+    puVar12 = _DAT_00920390;
+  }
+  _DAT_00920390 = puVar12;
+  return;
+}
+
+
+ASSEMBLY AND REFERENCES
+006318c0 PUSH ECX
+006318c1 MOV ECX,dword ptr [0x00920390]
+  READ -> 00920390
+006318c7 PUSH EBX
+006318c8 PUSH EBP
+006318c9 MOV EAX,ECX
+006318cb ADD ECX,0x30
+006318ce TEST EAX,EAX
+006318d0 PUSH ESI
+006318d1 PUSH EDI
+006318d2 MOV dword ptr [0x00920390],ECX
+  WRITE -> 00920390
+006318d8 JZ 0x0063193a
+  CONDITIONAL_JUMP -> 0063193a
+006318da MOV ECX,dword ptr [ESP + 0x18]
+006318de MOV EBP,dword ptr [ECX + 0x1c]
+006318e1 FLD float ptr [ECX + 0x10]
+006318e4 FLD float ptr [ECX + 0xc]
+006318e7 MOV EDX,dword ptr [ECX + 0x4]
+006318ea MOV EDI,dword ptr [ECX + 0x24]
+006318ed FLD float ptr [ECX + 0x8]
+006318f0 MOV EBX,dword ptr [ECX + 0x20]
+006318f3 MOV ESI,dword ptr [0x0091f1c4]
+  READ -> 0091f1c4
+006318f9 MOV dword ptr [ESP + 0x10],EBP
+006318fd MOV EBP,dword ptr [ECX + 0x18]
+00631900 MOV dword ptr [ESP + 0x18],EBP
+00631904 MOV EBP,dword ptr [ECX + 0x14]
+00631907 MOV ECX,dword ptr [ESP + 0x18]
+0063190b MOV dword ptr [EAX + 0x4],0x30
+00631912 MOV dword ptr [EAX],0x8a75a8
+00631918 MOV dword ptr [EAX + 0x8],EDX
+0063191b FSTP float ptr [EAX + 0xc]
+0063191e MOV EDX,dword ptr [ESP + 0x10]
+00631922 FSTP float ptr [EAX + 0x10]
+00631925 MOV dword ptr [EAX + 0x18],EBP
+00631928 MOV dword ptr [EAX + 0x1c],ECX
+0063192b FSTP float ptr [EAX + 0x14]
+0063192e MOV dword ptr [EAX + 0x20],EDX
+00631931 MOV dword ptr [EAX + 0x24],EBX
+00631934 MOV dword ptr [EAX + 0x28],EDI
+00631937 MOV dword ptr [EAX + 0x2c],ESI
+0063193a POP EDI
+0063193b POP ESI
+0063193c POP EBP
+0063193d POP EBX
+0063193e POP ECX
+0063193f RET
+
+ENTRY XREFS (bounded to decoded seeds)

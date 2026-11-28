@@ -1,0 +1,46 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 006727d0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[006727d0, 00672801]]
+Type provenance: No analyst type refinements
+
+
+uint __thiscall M5_0x6727d0(int param_1,undefined4 param_2)
+
+{
+  uint uVar1;
+  
+  uVar1 = M5_0x66b020(param_2);
+  if ((int)uVar1 < 0) {
+    return uVar1 & 0xffffff00;
+  }
+  return CONCAT31((int3)(*(uint *)(param_1 + 0xa8) >> 8),
+                  (*(uint *)(param_1 + 0xa8) & 1 << ((byte)uVar1 & 0x1f)) != 0);
+}
+
+
+ASSEMBLY AND REFERENCES
+006727d0 MOV EAX,dword ptr [ESP + 0x4]
+006727d4 PUSH ESI
+006727d5 MOV ESI,ECX
+006727d7 PUSH EAX
+006727d8 LEA ECX,[ESI + -0x34]
+006727db CALL 0x0066b020
+  UNCONDITIONAL_CALL -> 0066b020
+006727e0 TEST EAX,EAX
+006727e2 JGE 0x006727ea
+  CONDITIONAL_JUMP -> 006727ea
+006727e4 XOR AL,AL
+006727e6 POP ESI
+006727e7 RET 0x4
+006727ea MOV ECX,EAX
+006727ec MOV EAX,dword ptr [ESI + 0xa8]
+006727f2 MOV EDX,0x1
+006727f7 SHL EDX,CL
+006727f9 POP ESI
+006727fa TEST EAX,EDX
+006727fc SETNZ AL
+006727ff RET 0x4
+
+ENTRY XREFS (bounded to decoded seeds)

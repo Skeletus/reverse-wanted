@@ -133,7 +133,7 @@ fn main() -> fixture::Result<()> {
                 })
                 .fold(f32::NEG_INFINITY, f32::max);
             original.body.position = (f.toward * (front + original.half.z + 0.08)
-                + Vec3::Y * f.source.local_center.y)
+                + Vec3::Y * f.source.placed_center().y)
                 .to_array();
             original.body.quaternion = Quat::IDENTITY.to_array();
             original.body.refresh_orientation();

@@ -275,6 +275,12 @@ struct DrawStats {
     visible: usize,
     triangles: u64,
 }
+#[derive(Default)]
+struct DrawBatch {
+    commands: Vec<(wgpu::Id<wgpu::Buffer>, wgpu::Id<wgpu::Buffer>, u32)>,
+    bundle: Option<wgpu::RenderBundle>,
+}
+
 struct GpuMesh {
     world_scene: Option<u32>,
     prop_instance: Option<(u32, usize)>,
@@ -340,15 +346,30 @@ pub fn prepare_stream_scene(scene: Scene) -> Result<PreparedScene> {
 /// The initial scene remains resident and its mesh-transform indices never change.
 pub enum SceneUpdate {
     /// Complete bounded environmental particle frame; empty batches clear draws.
-    Particles { batches: Vec<ParticleBatch> },
-    Load { id: u32, scene: Scene },
-    PreparedLoad { id: u32, prepared: PreparedScene },
-    Unload { id: u32 },
+    Particles {
+        batches: Vec<ParticleBatch>,
+    },
+    Load {
+        id: u32,
+        scene: Scene,
+    },
+    PreparedLoad {
+        id: u32,
+        prepared: PreparedScene,
+    },
+    Unload {
+        id: u32,
+    },
     /// Original scenery identifiers selected by native visibility metadata.
     /// These are scene IDs, not the containing disk resource section IDs.
-    Visibility { scene_ids: Vec<u32> },
+    Visibility {
+        scene_ids: Vec<u32>,
+    },
     /// Session-owned deltas for original prop draws, addressed before batching.
-    InstanceTransforms { id: u32, transforms: Vec<InstanceTransform> },
+    InstanceTransforms {
+        id: u32,
+        transforms: Vec<InstanceTransform>,
+    },
 }
 #[derive(Clone, Debug)]
 pub struct ParticleBatch {
@@ -370,24 +391,65 @@ mod prop_render_tests {
     use super::*;
     #[test]
     fn dynamic_draws_are_not_merged_or_duplicated() {
-        let texture = Texture { width: 1, height: 1, rgba: vec![255; 4].into() };
-        let make = |name: &str| Mesh {
-            name: name.into(), vertices: vec![Vertex { position: [0.;3], normal: [0.,1.,0.], uv: [0.;2], color: [1.;4] };3],
-            indices: vec![0,1,2], texture: texture.clone(), tint: [1.;4], transparent: false,
+        let texture = Texture {
+            width: 1,
+            height: 1,
+            rgba: vec![255; 4].into(),
         };
-        let original = Scene { meshes: vec![make("171:0:road:0"),make("171:1:road:0"),make("171:2:cone:0:m63"),make("171:3:cone:0:m63")] };
+        let make = |name: &str| Mesh {
+            name: name.into(),
+            vertices: vec![
+                Vertex {
+                    position: [0.; 3],
+                    normal: [0., 1., 0.],
+                    uv: [0.; 2],
+                    color: [1.; 4]
+                };
+                3
+            ],
+            indices: vec![0, 1, 2],
+            texture: texture.clone(),
+            tint: [1.; 4],
+            transparent: false,
+        };
+        let original = Scene {
+            meshes: vec![
+                make("171:0:road:0"),
+                make("171:1:road:0"),
+                make("171:2:cone:0:m63"),
+                make("171:3:cone:0:m63"),
+            ],
+        };
         let batched = batch_streamed_scene(original);
-        assert_eq!(batched.meshes.len(),3);
-        assert_eq!(batched.meshes.iter().map(|m|m.indices.len()).sum::<usize>(),12);
-        assert_eq!(batched.meshes.iter().filter(|m|prop_instance(&m.name).is_some()).count(),2);
-        assert_eq!(world_scene_id("171:2:cone:0:m63"),Some(171));
+        assert_eq!(batched.meshes.len(), 3);
+        assert_eq!(
+            batched
+                .meshes
+                .iter()
+                .map(|m| m.indices.len())
+                .sum::<usize>(),
+            12
+        );
+        assert_eq!(
+            batched
+                .meshes
+                .iter()
+                .filter(|m| prop_instance(&m.name).is_some())
+                .count(),
+            2
+        );
+        assert_eq!(world_scene_id("171:2:cone:0:m63"), Some(171));
     }
     #[test]
     fn latest_particle_frame_clears_previous_draws_independently_of_sectors() {
         let updates = latest_scene_updates(vec![
-            SceneUpdate::Particles { batches: Vec::new() },
+            SceneUpdate::Particles {
+                batches: Vec::new(),
+            },
             SceneUpdate::Unload { id: 171 },
-            SceneUpdate::Particles { batches: Vec::new() },
+            SceneUpdate::Particles {
+                batches: Vec::new(),
+            },
         ]);
         assert_eq!(updates.len(), 2);
         assert!(matches!(updates[0], SceneUpdate::Unload { id: 171 }));
@@ -395,11 +457,17 @@ mod prop_render_tests {
     }
     #[test]
     fn eviction_discards_old_pose_updates_but_keeps_latest_snapshot() {
-        let transform = || SceneUpdate::InstanceTransforms { id:171, transforms:Vec::new() };
-        let result = latest_scene_updates(vec![transform(), SceneUpdate::Unload{id:171}]);
-        assert_eq!(result.len(),1);
-        assert!(matches!(result[0],SceneUpdate::Unload{id:171}));
-        assert_eq!(latest_scene_updates(vec![transform(),transform()]).len(),1);
+        let transform = || SceneUpdate::InstanceTransforms {
+            id: 171,
+            transforms: Vec::new(),
+        };
+        let result = latest_scene_updates(vec![transform(), SceneUpdate::Unload { id: 171 }]);
+        assert_eq!(result.len(), 1);
+        assert!(matches!(result[0], SceneUpdate::Unload { id: 171 }));
+        assert_eq!(
+            latest_scene_updates(vec![transform(), transform()]).len(),
+            1
+        );
     }
 }
 /// A worker load can become stale before its queued update reaches the GPU.
@@ -413,7 +481,11 @@ fn latest_scene_updates(updates: Vec<SceneUpdate>) -> Vec<SceneUpdate> {
     let mut latest = Vec::new();
     for update in updates.into_iter().rev() {
         let retain = match &update {
-            SceneUpdate::Particles { .. } => { let retain = !particles_seen; particles_seen = true; retain },
+            SceneUpdate::Particles { .. } => {
+                let retain = !particles_seen;
+                particles_seen = true;
+                retain
+            }
             SceneUpdate::Load { id, .. }
             | SceneUpdate::PreparedLoad { id, .. }
             | SceneUpdate::Unload { id } => seen.insert(*id),
@@ -422,9 +494,13 @@ fn latest_scene_updates(updates: Vec<SceneUpdate>) -> Vec<SceneUpdate> {
                 visibility_seen = true;
                 retain
             }
-            SceneUpdate::InstanceTransforms { id, .. } => !seen.contains(id) && transforms_seen.insert(*id),
+            SceneUpdate::InstanceTransforms { id, .. } => {
+                !seen.contains(id) && transforms_seen.insert(*id)
+            }
         };
-        if retain { latest.push(update); }
+        if retain {
+            latest.push(update);
+        }
     }
     latest.reverse();
     latest
@@ -526,11 +602,16 @@ fn world_scene_id(name: &str) -> Option<u32> {
     prefix.parse().ok()
 }
 fn prop_instance(name: &str) -> Option<(u32, usize)> {
-    if !name.ends_with(":m63") { return None; }
+    if !name.ends_with(":m63") {
+        return None;
+    }
     let mut fields = name.split(':');
     Some((fields.next()?.parse().ok()?, fields.next()?.parse().ok()?))
 }
-fn world_scene_visible(owner: Option<u32>, active: Option<&std::collections::HashSet<u32>>) -> bool {
+fn world_scene_visible(
+    owner: Option<u32>,
+    active: Option<&std::collections::HashSet<u32>>,
+) -> bool {
     match active {
         None => true,
         Some(ids) => owner.is_some_and(|id| ids.contains(&id)),
@@ -542,14 +623,14 @@ fn batch_streamed_scene(scene: Scene) -> Scene {
     let mut batches: Vec<Mesh> = Vec::new();
     let mut by_material: HashMap<BatchKey, Vec<usize>> = HashMap::new();
     let mut fingerprints = TextureFingerprints::new();
-    for mesh in &scene.meshes {
+    for mesh in scene.meshes {
         // Preserve the original submission exactly once. Its vertices remain in
         // the original world pose; the session later supplies a pose delta.
         if prop_instance(&mesh.name).is_some() {
-            batches.push(mesh.clone());
+            batches.push(mesh);
             continue;
         }
-        let center = indexed_bounds(mesh).center;
+        let center = indexed_bounds(&mesh).center;
         let key = BatchKey {
             world_scene: world_scene_id(&mesh.name),
             texture: texture_key(&mesh.texture, &mut fingerprints),
@@ -628,16 +709,21 @@ pub struct Renderer {
     adapter: String,
     draw_stats: Cell<DrawStats>,
     rendered_props: RefCell<Vec<(u32, usize)>>,
+    draw_batches: RefCell<Vec<DrawBatch>>,
     frame_ms: Cell<f64>,
 }
 
 fn validate(scene: &Scene) -> Result<(Vec3, f32)> {
-    if scene.meshes.is_empty() {
+    validate_meshes(&scene.meshes)
+}
+
+fn validate_meshes(meshes: &[Mesh]) -> Result<(Vec3, f32)> {
+    if meshes.is_empty() {
         return Err("scene has no meshes".into());
     }
     let mut min = Vec3::splat(f32::INFINITY);
     let mut max = Vec3::splat(f32::NEG_INFINITY);
-    for m in &scene.meshes {
+    for m in meshes {
         if m.vertices.is_empty() || m.indices.is_empty() || m.indices.len() % 3 != 0 {
             return Err(format!("{} has no valid triangle list", m.name).into());
         }
@@ -677,8 +763,10 @@ fn validate(scene: &Scene) -> Result<(Vec3, f32)> {
     Ok(((min + max) * 0.5, (max - min).length().max(0.01) * 0.5))
 }
 
-pub fn validate_scene_options(scene:&Scene,options:&Options)->Result<()> {
-    let (center,radius)=validate(scene)?;Camera::configured(center,radius,options)?;Ok(())
+pub fn validate_scene_options(scene: &Scene, options: &Options) -> Result<()> {
+    let (center, radius) = validate(scene)?;
+    Camera::configured(center, radius, options)?;
+    Ok(())
 }
 impl Renderer {
     pub async fn new(window: Arc<Window>, scene: Scene, options: &Options) -> Result<Self> {
@@ -844,6 +932,7 @@ impl Renderer {
             adapter: adapter_info,
             draw_stats: Cell::new(DrawStats::default()),
             rendered_props: RefCell::new(Vec::new()),
+            draw_batches: Default::default(),
             frame_ms: Cell::new(0.),
         })
     }
@@ -1006,35 +1095,79 @@ impl Renderer {
         })
     }
     fn update_particles(&mut self, batches: Vec<ParticleBatch>) -> Result<()> {
-        if batches.len() > 3 || batches.iter().map(|b| b.mesh.vertices.len()).sum::<usize>() > 4096
-            || batches.iter().map(|b| b.mesh.indices.len()).sum::<usize>() > 6144 {
-            return Err("environment particle frame exceeds bounded glass budget".into());
+        // Five glass/water textures, plus coin, wood dust, leaf and two light spark textures.
+        const MAX_PARTICLE_TEXTURES: usize = 10;
+        if batches.len() > MAX_PARTICLE_TEXTURES
+            || batches.iter().map(|b| b.mesh.vertices.len()).sum::<usize>() > 4096
+            || batches.iter().map(|b| b.mesh.indices.len()).sum::<usize>() > 6144
+        {
+            return Err("environment particle frame exceeds the texture or geometry budget".into());
         }
-        let new_keys = batches.iter().filter(|b| !self.particle_meshes.contains_key(&b.texture_key)).count();
-        if self.particle_meshes.len() + new_keys > 3 { return Err("particle texture cache exceeds glass budget".into()); }
+        let new_keys = batches
+            .iter()
+            .filter(|b| !self.particle_meshes.contains_key(&b.texture_key))
+            .count();
+        if self.particle_meshes.len() + new_keys > MAX_PARTICLE_TEXTURES {
+            return Err("environment particle texture cache exceeds the texture budget".into());
+        }
         let mut keys = std::collections::HashSet::new();
         for batch in &batches {
-            if !keys.insert(batch.texture_key) { return Err("duplicate particle texture batch".into()); }
-            validate(&Scene { meshes: vec![batch.mesh.clone()] })?;
+            if !keys.insert(batch.texture_key) {
+                return Err("duplicate particle texture batch".into());
+            }
+            validate_meshes(std::slice::from_ref(&batch.mesh))?;
         }
-        for mesh in self.particle_meshes.values_mut() { mesh.count = 0; }
+        for mesh in self.particle_meshes.values_mut() {
+            mesh.count = 0;
+        }
         for batch in batches {
             let m = batch.mesh;
-            if let std::collections::btree_map::Entry::Vacant(entry) = self.particle_meshes.entry(batch.texture_key) {
-                let mut gpu = Self::upload_mesh(&self.device, &self.queue, &self.model_layout, &self.material_layout, &m, &mut UploadedTextures::new(), &mut TextureFingerprints::new())?;
+            if let std::collections::btree_map::Entry::Vacant(entry) =
+                self.particle_meshes.entry(batch.texture_key)
+            {
+                let mut gpu = Self::upload_mesh(
+                    &self.device,
+                    &self.queue,
+                    &self.model_layout,
+                    &self.material_layout,
+                    &m,
+                    &mut UploadedTextures::new(),
+                    &mut TextureFingerprints::new(),
+                )?;
                 gpu.particle_blend = Some(batch.additive);
                 entry.insert(gpu);
             }
-            let gpu = self.particle_meshes.get_mut(&batch.texture_key).expect("inserted particle mesh");
-            if gpu.particle_blend != Some(batch.additive) { return Err("particle material changed".into()); }
+            let gpu = self
+                .particle_meshes
+                .get_mut(&batch.texture_key)
+                .expect("inserted particle mesh");
+            if gpu.particle_blend != Some(batch.additive) {
+                return Err("particle material changed".into());
+            }
             let vertices = bytemuck::cast_slice(&m.vertices);
             let indices = bytemuck::cast_slice(&m.indices);
             if vertices.len() as u64 > gpu.vertices.size() {
-                gpu.vertices = self.device.create_buffer_init(&wgpu::util::BufferInitDescriptor { label: Some("particle vertices"), contents: vertices, usage: wgpu::BufferUsages::VERTEX | wgpu::BufferUsages::COPY_DST });
-            } else { self.queue.write_buffer(&gpu.vertices, 0, vertices); }
+                gpu.vertices = self
+                    .device
+                    .create_buffer_init(&wgpu::util::BufferInitDescriptor {
+                        label: Some("particle vertices"),
+                        contents: vertices,
+                        usage: wgpu::BufferUsages::VERTEX | wgpu::BufferUsages::COPY_DST,
+                    });
+            } else {
+                self.queue.write_buffer(&gpu.vertices, 0, vertices);
+            }
             if indices.len() as u64 > gpu.indices.size() {
-                gpu.indices = self.device.create_buffer_init(&wgpu::util::BufferInitDescriptor { label: Some("particle indices"), contents: indices, usage: wgpu::BufferUsages::INDEX | wgpu::BufferUsages::COPY_DST });
-            } else { self.queue.write_buffer(&gpu.indices, 0, indices); }
+                gpu.indices = self
+                    .device
+                    .create_buffer_init(&wgpu::util::BufferInitDescriptor {
+                        label: Some("particle indices"),
+                        contents: indices,
+                        usage: wgpu::BufferUsages::INDEX | wgpu::BufferUsages::COPY_DST,
+                    });
+            } else {
+                self.queue.write_buffer(&gpu.indices, 0, indices);
+            }
             gpu.count = m.indices.len() as u32;
             gpu.bounds = indexed_bounds(&m);
             gpu.center = gpu.bounds.center;
@@ -1059,27 +1192,54 @@ impl Renderer {
         }
         for update in updates {
             let (id, prepared) = match update {
-                SceneUpdate::Particles { batches } => { self.update_particles(batches)?; continue; }
+                SceneUpdate::Particles { batches } => {
+                    self.update_particles(batches)?;
+                    continue;
+                }
                 SceneUpdate::InstanceTransforms { id, transforms } => {
                     let mut seen = std::collections::HashSet::new();
                     for t in &transforms {
                         let m = Mat4::from_cols_array_2d(&t.matrix);
-                        if !seen.insert((t.scene, t.instance)) || !m.is_finite()
-                            || m.determinant().abs() < 1e-8 || !m.inverse().is_finite()
-                            || m.x_axis.w != 0. || m.y_axis.w != 0. || m.z_axis.w != 0. || m.w_axis.w != 1.
-                        { return Err("invalid original prop transform".into()); }
+                        if !seen.insert((t.scene, t.instance))
+                            || !m.is_finite()
+                            || m.determinant().abs() < 1e-8
+                            || !m.inverse().is_finite()
+                            || m.x_axis.w != 0.
+                            || m.y_axis.w != 0.
+                            || m.z_axis.w != 0.
+                            || m.w_axis.w != 1.
+                        {
+                            return Err(format!(
+                                "invalid original prop transform: sector={id} scene={} instance={} matrix={:?}",
+                                t.scene, t.instance, t.matrix
+                            ).into());
+                        }
                     }
                     for t in transforms {
-                            let matrix = Mat4::from_cols_array_2d(&t.matrix);
-                            let uniform = ModelUniform { matrix: t.matrix, normal: matrix.inverse().transpose().to_cols_array_2d() };
-                            let sector_meshes = self.sectors.get_mut(&id).into_iter().flat_map(|s| s.meshes.iter_mut());
-                            for mesh in self.meshes.iter_mut().chain(sector_meshes) {
-                                if mesh.prop_instance == Some((t.scene, t.instance)) {
-                                    self.queue.write_buffer(&mesh.model_buffer, 0, bytemuck::bytes_of(&uniform));
-                                    mesh.model_matrix = matrix;
-                                    mesh.prop_visible = t.visible;
+                        let matrix = Mat4::from_cols_array_2d(&t.matrix);
+                        let uniform = ModelUniform {
+                            matrix: t.matrix,
+                            normal: matrix.inverse().transpose().to_cols_array_2d(),
+                        };
+                        let sector_meshes = self
+                            .sectors
+                            .get_mut(&id)
+                            .into_iter()
+                            .flat_map(|s| s.meshes.iter_mut());
+                        for mesh in self.meshes.iter_mut().chain(sector_meshes) {
+                            if mesh.prop_instance == Some((t.scene, t.instance)) {
+                                mesh.prop_visible = t.visible;
+                                if mesh.model_matrix == matrix {
+                                    continue;
                                 }
+                                self.queue.write_buffer(
+                                    &mesh.model_buffer,
+                                    0,
+                                    bytemuck::bytes_of(&uniform),
+                                );
+                                mesh.model_matrix = matrix;
                             }
+                        }
                     }
                     continue;
                 }
@@ -1109,7 +1269,12 @@ impl Renderer {
                 // Reserve complete GPU payload plus the CPU batch retained during upload.
                 // Existing sector replacement allocation also remains inside this bound.
                 let custom = id & 0x80000000 != 0;
-                let resident = self.sectors.iter().filter(|(key, _)| (**key & 0x80000000 != 0) == custom).map(|(_, s)| s.bytes).sum::<u64>();
+                let resident = self
+                    .sectors
+                    .iter()
+                    .filter(|(key, _)| (**key & 0x80000000 != 0) == custom)
+                    .map(|(_, s)| s.bytes)
+                    .sum::<u64>();
                 let pending = self
                     .pending_uploads
                     .sectors
@@ -1127,8 +1292,12 @@ impl Renderer {
                     .collect::<std::collections::BTreeSet<_>>()
                     .len();
                 if custom {
-                    if resident + pending + bytes * 2 > 128 * 1024 * 1024 { return Err("Custom instance upload budget exceeded (128 MiB)".into()); }
-                } else { validate_stream_budget(count, resident + pending + bytes * 2)?; }
+                    if resident + pending + bytes * 2 > 128 * 1024 * 1024 {
+                        return Err("Custom instance upload budget exceeded (128 MiB)".into());
+                    }
+                } else {
+                    validate_stream_budget(count, resident + pending + bytes * 2)?;
+                }
                 self.pending_uploads.insert(
                     id,
                     PendingGpuSector {
@@ -1237,7 +1406,7 @@ impl Renderer {
             self.config.height = size.height;
             self.surface.configure(&self.device, &self.config);
             self.depth = Self::depth(&self.device, &self.config);
-            self.depth_size = [size.width,size.height];
+            self.depth_size = [size.width, size.height];
         }
     }
     fn draw(&self, encoder: &mut wgpu::CommandEncoder, view: &wgpu::TextureView) {
@@ -1260,12 +1429,18 @@ impl Renderer {
                 )
             })
             .collect();
-        order.extend(self.particle_meshes.values().filter(|m| m.count > 0 && frustum.intersects(m.bounds)).map(|m| (m, m.center.distance_squared(eye))));
+        order.extend(
+            self.particle_meshes
+                .values()
+                .filter(|m| m.count > 0 && frustum.intersects(m.bounds))
+                .map(|m| (m, m.center.distance_squared(eye))),
+        );
         let mut resident = order.len();
         for sector in self.sectors.values() {
             resident += sector.meshes.len();
             for m in &sector.meshes {
-                let bounds = if m.prop_instance.is_some() {
+                let moved_prop = m.prop_instance.is_some() && m.model_matrix != Mat4::IDENTITY;
+                let bounds = if moved_prop {
                     let linear = glam::Mat3::from_mat4(m.model_matrix);
                     Bounds {
                         center: m.model_matrix.transform_point3(m.bounds.center),
@@ -1273,9 +1448,13 @@ impl Renderer {
                             + linear.y_axis.abs() * m.bounds.extent.y
                             + linear.z_axis.abs() * m.bounds.extent.z,
                     }
-                } else { m.bounds };
-                let moved_prop = m.prop_instance.is_some() && m.model_matrix != Mat4::IDENTITY;
-                if m.prop_visible && (sector.custom || moved_prop || world_scene_visible(m.world_scene, self.active_world_scenes.as_ref()))
+                } else {
+                    m.bounds
+                };
+                if m.prop_visible
+                    && (sector.custom
+                        || moved_prop
+                        || world_scene_visible(m.world_scene, self.active_world_scenes.as_ref()))
                     && frustum.intersects(bounds)
                 {
                     order.push((m, bounds.center.distance_squared(eye)));
@@ -1305,6 +1484,31 @@ impl Renderer {
             visible: order.len(),
             triangles: order.iter().map(|(m, _)| m.count as u64 / 3).sum(),
         });
+        // Each uploaded mesh owns unique vertex and index buffers. Their contents
+        // and model uniforms can change without changing the draw commands.
+        // Reuse only exact runs in the sorted visibility list. A changing run
+        // draws directly, avoiding bundle compilation during camera motion.
+        const BATCH_SIZE: usize = 128;
+        let mut cached = self.draw_batches.borrow_mut();
+        cached.resize_with(order.len().div_ceil(BATCH_SIZE), DrawBatch::default);
+        for (batch, draws) in cached.iter_mut().zip(order.chunks(BATCH_SIZE)) {
+            let keys = draws.iter().map(|(mesh, _)| {
+                (
+                    mesh.vertices.global_id(),
+                    mesh.indices.global_id(),
+                    mesh.count,
+                )
+            });
+            if batch.commands.iter().copied().eq(keys.clone()) {
+                if batch.bundle.is_none() {
+                    batch.bundle = Some(self.encode_draw_bundle(draws));
+                }
+            } else {
+                batch.bundle = None;
+                batch.commands.clear();
+                batch.commands.extend(keys);
+            }
+        }
         let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
             label: Some("BMW viewer"),
             color_attachments: &[Some(wgpu::RenderPassColorAttachment {
@@ -1331,76 +1535,228 @@ impl Renderer {
             timestamp_writes: None,
             occlusion_query_set: None,
         });
-        pass.set_bind_group(0, &self.camera_group, &[]);
-        let mut pipeline = None;
-        for (m, _) in order {
-            let kind = match m.particle_blend { Some(false) => 2, Some(true) => 3, None => u8::from(m.transparent) };
-            if pipeline != Some(kind) {
-                pass.set_pipeline(match kind { 0 => &self.opaque, 1 => &self.transparent, 2 => &self.particle_alpha, _ => &self.particle_additive });
-                pipeline = Some(kind);
+        for (batch, draws) in cached.iter().zip(order.chunks(BATCH_SIZE)) {
+            if let Some(bundle) = &batch.bundle {
+                pass.execute_bundles(std::iter::once(bundle));
+            } else {
+                self.encode_draws(&mut pass, draws);
             }
-            pass.set_bind_group(1, &m.material, &[]);
-            pass.set_bind_group(2, &m.model_group, &[]);
-            pass.set_vertex_buffer(0, m.vertices.slice(..));
-            pass.set_index_buffer(m.indices.slice(..), wgpu::IndexFormat::Uint32);
-            pass.draw_indexed(0..m.count, 0, 0..1);
         }
         drop(pass);
         if let Some(hud) = &self.hud {
             hud.draw(encoder, view);
         }
     }
-    /// Device/queue are shared with the editor UI; no second graphics backend.
-    pub fn replace_scene(&mut self,scene:Scene)->Result<()> {
-        self.meshes=Self::upload_scene(&self.device,&self.queue,&self.model_layout,&self.material_layout,scene)?;
-        self.particle_meshes.clear();self.sectors.clear();self.active_world_scenes=None;self.pending_uploads=UploadQueue::default();self.hud=None;Ok(())
+    fn encode_draw_bundle(&self, draws: &[(&GpuMesh, f32)]) -> wgpu::RenderBundle {
+        let mut bundle =
+            self.device
+                .create_render_bundle_encoder(&wgpu::RenderBundleEncoderDescriptor {
+                    label: Some("resident mesh draws"),
+                    color_formats: &[Some(self.config.format)],
+                    depth_stencil: Some(wgpu::RenderBundleDepthStencil {
+                        format: wgpu::TextureFormat::Depth32Float,
+                        depth_read_only: false,
+                        stencil_read_only: true,
+                    }),
+                    sample_count: 1,
+                    multiview: None,
+                });
+        self.encode_draws(&mut bundle, draws);
+        bundle.finish(&wgpu::RenderBundleDescriptor { label: None })
     }
-    pub fn adapter_name(&self)->&str { &self.adapter }
-    pub fn set_default_fov(&mut self,degrees:f32) { self.camera.vertical_fov_degrees=degrees; }
-    pub fn has_pending_uploads(&self)->bool { self.pending_uploads.front().is_some() }
-    pub fn device(&self) -> &wgpu::Device { &self.device }
-    pub fn queue(&self) -> &wgpu::Queue { &self.queue }
-    pub fn format(&self) -> wgpu::TextureFormat { self.config.format }
-    pub fn surface_frame(&self) -> std::result::Result<wgpu::SurfaceTexture, wgpu::SurfaceError> { self.surface.get_current_texture() }
-    pub fn set_hud(&mut self, assets: Option<hud::HudAssets>) -> Result<()> {
-        self.hud = assets.map(|a| hud::HudRenderer::new(&self.device, &self.queue, self.config.format, a)).transpose()?;
+
+    fn encode_draws<'a>(
+        &'a self,
+        encoder: &mut impl wgpu::util::RenderEncoder<'a>,
+        draws: &[(&'a GpuMesh, f32)],
+    ) {
+        encoder.set_bind_group(0, &self.camera_group, &[]);
+        let mut pipeline = None;
+        for &(mesh, _) in draws {
+            let kind = (mesh.particle_blend, mesh.transparent);
+            if pipeline != Some(kind) {
+                encoder.set_pipeline(match kind {
+                    (Some(true), _) => &self.particle_additive,
+                    (Some(false), _) => &self.particle_alpha,
+                    (None, true) => &self.transparent,
+                    (None, false) => &self.opaque,
+                });
+                pipeline = Some(kind);
+            }
+            encoder.set_bind_group(1, &mesh.material, &[]);
+            encoder.set_bind_group(2, &mesh.model_group, &[]);
+            encoder.set_vertex_buffer(0, mesh.vertices.slice(..));
+            encoder.set_index_buffer(mesh.indices.slice(..), wgpu::IndexFormat::Uint32);
+            encoder.draw_indexed(0..mesh.count, 0, 0..1);
+        }
+    }
+    /// Device/queue are shared with the editor UI; no second graphics backend.
+    pub fn replace_scene(&mut self, scene: Scene) -> Result<()> {
+        self.meshes = Self::upload_scene(
+            &self.device,
+            &self.queue,
+            &self.model_layout,
+            &self.material_layout,
+            scene,
+        )?;
+        self.draw_batches.get_mut().clear();
+        self.particle_meshes.clear();
+        self.sectors.clear();
+        self.active_world_scenes = None;
+        self.pending_uploads = UploadQueue::default();
+        self.hud = None;
         Ok(())
     }
-    pub fn set_free_camera(&mut self, eye: [f32;3], target: [f32;3]) {
-        let delta=Vec3::from(eye)-Vec3::from(target);
-        self.camera.target=target.into(); self.camera.distance=delta.length().max(0.01);
-        self.camera.yaw=delta.x.atan2(delta.z); self.camera.pitch=(delta.y/self.camera.distance).clamp(-1.,1.).asin();
-        self.camera.up=Vec3::Y; self.camera.native_fov_turns=None; self.camera.recording_fov=false;
+    pub fn adapter_name(&self) -> &str {
+        &self.adapter
     }
-    pub fn view_projection(&self, size:[u32;2]) -> [[f32;4];4] { self.camera.matrix(size[0].max(1) as f32/size[1].max(1) as f32).to_cols_array_2d() }
-    pub fn capture_texture(&self, texture:&wgpu::Texture, path:&std::path::Path)->Result<()> {
-        let size=texture.size();let stride=(size.width*4).div_ceil(256)*256;
-        let buffer=self.device.create_buffer(&wgpu::BufferDescriptor{label:Some("viewport readback"),size:stride as u64*size.height as u64,usage:wgpu::BufferUsages::MAP_READ|wgpu::BufferUsages::COPY_DST,mapped_at_creation:false});
-        let mut encoder=self.device.create_command_encoder(&Default::default());
-        encoder.copy_texture_to_buffer(texture.as_image_copy(),wgpu::ImageCopyBuffer{buffer:&buffer,layout:wgpu::ImageDataLayout{offset:0,bytes_per_row:Some(stride),rows_per_image:Some(size.height)}},size);
-        self.queue.submit(Some(encoder.finish()));let slice=buffer.slice(..);let(tx,rx)=std::sync::mpsc::channel();
-        slice.map_async(wgpu::MapMode::Read,move|r|{let _=tx.send(r);});self.device.poll(wgpu::Maintain::Wait);rx.recv()??;
-        let bytes=slice.get_mapped_range();let mut rgba=Vec::with_capacity((size.width*size.height*4)as usize);
-        for row in bytes.chunks(stride as usize){rgba.extend_from_slice(&row[..size.width as usize*4]);}
-        if matches!(texture.format(),wgpu::TextureFormat::Bgra8Unorm|wgpu::TextureFormat::Bgra8UnormSrgb){for pixel in rgba.chunks_exact_mut(4){pixel.swap(0,2);}}
-        image::save_buffer(path,&rgba,size.width,size.height,image::ColorType::Rgba8)?;drop(bytes);buffer.unmap();Ok(())
+    pub fn set_default_fov(&mut self, degrees: f32) {
+        self.camera.vertical_fov_degrees = degrees;
+    }
+    pub fn has_pending_uploads(&self) -> bool {
+        self.pending_uploads.front().is_some()
+    }
+    pub fn device(&self) -> &wgpu::Device {
+        &self.device
+    }
+    pub fn queue(&self) -> &wgpu::Queue {
+        &self.queue
+    }
+    pub fn format(&self) -> wgpu::TextureFormat {
+        self.config.format
+    }
+    pub fn surface_frame(&self) -> std::result::Result<wgpu::SurfaceTexture, wgpu::SurfaceError> {
+        self.surface.get_current_texture()
+    }
+    pub fn set_hud(&mut self, assets: Option<hud::HudAssets>) -> Result<()> {
+        self.hud = assets
+            .map(|a| hud::HudRenderer::new(&self.device, &self.queue, self.config.format, a))
+            .transpose()?;
+        Ok(())
+    }
+    pub fn set_free_camera(&mut self, eye: [f32; 3], target: [f32; 3]) {
+        let delta = Vec3::from(eye) - Vec3::from(target);
+        self.camera.target = target.into();
+        self.camera.distance = delta.length().max(0.01);
+        self.camera.yaw = delta.x.atan2(delta.z);
+        self.camera.pitch = (delta.y / self.camera.distance).clamp(-1., 1.).asin();
+        self.camera.up = Vec3::Y;
+        self.camera.native_fov_turns = None;
+        self.camera.recording_fov = false;
+    }
+    pub fn view_projection(&self, size: [u32; 2]) -> [[f32; 4]; 4] {
+        self.camera
+            .matrix(size[0].max(1) as f32 / size[1].max(1) as f32)
+            .to_cols_array_2d()
+    }
+    pub fn capture_texture(&self, texture: &wgpu::Texture, path: &std::path::Path) -> Result<()> {
+        let size = texture.size();
+        let stride = (size.width * 4).div_ceil(256) * 256;
+        let buffer = self.device.create_buffer(&wgpu::BufferDescriptor {
+            label: Some("viewport readback"),
+            size: stride as u64 * size.height as u64,
+            usage: wgpu::BufferUsages::MAP_READ | wgpu::BufferUsages::COPY_DST,
+            mapped_at_creation: false,
+        });
+        let mut encoder = self.device.create_command_encoder(&Default::default());
+        encoder.copy_texture_to_buffer(
+            texture.as_image_copy(),
+            wgpu::ImageCopyBuffer {
+                buffer: &buffer,
+                layout: wgpu::ImageDataLayout {
+                    offset: 0,
+                    bytes_per_row: Some(stride),
+                    rows_per_image: Some(size.height),
+                },
+            },
+            size,
+        );
+        self.queue.submit(Some(encoder.finish()));
+        let slice = buffer.slice(..);
+        let (tx, rx) = std::sync::mpsc::channel();
+        slice.map_async(wgpu::MapMode::Read, move |r| {
+            let _ = tx.send(r);
+        });
+        self.device.poll(wgpu::Maintain::Wait);
+        rx.recv()??;
+        let bytes = slice.get_mapped_range();
+        let mut rgba = Vec::with_capacity((size.width * size.height * 4) as usize);
+        for row in bytes.chunks(stride as usize) {
+            rgba.extend_from_slice(&row[..size.width as usize * 4]);
+        }
+        if matches!(
+            texture.format(),
+            wgpu::TextureFormat::Bgra8Unorm | wgpu::TextureFormat::Bgra8UnormSrgb
+        ) {
+            for pixel in rgba.chunks_exact_mut(4) {
+                pixel.swap(0, 2);
+            }
+        }
+        image::save_buffer(
+            path,
+            &rgba,
+            size.width,
+            size.height,
+            image::ColorType::Rgba8,
+        )?;
+        drop(bytes);
+        buffer.unmap();
+        Ok(())
     }
     /// Render the unchanged world/HUD passes into an externally owned viewport.
     /// Instances submitted by the latest scene pass; not an occlusion query.
-    pub fn rendered_props(&self) -> Vec<(u32, usize)> { self.rendered_props.borrow().clone() }
-    pub fn render_target(&mut self, encoder:&mut wgpu::CommandEncoder, view:&wgpu::TextureView, size:[u32;2], hud_state:hud::HudState) {
-        let previous=[self.config.width,self.config.height];
-        self.config.width=size[0].max(1); self.config.height=size[1].max(1);
-        if self.depth_size!=[self.config.width,self.config.height] {
-            self.depth=Self::depth(&self.device,&self.config); self.depth_size=[self.config.width,self.config.height];
+    pub fn rendered_props(&self) -> Vec<(u32, usize)> {
+        self.rendered_props.borrow().clone()
+    }
+    pub fn render_target(
+        &mut self,
+        encoder: &mut wgpu::CommandEncoder,
+        view: &wgpu::TextureView,
+        size: [u32; 2],
+        hud_state: hud::HudState,
+    ) {
+        let previous = [self.config.width, self.config.height];
+        self.config.width = size[0].max(1);
+        self.config.height = size[1].max(1);
+        if self.depth_size != [self.config.width, self.config.height] {
+            self.depth = Self::depth(&self.device, &self.config);
+            self.depth_size = [self.config.width, self.config.height];
         }
-        let uniform=CameraUniform {matrix:self.camera.matrix(self.config.width as f32/self.config.height as f32).to_cols_array_2d(),eye:self.camera.eye().extend(1.).to_array()};
-        self.queue.write_buffer(&self.camera_buffer,0,bytemuck::bytes_of(&uniform));
-        self.hud_frame(hud_state); self.draw(encoder,view);
-        self.config.width=previous[0]; self.config.height=previous[1];
+        let uniform = CameraUniform {
+            matrix: self
+                .camera
+                .matrix(self.config.width as f32 / self.config.height as f32)
+                .to_cols_array_2d(),
+            eye: self.camera.eye().extend(1.).to_array(),
+        };
+        self.queue
+            .write_buffer(&self.camera_buffer, 0, bytemuck::bytes_of(&uniform));
+        self.hud_frame(hud_state);
+        self.draw(encoder, view);
+        self.config.width = previous[0];
+        self.config.height = previous[1];
     }
     pub fn render(&mut self) -> std::result::Result<(), wgpu::SurfaceError> {
         let started = std::time::Instant::now();
+        if profile::enabled() {
+            let buffer_bytes: u64 = self
+                .meshes
+                .iter()
+                .chain(
+                    self.sectors
+                        .values()
+                        .flat_map(|sector| sector.meshes.iter()),
+                )
+                .chain(self.particle_meshes.values())
+                .map(|mesh| mesh.vertices.size() + mesh.indices.size() + mesh.model_buffer.size())
+                .sum();
+            profile::event("render.resources", format!(
+                "mesh_buffer_bytes={buffer_bytes};streamed_payload_bytes={};pending_reserved_bytes={};particle_textures={}",
+                self.sectors.values().map(|sector| sector.bytes).sum::<u64>(),
+                self.pending_uploads.sectors.values().map(|sector| sector.bytes + sector.cpu_bytes).sum::<u64>(),
+                self.particle_meshes.len(),
+            ));
+        }
         let uniform = CameraUniform {
             matrix: self
                 .camera
@@ -1942,7 +2298,9 @@ pub trait Driver: 'static {
     /// Presentation feedback for original visibility-dependent effect retirement.
     fn rendered_props(&mut self, _instances: &[(u32, usize)]) {}
     /// Pose/visibility restoration after upload acknowledgement, before drawing.
-    fn residency_scene_updates(&self) -> Vec<SceneUpdate> { Vec::new() }
+    fn residency_scene_updates(&self) -> Vec<SceneUpdate> {
+        Vec::new()
+    }
     fn take_scene_updates(&mut self) -> Vec<SceneUpdate> {
         Vec::new()
     }
@@ -1964,7 +2322,21 @@ pub fn capture_driving_frames(
     frames: Vec<(String, DrivingFrame, hud::HudState)>,
     assets: Option<hud::HudAssets>,
 ) -> Result<()> {
-    capture_driving_frames_with_particles(scene, options, frames.into_iter().map(|(label, frame, hud)| ParticleCaptureFrame { label, frame, hud, particles: Vec::new(), hidden_meshes: Vec::new() }).collect(), assets)
+    capture_driving_frames_with_particles(
+        scene,
+        options,
+        frames
+            .into_iter()
+            .map(|(label, frame, hud)| ParticleCaptureFrame {
+                label,
+                frame,
+                hud,
+                particles: Vec::new(),
+                hidden_meshes: Vec::new(),
+            })
+            .collect(),
+        assets,
+    )
 }
 
 /// Capture-only visibility is explicit; singular transform matrices are invalid.
@@ -2005,7 +2377,14 @@ pub fn capture_driving_frames_with_particles(
             assets,
         )?);
     }
-    for ParticleCaptureFrame { label, frame, hud, particles, hidden_meshes } in frames {
+    for ParticleCaptureFrame {
+        label,
+        frame,
+        hud,
+        particles,
+        hidden_meshes,
+    } in frames
+    {
         if label.is_empty()
             || !label
                 .chars()
@@ -2016,9 +2395,15 @@ pub fn capture_driving_frames_with_particles(
             );
         }
         renderer.driving_frame(&frame)?;
-        for mesh in &mut renderer.meshes { mesh.prop_visible = true; }
+        for mesh in &mut renderer.meshes {
+            mesh.prop_visible = true;
+        }
         for index in hidden_meshes {
-            renderer.meshes.get_mut(index).ok_or("capture hidden mesh index out of bounds")?.prop_visible = false;
+            renderer
+                .meshes
+                .get_mut(index)
+                .ok_or("capture hidden mesh index out of bounds")?
+                .prop_visible = false;
         }
         renderer.update_particles(particles)?;
         renderer.hud_frame(hud);
@@ -2081,15 +2466,21 @@ pub fn capture_streaming_driver<D: Driver>(
         let start = std::time::Instant::now();
         loop {
             renderer.scene_updates(driver.take_scene_updates())?;
-            driver.sectors_ready(&renderer.pump_stream_uploads()?);
-            renderer.scene_updates(driver.residency_scene_updates())?;
+            let completed = renderer.pump_stream_uploads()?;
+            if !completed.is_empty() {
+                driver.sectors_ready(&completed);
+                renderer.scene_updates(driver.residency_scene_updates())?;
+            }
             if ready(&driver) && renderer.pending_uploads.front().is_none() {
                 break;
             }
             if start.elapsed() >= std::time::Duration::from_secs(90) {
                 writeln!(telemetry, "{label}\ttimeout\t{}", driver.telemetry())?;
                 telemetry.flush()?;
-                return Err(format!("streaming capture {label} did not become ready within 90 seconds").into());
+                return Err(format!(
+                    "streaming capture {label} did not become ready within 90 seconds"
+                )
+                .into());
             }
             std::thread::sleep(std::time::Duration::from_millis(2));
         }
@@ -2101,7 +2492,10 @@ pub fn capture_streaming_driver<D: Driver>(
         let state = driver.telemetry();
         fs::write(directory.join(format!("{label}-vehicle.txt")), &state)?;
         let status = driver.status();
-        writeln!(telemetry, "{label}\tready_ms={ready_ms:.3}\tstatus={status}\t{state}")?;
+        writeln!(
+            telemetry,
+            "{label}\tready_ms={ready_ms:.3}\tstatus={status}\t{state}"
+        )?;
         telemetry.flush()?;
         // Keep later geographic/revisit evidence even after a quarantined asset
         // fails. The diagnostic still returns failure; sticky status is logged.
@@ -2112,7 +2506,11 @@ pub fn capture_streaming_driver<D: Driver>(
     if asset_errors.is_empty() {
         Ok(())
     } else {
-        Err(format!("streaming capture asset errors: {}", asset_errors.join("; ")).into())
+        Err(format!(
+            "streaming capture asset errors: {}",
+            asset_errors.join("; ")
+        )
+        .into())
     }
 }
 
@@ -2170,6 +2568,9 @@ impl Renderer {
         for transform in &frame.mesh_transforms {
             let m = &mut self.meshes[transform.mesh_index];
             let matrix = Mat4::from_cols_array_2d(&transform.matrix);
+            if m.model_matrix == matrix {
+                continue;
+            }
             let uniform = ModelUniform {
                 matrix: transform.matrix,
                 normal: matrix.inverse().transpose().to_cols_array_2d(),
@@ -2304,8 +2705,11 @@ pub fn run_driving<D: Driver>(
     {
         let _span = profile::span("startup.drain_stream_uploads");
         while renderer.pending_uploads.front().is_some() {
-            driver.sectors_ready(&renderer.pump_stream_uploads()?);
-            renderer.scene_updates(driver.residency_scene_updates())?;
+            let completed = renderer.pump_stream_uploads()?;
+            if !completed.is_empty() {
+                driver.sectors_ready(&completed);
+                renderer.scene_updates(driver.residency_scene_updates())?;
+            }
         }
     }
     renderer.driving_frame(&driver.frame())?;
@@ -2365,8 +2769,11 @@ pub fn run_driving<D: Driver>(
                         drop(physics_span);
                         if steps==12 { dropped_ms+=accumulator*1000.0; accumulator=0.0; }
                         { let _span=profile::span("frame.scene_updates"); renderer.scene_updates(driver.take_scene_updates())?; }
-                        driver.sectors_ready(&renderer.pump_stream_uploads()?);
-            renderer.scene_updates(driver.residency_scene_updates())?;
+                        let completed = renderer.pump_stream_uploads()?;
+                        if !completed.is_empty() {
+                            driver.sectors_ready(&completed);
+                            renderer.scene_updates(driver.residency_scene_updates())?;
+                        }
                         // Original663d30 ->642e60 ->64a680 updates the camera
                         // once with scheduler duration after the physics batch.
                         // Use admitted simulated duration, not wall time/stalls.
@@ -2744,24 +3151,45 @@ mod batching_tests {
     fn same_batch_eviction_drops_stale_upload_but_later_reload_survives() {
         // Reproduce teleport startup: the initial prepared 141 upload is queued,
         // then CPU streaming evicts it before the renderer sees either message.
-        let prepared = prepare_stream_scene(Scene { meshes: vec![mesh(0.)] }).unwrap();
+        let prepared = prepare_stream_scene(Scene {
+            meshes: vec![mesh(0.)],
+        })
+        .unwrap();
         let updates = latest_scene_updates(vec![
             SceneUpdate::PreparedLoad { id: 141, prepared },
-            SceneUpdate::Visibility { scene_ids: vec![101] },
-            SceneUpdate::Load { id: 1653, scene: Scene { meshes: vec![mesh(0.)] } },
+            SceneUpdate::Visibility {
+                scene_ids: vec![101],
+            },
+            SceneUpdate::Load {
+                id: 1653,
+                scene: Scene {
+                    meshes: vec![mesh(0.)],
+                },
+            },
             SceneUpdate::Unload { id: 141 },
-            SceneUpdate::Visibility { scene_ids: vec![1613, 1653] },
+            SceneUpdate::Visibility {
+                scene_ids: vec![1613, 1653],
+            },
         ]);
         assert_eq!(updates.len(), 3);
         assert!(matches!(&updates[0], SceneUpdate::Load { id: 1653, .. }));
         assert!(matches!(&updates[1], SceneUpdate::Unload { id: 141 }));
-        assert!(matches!(&updates[2], SceneUpdate::Visibility { scene_ids } if scene_ids == &[1613, 1653]));
-        assert!(!updates.iter().any(|u| matches!(u,
-            SceneUpdate::Load { id: 141, .. } | SceneUpdate::PreparedLoad { id: 141, .. })));
+        assert!(
+            matches!(&updates[2], SceneUpdate::Visibility { scene_ids } if scene_ids == &[1613, 1653])
+        );
+        assert!(!updates.iter().any(|u| matches!(
+            u,
+            SceneUpdate::Load { id: 141, .. } | SceneUpdate::PreparedLoad { id: 141, .. }
+        )));
 
         let reload = latest_scene_updates(vec![
             SceneUpdate::Unload { id: 141 },
-            SceneUpdate::Load { id: 141, scene: Scene { meshes: vec![mesh(0.)] } },
+            SceneUpdate::Load {
+                id: 141,
+                scene: Scene {
+                    meshes: vec![mesh(0.)],
+                },
+            },
         ]);
         assert_eq!(reload.len(), 1);
         assert!(matches!(&reload[0], SceneUpdate::Load { id: 141, .. }));
@@ -2779,20 +3207,33 @@ mod batching_tests {
         neighbor.name = "101:2:TRN_ROAD:asphalt".into();
         let prepared = prepare_stream_scene(Scene {
             meshes: vec![near.clone(), far, neighbor.clone()],
-        }).unwrap();
+        })
+        .unwrap();
         assert_eq!(prepared.mesh_count(), 2);
         let active = std::collections::HashSet::from([101]);
-        let visible: Vec<_> = prepared.scene.meshes.iter()
+        let visible: Vec<_> = prepared
+            .scene
+            .meshes
+            .iter()
             .filter(|m| world_scene_visible(world_scene_id(&m.name), Some(&active)))
             .collect();
         assert_eq!(visible.len(), 1);
         let expected: Vec<_> = [near, neighbor].iter().flat_map(indexed_vertices).collect();
-        assert_eq!(bytemuck::cast_slice::<Vertex, u8>(&indexed_vertices(visible[0])),
-            bytemuck::cast_slice::<Vertex, u8>(&expected));
-        assert!(prepared.scene.meshes.iter().all(|m| world_scene_visible(world_scene_id(&m.name), None)));
+        assert_eq!(
+            bytemuck::cast_slice::<Vertex, u8>(&indexed_vertices(visible[0])),
+            bytemuck::cast_slice::<Vertex, u8>(&expected)
+        );
+        assert!(prepared
+            .scene
+            .meshes
+            .iter()
+            .all(|m| world_scene_visible(world_scene_id(&m.name), None)));
         assert!(!world_scene_visible(Some(141), Some(&active)));
         assert!(!world_scene_visible(None, Some(&active)));
-        assert!(!world_scene_visible(Some(101), Some(&std::collections::HashSet::new())));
+        assert!(!world_scene_visible(
+            Some(101),
+            Some(&std::collections::HashSet::new())
+        ));
         assert_eq!(world_scene_id("101"), None);
         assert_eq!(world_scene_id("BMW:body"), None);
     }

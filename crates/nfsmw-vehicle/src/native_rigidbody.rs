@@ -86,6 +86,37 @@ pub fn native_orientation_matrix(q: [f32; 4]) -> [f32; 16] {
     ]
 }
 
+/// Native 0x5d06a0. A nonrigid matrix can produce a nonunit quaternion.
+pub fn native_matrix_quaternion(matrix: &[f32; 16]) -> [f32; 4] {
+    let m = matrix.map(f64::from);
+    let trace = m[5] + m[10] + m[0];
+    if trace > 0. {
+        let root = (trace + 1.).sqrt();
+        let gain = 0.5 / root;
+        return [
+            (m[6] - m[9]) * gain,
+            (m[8] - m[2]) * gain,
+            (m[1] - m[4]) * gain,
+            root * 0.5,
+        ]
+        .map(|v| v as f32);
+    }
+    let mut i = if m[5] > m[0] { 1 } else { 0 };
+    if m[10] > m[5 * i] {
+        i = 2;
+    }
+    let j = (i + 1) % 3;
+    let k = (j + 1) % 3;
+    let root = (m[i * 5] - (m[j * 5] + m[k * 5]) + 1.).sqrt();
+    let gain = if root == 0. { 0. } else { 0.5 / root };
+    let mut q = [0.; 4];
+    q[i] = root * 0.5;
+    q[j] = (m[i * 4 + j] + m[j * 4 + i]) * gain;
+    q[k] = (m[i * 4 + k] + m[k * 4 + i]) * gain;
+    q[3] = (m[j * 4 + k] - m[k * 4 + j]) * gain;
+    q.map(|v| v as f32)
+}
+
 /// Native 0x5cab00 matrix product; row-major addressing, f32 result stores.
 fn native_matrix_product(a: &[f32; 16], b: &[f32; 16]) -> [f32; 16] {
     std::array::from_fn(|index| {

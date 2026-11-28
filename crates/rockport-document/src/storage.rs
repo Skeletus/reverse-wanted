@@ -10,6 +10,8 @@ use std::{
     time::{SystemTime, UNIX_EPOCH},
 };
 
+pub mod recovery;
+
 fn hash(bytes: &[u8]) -> String {
     format!("{:x}", Sha256::digest(bytes))
 }
@@ -371,6 +373,14 @@ impl Store {
         Ok((store, copy))
     }
     pub fn recovery_snapshot(&self, document: &Document) -> Result<PathBuf> {
+        self.write_recovery_snapshot(document, None)
+    }
+
+    fn write_recovery_snapshot(
+        &self,
+        document: &Document,
+        session: Option<Uuid>,
+    ) -> Result<PathBuf> {
         document.validate()?;
         let recovery = self
             .directory
@@ -394,11 +404,26 @@ impl Store {
             &encoded(&hashes)?,
             &self.protected,
         )?;
+        if let Some(session) = session {
+            atomic_write(
+                &temporary.join("session"),
+                session.to_string().as_bytes(),
+                &self.protected,
+            )?;
+        }
         let complete = recovery.join(format!("{stamp:020}-{}", Uuid::new_v4()));
         fs::rename(&temporary, &complete).map_err(|e| e.to_string())?;
-        let mut sets = Self::recovery_sets(&recovery)?;
-        sets.sort();
-        for old in sets.iter().take(sets.len().saturating_sub(10)) {
+        let mut sets = Self::recovery_candidates(&recovery)?;
+        // Session-aware snapshots have their own budget so migration never
+        // prunes legacy data. Older callers retain their original limit.
+        sets.retain(|set| {
+            recovery::owner(set).is_some() == session.is_some() && Self::recover(set).is_ok()
+        });
+        for old in sets
+            .iter()
+            .filter(|set| **set != complete)
+            .take(sets.len().saturating_sub(10))
+        {
             let resolved = old.canonicalize().map_err(|e| e.to_string())?;
             if contained(
                 &resolved,
@@ -410,6 +435,12 @@ impl Store {
         Ok(complete)
     }
     pub fn recovery_sets(root: &Path) -> Result<Vec<PathBuf>> {
+        let mut sets = Self::recovery_candidates(root)?;
+        sets.retain(|path| Self::recover(path).is_ok());
+        Ok(sets)
+    }
+
+    fn recovery_candidates(root: &Path) -> Result<Vec<PathBuf>> {
         if !root.exists() {
             return Ok(Vec::new());
         }
@@ -422,9 +453,7 @@ impl Store {
             {
                 continue;
             }
-            if Self::recover(&path).is_ok() {
-                sets.push(path);
-            }
+            sets.push(path);
         }
         sets.sort();
         Ok(sets)
@@ -537,6 +566,180 @@ mod tests {
         assert_eq!(Store::recover(&last).unwrap().bytes(), doc.bytes());
         assert_eq!(fs::read(f.project.join(PROJECT_FILE)).unwrap(), official);
         assert!(!store.dirty_files(&doc).unwrap().is_empty());
+    }
+
+    #[test]
+    fn recovery_decisions_survive_restart_and_preserve_legacy_and_official_files() {
+        use recovery::{RecoverySession, Status};
+
+        let f = Fixture::new();
+        let state = f.root.join("recovery-state");
+        let untitled = f.root.join("unsaved/old");
+        let legacy_store = Store::create(&untitled, &f.original).unwrap();
+        let mut doc = Document::default();
+        let layer = doc.add_layer("A");
+        let mut entity = Entity::new("Future entity");
+        let mut component = Component::new(serde_json::json!({"nested": [1, null]}));
+        component.version = 99;
+        entity
+            .components
+            .insert("future.component".into(), component);
+        doc.layers.get_mut(&layer).unwrap().entities.push(entity);
+        let legacy = legacy_store
+            .recovery_snapshot(&doc)
+            .unwrap()
+            .canonicalize()
+            .unwrap();
+        let original_snapshot = fs::read(legacy.join(PROJECT_FILE)).unwrap();
+        let mut store = Store::create(&f.project, &f.original).unwrap();
+        assert!(store.save_all(&doc).unwrap().failed.is_empty());
+        let official = fs::read(f.project.join(PROJECT_FILE)).unwrap();
+
+        let first = RecoverySession::start(&state, &f.original).unwrap();
+        first.remember_project(&store.directory).unwrap();
+        first.finish().unwrap(); // A clean session with no recovery work.
+        assert_eq!(first.discover(&f.root).len(), 1);
+        drop(first);
+
+        let writer = RecoverySession::start(&state, &f.original).unwrap();
+        doc.add_layer("Unsaved");
+        let clean = writer.snapshot(&store, &doc).unwrap();
+        let observer = RecoverySession::start(&state, &f.original).unwrap();
+        assert_eq!(observer.status(&clean), Status::Active);
+        writer.finish().unwrap();
+        drop(writer);
+        assert_eq!(observer.status(&clean), Status::Clean);
+
+        let interrupted = RecoverySession::start(&state, &f.original).unwrap();
+        let pending = interrupted.snapshot(&store, &doc).unwrap();
+        drop(interrupted);
+        assert_eq!(observer.status(&pending), Status::Interrupted);
+        observer.dismiss(&pending).unwrap();
+        drop(observer);
+
+        let restarted = RecoverySession::start(&state, &f.original).unwrap();
+        assert_eq!(restarted.status(&pending), Status::Dismissed);
+        let snapshots = restarted.discover(&f.root);
+        assert!(snapshots
+            .iter()
+            .any(|s| s.path == legacy && s.status == Status::Legacy));
+        assert!(snapshots.iter().any(|s| s.status == Status::Dismissed));
+        assert_eq!(Store::recover(&pending).unwrap().bytes(), doc.bytes());
+        assert_eq!(fs::read(f.project.join(PROJECT_FILE)).unwrap(), official);
+
+        for _ in 0..12 {
+            restarted.snapshot(&legacy_store, &doc).unwrap();
+        }
+        assert_eq!(
+            Store::recovery_sets(legacy.parent().unwrap())
+                .unwrap()
+                .len(),
+            11
+        );
+        assert_eq!(
+            fs::read(legacy.join(PROJECT_FILE)).unwrap(),
+            original_snapshot
+        );
+    }
+
+    #[test]
+    fn recovery_resolution_requires_the_full_saved_revision() {
+        use recovery::{RecoverySession, Status};
+
+        let f = Fixture::new();
+        let state = f.root.join("recovery-state");
+        let writer = RecoverySession::start(&state, &f.original).unwrap();
+        let mut store = Store::create(&f.project, &f.original).unwrap();
+        writer.remember_project(&store.directory).unwrap();
+        let mut doc = Document::default();
+        let first_layer = doc.add_layer("Older revision");
+        let older = writer.snapshot(&store, &doc).unwrap();
+        assert!(store.save_all(&doc).unwrap().failed.is_empty());
+        doc.layers.get_mut(&first_layer).unwrap().name = "Revised layer".into();
+        let added = doc.add_layer("New revision");
+        let pending = writer.snapshot(&store, &doc).unwrap();
+        drop(writer);
+
+        let session = RecoverySession::start(&state, &f.original).unwrap();
+        let conflict = f.project.join(format!("layers/{added}.layer.json"));
+        fs::create_dir(&conflict).unwrap();
+        let report = store.save_all(&doc).unwrap();
+        assert_eq!(report.saved.len(), 1);
+        assert_eq!(report.failed.len(), 2);
+        session.resolve_saved(&store, &doc).unwrap();
+        assert_eq!(session.status(&pending), Status::Interrupted);
+        fs::remove_dir(&conflict).unwrap();
+        assert!(store.save_all(&doc).unwrap().failed.is_empty());
+        session.resolve_saved(&store, &doc).unwrap();
+        assert_eq!(session.status(&pending), Status::Saved);
+        assert_eq!(session.status(&older), Status::Interrupted);
+
+        let (copy_store, copy) = Store::save_as(
+            &f.root.join("copy"),
+            &f.original,
+            &Store::recover(&older).unwrap(),
+        )
+        .unwrap();
+        session
+            .resolve_saved_copy(
+                &copy_store,
+                &copy,
+                &Store::recover(&older).unwrap(),
+                &f.root,
+            )
+            .unwrap();
+        assert_eq!(session.status(&older), Status::Saved);
+    }
+
+    #[test]
+    fn recovery_detects_a_terminated_process_but_ignores_a_live_one() {
+        use recovery::{RecoverySession, Status};
+        use std::{
+            process::Command,
+            thread,
+            time::{Duration, Instant},
+        };
+
+        const CHILD_ROOT: &str = "ROCKPORT_RECOVERY_TEST_CHILD_ROOT";
+        if let Some(root) = std::env::var_os(CHILD_ROOT).map(PathBuf::from) {
+            let original = root.join("original");
+            let store = Store::create(&root.join("project"), &original).unwrap();
+            let session = RecoverySession::start(&root.join("recovery-state"), &original).unwrap();
+            let mut doc = Document::default();
+            doc.add_layer("Recover me");
+            let snapshot = session.snapshot(&store, &doc).unwrap();
+            atomic_write(&root.join("ready"), &encoded(&snapshot).unwrap(), &original).unwrap();
+            // The parent terminates this process without releasing the lock
+            // through Rust or recording a clean shutdown.
+            thread::sleep(Duration::from_secs(30));
+            return;
+        }
+
+        let f = Fixture::new();
+        let observer = RecoverySession::start(&f.root.join("recovery-state"), &f.original).unwrap();
+        let mut child = Command::new(std::env::current_exe().unwrap())
+            .args([
+                "--exact",
+                "storage::tests::recovery_detects_a_terminated_process_but_ignores_a_live_one",
+            ])
+            .env(CHILD_ROOT, &f.root)
+            .spawn()
+            .unwrap();
+        let deadline = Instant::now() + Duration::from_secs(10);
+        let ready = f.root.join("ready");
+        while !ready.exists() && Instant::now() < deadline {
+            thread::sleep(Duration::from_millis(20));
+        }
+        let observed = read(&ready)
+            .and_then(|bytes| decode::<PathBuf>(&bytes))
+            .map(|path| (observer.status(&path), path));
+        let terminated = child.kill();
+        child.wait().unwrap();
+        let (active, path) = observed.unwrap();
+        terminated.unwrap();
+        assert_eq!(active, Status::Active);
+        assert_eq!(observer.status(&path), Status::Interrupted);
+        assert!(Store::recover(&path).is_ok());
     }
     #[test]
     fn original_installation_is_protected_and_writer_lock_exclusive() {

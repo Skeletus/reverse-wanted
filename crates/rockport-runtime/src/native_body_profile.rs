@@ -220,7 +220,9 @@ fn ground_probes(model: &[u8], count: usize) -> Result<Vec<Vec3>> {
     for index in 0..list_count {
         let len = word(model, lists)? as usize;
         let points = lists + 0x10;
-        let bytes = len.checked_mul(0x10).ok_or("ground probe list size overflow")?;
+        let bytes = len
+            .checked_mul(0x10)
+            .ok_or("ground probe list size overflow")?;
         region(model, points, bytes)?;
         for child in start..end {
             let record = region(model, child * 0x30, 0x30)?;
@@ -338,7 +340,11 @@ pub(crate) fn read(attributes: &[u8], global_b: &[u8]) -> Result<(NativeBodyProf
     // 698650 calls the dynamic-pair +38 hook (6982a0), which copies these
     // contact inertia coefficients. The static-wall +34 hook is distinct.
     let prop_collision_response = nfsmw_vehicle::dynamic_props::CollisionResponse {
-        inertia_scale: Vec3::new(scalar(specs, 0x30)?, scalar(specs, 0x34)?, scalar(specs, 0x38)?),
+        inertia_scale: Vec3::new(
+            scalar(specs, 0x30)?,
+            scalar(specs, 0x34)?,
+            scalar(specs, 0x38)?,
+        ),
     };
     if !prop_collision_response.valid_for_inertia(local_inertia) || scalar(specs, 0x3c)? != 0. {
         return Err("unsupported racer dynamic-contact response".into());
@@ -382,11 +388,19 @@ mod tests {
         let global_b = std::fs::read(root.join("GLOBAL/GLOBALB.BUN")).unwrap();
         let (profile, report) = read(&attributes, &global_b).unwrap();
         assert_eq!(profile.mass, 1300.);
-        assert_eq!(profile.prop_collision_response.inertia_scale, Vec3::new(4., 15., 3.));
-        let (_, response_offset) = crate::powertrain::record_layout(
-            &attributes, 0xa6abc921, 0x7c90bb38, 0x40,
-        ).unwrap();
-        for (field, value) in [(0x30, 0_f32), (0x34, f32::NAN), (0x38, -1.), (0x3c, 0.5), (0x34, f32::MAX)] {
+        assert_eq!(
+            profile.prop_collision_response.inertia_scale,
+            Vec3::new(4., 15., 3.)
+        );
+        let (_, response_offset) =
+            crate::powertrain::record_layout(&attributes, 0xa6abc921, 0x7c90bb38, 0x40).unwrap();
+        for (field, value) in [
+            (0x30, 0_f32),
+            (0x34, f32::NAN),
+            (0x38, -1.),
+            (0x3c, 0.5),
+            (0x34, f32::MAX),
+        ] {
             let mut invalid = attributes.clone();
             invalid[response_offset + field..response_offset + field + 4]
                 .copy_from_slice(&value.to_le_bytes());

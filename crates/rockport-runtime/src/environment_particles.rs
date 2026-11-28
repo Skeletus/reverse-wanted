@@ -36,12 +36,14 @@ struct Particle {
     profile: usize,
     position: Vec3,
     velocity: Vec3,
+    acceleration: Vec3,
     remaining: u16,
     initial_rotation: u16,
     initial_rotation_byte: u8,
     rotation_variation_byte: u8,
     initial_lifetime: u16,
     tile: u32,
+    atlas_phase: u16,
 }
 
 pub struct EnvironmentParticles {
@@ -54,6 +56,59 @@ pub struct EnvironmentParticles {
 }
 
 impl EnvironmentParticles {
+    pub fn add_coin_profiles(&mut self, profiles: Vec<ParticleProfile>) -> Result<(), String> {
+        self.add_shared_group(profiles, &rockport_assets::particles::COIN_EMITTERS)
+    }
+    pub fn add_wood_profiles(&mut self, profiles: Vec<ParticleProfile>) -> Result<(), String> {
+        self.add_shared_group(profiles, &rockport_assets::particles::WOOD_DUST_EMITTERS)
+    }
+    pub(crate) fn add_shared_group(
+        &mut self,
+        profiles: Vec<ParticleProfile>,
+        keys: &[u32],
+    ) -> Result<(), String> {
+        if !profiles.iter().map(|p| p.key).eq(keys.iter().copied()) {
+            return Err("incorrect particle group members".into());
+        }
+        for p in profiles {
+            if let Some(shared) = self.profiles.iter().find(|e| e.key == p.key) {
+                if shared.raw != p.raw {
+                    return Err("conflicting shared emitter".into());
+                }
+            } else {
+                self.profiles.push(p);
+            }
+        }
+        Ok(())
+    }
+    pub fn spawn_coin_owned(
+        &mut self,
+        owner: u64,
+        pose: Mat4,
+        vector: Vec3,
+        seed: u32,
+    ) -> Result<(), String> {
+        self.spawn_group_owned(
+            owner,
+            pose,
+            vector,
+            seed,
+            &rockport_assets::particles::COIN_EMITTERS,
+        )
+    }
+    pub fn add_water_profiles(&mut self, profiles: Vec<ParticleProfile>) -> Result<(), String> {
+        if profiles.iter().map(|p| p.key).collect::<Vec<_>>()
+            != rockport_assets::particles::WATER_EMITTERS
+            || self
+                .profiles
+                .iter()
+                .any(|p| rockport_assets::particles::WATER_EMITTERS.contains(&p.key))
+        {
+            return Err("waterbarrel_sm1 requires its original ordered profiles once".into());
+        }
+        self.profiles.extend(profiles);
+        Ok(())
+    }
     pub fn new(profiles: Vec<ParticleProfile>) -> Result<Self, String> {
         if profiles.iter().map(|p| p.key).collect::<Vec<_>>() != GLASS_EMITTERS {
             return Err("glasstrail1 requires its four original profiles in resource order".into());
@@ -69,6 +124,11 @@ impl EnvironmentParticles {
     pub fn clear(&mut self) {
         self.emitters.clear();
         self.particles.clear();
+    }
+    pub(crate) fn has_owner_particles(&self, owner: u64) -> bool {
+        self.particles
+            .iter()
+            .any(|particle| particle.owner == owner)
     }
     pub fn active_count(&self) -> usize {
         self.particles.len()
@@ -93,7 +153,32 @@ impl EnvironmentParticles {
         owner: u64,
         pose: Mat4,
         source_vector: Vec3,
+        seed: u32,
+    ) -> Result<(), String> {
+        self.spawn_group_owned(owner, pose, source_vector, seed, &GLASS_EMITTERS)
+    }
+    pub fn spawn_water_owned(
+        &mut self,
+        owner: u64,
+        pose: Mat4,
+        vector: Vec3,
+        seed: u32,
+    ) -> Result<(), String> {
+        self.spawn_group_owned(
+            owner,
+            pose,
+            vector,
+            seed,
+            &rockport_assets::particles::WATER_EMITTERS,
+        )
+    }
+    pub(crate) fn spawn_group_owned(
+        &mut self,
+        owner: u64,
+        pose: Mat4,
+        source_vector: Vec3,
         mut seed: u32,
+        keys: &[u32],
     ) -> Result<(), String> {
         if !pose.is_finite() || !source_vector.is_finite() {
             return Err("nonfinite particle event".into());
@@ -104,11 +189,21 @@ impl EnvironmentParticles {
         if (source_vector.length_squared() - 1.).abs() > 0.002 {
             return Err("glasstrail1 adapter requires verified unit-strength script event".into());
         }
-        if self.emitters.len() + self.profiles.len() > 500 {
+        let indices: Vec<_> = keys
+            .iter()
+            .map(|key| {
+                self.profiles
+                    .iter()
+                    .position(|p| p.key == *key)
+                    .ok_or_else(|| format!("original particle profile {key:08x} unavailable"))
+            })
+            .collect::<Result<_, _>>()?;
+        if self.emitters.len() + indices.len() > 500 {
             self.capacity_drops += 1;
             return Ok(());
         }
-        for (i, p) in self.profiles.iter().enumerate() {
+        for i in indices {
+            let p = &self.profiles[i];
             let rate = p.scalar(0xc4) * (1. - p.scalar(0xc0));
             if rate <= 0. {
                 self.suppressed_nonpositive_rate += 1;
@@ -142,9 +237,27 @@ impl EnvironmentParticles {
             if drag > 0. {
                 particle.velocity *= 1. + (-particle.velocity.length() * drag * DT).max(-1.);
             }
-            particle.velocity.y -= p.scalar(0x108) * DT;
+            if p.scalar(0x108) == 0. {
+                particle.velocity += particle.acceleration * DT;
+            } else {
+                particle.velocity.y -= p.scalar(0x108) * DT;
+            }
             particle.position += particle.velocity * DT;
             particle.remaining -= decrement;
+            let grid = p.word(0x90);
+            if grid > 1 && p.raw[0x94] != 0 {
+                // 508dba..508e51: u16 phase, including the native lookahead wrap.
+                let tiles = grid * grid;
+                let step = (f32::from(p.raw[0x94]) * DT / tiles as f32 * 65535.) as u32;
+                let next = u32::from(particle.atlas_phase) + step;
+                particle.atlas_phase = if next + step > 65535 {
+                    next.wrapping_sub(65535) as u16
+                } else {
+                    next as u16
+                };
+                particle.tile =
+                    (f32::from(particle.atlas_phase) * (1. / 65535.) * (tiles - 1) as f32) as u32;
+            }
             color(p, age(p, particle))[3] > p.raw[0x110] as f32 / 255. || p.raw[0x111] != 0
         });
         for emitter in &mut self.emitters {
@@ -235,6 +348,7 @@ fn spawn(p: &ParticleProfile, e: &mut Emitter) -> Particle {
     let speed_base = p.scalar(0xf0) - speed_range;
     let speed = speed_base + random(&mut e.seed, speed_range);
     let mut velocity;
+    let mut acceleration = Vec3::ZERO;
     if speed_base != 0. {
         let spread = p.scalar(0xf8);
         let angles: [f32; 3] = std::array::from_fn(|_| {
@@ -253,10 +367,13 @@ fn spawn(p: &ParticleProfile, e: &mut Emitter) -> Particle {
             base.z - spread.z + 2. * random(&mut e.seed, spread.z),
         );
         velocity = e.pose.transform_vector3(v);
-        // Native zero-range acceleration draws still advance the seed.
-        for axis in p.vector(0x10).into_iter().take(3) {
-            random(&mut e.seed, axis);
-        }
+        // 509b30 stores these world-axis acceleration samples without applying
+        // the emitter basis. Signed ranges are original data, not abs/clamped.
+        let base = p.vector(0x70);
+        let range = p.vector(0x10);
+        let a: [f32; 3] =
+            std::array::from_fn(|i| base[i] - range[i] + 2. * random(&mut e.seed, range[i]));
+        acceleration = Vec3::new(a[0], a[2], a[1]);
     }
     let extent = vec(p, 0x60);
     let local = Vec3::new(
@@ -279,8 +396,13 @@ fn spawn(p: &ParticleProfile, e: &mut Emitter) -> Particle {
     let initial_rotation = initial_rotation | u16::from(p.word(0xfc) != 0 && e.seed & 1 != 0);
     let rotation_variation_byte = random(&mut e.seed, p.scalar(0xdc)) as u8;
     let grid = p.word(0x90);
-    let tile = if grid > 0 && p.raw[0x95] != 0 {
-        random(&mut e.seed, (grid * grid - 1) as f32) as u32
+    let initial_tile = if grid > 1 && p.raw[0x95] != 0 {
+        random(&mut e.seed, (grid * grid - 1) as f32)
+    } else {
+        0.
+    };
+    let atlas_phase = if grid > 1 {
+        (initial_tile / (grid * grid - 1) as f32 * 65535.) as u16
     } else {
         0
     };
@@ -290,12 +412,14 @@ fn spawn(p: &ParticleProfile, e: &mut Emitter) -> Particle {
         profile: e.profile,
         position: e.pose.transform_point3(local),
         velocity,
+        acceleration,
         remaining: initial_lifetime,
         initial_lifetime,
         initial_rotation,
         initial_rotation_byte,
         rotation_variation_byte,
-        tile,
+        tile: initial_tile as u32,
+        atlas_phase,
     }
 }
 
@@ -328,6 +452,128 @@ fn color(p: &ParticleProfile, age: f32) -> [f32; 4] {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    #[ignore = "requires installed original leaf and spark emitters"]
+    fn thin_prop_effects_use_their_own_textures_and_expire() {
+        use rockport_assets::particles::{
+            self, LARGE_SPARK_EMITTERS, LEAF_EMITTERS, SPARK_EMITTERS,
+        };
+        let root = std::path::PathBuf::from(std::env::var_os("NFS_MW_ROOT").unwrap());
+        let mut system = EnvironmentParticles::new(particles::load(&root).unwrap()).unwrap();
+        for (profiles, keys, expected) in [
+            (
+                particles::load_leaves(&root).unwrap(),
+                LEAF_EMITTERS.as_slice(),
+                0x5799147d,
+            ),
+            (
+                particles::load_light_sparks(&root).unwrap(),
+                SPARK_EMITTERS.as_slice(),
+                0xc55cfa87,
+            ),
+            (
+                particles::load_large_sparks(&root).unwrap(),
+                LARGE_SPARK_EMITTERS.as_slice(),
+                0xea4db8eb,
+            ),
+        ] {
+            system.add_shared_group(profiles, keys).unwrap();
+            let textures =
+                rockport_assets::destruction_particle_textures::load_selected(&root, &[expected])
+                    .unwrap();
+            assert_eq!(textures[&expected].key, expected);
+            system
+                .spawn_group_owned(1, Mat4::IDENTITY, Vec3::Y, 42, keys)
+                .unwrap();
+            let mut seen = false;
+            for _ in 0..720 {
+                system.tick();
+                seen |= system.sprites().iter().any(|s| s.texture_key == expected);
+            }
+            assert!(seen, "missing original particle texture {expected:08x}");
+            assert_eq!(system.active_count(), 0);
+        }
+    }
+
+    #[test]
+    #[ignore = "requires the installed bench dust emitter groups and texture atlas"]
+    fn wood_dust_native_atlas_advances_and_particles_expire() {
+        let root = std::path::PathBuf::from(std::env::var_os("NFS_MW_ROOT").unwrap());
+        let mut system =
+            EnvironmentParticles::new(rockport_assets::particles::load(&root).unwrap()).unwrap();
+        system
+            .add_wood_profiles(rockport_assets::particles::load_wood_dust(&root).unwrap())
+            .unwrap();
+        let textures =
+            rockport_assets::destruction_particle_textures::load_wood_dust(&root).unwrap();
+        assert_eq!(textures[&0xfbbc7865].raw_blend, 1);
+        system
+            .spawn_group_owned(
+                1,
+                Mat4::IDENTITY,
+                Vec3::Y,
+                1,
+                &rockport_assets::particles::WOOD_DUST_EMITTERS,
+            )
+            .unwrap();
+        system.tick();
+        let chip_profile = system
+            .profiles
+            .iter()
+            .position(|p| p.key == 0xd32a536a)
+            .unwrap();
+        let chip = |s: &EnvironmentParticles| {
+            s.particles
+                .iter()
+                .find(|p| p.profile == chip_profile)
+                .map(|p| (p.atlas_phase, p.tile))
+                .unwrap()
+        };
+        let (initial, tile) = chip(&system);
+        for _ in 0..15 {
+            system.tick();
+        }
+        let (phase, advanced) = chip(&system);
+        assert_ne!(phase, initial);
+        assert_ne!(advanced, tile);
+        assert!(system
+            .sprites()
+            .iter()
+            .all(|s| s.center.is_finite() && s.uv_max.into_iter().all(|x| x <= 1.)));
+        for _ in 0..240 {
+            system.tick();
+        }
+        assert_eq!(system.active_count(), 0);
+        assert_eq!(system.capacity_drops, 0);
+    }
+    #[test]
+    #[ignore = "requires original hitcoin1 group and InGameB texture"]
+    fn original_coin_group_emits_its_own_sprite_and_resets() {
+        let path = std::path::PathBuf::from(std::env::var_os("NFS_MW_ROOT").unwrap());
+        let mut system =
+            EnvironmentParticles::new(rockport_assets::particles::load(&path).unwrap()).unwrap();
+        system
+            .add_coin_profiles(rockport_assets::particles::load_coin(&path).unwrap())
+            .unwrap();
+        assert_eq!(system.profiles.len(), 5);
+        assert!(
+            rockport_assets::destruction_particle_textures::load_coin(&path)
+                .unwrap()
+                .contains_key(&0x8d746d76)
+        );
+        system
+            .spawn_coin_owned(1, Mat4::IDENTITY, Vec3::Y, 1)
+            .unwrap();
+        for _ in 0..8 {
+            system.tick();
+        }
+        assert!(system
+            .sprites()
+            .iter()
+            .any(|p| p.texture_key == 0x8d746d76 && p.center.is_finite()));
+        system.remove_owner(1);
+        assert!(system.sprites().is_empty());
+    }
     #[test]
     fn original_polynomial_hits_each_sample() {
         let values = [0.2, 0.9, 0.3, 0.];
@@ -365,5 +611,54 @@ mod tests {
             a.tick();
         }
         assert_eq!(a.active_count(), 0);
+    }
+    #[test]
+    #[ignore = "requires NFS_MW_ROOT original water emitter profiles"]
+    fn water_uses_original_acceleration_and_shared_particle_budget() {
+        let root = std::path::PathBuf::from(std::env::var_os("NFS_MW_ROOT").unwrap());
+        let water = rockport_assets::particles::load_water(&root).unwrap();
+        let mut system =
+            EnvironmentParticles::new(rockport_assets::particles::load(&root).unwrap()).unwrap();
+        system.add_water_profiles(water.clone()).unwrap();
+        assert!(system.add_water_profiles(water).is_err());
+        system
+            .spawn_water_owned(17, Mat4::IDENTITY, Vec3::Y, 123)
+            .unwrap();
+        for _ in 0..20 {
+            system.tick();
+        }
+        let index = system
+            .particles
+            .iter()
+            .position(|p| p.acceleration.length_squared() > 0.)
+            .expect("original water acceleration");
+        let particle = system.particles[index].clone();
+        assert_eq!(system.profiles[particle.profile].scalar(0x108), 0.);
+        let drag = system.profiles[particle.profile].scalar(0xa8);
+        let expected = particle.velocity
+            * (1. + (-particle.velocity.length() * drag * DT).max(-1.))
+            + particle.acceleration * DT;
+        system.emitters.clear();
+        system.particles = vec![particle];
+        system.tick();
+        assert!(system.particles[0].velocity.abs_diff_eq(expected, 1e-6));
+        assert_ne!(system.particles[0].acceleration, Vec3::ZERO);
+        for seed in 0..200 {
+            system
+                .spawn_water_owned(17, Mat4::IDENTITY, Vec3::Y, seed)
+                .unwrap();
+            system
+                .spawn_glass_owned(18, Mat4::IDENTITY, Vec3::Y, seed)
+                .unwrap();
+        }
+        for _ in 0..600 {
+            system.tick();
+            assert!(system.active_count() <= 1024);
+            assert!(system
+                .sprites()
+                .iter()
+                .all(|s| s.center.is_finite() && s.half_size.is_finite()));
+        }
+        assert_eq!(system.active_count(), 0);
     }
 }

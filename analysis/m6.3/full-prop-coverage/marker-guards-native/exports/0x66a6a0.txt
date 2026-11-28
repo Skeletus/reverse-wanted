@@ -1,0 +1,62 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 0066a6a0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[0066a6a0, 0066a6e2]]
+Type provenance: No analyst type refinements
+
+
+int __thiscall M5_0x66a6a0(int param_1,int param_2,int param_3)
+
+{
+  int iVar1;
+  
+  if (-1 < *(short *)(param_2 + 0x1e)) {
+    iVar1 = 0;
+    if (*(byte *)(param_2 + 0x16) != 0) {
+      param_1 = *(short *)(param_2 + 0x1e) * 0x30 + 0x10 + param_1;
+      do {
+        if (*(int *)(param_1 + 0x28) == param_3) {
+          return param_1;
+        }
+        iVar1 = iVar1 + 1;
+        param_1 = param_1 + 0x30;
+      } while (iVar1 < (int)(uint)*(byte *)(param_2 + 0x16));
+    }
+  }
+  return 0;
+}
+
+
+ASSEMBLY AND REFERENCES
+0066a6a0 PUSH ESI
+0066a6a1 MOV ESI,dword ptr [ESP + 0x8]
+0066a6a5 MOV AX,word ptr [ESI + 0x1e]
+0066a6a9 TEST AX,AX
+0066a6ac JL 0x0066a6dd
+  CONDITIONAL_JUMP -> 0066a6dd
+0066a6ae MOVZX ESI,byte ptr [ESI + 0x16]
+0066a6b2 XOR EDX,EDX
+0066a6b4 TEST ESI,ESI
+0066a6b6 JLE 0x0066a6dd
+  CONDITIONAL_JUMP -> 0066a6dd
+0066a6b8 MOVSX EAX,AX
+0066a6bb LEA EAX,[EAX + EAX*0x2]
+0066a6be SHL EAX,0x4
+0066a6c1 LEA EAX,[EAX + ECX*0x1 + 0x10]
+0066a6c5 MOV ECX,dword ptr [ESP + 0xc]
+0066a6c9 LEA ESP,[ESP]
+0066a6d0 CMP dword ptr [EAX + 0x28],ECX
+0066a6d3 JZ 0x0066a6df
+  CONDITIONAL_JUMP -> 0066a6df
+0066a6d5 INC EDX
+0066a6d6 ADD EAX,0x30
+0066a6d9 CMP EDX,ESI
+0066a6db JL 0x0066a6d0
+  CONDITIONAL_JUMP -> 0066a6d0
+0066a6dd XOR EAX,EAX
+0066a6df POP ESI
+0066a6e0 RET 0x8
+
+ENTRY XREFS (bounded to decoded seeds)
+00620c6d UNCONDITIONAL_CALL

@@ -471,8 +471,15 @@ impl Render for Realtime {
 }
 
 pub struct Audio {
+    spatial: crate::audio_environment::SpatialScene,
     environment_sender: Option<crate::audio_environment::EnvironmentSender>,
     glass_profile: Option<crate::audio_environment::GlassAudioProfile>,
+    shrub_profile: Option<crate::audio_environment::GlassAudioProfile>,
+    tree_profile: Option<crate::audio_environment::GlassAudioProfile>,
+    wood_profile: Option<crate::audio_environment::GlassAudioProfile>,
+    contact_profiles: Option<crate::audio_environment::PropContactAudio>,
+    coin_release_profile: Option<crate::audio_environment::GlassAudioProfile>,
+    barrel_release_profile: Option<crate::audio_environment::GlassAudioProfile>,
     mailbox: Arc<Mailbox>,
     output: Output,
     diagnostics: Arc<Diagnostics>,
@@ -503,13 +510,39 @@ impl Audio {
         println!("Vehicle audio: {}. Original BMW profile/player RPM Bezier, ordinary audio shifting, native dual-Ginsu, float-decoded CAR66 and original CAR_TRANNY; host control clock60Hz. Evidence and remaining dependencies: analysis/m5/vehicle-audio-whine-pass.md", output.description);
         println!("{source_description}");
         Ok(Self {
+            spatial: crate::audio_environment::SpatialScene::load(root),
             environment_sender,
+            shrub_profile: crate::audio_environment::GlassAudioProfile::load_shrub_break(root, 1)
+                .map_err(|error| eprintln!("Original shrub break audio unavailable: {error}"))
+                .ok(),
+            tree_profile: crate::audio_environment::GlassAudioProfile::load_tree_break(root, 1)
+                .map_err(|error| eprintln!("Original tree break audio unavailable: {error}"))
+                .ok(),
+            wood_profile: crate::audio_environment::GlassAudioProfile::load_wood_impact(root, 1)
+                .map_err(|error| eprintln!("Original wood impact audio unavailable: {error}"))
+                .ok(),
             glass_profile: crate::audio_environment::GlassAudioProfile::load(root, 1)
                 .map_err(|error| {
                     eprintln!("Original glass audio mapping unavailable: {error}");
                     error
                 })
                 .ok(),
+            contact_profiles: crate::audio_environment::PropContactAudio::load(root, 1)
+                .map_err(|error| {
+                    eprintln!("Original prop contact audio unavailable: {error}");
+                    error
+                })
+                .ok(),
+            coin_release_profile: crate::audio_environment::GlassAudioProfile::load_coin(root, 1)
+                .map_err(|e| eprintln!("Original coin audio unavailable: {e}"))
+                .ok(),
+            barrel_release_profile:
+                crate::audio_environment::GlassAudioProfile::load_barrel_release(root, 1)
+                    .map_err(|error| {
+                        eprintln!("Original barrel release audio mapping unavailable: {error}");
+                        error
+                    })
+                    .ok(),
             mailbox,
             output,
             diagnostics,
@@ -518,16 +551,57 @@ impl Audio {
     pub fn publish(&self, state: State) {
         self.mailbox.publish(state);
     }
+    pub(crate) fn update_environment(
+        &mut self,
+        listener: crate::audio_environment::Listener,
+        bodies: &[nfsmw_vehicle::dynamic_props::DynamicBody],
+    ) {
+        self.spatial.update(listener, |id| {
+            crate::audio_environment::BodyPose::find(bodies, id)
+        });
+    }
     pub fn reset_environment(&mut self) {
+        if let Some(profile) = &mut self.shrub_profile {
+            profile.reset();
+        }
+        if let Some(profile) = &mut self.tree_profile {
+            profile.reset();
+        }
+        if let Some(profile) = &mut self.wood_profile {
+            profile.reset();
+        }
+        if let Some(profile) = &mut self.coin_release_profile {
+            profile.reset();
+        }
+        if let Some(profile) = &mut self.barrel_release_profile {
+            profile.reset();
+        }
+        if let Some(contacts) = &mut self.contact_profiles {
+            contacts.reset();
+        }
         if let Some(profile) = &mut self.glass_profile {
             profile.reset();
         }
     }
-    /// Original glass sample selection/graph with the existing centered/open-air
-    /// host transport boundary. Native spatial/channel policy is not claimed.
-    pub fn glass_impact(&mut self, position: [f32; 3], strength: f32) -> Result<bool, String> {
-        let (Some(profile), Some(sender)) = (&mut self.glass_profile, &self.environment_sender)
-        else {
+    /// Sequence-dispatched glass or wood sound in the original single-band registry.
+    pub(crate) fn named_impact(
+        &mut self,
+        name: &str,
+        owner: Option<crate::audio_environment::BodyPose>,
+        position: [f32; 3],
+        strength: f32,
+    ) -> Result<bool, String> {
+        if !self.spatial.admits(position.into()) {
+            return Ok(false);
+        }
+        let profile = match name {
+            "sfx_shrub_brk" => &mut self.shrub_profile,
+            "sfx_tree_brk" => &mut self.tree_profile,
+            "sfx_glass_shatter" => &mut self.glass_profile,
+            rockport_assets::wood_impact::EFFECT_NAME => &mut self.wood_profile,
+            _ => return Err("unknown sequence impact sound".into()),
+        };
+        let (Some(profile), Some(sender)) = (profile, &self.environment_sender) else {
             return Ok(false);
         };
         let controls = crate::audio_environment_event::EnvironmentOwnerControls {
@@ -536,10 +610,95 @@ impl Audio {
             pan_offset: 0,
             raw_control7: 0,
         };
-        let strength = profile.strength_for_magnitude(strength).ok_or("invalid glass effect magnitude")?;
+        let strength = profile
+            .strength_for_magnitude(strength)
+            .ok_or("invalid sequence effect magnitude")?;
         Ok(profile
             .prepare_glass(position, strength, controls, [1.; 2])?
-            .is_some_and(|request| sender.publish(request)))
+            .is_some_and(|request| sender.publish_world(request, &mut self.spatial, owner, None)))
+    }
+    /// Car and world collisions start at the solved contact and keep the original impact azimuth.
+    pub(crate) fn prop_impact(
+        &mut self,
+        attribute: u32,
+        hit: &nfsmw_vehicle::dynamic_props::PropImpact,
+        fixed_after_solver: bool,
+        masses: [f32; 2],
+    ) -> Result<bool, String> {
+        if !self.spatial.admits(hit.point) {
+            return Ok(false);
+        }
+        let (Some(contacts), Some(sender)) = (&mut self.contact_profiles, &self.environment_sender)
+        else {
+            return Ok(false);
+        };
+        Ok(contacts
+            .prepare(attribute, hit, fixed_after_solver, masses)?
+            .is_some_and(|request| {
+                sender.publish_world(
+                    request,
+                    &mut self.spatial,
+                    None,
+                    Some(crate::audio_environment::Pair::Bmw(hit.id)),
+                )
+            }))
+    }
+    pub(crate) fn prop_world_impact(
+        &mut self,
+        attribute: u32,
+        body_id: u64,
+        mass: f32,
+        contact: &nfsmw_vehicle::static_collision::Contact,
+    ) -> Result<bool, String> {
+        if !self.spatial.admits(contact.point) {
+            return Ok(false);
+        }
+        let (Some(contacts), Some(sender)) = (&mut self.contact_profiles, &self.environment_sender)
+        else {
+            return Ok(false);
+        };
+        Ok(contacts
+            .prepare_world(attribute, mass, contact)?
+            .is_some_and(|request| {
+                sender.publish_world(
+                    request,
+                    &mut self.spatial,
+                    None,
+                    Some(crate::audio_environment::Pair::World(body_id)),
+                )
+            }))
+    }
+    /// Use the original sequence's effect-vector magnitude for sound selection.
+    pub(crate) fn script_release_audio(
+        &mut self,
+        resource: &str,
+        position: [f32; 3],
+        magnitude: f32,
+        owner: Option<crate::audio_environment::BodyPose>,
+    ) -> Result<bool, String> {
+        if !self.spatial.admits(position.into()) {
+            return Ok(false);
+        }
+        let selected = match resource {
+            "waterbarrel_sm1" => &mut self.barrel_release_profile,
+            "hitcoin1" => &mut self.coin_release_profile,
+            _ => return Err("unknown release sound".into()),
+        };
+        let (Some(profile), Some(sender)) = (selected, &self.environment_sender) else {
+            return Ok(false);
+        };
+        let strength = profile
+            .strength_for_magnitude(magnitude)
+            .ok_or("invalid release effect magnitude")?;
+        let controls = crate::audio_environment_event::EnvironmentOwnerControls {
+            gain_q15: 32767,
+            pitch_offset_q12: 0,
+            pan_offset: 0,
+            raw_control7: 0,
+        };
+        Ok(profile
+            .prepare_glass(position, strength, controls, [1.; 2])?
+            .is_some_and(|request| sender.publish_world(request, &mut self.spatial, owner, None)))
     }
     pub fn telemetry(&self) -> String {
         let d = &self.diagnostics;

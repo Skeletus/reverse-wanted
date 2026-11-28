@@ -1,0 +1,699 @@
+{
+  "version": 1,
+  "id": "bef04f29-482b-4ebe-a463-29dd57007a99",
+  "name": "Impact lane",
+  "visible": true,
+  "locked": false,
+  "include_in_play": true,
+  "entities": [
+    {
+      "id": "fd2d34eb-467f-4641-95b2-56b89a37ac52",
+      "name": "BMW M3 GTR · impact lane start",
+      "components": {
+        "rockport.player_spawn": {
+          "version": 1,
+          "data": {"position":[0.0,0.0,650.0],"yaw":0.0}
+        },
+        "rockport.transform": {
+          "version": 1,
+          "data": {"position":[0.0,0.0,650.0],"rotation":[0.0,0.0,0.0,1.0]}
+        }
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000001000",
+      "name": "stress-0",
+      "components": {
+        "nfsmw.prop": {
+          "version": 1,
+          "data": {"asset":"nfsmw-scenery/584f5f54726166666963436f6e65415f31625f3030/574b391b,574b391b,574bc57c,574bc57c/cc91ddbe,00000000,00000000"}
+        },
+        "rockport.transform": {
+          "version": 1,
+          "data": {"position":[0.0,0.0,640.0],"rotation":[0.0,0.0,0.0,1.0]}
+        }
+      },
+      "testing_initial_transform": {
+        "position": [
+          0.0,
+          0.0,
+          640.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000001001",
+      "name": "stress-1",
+      "components": {
+        "nfsmw.prop": {
+          "version": 1,
+          "data": {"asset":"nfsmw-scenery/584f5f525750696c6f6e415f31625f3030/be6c5622,be6c5622,be6c5622,00000000/b2c27f6c,00000000,00000000"}
+        },
+        "rockport.transform": {
+          "version": 1,
+          "data": {"position":[0.0,-0.013000011,636.0],"rotation":[0.0,0.0,0.0,1.0]}
+        }
+      },
+      "testing_initial_transform": {
+        "position": [
+          0.0,
+          -0.013000011,
+          636.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000001002",
+      "name": "stress-2",
+      "components": {
+        "nfsmw.prop": {
+          "version": 1,
+          "data": {"asset":"nfsmw-scenery/584f5f576174657242617272656c415f31625f3030/193de0f2,193de0f2,193e6d53,00000000/4c6b5378,00000000,00000000"}
+        },
+        "rockport.transform": {
+          "version": 1,
+          "data": {"position":[0.0,0.0,632.0],"rotation":[0.0,0.0,0.0,1.0]}
+        }
+      },
+      "testing_initial_transform": {
+        "position": [
+          0.0,
+          0.0,
+          632.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000001003",
+      "name": "stress-3",
+      "components": {
+        "nfsmw.prop": {
+          "version": 1,
+          "data": {"asset":"nfsmw-scenery/584f5f437261736842617272656c415f31625f3030/f56f2900,f56f2900,f56fb561,f56fb561/e3e10232,f56f2900,00000000"}
+        },
+        "rockport.transform": {
+          "version": 1,
+          "data": {"position":[0.0,0.026000023,628.0],"rotation":[0.0,0.0,0.0,1.0]}
+        }
+      },
+      "testing_initial_transform": {
+        "position": [
+          0.0,
+          0.026000023,
+          628.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000001004",
+      "name": "stress-4",
+      "components": {
+        "nfsmw.prop": {
+          "version": 1,
+          "data": {"asset":"nfsmw-scenery/584f5f54726166666963436f6e65415f31625f3030/574b391b,574b391b,574bc57c,574bc57c/cc91ddbe,00000000,00000000"}
+        },
+        "rockport.transform": {
+          "version": 1,
+          "data": {"position":[0.0,0.0,624.0],"rotation":[0.0,0.0,0.0,1.0]}
+        }
+      },
+      "testing_initial_transform": {
+        "position": [
+          0.0,
+          0.0,
+          624.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000001005",
+      "name": "stress-5",
+      "components": {
+        "nfsmw.prop": {
+          "version": 1,
+          "data": {"asset":"nfsmw-scenery/584f5f525750696c6f6e415f31625f3030/be6c5622,be6c5622,be6c5622,00000000/b2c27f6c,00000000,00000000"}
+        },
+        "rockport.transform": {
+          "version": 1,
+          "data": {"position":[0.0,-0.013000011,620.0],"rotation":[0.0,0.0,0.0,1.0]}
+        }
+      },
+      "testing_initial_transform": {
+        "position": [
+          0.0,
+          -0.013000011,
+          620.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000001006",
+      "name": "stress-6",
+      "components": {
+        "nfsmw.prop": {
+          "version": 1,
+          "data": {"asset":"nfsmw-scenery/584f5f576174657242617272656c415f31625f3030/193de0f2,193de0f2,193e6d53,00000000/4c6b5378,00000000,00000000"}
+        },
+        "rockport.transform": {
+          "version": 1,
+          "data": {"position":[0.0,0.0,616.0],"rotation":[0.0,0.0,0.0,1.0]}
+        }
+      },
+      "testing_initial_transform": {
+        "position": [
+          0.0,
+          0.0,
+          616.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000001007",
+      "name": "stress-7",
+      "components": {
+        "nfsmw.prop": {
+          "version": 1,
+          "data": {"asset":"nfsmw-scenery/584f5f437261736842617272656c415f31625f3030/f56f2900,f56f2900,f56fb561,f56fb561/e3e10232,f56f2900,00000000"}
+        },
+        "rockport.transform": {
+          "version": 1,
+          "data": {"position":[0.0,0.026000023,612.0],"rotation":[0.0,0.0,0.0,1.0]}
+        }
+      },
+      "testing_initial_transform": {
+        "position": [
+          0.0,
+          0.026000023,
+          612.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000001008",
+      "name": "stress-8",
+      "components": {
+        "nfsmw.prop": {
+          "version": 1,
+          "data": {"asset":"nfsmw-scenery/584f5f54726166666963436f6e65415f31625f3030/574b391b,574b391b,574bc57c,574bc57c/cc91ddbe,00000000,00000000"}
+        },
+        "rockport.transform": {
+          "version": 1,
+          "data": {"position":[0.0,0.0,608.0],"rotation":[0.0,0.0,0.0,1.0]}
+        }
+      },
+      "testing_initial_transform": {
+        "position": [
+          0.0,
+          0.0,
+          608.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000001009",
+      "name": "stress-9",
+      "components": {
+        "nfsmw.prop": {
+          "version": 1,
+          "data": {"asset":"nfsmw-scenery/584f5f525750696c6f6e415f31625f3030/be6c5622,be6c5622,be6c5622,00000000/b2c27f6c,00000000,00000000"}
+        },
+        "rockport.transform": {
+          "version": 1,
+          "data": {"position":[0.0,-0.013000011,604.0],"rotation":[0.0,0.0,0.0,1.0]}
+        }
+      },
+      "testing_initial_transform": {
+        "position": [
+          0.0,
+          -0.013000011,
+          604.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-00000000100a",
+      "name": "stress-10",
+      "components": {
+        "nfsmw.prop": {
+          "version": 1,
+          "data": {"asset":"nfsmw-scenery/584f5f576174657242617272656c415f31625f3030/193de0f2,193de0f2,193e6d53,00000000/4c6b5378,00000000,00000000"}
+        },
+        "rockport.transform": {
+          "version": 1,
+          "data": {"position":[0.0,0.0,600.0],"rotation":[0.0,0.0,0.0,1.0]}
+        }
+      },
+      "testing_initial_transform": {
+        "position": [
+          0.0,
+          0.0,
+          600.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-00000000100b",
+      "name": "stress-11",
+      "components": {
+        "nfsmw.prop": {
+          "version": 1,
+          "data": {"asset":"nfsmw-scenery/584f5f437261736842617272656c415f31625f3030/f56f2900,f56f2900,f56fb561,f56fb561/e3e10232,f56f2900,00000000"}
+        },
+        "rockport.transform": {
+          "version": 1,
+          "data": {"position":[0.0,0.026000023,596.0],"rotation":[0.0,0.0,0.0,1.0]}
+        }
+      },
+      "testing_initial_transform": {
+        "position": [
+          0.0,
+          0.026000023,
+          596.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-00000000100c",
+      "name": "stress-12",
+      "components": {
+        "nfsmw.prop": {
+          "version": 1,
+          "data": {"asset":"nfsmw-scenery/584f5f54726166666963436f6e65415f31625f3030/574b391b,574b391b,574bc57c,574bc57c/cc91ddbe,00000000,00000000"}
+        },
+        "rockport.transform": {
+          "version": 1,
+          "data": {"position":[0.0,0.0,592.0],"rotation":[0.0,0.0,0.0,1.0]}
+        }
+      },
+      "testing_initial_transform": {
+        "position": [
+          0.0,
+          0.0,
+          592.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-00000000100d",
+      "name": "stress-13",
+      "components": {
+        "nfsmw.prop": {
+          "version": 1,
+          "data": {"asset":"nfsmw-scenery/584f5f525750696c6f6e415f31625f3030/be6c5622,be6c5622,be6c5622,00000000/b2c27f6c,00000000,00000000"}
+        },
+        "rockport.transform": {
+          "version": 1,
+          "data": {"position":[0.0,-0.013000011,588.0],"rotation":[0.0,0.0,0.0,1.0]}
+        }
+      },
+      "testing_initial_transform": {
+        "position": [
+          0.0,
+          -0.013000011,
+          588.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-00000000100e",
+      "name": "stress-14",
+      "components": {
+        "nfsmw.prop": {
+          "version": 1,
+          "data": {"asset":"nfsmw-scenery/584f5f576174657242617272656c415f31625f3030/193de0f2,193de0f2,193e6d53,00000000/4c6b5378,00000000,00000000"}
+        },
+        "rockport.transform": {
+          "version": 1,
+          "data": {"position":[0.0,0.0,584.0],"rotation":[0.0,0.0,0.0,1.0]}
+        }
+      },
+      "testing_initial_transform": {
+        "position": [
+          0.0,
+          0.0,
+          584.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-00000000100f",
+      "name": "stress-15",
+      "components": {
+        "nfsmw.prop": {
+          "version": 1,
+          "data": {"asset":"nfsmw-scenery/584f5f437261736842617272656c415f31625f3030/f56f2900,f56f2900,f56fb561,f56fb561/e3e10232,f56f2900,00000000"}
+        },
+        "rockport.transform": {
+          "version": 1,
+          "data": {"position":[0.0,0.026000023,580.0],"rotation":[0.0,0.0,0.0,1.0]}
+        }
+      },
+      "testing_initial_transform": {
+        "position": [
+          0.0,
+          0.026000023,
+          580.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000001010",
+      "name": "stress-16",
+      "components": {
+        "nfsmw.prop": {
+          "version": 1,
+          "data": {"asset":"nfsmw-scenery/584f5f54726166666963436f6e65415f31625f3030/574b391b,574b391b,574bc57c,574bc57c/cc91ddbe,00000000,00000000"}
+        },
+        "rockport.transform": {
+          "version": 1,
+          "data": {"position":[0.0,0.0,576.0],"rotation":[0.0,0.0,0.0,1.0]}
+        }
+      },
+      "testing_initial_transform": {
+        "position": [
+          0.0,
+          0.0,
+          576.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000001011",
+      "name": "stress-17",
+      "components": {
+        "nfsmw.prop": {
+          "version": 1,
+          "data": {"asset":"nfsmw-scenery/584f5f525750696c6f6e415f31625f3030/be6c5622,be6c5622,be6c5622,00000000/b2c27f6c,00000000,00000000"}
+        },
+        "rockport.transform": {
+          "version": 1,
+          "data": {"position":[0.0,-0.013000011,572.0],"rotation":[0.0,0.0,0.0,1.0]}
+        }
+      },
+      "testing_initial_transform": {
+        "position": [
+          0.0,
+          -0.013000011,
+          572.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000001012",
+      "name": "stress-18",
+      "components": {
+        "nfsmw.prop": {
+          "version": 1,
+          "data": {"asset":"nfsmw-scenery/584f5f576174657242617272656c415f31625f3030/193de0f2,193de0f2,193e6d53,00000000/4c6b5378,00000000,00000000"}
+        },
+        "rockport.transform": {
+          "version": 1,
+          "data": {"position":[0.0,0.0,568.0],"rotation":[0.0,0.0,0.0,1.0]}
+        }
+      },
+      "testing_initial_transform": {
+        "position": [
+          0.0,
+          0.0,
+          568.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000001013",
+      "name": "stress-19",
+      "components": {
+        "nfsmw.prop": {
+          "version": 1,
+          "data": {"asset":"nfsmw-scenery/584f5f437261736842617272656c415f31625f3030/f56f2900,f56f2900,f56fb561,f56fb561/e3e10232,f56f2900,00000000"}
+        },
+        "rockport.transform": {
+          "version": 1,
+          "data": {"position":[0.0,0.026000023,564.0],"rotation":[0.0,0.0,0.0,1.0]}
+        }
+      },
+      "testing_initial_transform": {
+        "position": [
+          0.0,
+          0.026000023,
+          564.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000001014",
+      "name": "stress-20",
+      "components": {
+        "nfsmw.prop": {
+          "version": 1,
+          "data": {"asset":"nfsmw-scenery/584f5f54726166666963436f6e65415f31625f3030/574b391b,574b391b,574bc57c,574bc57c/cc91ddbe,00000000,00000000"}
+        },
+        "rockport.transform": {
+          "version": 1,
+          "data": {"position":[0.0,0.0,560.0],"rotation":[0.0,0.0,0.0,1.0]}
+        }
+      },
+      "testing_initial_transform": {
+        "position": [
+          0.0,
+          0.0,
+          560.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000001015",
+      "name": "stress-21",
+      "components": {
+        "nfsmw.prop": {
+          "version": 1,
+          "data": {"asset":"nfsmw-scenery/584f5f525750696c6f6e415f31625f3030/be6c5622,be6c5622,be6c5622,00000000/b2c27f6c,00000000,00000000"}
+        },
+        "rockport.transform": {
+          "version": 1,
+          "data": {"position":[0.0,-0.013000011,556.0],"rotation":[0.0,0.0,0.0,1.0]}
+        }
+      },
+      "testing_initial_transform": {
+        "position": [
+          0.0,
+          -0.013000011,
+          556.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000001016",
+      "name": "stress-22",
+      "components": {
+        "nfsmw.prop": {
+          "version": 1,
+          "data": {"asset":"nfsmw-scenery/584f5f576174657242617272656c415f31625f3030/193de0f2,193de0f2,193e6d53,00000000/4c6b5378,00000000,00000000"}
+        },
+        "rockport.transform": {
+          "version": 1,
+          "data": {"position":[0.0,0.0,552.0],"rotation":[0.0,0.0,0.0,1.0]}
+        }
+      },
+      "testing_initial_transform": {
+        "position": [
+          0.0,
+          0.0,
+          552.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000001017",
+      "name": "stress-23",
+      "components": {
+        "nfsmw.prop": {
+          "version": 1,
+          "data": {"asset":"nfsmw-scenery/584f5f437261736842617272656c415f31625f3030/f56f2900,f56f2900,f56fb561,f56fb561/e3e10232,f56f2900,00000000"}
+        },
+        "rockport.transform": {
+          "version": 1,
+          "data": {"position":[0.0,0.026000023,548.0],"rotation":[0.0,0.0,0.0,1.0]}
+        }
+      },
+      "testing_initial_transform": {
+        "position": [
+          0.0,
+          0.026000023,
+          548.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000001018",
+      "name": "stress-24",
+      "components": {
+        "nfsmw.prop": {
+          "version": 1,
+          "data": {"asset":"nfsmw-scenery/584f5f54726166666963436f6e65415f31625f3030/574b391b,574b391b,574bc57c,574bc57c/cc91ddbe,00000000,00000000"}
+        },
+        "rockport.transform": {
+          "version": 1,
+          "data": {"position":[0.0,0.0,544.0],"rotation":[0.0,0.0,0.0,1.0]}
+        }
+      },
+      "testing_initial_transform": {
+        "position": [
+          0.0,
+          0.0,
+          544.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

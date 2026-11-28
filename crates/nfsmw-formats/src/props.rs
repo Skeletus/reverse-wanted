@@ -75,6 +75,63 @@ pub fn parse_scenery_handles(bytes: &[u8]) -> Result<Vec<SceneryHandle>> {
     table.ok_or(Error("scenery handle table missing"))
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub struct SceneryGroup {
+    pub id: u16,
+    pub key: u32,
+}
+
+/// 728c00 registers the packed 34109 records. Their members index the
+/// six-byte 34108 handle table. Membership carries no default activation state.
+pub fn scenery_groups(
+    bytes: &[u8],
+    handles: &[SceneryHandle],
+) -> Result<std::collections::BTreeMap<(u32, usize), Vec<SceneryGroup>>> {
+    let mut memberships = std::collections::BTreeMap::new();
+    let mut seen = false;
+    for chunk in Chunks::new(bytes) {
+        let chunk = chunk?;
+        if chunk.id != 0x34109 {
+            continue;
+        }
+        if seen {
+            return Err(Error("duplicate scenery group table"));
+        }
+        seen = true;
+        let mut remaining = chunk.payload;
+        while !remaining.is_empty() {
+            let header = remaining
+                .get(..20)
+                .ok_or(Error("truncated scenery group header"))?;
+            let group = SceneryGroup {
+                id: u16::from_le_bytes([header[12], header[13]]),
+                key: u32le(header, 8)?,
+            };
+            let count = usize::try_from(i16::from_le_bytes([header[14], header[15]]))
+                .map_err(|_| Error("negative scenery group count"))?;
+            let members_end = 20 + count * 2;
+            let stride = (members_end + 3) & !3;
+            let record = remaining
+                .get(..stride)
+                .ok_or(Error("truncated scenery group members"))?;
+            for raw in record[20..members_end].chunks_exact(2) {
+                let index = u16::from_le_bytes([raw[0], raw[1]]) as usize;
+                let handle = handles
+                    .get(index)
+                    .ok_or(Error("scenery group handle outside table"))?;
+                if handle.scene_id >= 0 && handle.placement_index >= 0 {
+                    memberships
+                        .entry((handle.scene_id as u32, handle.placement_index as usize))
+                        .or_insert_with(Vec::new)
+                        .push(group);
+                }
+            }
+            remaining = &remaining[stride..];
+        }
+    }
+    Ok(memberships)
+}
+
 fn finite_word(bytes: &[u8], offset: usize) -> Result<f32> {
     let value = f32::from_bits(u32le(bytes, offset)?);
     if !value.is_finite() {
@@ -169,6 +226,34 @@ pub fn parse(bytes: &[u8], file_offset: usize) -> Result<Vec<PropRegistrations>>
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn authored_groups_resolve_only_bounded_handle_indices() {
+        let handle = SceneryHandle {
+            scene_id: 8,
+            placement_index: 5,
+            flags: 0,
+            raw_byte_5: 0,
+        };
+        let mut chunk = 0x34109u32.to_le_bytes().to_vec();
+        chunk.extend(24u32.to_le_bytes());
+        let mut record = [0u8; 24];
+        record[8..12].copy_from_slice(&0x87de8337u32.to_le_bytes());
+        record[12..14].copy_from_slice(&71u16.to_le_bytes());
+        record[14..16].copy_from_slice(&1i16.to_le_bytes());
+        chunk.extend(record);
+        let groups = scenery_groups(&chunk, &[handle]).unwrap();
+        assert_eq!(
+            groups[&(8, 5)],
+            [SceneryGroup {
+                id: 71,
+                key: 0x87de8337
+            }]
+        );
+        assert!(scenery_groups(&chunk, &[]).is_err());
+        chunk[22..24].copy_from_slice(&(-1i16).to_le_bytes());
+        assert!(scenery_groups(&chunk, &[handle]).is_err());
+    }
 
     fn fixture(base: usize) -> Vec<u8> {
         let padding = (16 - (base + 8) % 16) % 16;

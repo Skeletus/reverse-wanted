@@ -64,7 +64,7 @@ fn main() -> fixture::Result<()> {
     );
     let sector = args.get(2).map_or(Ok(171), |v| v.parse::<u32>())?;
     let kmh = args.get(3).map_or(Ok(60.), |v| v.parse::<f32>())?;
-    if !kmh.is_finite() || !(1. ..=220.).contains(&kmh) {
+    if !kmh.is_finite() || !(1. ..=250.).contains(&kmh) {
         return Err("speed outside diagnostic range".into());
     }
     if output.exists()
@@ -82,7 +82,16 @@ fn main() -> fixture::Result<()> {
         return Err("output cannot be in original installation".into());
     }
     fs::create_dir(&output)?;
-    let mut f = fixture::load(&root, sector)?;
+    let registration = args
+        .windows(2)
+        .find(|pair| pair[0] == "--registration")
+        .map(|pair| pair[1].parse::<usize>())
+        .transpose()?;
+    let mut f = if let Some(registration) = registration {
+        fixture::load_registration(&root, sector, registration)?
+    } else {
+        fixture::load(&root, sector)?
+    };
     let id = f.source.identity.registration_offset as u64;
     f.drive
         .vehicle

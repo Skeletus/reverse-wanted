@@ -85,6 +85,12 @@ impl BankVoice {
         self.playing = false;
     }
     pub fn next(&mut self, output_rate: u32, pitch: f32) -> f32 {
+        self.advance::<true>(output_rate, pitch)
+    }
+    pub fn advance_silent(&mut self, output_rate: u32, pitch: f32) {
+        self.advance::<false>(output_rate, pitch);
+    }
+    fn advance<const AUDIBLE: bool>(&mut self, output_rate: u32, pitch: f32) -> f32 {
         if !self.playing {
             return 0.;
         }
@@ -101,16 +107,20 @@ impl BankVoice {
                 return 0.;
             }
         }
-        let i = self.position as usize;
-        let j = if i + 1 < end {
-            i + 1
-        } else if self.sample.loop_region.is_some() {
-            start
+        let value = if AUDIBLE {
+            let i = self.position as usize;
+            let j = if i + 1 < end {
+                i + 1
+            } else if self.sample.loop_region.is_some() {
+                start
+            } else {
+                i
+            };
+            self.sample.pcm[i]
+                + (self.sample.pcm[j] - self.sample.pcm[i]) * (self.position - i as f64) as f32
         } else {
-            i
+            0.
         };
-        let value = self.sample.pcm[i]
-            + (self.sample.pcm[j] - self.sample.pcm[i]) * (self.position - i as f64) as f32;
         self.position +=
             f64::from(self.sample.sample_rate) / f64::from(output_rate) * f64::from(pitch);
         value

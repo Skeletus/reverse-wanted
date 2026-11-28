@@ -3,6 +3,9 @@
 //! notification is an adapter; speculative contacts alone do not qualify.
 use glam::Vec3;
 use rockport_assets::destruction::StorefrontResources;
+pub(crate) fn qualifying_impact(velocity: Vec3, impulse: f32) -> bool {
+    velocity.is_finite() && impulse.is_finite() && impulse > 0. && velocity.length() > 1.
+}
 pub const IMPACT_1: u32 = 0x4867478b;
 #[derive(Clone, Debug)]
 pub struct FragmentEffectAction {
@@ -155,12 +158,7 @@ impl FragmentEffectState {
         velocity: Vec3,
         impulse: f32,
     ) -> bool {
-        if *self != Self::Default
-            || !velocity.is_finite()
-            || !impulse.is_finite()
-            || impulse <= 0.
-            || velocity.length() <= 1.
-        {
+        if *self != Self::Default || !qualifying_impact(velocity, impulse) {
             return false;
         }
         *self = Self::Active {

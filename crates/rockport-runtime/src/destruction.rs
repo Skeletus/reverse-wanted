@@ -6,10 +6,16 @@
 //! original resource IDs; this module does not invent audio, particles or debris
 //! lifetimes, and never edits a document or asset.
 use nfsmw_vehicle::native_prop_release::{self, PinState, Release};
-use rockport_assets::{destruction::StorefrontResources, props::NativePropIdentity};
+use rockport_assets::{
+    destruction::{
+        AttributeProfile, BarrelResources, FragmentResource, SequenceEntry, StorefrontResources,
+    },
+    props::NativePropIdentity,
+};
 use std::sync::Arc;
 
 pub const WORLD_DETACHED: u32 = 0xc91b_90d9;
+pub(crate) const POLE_FALLEN: u32 = 0xdd34_d8c8;
 const START: u32 = 0x669c_6d75;
 const END: u32 = 0x4cf5_d439;
 const DEFAULT: u32 = 0xea4f_1c8f;
@@ -33,18 +39,32 @@ pub enum DestructionCommand {
         attribute_key: u32,
         raw_words: [u32; 12],
     },
+    WakeOwner,
+    AreaStimulus {
+        system: u32,
+        stimulus: u32,
+        radius_bits: u32,
+    },
+    Explosion {
+        marker_key: u32,
+        words: [u32; 12],
+    },
     /// Original script references a marker absent from this particular model.
     MissingFragmentMarker {
         action_index: usize,
         marker_key: u32,
     },
     /// Issued only after the flagged original fragment successfully spawned.
-    HideSource { marker_key: u32 },
+    HideSource {
+        marker_key: u32,
+    },
 }
 #[derive(Debug, Clone)]
 pub struct StorefrontProgram {
     mass: f32,
     release_threshold: f32,
+    trigger: u32,
+    accepts_explosion: bool,
     duration_ticks: u32,
     duration_seconds: f32,
     action_key: u32,
@@ -84,8 +104,139 @@ impl StorefrontProgram {
         {
             return Err("invalid storefront release profile");
         }
+        Self::compile(
+            &resources.source,
+            &resources.sequence_entries,
+            &resources.fragments.iter().collect::<Vec<_>>(),
+            &hierarchy
+                .parts
+                .iter()
+                .map(|p| p.marker_key)
+                .collect::<Vec<_>>(),
+            20,
+            Some(5),
+            None,
+        )
+    }
+    /// Same verified Default/WORLD_DETACHED state machine, with the barrel's
+    /// own ordered commands and only actually bound original fragments.
+    pub fn from_barrel_resources(resources: &BarrelResources) -> Result<Self> {
+        let markers = resources
+            .hierarchy
+            .as_ref()
+            .map(|h| h.parts.iter().map(|p| p.marker_key).collect::<Vec<_>>())
+            .unwrap_or_default();
+        let fragments: Vec<_> = resources.fragments.iter().map(|f| &f.resource).collect();
+        let hide = fragments.iter().position(|f| f.action_words[7] != 0);
+        Self::compile(
+            &resources.source,
+            &resources.sequence_entries,
+            &fragments,
+            &markers,
+            if resources.source.sequence_key == rockport_assets::thin_props::HEAD_SEQUENCE {
+                3
+            } else if resources.source.sequence_key == rockport_assets::thin_props::LIGHT_SEQUENCE {
+                13
+            } else if matches!(
+                resources.source.sequence_key,
+                rockport_assets::thin_props::TREE_SEQUENCE
+                    | rockport_assets::thin_props::SHRUB_SEQUENCE
+            ) {
+                12
+            } else if resources.source.sequence_key == rockport_assets::thin_props::CABLE_SEQUENCE {
+                7
+            } else if let Some(count) =
+                rockport_assets::wood_impact::action_count(resources.source.sequence_key)
+            {
+                count
+            } else if rockport_assets::impact_fragments::is_detach_program(resources)
+                || rockport_assets::destruction::uses_coin_release(resources.source.key)
+            {
+                15
+            } else if resources.source.sequence_key == rockport_assets::impact_fragments::SEQUENCE {
+                13
+            } else if resources.source.key == rockport_assets::destruction::GLASS_ATTRIBUTE {
+                20
+            } else if resources.source.key == rockport_assets::destruction::CHEVRON_SIGN_ATTRIBUTE {
+                12
+            } else {
+                8
+            },
+            hide,
+            Some(resources),
+        )
+    }
+    pub(crate) fn wood_fragment_effects(
+        fragment: &rockport_assets::destruction::BarrelFragmentResource,
+    ) -> Result<crate::fragment_effects::FragmentEffectProgram> {
+        let count = rockport_assets::wood_impact::action_count(fragment.profile.sequence_key)
+            .ok_or("unknown wood fragment sequence")?;
+        let program = Self::compile(
+            &fragment.profile,
+            &fragment.sequence_entries,
+            &[],
+            &[],
+            count,
+            None,
+            None,
+        )?;
+        let actions = program
+            .commands
+            .into_iter()
+            .filter_map(|cmd| match cmd {
+                DestructionCommand::Effect {
+                    action_index,
+                    resource_name,
+                    marker_key: 0,
+                    raw_words,
+                } => Some(crate::fragment_effects::FragmentEffectAction {
+                    action_index,
+                    resource_name,
+                    marker_key: 0,
+                    raw_words,
+                }),
+                _ => None,
+            })
+            .collect::<Vec<_>>();
+        if actions.len() != 1 || actions[0].raw_words != rockport_assets::wood_impact::SOUND_ACTION
+        {
+            return Err("secondary wood controller has an unexpected owner effect");
+        }
+        Ok(crate::fragment_effects::FragmentEffectProgram {
+            actions,
+            duration_ticks: program.duration_ticks,
+        })
+    }
+    fn compile(
+        source: &AttributeProfile,
+        entries: &[SequenceEntry],
+        fragments: &[&FragmentResource],
+        hierarchy_markers: &[u32],
+        expected_actions: usize,
+        expected_hide: Option<usize>,
+        owner: Option<&BarrelResources>,
+    ) -> Result<Self> {
+        let thin = rockport_assets::thin_props::is_sequence(source.sequence_key);
+        let head = source.sequence_key == rockport_assets::thin_props::HEAD_SEQUENCE;
+        let cable = source.sequence_key == rockport_assets::thin_props::CABLE_SEQUENCE;
+        let detach_fragments =
+            owner.is_some_and(rockport_assets::impact_fragments::is_detach_program);
+        let impact_dust = owner.is_some_and(|resources| {
+            rockport_assets::impact_fragments::uses_impact_dust(resources.collision_key)
+        });
+        let wood = rockport_assets::wood_impact::action_count(source.sequence_key).is_some();
+        let impact_trigger =
+            source.sequence_key == rockport_assets::impact_fragments::SEQUENCE || wood || head;
+        if !source.mass.is_finite()
+            || source.mass <= 0.
+            || !source.contact_release.is_finite()
+            || source.contact_release < 0.
+            || (!impact_trigger && !cable && source.contact_release == 0.)
+        {
+            return Err("invalid original release profile");
+        }
         let entry = |tag| {
-            let mut matching = resources.sequence_entries.iter().filter(|e| e.tag == tag);
+            let mut matching = entries.iter().filter(|e| e.tag == tag);
             let first = matching
                 .next()
                 .ok_or("required storefront sequence entry missing")?;
@@ -107,16 +258,43 @@ impl StorefrontProgram {
             return Err("unsupported storefront state table");
         }
         let transition = entry(0x6554_0001)?;
+        let chevron = source.key == rockport_assets::destruction::CHEVRON_SIGN_ATTRIBUTE;
+        let transition_words: &[u32] = if head {
+            &[1, 0, crate::fragment_effects::IMPACT_1, DAMAGED, 0x65410000]
+        } else if impact_trigger {
+            &[
+                2,
+                0,
+                crate::fragment_effects::IMPACT_1,
+                0xab55_6d39,
+                DAMAGED,
+                0x6541_0000,
+                DAMAGED,
+                0x6541_0000,
+            ]
+        } else if cable {
+            &[1, 0, POLE_FALLEN, DAMAGED, 0x6541_0000]
+        } else if chevron || thin {
+            &[1, 0, WORLD_DETACHED, DAMAGED, 0x6541_0000]
+        } else {
+            &[
+                2,
+                0,
+                0xab55_6d39,
+                WORLD_DETACHED,
+                DAMAGED,
+                0x6541_0000,
+                DAMAGED,
+                0x6541_0000,
+            ]
+        };
         if transition.key != DEFAULT
-            || transition.payload.len() != 32
-            || word(&transition.payload, 0)? != 2
-            || word(&transition.payload, 4)? != 0
-            || word(&transition.payload, 8)? != 0xab55_6d39
-            || word(&transition.payload, 12)? != WORLD_DETACHED
-            || word(&transition.payload, 16)? != DAMAGED
-            || word(&transition.payload, 20)? != 0x6541_0000
-            || word(&transition.payload, 24)? != DAMAGED
-            || word(&transition.payload, 28)? != 0x6541_0000
+            || transition.payload.len() != transition_words.len() * 4
+            || !transition
+                .payload
+                .chunks_exact(4)
+                .map(|bytes| u32::from_le_bytes(bytes.try_into().expect("four-byte chunk")))
+                .eq(transition_words.iter().copied())
         {
             return Err("unsupported storefront detach transition");
         }
@@ -148,14 +326,37 @@ impl StorefrontProgram {
         let actions = native
             .actions()
             .map_err(|_| "invalid storefront action list")?;
-        if actions.len() != 20 {
+        if actions.len() != expected_actions {
             return Err("unsupported storefront action count");
         }
         let mut commands = Vec::new();
         let mut fragment_markers = Vec::new();
         let mut hide_after_fragment = None;
         for (action_index, native) in actions.into_iter().enumerate() {
+            // Asset binding has verified that only the hitcoin1 marker can dispatch.
+            if !thin
+                && !detach_fragments
+                && rockport_assets::destruction::uses_coin_release(source.key)
+                && !(native.type_key == 0xc1af4fdd && word(native.payload, 8)? == 0xa51326af)
+            {
+                continue;
+            }
             match native.type_key {
+                // The asset binder verified that every effect and explosion marker is
+                // absent from this particular source's immediate collision children.
+                0xc1af_4fdd | 0x31bb_bae2
+                    if !thin
+                        && (impact_trigger || detach_fragments)
+                        && !(impact_dust && matches!(action_index, 3 | 4))
+                        && !(wood
+                            && (action_index == 0
+                                || (source.sequence_key == 0xd7115df4
+                                    && matches!(action_index, 1 | 2))
+                                || (source.sequence_key == 0x4f57926a
+                                    && matches!(action_index, 2 | 3)))) =>
+                {
+                    continue
+                }
                 0xc1af_4fdd => {
                     if native.payload.len() != 32 {
                         return Err("unsupported original effect command");
@@ -166,6 +367,10 @@ impl StorefrontProgram {
                     }
                     if raw_words[0] != native.type_key {
                         return Err("effect action type mismatch");
+                    }
+                    // 63aa10 exits before lookup when the effect-name pointer is null.
+                    if raw_words[1] == 0 && (chevron || thin) {
+                        continue;
                     }
                     let name = entry(raw_words[1])?;
                     if name.tag >> 16 != 0x6353 {
@@ -199,13 +404,17 @@ impl StorefrontProgram {
                     if raw_words[0] != native.type_key || raw_words[1] != raw_words[2] {
                         return Err("fragment action binding mismatch");
                     }
-                    let Some((fragment_index, fragment)) = resources
-                        .fragments
+                    let Some((fragment_index, fragment)) = fragments
                         .iter()
                         .enumerate()
                         .find(|(_, f)| f.marker_key == raw_words[1])
                     else {
-                        if hierarchy.parts.iter().any(|p| p.marker_key == raw_words[1]) {
+                        if hierarchy_markers.contains(&raw_words[1])
+                            && !thin
+                            && !impact_trigger
+                            && !detach_fragments
+                            && source.key != rockport_assets::destruction::GLASS_ATTRIBUTE
+                        {
                             return Err("present fragment marker has no resource");
                         }
                         commands.push(DestructionCommand::MissingFragmentMarker {
@@ -216,7 +425,7 @@ impl StorefrontProgram {
                     };
                     if fragment_index != fragment_markers.len()
                         || fragment.action_words != raw_words
-                        || raw_words[6] != 0
+                        || (raw_words[6] != 0 && !(thin && raw_words[6] == 1f32.to_bits()))
                     {
                         return Err("unsupported fragment execution order or launch request");
                     }
@@ -233,21 +442,59 @@ impl StorefrontProgram {
                         raw_words,
                     });
                 }
+                0x8e60_a642
+                    if head
+                        && native.payload.len() == 16
+                        && native.payload[4..].iter().all(|b| *b == 0) =>
+                {
+                    commands.push(DestructionCommand::WakeOwner)
+                }
+                0x7624_42f3 if thin => {
+                    if native.payload.len() != 32 || word(native.payload, 12)? != 0 {
+                        return Err("unsupported pole stimulus mode");
+                    }
+                    commands.push(DestructionCommand::AreaStimulus {
+                        system: word(native.payload, 4)?,
+                        stimulus: word(native.payload, 8)?,
+                        radius_bits: word(native.payload, 16)?,
+                    });
+                }
+                0x31bb_bae2 if thin => {
+                    if native.payload.len() != 48 {
+                        return Err("unsupported pole pulse payload");
+                    }
+                    let mut words = [0; 12];
+                    for (i, w) in words.iter_mut().enumerate() {
+                        *w = word(native.payload, i * 4)?;
+                    }
+                    commands.push(DestructionCommand::Explosion {
+                        marker_key: words[1],
+                        words,
+                    });
+                }
                 _ => return Err("unsupported storefront command type"),
             }
         }
-        if fragment_markers.len() != 6 || hide_after_fragment != Some(5) {
+        if fragment_markers.len() != fragments.len() || hide_after_fragment != expected_hide {
             return Err("unsupported storefront source hide order");
         }
         Ok(Self {
-            mass: resources.source.mass,
-            release_threshold: resources.source.contact_release,
+            mass: source.mass,
+            release_threshold: source.contact_release,
+            accepts_explosion: transition_words.contains(&0xab55_6d39),
+            trigger: if cable {
+                POLE_FALLEN
+            } else if impact_trigger {
+                crate::fragment_effects::IMPACT_1
+            } else {
+                WORLD_DETACHED
+            },
             duration_ticks: ticks as u32,
             duration_seconds,
             action_key: action.key,
             commands,
             fragment_markers,
-            hide_after_fragment: 5,
+            hide_after_fragment: expected_hide.unwrap_or(usize::MAX),
         })
     }
     pub fn duration_seconds(&self) -> f32 {
@@ -356,10 +603,32 @@ impl StorefrontSequence {
     /// Native 697050's once-only event. Repeated/persistent contacts cannot replay
     /// action commands. General native message queueing is intentionally absent.
     pub fn world_detached(&mut self) -> Vec<DestructionCommand> {
+        self.pin.pinned = false;
+        if self.program.trigger != WORLD_DETACHED {
+            return Vec::new();
+        }
+        self.transition()
+    }
+    pub fn impact_1(&mut self) -> Vec<DestructionCommand> {
+        if self.program.trigger != crate::fragment_effects::IMPACT_1 {
+            return Vec::new();
+        }
+        self.transition()
+    }
+    pub(crate) fn stimulus(&mut self, system: u32, stimulus: u32) -> Vec<DestructionCommand> {
+        let accepted = (stimulus == 0xab55_6d39 && self.program.accepts_explosion)
+            || (self.program.trigger == POLE_FALLEN
+                && system == 0xe9df3d6a
+                && stimulus == POLE_FALLEN);
+        if !accepted {
+            return Vec::new();
+        }
+        self.transition()
+    }
+    fn transition(&mut self) -> Vec<DestructionCommand> {
         if self.phase != SequencePhase::Default {
             return Vec::new();
         }
-        self.pin.pinned = false;
         self.phase = SequencePhase::Transitioning;
         self.elapsed_ticks = 0;
         self.program.commands.clone()
@@ -423,6 +692,8 @@ mod tests {
     use super::*;
     fn fixture() -> StorefrontSequence {
         let program = StorefrontProgram {
+            trigger: WORLD_DETACHED,
+            accepts_explosion: true,
             mass: 100.,
             release_threshold: 150.,
             duration_ticks: 360,

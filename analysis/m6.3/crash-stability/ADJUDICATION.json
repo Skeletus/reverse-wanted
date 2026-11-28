@@ -1,0 +1,109 @@
+{
+  "accepted_checks": {
+    "tests": {
+      "exit": 0,
+      "totals": [
+        366,
+        0,
+        91
+      ]
+    },
+    "installed-tests": {
+      "exit": 0,
+      "totals": [
+        91,
+        0,
+        0
+      ]
+    },
+    "build": {
+      "exit": 0
+    },
+    "clippy": {
+      "exit": 0
+    },
+    "format": {
+      "exit": 0
+    }
+  },
+  "accepted_runtime_exits": {
+    "cone474": {
+      "utc": "2026-11-10T07:03:03.466340+00:00",
+      "event": "exit",
+      "code": 0,
+      "windows_status": "0x00000000"
+    },
+    "editor-grounds": {
+      "utc": "2026-11-10T07:02:44.733358+00:00",
+      "event": "exit",
+      "code": 0,
+      "windows_status": "0x00000000"
+    },
+    "grounds": {
+      "utc": "2026-11-10T07:02:01.224169+00:00",
+      "event": "exit",
+      "code": 0,
+      "windows_status": "0x00000000"
+    },
+    "mixed": {
+      "utc": "2026-11-10T07:03:19.924218+00:00",
+      "event": "exit",
+      "code": 0,
+      "windows_status": "0x00000000"
+    },
+    "standalone-grounds": {
+      "utc": "2026-11-10T07:04:49.420097+00:00",
+      "event": "exit",
+      "code": 0,
+      "windows_status": "0x00000000"
+    }
+  },
+  "physics_equivalence": {
+    "equal": true,
+    "ticks": 360,
+    "legacy": "analysis\\m6.3\\crash-stability\\resumed\\cone474-legacy-captures\\telemetry.json",
+    "corrected": "analysis\\m6.3\\crash-stability\\accepted-2026-11-10\\cone474-captures\\telemetry.json",
+    "sha256": [
+      "fc3af0c70dc174ee36ef028c99a9acd07c7ffe4c6bb48a01ca45cd672ef45c65",
+      "fc3af0c70dc174ee36ef028c99a9acd07c7ffe4c6bb48a01ca45cd672ef45c65"
+    ]
+  },
+  "superseded": [
+    {
+      "evidence": "resumed/build.log",
+      "reason": "Old incremental target link-symbol failure",
+      "resolution": "Separate clean target, incremental disabled; accepted build exits zero"
+    },
+    {
+      "evidence": "validation-2026-11-10/cone-841",
+      "reason": "Single-sector fixture selected neighboring package without ground",
+      "resolution": "Original neighbor streaming; retries/cone-841 exits zero"
+    },
+    {
+      "evidence": "validation-2026-11-10/stress-original",
+      "reason": "Same sector 841 setup failure after earlier episodes",
+      "resolution": "Retries original matrix completes all 120 selected-prop episodes"
+    },
+    {
+      "evidence": "validation-2026-11-10/stress-grounds/ABORTED.json",
+      "reason": "Investigator stopped redundant cold preview preparation",
+      "resolution": "Four fixture resources predecoded once; normal project/physics path retained"
+    },
+    {
+      "evidence": "retries-2026-11-10/editor-grounds/ABORTED.json",
+      "reason": "Confirmed per-frame resident visual sector decoding; investigator stopped CPU-stalled baseline",
+      "resolution": "Resident ID/payload ownership correction; fresh accepted editor lifecycle passes"
+    },
+    {
+      "evidence": "final-2026-11-10/tests.log",
+      "reason": "New regression fixture passed str where String required",
+      "resolution": "Fixture setup corrected; 366 workspace and 91 installed tests pass"
+    },
+    {
+      "evidence": "final-2026-11-10/grounds-data",
+      "reason": "Finite but physically invalid trajectories revealed missing rigid-body test floor",
+      "resolution": "Existing authored triangles registered with body solver; accepted post-floor matrix and landing regression pass"
+    }
+  ],
+  "limits": "See REMAINING-RISKS.md. Old zero-exit floor-free runs are not counted as physics acceptance."
+}

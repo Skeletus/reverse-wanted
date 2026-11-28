@@ -1,0 +1,198 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 006704b0
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[006704b0, 0067061a]]
+Type provenance: No analyst type refinements
+
+
+undefined4 __thiscall M5_0x6704b0(int param_1,undefined4 param_2,undefined4 *param_3)
+
+{
+  undefined4 uVar1;
+  int *piVar2;
+  undefined4 *puVar3;
+  undefined4 unaff_EBX;
+  undefined4 uStack_1c;
+  undefined4 uStack_18;
+  undefined4 uStack_14;
+  undefined4 uStack_10;
+  undefined4 uStack_c;
+  undefined4 uStack_8;
+  undefined4 uStack_4;
+  
+  if (*(char *)(param_1 + -0x6c) != '\0') {
+    return 0;
+  }
+  param_3[0x12] = *(undefined4 *)(param_1 + -0x80);
+  uVar1 = (**(code **)(*(int *)(param_1 + -0x88) + 0x70))();
+  param_3[0x14] = uVar1;
+  piVar2 = (int *)(**(code **)(*(int *)(param_1 + -0x88) + 0x54))();
+  if (piVar2 != (int *)0x0) {
+    puVar3 = (undefined4 *)(**(code **)(*piVar2 + 0x20))();
+    uStack_10 = *puVar3;
+    uStack_c = puVar3[1];
+    uStack_8 = puVar3[2];
+    *param_3 = uStack_10;
+    param_3[1] = uStack_c;
+    param_3[2] = uStack_8;
+    uStack_4 = 0;
+    param_3[3] = 0;
+    (**(code **)(*piVar2 + 0x34))(&uStack_1c);
+    uStack_10 = uStack_1c;
+    uStack_c = uStack_18;
+    param_3[4] = unaff_EBX;
+    param_3[5] = uStack_1c;
+    param_3[6] = uStack_18;
+    uStack_8 = 0;
+    param_3[7] = 0;
+    puVar3 = (undefined4 *)(**(code **)(*piVar2 + 0x24))();
+    uStack_14 = *puVar3;
+    uStack_10 = puVar3[1];
+    uStack_c = puVar3[2];
+    param_3[8] = uStack_14;
+    param_3[9] = uStack_10;
+    param_3[10] = uStack_c;
+    uStack_8 = 0x3f800000;
+    param_3[0xb] = 0x3f800000;
+    puVar3 = (undefined4 *)(**(code **)(*piVar2 + 0x28))();
+    uStack_10 = *puVar3;
+    uStack_c = puVar3[1];
+    uStack_8 = puVar3[2];
+    param_3[0xc] = uStack_10;
+    param_3[0xd] = uStack_c;
+    uStack_4 = 0x3f800000;
+    param_3[0xe] = uStack_8;
+    param_3[0xf] = 0x3f800000;
+  }
+  if (*(int **)(param_1 + 0x54) != (int *)0x0) {
+    uVar1 = (**(code **)(**(int **)(param_1 + 0x54) + 0xc))();
+    param_3[0x15] = uVar1;
+  }
+  return 1;
+}
+
+
+ASSEMBLY AND REFERENCES
+006704b0 SUB ESP,0x1c
+006704b3 PUSH EBX
+006704b4 MOV EBX,ECX
+006704b6 MOV AL,byte ptr [EBX + -0x6c]
+006704b9 TEST AL,AL
+006704bb JZ 0x006704c6
+  CONDITIONAL_JUMP -> 006704c6
+006704bd XOR AL,AL
+006704bf POP EBX
+006704c0 ADD ESP,0x1c
+006704c3 RET 0x8
+006704c6 MOV EAX,dword ptr [EBX + -0x80]
+006704c9 PUSH ESI
+006704ca PUSH EDI
+006704cb MOV EDI,dword ptr [ESP + 0x30]
+006704cf LEA ESI,[EBX + 0xffffff78]
+006704d5 MOV dword ptr [EDI + 0x48],EAX
+006704d8 MOV EDX,dword ptr [ESI]
+006704da MOV ECX,ESI
+006704dc CALL dword ptr [EDX + 0x70]
+006704df MOV dword ptr [EDI + 0x50],EAX
+006704e2 MOV EAX,dword ptr [ESI]
+006704e4 MOV ECX,ESI
+006704e6 CALL dword ptr [EAX + 0x54]
+006704e9 MOV ESI,EAX
+006704eb TEST ESI,ESI
+006704ed JZ 0x006705ff
+  CONDITIONAL_JUMP -> 006705ff
+006704f3 MOV EDX,dword ptr [ESI]
+006704f5 MOV ECX,ESI
+006704f7 CALL dword ptr [EDX + 0x20]
+006704fa MOV ECX,dword ptr [EAX]
+006704fc MOV EDX,dword ptr [EAX + 0x4]
+006704ff MOV EAX,dword ptr [EAX + 0x8]
+00670502 MOV dword ptr [ESP + 0x18],ECX
+00670506 MOV dword ptr [ESP + 0x1c],EDX
+0067050a MOV EDX,dword ptr [ESP + 0x18]
+0067050e MOV dword ptr [ESP + 0x20],EAX
+00670512 MOV EAX,dword ptr [ESP + 0x1c]
+00670516 MOV ECX,EDI
+00670518 MOV dword ptr [ECX],EDX
+0067051a MOV EDX,dword ptr [ESP + 0x20]
+0067051e MOV dword ptr [ECX + 0x4],EAX
+00670521 MOV dword ptr [ECX + 0x8],EDX
+00670524 MOV dword ptr [ESP + 0x24],0x0
+0067052c MOV EAX,dword ptr [ESP + 0x24]
+00670530 MOV dword ptr [ECX + 0xc],EAX
+00670533 MOV EDX,dword ptr [ESI]
+00670535 LEA EAX,[ESP + 0xc]
+00670539 PUSH EAX
+0067053a MOV ECX,ESI
+0067053c CALL dword ptr [EDX + 0x34]
+0067053f MOV ECX,dword ptr [ESP + 0xc]
+00670543 MOV EDX,dword ptr [ESP + 0x10]
+00670547 MOV EAX,dword ptr [ESP + 0x14]
+0067054b MOV dword ptr [ESP + 0x18],ECX
+0067054f MOV dword ptr [ESP + 0x1c],EDX
+00670553 MOV EDX,dword ptr [ESP + 0x18]
+00670557 MOV dword ptr [ESP + 0x20],EAX
+0067055b MOV EAX,dword ptr [ESP + 0x1c]
+0067055f LEA ECX,[EDI + 0x10]
+00670562 MOV dword ptr [ECX],EDX
+00670564 MOV EDX,dword ptr [ESP + 0x20]
+00670568 MOV dword ptr [ECX + 0x4],EAX
+0067056b MOV dword ptr [ECX + 0x8],EDX
+0067056e MOV dword ptr [ESP + 0x24],0x0
+00670576 MOV EAX,dword ptr [ESP + 0x24]
+0067057a MOV dword ptr [ECX + 0xc],EAX
+0067057d MOV EDX,dword ptr [ESI]
+0067057f MOV ECX,ESI
+00670581 CALL dword ptr [EDX + 0x24]
+00670584 MOV ECX,dword ptr [EAX]
+00670586 MOV EDX,dword ptr [EAX + 0x4]
+00670589 MOV EAX,dword ptr [EAX + 0x8]
+0067058c MOV dword ptr [ESP + 0x18],ECX
+00670590 MOV dword ptr [ESP + 0x1c],EDX
+00670594 MOV EDX,dword ptr [ESP + 0x18]
+00670598 MOV dword ptr [ESP + 0x20],EAX
+0067059c MOV EAX,dword ptr [ESP + 0x1c]
+006705a0 LEA ECX,[EDI + 0x20]
+006705a3 MOV dword ptr [ECX],EDX
+006705a5 MOV EDX,dword ptr [ESP + 0x20]
+006705a9 MOV dword ptr [ECX + 0x4],EAX
+006705ac MOV dword ptr [ECX + 0x8],EDX
+006705af MOV dword ptr [ESP + 0x24],0x3f800000
+006705b7 MOV EAX,dword ptr [ESP + 0x24]
+006705bb MOV dword ptr [ECX + 0xc],EAX
+006705be MOV EDX,dword ptr [ESI]
+006705c0 MOV ECX,ESI
+006705c2 CALL dword ptr [EDX + 0x28]
+006705c5 MOV ECX,dword ptr [EAX]
+006705c7 MOV EDX,dword ptr [EAX + 0x4]
+006705ca MOV EAX,dword ptr [EAX + 0x8]
+006705cd MOV dword ptr [ESP + 0x18],ECX
+006705d1 MOV dword ptr [ESP + 0x1c],EDX
+006705d5 MOV EDX,dword ptr [ESP + 0x18]
+006705d9 MOV dword ptr [ESP + 0x20],EAX
+006705dd MOV EAX,dword ptr [ESP + 0x1c]
+006705e1 LEA ECX,[EDI + 0x30]
+006705e4 MOV dword ptr [ECX],EDX
+006705e6 MOV EDX,dword ptr [ESP + 0x20]
+006705ea MOV dword ptr [ECX + 0x4],EAX
+006705ed MOV dword ptr [ESP + 0x24],0x3f800000
+006705f5 MOV EAX,dword ptr [ESP + 0x24]
+006705f9 MOV dword ptr [ECX + 0x8],EDX
+006705fc MOV dword ptr [ECX + 0xc],EAX
+006705ff MOV EAX,dword ptr [EBX + 0x54]
+00670602 TEST EAX,EAX
+00670604 JZ 0x00670610
+  CONDITIONAL_JUMP -> 00670610
+00670606 MOV ECX,EAX
+00670608 MOV EDX,dword ptr [ECX]
+0067060a CALL dword ptr [EDX + 0xc]
+0067060d MOV dword ptr [EDI + 0x54],EAX
+00670610 POP EDI
+00670611 POP ESI
+00670612 MOV AL,0x1
+00670614 POP EBX
+00670615 ADD ESP,0x1c
+00670618 RET 0x8
+
+ENTRY XREFS (bounded to decoded seeds)

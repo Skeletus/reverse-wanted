@@ -44,7 +44,7 @@ pub fn resolve_script_effect_from_part(
     )
 }
 
-fn resolve_parts(
+pub(crate) fn resolve_parts(
     parts: &[CollisionPart],
     root_index: usize,
     source: Mat4,
@@ -68,6 +68,19 @@ fn resolve_parts(
     if marker == 0 {
         return Some((source, vector));
     }
+    let pose = marker_pose(parts, root_index, source, marker)?;
+    Some((pose, pose.transform_vector3(vector)))
+}
+
+pub(crate) fn marker_pose(
+    parts: &[CollisionPart],
+    root_index: usize,
+    source: Mat4,
+    marker: u32,
+) -> Option<Mat4> {
+    if marker == 0 {
+        return Some(source);
+    }
     let root = parts.get(root_index)?;
     let start = usize::try_from(root.child_link).ok()?;
     let children = parts.get(start..start.checked_add(usize::from(root.child_count))?)?;
@@ -84,8 +97,7 @@ fn resolve_parts(
     if (rotation.length_squared() - 1.).abs() > 0.001 {
         return None;
     }
-    let pose = source * Mat4::from_rotation_translation(rotation, translation);
-    Some((pose, pose.transform_vector3(vector)))
+    Some(source * Mat4::from_rotation_translation(rotation, translation))
 }
 
 #[cfg(test)]

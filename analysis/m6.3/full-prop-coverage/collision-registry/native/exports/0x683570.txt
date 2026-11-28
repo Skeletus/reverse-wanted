@@ -1,0 +1,81 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00683570
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00683570, 006835cc]]
+Type provenance: No analyst type refinements
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 M5_0x683570(int *param_1)
+
+{
+  int *piVar1;
+  int iVar2;
+  int *piVar3;
+  
+  if (*param_1 != -0x7ffc4700) {
+    return 0;
+  }
+  piVar3 = _DAT_0092c5b8;
+  if (_DAT_0092c5b8 != (int *)&DAT_0092c5b8) {
+    while ((int *)piVar3[2] != param_1) {
+      piVar3 = (int *)*piVar3;
+      if (piVar3 == (int *)&DAT_0092c5b8) {
+        return 1;
+      }
+    }
+    piVar1 = (int *)piVar3[1];
+    iVar2 = *piVar3;
+    *piVar1 = iVar2;
+    *(int **)(iVar2 + 4) = piVar1;
+    func_0x006813d0();
+    func_0x005d0370(piVar3,0x1c,0);
+  }
+  return 1;
+}
+
+
+ASSEMBLY AND REFERENCES
+00683570 MOV EAX,dword ptr [ESP + 0x4]
+00683574 CMP dword ptr [EAX],0x8003b900
+0068357a JZ 0x0068357f
+  CONDITIONAL_JUMP -> 0068357f
+0068357c XOR EAX,EAX
+0068357e RET
+0068357f PUSH ESI
+00683580 MOV ESI,dword ptr [0x0092c5b8]
+  READ -> 0092c5b8
+00683586 CMP ESI,0x92c5b8
+0068358c JZ 0x006835c6
+  CONDITIONAL_JUMP -> 006835c6
+0068358e MOV EDI,EDI
+00683590 CMP dword ptr [ESI + 0x8],EAX
+00683593 JZ 0x006835a6
+  CONDITIONAL_JUMP -> 006835a6
+00683595 MOV ESI,dword ptr [ESI]
+00683597 CMP ESI,0x92c5b8
+0068359d JNZ 0x00683590
+  CONDITIONAL_JUMP -> 00683590
+0068359f MOV EAX,0x1
+006835a4 POP ESI
+006835a5 RET
+006835a6 MOV ECX,dword ptr [ESI + 0x4]
+006835a9 MOV EAX,dword ptr [ESI]
+006835ab MOV dword ptr [ECX],EAX
+006835ad MOV dword ptr [EAX + 0x4],ECX
+006835b0 MOV ECX,ESI
+006835b2 CALL 0x006813d0
+  UNCONDITIONAL_CALL -> 006813d0
+006835b7 PUSH 0x0
+006835b9 PUSH 0x1c
+006835bb PUSH ESI
+006835bc MOV ECX,0x925b30
+006835c1 CALL 0x005d0370
+  UNCONDITIONAL_CALL -> 005d0370
+006835c6 MOV EAX,0x1
+006835cb POP ESI
+006835cc RET
+
+ENTRY XREFS (bounded to decoded seeds)

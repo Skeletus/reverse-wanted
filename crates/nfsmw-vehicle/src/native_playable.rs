@@ -93,24 +93,44 @@ impl Vehicle {
     /// Session-owned prop coupling after the vehicle/static step.
     /// This split contact adapter is provisional, not original solver parity.
     pub fn step_with_props(
-        &mut self, input: Input, dt: f32, world: &CollisionWorld,
-        props: &mut [crate::dynamic_props::DynamicBody], gravity_y: f32,
+        &mut self,
+        input: Input,
+        dt: f32,
+        world: &CollisionWorld,
+        props: &mut [crate::dynamic_props::DynamicBody],
+        gravity_y: f32,
     ) -> crate::dynamic_props::StepReport {
         let previous = self.native_handling.as_ref().map(|n| n.force.body.clone());
         self.step(input, dt, world);
         let (Some(previous), Some(native)) = (previous, self.native_handling.as_mut()) else {
             return Default::default();
         };
-        let report = crate::dynamic_props::step_with_vehicle_response(props, &mut native.force.body, &previous,
-            &native.settings.collision_primitives, world, dt, gravity_y, native.settings.prop_collision_response);
+        let report = crate::dynamic_props::step_with_vehicle_response(
+            props,
+            &mut native.force.body,
+            &previous,
+            &native.settings.collision_primitives,
+            world,
+            dt,
+            gravity_y,
+            native.settings.prop_collision_response,
+        );
         // A native unaffected-vehicle contact must not even republish speed
         // through a different floating-point dot product: driving stays exact.
-        if report.impacts.iter().any(|hit| hit.vehicle_linear_impulse != Vec3::ZERO
-            || hit.vehicle_delta_angular_velocity != Vec3::ZERO) {
+        if report.impacts.iter().any(|hit| {
+            hit.vehicle_linear_impulse != Vec3::ZERO
+                || hit.vehicle_delta_angular_velocity != Vec3::ZERO
+        }) {
             self.state.velocity = Vec3::from(native.force.body.velocity);
             self.state.angular_velocity = Vec3::from(native.force.body.angular_velocity);
-            self.state.speed = native.force.body.velocity.iter().enumerate()
-                .map(|(i, v)| v * native.force.body.orientation[8 + i]).sum();
+            self.state.speed = native
+                .force
+                .body
+                .velocity
+                .iter()
+                .enumerate()
+                .map(|(i, v)| v * native.force.body.orientation[8 + i])
+                .sum();
         }
         report
     }
@@ -261,7 +281,10 @@ impl Vehicle {
         }
         config.player_steering.validate()?;
         config.automatic.validate()?;
-        if !config.prop_collision_response.valid_for_inertia(config.local_inertia) {
+        if !config
+            .prop_collision_response
+            .valid_for_inertia(config.local_inertia)
+        {
             return Err("invalid dynamic-pair collision response".into());
         }
         let p = self.powertrain.as_ref().unwrap();
@@ -503,9 +526,9 @@ impl Vehicle {
         let radius = Vec3::splat(shape_radius + redirected_reach + 0.02);
         let candidates =
             world.static_triangles_near(before.min(after) - radius, before.max(after) + radius);
-        let (terrain, obstacles): (Vec<_>, Vec<_>) = candidates.into_iter().partition(|source| {
-            source.owner.is_none() && source.triangle_id & 0x8000_0000 == 0
-        });
+        let (terrain, obstacles): (Vec<_>, Vec<_>) = candidates
+            .into_iter()
+            .partition(|source| source.owner.is_none() && source.triangle_id & 0x8000_0000 == 0);
         native.static_contacts = crate::static_collision::resolve_world(
             &mut native.force.body,
             &previous_body,
@@ -514,13 +537,15 @@ impl Vehicle {
             &obstacles,
             dt,
         );
-        native.static_contacts.extend(crate::static_collision::resolve_ground(
-            &mut native.force.body,
-            half,
-            &native.settings.ground_probes,
-            &terrain,
-            dt,
-        ));
+        native
+            .static_contacts
+            .extend(crate::static_collision::resolve_ground(
+                &mut native.force.body,
+                half,
+                &native.settings.ground_probes,
+                &terrain,
+                dt,
+            ));
         self.telemetry.collided |= !native.static_contacts.is_empty();
         let (candidate, visual_rotation) = native.render_pose();
         let (yaw, pitch, roll) = visual_rotation.to_euler(EulerRot::YXZ);

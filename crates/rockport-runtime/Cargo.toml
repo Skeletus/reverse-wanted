@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
+crossbeam-queue = "0.3"
 rockport-desktop = { path = "../rockport-desktop" }
 rockport-document = { path = "../rockport-document" }
 bevy_ecs = { version = "=0.18.1", default-features = false, features = ["std"] }

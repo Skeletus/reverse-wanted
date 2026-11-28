@@ -1,0 +1,47 @@
+Target: /D:/NFS MW/Need for Speed Most Wanted 2005/speed.exe
+SHA256: 80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c
+Entry: 00698270
+Method: explicit seed disassembly; no default auto-analysis
+Body: [[00698270, 00698290]]
+Type provenance: No analyst type refinements
+
+
+int __fastcall M5_0x698270(int param_1)
+
+{
+  byte bVar1;
+  uint3 uVar3;
+  int iVar2;
+  
+  iVar2 = *(int *)(param_1 + 0x24);
+  if (*(char *)(iVar2 + 0xfd) == '\0') {
+    uVar3 = (uint3)((uint)iVar2 >> 8);
+    bVar1 = *(byte *)(**(int **)(param_1 + 0x18) + 0x1c) >> 1;
+    iVar2 = CONCAT31(uVar3,bVar1);
+    if ((bVar1 & 1) == 0) {
+      return (uint)uVar3 << 8;
+    }
+  }
+  return CONCAT31((int3)((uint)iVar2 >> 8),1);
+}
+
+
+ASSEMBLY AND REFERENCES
+00698270 MOV EAX,dword ptr [ECX + 0x24]
+00698273 MOV DL,byte ptr [EAX + 0xfd]
+00698279 TEST DL,DL
+0069827b JNZ 0x0069828e
+  CONDITIONAL_JUMP -> 0069828e
+0069827d MOV ECX,dword ptr [ECX + 0x18]
+00698280 MOV EDX,dword ptr [ECX]
+00698282 MOV AL,byte ptr [EDX + 0x1c]
+00698285 SHR AL,0x1
+00698287 TEST AL,0x1
+00698289 JNZ 0x0069828e
+  CONDITIONAL_JUMP -> 0069828e
+0069828b XOR AL,AL
+0069828d RET
+0069828e MOV AL,0x1
+00698290 RET
+
+ENTRY XREFS (bounded to decoded seeds)

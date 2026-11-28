@@ -1,6 +1,8 @@
 mod audio_settings;
 mod collision_inspection;
 mod gizmo;
+mod recovery_ui;
+mod testing_ui;
 // Rockport editor. Documents remain independent of temporary gameplay sessions.
 use glam::{Mat4, Quat, Vec3};
 use nfsmw_render::{CameraLimits, Options, Renderer, Scene};
@@ -48,9 +50,11 @@ enum Action {
     Resume,
     Step,
     Stop,
+    RestartImpact,
     AcceptPlay,
     CancelPlay,
     ApplySpawn,
+    SwitchScene(SceneKind),
 }
 struct Drag {
     selection: Selection,
@@ -120,6 +124,7 @@ struct Coverage {
     document: Vec<u8>,
 }
 struct App {
+    testing: testing_ui::TestingUi,
     audio_settings: audio_settings::AudioSettings,
     root: PathBuf,
     editor: EditorDocument,
@@ -162,7 +167,7 @@ struct App {
     exit: bool,
     last_recovery: Instant,
     last_external: Instant,
-    recovery_sets: Vec<PathBuf>,
+    recovery: recovery_ui::RecoveryUi,
     external: Vec<String>,
     frame: u64,
     coverage: Option<Coverage>,
@@ -217,13 +222,8 @@ impl App {
         root: PathBuf,
         project: Option<PathBuf>,
         smoke: Option<PathBuf>,
+        recovery_enabled: bool,
     ) -> std::result::Result<Self, Box<dyn std::error::Error>> {
-        let mut loader = SectorLoader::new(&root)?;
-        let (scene, _, _) = loader.load(141)?;
-        let mut renderer =
-            pollster::block_on(Renderer::new(window.clone(), scene.clone(), &options()))?;
-        renderer.replace_scene(Scene { meshes: Vec::new() })?;
-        let world = Streaming::new_editor(&root, scene)?;
         let catalog = Arc::new(Catalog::load(&root)?);
         let (store, document) = if let Some(path) = project {
             let directory = if path.is_file() {
@@ -237,6 +237,25 @@ impl App {
             let mut doc = Document::default();
             doc.add_layer("Main");
             (None, doc)
+        };
+        let kind = document.scene_kind().unwrap_or(SceneKind::Rockport);
+        let (renderer, world) = match kind {
+            SceneKind::Rockport => {
+                let mut loader = SectorLoader::new(&root)?;
+                let (scene, _, _) = loader.load(141)?;
+                let mut renderer =
+                    pollster::block_on(Renderer::new(window.clone(), scene.clone(), &options()))?;
+                renderer.replace_scene(Scene { meshes: Vec::new() })?;
+                (renderer, Some(Streaming::new_editor(&root, scene)?))
+            }
+            SceneKind::PropTestingGrounds => (
+                pollster::block_on(Renderer::new(
+                    window.clone(),
+                    rockport_runtime::testing_grounds::preview(&root)?,
+                    &options(),
+                ))?,
+                None,
+            ),
         };
         let layer = document.project.layers.first().map(|r| r.id);
         let context = egui::Context::default();
@@ -253,30 +272,11 @@ impl App {
         let viewport = viewport(&renderer, &mut ui_renderer, [960, 640]);
         let unsaved = std::env::current_dir()?.join(".rockport/unsaved");
         let recovery_store = Store::create(&unsaved.join(document.project.id.to_string()), &root)?;
-        let mut recovery_sets = store
-            .as_ref()
-            .and_then(|s| {
-                Store::recovery_sets(
-                    &s.directory
-                        .join(".rockport/recovery")
-                        .join(document.project.id.to_string()),
-                )
-                .ok()
-            })
-            .unwrap_or_default();
-        if store.is_none() && unsaved.exists() {
-            for entry in std::fs::read_dir(&unsaved)? {
-                let entry = entry?;
-                let recovery = entry.path().join(".rockport/recovery");
-                if recovery.exists() {
-                    for id in std::fs::read_dir(recovery)? {
-                        recovery_sets.extend(Store::recovery_sets(&id?.path()).unwrap_or_default());
-                    }
-                }
-            }
-        }
-        let (audio_settings, audio_error) = audio_settings::AudioSettings::load(audio_settings::AudioSettings::user_path());
+        let recovery = recovery_ui::RecoveryUi::new(&root, store.as_ref(), recovery_enabled)?;
+        let (audio_settings, audio_error) =
+            audio_settings::AudioSettings::load(audio_settings::AudioSettings::user_path());
         Ok(Self {
+            testing: Default::default(),
             audio_settings,
             root,
             editor: EditorDocument::new(document)?,
@@ -284,7 +284,7 @@ impl App {
             recovery_store,
             catalog,
             renderer,
-            world: Some(world),
+            world,
             session: None,
             collision_inspector: Default::default(),
             prepared: None,
@@ -294,7 +294,7 @@ impl App {
             platform,
             ui_renderer,
             viewport,
-            eye: Vec3::new(380., 180., -2440.),
+            eye: testing_ui::default_eye(kind),
             navigation_speed: 25.,
             sector_destination: 141,
             yaw: 0.,
@@ -319,7 +319,7 @@ impl App {
             exit: false,
             last_recovery: Instant::now(),
             last_external: Instant::now(),
-            recovery_sets,
+            recovery,
             external: Vec::new(),
             frame: 0,
             coverage: None,
@@ -348,6 +348,14 @@ impl App {
         if let Some(store) = &mut self.store {
             match store.save_all(self.editor.document()) {
                 Ok(report) => {
+                    let recovery_result = if report.failed.is_empty() {
+                        self.recovery.resolve_saved(store, self.editor.document())
+                    } else {
+                        Ok(())
+                    };
+                    if let Err(error) = recovery_result {
+                        self.message(format!("Recovery status update failed: {error}"));
+                    }
                     self.message(format!(
                         "Save All: {} saved, {} failed",
                         report.saved.len(),
@@ -463,10 +471,19 @@ impl App {
                     .find(|e| &e.id == asset)
                     .map(|e| e.name.clone())
                     .unwrap_or_else(|| "Object".into());
-                let kind = if self.catalog.entries.iter().any(|e| &e.id == asset && e.prop.is_some()) {
+                let kind = if self
+                    .catalog
+                    .entries
+                    .iter()
+                    .any(|e| &e.id == asset && e.prop.is_some())
+                {
                     rockport_document::PROP
-                } else { VISUAL };
-                entity.components.insert(kind.into(), Component::new(json!({"asset":asset})));
+                } else {
+                    VISUAL
+                };
+                entity
+                    .components
+                    .insert(kind.into(), Component::new(json!({"asset":asset})));
             }
             Tool::Route => {
                 if let (Some(selection), Some(existing)) = (self.selection, self.selected_entity())
@@ -514,11 +531,27 @@ impl App {
         let playing = self.session.is_some() || self.prepared.is_some() || self.preparing.is_some();
         egui::TopBottomPanel::top("toolbar").show(ctx, |ui| {
             ui.horizontal(|ui| {
-                ui.heading("Rockport");
+                let active = self
+                    .editor
+                    .document()
+                    .scene_kind()
+                    .unwrap_or(SceneKind::Rockport);
+                ui.heading(active.title());
+                for kind in SceneKind::ALL.into_iter().filter(|kind| *kind != active) {
+                    if ui.button(kind.title()).clicked() {
+                        self.action = Some(Action::SwitchScene(kind));
+                    }
+                }
                 if self.dirty() {
                     ui.label("* unsaved");
                 }
                 ui.add_enabled_ui(!playing, |ui| {
+                    ui.menu_button("File", |ui| {
+                        if ui.button("Recovery Manager").clicked() {
+                            self.recovery.open_manager();
+                            ui.close_menu();
+                        }
+                    });
                     if ui.button("New…").clicked() {
                         self.path_dialog = true;
                         self.open_requested = false;
@@ -550,11 +583,26 @@ impl App {
                 });
                 ui.separator();
                 ui.menu_button("Audio", |ui| {
-                    let volume_changed = ui.add(egui::Slider::new(&mut self.audio_settings.volume, 0..=100)
-                        .text("Master Volume").suffix("%")).changed();
-                    let mute_changed = ui.selectable_label(self.audio_settings.muted,
-                        if self.audio_settings.muted { "Unmute" } else { "Mute" }).clicked();
-                    if mute_changed { self.audio_settings.muted = !self.audio_settings.muted; }
+                    let volume_changed = ui
+                        .add(
+                            egui::Slider::new(&mut self.audio_settings.volume, 0..=100)
+                                .text("Master Volume")
+                                .suffix("%"),
+                        )
+                        .changed();
+                    let mute_changed = ui
+                        .selectable_label(
+                            self.audio_settings.muted,
+                            if self.audio_settings.muted {
+                                "Unmute"
+                            } else {
+                                "Mute"
+                            },
+                        )
+                        .clicked();
+                    if mute_changed {
+                        self.audio_settings.muted = !self.audio_settings.muted;
+                    }
                     if volume_changed || mute_changed {
                         self.audio_settings.apply();
                         if let Err(e) = self.audio_settings.save() {
@@ -713,7 +761,13 @@ impl App {
                     });
                     ui.label("Place with a click on visible geometry");
                     ui.heading("Original catalog");
-                    for entry in &self.catalog.entries {
+                    ui.small("Full searchable catalog: Prop Testing Grounds panel");
+                    for entry in self
+                        .catalog
+                        .entries
+                        .iter()
+                        .filter(|entry| entry.original.is_none())
+                    {
                         ui.selectable_value(
                             &mut self.tool,
                             Tool::Asset(entry.id.clone()),
@@ -743,7 +797,7 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
                         ui.label(point["position"].to_string());});}}}}
                     for (kind,component) in &entity.components {if kind==rockport_document::PROP{ui.colored_label(egui::Color32::YELLOW,"Original movable prop: temporary runtime physics; effects fidelity incomplete");}else if kind==COLLIDER{ui.colored_label(egui::Color32::YELLOW,"Collider: explicit CARP reference validated on Play");}else if component.version!=1||![TRANSFORM,VISUAL,MARKER,POLYLINE,SPAWN].contains(&kind.as_str()){ui.colored_label(egui::Color32::YELLOW,format!("Preserved opaque: {kind} v{}",component.version));}}
                     ui.horizontal(|ui|{
-                        if ui.button("Duplicate").clicked(){match entity.duplicate(){Ok(copy)=>{let id=copy.id;let result=self.editor.edit("Duplicate",|d|{d.editable_layer(selection.layer)?.entities.push(copy);Ok(())});if let Err(e)=result{self.message(e);}else{self.selection=Some(Selection{entity:id,point:None,..selection});}},Err(e)=>self.message(e)}}
+                        if ui.button("Duplicate").clicked(){match entity.duplicate(){Ok(mut copy)=>{if self.is_testing(){copy.extra.remove("impact_target");}let id=copy.id;let result=self.editor.edit("Duplicate",|d|{d.editable_layer(selection.layer)?.entities.push(copy);Ok(())});if let Err(e)=result{self.message(e);}else{self.selection=Some(Selection{entity:id,point:None,..selection});}},Err(e)=>self.message(e)}}
                         if ui.button("Delete").clicked(){let result=self.editor.edit("Delete",|d|{d.editable_layer(selection.layer)?.entities.retain(|e|e.id!=selection.entity);Ok(())});if let Err(e)=result{self.message(e);}else{self.selection=None;}}
                     });
                 });
@@ -923,6 +977,10 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
                         .collect::<Vec<_>>()
                 } else if entity.components.contains_key(MARKER)
                     || entity.components.contains_key(SPAWN)
+                    || (self.is_testing()
+                        && Vec3::from(entity.position()).distance(self.eye) < 90.
+                        && (entity.components.contains_key(VISUAL)
+                            || entity.components.contains_key(PROP)))
                 {
                     vec![entity.position().into()]
                 } else {
@@ -940,6 +998,15 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
                 for (index, point) in points.iter().enumerate() {
                     if let Some(screen) = self.project_point(matrix, *point) {
                         ui.painter().circle_filled(screen, 5., egui::Color32::GOLD);
+                        if self.is_testing() {
+                            ui.painter().with_clip_rect(self.rect).text(
+                                screen + egui::vec2(8., -5.),
+                                egui::Align2::LEFT_BOTTOM,
+                                &entity.name,
+                                egui::FontId::proportional(12.),
+                                egui::Color32::WHITE,
+                            );
+                        }
                         let hit = ui.interact(
                             egui::Rect::from_center_size(screen, egui::vec2(14., 14.)),
                             egui::Id::new((entity.id, index)),
@@ -1050,6 +1117,7 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
     }
     fn dialogs(&mut self, ctx: &egui::Context) {
         let playing = self.session.is_some() || self.prepared.is_some() || self.preparing.is_some();
+        self.testing_panel(ctx, playing);
         if self.path_dialog && !playing {
             egui::Window::new(if self.open_requested {
                 "Open project directory"
@@ -1085,15 +1153,41 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
                     };
                     match result {
                         Ok((store, doc)) => {
+                            let recovery_result = if !self.open_requested && !self.new_requested {
+                                self.recovery.resolve_saved_copy(
+                                    &store,
+                                    &doc,
+                                    self.editor.document(),
+                                )
+                            } else {
+                                Ok(())
+                            };
+                            if let Err(error) = recovery_result {
+                                self.message(format!("Recovery status update failed: {error}"));
+                            }
+                            let old_kind = self.editor.document().scene_kind();
+                            let kind = doc.scene_kind().unwrap_or(SceneKind::Rockport);
+                            if old_kind != doc.scene_kind() {
+                                match Self::install_edit_scene(&self.root, &mut self.renderer, kind)
+                                {
+                                    Ok(world) => {
+                                        self.world = world;
+                                        self.eye = testing_ui::default_eye(kind);
+                                        self.original = None;
+                                    }
+                                    Err(e) => {
+                                        self.message(e);
+                                        return;
+                                    }
+                                }
+                            }
                             self.layer = doc.project.layers.first().map(|l| l.id);
                             self.selection = None;
-                            self.recovery_sets = Store::recovery_sets(
-                                &store
-                                    .directory
-                                    .join(".rockport/recovery")
-                                    .join(doc.project.id.to_string()),
-                            )
-                            .unwrap_or_default();
+                            if let Err(error) = self.recovery.remember(&store) {
+                                self.message(format!(
+                                    "Recovery project registration failed: {error}"
+                                ));
+                            }
                             self.store = Some(store);
                             self.editor = EditorDocument::new(doc).unwrap();
                             self.visuals = LayerVisuals::default();
@@ -1113,14 +1207,29 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
                 .collapsible(false)
                 .show(ctx, |ui| {
                     ui.label("Save before closing?");
+                    if let Some(kind) = self.dirty_inactive_scene() {
+                        ui.label("The other scene also has unsaved changes.");
+                        if ui
+                            .add_enabled(!playing, egui::Button::new("Switch to other scene"))
+                            .clicked()
+                        {
+                            self.close_dialog = false;
+                            self.action = Some(Action::SwitchScene(kind));
+                        }
+                    }
                     if ui.button("Save All").clicked() {
                         self.save();
-                        if !self.dirty() {
+                        if !self.dirty() && self.dirty_inactive_scene().is_none() {
                             self.exit = true;
                         }
                     }
-                    if ui.button("Discard and close").clicked() {
-                        self.exit = true;
+                    if ui.button("Close without saving official files").clicked() {
+                        match self.snapshot_dirty_scenes() {
+                            Ok(()) => self.exit = true,
+                            Err(error) => {
+                                self.message(format!("Could not preserve recovery: {error}"))
+                            }
+                        }
                     }
                     if ui.button("Cancel").clicked() {
                         self.close_dialog = false;
@@ -1160,36 +1269,8 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
                     }
                 });
         }
-        if !self.recovery_sets.is_empty() && !playing {
-            let sets = self.recovery_sets.clone();
-            egui::Window::new("Crash recovery available").show(ctx, |ui| {
-                ui.label("Recovery opens unsaved data; official files are not overwritten.");
-                for path in sets.iter().rev() {
-                    if ui
-                        .button(path.file_name().unwrap().to_string_lossy())
-                        .clicked()
-                    {
-                        match Store::recover(path) {
-                            Ok(doc) => {
-                                let result = self.editor.edit("Recover document", |d| {
-                                    *d = doc;
-                                    Ok(())
-                                });
-                                if let Err(e) = result {
-                                    self.message(e);
-                                } else if let Some(store) = &mut self.store {
-                                    store.mark_recovered();
-                                }
-                                self.recovery_sets.clear();
-                            }
-                            Err(e) => self.message(e),
-                        }
-                    }
-                }
-                if ui.button("Keep official files").clicked() {
-                    self.recovery_sets.clear();
-                }
-            });
+        if !playing {
+            self.recovery_dialogs(ctx);
         }
         if !self.external.is_empty() && !playing {
             let changes = self.external.clone();
@@ -1219,6 +1300,25 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
                         self.store = None;
                         match Store::open(&directory, &self.root) {
                             Ok((store, doc)) => {
+                                let old_kind = self.editor.document().scene_kind();
+                                let kind = doc.scene_kind().unwrap_or(SceneKind::Rockport);
+                                if old_kind != doc.scene_kind() {
+                                    match Self::install_edit_scene(
+                                        &self.root,
+                                        &mut self.renderer,
+                                        kind,
+                                    ) {
+                                        Ok(world) => {
+                                            self.world = world;
+                                            self.eye = testing_ui::default_eye(kind);
+                                            self.original = None;
+                                        }
+                                        Err(e) => {
+                                            self.message(e);
+                                            return;
+                                        }
+                                    }
+                                }
                                 self.editor = EditorDocument::new(doc).unwrap();
                                 self.store = Some(store);
                                 self.selection = None;
@@ -1239,6 +1339,7 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
         self.input.clear();
         self.clock.reset();
         match action {
+            Action::SwitchScene(kind) => self.switch_scene(kind)?,
             Action::Play => {
                 self.drag = None;
                 let document = self.editor.document().clone();
@@ -1303,18 +1404,21 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
                     return Ok(1);
                 }
             }
-            Action::Stop => {
+            Action::Stop | Action::RestartImpact => {
                 self.preparing = None;
                 self.session = None;
                 self.prepared = None;
                 self.editor.freeze(false);
-                self.renderer
-                    .replace_scene(Scene { meshes: Vec::new() })
-                    .map_err(|e| e.to_string())?;
-                let mut loader = SectorLoader::new(&self.root).map_err(|e| e.to_string())?;
-                let scene = loader.load(141).map_err(|e| e.to_string())?.0;
-                self.world = Some(Streaming::new_editor(&self.root, scene)?);
+                let kind = self
+                    .editor
+                    .document()
+                    .scene_kind()
+                    .unwrap_or(SceneKind::Rockport);
+                self.world = Self::install_edit_scene(&self.root, &mut self.renderer, kind)?;
                 self.visuals = LayerVisuals::default();
+                if matches!(action, Action::RestartImpact) {
+                    self.action = Some(Action::Play);
+                }
             }
         }
         Ok(0)
@@ -1326,7 +1430,10 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
         self.renderer
             .replace_scene(prepared.scene)
             .map_err(|e| e.to_string())?;
-        if let Err(e) = prepared.driver.enable_audio_with_master(&self.root, self.audio_settings.master.clone()) {
+        if let Err(e) = prepared
+            .driver
+            .enable_audio_with_master(&self.root, self.audio_settings.master.clone())
+        {
             self.message(format!("Audio unavailable: {e}"));
         }
         let session = RuntimeSession::new(prepared.driver, &prepared.document)?;
@@ -1778,8 +1885,11 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
             };
             self.renderer.scene_updates(session.scene_updates())?;
             let ids = self.renderer.pump_stream_uploads()?;
-            session.sectors_ready(&ids);
-            self.renderer.scene_updates(session.residency_scene_updates())?;
+            if !ids.is_empty() {
+                session.sectors_ready(&ids);
+                self.renderer
+                    .scene_updates(session.residency_scene_updates())?;
+            }
             session.present(ticks);
             if let Some(frame) = session.frame() {
                 self.renderer.driving_frame(&frame)?;
@@ -1869,8 +1979,11 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
             world.mark_visual_ready(&completed);
         }
         if let Some(session) = &mut self.session {
-            session.sectors_ready(&completed);
-            self.renderer.scene_updates(session.residency_scene_updates())?;
+            if !completed.is_empty() {
+                session.sectors_ready(&completed);
+                self.renderer
+                    .scene_updates(session.residency_scene_updates())?;
+            }
         }
         for e in errors {
             self.message(e);
@@ -1968,11 +2081,8 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
             && self.last_recovery.elapsed() >= Duration::from_secs(60)
         {
             self.last_recovery = Instant::now();
-            if self.dirty() {
-                let store = self.store.as_ref().unwrap_or(&self.recovery_store);
-                if let Err(e) = store.recovery_snapshot(self.editor.document()) {
-                    self.message(format!("Recovery failed: {e}"));
-                }
+            if let Err(e) = self.snapshot_dirty_scenes() {
+                self.message(format!("Recovery failed: {e}"));
             }
         }
         if self.last_external.elapsed() >= Duration::from_secs(2) {
@@ -2147,7 +2257,8 @@ fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
         }
     }
     rockport_desktop::run("Rockport Engine — Editor", move |window| {
-        let mut app = App::new(window.clone(), root, project, smoke)?;
+        let recovery_enabled = smoke.is_none() && coverage.is_none() && tunnel_capture.is_none();
+        let mut app = App::new(window.clone(), root, project, smoke, recovery_enabled)?;
         app.collision_inspector.enabled = collision_inspection;
         if let Some(dir) = coverage {
             app.start_coverage(dir)?;
@@ -2168,7 +2279,7 @@ fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
                         let response = app.platform.on_window_event(window, &event);
                         match event {
                             WindowEvent::CloseRequested => {
-                                if app.dirty() {
+                                if app.dirty() || app.dirty_inactive_scene().is_some() {
                                     app.close_dialog = true;
                                 } else {
                                     app.exit = true;
@@ -2212,7 +2323,12 @@ fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
                     _ => {}
                 }
                 if app.exit {
-                    target.exit();
+                    if let Err(error) = app.recovery.finish() {
+                        app.exit = false;
+                        app.message(format!("Could not record clean shutdown: {error}"));
+                    } else {
+                        target.exit();
+                    }
                 }
             },
         )

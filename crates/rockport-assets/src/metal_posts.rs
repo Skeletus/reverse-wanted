@@ -1,0 +1,54 @@
+//! Solid/collision bindings recovered from joined 34027/34108 registrations.
+//! Each binding uses its own geometry and optional part hierarchy.
+pub(crate) const BINDINGS: &[(u32, u32)] = &[
+    (0x8a1e34f8, 0xf8f423b2), // XO_BusSignPostA_1b_00
+    (0x11342cff, 0xf41565a6), // XO_Camp_ParkingMeter_1b
+    (0xe30f6013, 0x892828bf), // XS_ConstructionA_1b_CK_
+    (0xba5423fa, 0x0c747d29), // XS_DoNotEnterNP_1b_00
+    (0x8903845c, 0x0ea5e0d9), // XS_DoNotEnter_1b_00
+    (0xd8cac761, 0x0ea5e0d9), // XS_DoNotEnter_1b_LZ_00
+    (0x45fa1c75, 0x036455cc), // XS_DoNotPass_1b_00
+    (0x4d6814da, 0x759e1fba), // XS_DoNotPass_1b_LZ_00
+    (0x93f6ad76, 0x45452039), // XS_MedianPoleGreen_1b_C
+    (0x2d5a9949, 0x119bbe5b), // XS_MedianPoleL_1b_LZ_00
+    (0x459a000f, 0x6d3a9277), // XS_MedianPoleR_1b_LZ_00
+    (0xc64c3118, 0xb8fcc952), // XS_MedianPole_1b_00
+    (0xc8b0abfb, 0x0ea5e0d9), // XS_NoMotorVehicles_1b_0
+    (0x58571f7c, 0xf14d7fbb), // XS_NoParkAnytime_1b_00
+    (0xcd709764, 0x37e45a16), // XS_NoParkingA_1b_00
+    (0x6bdc4731, 0xd07e69b7), // XS_NoParkingA_1b_CK_00
+    (0x07bffceb, 0x41ce199c), // XS_NoStopA_1b_CK_00
+    (0xc0530326, 0x18087f31), // XS_RailwayAhead_1b_00
+    (0xfb778639, 0x550cf16e), // XS_RailwayStop_1b_00
+    (0x87d1cfda, 0x0ea5e0d9), // XS_RoadClosed_1b_00
+    (0x363e4a1f, 0x0ea5e0d9), // XS_RoadClosed_1b_LZ_00
+    (0x60720a2b, 0xc8f94d11), // XS_SignalAhead_1b_00
+    (0x704ce833, 0xc5c264c8), // XS_Speed35_1b_00
+    (0x5c8ebd14, 0xc5c264c8), // XS_Speed45_1b_00
+    (0xc7ed6230, 0x1c092f64), // XS_Speed50_1b_00
+    (0x48d091f5, 0x0ea5e0d9), // XS_Speed55_1b_00
+    (0xb42f3711, 0x0ea5e0d9), // XS_Speed60_1b_00
+    (0x21543bb7, 0x0ea5e0d9), // XS_Speed75_1b_00
+    (0x921f9cb2, 0x489bc09d), // XS_StopSignA_1b_00
+    (0xdf19d973, 0xf20f14c4), // XS_StopSignB_1b_00
+    (0x1841217a, 0x9c521a3c), // XS_TrafAhead_1b_00
+    (0x4d944073, 0x6441bab0), // XS_WarnCrossStreet_1b_0
+    (0x2f7477a9, 0xb9e7714f), // XS_WarnCurveR_1b_00
+    (0x632a1b92, 0xc8f94d11), // XS_WarnDeer_1b_00
+    (0xa3303646, 0x69aced9d), // XS_WarnForkLifts_1b_00
+    (0x4d85a501, 0xc8f94d11), // XS_WarnGradCurveL_1b_00
+    (0x1b631187, 0xc8f94d11), // XS_WarnGradCurveR_1b_00
+    (0xed3589bb, 0xc8f94d11), // XS_WarnHill_1b_00
+    (0xde1989bc, 0x3eee64cf), // XS_WarnLaneEnds_1b_00
+    (0x92bc2e74, 0xd56a790c), // XS_WarnLaneMergeR_1b_00
+    (0xe92fdbef, 0xb2f053ff), // XS_WarnSideRdB_1b_00
+    (0xeaf63b79, 0x3a42757b), // XS_WarnSideRdL_1b_00
+    (0xd322daad, 0xb374883a), // XS_WarnSideRd_1b_00
+    (0x1cf015ae, 0xc8f94d11), // XS_WarnTrucks_1b_00
+    (0xfb560ce2, 0xc8f94d11), // XS_WarnWinding_1b_00
+    (0x0d068975, 0xc54cfdf5), // XS_WarnYCross_1b_00
+    (0xebecb228, 0xc5c264c8), // XS_WeightLimit16_1b_00
+    (0x1127cbca, 0x66d42276), // XS_MedianPoleR_1b_00
+    (0xcfcb0a9d, 0x04138448), // XS_MedianPole_1b_LZ_00
+    (0xc3b65e31, 0xbf7c9cd5), // XS_Yeild_1b_00
+];

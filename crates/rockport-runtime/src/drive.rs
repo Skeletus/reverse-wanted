@@ -242,54 +242,102 @@ pub fn load_at(
     root: &Path,
     spawn: Option<(Vec3, f32)>,
 ) -> Result<(Scene, Drive, String), Box<dyn Error>> {
+    load_world(root, spawn, rockport_document::SceneKind::Rockport, &[])
+}
+
+pub(crate) fn load_world(
+    root: &Path,
+    spawn: Option<(Vec3, f32)>,
+    kind: rockport_document::SceneKind,
+    authored: &[(uuid::Uuid, rockport_assets::props::OriginalProp)],
+) -> Result<(Scene, Drive, String), Box<dyn Error>> {
+    let testing = kind == rockport_document::SceneKind::PropTestingGrounds;
+    let attributes = std::fs::read(root.join("GLOBAL/ATTRIBUTES.BIN"))?;
     let mut loader = rockport_assets::sector::SectorLoader::new(root)?;
-    let initial_sector = if let Some((position, _)) = spawn {
-        if !position.is_finite() {
-            return Err("spawn position must be finite".into());
-        }
-        loader
-            .streaming_inventory()?
-            .iter()
-            .min_by(|a, b| {
-                let distance = |s: &rockport_assets::sector::SectorInfo| {
-                    let min = Vec3::from(s.bounds_min);
-                    let max = Vec3::from(s.bounds_max);
-                    position.distance_squared(position.clamp(min, max))
-                };
-                distance(a).total_cmp(&distance(b))
-            })
-            .ok_or("empty scenery inventory")?
-            .id
+    let (mut scene, sector_report, initial_sector, world, camera_obstacles) = if testing {
+        let (scene, triangles) = crate::testing_grounds::terrain();
+        let mut world = CollisionWorld::new(triangles.clone())?;
+        // The authored surface supports both suspension queries and rigid
+        // props/fragments. Wheel support alone does not populate body faces.
+        world.set_static_geometry(
+            triangles
+                .into_iter()
+                .enumerate()
+                .map(
+                    |(id, triangle)| nfsmw_vehicle::static_collision::CollisionTriangle {
+                        owner: None,
+                        triangle,
+                        sector: 0,
+                        resource: 0,
+                        triangle_id: id as u32,
+                        material: 0,
+                    },
+                )
+                .collect(),
+        )?;
+        (
+            scene,
+            "Engine-authored testing surface".into(),
+            0,
+            world,
+            false,
+        )
     } else {
-        141
-    };
-    let (mut scene, sector_report, _) = loader.load(initial_sector)?;
-    let bounds = loader
-        .inventory()?
-        .into_iter()
-        .find(|s| s.id == initial_sector)
-        .ok_or("initial sector bounds absent")?;
-    let collision = loader.collision_geometry(initial_sector)?;
-    let mut triangles = Vec::new();
-    let mut support = Vec::new();
-    for m in &scene.meshes {
-        // Leaf billboards and decorative signs are not solid obstacles. This
-        // collision selection uses render geometry, not recovered native collision.
-        if m.name.contains(":XT_") || m.name.contains(":XS_") {
-            continue;
-        }
-        for tri in m.indices.chunks_exact(3) {
-            let p = |i: u32| Vec3::from_array(m.vertices[i as usize].position);
-            let triangle = Triangle::new(p(tri[0]), p(tri[1]), p(tri[2]));
-            triangles.push(triangle);
-            if m.name.contains(":TRN_") {
-                support.push(triangle);
+        let initial_sector = if let Some((position, _)) = spawn {
+            if !position.is_finite() {
+                return Err("spawn position must be finite".into());
+            }
+            loader
+                .streaming_inventory()?
+                .iter()
+                .min_by(|a, b| {
+                    let distance = |s: &rockport_assets::sector::SectorInfo| {
+                        let min = Vec3::from(s.bounds_min);
+                        let max = Vec3::from(s.bounds_max);
+                        position.distance_squared(position.clamp(min, max))
+                    };
+                    distance(a).total_cmp(&distance(b))
+                })
+                .ok_or("empty scenery inventory")?
+                .id
+        } else {
+            141
+        };
+        let (scene, sector_report, _) = loader.load(initial_sector)?;
+        let bounds = loader
+            .inventory()?
+            .into_iter()
+            .find(|s| s.id == initial_sector)
+            .ok_or("initial sector bounds absent")?;
+        let collision = loader.collision_geometry(initial_sector)?;
+        let mut triangles = Vec::new();
+        let mut support = Vec::new();
+        for m in &scene.meshes {
+            // Leaf billboards and decorative signs are not solid obstacles. This
+            // collision selection uses render geometry, not recovered native collision.
+            if m.name.contains(":XT_") || m.name.contains(":XS_") {
+                continue;
+            }
+            for tri in m.indices.chunks_exact(3) {
+                let p = |i: u32| Vec3::from_array(m.vertices[i as usize].position);
+                let triangle = Triangle::new(p(tri[0]), p(tri[1]), p(tri[2]));
+                triangles.push(triangle);
+                if m.name.contains(":TRN_") {
+                    support.push(triangle);
+                }
             }
         }
-    }
-    let camera_obstacles = !triangles.is_empty();
-    let attributes = std::fs::read(root.join("GLOBAL/ATTRIBUTES.BIN"))?;
-    let world = crate::ground_world::build(collision, &bounds, &attributes, support, triangles)?;
+        let camera_obstacles = !triangles.is_empty();
+        let world =
+            crate::ground_world::build(collision, &bounds, &attributes, support, triangles)?;
+        (
+            scene,
+            sector_report,
+            initial_sector,
+            world,
+            camera_obstacles,
+        )
+    };
     let (mut car, car_report) = rockport_assets::bmw::load_with_car(root, "BMWM3GTRE46")?;
     let wheels = rockport_assets::attributes::wheels(&attributes, "BMWM3GTRE46")?;
     let axle_midpoint = (wheels.vectors[0][0] + wheels.vectors[2][0]) * 0.5;
@@ -362,8 +410,32 @@ pub fn load_at(
     powertrain_report.push_str(&camera_report);
     powertrain_report.push_str(&format!("Native force adapter ACTIVE: per-wheel suspension, tire slip/grip/braking, differential, force/torque accumulation, body integration and aero. Independent front-wheel directions use native split with chassis wheelbase {wheelbase}, track {track}. Native crank/clutch coupling and induction spool are active. Native central player steering is active; ordinary original automatic decisions, shift timers and clutch transitions are active. Original pedal/direction/idle-brake arithmetic is active with declared host signed-speed input; original speed cache/device override, spatial collision selection remains provisional; original collision strips and surface collections are active; original driving parity is unmeasured.\n"));
     let mut props = crate::props::PropRuntime::default();
-    props.preload_destruction(root, std::sync::Arc::clone(&loader.prop_catalog().destruction))?;
-    props.sync(loader.load_prop_registrations(initial_sector)?, 0.);
+    if !testing
+        || authored.iter().any(|(_, source)| {
+            source.destruction.is_some()
+                || source.kind == rockport_assets::props::PropKind::BreakableGlass
+        })
+    {
+        props.preload_destruction(
+            root,
+            std::sync::Arc::clone(&loader.prop_catalog().destruction),
+        )?;
+    }
+    if testing {
+        // Authored tests do not stream sectors. Prepare the same original
+        // programs and visuals, once for each resource actually in the scene.
+        let resources: std::collections::BTreeMap<_, _> = authored
+            .iter()
+            .filter_map(|(_, source)| source.barrel.as_ref())
+            .map(|r| ((r.solid_key, r.collision_key), std::sync::Arc::clone(r)))
+            .collect();
+        props.preload_barrels(root, resources.into_values())?;
+    } else {
+        props.preload_barrels(root, loader.prop_catalog().barrel_resources().cloned())?;
+    }
+    if !testing {
+        props.sync(loader.load_prop_registrations(initial_sector)?, 0.);
+    }
     let mut drive = Drive {
         initial_sector,
         vehicle,
@@ -396,6 +468,13 @@ pub fn load_at(
         audio_throttle: 0.,
     };
     drive.update_camera(1.0);
+    if testing {
+        let report = format!(
+            "BMW M3 GTR / Prop Testing Grounds\nEngine-authored ground, {} support triangles.\n{car_report}\n{powertrain_report}",
+            drive.world.triangle_count()
+        );
+        return Ok((scene, drive, report));
+    }
     let report = format!("M3 BMW M3 GTR / Rockport 141\nOriginal assets; independent Rust runtime.\nCollision triangles: {}. Car render parts: {}. Body ground lift: {lift:.4}.\nWheelbase {:.4}, track {:.4}, radius {:.4} from original BMW attribute data.\nDriving dynamics, collision selection and chase camera are provisional reconstruction rules; original behavioral equivalence is not established.\nOriginal CARP collision strips supply wheel support and surface keys. M6.2 decodes original wall rectangles and uses a provisional swept oriented chassis and impulse response. Camera obstruction still uses visual meshes; native impact parity remains unmeasured. All scene data is local/read-only.\n\n{sector_report}\n{car_report}", drive.world.triangle_count(),drive.parts.len(),wheels.vectors[0][0]-wheels.vectors[2][0],(wheels.vectors[0][1]-wheels.vectors[1][1]).abs(),wheels.vectors[0][3]);
     Ok((scene, drive, format!("{report}\nDriving visual width scale: {WIDTH_SCALE}; height and length unchanged. Wheel support track uses the same lateral scale.\n{powertrain_report}")))
 }
@@ -409,9 +488,22 @@ impl Drive {
             self.audio_reset_serial,
         )
     }
-    fn publish_audio(&self) {
-        if let Some(audio) = &self.audio {
-            audio.publish(self.audio_snapshot());
+    fn publish_audio(&mut self) {
+        if self.audio.is_none() {
+            return;
+        }
+        let state = self.audio_snapshot();
+        if let Some(audio) = &mut self.audio {
+            let forward = (self.camera_target - self.camera_eye).normalize_or_zero();
+            audio.update_environment(
+                crate::audio_environment::Listener {
+                    position: self.camera_eye,
+                    car_position: self.vehicle.state.position,
+                    forward: Vec3::new(forward.x, 0., forward.z).normalize_or_zero(),
+                },
+                &self.props.bodies,
+            );
+            audio.publish(state);
         }
     }
     pub fn enable_audio(&mut self, root: &Path) -> Result<(), String> {
@@ -430,6 +522,7 @@ impl Drive {
             self.audio_snapshot(),
             master,
         )?);
+        self.publish_audio();
         Ok(())
     }
     /// Isolated capture fixture; never used by the playable Rosewood path.
@@ -689,13 +782,8 @@ impl Driver for Drive {
         }
         if let Some(stream) = &mut self.streaming {
             stream.mark_visual_ready(ids);
-            let sources = stream
-                .props
-                .iter()
-                .filter(|(id, _)| stream.visually_ready(**id))
-                .flat_map(|(_, props)| props.iter().cloned())
-                .collect::<Vec<_>>();
-            self.props.sync(sources, self.elapsed);
+            self.props
+                .sync_stream(&stream.props, |id| stream.visually_ready(id), self.elapsed);
             match stream.collision_world() {
                 Ok(world) => self.replace_collision_world(world),
                 Err(error) => stream.error = Some(error),
@@ -725,13 +813,8 @@ impl Driver for Drive {
             );
         }
         if let Some(stream) = &self.streaming {
-            let sources = stream
-                .props
-                .iter()
-                .filter(|(id, _)| stream.visually_ready(**id))
-                .flat_map(|(_, props)| props.iter().cloned())
-                .collect::<Vec<_>>();
-            self.props.sync(sources, self.elapsed);
+            self.props
+                .sync_stream(&stream.props, |id| stream.visually_ready(id), self.elapsed);
         }
         let mut updates = self
             .streaming
@@ -747,7 +830,7 @@ impl Driver for Drive {
     }
 
     fn residency_scene_updates(&self) -> Vec<nfsmw_render::SceneUpdate> {
-        self.props.render_updates()
+        self.props.changed_render_updates()
     }
 
     fn status(&self) -> &'static str {
@@ -772,7 +855,9 @@ impl Driver for Drive {
     fn reset(&mut self) {
         self.vehicle.reset();
         self.props.reset();
-        if let Some(audio) = &mut self.audio { audio.reset_environment(); }
+        if let Some(audio) = &mut self.audio {
+            audio.reset_environment();
+        }
         self.camera_pending_time = 0.;
         self.last_input = DrivingInput::default();
         self.last_shift_accepted = None;
@@ -806,6 +891,7 @@ impl Driver for Drive {
             .values()
             .next()
             .map_or(0., |p| p.gravity_y);
+        let approach_speed = self.vehicle.state.velocity.length() * 3.6;
         let report = self.vehicle.step_with_props(
             prepared,
             dt,
@@ -813,13 +899,137 @@ impl Driver for Drive {
             &mut self.props.bodies,
             gravity_y,
         );
+        if let Some(test) = &mut self.props.impact_test {
+            for hit in report.impacts.iter().filter(|hit| hit.id == test.body_id) {
+                test.speed.get_or_insert(approach_speed);
+                test.vehicle_impulse =
+                    (Vec3::from(test.vehicle_impulse) + hit.vehicle_linear_impulse).to_array();
+                test.vehicle_angular_delta = (Vec3::from(test.vehicle_angular_delta)
+                    + hit.vehicle_delta_angular_velocity)
+                    .to_array();
+            }
+        }
+        // Native source observer runs after contact resolution and before the
+        // detach sequence can remove its owner. Severity uses the solved normal
+        // impulse and the post-solver fixed state, not a guessed speed-to-gain.
+        if !report.impacts.is_empty() {
+            if let (Some(audio), Some(car)) =
+                (&mut self.audio, self.vehicle.diagnostic_native_body())
+            {
+                for hit in &report.impacts {
+                    let Some((attribute, mass)) = self.props.contact_attribute(hit.id) else {
+                        continue;
+                    };
+                    let Some(body) = self.props.bodies.iter().find(|b| b.id == hit.id) else {
+                        continue;
+                    };
+                    let result = audio.prop_impact(
+                        attribute,
+                        hit,
+                        body.pin.is_some_and(|p| p.pinned),
+                        [mass, car.inverse_mass.recip()],
+                    );
+                    if let Some(test) = &mut self.props.impact_test {
+                        if test.body_id == hit.id {
+                            match result {
+                                Ok(true) => test.audio_requests += 1,
+                                Ok(false) => {}
+                                Err(error) if !test.errors.contains(&error) => {
+                                    test.errors.push(error)
+                                }
+                                Err(_) => {}
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if let Some(audio) = &mut self.audio {
+            for (id, contact) in &report.world_contacts {
+                if let Some((attribute, mass)) = self.props.contact_attribute(*id) {
+                    let sent = audio.prop_world_impact(attribute, *id, mass, contact);
+                    if let Some(test) = self
+                        .props
+                        .impact_test
+                        .as_mut()
+                        .filter(|test| test.body_id == *id)
+                    {
+                        match sent {
+                            Ok(true) => test.audio_requests += 1,
+                            Err(error) if !test.errors.contains(&error) => test.errors.push(error),
+                            _ => {}
+                        }
+                    }
+                }
+            }
+        }
         self.props.record(report);
-        for effect in self.props.take_named_effect_requests("sfx_glass_shatter") {
-            if let Some(audio) = &mut self.audio {
-                // Native single-band glass resource; spatial/channel feedback is
-                // the explicit centered host audio adapter, not measured parity.
-                if let Err(error) = audio.glass_impact(effect.source_body_pose.w_axis.truncate().to_array(), f32::from_bits(effect.raw_words[3]).clamp(0., 1.)) {
-                    eprintln!("Original glass audio request rejected: {error}");
+        self.props.update_impact_destruction();
+        for effect in self.props.take_barrel_release_audio_requests() {
+            let Some(audio) = &mut self.audio else {
+                continue;
+            };
+            let (Some(pose), Some(vector)) = (effect.resolved_pose, effect.resolved_vector) else {
+                continue;
+            };
+            let owner =
+                crate::audio_environment::BodyPose::find(&self.props.bodies, effect.emitter_body);
+            let result = audio.script_release_audio(
+                &effect.resource_name,
+                pose.w_axis.truncate().to_array(),
+                vector.length(),
+                owner,
+            );
+            if let Some(test) = &mut self.props.impact_test {
+                if test.body_id == effect.owner {
+                    match result {
+                        Ok(true) => test.audio_requests += 1,
+                        Ok(false) => {}
+                        Err(error) if !test.errors.contains(&error) => test.errors.push(error),
+                        Err(_) => {}
+                    }
+                }
+            }
+        }
+        for effect in self.props.take_sequence_sounds() {
+            let result = if let Some(audio) = &mut self.audio {
+                // Both named sounds use a single original intensity band.
+                let owner = crate::audio_environment::BodyPose::find(
+                    &self.props.bodies,
+                    effect.emitter_body,
+                );
+                audio.named_impact(
+                    &effect.resource_name,
+                    owner,
+                    effect
+                        .resolved_pose
+                        .unwrap_or(effect.source_body_pose)
+                        .w_axis
+                        .truncate()
+                        .to_array(),
+                    f32::from_bits(effect.raw_words[3]).clamp(0., 1.),
+                )
+            } else {
+                Err("Audio device unavailable".into())
+            };
+            if let Some(test) = &mut self.props.impact_test {
+                if test.body_id == effect.owner {
+                    match &result {
+                        Ok(true) => test.audio_requests += 1,
+                        Ok(false) => {}
+                        Err(error) if !test.errors.contains(error) => {
+                            test.errors.push(error.clone())
+                        }
+                        Err(_) => {}
+                    }
+                }
+            }
+            if let Err(error) = result {
+                if self.audio.is_some() {
+                    eprintln!(
+                        "Original {} audio request rejected: {error}",
+                        effect.resource_name
+                    );
                 }
             }
         }

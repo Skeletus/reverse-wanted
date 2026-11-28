@@ -89,7 +89,9 @@ fn documented_unresolved_material(solid: &OwnedSolid, key: u32) -> bool {
     solid.key == 0xb0810ba3
         && solid.name == "FISHMARKETRAMPB_CHOP_S17_R0"
         && key == 0x61a56b42
-        && solid.draws.iter()
+        && solid
+            .draws
+            .iter()
             .filter(|d| solid.texture_keys[d.texture_slots[0] as usize] == key)
             .all(|d| d.name == "ramp" && d.indices.len() == 12)
 }
@@ -170,6 +172,7 @@ pub struct SectorLoader {
     texture_packs: Vec<(usize, Vec<u8>)>,
     resource_index: Option<ResourceIndex>,
     global_textures: Vec<u8>,
+    gray_mid_a: Texture,
     prop_catalog: Arc<crate::props::PropCatalog>,
     last_prop_registrations: Option<(u32, Vec<crate::props::OriginalProp>)>,
 }
@@ -226,6 +229,7 @@ impl SectorLoader {
             inventory_cache: None,
             texture_packs,
             resource_index: None,
+            gray_mid_a: crate::destruction_visuals::gray_mid_a(root)?,
             global_textures: std::fs::read(root.join("GLOBAL/GLOBALB.BUN"))?,
             prop_catalog,
             last_prop_registrations: None,
@@ -236,7 +240,10 @@ impl SectorLoader {
         Arc::clone(&self.prop_catalog)
     }
     /// Metadata only. The same exact visual identity gates mesh tagging in load.
-    pub fn load_prop_registrations(&mut self, sector: u32) -> Result<Vec<crate::props::OriginalProp>> {
+    pub fn load_prop_registrations(
+        &mut self,
+        sector: u32,
+    ) -> Result<Vec<crate::props::OriginalProp>> {
         if let Some((loaded, records)) = &self.last_prop_registrations {
             if *loaded == sector {
                 return Ok(records.clone());
@@ -370,19 +377,39 @@ impl SectorLoader {
         if let Some(section) = self.directory.iter().find(|s| s.id == 2600).cloned() {
             let bytes = read_region(&mut self.file, section.stream_offset, section.stream_bytes)?;
             let scenes = scenery::parse(&bytes, section.stream_offset)?;
-            let names: Vec<_> = scenes.iter().flat_map(|s| s.placements.iter().map(|p| s.models[p.model_index].name.as_str())).collect();
-            let background_only = !names.is_empty() && names.iter().all(|name| {
-                name.starts_with("SKY") || name.starts_with("ANM_Airliner") || name.starts_with("XO_Airliner")
-            });
+            let names: Vec<_> = scenes
+                .iter()
+                .flat_map(|s| {
+                    s.placements
+                        .iter()
+                        .map(|p| s.models[p.model_index].name.as_str())
+                })
+                .collect();
+            let background_only = !names.is_empty()
+                && names.iter().all(|name| {
+                    name.starts_with("SKY")
+                        || name.starts_with("ANM_Airliner")
+                        || name.starts_with("XO_Airliner")
+                });
             let collision = nfsmw_formats::collision::parse_sector(&bytes, section.stream_offset)?;
-            if background_only && collision.triangles.is_empty() && collision.unsupported_convex_records == 0 {
+            if background_only
+                && collision.triangles.is_empty()
+                && collision.unsupported_convex_records == 0
+            {
                 inventory.retain(|s| s.id != 2600);
             }
         }
         Ok(inventory)
     }
-    pub fn collision_geometry(&mut self, sector: u32) -> Result<nfsmw_formats::collision::CollisionGeometry> {
-        let section = self.directory.iter().find(|s| s.id == sector).ok_or("collision sector absent")?;
+    pub fn collision_geometry(
+        &mut self,
+        sector: u32,
+    ) -> Result<nfsmw_formats::collision::CollisionGeometry> {
+        let section = self
+            .directory
+            .iter()
+            .find(|s| s.id == sector)
+            .ok_or("collision sector absent")?;
         let offset = section.stream_offset;
         let bytes = read_region(&mut self.file, offset, section.stream_bytes)?;
         Ok(nfsmw_formats::collision::parse_sector(&bytes, offset)?)
@@ -405,7 +432,9 @@ impl SectorLoader {
                     let bytes = read_region(&mut self.file, at, size)?;
                     for scene in scenery::parse(&bytes, at)? {
                         let disks = owners.entry(scene.section_id).or_default();
-                        if !disks.contains(&section.id) { disks.push(section.id); }
+                        if !disks.contains(&section.id) {
+                            disks.push(section.id);
+                        }
                     }
                 }
                 at += size;
@@ -414,6 +443,23 @@ impl SectorLoader {
         Ok(owners)
     }
     pub fn load(&mut self, sector: u32) -> Result<(Scene, String, [f32; 3])> {
+        self.load_selected(sector, None)
+    }
+    /// Isolated catalog preview. A user-selected race barrier can be inspected
+    /// without enabling its event group or submitting it in free roam.
+    pub fn load_placement(
+        &mut self,
+        sector: u32,
+        scene: u32,
+        ordinal: usize,
+    ) -> Result<(Scene, String, [f32; 3])> {
+        self.load_selected(sector, Some((scene, ordinal)))
+    }
+    fn load_selected(
+        &mut self,
+        sector: u32,
+        selection: Option<(u32, usize)>,
+    ) -> Result<(Scene, String, [f32; 3])> {
         let _profile = nfsmw_render::profile::span("assets.sector_load");
         nfsmw_render::profile::event("assets.sector", format!("sector={sector}"));
         let selected = self
@@ -429,9 +475,11 @@ impl SectorLoader {
         )?;
         let _parse_profile = nfsmw_render::profile::span("assets.scenery_parse");
         let scenery = scenery::parse(&bytes, selected.stream_offset)?;
-        let prop_batch = self
-            .prop_catalog
-            .sector_records_with_diagnostics(sector, &bytes, selected.stream_offset)?;
+        let prop_batch = self.prop_catalog.sector_records_with_diagnostics(
+            sector,
+            &bytes,
+            selected.stream_offset,
+        )?;
         let prop_visuals: HashSet<_> = prop_batch
             .props
             .iter()
@@ -452,7 +500,10 @@ impl SectorLoader {
         let mut limitations = prop_batch.diagnostics;
         let mut needed = HashSet::new();
         for scene in &scenery {
-            for p in &scene.placements {
+            for (instance, p) in scene.placements.iter().enumerate() {
+                if selection.is_some_and(|key| key != (scene.section_id, instance)) {
+                    continue;
+                }
                 let model = &scene.models[p.model_index];
                 let key = model.keys[0];
                 if decoded.contains_key(&key) || omitted.contains(&key) {
@@ -549,6 +600,11 @@ impl SectorLoader {
             .filter_map(|key| self.shared_textures.get(key).map(|t| (*key, t.clone())))
             .collect();
         textures(&mut self.file, &selected, &needed, &mut texture_map)?;
+        if needed.contains(&crate::destruction_visuals::GRAY_MID_A) {
+            texture_map
+                .entry(crate::destruction_visuals::GRAY_MID_A)
+                .or_insert_with(|| self.gray_mid_a.clone());
+        }
         if self
             .shared_textures
             .values()
@@ -669,6 +725,9 @@ impl SectorLoader {
         }
         for scene in &scenery {
             for (instance, p) in scene.placements.iter().enumerate() {
+                if selection.is_some_and(|key| key != (scene.section_id, instance)) {
+                    continue;
+                }
                 count += 1;
                 let model = &scene.models[p.model_index];
                 let key = model.keys[0];
@@ -697,9 +756,10 @@ impl SectorLoader {
                 }
                 // Free-roam inspection excludes authored race-direction barrier meshes.
                 // This is a viewer selection rule, not recovered event activation logic.
-                if solid.name.starts_with("XO_TRACKBARRIERPLAYER_")
-                    || solid.name.starts_with("XO_TRACKBARRIERTRAFFIC_")
-                    || solid.name.starts_with("XO_TRACKBARRIERLOCKED_")
+                if selection.is_none()
+                    && (solid.name.starts_with("XO_TRACKBARRIERPLAYER_")
+                        || solid.name.starts_with("XO_TRACKBARRIERTRAFFIC_")
+                        || solid.name.starts_with("XO_TRACKBARRIERLOCKED_"))
                 {
                     event_barriers += 1;
                     report.push_str(&format!(
@@ -862,7 +922,9 @@ mod tests {
             }
             assert_eq!(observed, identities);
             if sector == 1848 {
-                assert!(report.contains("unsupported prop scale preserved visually"));
+                assert!(report.contains("disk=1848 scene=1808 instance=14"));
+                assert!(report.contains("native promoted matrix exceeds rigid solver tolerance"));
+                assert!(!identities.contains(&(1808, 14)));
             }
         }
     }
@@ -873,13 +935,23 @@ mod tests {
         let root = std::env::var_os("NFS_MW_ROOT").expect("set NFS_MW_ROOT");
         let mut loader = SectorLoader::new(Path::new(&root)).unwrap();
         let (scene, report, _) = loader.load(1957).unwrap();
-        let ramp = scene.meshes.iter().filter(|m| m.name.contains(":FISHMARKETRAMPB_CHOP_S17_R0:ramp"))
+        let ramp = scene
+            .meshes
+            .iter()
+            .filter(|m| m.name.contains(":FISHMARKETRAMPB_CHOP_S17_R0:ramp"))
             .collect::<Vec<_>>();
         assert!(!ramp.is_empty());
         assert!(ramp.iter().all(|m| m.indices.len() == 12));
-        assert!(scene.meshes.iter().any(|m| m.name.contains(":TRN_CP_BE_ROAD_")));
+        assert!(scene
+            .meshes
+            .iter()
+            .any(|m| m.name.contains(":TRN_CP_BE_ROAD_")));
         assert!(report.contains("unresolved primary texture 61a56b42"));
-        assert!(!loader.collision_geometry(1957).unwrap().triangles.is_empty());
+        assert!(!loader
+            .collision_geometry(1957)
+            .unwrap()
+            .triangles
+            .is_empty());
     }
 
     #[test]
@@ -895,7 +967,9 @@ mod tests {
         for id in [141, 244, 464, 961, 1957] {
             assert!(spatial.iter().any(|s| s.id == id));
         }
-        assert!(spatial.iter().all(|s| raw.iter().any(|r| r.id == s.id && r.bounds_min == s.bounds_min && r.bounds_max == s.bounds_max)));
+        assert!(spatial.iter().all(|s| raw.iter().any(|r| r.id == s.id
+            && r.bounds_min == s.bounds_min
+            && r.bounds_max == s.bounds_max)));
     }
     #[test]
     #[ignore = "requires original installed game assets"]

@@ -33,13 +33,13 @@ enum Op {
 include!("audio_environment_bank_program.rs");
 #[derive(Clone)]
 pub struct EnvironmentBankController {
-    bank: Vec<u8>,
+    bank: std::sync::Arc<[u8]>,
     data: Vec<u8>,
-    initial: Vec<u8>,
+    initial: std::sync::Arc<[u8]>,
     players: [usize; 1],
     voices: [EnvironmentBankVoice; 1],
     shutdown: bool,
-    durations_ms: Vec<i32>,
+    durations_ms: std::sync::Arc<[i32]>,
     remaining_ms: i32,
     elapsed_ms: i32,
 }
@@ -55,6 +55,11 @@ fn fingerprint(bytes: &[u8]) -> u64 {
 }
 impl EnvironmentBankController {
     pub fn new(bank: &[u8]) -> Result<Self, String> {
+        Self::load(bank).map(|(graph, _)| graph)
+    }
+    pub(crate) fn load(
+        bank: &[u8],
+    ) -> Result<(Self, Vec<crate::audio_assets::BankSample>), String> {
         if bank.get(..4) != Some(b"ABKC") || word(bank, 0x1c) != Some(0x5c) {
             return Err("Unsupported environmental ABKC".into());
         }
@@ -88,23 +93,26 @@ impl EnvironmentBankController {
         let initial = bank[0x2a0..0x554].to_vec();
         let samples = crate::audio_assets::decode_abk(bank)?;
         let mut durations_ms = vec![0; 172];
-        for sample in samples {
+        for sample in &samples {
             if sample.index < durations_ms.len() && sample.sample_rate != 0 {
                 durations_ms[sample.index] =
                     Self::round(sample.pcm.len() as f32 * 1000. / sample.sample_rate as f32);
             }
         }
-        Ok(Self {
-            bank: bank.to_vec(),
-            data: initial.clone(),
-            initial,
-            players: [0x194],
-            voices: [EnvironmentBankVoice::default()],
-            shutdown: false,
-            durations_ms,
-            remaining_ms: 0,
-            elapsed_ms: 0,
-        })
+        Ok((
+            Self {
+                bank: bank.into(),
+                data: initial.clone(),
+                initial: initial.into(),
+                players: [0x194],
+                voices: [EnvironmentBankVoice::default()],
+                shutdown: false,
+                durations_ms: durations_ms.into(),
+                remaining_ms: 0,
+                elapsed_ms: 0,
+            },
+            samples,
+        ))
     }
     pub fn reset(&mut self) {
         self.data.copy_from_slice(&self.initial);

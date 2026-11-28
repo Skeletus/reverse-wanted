@@ -1,7 +1,20 @@
 //! Standalone application loop extracted without changing step order or input policy.
-use nfsmw_render::{Driver,DrivingInput,Options,Scene,Renderer,Result,profile,validate_driving_frame};
-use std::{collections::VecDeque,sync::{Arc,Mutex},fs,io::Write};
-use winit::{dpi::PhysicalSize,event::{Event,WindowEvent,ElementState},event_loop::{EventLoop,ControlFlow},keyboard::{KeyCode,PhysicalKey},window::WindowBuilder};
+use nfsmw_render::{
+    profile, validate_driving_frame, Driver, DrivingInput, Options, Renderer, Result, Scene,
+};
+use std::{
+    collections::VecDeque,
+    fs,
+    io::Write,
+    sync::{Arc, Mutex},
+};
+use winit::{
+    dpi::PhysicalSize,
+    event::{ElementState, Event, WindowEvent},
+    event_loop::{ControlFlow, EventLoop},
+    keyboard::{KeyCode, PhysicalKey},
+    window::WindowBuilder,
+};
 #[derive(Default)]
 struct HeldDrivingKeys {
     held: std::collections::HashSet<KeyCode>,
@@ -107,7 +120,11 @@ pub fn run_driving<D: Driver>(
     {
         let _span = profile::span("startup.drain_stream_uploads");
         while renderer.has_pending_uploads() {
-            driver.sectors_ready(&renderer.pump_stream_uploads()?);
+            let completed = renderer.pump_stream_uploads()?;
+            if !completed.is_empty() {
+                driver.sectors_ready(&completed);
+                renderer.scene_updates(driver.residency_scene_updates())?;
+            }
         }
     }
     renderer.driving_frame(&driver.frame())?;
@@ -160,14 +177,26 @@ pub fn run_driving<D: Driver>(
                         let mut steps=0;
                         let physics_span=profile::span("frame.physics");
                         while accumulator+1e-10>=DT && steps<12 {
-                            let input=if scripted || profile_input.as_deref()==Some("scripted") { scripted_input(step) } else if profile_input.as_deref()==Some("idle") { DrivingInput::default() } else { held.input() };
+                            let input = if scripted || profile_input.as_deref() == Some("scripted") {
+                                scripted_input(step)
+                            } else if profile_input.as_deref() == Some("stress") {
+                                scripted_input(step % 1560)
+                            } else if profile_input.as_deref() == Some("idle") {
+                                DrivingInput::default()
+                            } else {
+                                held.input()
+                            };
                             driver.step(input,DT as f32); step+=1; steps+=1; accumulator=(accumulator-DT).max(0.0);
                             if let Some(log)=&mut telemetry { let _span=profile::span("telemetry.write"); writeln!(log,"step={step} t={:.6} input={input:?} {}",step as f64*DT,driver.telemetry())?; }
                         }
                         drop(physics_span);
                         if steps==12 { dropped_ms+=accumulator*1000.0; accumulator=0.0; }
                         { let _span=profile::span("frame.scene_updates"); renderer.scene_updates(driver.take_scene_updates())?; }
-                        driver.sectors_ready(&renderer.pump_stream_uploads()?);
+                        let completed = renderer.pump_stream_uploads()?;
+                        if !completed.is_empty() {
+                            driver.sectors_ready(&completed);
+                            renderer.scene_updates(driver.residency_scene_updates())?;
+                        }
                         // Original663d30 ->642e60 ->64a680 updates the camera
                         // once with scheduler duration after the physics batch.
                         // Use admitted simulated duration, not wall time/stalls.
@@ -177,7 +206,7 @@ pub fn run_driving<D: Driver>(
                         { let _span=profile::span("frame.driving_upload"); renderer.driving_frame(&frame)?; renderer.hud_frame(driver.hud_frame()); }
                         window.set_title(&format!("{} | {:.0} km/h | WASD/arrows · Q/E shifts · Space handbrake · R reset · F12 capture | {}{}",options.title,frame.speed_kmh,driver.status(),if !focused&&!scripted {" | PAUSED"} else {""}));
                         match renderer.render() {
-                            Ok(()) => {},
+                            Ok(()) => driver.rendered_props(&renderer.rendered_props()),
                             Err(wgpu::SurfaceError::Lost|wgpu::SurfaceError::Outdated)=>renderer.resize(window.inner_size()),
                             Err(wgpu::SurfaceError::Timeout)=>{},
                             Err(wgpu::SurfaceError::OutOfMemory)=>return Err("GPU out of memory".into()),
@@ -208,4 +237,3 @@ pub fn run_driving<D: Driver>(
     }
     Ok(())
 }
-

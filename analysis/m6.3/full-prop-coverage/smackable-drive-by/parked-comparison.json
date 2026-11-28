@@ -1,0 +1,157 @@
+{
+  "schema": "rigidbodyspecs 7c90bb38",
+  "smackable": {
+    "key": "ce70d7db",
+    "layout_file_offset": 66992
+  },
+  "parked": {
+    "key": "4def9a87",
+    "layout_file_offset": 68080
+  },
+  "different_fields": {
+    "DRAG": {
+      "offset": "0x10",
+      "smackable": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "parked": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "schema_key": "f9f0f071",
+      "schema_layout_offset": "0x10"
+    },
+    "GROUND_ELASTICITY": {
+      "offset": "0x40",
+      "smackable": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parked": [
+        0.20000000298023224,
+        0.10000000149011612,
+        0.20000000298023224
+      ],
+      "schema_key": "97ed84dd",
+      "schema_layout_offset": "0x40"
+    },
+    "DRAG_ANGULAR": {
+      "offset": "0x60",
+      "smackable": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "parked": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "schema_key": "1ad92dda",
+      "schema_layout_offset": "0x60"
+    },
+    "OBJ_FRICTION": {
+      "offset": "0xc8",
+      "smackable": [
+        0.3499999940395355,
+        0.23000000417232513
+      ],
+      "parked": [
+        0.0,
+        0.0
+      ],
+      "schema_key": "e1a55d9b",
+      "schema_layout_offset": "0xc0"
+    },
+    "GROUND_FRICTION": {
+      "offset": "0xe8",
+      "smackable": [
+        0.30000001192092896,
+        0.15000000596046448
+      ],
+      "parked": [
+        0.5,
+        0.5
+      ],
+      "schema_key": "3fb1b342",
+      "schema_layout_offset": "0xe0"
+    },
+    "GRAVITY": {
+      "offset": "0xf0",
+      "smackable": [
+        -13.0
+      ],
+      "parked": [
+        -20.0
+      ],
+      "schema_key": "07a7e841",
+      "schema_layout_offset": "0xf0"
+    }
+  },
+  "other_different_bytes_in_0x101": [],
+  "registrations": {
+    "XO_CarbodyA_1b_00": 69,
+    "XO_CarbodyB_1b_00": 62,
+    "XO_Minivan_1b_00": 69
+  },
+  "pairs": {
+    "CarbodyA": {
+      "solid": "6176e89b",
+      "collision": "8cea9685",
+      "passing_parts": [
+        [
+          4,
+          "17b5dc36",
+          "90c07483",
+          1
+        ]
+      ]
+    },
+    "CarbodyB": {
+      "solid": "ae71255c",
+      "collision": "15bbceb9",
+      "passing_parts": [
+        [
+          4,
+          "9d129177",
+          "90c07483",
+          1
+        ]
+      ]
+    },
+    "Minivan": {
+      "solid": "11839388",
+      "collision": "dcfe6004",
+      "passing_parts": [
+        [
+          4,
+          "d4be26d3",
+          "90c07483",
+          1
+        ],
+        [
+          10,
+          "06725e45",
+          "89b6d9fa",
+          0
+        ],
+        [
+          11,
+          "06725e46",
+          "89b6d9fa",
+          1
+        ]
+      ]
+    }
+  },
+  "part_columns": [
+    "action ordinal",
+    "child solid",
+    "child smackable attribute",
+    "whole-source teardown word"
+  ]
+}

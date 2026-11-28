@@ -78,9 +78,27 @@ pub fn run() -> Result<(), Box<dyn Error>> {
                 options.capture_dir = Some(args.next().ok_or("--capture-dir needs path")?.into())
             }
             Some("--self-test") => scripted = true,
-            Some("--ground-neighbor-scenario") => { ground_neighbors = Some(args.next().ok_or("--ground-neighbor-scenario needs directory")?.into()); },
-            Some("--ground-contract-scenarios") => { ground_contract = Some(args.next().ok_or("--ground-contract-scenarios needs directory")?.into()); },
-            Some("--ground-scenarios") => { ground_scenarios = Some(args.next().ok_or("--ground-scenarios needs directory")?.into()); },
+            Some("--ground-neighbor-scenario") => {
+                ground_neighbors = Some(
+                    args.next()
+                        .ok_or("--ground-neighbor-scenario needs directory")?
+                        .into(),
+                );
+            }
+            Some("--ground-contract-scenarios") => {
+                ground_contract = Some(
+                    args.next()
+                        .ok_or("--ground-contract-scenarios needs directory")?
+                        .into(),
+                );
+            }
+            Some("--ground-scenarios") => {
+                ground_scenarios = Some(
+                    args.next()
+                        .ok_or("--ground-scenarios needs directory")?
+                        .into(),
+                );
+            }
             Some("--no-audio") => audio_enabled = false,
             Some("--audio-scenarios") => {
                 audio_scenarios = Some(
@@ -165,26 +183,55 @@ pub fn run() -> Result<(), Box<dyn Error>> {
             }
             Some("--rosewood" | "--rockport") => rockport = true,
             Some("--rockport-stream-captures") => {
-                rockport_stream_captures = Some(args.next().ok_or("--rockport-stream-captures needs directory")?.into());
+                rockport_stream_captures = Some(
+                    args.next()
+                        .ok_or("--rockport-stream-captures needs directory")?
+                        .into(),
+                );
             }
             Some("--map-fidelity-checkpoints") => {
-                let checkpoints = args.next().ok_or("--map-fidelity-checkpoints needs TSV")?.into();
-                let directory = args.next().ok_or("--map-fidelity-checkpoints needs directory")?.into();
+                let checkpoints = args
+                    .next()
+                    .ok_or("--map-fidelity-checkpoints needs TSV")?
+                    .into();
+                let directory = args
+                    .next()
+                    .ok_or("--map-fidelity-checkpoints needs directory")?
+                    .into();
                 map_fidelity_checkpoints = Some((checkpoints, directory));
             }
             Some("--rockport-boundary-seams") => {
-                rockport_boundary_seams = Some(args.next().ok_or("--rockport-boundary-seams needs directory")?.into());
+                rockport_boundary_seams = Some(
+                    args.next()
+                        .ok_or("--rockport-boundary-seams needs directory")?
+                        .into(),
+                );
             }
             Some("--rockport-seams") => {
-                rockport_seams = Some(args.next().ok_or("--rockport-seams needs directory")?.into());
+                rockport_seams = Some(
+                    args.next()
+                        .ok_or("--rockport-seams needs directory")?
+                        .into(),
+                );
             }
             Some("--rockport-sector-capture") => {
-                let id = args.next().ok_or("--rockport-sector-capture needs ID")?.to_string_lossy().parse()?;
-                let dir = args.next().ok_or("--rockport-sector-capture needs directory")?.into();
+                let id = args
+                    .next()
+                    .ok_or("--rockport-sector-capture needs ID")?
+                    .to_string_lossy()
+                    .parse()?;
+                let dir = args
+                    .next()
+                    .ok_or("--rockport-sector-capture needs directory")?
+                    .into();
                 rockport_capture = Some((id, dir));
             }
             Some("--rockport-validation") => {
-                rockport_validation = Some(args.next().ok_or("--rockport-validation needs directory")?.into());
+                rockport_validation = Some(
+                    args.next()
+                        .ok_or("--rockport-validation needs directory")?
+                        .into(),
+                );
             }
             Some("--validate-route") => {
                 route = Some(args.next().ok_or("--validate-route needs TSV path")?.into());
@@ -222,7 +269,12 @@ pub fn run() -> Result<(), Box<dyn Error>> {
     let root = root.ok_or("set NFS_MW_ROOT or pass --game-root")?;
     if let Some((checkpoints, destination)) = map_fidelity_checkpoints {
         check_capture_path(&root, &destination)?;
-        return rockport_validation::fidelity_checkpoints(&root, &destination, &checkpoints, options);
+        return rockport_validation::fidelity_checkpoints(
+            &root,
+            &destination,
+            &checkpoints,
+            options,
+        );
     }
     if let Some(destination) = rockport_stream_captures {
         check_capture_path(&root, &destination)?;

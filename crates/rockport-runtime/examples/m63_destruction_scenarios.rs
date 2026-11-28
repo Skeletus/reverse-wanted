@@ -113,7 +113,9 @@ fn main() -> Result<()> {
         .find(|p| p.destruction.is_some())
         .ok_or("original storefront absent")?;
     let origin = source.original_pose.transform_point3(Vec3::ZERO);
-    let center = source.original_pose.transform_point3(source.local_center);
+    let center = source
+        .original_pose
+        .transform_point3(source.placed_center());
     let mut toward = source.original_pose.transform_vector3(Vec3::Z) * side;
     toward.y = 0.;
     toward = toward.normalize();

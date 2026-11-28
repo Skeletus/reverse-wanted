@@ -8,9 +8,9 @@ pub mod huff;
 pub mod jdlz;
 pub mod mesh;
 pub mod plain_tpk;
-pub mod props;
-pub mod prop_sequence;
 pub mod prop_hierarchy;
+pub mod prop_sequence;
+pub mod props;
 pub mod scenery;
 pub mod texture;
 

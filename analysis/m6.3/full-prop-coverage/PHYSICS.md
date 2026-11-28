@@ -1,0 +1,39 @@
+# Per-resource simulation contract
+
+The generic movable extension admits original registrations through resource contracts rather than a list of visual names. `PropKind::GenericMovable` is an engine implementation grouping, not a newly asserted original taxonomy.
+
+Admission requires the same first 20 bytes of the recovered cone owner layout (including sequence `f028f877`), or the separately verified all-zero no-controller header, positive original mass, zero fixed-contact release, a valid original response Boolean followed by lifecycle bytes `[1,0,0]`, inherited full RigidBody selection, the recovered `rigidbodyspecs/smackable` gravity and contact coefficient profile, positive inherited inertia multipliers, and one original unrotated/untranslated box record with flags `40`, no children, and valid dimensions. Original handle identity, scene, transform and registration quaternion must agree. Scaled, sheared, hidden, compound or differing behavior profiles remain unsupported rather than receiving a fallback collider.
+
+This reuses the existing provisional contact solver; it does not claim original contact or sleep parity. It retains mass, center, extent, gravity and doubled cuboid inertia from original data. The original response Boolean selects vehicle-unaffected or two-way interaction. All original cone/pylon registrations retain vehicle-unaffected response; the separately recovered pop-machine and dumpster profiles use two-way response. Their original mass is 150 and 200 respectively; they are not assigned cone behavior. Existing storefront behavior remains independently gated.
+
+The original 284 unit-scale cone/pylon registrations retain their existing admission and response. Ten original scaled cone/pylon placements remain rendered through scenery with unsupported simulation. Inertia is `(mass / 12) * 2 * (sum of other squared full dimensions) * native multiplier`, retaining the engine's native factor rather than substituting physical textbook assumptions.
+
+## Water and crash barrels
+
+Exact registration joins identify `smackable/crsh_barrel` (`66e51513`): 405 `XO_CrashBarrelA_1b_00` and 10 `XO_WaterBarrelA_1b_00` registrations. The collection is at attributes file offset 409032; merged layout at 117096. Mass is 700, fixed-contact release is 10000, and bytes at +1c are `[1,1,0,0]`. The pin transition must be honored before applying unpinned vehicle-unaffected behavior.
+
+These are admitted through their own original contract, not as cones. Intact immediate children carry `0x60` and are excluded by the native child filter; root flags do not admit a primitive, so `6a6e30` selects the verified original bounds-box fallback. Crash fragments separately use their own child boxes and mask channels. Their tail data supplies 13 body and seven lid terrain probes; it is not an unresolved convex mesh. The host solver retains this separation rather than flattening every record. See BARREL-COLLISION.md.
+
+The source starts pinned with threshold 10000. Strict approaching momentum releases it once and dispatches the eight-action sequence. Crash binds lid mass 700 and body mass 100, both unpinned with original gravity -13. Only successful flagged body creation hides the intact source. Water lacks a hierarchy, so native fragment guards fail without spawning or hiding it; its effect still resolves. The four original water emitters use their own profiles/textures and acceleration branch. Collision timing, numerical behavior and original-game trajectories remain host approximations, not measured parity.
+
+All known water placements are in disk sectors 944, 962, 1053 and 2048. A concrete renderer-space example in sector 2048, scene 2008, ordinal 31 is `[469.98856,125.52541,-637.81818]`; original solid key `193de0f2`, alternate LOD `193e6d53`. The corresponding native physics position is `[-637.81818,125.52541,469.98856]`. These coordinates are source observations, not a safe vehicle spawn point.
+
+## Remaining fidelity limits
+
+No matched original-game recordings or impact measurements were supplied or created in this pass. Native prop/world primitive admission, friction/damping, all sleep/wake thresholds, count-pressure SimpleRigidBody downgrades, all pin transitions and arbitrary animation/destruction programs are not established merely by shared resource layout. Render and streaming support do not count as physical parity. Runtime audit export is the authoritative list of currently admitted placements.
+
+## Expansion result
+
+The read-only export admits 2,147 placements: the original 284 cone/pylon placements, 1,446 additional generic movables, 415 barrels and two existing storefronts. Generic movables span 38 attribute/collision pairs; total admitted pairs including barrels and the baseline is 43. Five no-controller pairs add 78 placements (see followup/NON-BARREL-BLOCKERS.md). Counts: 495 pylons (`eb88e132`), 268 campus chairs (`be35a64a`), 93 crate/spool/crushed-box placements (`786ef95d`), 39 sandwich boards (`9663ad06`), 27 portable toilets (`61f84e5c`), 17 squeegee stands (`bf0394cc`), 17 original scenery golf carts (`e081e645`, no traffic AI), 14 cardboard boxes (`e431296c`), 94 pop machines (`13750f5f`), 149 dumpsters/bins (`b50963ea`), four bridge gates (`6def88cd`), and ten planter palms (`93e91d61`). Their admission follows the shared original contract, not these descriptive names.
+
+Generic inertia multipliers are converted from native to renderer axes before the inertia product; nonfinite or nonpositive results are rejected. Installed lifecycle tests cover every admitted generic attribute/collision pair for pose restoration, zeroed reset motion and body release/reload across residency transitions. Controlled BMW impacts and workspace results are recorded separately in VALIDATION.md.
+
+## Third admission pass: two-way profiles and large original boxes
+
+A review separated missing evidence from inherited cone-only limits. The pop-machine and dumpster records have the same generic sequence, zero release threshold, full-body selection and rigidbodyspecs as the other admitted profiles; their false response Boolean is recovered two-way behavior, not an unsupported format. These 243 unit-scale placements use the existing passive two-way solver. The installed resource test checks finite response, conservation of linear momentum and no added kinetic energy across centered/lateral impacts at 20, 60, 120 and 180 km/h. This isolated passivity fixture uses original prop data and a declared synthetic 1300-unit vehicle box; full BMW scenarios are exported separately.
+
+The earlier 2-metre half-extent bound was a cone-specific compatibility guard, not a native shape limit. It remains unchanged for the cone reader. Generic single-box decoding now permits the positive signed-short millimetre range while retaining all primitive-flag and child checks. Four bridge gates (native half extents `[0.050,0.299,4.028]`) and ten unit-scale planter palms (`[1.336,2.942,1.331]`) are consequently admitted. Sixteen scaled palms and two scaled dumpsters remain unsupported due to the original nonunit-quaternion/scaling contract, not because they are omitted from discovery.
+
+## Ordinary compound tire piles
+
+The verified no-controller profile also applies to 141 tire-pile registrations, attribute `89b6d9fa` / collision `761d32e0`. Separate compound source metadata selects four immediate child boxes with original world/dynamic masks and 32 terrain probes. Excluded marker/fragment child records are not flattened into the collider. Body mass 100, center/inertia, vehicle-unaffected response and original poses remain source-derived; there is no barrel pin or destruction sequence. `followup/TIRE-PILE-ADMISSION.md` records complete resource framing and transform screening. The same runtime solver and reset/residency path now consume this metadata.

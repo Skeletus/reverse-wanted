@@ -1,0 +1,219 @@
+{
+  "source_video": "video-gameplay/gameplay-video.mp4",
+  "source_sha256": "04cf05f9a613f525165af122560e360d3b3e593bef2c7421bc1b68b05b4c8a8a",
+  "source_fps": 30,
+  "reference_intervals_s": [
+    [
+      62.8,
+      65.467
+    ],
+    [
+      220.6,
+      221.7
+    ]
+  ],
+  "fixture": "m63_props_capture <fresh-output> 165 38 --telemetry-only --registration <id>",
+  "original_pose_identification": "Best asset-neighborhood match among 86 Speed35 placements. Original recording has no world-coordinate telemetry.",
+  "host_conditions": {
+    "initial_speed_kmh": 38,
+    "fixed_dt_seconds": 0.008333333333333333,
+    "ticks": 360,
+    "source": "original Rockport sector 165",
+    "replay_of_original_inputs": false
+  },
+  "comparison_type": "recorded qualitative behavior and separate direct rebuilt contacts",
+  "results": [
+    {
+      "model": "XS_Speed35_1b_00",
+      "id": 170736224,
+      "handle": 9924,
+      "scene": 125,
+      "placement": 95,
+      "pair": [
+        "0x014a1c7d",
+        "0xc5c264c8"
+      ],
+      "distance_from_speed35_m": 0.0,
+      "initial_velocity_renderer": [
+        -0.0,
+        0.0,
+        -10.555556
+      ],
+      "first_hit_tick": 2,
+      "max_displacement_m": 3.3219163,
+      "initial_up_axis_tilt_deg": 0.0,
+      "max_up_axis_tilt_deg": 88.358,
+      "up_axis_tilt_plus_0_3_seconds": 45.324,
+      "up_axis_tilt_plus_0_5_seconds": 63.027,
+      "fixture": "speed35-current"
+    },
+    {
+      "model": "XO_NewspaperBoxRed_1b_M",
+      "id": 170735904,
+      "handle": 9839,
+      "scene": 125,
+      "placement": 73,
+      "pair": [
+        "0x97324dad",
+        "0x159c4421"
+      ],
+      "distance_from_speed35_m": 3.8,
+      "initial_velocity_renderer": [
+        -0.0,
+        0.0,
+        -10.555556
+      ],
+      "first_hit_tick": 2,
+      "max_displacement_m": 8.625541,
+      "initial_up_axis_tilt_deg": 0.0,
+      "max_up_axis_tilt_deg": 120.026,
+      "up_axis_tilt_plus_0_3_seconds": 5.859,
+      "up_axis_tilt_plus_0_5_seconds": 27.88,
+      "fixture": "red-box-reconstruction"
+    },
+    {
+      "model": "XO_NewspaperBoxBlue_1b_",
+      "id": 170735840,
+      "handle": 9840,
+      "scene": 125,
+      "placement": 66,
+      "pair": [
+        "0x97324dad",
+        "0x23cb1786"
+      ],
+      "distance_from_speed35_m": 4.43,
+      "initial_velocity_renderer": [
+        -0.0,
+        0.0,
+        -10.555556
+      ],
+      "first_hit_tick": 2,
+      "max_displacement_m": 9.636423,
+      "initial_up_axis_tilt_deg": 0.0,
+      "max_up_axis_tilt_deg": 91.917,
+      "up_axis_tilt_plus_0_3_seconds": 3.251,
+      "up_axis_tilt_plus_0_5_seconds": 24.01,
+      "fixture": "blue-box-reconstruction"
+    },
+    {
+      "model": "XO_NewspaperBoxJF_1b_00",
+      "id": 170736160,
+      "handle": 9835,
+      "scene": 125,
+      "placement": 77,
+      "pair": [
+        "0x97324dad",
+        "0x14a9e0b3"
+      ],
+      "distance_from_speed35_m": 3.215,
+      "initial_velocity_renderer": [
+        -0.0,
+        0.0,
+        -10.555556
+      ],
+      "first_hit_tick": 2,
+      "max_displacement_m": 4.598863,
+      "initial_up_axis_tilt_deg": 0.0,
+      "max_up_axis_tilt_deg": 90.231,
+      "up_axis_tilt_plus_0_3_seconds": 4.06,
+      "up_axis_tilt_plus_0_5_seconds": 20.983,
+      "fixture": "cream-box-reconstruction"
+    },
+    {
+      "model": "XO_TrashCanA_1b_00",
+      "id": 170735264,
+      "handle": 9849,
+      "scene": 125,
+      "placement": 32,
+      "pair": [
+        "0x47cc52b6",
+        "0xa170506d"
+      ],
+      "distance_from_speed35_m": 5.742,
+      "initial_velocity_renderer": [
+        -0.0,
+        0.0,
+        -10.555556
+      ],
+      "first_hit_tick": 2,
+      "max_displacement_m": 11.794241,
+      "initial_up_axis_tilt_deg": 0.0,
+      "max_up_axis_tilt_deg": 3.467,
+      "up_axis_tilt_plus_0_3_seconds": 2.069,
+      "up_axis_tilt_plus_0_5_seconds": 2.048,
+      "fixture": "brown-bin-reconstruction"
+    },
+    {
+      "model": "XO_MailBox_1b_MK_00",
+      "id": 170736096,
+      "handle": 9836,
+      "scene": 125,
+      "placement": 76,
+      "pair": [
+        "0x97324dad",
+        "0x984bbc25"
+      ],
+      "distance_from_speed35_m": 1.993,
+      "initial_velocity_renderer": [
+        -0.0,
+        0.0,
+        -10.555556
+      ],
+      "first_hit_tick": 2,
+      "max_displacement_m": 3.696992,
+      "initial_up_axis_tilt_deg": 0.0,
+      "max_up_axis_tilt_deg": 18.192,
+      "up_axis_tilt_plus_0_3_seconds": 7.959,
+      "up_axis_tilt_plus_0_5_seconds": 15.29,
+      "fixture": "mailbox-reconstruction"
+    },
+    {
+      "model": "XO_GarbageBagA_1a_00",
+      "id": 170735968,
+      "handle": 9838,
+      "scene": 125,
+      "placement": 74,
+      "pair": [
+        "0xd96c718e",
+        "0xe53d9ab1"
+      ],
+      "distance_from_speed35_m": 6.595,
+      "initial_velocity_renderer": [
+        -0.0,
+        0.0,
+        -10.555556
+      ],
+      "first_hit_tick": 2,
+      "max_displacement_m": 12.106246,
+      "initial_up_axis_tilt_deg": 0.0,
+      "max_up_axis_tilt_deg": 3.471,
+      "up_axis_tilt_plus_0_3_seconds": 2.021,
+      "up_axis_tilt_plus_0_5_seconds": 2.054,
+      "fixture": "bag-a-reconstruction"
+    },
+    {
+      "model": "XO_GarbageBagA_1a_00",
+      "id": 170736032,
+      "handle": 9837,
+      "scene": 125,
+      "placement": 75,
+      "pair": [
+        "0xd96c718e",
+        "0xe53d9ab1"
+      ],
+      "distance_from_speed35_m": 5.863,
+      "initial_velocity_renderer": [
+        -0.0,
+        0.0,
+        -10.555556
+      ],
+      "first_hit_tick": 3,
+      "max_displacement_m": 11.041948,
+      "initial_up_axis_tilt_deg": 107.182,
+      "max_up_axis_tilt_deg": 111.961,
+      "up_axis_tilt_plus_0_3_seconds": 105.894,
+      "up_axis_tilt_plus_0_5_seconds": 77.081,
+      "fixture": "bag-b-reconstruction"
+    }
+  ]
+}
