@@ -146,7 +146,7 @@ impl<'a> Attributes<'a> {
     }
 }
 
-fn collision_model(b: &[u8], key: u32) -> Result<([i16; 3], usize, usize, usize)> {
+pub(crate) fn collision_model(b: &[u8], key: u32) -> Result<([i16; 3], usize, usize, usize)> {
     if b.len() > 64 * 1024 * 1024 {
         return Err("native collision container too large".into());
     }
@@ -204,9 +204,40 @@ fn signed_word(b: &[u8], offset: usize) -> Result<i16> {
     Ok(i16::from_le_bytes(region(b, offset, 2)?.try_into()?))
 }
 
+pub(crate) fn fifth_wheel(
+    global: &[u8],
+    first: usize,
+    count: usize,
+    flag: u16,
+) -> Result<Vec3> {
+    // 0x6718f0 filters direct children by 5THWHEEL and tractor/trailer role.
+    let parent = region(global, first, 0x30)?;
+    let start = usize::try_from(signed_word(parent, 0x1e)?)?;
+    let end = start + usize::from(parent[0x16]);
+    if end > count {
+        return Err("fifth-wheel child list outside model".into());
+    }
+    let mut point = None;
+    for child in start..end {
+        let record = region(global, first + child * 0x30, 0x30)?;
+        let flags = u16::from_le_bytes(record[14..16].try_into()?);
+        if flags & flag != 0 && word(record, 0x28)? == 0x3c74d344 {
+            let candidate = Vec3::new(
+                signed_word(record, 8)? as f32,
+                signed_word(record, 10)? as f32,
+                signed_word(record, 12)? as f32,
+            ) * 0.001;
+            if point.replace(candidate).is_some() {
+                return Err("ambiguous fifth-wheel child".into());
+            }
+        }
+    }
+    point.ok_or_else(|| "original fifth-wheel child absent".into())
+}
+
 /// 66a730 selects the extra point list by the signed byte at child +0x17.
 /// The BMW's child list is already in body space (66a890 child branch).
-fn ground_probes(model: &[u8], count: usize) -> Result<Vec<Vec3>> {
+pub(crate) fn ground_probes(model: &[u8], count: usize) -> Result<Vec<Vec3>> {
     let parent = region(model, 0, 0x30)?;
     let start = usize::try_from(signed_word(parent, 0x1e)?)?;
     let end = start + usize::from(parent[0x16]);
@@ -251,7 +282,7 @@ fn ground_probes(model: &[u8], count: usize) -> Result<Vec<Vec3>> {
 /// Decode world-contact children only. Raw flag2 maps to runtime flag1;
 /// raw flag1 disables participation and raw flag20 excludes child construction.
 /// The separately registered extra mesh (flag10) is not relabeled a body volume.
-fn world_primitives(b: &[u8], first: usize, count: usize, padding: Vec3) -> Result<Vec<Primitive>> {
+pub(crate) fn world_primitives(b: &[u8], first: usize, count: usize, padding: Vec3) -> Result<Vec<Primitive>> {
     let parent = region(b, first, 0x30)?;
     let child_count = parent[0x16] as usize;
     let child_start = signed_word(parent, 0x1e)?;

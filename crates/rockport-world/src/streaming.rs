@@ -68,16 +68,15 @@ fn prepare(
     scene: Scene,
     collision: nfsmw_formats::collision::CollisionGeometry,
     bounds: &SectorInfo,
-    attributes: &[u8],
+    materials: &crate::ground_materials::GroundMaterials<'_>,
 ) -> Result<PreparedSector, String> {
     let _profile = nfsmw_render::profile::span("stream.prepare_collision");
     let source_bytes = nfsmw_render::scene_payload_bytes(&scene);
     let geometry = surfaces(&scene);
-    let world = Arc::new(crate::ground_world::build(
+    let world = Arc::new(crate::ground_world::build_with_materials(
         collision,
         bounds,
-        attributes,
-        geometry.support,
+        materials,
         geometry.obstacles,
     )?);
     if nfsmw_render::profile::enabled() {
@@ -99,6 +98,7 @@ pub struct Streaming {
     pub props: BTreeMap<u32, Vec<rockport_assets::props::OriginalProp>>,
     editor_mode: bool,
     editor_target: Option<u32>,
+    editor_settled_at: Option<Vec3>,
     picking: BTreeMap<u32, crate::picking::PickSector>,
     inventory: Vec<SectorInfo>,
     visibility: Option<nfsmw_formats::world_visibility::WorldVisibility>,
@@ -134,8 +134,9 @@ impl Streaming {
     pub fn new(root: &Path, initial: Scene) -> Result<Self, String> {
         Self::new_at(root, initial, 141, false)
     }
-    pub fn new_editor(root: &Path, initial: Scene) -> Result<Self, String> {
-        Self::new_at(root, initial, 141, true)
+    pub fn new_editor(root: &Path) -> Result<Self, String> {
+        let loader = SectorLoader::new(root).map_err(|error| error.to_string())?;
+        Self::initialize(root, loader, None, 141, true)
     }
     pub fn new_at(
         root: &Path,
@@ -143,22 +144,48 @@ impl Streaming {
         initial_id: u32,
         editor: bool,
     ) -> Result<Self, String> {
-        let mut loader = SectorLoader::new(root).map_err(|e| e.to_string())?;
+        let loader = SectorLoader::new(root).map_err(|error| error.to_string())?;
+        Self::initialize(root, loader, Some(initial), initial_id, editor)
+    }
+
+    /// Continue streaming from the same decoder that loaded the initial Play sector.
+    pub fn from_loaded_sector(
+        root: &Path,
+        loader: SectorLoader,
+        initial: Scene,
+        initial_id: u32,
+    ) -> Result<Self, String> {
+        Self::initialize(root, loader, Some(initial), initial_id, false)
+    }
+
+    fn initialize(
+        root: &Path,
+        mut loader: SectorLoader,
+        initial: Option<Scene>,
+        initial_id: u32,
+        editor: bool,
+    ) -> Result<Self, String> {
+        let _profile = nfsmw_render::profile::span("stream.initialize");
         // Register authored scenery, not a hand-built geographic district mask.
         // File ranges, placements and supported geometry remain checked by the loader.
         let inventory = loader.streaming_inventory().map_err(|e| e.to_string())?;
-        let visibility = nfsmw_formats::world_visibility::WorldVisibility::parse(
-            &std::fs::read(root.join("TRACKS/L2RA.BUN")).map_err(|e| e.to_string())?,
-        )
-        .map_err(|e| e.to_string())?;
-        let scene_owners = loader.scene_owners().map_err(|e| e.to_string())?;
-        let region_disks = visibility
-            .regions
-            .iter()
-            .filter_map(|r| scene_owners.get(&u32::from(r.id)))
-            .flatten()
-            .copied()
-            .collect();
+        let (visibility, scene_owners, region_disks) = if editor {
+            (None, HashMap::new(), HashSet::new())
+        } else {
+            let visibility = nfsmw_formats::world_visibility::WorldVisibility::parse(
+                &std::fs::read(root.join("TRACKS/L2RA.BUN")).map_err(|e| e.to_string())?,
+            )
+            .map_err(|e| e.to_string())?;
+            let scene_owners = loader.scene_owners().map_err(|e| e.to_string())?;
+            let region_disks = visibility
+                .regions
+                .iter()
+                .filter_map(|r| scene_owners.get(&u32::from(r.id)))
+                .flatten()
+                .copied()
+                .collect();
+            (Some(visibility), scene_owners, region_disks)
+        };
         if !inventory.iter().any(|s| s.id == initial_id) {
             return Err("Rockport inventory must include initial sector 141".into());
         }
@@ -169,23 +196,37 @@ impl Streaming {
         }) {
             return Err("invalid Rockport scenery bounds".into());
         }
-        if nfsmw_render::scene_payload_bytes(&initial) > RESIDENT_BYTES {
-            return Err("initial sector exceeds residency budget".into());
-        }
         let (commands, rx) = mpsc::channel();
         let (tx, results) = mpsc::sync_channel(1);
         let attributes =
             std::fs::read(root.join("GLOBAL/ATTRIBUTES.BIN")).map_err(|e| e.to_string())?;
-        let initial_collision = loader
-            .collision_geometry(initial_id)
-            .map_err(|e| e.to_string())?;
+        let (initial, collision) = match initial {
+            Some(scene) => (
+                scene,
+                loader
+                    .collision_geometry(initial_id)
+                    .map_err(|e| e.to_string())?,
+            ),
+            None => {
+                let ((scene, _, _), collision) = loader
+                    .load_with_collision(initial_id)
+                    .map_err(|e| e.to_string())?;
+                (scene, collision)
+            }
+        };
+        if nfsmw_render::scene_payload_bytes(&initial) > RESIDENT_BYTES {
+            return Err("initial sector exceeds residency budget".into());
+        }
         let initial_pick = editor.then(|| crate::picking::PickSector::new(&initial));
-        let initial_prepared = prepare(
-            initial.clone(),
-            initial_collision,
+        let materials = crate::ground_materials::GroundMaterials::new(&attributes)
+            .map_err(|error| error.to_string())?;
+        let initial = prepare(
+            initial,
+            collision,
             inventory.iter().find(|s| s.id == initial_id).unwrap(),
-            &attributes,
+            &materials,
         )?;
+        drop(materials);
         let worker_inventory = inventory.clone();
         let initial_props = loader
             .load_prop_registrations(initial_id)
@@ -193,6 +234,8 @@ impl Streaming {
         thread::Builder::new()
             .name("rockport-assets".into())
             .spawn(move || {
+                let materials = crate::ground_materials::GroundMaterials::new(&attributes)
+                    .map_err(|error| error.to_string());
                 while let Ok(id) = rx.recv() {
                     nfsmw_render::profile::event("stream.load.begin", format!("sector={id}"));
                     let _load_profile = nfsmw_render::profile::span("stream.worker.load");
@@ -201,10 +244,15 @@ impl Streaming {
                             .iter()
                             .find(|s| s.id == id)
                             .ok_or("collision outside registered sectors")?;
-                        let scene = loader.load(id).map_err(|e| e.to_string())?.0;
-                        let collision = loader.collision_geometry(id).map_err(|e| e.to_string())?;
+                        let ((scene, _, _), collision) =
+                            loader.load_with_collision(id).map_err(|e| e.to_string())?;
                         let pick = editor.then(|| crate::picking::PickSector::new(&scene));
-                        let mut result = prepare(scene, collision, bounds, &attributes)?;
+                        let mut result = prepare(
+                            scene,
+                            collision,
+                            bounds,
+                            materials.as_ref().map_err(Clone::clone)?,
+                        )?;
                         result.props = loader
                             .load_prop_registrations(id)
                             .map_err(|e| e.to_string())?;
@@ -224,24 +272,28 @@ impl Streaming {
             })
             .map_err(|e| e.to_string())?;
         let mut sizes = BTreeMap::new();
-        sizes.insert(initial_id, nfsmw_render::scene_payload_bytes(&initial));
+        sizes.insert(initial_id, initial.source_bytes);
         let mut resident = BTreeMap::new();
-        let initial = initial_prepared;
         resident.insert(initial_id, initial.world);
         Ok(Self {
             props: BTreeMap::from([(initial_id, initial_props)]),
             editor_mode: editor,
             editor_target: None,
+            editor_settled_at: None,
             picking: initial_pick.into_iter().map(|p| (initial_id, p)).collect(),
             inventory,
-            visibility: (!editor).then_some(visibility),
+            visibility,
             scene_owners,
             region_disks,
             active_region: None,
             visibility_history: Vec::new(),
             visible_scenes: None,
             resident,
-            visual_ready: HashSet::from([initial_id]),
+            visual_ready: if editor {
+                HashSet::new()
+            } else {
+                HashSet::from([initial_id])
+            },
             sizes,
             wanted: HashSet::from([initial_id]),
             commands,
@@ -269,10 +321,12 @@ impl Streaming {
         let center =
             (Vec3::from_array(sector.bounds_min) + Vec3::from_array(sector.bounds_max)) * 0.5;
         self.editor_target = Some(id);
+        self.editor_settled_at = None;
         self.failed.remove(&id);
         Some(center)
     }
     pub fn retry_failed(&mut self) {
+        self.editor_settled_at = None;
         self.failed.clear();
         self.error = None;
     }
@@ -463,6 +517,10 @@ impl Streaming {
     /// Residency follows the car; native scene visibility follows the camera.
     pub fn tick_with_view(&mut self, position: Vec3, velocity: Vec3, view: Vec3) -> bool {
         let _profile = nfsmw_render::profile::span("stream.tick");
+        if self.editor_settled_at == Some(position) {
+            return false;
+        }
+        self.editor_settled_at = None;
         let mut changed = false;
         if self.editor_mode
             && self.editor_target.is_some_and(|id| {
@@ -615,6 +673,9 @@ impl Streaming {
                 }
             }
         }
+        if self.editor_mode && self.ready() {
+            self.editor_settled_at = Some(position);
+        }
         changed
     }
     /// Bounds-overlapping sectors; overlaps are reported rather than inventing
@@ -748,6 +809,7 @@ mod tests {
                 props: BTreeMap::new(),
                 editor_mode: false,
                 editor_target: None,
+                editor_settled_at: None,
                 picking: BTreeMap::new(),
                 inventory,
                 visibility: None,
@@ -999,11 +1061,13 @@ mod tests {
         assert!(!region.scene_ids.contains(&1837) && !region.scene_ids.contains(&1877));
         let scene = loader.load(1877).unwrap().0;
         let bounds = stream.inventory.iter().find(|s| s.id == 1877).unwrap();
+        let attributes = std::fs::read(root.join("GLOBAL/ATTRIBUTES.BIN")).unwrap();
+        let materials = crate::ground_materials::GroundMaterials::new(&attributes).unwrap();
         let prepared = super::prepare(
             scene,
             loader.collision_geometry(1877).unwrap(),
             bounds,
-            &std::fs::read(root.join("GLOBAL/ATTRIBUTES.BIN")).unwrap(),
+            &materials,
         )
         .unwrap();
         assert!(prepared.world.ground_contact(position, 2., 3.).is_some());

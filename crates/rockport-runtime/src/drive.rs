@@ -242,7 +242,15 @@ pub fn load_at(
     root: &Path,
     spawn: Option<(Vec3, f32)>,
 ) -> Result<(Scene, Drive, String), Box<dyn Error>> {
-    load_world(root, spawn, rockport_document::SceneKind::Rockport, &[])
+    let loaded = load_world(root, spawn, rockport_document::SceneKind::Rockport, &[])?;
+    Ok((loaded.scene, loaded.driver, loaded.report))
+}
+
+pub(crate) struct LoadedWorld {
+    pub scene: Scene,
+    pub driver: Drive,
+    pub report: String,
+    pub rockport_loader: Option<rockport_assets::sector::SectorLoader>,
 }
 
 pub(crate) fn load_world(
@@ -250,10 +258,12 @@ pub(crate) fn load_world(
     spawn: Option<(Vec3, f32)>,
     kind: rockport_document::SceneKind,
     authored: &[(uuid::Uuid, rockport_assets::props::OriginalProp)],
-) -> Result<(Scene, Drive, String), Box<dyn Error>> {
-    let testing = kind == rockport_document::SceneKind::PropTestingGrounds;
+) -> Result<LoadedWorld, Box<dyn Error>> {
+    let testing = kind != rockport_document::SceneKind::Rockport;
     let attributes = std::fs::read(root.join("GLOBAL/ATTRIBUTES.BIN"))?;
-    let mut loader = rockport_assets::sector::SectorLoader::new(root)?;
+    let mut rockport_loader = (!testing)
+        .then(|| rockport_assets::sector::SectorLoader::new(root))
+        .transpose()?;
     let (mut scene, sector_report, initial_sector, world, camera_obstacles) = if testing {
         let (scene, triangles) = crate::testing_grounds::terrain();
         let mut world = CollisionWorld::new(triangles.clone())?;
@@ -283,6 +293,7 @@ pub(crate) fn load_world(
             false,
         )
     } else {
+        let loader = rockport_loader.as_mut().expect("Rockport asset loader");
         let initial_sector = if let Some((position, _)) = spawn {
             if !position.is_finite() {
                 return Err("spawn position must be finite".into());
@@ -303,13 +314,12 @@ pub(crate) fn load_world(
         } else {
             141
         };
-        let (scene, sector_report, _) = loader.load(initial_sector)?;
+        let ((scene, sector_report, _), collision) = loader.load_with_collision(initial_sector)?;
         let bounds = loader
             .inventory()?
             .into_iter()
             .find(|s| s.id == initial_sector)
             .ok_or("initial sector bounds absent")?;
-        let collision = loader.collision_geometry(initial_sector)?;
         let mut triangles = Vec::new();
         let mut support = Vec::new();
         for m in &scene.meshes {
@@ -416,10 +426,18 @@ pub(crate) fn load_world(
                 || source.kind == rockport_assets::props::PropKind::BreakableGlass
         })
     {
-        props.preload_destruction(
-            root,
-            std::sync::Arc::clone(&loader.prop_catalog().destruction),
-        )?;
+        let destruction = if let Some(loader) = &rockport_loader {
+            loader.prop_catalog().destruction.clone()
+        } else {
+            let track = std::fs::read(root.join("TRACKS/L2RA.BUN"))?;
+            std::sync::Arc::new(
+                rockport_assets::destruction::StorefrontResources::from_sources(
+                    &track,
+                    &attributes,
+                )?,
+            )
+        };
+        props.preload_destruction(root, destruction)?;
     }
     if testing {
         // Authored tests do not stream sectors. Prepare the same original
@@ -430,10 +448,8 @@ pub(crate) fn load_world(
             .map(|r| ((r.solid_key, r.collision_key), std::sync::Arc::clone(r)))
             .collect();
         props.preload_barrels(root, resources.into_values())?;
-    } else {
+    } else if let Some(loader) = &mut rockport_loader {
         props.preload_barrels(root, loader.prop_catalog().barrel_resources().cloned())?;
-    }
-    if !testing {
         props.sync(loader.load_prop_registrations(initial_sector)?, 0.);
     }
     let mut drive = Drive {
@@ -470,13 +486,24 @@ pub(crate) fn load_world(
     drive.update_camera(1.0);
     if testing {
         let report = format!(
-            "BMW M3 GTR / Prop Testing Grounds\nEngine-authored ground, {} support triangles.\n{car_report}\n{powertrain_report}",
+            "BMW M3 GTR / {}\nEngine-authored ground, {} support triangles.\n{car_report}\n{powertrain_report}",
+            kind.title(),
             drive.world.triangle_count()
         );
-        return Ok((scene, drive, report));
+        return Ok(LoadedWorld {
+            scene,
+            driver: drive,
+            report,
+            rockport_loader,
+        });
     }
     let report = format!("M3 BMW M3 GTR / Rockport 141\nOriginal assets; independent Rust runtime.\nCollision triangles: {}. Car render parts: {}. Body ground lift: {lift:.4}.\nWheelbase {:.4}, track {:.4}, radius {:.4} from original BMW attribute data.\nDriving dynamics, collision selection and chase camera are provisional reconstruction rules; original behavioral equivalence is not established.\nOriginal CARP collision strips supply wheel support and surface keys. M6.2 decodes original wall rectangles and uses a provisional swept oriented chassis and impulse response. Camera obstruction still uses visual meshes; native impact parity remains unmeasured. All scene data is local/read-only.\n\n{sector_report}\n{car_report}", drive.world.triangle_count(),drive.parts.len(),wheels.vectors[0][0]-wheels.vectors[2][0],(wheels.vectors[0][1]-wheels.vectors[1][1]).abs(),wheels.vectors[0][3]);
-    Ok((scene, drive, format!("{report}\nDriving visual width scale: {WIDTH_SCALE}; height and length unchanged. Wheel support track uses the same lateral scale.\n{powertrain_report}")))
+    Ok(LoadedWorld {
+        scene,
+        driver: drive,
+        report: format!("{report}\nDriving visual width scale: {WIDTH_SCALE}; height and length unchanged. Wheel support track uses the same lateral scale.\n{powertrain_report}"),
+        rockport_loader,
+    })
 }
 
 impl Drive {
@@ -619,6 +646,17 @@ impl Drive {
             .is_some_and(|s| s.resident.contains_key(&id))
     }
     pub fn enable_rockport(&mut self, root: &Path, scene: &mut Scene) -> Result<(), String> {
+        let loader =
+            rockport_assets::sector::SectorLoader::new(root).map_err(|error| error.to_string())?;
+        self.enable_rockport_with_loader(root, scene, loader)
+    }
+
+    pub(crate) fn enable_rockport_with_loader(
+        &mut self,
+        root: &Path,
+        scene: &mut Scene,
+        loader: rockport_assets::sector::SectorLoader,
+    ) -> Result<(), String> {
         let start = self.parts.first().ok_or("car has no parts")?.index;
         let car = scene.meshes.split_off(start);
         let initial = Scene {
@@ -627,11 +665,11 @@ impl Drive {
         for part in &mut self.parts {
             part.index -= start;
         }
-        self.streaming = Some(crate::streaming::Streaming::new_at(
+        self.streaming = Some(crate::streaming::Streaming::from_loaded_sector(
             root,
+            loader,
             initial,
             self.initial_sector,
-            false,
         )?);
         Ok(())
     }

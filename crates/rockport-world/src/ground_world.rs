@@ -11,13 +11,22 @@ pub fn build(
     _legacy_support: Vec<Triangle>,
     obstacles: Vec<Triangle>,
 ) -> Result<CollisionWorld, String> {
+    let materials = crate::ground_materials::GroundMaterials::new(attributes)
+        .map_err(|error| error.to_string())?;
+    build_with_materials(geometry, bounds, &materials, obstacles)
+}
+
+pub(crate) fn build_with_materials(
+    geometry: CollisionGeometry,
+    bounds: &SectorInfo,
+    materials: &crate::ground_materials::GroundMaterials<'_>,
+    obstacles: Vec<Triangle>,
+) -> Result<CollisionWorld, String> {
     let mut physical = Vec::new();
     let mut world = {
-        let profiles = crate::ground_materials::load(
-            attributes,
-            geometry.triangles.iter().map(|t| t.material_key),
-        )
-        .map_err(|e| e.to_string())?;
+        let profiles = materials
+            .resolve(geometry.triangles.iter().map(|t| t.material_key))
+            .map_err(|error| error.to_string())?;
         let mut support = Vec::new();
         for (triangle_id, triangle) in geometry.triangles.iter().enumerate() {
             // 778f80 supplies strip/triangle mask zero to 76c9b0; 763bb0

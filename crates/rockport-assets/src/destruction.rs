@@ -122,31 +122,19 @@ fn boolean(value: u8) -> Result<bool> {
 
 /// Resolve one required inherited sparse field, retaining the established VPAK
 /// relocation profile. This does not broaden the existing cone-only reader.
-fn inherited_field(
-    bytes: &[u8],
+fn inherited_field<'a>(
+    attributes: &crate::attribute_layout::AttributeIndex<'a>,
     mut key: u32,
     field: u32,
     length: usize,
-) -> Result<(Vec<u8>, u32)> {
-    if bytes.len() > 64 * 1024 * 1024 || bytes.get(..4) != Some(b"VPAK") || word(bytes, 4)? != 1 {
-        return Err("unsupported destruction attributes".into());
-    }
-    let a = region(bytes, word(bytes, 28)? as usize, word(bytes, 20)? as usize)?;
-    let v = region(bytes, word(bytes, 32)? as usize, word(bytes, 24)? as usize)?;
+) -> Result<(&'a [u8], u32)> {
+    let v = attributes.v;
     let mut seen = BTreeSet::new();
     while key != 0 && seen.len() < 16 {
         if !seen.insert(key) {
             return Err("cyclic destruction attributes".into());
         }
-        let needle = [key.to_le_bytes(), SMACKABLE_CLASS.to_le_bytes()].concat();
-        let mut matches = v.windows(8).enumerate().filter(|(_, b)| *b == needle);
-        let p = matches
-            .next()
-            .ok_or("destruction attribute record missing")?
-            .0;
-        if matches.next().is_some() {
-            return Err("ambiguous destruction attributes".into());
-        }
+        let p = attributes.record(key, SMACKABLE_CLASS)?;
         let n = word(v, p + 12)? as usize;
         let prefix = word(v, p + 24)? as usize;
         if n > 1024 || prefix > 1024 || word(v, p + 16)? != 0 || word(v, p + 20)? as usize != n {
@@ -165,85 +153,48 @@ fn inherited_field(
                 if length != 4 {
                     return Err("unexpected immediate destruction field".into());
                 }
-                return Ok((region(v, slot, 4)?.to_vec(), flags));
+                return Ok((region(v, slot, 4)?, flags));
             }
-            if word(v, slot)? != 0xeffecadd {
-                return Err("invalid destruction relocation placeholder".into());
-            }
-            let mut cursor = 0;
-            let mut target = None;
-            while cursor < v.len() {
-                let n = word(v, cursor + 4)? as usize;
-                if n < 8 {
-                    return Err("invalid destruction attribute chunk".into());
-                }
-                let chunk = region(v, cursor, n)?;
-                if &chunk[..4] == b"NrtP" {
-                    if !(n - 8).is_multiple_of(12) {
-                        return Err("invalid destruction relocation stride".into());
-                    }
-                    let mut section = None;
-                    for r in chunk[8..].chunks_exact(12) {
-                        let flag = word(r, 4)?;
-                        if flag & 0xffff == 2 {
-                            section = Some(flag >> 16);
-                        }
-                        if section == Some(0)
-                            && flag & 0xffff == 3
-                            && word(r, 0)? as usize == slot
-                            && (flag != 0x10003 || target.replace(word(r, 8)? as usize).is_some())
-                        {
-                            return Err("unsupported destruction relocation".into());
-                        }
-                    }
-                }
-                cursor += n;
-            }
-            return Ok((
-                region(a, target.ok_or("missing destruction relocation")?, length)?.to_vec(),
-                flags,
-            ));
+            return Ok((attributes.relocated(slot, length)?, flags));
         }
         key = word(v, p + 8)?;
     }
     Err("required destruction field absent".into())
 }
-fn profile(bytes: &[u8], key: u32) -> Result<AttributeProfile> {
-    let (layout, offset) = crate::attribute_layout::record_layout(bytes, key, SMACKABLE_CLASS, 32)?;
+fn profile(
+    attributes: &crate::attribute_layout::AttributeIndex<'_>,
+    key: u32,
+) -> Result<AttributeProfile> {
+    let (layout, offset) = attributes.layout(key, SMACKABLE_CLASS, 32)?;
     let mass = scalar(layout, 20)?;
     let release = scalar(layout, 24)?;
     if mass <= 0. || release < 0. {
         return Err("invalid destruction mass or release".into());
     }
-    let (raw, flags) = inherited_field(bytes, key, 0xfb19212f, 12)?;
+    let (raw, flags) = inherited_field(attributes, key, 0xfb19212f, 12)?;
     if !matches!(flags, 6 | 7)
         && !(flags == 5 && matches!(key, 0x1220_b451 | 0x48527f4e | 0xd94f8a1d | 0x084d25c6))
     {
         return Err("unsupported destruction inertia field".into());
     }
-    let inertia = Vec3::new(scalar(&raw, 0)?, scalar(&raw, 4)?, scalar(&raw, 8)?);
+    let inertia = Vec3::new(scalar(raw, 0)?, scalar(raw, 4)?, scalar(raw, 8)?);
     if inertia.min_element() <= 0. || !(inertia * mass).is_finite() {
         return Err("invalid destruction inertia".into());
     }
-    let (simple, flags) = inherited_field(bytes, key, 0xee0011e3, 4)?;
-    let simple = word(&simple, 0)?;
+    let (simple, flags) = inherited_field(attributes, key, 0xee0011e3, 4)?;
+    let simple = word(simple, 0)?;
     if flags != 0x00200003 || !(simple == 0 || (key == 0xaf4b9305 && simple == 1)) {
         return Err("unsupported simple destruction body".into());
     }
-    let (reference, flags) = inherited_field(bytes, key, 0x7c90bb38, 12)?;
+    let (reference, flags) = inherited_field(attributes, key, 0x7c90bb38, 12)?;
     if !(flags == 8 || (matches!(key, 0xd94f8a1d | 0x084d25c6) && flags == 7))
-        || word(&reference, 0)? != 0x7c90bb38
-        || word(&reference, 4)? != 0xce70d7db
-        || word(&reference, 8)? != 0
+        || word(reference, 0)? != 0x7c90bb38
+        || word(reference, 4)? != 0xce70d7db
+        || word(reference, 8)? != 0
     {
         return Err("unsupported destruction body specification".into());
     }
-    let (spec, _) = crate::attribute_layout::record_layout(
-        bytes,
-        word(&reference, 4)?,
-        word(&reference, 0)?,
-        0xfe,
-    )?;
+    let (spec, _) = attributes.layout(word(reference, 4)?, word(reference, 0)?, 0xfe)?;
     if spec[0xfd] != 0 {
         return Err("pinned destruction body unsupported".into());
     }
@@ -251,19 +202,19 @@ fn profile(bytes: &[u8], key: u32) -> Result<AttributeProfile> {
     if gravity >= 0. {
         return Err("unsupported destruction gravity".into());
     }
-    let (lifetime, flags) = inherited_field(bytes, key, 0xc141f7f8, 4)?;
+    let (lifetime, flags) = inherited_field(attributes, key, 0xc141f7f8, 4)?;
     if flags != 0x00200002 {
         return Err("unsupported destruction lifetime encoding".into());
     }
-    let lifetime = scalar(&lifetime, 0)?;
+    let lifetime = scalar(lifetime, 0)?;
     if lifetime < 0. {
         return Err("invalid destruction lifetime field".into());
     }
-    let (value, flags) = inherited_field(bytes, key, 0x360552da, 4)?;
+    let (value, flags) = inherited_field(attributes, key, 0x360552da, 4)?;
     if flags != 0x00200002 {
         return Err("unsupported explosion-force scale encoding".into());
     }
-    let explosion_force_scale = scalar(&value, 0)?;
+    let explosion_force_scale = scalar(value, 0)?;
     Ok(AttributeProfile {
         key,
         layout_file_offset: offset,
@@ -298,6 +249,17 @@ pub(crate) fn collision_part(bytes: &[u8], offset: usize) -> Result<CollisionPar
 }
 impl StorefrontResources {
     pub fn from_sources(track: &[u8], attributes: &[u8]) -> Result<Self> {
+        let attributes = crate::attribute_layout::AttributeIndex::new(
+            attributes,
+            &[SMACKABLE_CLASS, 0x7c90_bb38],
+        )?;
+        Self::from_index(track, &attributes)
+    }
+
+    pub(crate) fn from_index(
+        track: &[u8],
+        attributes: &crate::attribute_layout::AttributeIndex<'_>,
+    ) -> Result<Self> {
         let source = profile(attributes, STOREFRONT_ATTRIBUTE)?;
         let fragment = profile(attributes, GLASS_FRAGMENT_ATTRIBUTE)?;
         if source.sequence_key != SEQUENCE_KEY {
@@ -689,9 +651,13 @@ impl BarrelResources {
         solid_key: u32,
         collision_key: u32,
     ) -> Result<Self> {
+        let attributes = crate::attribute_layout::AttributeIndex::new(
+            attributes,
+            &[SMACKABLE_CLASS, 0x7c90_bb38],
+        )?;
         Self::from_bound_index(
             &crate::prop_resources::PropResources::from_track(track)?,
-            attributes,
+            &attributes,
             solid_key,
             collision_key,
         )
@@ -699,7 +665,7 @@ impl BarrelResources {
 
     pub(crate) fn from_bound_index(
         resources: &crate::prop_resources::PropResources,
-        attributes: &[u8],
+        attributes: &crate::attribute_layout::AttributeIndex<'_>,
         solid_key: u32,
         collision_key: u32,
     ) -> Result<Self> {
@@ -736,7 +702,7 @@ impl BarrelResources {
 
     pub(crate) fn from_index(
         resources: &crate::prop_resources::PropResources,
-        attributes: &[u8],
+        attributes: &crate::attribute_layout::AttributeIndex<'_>,
         solid_key: u32,
         collision_key: u32,
         attribute: u32,
@@ -1144,7 +1110,7 @@ mod tests {
     fn truncated_resource_inputs_fail_closed() {
         assert!(StorefrontResources::from_sources(&[], &[]).is_err());
         assert!(collision_part(&[0; 47], 0).is_err());
-        assert!(profile(b"VPAK", STOREFRONT_ATTRIBUTE).is_err());
+        assert!(crate::attribute_layout::AttributeIndex::new(b"VPAK", &[SMACKABLE_CLASS]).is_err());
     }
     #[test]
     #[ignore = "requires installed original game and NFS_MW_ROOT"]

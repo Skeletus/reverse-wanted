@@ -101,8 +101,26 @@ pub fn prepare(
     if testing && spawn.is_none() {
         spawn = Some((crate::testing_grounds::SPAWN_POSITION, 0.));
     }
+    let traffic_target = if kind == rockport_document::SceneKind::TrafficTestingGrounds {
+        let name = document.project.extra
+            .get(crate::traffic_grounds::TARGET_FIELD)
+            .and_then(serde_json::Value::as_str)
+            .ok_or("select a parked collision target in Traffic Testing Grounds")?;
+        if spawn.is_none() {
+            spawn = Some((crate::traffic_grounds::START, 0.));
+        }
+        Some(crate::traffic_grounds::parked_target(root, name)
+            .map_err(|error| format!("parked target {name}: {error}"))?)
+    } else {
+        None
+    };
     let (authored_props, prop_diagnostics) = crate::project_props::prepare(document, catalog);
-    let (mut scene, mut driver, _) = drive::load_world(root, spawn, kind, &authored_props)
+    let drive::LoadedWorld {
+        mut scene,
+        mut driver,
+        rockport_loader,
+        ..
+    } = drive::load_world(root, spawn, kind, &authored_props)
         .map_err(|e| format!("spawn/world validation: {e}"))?;
     driver.set_recording_projection(true);
     driver
@@ -135,8 +153,8 @@ pub fn prepare(
             }
         }
     }
-    if !testing {
-        driver.enable_rockport(root, &mut scene)?;
+    if let Some(loader) = rockport_loader {
+        driver.enable_rockport_with_loader(root, &mut scene, loader)?;
     }
     diagnostics.extend(prop_diagnostics);
     if testing {
@@ -173,13 +191,12 @@ pub fn prepare(
     let colliders = crate::project_colliders::prepare(root, document);
     diagnostics.retain(|d| d.code != "collider.not_implemented");
     diagnostics.extend(colliders.diagnostics);
-    driver.set_custom_colliders(
-        colliders
-            .colliders
-            .into_iter()
-            .flat_map(|(_, faces)| faces)
-            .collect(),
-    )?;
+    let mut faces: Vec<_> = colliders.colliders.into_iter().flat_map(|(_, faces)| faces).collect();
+    if let Some((target, target_faces)) = traffic_target {
+        scene.meshes.extend(target.meshes);
+        faces.extend(target_faces);
+    }
+    driver.set_custom_colliders(faces)?;
     Ok(PreparedPlay {
         scene,
         driver,
@@ -240,6 +257,7 @@ pub struct LayerVisuals {
     resident: std::collections::BTreeMap<uuid::Uuid, ResidentVisual>,
     next: u32,
     revision: u64,
+    settled_view: Option<(Vec3, bool)>,
 }
 impl Default for LayerVisuals {
     fn default() -> Self {
@@ -247,6 +265,7 @@ impl Default for LayerVisuals {
             resident: Default::default(),
             next: 0x80000000,
             revision: u64::MAX,
+            settled_view: None,
         }
     }
 }
@@ -262,6 +281,10 @@ impl LayerVisuals {
         let mut updates = Vec::new();
         let mut errors = Vec::new();
         let changed = self.revision != revision;
+        if !changed && self.settled_view == Some((eye, play)) {
+            return (updates, errors);
+        }
+        self.settled_view = None;
         if changed {
             for (_, resident) in std::mem::take(&mut self.resident) {
                 updates.push(SceneUpdate::Unload { id: resident.id });
@@ -335,6 +358,9 @@ impl LayerVisuals {
             if let Some(resident) = self.resident.remove(&entity) {
                 updates.push(SceneUpdate::Unload { id: resident.id });
             }
+        }
+        if errors.is_empty() {
+            self.settled_view = Some((eye, play));
         }
         (updates, errors)
     }

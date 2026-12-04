@@ -8,5 +8,6 @@ nfsmw-formats = { path = "../nfsmw-formats" }
 nfsmw-render = { path = "../nfsmw-render" }
 nfsmw-vehicle = { path = "../nfsmw-vehicle" }
 glam = "0.27"
+serde = { version = "1", features = ["derive"] }
 [lints]
 workspace = true

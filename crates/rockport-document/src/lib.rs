@@ -146,15 +146,17 @@ impl Default for Document {
 pub enum SceneKind {
     Rockport,
     PropTestingGrounds,
+    TrafficTestingGrounds,
 }
 
 impl SceneKind {
-    pub const ALL: [Self; 2] = [Self::Rockport, Self::PropTestingGrounds];
+    pub const ALL: [Self; 3] = [Self::Rockport, Self::PropTestingGrounds, Self::TrafficTestingGrounds];
 
     pub fn title(self) -> &'static str {
         match self {
             Self::Rockport => "Rockport",
             Self::PropTestingGrounds => "Prop Testing Grounds",
+            Self::TrafficTestingGrounds => "Traffic Testing Grounds",
         }
     }
 
@@ -162,6 +164,7 @@ impl SceneKind {
         match self {
             Self::Rockport => "nfsmw-pc-l2ra",
             Self::PropTestingGrounds => "prop-testing-grounds",
+            Self::TrafficTestingGrounds => "traffic-testing-grounds",
         }
     }
 }

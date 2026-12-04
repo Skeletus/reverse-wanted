@@ -11,6 +11,7 @@ pub mod particles;
 pub mod prop_resources;
 pub mod props;
 pub mod sector;
+pub mod vehicles;
 
 mod metal_posts;
 

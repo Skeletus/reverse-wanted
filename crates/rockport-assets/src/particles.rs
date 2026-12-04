@@ -123,7 +123,9 @@ fn decode_group<const N: usize>(
     key: u32,
     emitters: [u32; N],
 ) -> Result<Vec<ParticleProfile>, Box<dyn Error>> {
-    let (group, _) = crate::attribute_layout::record_layout(data, key, 0xaba8_6e60, 0x88)?;
+    let attributes =
+        crate::attribute_layout::AttributeIndex::new(data, &[0xaba8_6e60, 0xb30b_18af])?;
+    let (group, _) = attributes.layout(key, 0xaba8_6e60, 0x88)?;
     // Native group dense +00 is capacity/count, +04 stride; references start +08.
     if usize::from(u16::from_le_bytes(group[2..4].try_into()?)) != N
         || u32::from_le_bytes(group[4..8].try_into()?) != 12
@@ -138,8 +140,7 @@ fn decode_group<const N: usize>(
         {
             return Err("unsupported original emitter reference".into());
         }
-        let (layout, source_offset) =
-            crate::attribute_layout::record_layout(data, key, 0xb30b_18af, 0x118)?;
+        let (layout, source_offset) = attributes.layout(key, 0xb30b_18af, 0x118)?;
         let profile = ParticleProfile {
             key,
             source_offset,

@@ -14,6 +14,7 @@ pub(super) fn discover(
     legacy: &mut Vec<CatalogEntry>,
     mut loader: crate::sector::SectorLoader,
 ) -> Result<(), Box<dyn std::error::Error>> {
+    let _profile = nfsmw_render::profile::span("assets.catalog_discovery");
     let track = std::fs::read(root.join("TRACKS/L2RA.BUN"))?;
     let mut stream = File::open(root.join("TRACKS/STREAML2RA.BUN"))?;
     let sections = scenery::directory(&track, stream.metadata()?.len() as usize)?;
@@ -25,14 +26,15 @@ pub(super) fn discover(
         last: None,
     }));
     let mut registered_pairs = BTreeMap::new();
-    let mut metadata = super::registration::Index::new(
-        &track,
-        std::fs::read(root.join("GLOBAL/attributes.bin"))?,
-    )?;
+    let attributes = std::fs::read(root.join("GLOBAL/attributes.bin"))?;
+    let mut metadata = super::registration::Index::new(&track, &attributes)?;
     let mut record =
         |bytes: &[u8], base, sector: Option<u32>| -> Result<(), Box<dyn std::error::Error>> {
+            let scenes = scenery::parse(bytes, base)?;
             let registrations = if let Some(sector) = sector {
-                props.sector_records(sector, bytes, base)?
+                props
+                    .records_for_scenery(sector, bytes, base, &scenes)?
+                    .props
             } else {
                 Vec::new()
             };
@@ -41,7 +43,7 @@ pub(super) fn discover(
                 .iter()
                 .map(|prop| (prop.identity.registration_offset, prop))
                 .collect();
-            for scene in scenery::parse(bytes, base)? {
+            for scene in scenes {
                 let mut placements_by_model = vec![Vec::new(); scene.models.len()];
                 for (ordinal, placement) in scene.placements.iter().enumerate() {
                     placements_by_model
@@ -112,6 +114,7 @@ pub(super) fn discover(
             Ok(())
         };
     record(&track, 0, None)?;
+    let mut bytes = Vec::new();
     for section in sections {
         if section.stream_bytes > 64 * 1024 * 1024 {
             // The installed 2500 texture pack exceeds 64 MiB. Inspect its framing
@@ -135,7 +138,7 @@ pub(super) fn discover(
                         return Err("scenery metadata exceeds bounded decoder".into());
                     }
                     stream.seek(SeekFrom::Start(at as u64))?;
-                    let mut bytes = vec![0; size];
+                    bytes.resize(size, 0);
                     stream.read_exact(&mut bytes)?;
                     record(&bytes, at, Some(section.id))?;
                 }
@@ -144,7 +147,7 @@ pub(super) fn discover(
             continue;
         }
         stream.seek(SeekFrom::Start(section.stream_offset as u64))?;
-        let mut bytes = vec![0; section.stream_bytes];
+        bytes.resize(section.stream_bytes, 0);
         stream.read_exact(&mut bytes)?;
         record(&bytes, section.stream_offset, Some(section.id))?;
     }

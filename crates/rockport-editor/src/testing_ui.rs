@@ -13,6 +13,8 @@ struct InactiveScene {
 #[derive(Default)]
 pub(super) struct TestingUi {
     inactive: std::collections::BTreeMap<SceneKind, InactiveScene>,
+    pub(super) traffic: Option<TrafficDisplay>,
+    traffic_vehicle: Option<&'static str>,
     asset_index: Option<usize>,
     filter: String,
     page: usize,
@@ -24,6 +26,11 @@ pub(super) struct TestingUi {
     missing: Missing,
     distance: f32,
     results: Vec<serde_json::Value>,
+}
+
+pub(super) struct TrafficDisplay {
+    displays: Vec<rockport_runtime::traffic_grounds::Display>,
+    unavailable: Vec<String>,
 }
 
 #[derive(Clone, Copy, Default, PartialEq, Eq)]
@@ -76,6 +83,7 @@ pub(super) fn default_eye(kind: SceneKind) -> Vec3 {
     match kind {
         SceneKind::Rockport => Vec3::new(380., 180., -2440.),
         SceneKind::PropTestingGrounds => Vec3::new(17., 18., 690.),
+        SceneKind::TrafficTestingGrounds => Vec3::new(49., 38., 708.),
     }
 }
 
@@ -101,12 +109,20 @@ impl App {
                 self.editor.document(),
             )?;
         }
-        if let Some(kind) = self.dirty_inactive_scene() {
-            let scene = &self.testing.inactive[&kind];
-            self.recovery.snapshot(
-                scene.store.as_ref().unwrap_or(&scene.recovery_store),
-                scene.editor.document(),
-            )?;
+        for scene in self.testing.inactive.values() {
+            let dirty = scene.store.as_ref().map_or_else(
+                || scene.editor.revision != 0,
+                |store| {
+                    store.dirty_files(scene.editor.document())
+                        .map_or(true, |files| !files.is_empty())
+                },
+            );
+            if dirty {
+                self.recovery.snapshot(
+                    scene.store.as_ref().unwrap_or(&scene.recovery_store),
+                    scene.editor.document(),
+                )?;
+            }
         }
         Ok(())
     }
@@ -115,35 +131,80 @@ impl App {
         self.editor.document().scene_kind() == Some(SceneKind::PropTestingGrounds)
     }
 
+    pub(super) fn load_edit_scene(root: &std::path::Path, kind: SceneKind) -> Result<EditScene> {
+        match kind {
+            SceneKind::Rockport => Ok((
+                Scene { meshes: Vec::new() },
+                Some(Streaming::new_editor(root)?),
+                None,
+            )),
+            SceneKind::PropTestingGrounds => Ok((grounds::preview(root)?, None, None)),
+            SceneKind::TrafficTestingGrounds => {
+                let grounds = rockport_runtime::traffic_grounds::preview(root)?;
+                Ok((grounds.scene, None, Some(TrafficDisplay {
+                    displays: grounds.displays,
+                    unavailable: grounds.unavailable,
+                })))
+            }
+        }
+    }
+
     pub(super) fn install_edit_scene(
         root: &std::path::Path,
         renderer: &mut Renderer,
         kind: SceneKind,
-    ) -> Result<Option<Streaming>> {
-        let (scene, streaming) = match kind {
-            SceneKind::Rockport => {
-                let mut loader = SectorLoader::new(root).map_err(|e| e.to_string())?;
-                let scene = loader.load(141).map_err(|e| e.to_string())?.0;
-                (
-                    Scene { meshes: Vec::new() },
-                    Some(Streaming::new_editor(root, scene)?),
-                )
-            }
-            SceneKind::PropTestingGrounds => (grounds::preview(root)?, None),
-        };
+    ) -> Result<(Option<Streaming>, Option<TrafficDisplay>)> {
+        let _span = profile::span("editor.scene_initialize");
+        let (scene, streaming, traffic) = Self::load_edit_scene(root, kind)?;
         renderer.replace_scene(scene).map_err(|e| e.to_string())?;
-        Ok(streaming)
+        Ok((streaming, traffic))
     }
 
     pub(super) fn switch_scene(&mut self, target: SceneKind) -> Result<()> {
-        self.switch_scene_inner(target, true)
+        if self.editor.document().scene_kind() == Some(target) {
+            return Ok(());
+        }
+        if target == SceneKind::PropTestingGrounds
+            && !self.testing.inactive.contains_key(&target)
+            && !std::path::Path::new(".rockport/prop-testing-grounds")
+                .join(PROJECT_FILE)
+                .exists()
+            && self.catalog.is_none()
+        {
+            self.pending_testing_scene = true;
+            self.request_catalog();
+        } else {
+            self.loading_edit_scene = Some(EditSceneLoad::start(
+                self.root.clone(),
+                target,
+                Some(target),
+            )?);
+        }
+        Ok(())
+    }
+
+    pub(super) fn finish_scene_switch(
+        &mut self,
+        target: SceneKind,
+        loaded: EditScene,
+    ) -> Result<()> {
+        self.switch_scene_inner(target, true, loaded)
     }
 
     pub(super) fn switch_scene_for_recovery(&mut self, target: SceneKind) -> Result<()> {
-        self.switch_scene_inner(target, false)
+        if self.editor.document().scene_kind() == Some(target) {
+            return Ok(());
+        }
+        let loaded = Self::load_edit_scene(&self.root, target)?;
+        self.switch_scene_inner(target, false, loaded)
     }
 
-    fn switch_scene_inner(&mut self, target: SceneKind, open_default_project: bool) -> Result<()> {
+    fn switch_scene_inner(
+        &mut self,
+        target: SceneKind,
+        open_default_project: bool,
+        loaded: EditScene,
+    ) -> Result<()> {
         let previous = self
             .editor
             .document()
@@ -155,28 +216,30 @@ impl App {
         let mut incoming = if let Some(scene) = self.testing.inactive.remove(&target) {
             scene
         } else {
-            let (store, document) =
-                if target == SceneKind::PropTestingGrounds && open_default_project {
-                    let directory = PathBuf::from(".rockport/prop-testing-grounds");
-                    if directory.join(PROJECT_FILE).exists() {
-                        let (store, doc) = Store::open(&directory, &self.root)?;
-                        if doc.scene_kind() != Some(target) {
-                            return Err(
-                                "Testing Grounds project has an unexpected scene profile".into()
-                            );
-                        }
-                        (Some(store), doc)
-                    } else {
-                        let doc = grounds::document(&self.catalog);
-                        let (store, doc) = Store::save_as(&directory, &self.root, &doc)?;
-                        (Some(store), doc)
+            let (store, document) = if target == SceneKind::PropTestingGrounds
+                && open_default_project
+            {
+                let directory = PathBuf::from(".rockport/prop-testing-grounds");
+                if directory.join(PROJECT_FILE).exists() {
+                    let (store, doc) = Store::open(&directory, &self.root)?;
+                    if doc.scene_kind() != Some(target) {
+                        return Err(
+                            "Testing Grounds project has an unexpected scene profile".into()
+                        );
                     }
+                    (Some(store), doc)
                 } else {
-                    let mut doc = Document::default();
-                    doc.project.world_profile = target.profile().into();
-                    doc.add_layer("Main");
-                    (None, doc)
-                };
+                    let doc =
+                        grounds::document(self.catalog.as_ref().ok_or("Asset catalog is loading")?);
+                    let (store, doc) = Store::save_as(&directory, &self.root, &doc)?;
+                    (Some(store), doc)
+                }
+            } else {
+                let mut doc = Document::default();
+                doc.project.world_profile = target.profile().into();
+                doc.add_layer("Main");
+                (None, doc)
+            };
             let recovery_store = Store::create(
                 &PathBuf::from(".rockport/unsaved").join(document.project.id.to_string()),
                 &self.root,
@@ -190,14 +253,16 @@ impl App {
                 pitch: -0.25,
             }
         };
-        let result = Self::install_edit_scene(&self.root, &mut self.renderer, target);
-        match result {
-            Ok(world) => self.world = world,
-            Err(error) => {
-                self.testing.inactive.insert(target, incoming);
-                return Err(error);
-            }
+        let (scene, world, traffic) = loaded;
+        if let Err(error) = self.renderer.replace_scene(scene) {
+            self.testing.inactive.insert(target, incoming);
+            return Err(error.to_string());
         }
+        self.loading_edit_scene = None;
+        self.pending_testing_scene = false;
+        self.world = world;
+        self.testing.traffic = traffic;
+        self.scene_presented = false;
         self.preparing = None;
         self.prepared = None;
         self.session = None;
@@ -219,6 +284,91 @@ impl App {
         Ok(())
     }
 
+    pub(super) fn traffic_panel(&mut self, ctx: &egui::Context) {
+        let Some(traffic) = &self.testing.traffic else {
+            return;
+        };
+        let selected = &mut self.testing.traffic_vehicle;
+        if !traffic.displays.iter().any(|row| *selected == Some(row.definition.name)) {
+            *selected = traffic.displays.first().map(|row| row.definition.name);
+        }
+        let mut focus = None;
+        egui::Window::new("Civilian vehicle catalog").show(ctx, |ui| {
+            egui::ComboBox::from_id_source("traffic-catalog")
+                .selected_text(selected.unwrap_or("No vehicles available"))
+                .show_ui(ui, |ui| {
+                    for row in &traffic.displays {
+                        if ui.selectable_value(selected, Some(row.definition.name), row.definition.name).clicked() {
+                            focus = Some((row.position, row.profile.towed_collection.is_some()));
+                        }
+                    }
+                });
+            if let Some(row) = traffic.displays.iter().find(|row| *selected == Some(row.definition.name)) {
+                let [width, height, length] = row.dimensions;
+                ui.label(format!("{:.0} kg  ·  {:.2} × {:.2} × {:.2} m", row.profile.mass, width, height, length));
+                if row.definition.role == rockport_assets::vehicles::Role::Towable {
+                    ui.label("Towable");
+                }
+                ui.label(format!("Collision resource {:08X}  ·  {} decoded primitives", row.profile.collision_key, row.collision_parts));
+                if row.definition.name != row.definition.model_name {
+                    ui.label(format!("Original model {}", row.definition.model_name));
+                }
+                if let Some(towed) = row.profile.towed_collection
+                    .and_then(|key| traffic.displays.iter().find(|entry| entry.definition.collection == key))
+                {
+                    ui.label(format!("Original trailer {}", towed.definition.name));
+                }
+                ui.collapsing("Original attribute records", |ui| {
+                    ui.label(format!("Inertia scales {:?}", row.profile.inertia_scale));
+                    let [ix, iy, iz] = row.packet_inertia;
+                    ui.label(format!("Initial inertia packet {:.0} / {:.0} / {:.0} kg·m²", ix, iy, iz));
+                    ui.label(format!("Visual tire radii {:.3} m front / {:.3} m rear", row.profile.wheels[0][3], row.profile.wheels[2][3]));
+                    match row.profile.drivetrain() {
+                        Ok(Some(powertrain)) => {
+                            ui.label(format!("Idle {:.0} RPM · limiter {:.0} RPM", powertrain.idle_rpm, powertrain.limiter_rpm));
+                            ui.label(format!("Gear ratios {:?} · final drive {:.2}", powertrain.ratios, powertrain.final_drive));
+                            ui.label(format!("Torque samples {:?} lb-ft", powertrain.torque_lb_ft));
+                        }
+                        Err(error) => { ui.label(error.to_string()); }
+                        Ok(None) => {}
+                    }
+                    if let Some(axles) = row.profile.axle_tuning() {
+                        ui.label(format!("Chassis wheelbase {:.2} m · track {:?} m", axles.wheelbase_m, axles.track_m));
+                        ui.label(format!("Spring coefficients {:?}", axles.springs));
+                        ui.label(format!("Tire widths {:?} mm", axles.tire_width_mm));
+                    }
+                    for collection in &row.profile.collections {
+                        ui.label(format!("{} · {:08X} · file {:#x}", collection.name(), collection.node, collection.offset));
+                    }
+                });
+                if ui.button("Focus vehicle").clicked() {
+                    focus = Some((row.position, row.profile.towed_collection.is_some()));
+                }
+                if ui.add_enabled(row.parked_collision, egui::Button::new("Spawn parked target and test with BMW")).clicked() {
+                    self.action = Some(Action::Play);
+                }
+            }
+            for error in &traffic.unavailable {
+                ui.label(error);
+            }
+        });
+        if let Some((mut position, articulated)) = focus {
+            let mut offset = Vec3::new(6., 4., -9.);
+            if articulated {
+                position += Vec3::Z * 5.;
+                offset *= 1.8;
+            }
+            self.eye = position + offset;
+            self.yaw = (-offset.x).atan2(offset.z);
+            self.pitch = (-offset.y / offset.x.hypot(offset.z)).atan();
+        }
+    }
+
+    pub(super) fn traffic_target(&self) -> Option<&'static str> {
+        self.testing.traffic.as_ref()
+            .and(self.testing.traffic_vehicle)
+    }
+
     pub(super) fn testing_panel(&mut self, ctx: &egui::Context, playing: bool) {
         if !self.is_testing() {
             return;
@@ -230,6 +380,16 @@ impl App {
             .session
             .as_ref()
             .and_then(RuntimeSession::impact_snapshot);
+        let Some(catalog) = self.catalog.clone() else {
+            egui::Window::new("Prop catalog and impact lane").show(ctx, |ui| {
+                if self.loading_catalog.is_some() {
+                    ui.label("Loading catalog...");
+                } else if ui.button("Load catalog").clicked() {
+                    self.request_catalog();
+                }
+            });
+            return;
+        };
         let mut export = false;
         let mut reset_scene = false;
         let mut place_target = false;
@@ -264,7 +424,7 @@ impl App {
                 if self.testing.filter_key.as_ref() != Some(&key) {
                     self.testing.page = 0;
                     self.testing.filtered_indices.clear();
-                    for (index, entry) in self.catalog.entries.iter().enumerate() {
+                    for (index, entry) in catalog.entries.iter().enumerate() {
                         let in_scope = match key.0 {
                             CatalogScope::Registered => entry.registered_archetype(),
                             CatalogScope::RegisteredModels => entry.registered_model(),
@@ -308,7 +468,7 @@ impl App {
                 });
                 egui::ScrollArea::vertical().max_height(175.).show(ui, |ui| {
                     for index in filtered.iter().skip(self.testing.page * PAGE_SIZE).take(PAGE_SIZE) {
-                        let entry = &self.catalog.entries[*index];
+                        let entry = &catalog.entries[*index];
                         let source = entry.original.as_ref().unwrap();
                         let label = format!("{} · {:08x} · {} placements · {}", entry.name, source.solid_keys[0], source.placement_count, grounds::classification(entry));
                         if ui.selectable_label(self.testing.asset_index == Some(*index), label).on_hover_text(&entry.id).clicked() {
@@ -322,9 +482,9 @@ impl App {
                     let component = entity.components.get(PROP).or_else(|| entity.components.get(VISUAL))?;
                     component.value().ok()?.get("asset")?.as_str().map(str::to_owned)
                 });
-                let catalog_entry = self.testing.asset_index.and_then(|index| self.catalog.entries.get(index));
+                let catalog_entry = self.testing.asset_index.and_then(|index| catalog.entries.get(index));
                 let inspected = match selected.as_deref() {
-                    Some(id) if catalog_entry.is_none_or(|entry| entry.id != id) => self.catalog.entries.iter().find(|entry| entry.id == id),
+                    Some(id) if catalog_entry.is_none_or(|entry| entry.id != id) => catalog.entries.iter().find(|entry| entry.id == id),
                     _ => catalog_entry,
                 };
                 if let Some(entry) = inspected {
@@ -460,7 +620,7 @@ impl App {
             }
         }
         let result = if reset_scene {
-            let baseline = grounds::document(&self.catalog);
+            let baseline = grounds::document(&catalog);
             self.selection = None;
             self.editor.edit("Reset Testing Grounds", |doc| {
                 doc.project.layers = baseline.project.layers;
@@ -486,7 +646,7 @@ impl App {
         let entry = self
             .testing
             .asset_index
-            .and_then(|index| self.catalog.entries.get(index))
+            .and_then(|index| self.catalog.as_ref()?.entries.get(index))
             .ok_or("Select a catalog asset")?;
         // Resolve dependencies before inserting a document entity. A failed preview leaves
         // the resource visible in the catalog and reports the precise decoder diagnostic.

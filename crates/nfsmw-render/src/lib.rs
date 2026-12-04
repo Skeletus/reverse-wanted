@@ -771,6 +771,21 @@ pub fn validate_scene_options(scene: &Scene, options: &Options) -> Result<()> {
 impl Renderer {
     pub async fn new(window: Arc<Window>, scene: Scene, options: &Options) -> Result<Self> {
         let (center, radius) = validate(&scene)?;
+        Self::new_with_bounds(window, scene, options, center, radius).await
+    }
+
+    /// Initialize the device and viewport before streamed geometry is available.
+    pub async fn new_empty(window: Arc<Window>, options: &Options) -> Result<Self> {
+        Self::new_with_bounds(window, Scene { meshes: Vec::new() }, options, Vec3::ZERO, 1.).await
+    }
+
+    async fn new_with_bounds(
+        window: Arc<Window>,
+        scene: Scene,
+        options: &Options,
+        center: Vec3,
+        radius: f32,
+    ) -> Result<Self> {
         let camera = Camera::configured(center, radius, options)?;
         let instance = wgpu::Instance::default();
         let surface = instance.create_surface(window.clone())?;

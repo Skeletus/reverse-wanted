@@ -25,6 +25,22 @@ fn read_region(file: &mut File, base: usize, size: usize) -> Result<Vec<u8>> {
     Ok(bytes)
 }
 
+fn chunk_header(file: &mut File, at: usize, end: usize) -> Result<(u32, usize)> {
+    if end.saturating_sub(at) < 8 {
+        return Err("truncated stream chunk header".into());
+    }
+    file.seek(SeekFrom::Start(at as u64))?;
+    let mut header = [0; 8];
+    file.read_exact(&mut header)?;
+    let id = u32::from_le_bytes(header[..4].try_into().unwrap());
+    let payload = u32::from_le_bytes(header[4..].try_into().unwrap()) as usize;
+    let size = payload.checked_add(8).ok_or("stream chunk size overflow")?;
+    if size > end - at {
+        return Err("stream chunk outside section".into());
+    }
+    Ok((id, size))
+}
+
 fn profiled_textures(
     bytes: &[u8],
     base: usize,
@@ -36,43 +52,38 @@ fn profiled_textures(
 }
 
 fn textures(
-    file: &mut File,
-    section: &scenery::Section,
+    bytes: &[u8],
+    base: usize,
     needed: &HashSet<u32>,
     out: &mut HashMap<u32, Texture>,
 ) -> Result<()> {
-    let mut at = section.stream_offset;
-    let end = at
-        .checked_add(section.stream_bytes)
-        .ok_or("section overflow")?;
-    while at < end {
-        let h = read_region(file, at, 8)?;
-        let id = u32::from_le_bytes(h[..4].try_into()?);
-        let size = u32::from_le_bytes(h[4..].try_into()?) as usize + 8;
-        if at.checked_add(size).ok_or("chunk overflow")? > end {
-            return Err("texture chunk outside section".into());
+    let keys: Vec<_> = needed.iter().copied().collect();
+    for chunk in nfsmw_formats::chunk::Chunks::new(bytes) {
+        let chunk = chunk?;
+        if chunk.id != 0xb3300000 {
+            continue;
         }
-        if id == 0xb3300000 {
-            let bytes = read_region(file, at, size)?;
-            let limits = Limits {
-                max_decoded_total: 256 * 1024 * 1024,
-                ..Limits::default()
-            };
-            let keys: Vec<_> = needed.iter().copied().collect();
-            for t in profiled_textures(&bytes, at, Some(&keys), limits)? {
-                if needed.contains(&t.key) {
-                    out.insert(
-                        t.key,
-                        Texture {
-                            width: t.width as u32,
-                            height: t.height as u32,
-                            rgba: t.rgba.into(),
-                        },
-                    );
-                }
-            }
+        let offset = chunk.offset;
+        let size = 8 + chunk.payload.len();
+        let limits = Limits {
+            max_decoded_total: 256 * 1024 * 1024,
+            ..Limits::default()
+        };
+        for t in profiled_textures(
+            &bytes[offset..offset + size],
+            base + offset,
+            Some(&keys),
+            limits,
+        )? {
+            out.insert(
+                t.key,
+                Texture {
+                    width: t.width as u32,
+                    height: t.height as u32,
+                    rgba: t.rgba.into(),
+                },
+            );
         }
-        at += size;
     }
     Ok(())
 }
@@ -169,6 +180,7 @@ pub struct SectorLoader {
     decoded_shared: HashMap<u32, Arc<OwnedSolid>>,
     shared_textures: HashMap<u32, Texture>,
     inventory_cache: Option<Vec<SectorInfo>>,
+    scene_owners_cache: HashMap<u32, Vec<u32>>,
     texture_packs: Vec<(usize, Vec<u8>)>,
     resource_index: Option<ResourceIndex>,
     global_textures: Vec<u8>,
@@ -178,6 +190,7 @@ pub struct SectorLoader {
 }
 impl SectorLoader {
     pub fn new(root: &Path) -> Result<Self> {
+        let _profile = nfsmw_render::profile::span("assets.sector_loader_open");
         let track = std::fs::read(root.join("TRACKS/L2RA.BUN"))?;
         let prop_catalog = Arc::new(crate::props::PropCatalog::from_sources(
             &track,
@@ -202,12 +215,7 @@ impl SectorLoader {
             .ok_or("section overflow")?;
         let mut total = 0usize;
         while at < end {
-            let h = read_region(&mut file, at, 8)?;
-            let id = u32::from_le_bytes(h[..4].try_into()?);
-            let size = u32::from_le_bytes(h[4..].try_into()?) as usize + 8;
-            if at.checked_add(size).ok_or("chunk overflow")? > end {
-                return Err("global texture chunk outside section".into());
-            }
+            let (id, size) = chunk_header(&mut file, at, end)?;
             if id == 0xb3300000 {
                 total = total
                     .checked_add(size)
@@ -227,6 +235,7 @@ impl SectorLoader {
             decoded_shared: HashMap::new(),
             shared_textures: HashMap::new(),
             inventory_cache: None,
+            scene_owners_cache: HashMap::new(),
             texture_packs,
             resource_index: None,
             gray_mid_a: crate::destruction_visuals::gray_mid_a(root)?,
@@ -267,6 +276,7 @@ impl SectorLoader {
         if self.resource_index.is_some() {
             return Ok(());
         }
+        let _profile = nfsmw_render::profile::span("assets.resource_index");
         let mut index = ResourceIndex::default();
         for section in &self.directory {
             let mut at = section.stream_offset;
@@ -274,12 +284,7 @@ impl SectorLoader {
                 .checked_add(section.stream_bytes)
                 .ok_or("section overflow")?;
             while at < end {
-                let h = read_region(&mut self.file, at, 8)?;
-                let id = u32::from_le_bytes(h[..4].try_into()?);
-                let size = u32::from_le_bytes(h[4..].try_into()?) as usize + 8;
-                if at.checked_add(size).ok_or("chunk overflow")? > end {
-                    return Err("resource index chunk outside section".into());
-                }
+                let (id, size) = chunk_header(&mut self.file, at, end)?;
                 if id == 0x80134000 {
                     let bytes = read_region(&mut self.file, at, size)?;
                     for solid in world_mesh::parse(&bytes, at)? {
@@ -312,10 +317,12 @@ impl SectorLoader {
     }
     /// Reads only scenery chunks, never mesh/texture payloads, for spatial selection.
     pub fn inventory(&mut self) -> Result<Vec<SectorInfo>> {
+        let _profile = nfsmw_render::profile::span("assets.inventory");
         if let Some(cached) = &self.inventory_cache {
             return Ok(cached.clone());
         }
         let mut result = Vec::new();
+        let mut owners = HashMap::<u32, Vec<u32>>::new();
         for section in &self.directory {
             let mut at = section.stream_offset;
             let end = at
@@ -323,12 +330,7 @@ impl SectorLoader {
                 .ok_or("section overflow")?;
             let mut scenes = Vec::new();
             while at < end {
-                let h = read_region(&mut self.file, at, 8)?;
-                let id = u32::from_le_bytes(h[..4].try_into()?);
-                let size = u32::from_le_bytes(h[4..].try_into()?) as usize + 8;
-                if at.checked_add(size).ok_or("chunk overflow")? > end {
-                    return Err("inventory chunk outside section".into());
-                }
+                let (id, size) = chunk_header(&mut self.file, at, end)?;
                 if id == 0x80034100 {
                     let bytes = read_region(&mut self.file, at, size)?;
                     scenes.extend(scenery::parse(&bytes, at)?);
@@ -346,6 +348,10 @@ impl SectorLoader {
             });
             let (mut min, mut max) = (Vec3::splat(f32::INFINITY), Vec3::splat(f32::NEG_INFINITY));
             for scene in scenes {
+                let disks = owners.entry(scene.section_id).or_default();
+                if !disks.contains(&section.id) {
+                    disks.push(section.id);
+                }
                 for p in scene.placements {
                     if has_terrain && !scene.models[p.model_index].name.starts_with("TRN_") {
                         continue;
@@ -364,6 +370,7 @@ impl SectorLoader {
                 });
             }
         }
+        self.scene_owners_cache = owners;
         self.inventory_cache = Some(result.clone());
         Ok(result)
     }
@@ -417,33 +424,25 @@ impl SectorLoader {
     /// Resolve native scene visibility IDs to containing disk sections from the
     /// original scenery headers. A disk may own both near and companion scenes.
     pub fn scene_owners(&mut self) -> Result<HashMap<u32, Vec<u32>>> {
-        let mut owners: HashMap<u32, Vec<u32>> = HashMap::new();
-        for section in &self.directory {
-            let mut at = section.stream_offset;
-            let end = at + section.stream_bytes;
-            while at < end {
-                let h = read_region(&mut self.file, at, 8)?;
-                let id = u32::from_le_bytes(h[..4].try_into()?);
-                let size = u32::from_le_bytes(h[4..].try_into()?) as usize + 8;
-                if at.checked_add(size).ok_or("scene owner overflow")? > end {
-                    return Err("scene owner chunk outside section".into());
-                }
-                if id == 0x80034100 {
-                    let bytes = read_region(&mut self.file, at, size)?;
-                    for scene in scenery::parse(&bytes, at)? {
-                        let disks = owners.entry(scene.section_id).or_default();
-                        if !disks.contains(&section.id) {
-                            disks.push(section.id);
-                        }
-                    }
-                }
-                at += size;
-            }
+        if self.inventory_cache.is_none() {
+            self.inventory()?;
         }
-        Ok(owners)
+        Ok(self.scene_owners_cache.clone())
     }
     pub fn load(&mut self, sector: u32) -> Result<(Scene, String, [f32; 3])> {
-        self.load_selected(sector, None)
+        self.load_selected(sector, None, None)
+    }
+
+    pub fn load_with_collision(
+        &mut self,
+        sector: u32,
+    ) -> Result<(
+        (Scene, String, [f32; 3]),
+        nfsmw_formats::collision::CollisionGeometry,
+    )> {
+        let mut collision = nfsmw_formats::collision::CollisionGeometry::default();
+        let scene = self.load_selected(sector, None, Some(&mut collision))?;
+        Ok((scene, collision))
     }
     /// Isolated catalog preview. A user-selected race barrier can be inspected
     /// without enabling its event group or submitting it in free roam.
@@ -453,12 +452,13 @@ impl SectorLoader {
         scene: u32,
         ordinal: usize,
     ) -> Result<(Scene, String, [f32; 3])> {
-        self.load_selected(sector, Some((scene, ordinal)))
+        self.load_selected(sector, Some((scene, ordinal)), None)
     }
     fn load_selected(
         &mut self,
         sector: u32,
         selection: Option<(u32, usize)>,
+        collision: Option<&mut nfsmw_formats::collision::CollisionGeometry>,
     ) -> Result<(Scene, String, [f32; 3])> {
         let _profile = nfsmw_render::profile::span("assets.sector_load");
         nfsmw_render::profile::event("assets.sector", format!("sector={sector}"));
@@ -473,12 +473,17 @@ impl SectorLoader {
             selected.stream_offset,
             selected.stream_bytes,
         )?;
+        if let Some(collision) = collision {
+            let _span = nfsmw_render::profile::span("assets.collision_parse");
+            *collision = nfsmw_formats::collision::parse_sector(&bytes, selected.stream_offset)?;
+        }
         let _parse_profile = nfsmw_render::profile::span("assets.scenery_parse");
         let scenery = scenery::parse(&bytes, selected.stream_offset)?;
-        let prop_batch = self.prop_catalog.sector_records_with_diagnostics(
+        let prop_batch = self.prop_catalog.records_for_scenery(
             sector,
             &bytes,
             selected.stream_offset,
+            &scenery,
         )?;
         let prop_visuals: HashSet<_> = prop_batch
             .props
@@ -599,7 +604,7 @@ impl SectorLoader {
             .iter()
             .filter_map(|key| self.shared_textures.get(key).map(|t| (*key, t.clone())))
             .collect();
-        textures(&mut self.file, &selected, &needed, &mut texture_map)?;
+        textures(&bytes, selected.stream_offset, &needed, &mut texture_map)?;
         if needed.contains(&crate::destruction_visuals::GRAY_MID_A) {
             texture_map
                 .entry(crate::destruction_visuals::GRAY_MID_A)

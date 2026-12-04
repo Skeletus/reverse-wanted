@@ -1,12 +1,14 @@
 mod audio_settings;
 mod collision_inspection;
 mod gizmo;
+mod navigation_overlay;
 mod recovery_ui;
 mod testing_ui;
 // Rockport editor. Documents remain independent of temporary gameplay sessions.
 use glam::{Mat4, Quat, Vec3};
+use nfsmw_render::profile;
 use nfsmw_render::{CameraLimits, Options, Renderer, Scene};
-use rockport_assets::{catalog::Catalog, sector::SectorLoader};
+use rockport_assets::catalog::Catalog;
 use rockport_desktop::{FrameClock, InputState};
 use rockport_document::{storage::Store, *};
 use rockport_runtime::{
@@ -18,7 +20,7 @@ use rockport_world::streaming::Streaming;
 use serde_json::json;
 use std::{
     path::PathBuf,
-    sync::Arc,
+    sync::{mpsc, Arc, Mutex},
     time::{Duration, Instant},
 };
 use uuid::Uuid;
@@ -113,6 +115,55 @@ struct Viewport {
 }
 type PreparationReceiver = std::sync::mpsc::Receiver<Result<project::PreparedPlayTransfer>>;
 
+type EditScene = (Scene, Option<Streaming>, Option<testing_ui::TrafficDisplay>);
+struct EditSceneLoad {
+    receiver: mpsc::Receiver<Result<EditScene>>,
+    switch_to: Option<SceneKind>,
+}
+
+impl EditSceneLoad {
+    fn start(root: PathBuf, kind: SceneKind, switch_to: Option<SceneKind>) -> Result<Self> {
+        let (sender, receiver) = mpsc::sync_channel(1);
+        std::thread::Builder::new()
+            .name("rockport-edit-scene".into())
+            .spawn(move || {
+                let _span = profile::span("editor.scene_initialize");
+                let _ = sender.send(App::load_edit_scene(&root, kind));
+            })
+            .map_err(|error| error.to_string())?;
+        Ok(Self {
+            receiver,
+            switch_to,
+        })
+    }
+}
+
+type CatalogReceiver = mpsc::Receiver<Result<Arc<Catalog>>>;
+
+#[derive(Default)]
+struct CatalogCache(Mutex<Option<Arc<Catalog>>>);
+
+impl CatalogCache {
+    fn load(&self, root: &std::path::Path) -> Result<Arc<Catalog>> {
+        let mut cached = self.0.lock().map_err(|e| e.to_string())?;
+        if let Some(catalog) = &*cached {
+            return Ok(catalog.clone());
+        }
+        let _span = profile::span("editor.catalog");
+        let catalog = Arc::new(Catalog::load(root).map_err(|e| e.to_string())?);
+        *cached = Some(catalog.clone());
+        Ok(catalog)
+    }
+}
+
+fn has_authored_visuals(document: &Document) -> bool {
+    document.layers.values().any(|layer| {
+        layer.entities.iter().any(|entity| {
+            entity.components.contains_key(PROP) || entity.components.contains_key(VISUAL)
+        })
+    })
+}
+
 struct Coverage {
     capture_pose: Option<(u32, Vec3, f32)>,
     travel: Option<(Vec3, Vec3, Instant)>,
@@ -130,11 +181,18 @@ struct App {
     editor: EditorDocument,
     store: Option<Store>,
     recovery_store: Store,
-    catalog: Arc<Catalog>,
+    catalog: Option<Arc<Catalog>>,
+    catalog_cache: Arc<CatalogCache>,
+    loading_catalog: Option<CatalogReceiver>,
+    catalog_failed: bool,
+    pending_testing_scene: bool,
+    catalog_probe: Option<(Uuid, u64)>,
+    loading_edit_scene: Option<EditSceneLoad>,
     renderer: Renderer,
     world: Option<Streaming>,
     session: Option<RuntimeSession<Drive>>,
     collision_inspector: collision_inspection::Inspector,
+    navigation_overlay: navigation_overlay::Overlay,
     prepared: Option<PreparedPlay>,
     preparing: Option<PreparationReceiver>,
     visuals: LayerVisuals,
@@ -170,6 +228,7 @@ struct App {
     recovery: recovery_ui::RecoveryUi,
     external: Vec<String>,
     frame: u64,
+    scene_presented: bool,
     coverage: Option<Coverage>,
     smoke: Option<PathBuf>,
     smoke_ticks: u64,
@@ -190,7 +249,7 @@ fn options() -> Options {
         ..Default::default()
     }
 }
-fn viewport(renderer: &Renderer, ui: &mut egui_wgpu::Renderer, size: [u32; 2]) -> Viewport {
+fn viewport_target(renderer: &Renderer, size: [u32; 2]) -> (wgpu::Texture, wgpu::TextureView) {
     let texture = renderer.device().create_texture(&wgpu::TextureDescriptor {
         label: Some("Rockport viewport"),
         size: wgpu::Extent3d {
@@ -208,12 +267,35 @@ fn viewport(renderer: &Renderer, ui: &mut egui_wgpu::Renderer, size: [u32; 2]) -
         view_formats: &[],
     });
     let view = texture.create_view(&Default::default());
-    let id = ui.register_native_texture(renderer.device(), &view, wgpu::FilterMode::Linear);
-    Viewport {
-        texture,
-        view,
-        id,
-        size,
+    (texture, view)
+}
+
+impl Viewport {
+    fn new(renderer: &Renderer, ui: &mut egui_wgpu::Renderer) -> Self {
+        let size = [1, 1];
+        let (texture, view) = viewport_target(renderer, size);
+        let id = ui.register_native_texture(renderer.device(), &view, wgpu::FilterMode::Linear);
+        Self {
+            texture,
+            view,
+            id,
+            size,
+        }
+    }
+
+    fn resize(&mut self, renderer: &Renderer, ui: &mut egui_wgpu::Renderer, size: [u32; 2]) {
+        if self.size != size {
+            let (texture, view) = viewport_target(renderer, size);
+            ui.update_egui_texture_from_wgpu_texture(
+                renderer.device(),
+                &view,
+                wgpu::FilterMode::Linear,
+                self.id,
+            );
+            self.texture = texture;
+            self.view = view;
+            self.size = size;
+        }
     }
 }
 impl App {
@@ -224,7 +306,8 @@ impl App {
         smoke: Option<PathBuf>,
         recovery_enabled: bool,
     ) -> std::result::Result<Self, Box<dyn std::error::Error>> {
-        let catalog = Arc::new(Catalog::load(&root)?);
+        let _startup = profile::span("editor.startup");
+        let document_span = profile::span("editor.document_open");
         let (store, document) = if let Some(path) = project {
             let directory = if path.is_file() {
                 path.parent().ok_or("project directory absent")?.to_owned()
@@ -239,24 +322,13 @@ impl App {
             (None, doc)
         };
         let kind = document.scene_kind().unwrap_or(SceneKind::Rockport);
-        let (renderer, world) = match kind {
-            SceneKind::Rockport => {
-                let mut loader = SectorLoader::new(&root)?;
-                let (scene, _, _) = loader.load(141)?;
-                let mut renderer =
-                    pollster::block_on(Renderer::new(window.clone(), scene.clone(), &options()))?;
-                renderer.replace_scene(Scene { meshes: Vec::new() })?;
-                (renderer, Some(Streaming::new_editor(&root, scene)?))
-            }
-            SceneKind::PropTestingGrounds => (
-                pollster::block_on(Renderer::new(
-                    window.clone(),
-                    rockport_runtime::testing_grounds::preview(&root)?,
-                    &options(),
-                ))?,
-                None,
-            ),
+        drop(document_span);
+        let loading_edit_scene = EditSceneLoad::start(root.clone(), kind, None)?;
+        let renderer = {
+            let _span = profile::span("editor.renderer_initialize");
+            pollster::block_on(Renderer::new_empty(window.clone(), &options()))?
         };
+        let _shell = profile::span("editor.shell_initialize");
         let layer = document.project.layers.first().map(|r| r.id);
         let context = egui::Context::default();
         context.set_visuals(egui::Visuals::dark());
@@ -269,24 +341,31 @@ impl App {
         );
         let mut ui_renderer =
             egui_wgpu::Renderer::new(renderer.device(), renderer.format(), None, 1);
-        let viewport = viewport(&renderer, &mut ui_renderer, [960, 640]);
+        let viewport = Viewport::new(&renderer, &mut ui_renderer);
         let unsaved = std::env::current_dir()?.join(".rockport/unsaved");
         let recovery_store = Store::create(&unsaved.join(document.project.id.to_string()), &root)?;
         let recovery = recovery_ui::RecoveryUi::new(&root, store.as_ref(), recovery_enabled)?;
         let (audio_settings, audio_error) =
             audio_settings::AudioSettings::load(audio_settings::AudioSettings::user_path());
-        Ok(Self {
+        let app = Self {
             testing: Default::default(),
             audio_settings,
             root,
             editor: EditorDocument::new(document)?,
             store,
             recovery_store,
-            catalog,
+            catalog: None,
+            catalog_cache: Default::default(),
+            loading_catalog: None,
+            catalog_failed: false,
+            pending_testing_scene: false,
+            catalog_probe: None,
+            loading_edit_scene: Some(loading_edit_scene),
             renderer,
-            world,
+            world: None,
             session: None,
             collision_inspector: Default::default(),
+            navigation_overlay: Default::default(),
             prepared: None,
             preparing: None,
             visuals: LayerVisuals::default(),
@@ -322,12 +401,96 @@ impl App {
             recovery,
             external: Vec::new(),
             frame: 0,
+            scene_presented: false,
             coverage: None,
             smoke,
             smoke_ticks: 0,
             smoke_wait: 0,
             smoke_document: Vec::new(),
-        })
+        };
+        Ok(app)
+    }
+
+    fn request_catalog(&mut self) {
+        if self.loading_catalog.is_some() || self.catalog.is_some() {
+            return;
+        }
+        self.catalog_failed = false;
+        let (sender, receiver) = mpsc::sync_channel(1);
+        let root = self.root.clone();
+        let cache = self.catalog_cache.clone();
+        match std::thread::Builder::new()
+            .name("rockport-catalog".into())
+            .spawn(move || {
+                let _ = sender.send(cache.load(&root));
+            }) {
+            Ok(_) => self.loading_catalog = Some(receiver),
+            Err(error) => {
+                self.catalog_failed = true;
+                self.pending_testing_scene = false;
+                self.message(format!("Could not start catalog loading: {error}"));
+            }
+        }
+    }
+
+    fn poll_catalog(&mut self) {
+        let Some(receiver) = &self.loading_catalog else {
+            return;
+        };
+        let result = match receiver.try_recv() {
+            Ok(result) => result,
+            Err(mpsc::TryRecvError::Empty) => return,
+            Err(mpsc::TryRecvError::Disconnected) => Err("Catalog worker stopped".into()),
+        };
+        self.loading_catalog = None;
+        match result {
+            Ok(catalog) => {
+                self.catalog = Some(catalog);
+                if std::mem::take(&mut self.pending_testing_scene) {
+                    self.switch_scene(SceneKind::PropTestingGrounds)
+                        .unwrap_or_else(|error| self.message(error));
+                }
+            }
+            Err(error) => {
+                self.catalog_failed = true;
+                self.pending_testing_scene = false;
+                self.message(format!("Could not load asset catalog: {error}"));
+            }
+        }
+    }
+
+    fn publish_edit_scene(&mut self, scene: EditScene) -> Result<()> {
+        let (scene, world, traffic) = scene;
+        // At launch the renderer already owns an empty scene. Only the testing
+        // grounds needs a base mesh upload here.
+        if !scene.meshes.is_empty() {
+            self.renderer
+                .replace_scene(scene)
+                .map_err(|e| e.to_string())?;
+            self.visuals = LayerVisuals::default();
+        }
+        self.world = world;
+        self.testing.traffic = traffic;
+        self.scene_presented = false;
+        Ok(())
+    }
+
+    fn poll_edit_scene(&mut self) -> Result<()> {
+        let Some(load) = &self.loading_edit_scene else {
+            return Ok(());
+        };
+        let result = match load.receiver.try_recv() {
+            Ok(result) => result,
+            Err(mpsc::TryRecvError::Empty) => return Ok(()),
+            Err(mpsc::TryRecvError::Disconnected) => Err("Edit scene worker stopped".into()),
+        };
+        let target = load.switch_to;
+        self.loading_edit_scene = None;
+        if let Some(target) = target {
+            self.finish_scene_switch(target, result?)
+        } else {
+            self.publish_edit_scene(result?)
+        }
     }
     fn message(&mut self, text: impl Into<String>) {
         let text = text.into();
@@ -466,15 +629,15 @@ impl App {
             Tool::Asset(asset) => {
                 entity.name = self
                     .catalog
-                    .entries
                     .iter()
+                    .flat_map(|catalog| &catalog.entries)
                     .find(|e| &e.id == asset)
                     .map(|e| e.name.clone())
                     .unwrap_or_else(|| "Object".into());
                 let kind = if self
                     .catalog
-                    .entries
                     .iter()
+                    .flat_map(|catalog| &catalog.entries)
                     .any(|e| &e.id == asset && e.prop.is_some())
                 {
                     rockport_document::PROP
@@ -537,8 +700,17 @@ impl App {
                     .scene_kind()
                     .unwrap_or(SceneKind::Rockport);
                 ui.heading(active.title());
+                if self.loading_edit_scene.is_some() {
+                    ui.label("Loading scene...");
+                }
                 for kind in SceneKind::ALL.into_iter().filter(|kind| *kind != active) {
-                    if ui.button(kind.title()).clicked() {
+                    if ui
+                        .add_enabled(
+                            self.loading_edit_scene.is_none() && !self.pending_testing_scene,
+                            egui::Button::new(kind.title()),
+                        )
+                        .clicked()
+                    {
                         self.action = Some(Action::SwitchScene(kind));
                     }
                 }
@@ -614,6 +786,7 @@ impl App {
                 if self.session.is_none()
                     && self.prepared.is_none()
                     && self.preparing.is_none()
+                    && active != SceneKind::TrafficTestingGrounds
                     && ui.button("▶ Play").clicked()
                 {
                     self.action = Some(Action::Play);
@@ -658,6 +831,9 @@ impl App {
                 }
             });});
         });
+        if !playing && self.editor.document().scene_kind() == Some(SceneKind::Rockport) {
+            self.navigation_overlay.controls(ctx, &self.root);
+        }
         egui::SidePanel::left("hierarchy")
             .default_width(240.)
             .show(ctx, |ui| {
@@ -760,20 +936,30 @@ impl App {
                         ui.selectable_value(&mut self.tool, Tool::Spawn, "Spawn");
                     });
                     ui.label("Place with a click on visible geometry");
-                    ui.heading("Original catalog");
-                    ui.small("Full searchable catalog: Prop Testing Grounds panel");
-                    for entry in self
-                        .catalog
-                        .entries
-                        .iter()
-                        .filter(|entry| entry.original.is_none())
-                    {
-                        ui.selectable_value(
-                            &mut self.tool,
-                            Tool::Asset(entry.id.clone()),
-                            &entry.name,
-                        );
-                    }
+                    ui.collapsing("Original catalog", |ui| {
+                        ui.small("Full searchable catalog: Prop Testing Grounds panel");
+                        if let Some(catalog) = &self.catalog {
+                            for entry in catalog
+                                .entries
+                                .iter()
+                                .filter(|entry| entry.original.is_none())
+                            {
+                                if ui
+                                    .selectable_label(
+                                        matches!(&self.tool, Tool::Asset(id) if id == &entry.id),
+                                        &entry.name,
+                                    )
+                                    .clicked()
+                                {
+                                    self.tool = Tool::Asset(entry.id.clone());
+                                }
+                            }
+                        } else if self.loading_catalog.is_some() {
+                            ui.label("Loading catalog...");
+                        } else if !self.catalog_failed || ui.button("Retry catalog").clicked() {
+                            self.request_catalog();
+                        }
+                    });
                 });
             });
         egui::SidePanel::right("inspector").default_width(270.).show(ctx,|ui|{
@@ -861,6 +1047,9 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
                 }
                 let matrix =
                     Mat4::from_cols_array_2d(&self.renderer.view_projection(self.viewport.size));
+                if !self.is_testing() {
+                    self.navigation_overlay.paint(ui, self.rect, matrix);
+                }
                 let gizmo_used = self.draw_overlays(ui, matrix);
                 if response.clicked() && !gizmo_used {
                     if let Some(mouse) = response.interact_pointer_pos() {
@@ -905,7 +1094,11 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
         let mut selected = None;
         for layer in self.editor.document().layers.values().filter(|l| l.visible) {
             for entity in &layer.entities {
-                if let Ok(Some(scene)) = project::entity_scene(entity, &self.catalog) {
+                if let Some(scene) = self
+                    .catalog
+                    .as_ref()
+                    .and_then(|catalog| project::entity_scene(entity, catalog).ok().flatten())
+                {
                     for mesh in scene.meshes {
                         for ids in mesh.indices.chunks_exact(3) {
                             let triangle = [
@@ -1118,6 +1311,9 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
     fn dialogs(&mut self, ctx: &egui::Context) {
         let playing = self.session.is_some() || self.prepared.is_some() || self.preparing.is_some();
         self.testing_panel(ctx, playing);
+        if !playing {
+            self.traffic_panel(ctx);
+        }
         if self.path_dialog && !playing {
             egui::Window::new(if self.open_requested {
                 "Open project directory"
@@ -1165,13 +1361,24 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
                             if let Err(error) = recovery_result {
                                 self.message(format!("Recovery status update failed: {error}"));
                             }
+                            self.pending_testing_scene = false;
+                            if self
+                                .loading_edit_scene
+                                .as_ref()
+                                .is_some_and(|load| load.switch_to.is_some())
+                            {
+                                self.loading_edit_scene = None;
+                            }
                             let old_kind = self.editor.document().scene_kind();
                             let kind = doc.scene_kind().unwrap_or(SceneKind::Rockport);
                             if old_kind != doc.scene_kind() {
                                 match Self::install_edit_scene(&self.root, &mut self.renderer, kind)
                                 {
-                                    Ok(world) => {
+                                    Ok((world, traffic)) => {
+                                        self.loading_edit_scene = None;
                                         self.world = world;
+                                        self.testing.traffic = traffic;
+                                        self.scene_presented = false;
                                         self.eye = testing_ui::default_eye(kind);
                                         self.original = None;
                                     }
@@ -1308,8 +1515,11 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
                                         &mut self.renderer,
                                         kind,
                                     ) {
-                                        Ok(world) => {
+                                        Ok((world, traffic)) => {
+                                            self.loading_edit_scene = None;
                                             self.world = world;
+                                            self.testing.traffic = traffic;
+                                            self.scene_presented = false;
                                             self.eye = testing_ui::default_eye(kind);
                                             self.original = None;
                                         }
@@ -1318,6 +1528,14 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
                                             return;
                                         }
                                     }
+                                }
+                                self.pending_testing_scene = false;
+                                if self
+                                    .loading_edit_scene
+                                    .as_ref()
+                                    .is_some_and(|load| load.switch_to.is_some())
+                                {
+                                    self.loading_edit_scene = None;
                                 }
                                 self.editor = EditorDocument::new(doc).unwrap();
                                 self.store = Some(store);
@@ -1342,14 +1560,32 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
             Action::SwitchScene(kind) => self.switch_scene(kind)?,
             Action::Play => {
                 self.drag = None;
-                let document = self.editor.document().clone();
+                let mut document = self.editor.document().clone();
+                if document.scene_kind() == Some(SceneKind::TrafficTestingGrounds) {
+                    let name = self.traffic_target().ok_or("Select a civilian collision target")?;
+                    document.project.extra.insert(
+                        rockport_runtime::traffic_grounds::TARGET_FIELD.into(),
+                        json!(name),
+                    );
+                }
                 let root = self.root.clone();
+                let cache = self.catalog_cache.clone();
                 let catalog = self.catalog.clone();
                 let (sender, receiver) = std::sync::mpsc::channel();
                 std::thread::Builder::new()
                     .name("rockport-prepare".into())
                     .spawn(move || {
-                        let result = project::prepare_transfer(&root, &document, &catalog);
+                        let _span = profile::span("editor.play_prepare");
+                        let result = (|| {
+                            let catalog = match catalog {
+                                Some(catalog) => catalog,
+                                None if has_authored_visuals(&document) => cache.load(&root)?,
+                                None => Arc::new(Catalog {
+                                    entries: Vec::new(),
+                                }),
+                            };
+                            project::prepare_transfer(&root, &document, &catalog)
+                        })();
                         // Cancel drops the receiver. Late results drop their own resources.
                         let _ = sender.send(result);
                     })
@@ -1414,7 +1650,13 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
                     .document()
                     .scene_kind()
                     .unwrap_or(SceneKind::Rockport);
-                self.world = Self::install_edit_scene(&self.root, &mut self.renderer, kind)?;
+                self.renderer
+                    .replace_scene(Scene { meshes: Vec::new() })
+                    .map_err(|error| error.to_string())?;
+                self.world = None;
+                self.scene_presented = false;
+                self.loading_edit_scene =
+                    Some(EditSceneLoad::start(self.root.clone(), kind, None)?);
                 self.visuals = LayerVisuals::default();
                 if matches!(action, Action::RestartImpact) {
                     self.action = Some(Action::Play);
@@ -1424,6 +1666,7 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
         Ok(0)
     }
     fn start_play(&mut self) -> Result<()> {
+        let _span = profile::span("editor.play_activate");
         let Some(mut prepared) = self.prepared.take() else {
             return Err("no prepared session".into());
         };
@@ -1440,6 +1683,8 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
         self.renderer
             .set_hud(session.hud_assets())
             .map_err(|e| e.to_string())?;
+        self.loading_edit_scene = None;
+        self.pending_testing_scene = false;
         self.world = None;
         self.session = Some(session);
         self.editor.freeze(true);
@@ -1580,16 +1825,19 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
         });
         Ok(())
     }
-    fn capture_gizmo_comparison(
+    fn capture_overlays(
         &self,
         dir: &std::path::Path,
+        navigation: Option<&std::path::Path>,
     ) -> std::result::Result<(), Box<dyn std::error::Error>> {
         let size = self.viewport.size;
         let matrix = Mat4::from_cols_array_2d(&self.renderer.view_projection(size));
         let rect =
             egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(size[0] as f32, size[1] as f32));
         let origin = Vec3::new(373., 168., -2468.);
-        let captures = if self.collision_inspector.enabled {
+        let captures = if navigation.is_some() {
+            vec![("navigation", false, false, None)]
+        } else if self.collision_inspector.enabled {
             vec![("collision-inspection", false, false, None)]
         } else {
             vec![
@@ -1600,18 +1848,21 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
             ]
         };
         for (name, rotate, reference, highlight) in captures {
-            let snapshot = self
-                .world
-                .as_ref()
-                .and_then(|w| w.collision_world().ok())
-                .map(|world| {
-                    rockport_runtime::collision_inspection::CollisionInspection::geometry(
-                        &world,
-                        self.eye,
-                        self.collision_inspector.radius,
-                    )
-                })
-                .unwrap_or_default();
+            let snapshot = if name == "collision-inspection" {
+                self.world
+                    .as_ref()
+                    .and_then(|w| w.collision_world().ok())
+                    .map(|world| {
+                        rockport_runtime::collision_inspection::CollisionInspection::geometry(
+                            &world,
+                            self.eye,
+                            self.collision_inspector.radius,
+                        )
+                    })
+                    .unwrap_or_default()
+            } else {
+                Default::default()
+            };
             let mut inspection = collision_inspection::Inspector::for_capture(snapshot);
             let context = egui::Context::default();
             let mut renderer =
@@ -1646,7 +1897,7 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
                     ..Default::default()
                 },
                 |ctx| {
-                    if name == "collision-inspection" {
+                    if matches!(name, "collision-inspection" | "navigation") {
                         egui::CentralPanel::default()
                             .frame(egui::Frame::none())
                             .show(ctx, |ui| {
@@ -1659,9 +1910,15 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
                                     ),
                                     egui::Color32::WHITE,
                                 );
-                                inspection.paint(ui, matrix, rect);
+                                if name == "navigation" {
+                                    self.navigation_overlay.paint(ui, rect, matrix);
+                                } else {
+                                    inspection.paint(ui, matrix, rect);
+                                }
                             });
-                        inspection.panel(ctx, false);
+                        if name == "collision-inspection" {
+                            inspection.panel(ctx, false);
+                        }
                         return;
                     }
                     let painter = ctx.layer_painter(egui::LayerId::new(
@@ -1753,8 +2010,8 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
             self.renderer
                 .queue()
                 .submit(buffers.into_iter().chain(Some(encoder.finish())));
-            self.renderer
-                .capture_texture(&texture, &dir.join(format!("gizmo-{name}.png")))?;
+            let default_path = dir.join(format!("gizmo-{name}.png"));
+            self.renderer.capture_texture(&texture, navigation.unwrap_or(&default_path))?;
         }
         Ok(())
     }
@@ -1795,13 +2052,22 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
             && c.started.elapsed() > Duration::from_secs(3)
         {
             if c.index == 0 && (c.capture_pose.is_none() || self.collision_inspector.enabled) {
-                self.capture_gizmo_comparison(&c.dir)?;
+                self.capture_overlays(&c.dir, None)?;
             }
             self.renderer.capture_texture(
                 &self.viewport.texture,
                 &c.dir.join(format!("edit-{}-sector-{target}.png", c.index)),
             )?;
-            c.rows.push(json!({"sector":target,"eye":self.eye.to_array(),"registered":world.registry().len(),"resident":world.resident.len(),"resident_sectors":world.resident.keys().copied().collect::<Vec<_>>(),"bytes":world.resident_bytes(),"loads":world.loads,"unloads":world.unloads,"failed":world.failed_ids(),"diagnostic":world.error.as_deref(),"arrival":if c.index==2 && c.capture_pose.is_none() {"continuous 8-second flight"}else{"direct relocation"},"seconds":c.started.elapsed().as_secs_f32()}));
+            let mut row = json!({"sector":target,"eye":self.eye.to_array(),"registered":world.registry().len(),"resident":world.resident.len(),"resident_sectors":world.resident.keys().copied().collect::<Vec<_>>(),"bytes":world.resident_bytes(),"loads":world.loads,"unloads":world.unloads,"failed":world.failed_ids(),"diagnostic":world.error.as_deref(),"arrival":if c.index==2 && c.capture_pose.is_none() {"continuous 8-second flight"}else{"direct relocation"},"seconds":c.started.elapsed().as_secs_f32()});
+            if let Some(route) = self.navigation_overlay.route() {
+                let image = format!("navigation-{}-sector-{target}.png", c.index);
+                self.capture_overlays(&c.dir, Some(&c.dir.join(&image)))?;
+                row["navigation"] = json!({
+                    "start": route.lanes.first(), "goal": route.lanes.last(),
+                    "edges": route.lanes.len(), "meters": route.cost, "image": image
+                });
+            }
+            c.rows.push(row);
             c.index += 1;
             if c.index == c.targets.len() {
                 if self.editor.document().bytes() != c.document {
@@ -1834,6 +2100,25 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
         Ok(())
     }
     fn frame(&mut self, window: &Window) -> std::result::Result<(), Box<dyn std::error::Error>> {
+        let frame_span = profile::span("editor.frame");
+        if let Err(error) = self.poll_edit_scene() {
+            if self.smoke.is_some() {
+                return Err(error.into());
+            }
+            self.message(format!("Could not load edit scene: {error}"));
+        }
+        // Let the initial sector have first access to the asset files and CPU.
+        if self.scene_presented && self.catalog.is_none() {
+            let document = self.editor.document();
+            let key = (document.project.id, self.editor.revision);
+            if self.catalog_probe != Some(key) {
+                self.catalog_probe = Some(key);
+                if self.is_testing() || has_authored_visuals(document) {
+                    self.request_catalog();
+                }
+            }
+        }
+        self.poll_catalog();
         if let Some(receiver) = &self.preparing {
             use std::sync::mpsc::TryRecvError;
             match receiver.try_recv() {
@@ -1865,7 +2150,10 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
         let elapsed = self.clock.elapsed();
         let raw = self.platform.take_egui_input(window);
         let context = self.context.clone();
-        let output = context.run(raw, |ctx| self.ui(ctx));
+        let output = {
+            let _span = profile::span("editor.frame_ui");
+            context.run(raw, |ctx| self.ui(ctx))
+        };
         self.platform
             .handle_platform_output(window, output.platform_output);
         let transition = self.action.is_some();
@@ -1876,6 +2164,7 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
                 0
             }
         };
+        let render_eye;
         if let Some(session) = &mut self.session {
             let input = self.input.driving(true);
             let ticks = if step > 0 {
@@ -1891,9 +2180,12 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
                     .scene_updates(session.residency_scene_updates())?;
             }
             session.present(ticks);
-            if let Some(frame) = session.frame() {
+            render_eye = if let Some(frame) = session.frame() {
                 self.renderer.driving_frame(&frame)?;
-            }
+                Vec3::from(frame.camera_eye)
+            } else {
+                self.eye
+            };
         } else {
             if self.drag.is_none() && self.viewport_focus && !context.wants_keyboard_input() {
                 let speed = if self.input.held(KeyCode::ShiftLeft) {
@@ -1928,6 +2220,7 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
                 }
                 self.eye += move_by.normalize_or_zero() * speed * elapsed.min(0.1) as f32;
             }
+            render_eye = self.eye;
             let forward = Vec3::new(
                 self.yaw.sin() * self.pitch.cos(),
                 self.pitch.sin(),
@@ -1944,36 +2237,38 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
                 }
             }
         }
-        let mut document = self.editor.document().clone();
-        let mut revision = self.editor.revision;
-        if let Some(drag) = &self.drag {
-            if let Some(entity) = document
-                .layers
-                .get_mut(&drag.selection.layer)
-                .and_then(|l| {
-                    l.entities
-                        .iter_mut()
-                        .find(|e| e.id == drag.selection.entity)
-                })
-            {
-                *entity = drag.preview.clone();
-                revision = self.frame + u64::MAX / 2;
+        if let Some(catalog) = &self.catalog {
+            let document = self.editor.document();
+            let mut preview = self.drag.as_ref().map(|_| document.clone());
+            let mut revision = self.editor.revision;
+            if let (Some(document), Some(drag)) = (&mut preview, &self.drag) {
+                if let Some(entity) =
+                    document
+                        .layers
+                        .get_mut(&drag.selection.layer)
+                        .and_then(|layer| {
+                            layer
+                                .entities
+                                .iter_mut()
+                                .find(|entity| entity.id == drag.selection.entity)
+                        })
+                {
+                    *entity = drag.preview.clone();
+                    revision = self.frame + u64::MAX / 2;
+                }
+            }
+            let (updates, errors) = self.visuals.update(
+                preview.as_ref().unwrap_or(document),
+                catalog,
+                render_eye,
+                self.session.is_some(),
+                revision,
+            );
+            self.renderer.scene_updates(updates)?;
+            for error in errors {
+                self.message(error);
             }
         }
-        let eye = self
-            .session
-            .as_ref()
-            .and_then(|s| s.frame())
-            .map(|f| Vec3::from(f.camera_eye))
-            .unwrap_or(self.eye);
-        let (updates, errors) = self.visuals.update(
-            &document,
-            &self.catalog,
-            eye,
-            self.session.is_some(),
-            revision,
-        );
-        self.renderer.scene_updates(updates)?;
         let completed = self.renderer.pump_stream_uploads()?;
         if let Some(world) = &mut self.world {
             world.mark_visual_ready(&completed);
@@ -1985,22 +2280,13 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
                     .scene_updates(session.residency_scene_updates())?;
             }
         }
-        for e in errors {
-            self.message(e);
-        }
         let ppp = output.pixels_per_point;
         let size = [
             (self.rect.width() * ppp).max(1.) as u32,
             (self.rect.height() * ppp).max(1.) as u32,
         ];
-        let old_viewport = if size != self.viewport.size {
-            Some(std::mem::replace(
-                &mut self.viewport,
-                viewport(&self.renderer, &mut self.ui_renderer, size),
-            ))
-        } else {
-            None
-        };
+        self.viewport
+            .resize(&self.renderer, &mut self.ui_renderer, size);
         for (id, delta) in output.textures_delta.set {
             self.ui_renderer.update_texture(
                 self.renderer.device(),
@@ -2018,6 +2304,7 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
             size_in_pixels: [size.width, size.height],
             pixels_per_point: ppp,
         };
+        let acquire = profile::span("editor.surface_acquire");
         let frame = match self.renderer.surface_frame() {
             Ok(frame) => frame,
             Err(wgpu::SurfaceError::Lost | wgpu::SurfaceError::Outdated) => {
@@ -2027,6 +2314,7 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
             Err(wgpu::SurfaceError::Timeout) => return Ok(()),
             Err(e) => return Err(e.into()),
         };
+        drop(acquire);
         let view = frame.texture.create_view(&Default::default());
         let mut encoder = self
             .renderer
@@ -2037,8 +2325,11 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
             .as_ref()
             .map(|s| s.hud_frame())
             .unwrap_or_default();
-        self.renderer
-            .render_target(&mut encoder, &self.viewport.view, self.viewport.size, hud);
+        {
+            let _span = profile::span("editor.viewport_encode");
+            self.renderer
+                .render_target(&mut encoder, &self.viewport.view, self.viewport.size, hud);
+        }
         if let Some(session) = &mut self.session {
             session.rendered_props(&self.renderer.rendered_props());
         }
@@ -2070,9 +2361,26 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
             .queue()
             .submit(buffers.into_iter().chain(Some(encoder.finish())));
         frame.present();
-        if let Some(old) = old_viewport {
-            self.ui_renderer.free_texture(&old.id);
+        if self.frame == 0 {
+            profile::event("editor.first_present", "");
         }
+        if !self.scene_presented
+            && self.session.is_none()
+            && self.loading_edit_scene.is_none()
+            && (self.is_testing()
+                || self.testing.traffic.is_some()
+                || self
+                    .world
+                    .as_ref()
+                    .is_some_and(|world| world.resident.keys().any(|&id| world.visually_ready(id))))
+        {
+            self.scene_presented = true;
+            profile::event("editor.scene_present", "");
+        }
+        if self.session.is_some() && self.smoke.is_some() && self.frame - self.smoke_wait == 90 {
+            profile::event("editor.smoke_play_present", "");
+        }
+        drop(frame_span);
         for id in output.textures_delta.free {
             self.ui_renderer.free_texture(&id);
         }
@@ -2094,7 +2402,20 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
         self.frame += 1;
         self.coverage_tick()?;
         if let Some(dir) = self.smoke.clone() {
-            match self.frame - self.smoke_wait {
+            let smoke_frame = self.frame - self.smoke_wait;
+            if (smoke_frame == 88
+                && (!self.scene_presented || (self.is_testing() && self.catalog.is_none())))
+                || (smoke_frame == 194 && !self.scene_presented)
+            {
+                if self.smoke_wait >= 1800 {
+                    return Err(
+                        format!("smoke could not load Edit Mode: {:?}", self.messages).into(),
+                    );
+                }
+                self.smoke_wait += 1;
+                return Ok(());
+            }
+            match smoke_frame {
                 1 => self.smoke_document = self.editor.document().bytes(),
                 88 => self.action = Some(Action::Play),
                 89 => self.action = Some(Action::CancelPlay),
@@ -2111,10 +2432,17 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
                 }
                 91 => {
                     if self.session.is_none() {
-                        if self.preparing.is_some() && self.smoke_wait < 1800 {
+                        if self.prepared.is_some() {
+                            self.action = Some(Action::AcceptPlay);
+                            self.smoke_wait += 1;
+                        } else if self.preparing.is_some() && self.smoke_wait < 1800 {
                             self.smoke_wait += 1;
                         } else {
-                            return Err("smoke Play did not create a session".into());
+                            return Err(format!(
+                                "smoke Play did not create a session: {:?}",
+                                self.messages
+                            )
+                            .into());
                         }
                     } else {
                         self.audio_settings.volume = 25;
@@ -2155,7 +2483,7 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
                     {
                         return Err("Stop failed to preserve editing document".into());
                     }
-                    std::fs::write(dir.join("editor-smoke.txt"),format!("frames={} viewport={:?} catalog={}\nCancel preparation/Play/Pause/100 exact neutral Steps/Resume/Stop passed; document unchanged.\nSynthetic lifecycle/render smoke, not manual input/audio acceptance.\n",self.frame,self.viewport.size,self.catalog.entries.len()))?;
+                    std::fs::write(dir.join("editor-smoke.txt"),format!("frames={} viewport={:?} catalog={}\nCancel preparation/Play/Pause/100 exact neutral Steps/Resume/Stop passed; document unchanged.\nSynthetic lifecycle/render smoke, not manual input/audio acceptance.\n",self.frame,self.viewport.size,self.catalog.as_ref().map_or(0, |catalog| catalog.entries.len())))?;
                     self.exit = true;
                 }
                 _ => {}
@@ -2165,6 +2493,7 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
     }
 }
 fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
+    profile::event("editor.main", "");
     let mut root = std::env::var_os("NFS_MW_ROOT")
         .or_else(|| std::env::var_os("NFSMW_GAME_ROOT"))
         .map(PathBuf::from);
@@ -2177,12 +2506,28 @@ fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
     let mut capture_yaw = -1.15f32;
     let mut smoke: Option<PathBuf> = None;
     let mut collision_inspection = false;
+    let mut navigation_data: Option<PathBuf> = None;
+    let mut navigation_route = None;
+    let mut navigation_rules: Option<PathBuf> = None;
     let mut args = std::env::args_os().skip(1);
     while let Some(arg) = args.next() {
         match arg.to_str() {
             Some("--game-root") => root = Some(args.next().ok_or("--game-root needs path")?.into()),
             Some("--project") => project = Some(args.next().ok_or("--project needs path")?.into()),
             Some("--collision-inspection") => collision_inspection = true,
+            Some("--navigation-data") => {
+                navigation_data = Some(args.next().ok_or("--navigation-data needs path")?.into());
+            }
+            Some("--navigation-rules") => {
+                navigation_rules = Some(args.next().ok_or("--navigation-rules needs a JSON path")?.into());
+            }
+            Some("--navigation-route") => {
+                let mut edge = || -> std::result::Result<u32, Box<dyn std::error::Error>> {
+                    Ok(args.next().ok_or("--navigation-route needs start and goal IDs")?
+                        .to_str().ok_or("navigation ID must be UTF-8")?.parse()?)
+                };
+                navigation_route = Some((edge()?, edge()?));
+            }
             Some("--h8-capture") => {
                 coverage = Some(
                     args.next()
@@ -2241,13 +2586,24 @@ fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
             }
             _ => {
                 return Err(
-                    "rockport-editor --game-root PATH [--project DIRECTORY] [--smoke-test OUTPUT]"
+                    "rockport-editor --game-root PATH [--project DIRECTORY] [--navigation-data PATH] [--navigation-rules PATH] [--navigation-route START GOAL] [--smoke-test OUTPUT]"
                         .into(),
                 )
             }
         }
     }
     let root = root.ok_or("set NFS_MW_ROOT or pass --game-root")?;
+    if navigation_data.is_some() && navigation_rules.is_some() {
+        return Err("--navigation-rules requires the installed road graph".into());
+    }
+    let navigation = navigation_data.as_deref().map(navigation_overlay::load).transpose()?;
+    let navigation_rules = navigation_rules.map(|path| {
+        let read = || -> std::result::Result<_, Box<dyn std::error::Error>> {
+            let file = std::fs::File::open(&path)?;
+            Ok(serde_json::from_reader(std::io::BufReader::new(file))?)
+        };
+        read().map_err(|error| format!("Navigation rules {}: {error}", path.display()))
+    }).transpose()?;
     let smoke_output = smoke.clone();
     let coverage_output = coverage.clone().or_else(|| tunnel_capture.clone());
     if let Some(path) = &smoke {
@@ -2260,6 +2616,17 @@ fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
         let recovery_enabled = smoke.is_none() && coverage.is_none() && tunnel_capture.is_none();
         let mut app = App::new(window.clone(), root, project, smoke, recovery_enabled)?;
         app.collision_inspector.enabled = collision_inspection;
+        app.navigation_overlay.network = navigation;
+        if let Some(options) = navigation_rules {
+            app.navigation_overlay.set_native_rules(options);
+        }
+        if let Some((start, goal)) = navigation_route {
+            app.navigation_overlay.show_route(&app.root, start, goal)?;
+        }
+        if coverage.is_some() || tunnel_capture.is_some() {
+            let scene = app.loading_edit_scene.take().unwrap().receiver.recv()??;
+            app.publish_edit_scene(scene)?;
+        }
         if let Some(dir) = coverage {
             app.start_coverage(dir)?;
         }
@@ -2333,6 +2700,7 @@ fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
             },
         )
     })?;
+    profile::flush();
     if let Some(path) = coverage_output {
         if !path.join("coverage.json").exists() {
             return Err("coverage did not complete; inspect log".into());

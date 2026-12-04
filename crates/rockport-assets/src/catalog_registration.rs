@@ -19,10 +19,10 @@ pub struct RegistrationMetadata {
 
 type JoinedRegistrations = BTreeMap<(u32, usize), Vec<RegistrationMetadata>>;
 
-pub(super) struct Index {
+pub(super) struct Index<'a> {
     pub(super) groups: BTreeMap<(u32, usize), Vec<props::SceneryGroup>>,
     handles: Vec<props::SceneryHandle>,
-    attributes: Vec<u8>,
+    attributes: Result<crate::attribute_layout::AttributeIndex<'a>, String>,
     layouts: BTreeMap<u32, Result<([u8; 32], usize), String>>,
     collisions: BTreeMap<u32, Vec<(usize, u32)>>,
 }
@@ -36,10 +36,10 @@ fn word(bytes: &[u8], at: usize) -> Result<u32, Box<dyn std::error::Error>> {
     ))
 }
 
-impl Index {
+impl<'a> Index<'a> {
     pub(super) fn new(
         track: &[u8],
-        attributes: Vec<u8>,
+        attributes: &'a [u8],
     ) -> Result<Self, Box<dyn std::error::Error>> {
         let mut collisions = BTreeMap::<u32, Vec<(usize, u32)>>::new();
         for parent in Chunks::new(track) {
@@ -73,7 +73,8 @@ impl Index {
         Ok(Self {
             groups: props::scenery_groups(track, &handles)?,
             handles,
-            attributes,
+            attributes: crate::attribute_layout::AttributeIndex::new(attributes, &[0xce70d7db])
+                .map_err(|error| error.to_string()),
             layouts: BTreeMap::new(),
             collisions,
         })
@@ -94,16 +95,13 @@ impl Index {
                     continue;
                 }
                 let layout = self.layouts.entry(record.attribute_key).or_insert_with(|| {
-                    crate::attribute_layout::record_layout(
-                        &self.attributes,
-                        record.attribute_key,
-                        0xce70d7db,
-                        32,
-                    )
-                    .map(|(layout, offset)| {
-                        (layout.try_into().expect("checked 32-byte layout"), offset)
-                    })
-                    .map_err(|error| error.to_string())
+                    let attributes = self.attributes.as_ref().map_err(Clone::clone)?;
+                    attributes
+                        .layout(record.attribute_key, 0xce70d7db, 32)
+                        .map(|(layout, offset)| {
+                            (layout.try_into().expect("checked 32-byte layout"), offset)
+                        })
+                        .map_err(|error| error.to_string())
                 });
                 let mut metadata = RegistrationMetadata {
                     source_offset: record.source_offset,
@@ -199,8 +197,8 @@ mod tests {
         }
         let mut track = chunk(0x8003b900, &children);
         track.extend(chunk(0x34108, &[]));
-        let index = Index::new(&track, Vec::new())
-            .expect("valid duplicate resources cannot fail discovery");
+        let index =
+            Index::new(&track, &[]).expect("valid duplicate resources cannot fail discovery");
         assert_eq!(index.collisions[&key], [(0, 1), (0, 2)]);
         assert_eq!(selected_count(&index.collisions[&key]), Some(1));
         assert_eq!(selected_count(&[(0, 2), (72, 1)]), None);

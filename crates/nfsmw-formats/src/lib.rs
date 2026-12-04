@@ -3,6 +3,7 @@
 pub mod chunk;
 pub mod dxt;
 pub mod effect_registry;
+pub mod event_barriers;
 pub mod geometry;
 pub mod huff;
 pub mod jdlz;
@@ -11,6 +12,7 @@ pub mod plain_tpk;
 pub mod prop_hierarchy;
 pub mod prop_sequence;
 pub mod props;
+pub mod road_network;
 pub mod scenery;
 pub mod texture;
 

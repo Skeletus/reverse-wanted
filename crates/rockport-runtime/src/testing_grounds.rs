@@ -70,7 +70,9 @@ pub fn terrain() -> (Scene, Vec<Triangle>) {
 
 pub fn preview(root: &std::path::Path) -> Result<Scene, String> {
     use nfsmw_render::Driver;
-    let (mut scene, driver, _) = crate::drive::load_world(
+    let crate::drive::LoadedWorld {
+        mut scene, driver, ..
+    } = crate::drive::load_world(
         root,
         Some((SPAWN_POSITION, 0.)),
         SceneKind::PropTestingGrounds,
