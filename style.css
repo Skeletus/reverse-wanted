@@ -105,10 +105,10 @@ body{font-size:16px}h2{font-size:11vw}
 @media(forced-colors:active){h1 b{color:CanvasText}}
 
 .beta{display:inline-block;margin:0 0 12px 4%;padding:5px 12px;border:1px solid var(--y);color:var(--y);font:700 14px/1 Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase;transform:skew(-10deg);background:#08090ad9}
-#recipient,.other{color:var(--y);text-decoration:underline;text-underline-offset:4px}
+#recipient{color:var(--y);text-decoration:underline;text-underline-offset:4px}
 #application:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 #application label{font:700 18px Barlow,sans-serif;letter-spacing:.03em}
-#application :is(input,select,textarea){display:block;width:100%;margin-top:7px;background:#090a0b;color:white;border:1px solid #626467;padding:12px;font:16px Arial,sans-serif;resize:vertical}
+#application :is(input:not([hidden]),select,textarea){display:block;width:100%;margin-top:7px;background:#090a0b;color:white;border:1px solid #626467;padding:12px;font:16px Arial,sans-serif;resize:vertical}
 #application :is(label:has(textarea),div,p){grid-column:1/-1}
 #application div{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 #application .cta{height:52px;font-size:18px;padding:0 24px}
