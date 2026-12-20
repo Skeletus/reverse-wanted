@@ -46,12 +46,3 @@ document.querySelectorAll('.grid button,.watch').forEach(button => {
 $('#close').onclick = () => viewer.close();
 viewer.onclick = event => { if (event.target === viewer) viewer.close(); };
 viewer.onclose = () => holder.replaceChildren();
-
-// Set only for an authorized hosted copy matching the displayed hash.
-const release = {url: '', date: ''};
-if (release.url.startsWith('https://') && release.date) {
-  $('#file').href = release.url;
-  $('#file').hidden = false;
-  $('#status').textContent = 'Released ' + release.date;
-  document.querySelectorAll('a[href="#download"]').forEach(a => a.href = release.url);
-}
