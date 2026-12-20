@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rockport · Industrial ground comparisons</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0 auto; max-width:1940px; padding:clamp(16px,3vw,52px); color:#f1f2eb;
+    background:#131616; font:16px/1.5 system-ui,sans-serif; color-scheme:dark }
+  header,nav,.actions,figcaption,footer { display:flex; align-items:center; flex-wrap:wrap; gap:10px }
+  header,figcaption,footer { justify-content:space-between }
+  small,figcaption,footer { font:600 12px/1.6 ui-monospace,Consolas,monospace; text-transform:uppercase; letter-spacing:.08em }
+  small,a { color:#ffbf62 }
+  h1 { font-size:clamp(30px,3vw,50px); letter-spacing:-.04em; line-height:1.15; margin:6px 0 14px }
+  p { margin:0 0 20px; max-width:80ch; color:#c4ccca }
+  a { text-underline-offset:4px }
+  button,select { padding:9px 15px; border:1px solid #525c5a; border-radius:3px; background:#202726; color:inherit; font:inherit; cursor:pointer }
+  button:hover,select:hover { border-color:#ffd58a }
+  button[aria-pressed=true] { background:#ffbf62; color:#191b19; border-color:#ffbf62 }
+  nav { border-bottom:1px solid #39413e; padding:0 0 18px; gap:6px }
+  .actions { margin:16px 0; color:#c4ccca }
+  .actions button { margin-left:auto }
+  #pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+  figure { margin:0; min-width:0 }
+  figcaption { margin-bottom:6px }
+  img,iframe { display:block; width:100%; aspect-ratio:16/9; background:#0c0f0e; border:0 }
+  #pair.wipe { grid-template-columns:minmax(0,1fr); position:relative; margin:auto; max-width:133vh; gap:0 }
+  .wipe figure { grid-area:1/1 }
+  .wipe figure:first-child { z-index:1; pointer-events:none }
+  .wipe figure:first-child img { clip-path:inset(0 calc(100% - var(--at)) 0 0) }
+  .wipe figure:last-child figcaption { justify-content:end }
+  .wipe figcaption a { display:none }
+  .wipe::after { content:""; position:absolute; top:25px; bottom:0; left:var(--at); width:2px;
+    background:#ffc16a; z-index:2; pointer-events:none }
+  input { width:100%; margin:14px 0; accent-color:#ffbf62; cursor:ew-resize }
+  #caption { margin:18px 0; max-width:100ch }
+  footer { margin-top:22px; padding:18px 0; color:#a0aeac; border-top:1px solid #39413e }
+  [hidden] { display:none!important }
+  @media (max-width:760px) { #pair { grid-template-columns:minmax(0,1fr) } .actions button { margin-left:0 } }
+</style>
+<header><small>Rockport &nbsp; / &nbsp; Industrial district &nbsp; / &nbsp; 1841</small>
+  <a href="README.md">Material and performance report</a></header>
+<h1>Ground at the rail crossing</h1>
+<p>Compare the worn yard, the concrete edge and the track bed. Each local pair uses the same camera.
+   Open a frame at full size to inspect the grain.</p>
+<nav aria-label="Camera and lighting"></nav>
+<div class="actions">
+  <label for="mode">Compare with</label>
+  <select id="mode">
+    <option value="before">Previous remaster</option>
+    <option value="source">2005 diffuse in Rockport</option>
+    <option value="video">2005 race footage</option>
+  </select>
+  <button id="layout" type="button">Use divider</button>
+</div>
+<main>
+  <div id="pair">
+    <figure>
+      <figcaption><span id="left"></span><a href="#" target="_blank" rel="noopener">Open ↗</a></figcaption>
+      <img alt="">
+    </figure>
+    <figure>
+      <figcaption>Updated Rockport<a href="#" target="_blank" rel="noopener">Open ↗</a></figcaption>
+      <img alt="">
+    </figure>
+  </div>
+  <input type="range" aria-label="Amount of reference image shown" min="0" max="100" value="50" hidden>
+  <p id="caption" aria-live="polite"></p>
+  <p>In <a href="https://www.youtube.com/watch?v=-LEFTtF2_NQ&amp;t=1108s" rel="noopener" target="_blank">CassianXP’s original race at 18:28 ↗</a>,
+    look right past the tracks for the green dumpster and striped drum. The <strong>Race approach</strong> view follows that direction.
+    The race camera, lighting and speed differ from the local capture.</p>
+</main>
+<footer><span>1920 × 1080 &nbsp; / &nbsp; Balanced &nbsp; / &nbsp; Vulkan</span>
+  <a href="evidence/draws.csv">378 affected draws</a>
+  <a href="evidence/captures.json">Camera data and hashes</a></footer>
+<script>
+  const scenes = {
+    yard: ['Factory turn', 'Look between the sidewalk and the dumpster. The paper, cracks and broken patches follow the original UVs. The small clump of grass by the pole stays in place.'],
+    reverse: ['Reverse view', 'At 31 km/h the chase camera looks back toward the crossing. The narrow strip beside the fence continues past the tracks.'],
+    ground: ['Surface detail', 'The camera is just above the yard. Fine stone and dust follow the light while the original larger cracks and fragments remain visible.'],
+    tracks: ['Rail bed', 'At 55 km/h the rail heads and ties are visible across the lane. The track bed has its own material response.'],
+    wet: ['Heavy rain', 'The same close camera at 16:30 with full wetness. Compacted areas reflect the sky while loose aggregate stays rougher.'],
+    night: ['Night', 'At 22:00 the streetlamp lights the concrete edge. The far side of the yard receives cooler ambient light.'],
+    approach: ['Race approach', 'The local chase camera faces the factory from the tracks. The green dumpster and drum are to the right, behind the curb.']
+  }
+  const get = s => document.querySelector(s)
+  const pair = get('#pair'), mode = get('#mode'), layout = get('#layout'), slide = get('input')
+  let scene = 'yard', wipe = false
+  for (const [key, [title]] of Object.entries(scenes)) {
+    const tab = document.createElement('button')
+    tab.textContent = title
+    tab.dataset.scene = key
+    tab.onclick = () => { scene = key; render() }
+    get('nav').append(tab)
+  }
+  function render() {
+    for (const tab of get('nav').children) tab.setAttribute('aria-pressed', tab.dataset.scene === scene)
+    mode.options[0].disabled = scene === 'approach'
+    mode.options[1].disabled = ['night','wet'].includes(scene)
+    // Local files have no HTTP referrer. Link directly to the video there.
+    mode.options[2].hidden = mode.options[2].disabled = scene !== 'approach' || location.protocol === 'file:'
+    if (mode.selectedOptions[0].disabled) mode.value = scene === 'approach' ? 'source' : 'before'
+    const video = mode.value === 'video'
+    layout.hidden = video
+    slide.hidden = !wipe || video
+    layout.textContent = wipe ? 'Side by side' : 'Use divider'
+    pair.classList.toggle('wipe', !slide.hidden)
+    get('#left').textContent = mode.selectedOptions[0].text
+    pair.querySelector('iframe')?.remove()
+    for (const [index,fig] of [...pair.children].entries()) {
+      const link = fig.querySelector('a'), img = fig.querySelector('img')
+      img.hidden = index === 0 && video
+      if (img.hidden) {
+        const frame = document.createElement('iframe')
+        frame.title = 'CassianXP · Original Most Wanted race, 18:28'
+        frame.src = 'https://www.youtube-nocookie.com/embed/-LEFTtF2_NQ?start=1108'
+        frame.allowFullscreen = true
+        fig.append(frame)
+        link.href = get('main p a').href
+      } else {
+        img.alt = scenes[scene][0] + ' · ' + (index ? 'Updated Rockport' : get('#left').textContent)
+        link.href = img.src = 'frames/' + scene + '-' + (index ? 'final' : mode.value) + '.png'
+      }
+    }
+    get('#caption').textContent = scenes[scene][1] + (mode.value === 'source'
+      ? ' The left frame uses the installed diffuse in Rockport’s Current mode. It has Rockport lighting and can differ elsewhere in the scene.' : '')
+  }
+  slide.oninput = () => pair.style.setProperty('--at', slide.value + '%')
+  layout.onclick = () => { wipe = !wipe; render() }
+  mode.onchange = render
+  slide.oninput()
+  render()
+</script>
+</html>

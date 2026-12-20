@@ -153,11 +153,12 @@ impl<D: Driver> RuntimeSession<D> {
     }
     /// Called after the renderer has admitted streaming updates, once per frame.
     pub fn present(&mut self, ticks: u32) {
-        if self.state != SessionState::Stopped && ticks > 0 {
+        if self.state == SessionState::Running || (self.state == SessionState::Paused && ticks > 0) {
+            let fraction = if self.state == SessionState::Paused { 1. } else { (self.accumulator / FIXED_DT) as f32 };
             self.world
                 .non_send_resource_mut::<Host<D>>()
                 .0
-                .update_visuals(ticks as f32 * FIXED_DT as f32);
+                .present_interpolated(ticks as f32 * FIXED_DT as f32, fraction);
         }
     }
     pub fn scene_updates(&mut self) -> Vec<SceneUpdate> {
@@ -190,6 +191,14 @@ impl<D: Driver> RuntimeSession<D> {
                 .non_send_resource_mut::<Host<D>>()
                 .0
                 .rendered_props(instances);
+        }
+    }
+    pub fn weather_audio(&mut self, sample: nfsmw_render::weather::WeatherSample) {
+        if self.state == SessionState::Running {
+            self.world
+                .non_send_resource_mut::<Host<D>>()
+                .0
+                .weather_audio(sample);
         }
     }
     pub fn frame(&self) -> Option<DrivingFrame> {
@@ -225,7 +234,193 @@ impl<D: Driver> Drop for RuntimeSession<D> {
     }
 }
 
+fn observe_career(mut host: NonSendMut<Host<crate::drive::Drive>>, mut trial: NonSendMut<crate::career::Trial>) {
+    trial.tick(&mut host.0);
+}
+
 impl RuntimeSession<crate::drive::Drive> {
+    pub fn cinematic_meshes(&self) -> Vec<Vec<usize>> {
+        self.world.get_non_send_resource::<Host<crate::drive::Drive>>()
+            .map(|host|host.0.cinematic_meshes()).unwrap_or_default()
+    }
+    pub fn attach_career(&mut self, trial: crate::career::Trial) -> Result<(), String> {
+        if self.inspect().ticks != 0 || self.career().is_some() {
+            return Err("Attach a career only once, before the first simulation tick".into());
+        }
+        self.world.get_non_send_resource_mut::<Host<crate::drive::Drive>>()
+            .ok_or("No live driver")?.0.attach_career(&trial)?;
+        self.world.insert_non_send_resource(trial);
+        self.schedule.add_systems(observe_career.after(step::<crate::drive::Drive>));
+        Ok(())
+    }
+    pub fn career(&self) -> Option<&crate::career::Trial> {
+        self.world.get_non_send_resource::<crate::career::Trial>()
+    }
+    pub fn set_stream_horizon(&mut self, seconds: f32) {
+        if let Some(mut host) = self.world.get_non_send_resource_mut::<Host<crate::drive::Drive>>() {
+            host.0.set_stream_horizon(if seconds.is_finite() { seconds.clamp(2., 5.) } else { 3. });
+        }
+    }
+    /// Share the camera and bridge navigator. Event guidance always takes priority.
+    pub fn set_waypoint(&mut self, position: Option<glam::Vec3>) -> Result<(), String> {
+        let mut t = self.world.get_non_send_resource_mut::<crate::career::Trial>()
+            .ok_or("No active drive")?;
+        if !matches!(t.activity, crate::career::Activity::Roam(_))
+            || position.is_some_and(|v| !v.is_finite()) {
+            return Err("Choose a destination in free roam".into());
+        }
+        t.waypoint = position;
+        Ok(())
+    }
+    /// Advance the ledger at a free-roam checkpoint without replacing the
+    /// driver's world, pending HUD summary, traffic or vehicle dynamics.
+    pub fn continue_roam(&mut self, book:&crate::career::Book, profile:&crate::career::Profile) -> Result<(), String> {
+        use crate::career::Activity;
+        let previous=self.career().ok_or("No active drive")?;
+        if !matches!(previous.activity, Activity::Roam(_)) || !previous.report.as_ref().is_some_and(|r|r.won) {
+            return Err("No free roam checkpoint".into());
+        }
+        let mut next=profile.launch(book,Activity::Roam(None))?;
+        next.waypoint = previous.waypoint;
+        next.after_escape();
+        self.world.get_non_send_resource_mut::<Host<crate::drive::Drive>>()
+            .ok_or("No live driver")?.0.attach_career(&next)?;
+        self.world.insert_non_send_resource(next);
+        Ok(())
+    }
+    pub fn streaming_ready(&self) -> bool {
+        self.world.get_non_send_resource::<Host<crate::drive::Drive>>()
+            .is_some_and(|host| host.0.streaming_ready())
+    }
+    pub fn in_post_race_chase(&self) -> bool {
+        self.world.get_non_send_resource::<Host<crate::drive::Drive>>()
+            .is_some_and(|host| host.0.in_post_race_chase())
+    }
+    pub fn race_status(&self) -> Option<crate::racing::Status> {
+        self.world.get_non_send_resource::<Host<crate::drive::Drive>>()?.0.race_status()
+    }
+
+    pub fn reset_race(&mut self) {
+        if let Some(mut host) = self.world.get_non_send_resource_mut::<Host<crate::drive::Drive>>() {
+            if host.0.race.is_some() {
+                host.0.reset();
+                self.shifts.clear();
+            }
+        }
+    }
+
+    pub fn modern_chase(&self) -> bool {
+        self.world.get_non_send_resource::<Host<crate::drive::Drive>>()
+            .is_some_and(|host| host.0.modern_chase())
+    }
+
+    pub fn set_modern_chase(&mut self, enabled: bool) {
+        if let Some(mut host) = self.world.get_non_send_resource_mut::<Host<crate::drive::Drive>>() {
+            host.0.set_modern_chase(enabled);
+        }
+    }
+
+    pub fn set_submix(&mut self, engine: f32, effects: f32, scanner: f32) {
+        if let Some(host) = self.world.get_non_send_resource::<Host<crate::drive::Drive>>() {
+            host.0.set_submix(engine, effects, scanner);
+        }
+    }
+
+    pub fn stabilize_camera(&mut self, enabled: bool) {
+        if let Some(mut host) = self.world.get_non_send_resource_mut::<Host<crate::drive::Drive>>() {
+            host.0.stabilize_camera(enabled);
+        }
+    }
+
+    pub fn pursuit_diagnostics(&self) -> Option<crate::pursuit_director::Diagnostics> {
+        self.world.get_non_send_resource::<Host<crate::drive::Drive>>()?.0.pursuit_diagnostics()
+    }
+
+    pub fn force_heat_escalation(&mut self) {
+        if let Some(mut host) = self.world.get_non_send_resource_mut::<Host<crate::drive::Drive>>() {
+            host.0.force_heat_escalation();
+        }
+    }
+
+    pub fn request_reinforcement(&mut self) {
+        if let Some(mut host) = self.world.get_non_send_resource_mut::<Host<crate::drive::Drive>>() {
+            host.0.request_reinforcement();
+        }
+    }
+
+    pub fn ambient_police_status(&self) -> Option<crate::police_spawn::Status> {
+        self.world.get_non_send_resource::<Host<crate::drive::Drive>>()?.0.ambient_police_status()
+    }
+
+    pub fn police_debug(&self) -> impl Iterator<Item = crate::police_driving::DebugView<'_>> {
+        self.world.get_non_send_resource::<Host<crate::drive::Drive>>()
+            .into_iter().flat_map(|host| host.0.police_debug())
+    }
+
+    pub fn pursuit_status(&self) -> Option<crate::pursuit_grounds::Status> {
+        self.world.get_non_send_resource::<Host<crate::drive::Drive>>()?.0.pursuit_status()
+    }
+
+    pub fn reset_pursuit_vehicle(&mut self) {
+        if let Some(mut host) = self.world.get_non_send_resource_mut::<Host<crate::drive::Drive>>() {
+            if host.0.pursuit_status().is_some() || host.0.police_debug().next().is_some() {
+                host.0.reset();
+                self.shifts.clear();
+            }
+        }
+    }
+
+    pub fn set_pursuit_equipment(&mut self, lights: bool, siren: bool) {
+        if let Some(mut host) = self.world.get_non_send_resource_mut::<Host<crate::drive::Drive>>() {
+            host.0.set_pursuit_equipment(lights, siren);
+        }
+    }
+
+    pub fn traffic_models(&self) -> impl Iterator<Item = crate::traffic_population::ModelStats> + '_ {
+        self.world.get_non_send_resource::<Host<crate::drive::Drive>>()
+            .into_iter().flat_map(|host| host.0.traffic_models())
+    }
+
+    pub fn traffic_region(&self) -> Option<&str> {
+        self.world.get_non_send_resource::<Host<crate::drive::Drive>>()?.0.traffic_region()
+    }
+    pub fn traffic_population(&self) -> crate::traffic_population::Diagnostics {
+        self.world.get_non_send_resource::<Host<crate::drive::Drive>>()
+            .map_or_else(Default::default, |host| host.0.traffic_population())
+    }
+
+    pub fn traffic_decisions(&self) -> impl Iterator<Item = crate::npc_motion::TrafficDecision> + '_ {
+        self.world.get_non_send_resource::<Host<crate::drive::Drive>>()
+            .into_iter().flat_map(|host| host.0.traffic_decisions())
+    }
+
+    pub fn traffic_effect_controls(&self) -> Option<(bool, bool)> {
+        self.world.get_non_send_resource::<Host<crate::drive::Drive>>()?.0.traffic_effect_controls()
+    }
+
+    pub fn set_traffic_effects(&mut self, audio: bool, visuals: bool, action: crate::traffic_grounds::EffectPreview) {
+        if let Some(mut host) = self.world.get_non_send_resource_mut::<Host<crate::drive::Drive>>() {
+            host.0.set_traffic_effects(audio, visuals, action);
+        }
+    }
+
+    pub fn civilian_trajectory(&self) -> Option<[glam::Vec3; 3]> {
+        let host = self.world.get_non_send_resource::<Host<crate::drive::Drive>>()?;
+        let target = host.0.civilian_target()?;
+        let state = host.0.vehicle.state;
+        Some([state.position, state.position + state.velocity * 0.75, target.point])
+    }
+
+    pub fn civilian_inspection(&self) -> Option<(bool, Option<crate::npc_motion::RouteTarget>, String)> {
+        let host = self.world.get_non_send_resource::<Host<crate::drive::Drive>>()?;
+        Some((host.0.civilian_autonomy()?, host.0.civilian_target(), host.0.telemetry()))
+    }
+
+    pub fn set_civilian_autonomy(&mut self, autonomous: bool) {
+        if let Some(mut host) = self.world.get_non_send_resource_mut::<Host<crate::drive::Drive>>() {
+            host.0.set_civilian_autonomy(autonomous);
+        }
+    }
     pub fn impact_snapshot(&self) -> Option<serde_json::Value> {
         self.world
             .get_non_send_resource::<Host<crate::drive::Drive>>()?
@@ -279,8 +474,27 @@ impl<D: Driver> SessionDriver<D> {
             pending_presentation_ticks: 0,
         })
     }
+
+    fn driver(&self) -> &D {
+        &self.session.world.non_send_resource::<Host<D>>().0
+    }
 }
 impl<D: Driver> Driver for SessionDriver<D> {
+    fn toggle_chase_camera(&mut self) {
+        self.session.world.non_send_resource_mut::<Host<D>>().0.toggle_chase_camera();
+    }
+    fn player_name(&self) -> &'static str {
+        self.driver().player_name()
+    }
+    fn player_meshes(&self) -> std::ops::Range<usize> {
+        self.driver().player_meshes()
+    }
+    fn player_suspension_rest(&self) -> f32 {
+        self.driver().player_suspension_rest()
+    }
+    fn career(&self) -> Option<nfsmw_render::menu::Career> {
+        self.driver().career()
+    }
     fn reset(&mut self) {
         self.session
             .world
@@ -303,9 +517,15 @@ impl<D: Driver> Driver for SessionDriver<D> {
             self.session.resume();
         }
     }
-    fn update_visuals(&mut self, _dt: f32) {
-        self.session
-            .present(std::mem::take(&mut self.pending_presentation_ticks));
+    fn update_visuals(&mut self, dt: f32) {
+        self.present_interpolated(dt, 1.);
+    }
+    fn present_interpolated(&mut self, _dt: f32, fraction: f32) {
+        if self.session.state == SessionState::Running {
+            let ticks = std::mem::take(&mut self.pending_presentation_ticks);
+            self.session.world.non_send_resource_mut::<Host<D>>().0
+                .present_interpolated(ticks as f32 * FIXED_DT as f32, fraction);
+        }
     }
     fn hud_assets(&self) -> Option<nfsmw_render::hud::HudAssets> {
         self.session.hud_assets()
@@ -319,6 +539,9 @@ impl<D: Driver> Driver for SessionDriver<D> {
     fn rendered_props(&mut self, instances: &[(u32, usize)]) {
         self.session.rendered_props(instances);
     }
+    fn weather_audio(&mut self, sample: nfsmw_render::weather::WeatherSample) {
+        self.session.weather_audio(sample);
+    }
     fn take_scene_updates(&mut self) -> Vec<SceneUpdate> {
         self.session.scene_updates()
     }
@@ -326,14 +549,10 @@ impl<D: Driver> Driver for SessionDriver<D> {
         self.session.residency_scene_updates()
     }
     fn telemetry(&self) -> String {
-        self.session
-            .world
-            .non_send_resource::<Host<D>>()
-            .0
-            .telemetry()
+        self.driver().telemetry()
     }
     fn status(&self) -> &'static str {
-        self.session.world.non_send_resource::<Host<D>>().0.status()
+        self.driver().status()
     }
 }
 
@@ -345,6 +564,7 @@ mod tests {
     struct State {
         ticks: u64,
         visual_time: f32,
+        rain: f32,
         paused: bool,
         inputs: Vec<DrivingInput>,
         drops: u32,
@@ -372,6 +592,27 @@ mod tests {
         fn presentation_paused(&mut self, p: bool) {
             self.0.borrow_mut().paused = p;
         }
+        fn weather_audio(&mut self, sample: nfsmw_render::weather::WeatherSample) {
+            self.0.borrow_mut().rain = sample.intensity;
+        }
+    }
+    #[test]
+    fn desktop_weather_publication_follows_session_lifecycle() {
+        let state = Rc::new(RefCell::new(State::default()));
+        let mut host = SessionDriver::new(Mock(state.clone()), &Document::default()).unwrap();
+        let sample = |intensity| nfsmw_render::weather::WeatherSample {
+            intensity,
+            ..Default::default()
+        };
+        host.weather_audio(sample(0.5));
+        host.presentation_paused(true);
+        host.weather_audio(sample(0.1));
+        assert_eq!(state.borrow().rain, 0.5);
+        host.presentation_paused(false);
+        host.weather_audio(sample(0.9));
+        host.session.stop();
+        host.weather_audio(sample(0.));
+        assert_eq!(state.borrow().rain, 0.9);
     }
     #[test]
     fn exactly_one_hundred_neutral_steps_and_no_pause_debt() {

@@ -197,7 +197,7 @@ pub fn parse_selected_at(
     Ok(out)
 }
 
-/// Decode selected compressed P8 or DXT records. Native resource offsets in
+/// Decode selected compressed P8, A8R8G8B8 or DXT records. Native resource offsets in
 /// their metadata refer to a shared allocation; subtracting pixel_offset gives
 /// the palette position within this individually decompressed record. Validated
 /// against BMWM3GTR VINYLS/PREVINYL; selection avoids decoding unrelated designs.
@@ -283,7 +283,20 @@ pub fn parse_compressed_selected(
             return Err(Error("selected TPK output cap exceeded"));
         }
         let format = u32le(record, 144)?;
-        let rgba = if format == 41 {
+        let rgba = if format == 21 {
+            // WHEELS/TEXTURES.BIN uses D3DFMT_A8R8G8B8. One little-endian
+            // BGRA pixel per texel in the top level, followed by mip levels.
+            let top = u32le(record, 64)? as usize;
+            let all = u32le(record, 56)? as usize;
+            if top != count * 4 || top > all || all != payload.len() {
+                return Err(Error("selected A8R8G8B8 allocation bounds mismatch"));
+            }
+            let mut pixels = payload[..top].to_vec();
+            for texel in pixels.chunks_exact_mut(4) {
+                texel.swap(0, 2);
+            }
+            pixels
+        } else if format == 41 {
             if u32le(record, 64)? as usize != count || u32le(record, 60)? != 1024 {
                 return Err(Error("selected TPK is not supported P8"));
             }

@@ -1,10 +1,12 @@
 //! Original installed driving HUD artwork and authored FEng geometry adapter.
 use nfsmw_formats::{chunk, feng, plain_tpk, texture::Limits};
 use nfsmw_render::{
-    hud::{HudAssets, HudBinding, HudElement},
+    hud::{HeatAssets, HudAssets, HudBinding, HudElement, MapAssets},
     Texture,
 };
 use std::{collections::BTreeMap, fs, path::Path, sync::Arc};
+mod arrest;
+mod outcome;
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 fn find_chunk<'a>(d: &'a [u8], id: u32, needle: &[u8]) -> Result<&'a [u8]> {
     let mut found = None;
@@ -16,6 +18,38 @@ fn find_chunk<'a>(d: &'a [u8], id: u32, needle: &[u8]) -> Result<&'a [u8]> {
     })?;
     found.ok_or_else(|| "original HUD resource missing".into())
 }
+
+// Each compressed screen has a request key before its JDLZ stream.
+// Check the internal FEng name too, before reading build-specific object IDs.
+fn compressed_screen(ingame: &[u8], key: u32, name: &str) -> Result<Vec<u8>> {
+    let mut stream = None;
+    chunk::walk(ingame, 16, 100_000, |c, _| {
+        if c.id == 0x30210 {
+            if let Some(data) = c.payload.strip_prefix(&key.to_le_bytes()) {
+                if stream.replace(data).is_some() {
+                    return Err(nfsmw_formats::Error("duplicate HUD screen"));
+                }
+            }
+        }
+        Ok(())
+    })?;
+    let data = stream.ok_or_else(|| format!("missing HUD screen {name}"))?;
+    let bytes = nfsmw_formats::jdlz::decode(data, 4 * 1024 * 1024)?.bytes;
+    if bytes
+        .get(40..)
+        .and_then(|s| s.strip_prefix(name.as_bytes()))
+        .and_then(|s| s.first())
+        != Some(&0)
+    {
+        return Err(format!("expected HUD screen {name}").into());
+    }
+    Ok(bytes)
+}
+
+fn color([b, g, r, a]: [u8; 4]) -> [f32; 4] {
+    [r, g, b, a].map(|v| f32::from(v) / 255.)
+}
+
 fn source(root: &Path, path: &str, keys: &[u32]) -> Result<Vec<plain_tpk::Texture>> {
     let d = fs::read(root.join(path))?;
     Ok(
@@ -47,13 +81,12 @@ fn point(package: &feng::Package, object: &feng::Object, mut p: [f32; 2]) -> Res
         }
         p[0] *= o.scale[0];
         p[1] *= o.scale[1];
-        let z = o.rotation[2];
-        let w = o.rotation[3];
-        let sin = 2. * z * w;
-        let cos = 1. - 2. * z * z;
+        // The two Heat backings use half-turns about axes in the XY plane.
+        // Project the whole quaternion so mirrored artwork keeps its orientation.
+        let [x, y, z, w] = o.rotation;
         p = [
-            cos * p[0] - sin * p[1] + o.position[0],
-            sin * p[0] + cos * p[1] + o.position[1],
+            (1. - 2. * (y * y + z * z)) * p[0] + 2. * (x * y - z * w) * p[1] + o.position[0],
+            2. * (x * y + z * w) * p[0] + (1. - 2. * (x * x + z * z)) * p[1] + o.position[1],
         ];
         current = o.parent.map(|id| authored(package, id)).transpose()?;
     }
@@ -104,26 +137,66 @@ fn quad(
         texture,
         positions,
         uv: [[0., 0.], [1., 0.], [1., 1.], [0., 1.]],
-        color: o.color.map(|x| f32::from(x) / 255.),
+        color: color(o.color),
         binding,
     })
 }
-/// Load original Custom00 HUD artwork. Native profile/style selection is open. Unsupported radial masks/NOS reservoir and
-/// script-driven overlays remain absent rather than fabricated.
+/// Bind the installed driving HUD, Custom00 instruments and pursuit screens.
 pub fn load(root: &Path, engine_domain_upper_rpm: f32) -> Result<HudAssets> {
+    load_variant(root, engine_domain_upper_rpm, 0)
+}
+
+// Resolve only the selected instrument layers for the garage. The same
+// resolution and layout keys apply when the driving HUD is assembled.
+pub(crate) fn instruments(root: &Path, rpm: f32, custom: u8) -> Result<[Texture; 3]> {
+    if custom > 10 { return Err("invalid instrument selection".into()); }
+    let path = format!("GLOBAL/HUDS_Custom_{custom:02}.bin");
+    let (_, dial) = tachometer_range(rpm)?;
+    // Each changed suffix contributes its two decimal digits at the end
+    // of the base-33 texture name hash.
+    let delta = u32::from(custom / 10) * 33 + u32::from(custom % 10);
+    let keys = [0xd7772384, dial, 0x55dddb6a].map(|key| key + delta);
+    let mut art = source(root, &path, &keys)?;
+    let mut layer = |key| -> Result<Texture> {
+        let index = art.iter().position(|t| t.key == key).ok_or("Missing instrument layer")?;
+        Ok(texture(art.swap_remove(index)))
+    };
+    Ok([layer(keys[0])?, layer(keys[1])?, layer(keys[2])?])
+}
+
+pub(crate) fn load_variant(root: &Path, engine_domain_upper_rpm: f32, custom: u8) -> Result<HudAssets> {
     let (dial_range, dial_key) = tachometer_range(engine_domain_upper_rpm)?;
     let ingame = fs::read(root.join("GLOBAL/InGameB.bun"))?;
-    let package = feng::parse(find_chunk(&ingame, 0x30203, b"HUD_SingleRace.fng")?)?;
+    let layout = find_chunk(&ingame, 0x30203, b"HUD_SingleRace.fng")?;
+    let package = feng::parse(layout)?;
     let font = feng::parse_font(find_chunk(&ingame, 0x30201, b"tac_numbers")?)?;
-    let mut textures = vec![];
-    let mut indices = BTreeMap::new();
+    let mut textures = Vec::from(instruments(root, engine_domain_upper_rpm, custom)?);
+    let mut indices = BTreeMap::from([(0xd7772384, 0), (dial_key, 1), (0x55dddb6a, 2)]);
     for (path, keys) in [
         (
-            "GLOBAL/HUDS_Custom_00.bin",
-            vec![dial_key, 0xd7772384, 0x55dddb6a],
+            "GLOBAL/HUDTEXRACE.BIN",
+            vec![
+                0x20865c0a, 0x3151dd7c, 0xcb0b685d, 0x21390e47, 0x13da8128, 0x3787231c, 0xf172b456,
+                0xa0f6f97b, 0xe40a919d, 0x23db688b, 0x6ccbbbf1, 0x24196ad4, 0x0ca9e96e, 0x839e7d77,
+                0x6ccd6830, 0x43e44a22,
+            ],
         ),
-        ("GLOBAL/HUDTEXRACE.BIN", vec![0x20865c0a, 0x3151dd7c]),
-        ("GLOBAL/InGameA.bun", vec![0x074a2e77]),
+        (
+            "GLOBAL/InGameA.bun",
+            vec![
+                0x074a2e77, 0x40cdc515, 0xada85247, 0xc30ea0a9, 0x9d2bb649, 0xa5d0a7d2, 0x123f07e2,
+                0x2c68f8b8, 0x586874a0, 0x997a2868, 0xdc3c0449, 0x32665a8a, 0xbe8998da, 0x2e73a206,
+                0x9afdd528, 0x0cc087fe, 0x475a90f5,
+            ],
+        ),
+        ("GLOBAL/GLOBALA.BUN", vec![0xc6afdd7e]),
+        (
+            "GLOBAL/GLOBALB.BUN",
+            vec![
+                0x0fe608e6, 0x88e8de9e, 0x5fbba846, 0xc4f4ebea, 0x92386331, 0x831b7ebe, 0x87807869,
+                0xc43959d2, 0xe621b2ef, 0x397a3a31,
+            ],
+        ),
     ] {
         for t in source(root, path, &keys)? {
             indices.insert(t.key, textures.len());
@@ -202,7 +275,7 @@ pub fn load(root: &Path, engine_domain_upper_rpm: f32) -> Result<HudAssets> {
         texture: indices[&0x55dddb6a],
         positions,
         uv: [[0., 0.], [1., 0.], [1., 1.], [0., 1.]],
-        color: needle.color.map(|x| f32::from(x) / 255.),
+        color: color(needle.color),
         binding: HudBinding::RpmRotation {
             pivot,
             minimum: 0.,
@@ -244,18 +317,79 @@ pub fn load(root: &Path, engine_domain_upper_rpm: f32) -> Result<HudAssets> {
     if body_font.atlas_size != [u32::from(body_atlas.width), u32::from(body_atlas.height)] {
         return Err("body font atlas dimensions differ".into());
     }
-    let unit_label = nfsmw_formats::language::ascii_label(
-        &fs::read(root.join("LANGUAGES/English.bin"))?,
-        0x8569a25f,
-    )?;
-    let glyphs: Vec<_> = unit_label
+    let language = fs::read(root.join("LANGUAGES/English.bin"))?;
+    let unit_label = nfsmw_formats::language::ascii_label(&language, 0x8569a25f)?;
+    let pursuit = nfsmw_render::hud::PursuitAssets::load(layout, &package, &indices, &language)?;
+    let outcome = outcome::load(root, &ingame, &language, &mut textures, &indices)?;
+    let arrest = arrest::load(root, &ingame, &language, &mut textures, &indices)?;
+    let units = body_text(&unit_label, &body_font, &body_atlas)?;
+    elements.push(quad(
+        &package,
+        19817,
+        textures.len(),
+        HudBinding::Static,
+        Some([units.width as f32, units.height as f32]),
+    )?);
+    textures.push(units);
+    let heat = load_heat(&package, &indices, &mut textures, &body_font, &body_atlas)
+        .map_err(|err| {
+            eprintln!("Heat HUD unavailable: {err}");
+            err
+        })
+        .ok();
+    let map = load_map(root, &package, &indices, &mut textures)
+        .map_err(|err| {
+            eprintln!("Minimap unavailable: {err}");
+            err
+        })
+        .ok();
+    // Reuse the same in-memory face as the Heat label without changing
+    // any existing package index. Preserve variable widths and overhangs.
+    let mut pursuit_font = nfsmw_render::hud::PursuitFont::new(textures.len());
+    for g in &body_font.glyphs {
+        if (32..=126).contains(&g.code) {
+            let [x, y] = g.atlas_position.map(u32::from);
+            let [w, h] = g.size.map(u32::from);
+            if x + w > body_font.atlas_size[0] || y + h > body_font.atlas_size[1] {
+                return Err("pursuit glyph outside body atlas".into());
+            }
+            pursuit_font.insert(
+                g.code as u8,
+                g.atlas_position,
+                g.size,
+                g.bearing,
+                g.advance,
+                body_font.atlas_size,
+            );
+        }
+    }
+    textures.push(texture(body_atlas));
+    Ok(HudAssets {
+        arrest: Arc::new(arrest),
+        outcome: Arc::new(outcome),
+        pursuit: Arc::new(pursuit),
+        pursuit_font,
+        map,
+        heat,
+        textures,
+        viewport: [640., 480.],
+        elements,
+    })
+}
+
+fn body_text(
+    text: &str,
+    body_font: &feng::Font,
+    body_atlas: &plain_tpk::Texture,
+) -> Result<Texture> {
+    let glyphs: Vec<_> = text
         .chars()
         .map(|c| {
             body_font
                 .glyphs
                 .iter()
                 .find(|g| g.code == c as u16)
-                .ok_or("units glyph missing")
+                .ok_or("HUD body glyph missing")
         })
         .collect::<std::result::Result<_, _>>()?;
     let width: usize = glyphs.iter().map(|g| usize::from(g.advance)).sum();
@@ -272,7 +406,7 @@ pub fn load(root: &Path, engine_domain_upper_rpm: f32) -> Result<HudAssets> {
             || pen + g.bearing[0] as usize + w > width
             || g.bearing[1] as usize + h > height
         {
-            return Err("units glyph outside atlas".into());
+            return Err("HUD body glyph outside atlas".into());
         }
         for row in 0..h {
             let a = ((y + row) * usize::from(body_atlas.width) + x) * 4;
@@ -281,23 +415,107 @@ pub fn load(root: &Path, engine_domain_upper_rpm: f32) -> Result<HudAssets> {
         }
         pen += usize::from(g.advance);
     }
-    let unit_texture = textures.len();
-    textures.push(Texture {
+    Ok(Texture {
         width: width as u32,
         height: height as u32,
         rgba: Arc::from(rgba),
+    })
+}
+
+fn load_heat(
+    package: &feng::Package,
+    indices: &BTreeMap<u32, usize>,
+    textures: &mut Vec<Texture>,
+    font: &feng::Font,
+    atlas: &plain_tpk::Texture,
+) -> Result<HeatAssets> {
+    let index = |key| indices.get(&key).copied().ok_or("missing Heat texture");
+    let image = |id, key| quad(package, id, index(key)?, HudBinding::Static, None);
+    let meter = 0x20865c0a;
+    let mut heat = HeatAssets {
+        mask: index(0xcb0b685d)?,
+        backing: [image(927540, meter)?, image(967318, meter)?],
+        meters: [image(931655, meter)?, image(967280, meter)?],
+        flame: image(930258, 0xc30ea0a9)?,
+        arrow: image(957143, 0x9d2bb649)?,
+        glow: image(967845, 0xa5d0a7d2)?,
+        labels: Vec::with_capacity(10),
+    };
+    // 0x5666a0 formats "x%d" for the group containing both text objects.
+    // Precompose the supported 1..10 range once, outside the render loop.
+    for level in 1..=10 {
+        let label = body_text(&format!("x{level}"), font, atlas)?;
+        let size = [label.width as f32, label.height as f32];
+        let text = |id| quad(package, id, textures.len(), HudBinding::Static, Some(size));
+        heat.labels.push([text(1006301)?, text(956745)?]);
+        textures.push(label);
+    }
+    Ok(heat)
+}
+
+fn load_map(
+    root: &Path,
+    package: &feng::Package,
+    indices: &BTreeMap<u32, usize>,
+    textures: &mut Vec<Texture>,
+) -> Result<MapAssets> {
+    use nfsmw_formats::minimap;
+    let global = fs::read(root.join("GLOBAL/GLOBALB.BUN"))?;
+    let (origin, span) = minimap::track_info(&global)?;
+    let background =
+        plain_tpk::parse_selected_at(&global, 0, Some(&[0x9e8d9cb6]), Limits::default())?
+            .pop()
+            .ok_or("missing minimap backing")?;
+    let mask = *indices.get(&0x40cdc515).ok_or("missing minimap mask")?;
+    let arrow = *indices.get(&0xada85247).ok_or("missing minimap arrow")?;
+    let backing = quad(package, 928288, textures.len(), HudBinding::Static, None)?;
+    let player = quad(package, 1026534, arrow, HudBinding::Static, None)?;
+    // MMICON_COPCAR_1 in HUD_SingleRace uses Minimap_Icon_Car, tinted per update.
+    let slot = package
+        .objects
+        .iter()
+        .find(|o| o.hash == 1196887977)
+        .ok_or("missing police marker slot")?;
+    let cop = quad(package, slot.id, arrow, HudBinding::Static, None)?;
+    // HUD_SingleRace uses Safehouse_Icon here. Minimap_Icon_Safe_House
+    // belongs to WorldMapMain. A missing template only hides that category.
+    let landmarks = [
+        (1066908, 0x997a2868),
+        (1066988, 0xdc3c0449),
+        (1026535, 0x32665a8a),
+    ]
+    .map(|(id, key)| quad(package, id, *indices.get(&key)?, HudBinding::Static, None).ok());
+    let support = (|| {
+        let sprite =
+            |id, key, size| quad(package, id, *indices.get(&key)?, HudBinding::Static, size).ok();
+        // HUD_SingleRace's helicopter group plus a square event slot for
+        // the roadblock texture in InGameA.
+        Some(nfsmw_render::hud::SupportIcons {
+            helicopter: sprite(1026422, 0x586874a0, None)?,
+            rotor: sprite(1026423, 0x2c68f8b8, None)?,
+            sight: sprite(1026417, 0x21390e47, None)?,
+            roadblock: sprite(1026420, 0x123f07e2, Some([18., 18.]))?,
+        })
+    })();
+    let rgba = minimap::decode(&fs::read(root.join("TRACKS/L2RA/MINI_MAP.BIN"))?)?;
+    textures.push(texture(background));
+    let atlas = textures.len();
+    textures.push(Texture {
+        width: minimap::SIDE as u32,
+        height: minimap::SIDE as u32,
+        rgba: Arc::from(rgba),
     });
-    elements.push(quad(
-        &package,
-        19817,
-        unit_texture,
-        HudBinding::Static,
-        Some([width as f32, height as f32]),
-    )?);
-    Ok(HudAssets {
-        textures,
-        viewport: [640., 480.],
-        elements,
+    Ok(MapAssets {
+        origin,
+        span,
+        atlas,
+        mask,
+        backing,
+        player,
+        cop,
+        landmarks,
+        support,
+        dynamic_zoom: std::env::var("NFS_MW_MAP_ZOOM").as_deref() == Ok("dynamic"),
     })
 }
 ///569730 strict range thresholds, paired with the original Custom00 keys.
@@ -319,6 +537,71 @@ fn tachometer_range(input: f32) -> Result<(f32, u32)> {
 mod tests {
     use super::*;
     #[test]
+    #[ignore = "requires installed L2RA assets"]
+    fn minimap_registration() {
+        let root = std::path::PathBuf::from(std::env::var_os("NFS_MW_ROOT").unwrap());
+        let assets = load(&root, 9000.).unwrap();
+        let map = assets.map.as_ref().unwrap();
+        assert_eq!(map.player.color, [1., 195. / 255., 115. / 255., 1.]);
+        assert_eq!(assets.elements[2].color, [1., 174. / 255., 64. / 255., 1.]);
+        let colors = [
+            [255, 121, 95, 255],
+            [200, 235, 255, 255],
+            [102, 186, 68, 255],
+        ];
+        for (icon, rgba) in map.landmarks.iter().zip(colors) {
+            let icon = icon.as_ref().expect("installed minimap landmark");
+            assert_eq!(icon.color, rgba.map(|channel| channel as f32 / 255.));
+            let tex = &assets.textures[icon.texture];
+            assert_eq!((tex.width, tex.height), (32, 32));
+            let diagonal =
+                glam::Vec2::from(icon.positions[2]) - glam::Vec2::from(icon.positions[0]);
+            assert!(diagonal.abs().distance(glam::Vec2::splat(16.)) < 0.001);
+        }
+        let image = &assets.textures[map.atlas];
+        let side = image.width as i32;
+        // Registration check only. Road pixels are much brighter than terrain.
+        let on_road = |[x, _, z]: [f32; 3]| {
+            let p = (map.world_uv([x, z]) * side as f32).floor().as_ivec2();
+            (p.y - 2..=p.y + 2).any(|y| {
+                (p.x - 2..=p.x + 2).any(|x| {
+                    (0..side).contains(&x)
+                        && (0..side).contains(&y)
+                        && image.rgba[((y * side + x) * 4) as usize] > 110
+                })
+            })
+        };
+        let net = rockport_world::navigation::Network::load_installed(&root).unwrap();
+        let mut nodes = std::collections::BTreeSet::new();
+        for (lane, _, _) in net.lanes_with_bounds() {
+            nodes.extend([lane.from, lane.to]);
+        }
+        let hits = nodes
+            .iter()
+            .filter(|&&id| on_road(net.node(id).unwrap().position))
+            .count();
+        eprintln!("Minimap registration {hits}/{} nodes", nodes.len());
+        assert!(nodes.len() > 4000 && hits * 100 > nodes.len() * 99);
+        for (start, end) in [
+            (10068, 10070),
+            (10071, 10069),
+            (10111, 360),
+            (361, 10110),
+            (10118, 10068),
+            (3872, 3008),
+        ] {
+            let route = net.route(start, end, |_, _, length| Some(length)).unwrap();
+            let points = route
+                .lanes
+                .iter()
+                .flat_map(|&id| net.lane(id).unwrap().points.iter().copied());
+            let count = points.clone().count();
+            let registered = points.filter(|&p| on_road(p)).count();
+            eprintln!("Route {start} to {end} registered {registered}/{count}");
+            assert!(registered * 100 > count * 98);
+        }
+    }
+    #[test]
     fn original_range_uses_domain_and_strict_thresholds() {
         assert_eq!(tachometer_range(6999.).unwrap().0, 7000.);
         assert_eq!(tachometer_range(7000.).unwrap().0, 8000.);
@@ -336,6 +619,26 @@ mod tests {
             .unwrap()
             .domain_upper_rpm;
         let assets = load(Path::new(&root), range).unwrap();
+        assert!(assets.pursuit.object_count() >= 90);
+        assert!(assets.map.is_some());
+        assert!(assets.map.as_ref().unwrap().support.is_some());
+        let heat = assets.heat.as_ref().expect("Heat resources");
+        let center = |e: &HudElement| {
+            (glam::Vec2::from(e.positions[0]) + glam::Vec2::from(e.positions[2])) * 0.5
+        };
+        assert!(center(&heat.flame).distance(glam::Vec2::new(30.5, 317.)) < 0.01);
+        assert_eq!(heat.labels.len(), 10);
+        assert_eq!(assets.textures[heat.mask].width, 128);
+        assert_eq!(assets.textures[heat.labels[0][1].texture].width, 23);
+        assert_eq!(assets.textures[heat.labels[9][1].texture].width, 36);
+        assert_eq!(heat.meters[0].color, [1., 195. / 255., 115. / 255., 1.]);
+        for (backing, meter) in heat.backing.iter().zip(&heat.meters) {
+            // Both the reflected backing and the negative-height meter
+            // must align along the same arc, including the two ends.
+            for (p, q) in backing.positions.iter().zip(meter.positions) {
+                assert!(glam::Vec2::from(*p).distance(glam::Vec2::from(q)) < 1.5);
+            }
+        }
         assert!(assets.elements.iter().any(|e| matches!(
             e.binding,
             HudBinding::RpmRotation {

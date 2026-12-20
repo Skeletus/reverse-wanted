@@ -36,8 +36,19 @@ pub(crate) const DETACH_BINDINGS: &[(u32, u32, u32)] = &[
     (0xe466f8c4, 0x17839ccf, 0xf02cf35a), // Prison wall D02
 ];
 
+pub const SHELTER: u32 = 0x1fee2f7e;
+pub const BOOTH: u32 = 0x87c94184;
+pub fn street_actions(sequence: u32) -> Option<usize> {
+    match sequence {
+        SHELTER => Some(12),
+        BOOTH => Some(20),
+        _ => None,
+    }
+}
+
 pub fn uses_bound_fragments(resource: &crate::destruction::BarrelResources) -> bool {
     crate::thin_props::is_sequence(resource.source.sequence_key)
+        || street_actions(resource.source.sequence_key).is_some()
         || resource.source.sequence_key == SEQUENCE
         || is_detach_program(resource)
         || crate::wood_impact::bound_fragments(resource.collision_key) != 0

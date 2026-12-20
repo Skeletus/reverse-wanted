@@ -6,6 +6,28 @@ use rockport_assets::catalog::Catalog;
 use rockport_document::{Diagnostic, Document, Severity, PROP, SPAWN, TRANSFORM, VISUAL};
 use std::path::Path;
 
+/// Match the streamer's local road selection. A disk may contain the
+/// marker's wheel surfaces even when its scenery bounds are far away.
+pub fn career_start_disks(
+    origin: Vec3,
+    visibility: &nfsmw_formats::world_visibility::WorldVisibility,
+    owners: &std::collections::HashMap<u32, Vec<u32>>,
+) -> std::collections::BTreeSet<u32> {
+    visibility.regions.iter()
+        .filter(|region| region.distance([origin.x, -origin.z]) <= 12.)
+        .filter_map(|region| owners.get(&u32::from(region.id)))
+        .flatten().copied().collect()
+}
+
+/// Project the original vertical marker onto the road. Challenge 64 stores
+/// its marker 45 m above the lane. Keep XZ and the original heading fixed.
+/// Vehicle construction still requires all four wheels to have support.
+pub fn career_spawn(origin: Vec3, world: &nfsmw_vehicle::CollisionWorld) -> Vec3 {
+    world.ground_height(origin, 4., 5.)
+        .or_else(|| world.ground_height(origin, 8., 64.))
+        .map_or(origin, |height| origin.with_y(height + 0.3))
+}
+
 pub struct PreparedPlay {
     pub scene: Scene,
     pub driver: Drive,
@@ -97,11 +119,125 @@ pub fn prepare(
         }
     }
     let kind = document.scene_kind().ok_or("Unsupported scene profile")?;
+    let race = if kind == rockport_document::SceneKind::RaceTestingGrounds {
+        let value = document.project.extra.get(crate::racing::FIELD).ok_or("Select a race first")?;
+        let config: crate::racing::Settings = serde_json::from_value(value.clone()).map_err(|e| e.to_string())?;
+        let course = crate::racing::Course::load(root, &config.event)?;
+        config.validate(&course.event)?;
+        spawn = Some(course.grid(0));
+        Some((course, config))
+    } else { None };
+    let police = if kind == rockport_document::SceneKind::PursuitTestingGrounds {
+        document.project.extra.get(crate::police_driving::FIELD)
+            .map(|value| -> Result<_, String> {
+                let request: crate::police_driving::Scenario = serde_json::from_value(value.clone())
+                    .map_err(|e| e.to_string())?;
+                if request.units.is_empty() || request.units.len() > 8
+                    || !(0. ..=300.).contains(&request.speed_kmh)
+                {
+                    return Err("Police scenario requires 1–8 units and a speed of 0–300 km/h".into());
+                }
+                if request.initial_heat.is_some_and(|heat| !(1..=crate::pursuit_director::MAX_HEAT).contains(&heat)) {
+                    return Err("Initial Heat is outside the supported scenario range".into());
+                }
+                let network = rockport_world::navigation::Network::load_installed(root)?;
+                let route = network.route_with_native_rules(request.lane, request.lane, &Default::default())
+                    .map_err(|e| e.to_string())?.ok_or("Invalid pursuit start lane")?;
+                let lane = crate::npc_motion::RouteFollower::new(&network, &route)
+                    .ok_or("Pursuit start lane has no geometry")?;
+                let target_spawn = lane.spawn_at(request.target_offset())
+                    .ok_or("Pursuit start lane is too short for the selected fleet")?;
+                spawn = Some(if request.civilian_target.is_some() { lane.start() } else { target_spawn });
+                Ok((request, network, lane))
+            }).transpose()?
+    } else {
+        None
+    };
+    let population = match kind {
+        rockport_document::SceneKind::Rockport
+        | rockport_document::SceneKind::TrafficTestingGrounds
+        | rockport_document::SceneKind::RaceTestingGrounds
+        | rockport_document::SceneKind::PursuitTestingGrounds => {
+            document.project.extra.get(crate::traffic_population::FIELD)
+                .map(|value| serde_json::from_value::<crate::traffic_population::Settings>(value.clone()))
+                .transpose().map_err(|error| format!("traffic population settings: {error}"))?
+        }
+        rockport_document::SceneKind::PropTestingGrounds => None,
+    };
     let testing = kind == rockport_document::SceneKind::PropTestingGrounds;
     if testing && spawn.is_none() {
         spawn = Some((crate::testing_grounds::SPAWN_POSITION, 0.));
     }
-    let traffic_target = if kind == rockport_document::SceneKind::TrafficTestingGrounds {
+    let civilian = if kind == rockport_document::SceneKind::TrafficTestingGrounds {
+        use crate::traffic_grounds::{DriveSelection, DRIVE_FIELD, TARGET_FIELD};
+        document.project.extra.get(DRIVE_FIELD).map(|value| {
+            let request = DriveSelection::parse(value)?;
+            let name = document.project.extra.get(TARGET_FIELD)
+                .and_then(serde_json::Value::as_str).ok_or("select a civilian vehicle")?;
+            let network = rockport_world::navigation::Network::load_installed(root)?;
+            let route = network.route_with_native_rules(request.start, request.goal, &Default::default())
+                .map_err(|e| e.to_string())?.ok_or("no route between the selected lane IDs")?;
+            let follower = crate::npc_motion::RouteFollower::new(&network, &route)
+                .ok_or("route has no drivable geometry")?;
+            Ok::<_, String>((name, request, follower))
+        }).transpose()?
+    } else {
+        None
+    };
+    let mut traffic = Vec::new();
+    let mut bmw_speed = 0.;
+    if kind == rockport_document::SceneKind::TrafficTestingGrounds {
+        if let Some(value) = document.project.extra.get(crate::traffic_grounds::SCENARIO_FIELD) {
+            if civilian.is_some() {
+                return Err("traffic scenarios require the BMW as player".into());
+            }
+            let cars = value.as_array().filter(|cars| !cars.is_empty() && cars.len() <= 64)
+                .ok_or("traffic scenario requires one to sixty-four cars")?;
+            let network = std::sync::Arc::new(rockport_world::navigation::Network::load_installed(root)?);
+            for car in cars {
+                let name = car.get("vehicle").and_then(serde_json::Value::as_str)
+                    .ok_or("traffic scenario car requires vehicle")?;
+                let lane = |key| car.get(key).and_then(serde_json::Value::as_u64)
+                    .and_then(|lane| u32::try_from(lane).ok())
+                    .ok_or_else(|| format!("invalid traffic scenario lane {key}"));
+                let goal = lane("goal")?;
+                let route = network.route_with_native_rules(lane("start")?, goal, &Default::default())
+                    .map_err(|e| e.to_string())?.ok_or("no traffic scenario route")?;
+                let follower = crate::npc_motion::RouteFollower::new(&network, &route)
+                    .ok_or("traffic scenario route has no drivable geometry")?;
+                let offset = car.get("offset").map(|value| {
+                    value.as_f64().ok_or("invalid traffic scenario offset")
+                }).transpose()?.unwrap_or(0.) as f32;
+                let stationary = car.get("stationary").map(|value| {
+                    value.as_bool().ok_or("invalid traffic scenario stationary flag")
+                }).transpose()?.unwrap_or(false);
+                let setup: crate::traffic_grounds::CollisionSetup = serde_json::from_value(car.clone())
+                    .map_err(|error| format!("traffic collision setup: {error}"))?;
+                let resource = crate::traffic_grounds::driving_vehicle(root, name)
+                    .map_err(|e| format!("{name}: {e}"))?;
+                traffic.push((resource, follower, offset, stationary, network.clone(), goal, setup.validate()?));
+            }
+            if let Some(speed) = document.project.extra.get(crate::traffic_grounds::SCENARIO_SPEED_FIELD) {
+                bmw_speed = speed.as_f64().ok_or("invalid BMW scenario speed")? as f32;
+                if !(0. ..=300.).contains(&bmw_speed) {
+                    return Err("BMW scenario speed must be between 0 and 300 km/h".into());
+                }
+            }
+            if spawn.is_none() {
+                let (resource, route, offset, _, _, _, setup) = &traffic[0];
+                let (point, yaw) = route.start();
+                // The nine-metre default puts the BMW inside a loaded trailer.
+                // Keep five metres of approach to the rear of a straight rig.
+                let clearance = resource.trailer.as_ref().map_or(9., |rig| {
+                    (rig.rear_extent(setup.heading_degrees.to_radians()) + 5. - offset).max(9.)
+                });
+                spawn = Some((point - nfsmw_vehicle::forward(yaw) * clearance, yaw));
+            }
+        }
+    }
+    let automatic_ground = kind == rockport_document::SceneKind::TrafficTestingGrounds
+        && population.is_some() && civilian.is_none() && traffic.is_empty();
+    let traffic_target = if kind == rockport_document::SceneKind::TrafficTestingGrounds && civilian.is_none() && traffic.is_empty() && !automatic_ground {
         let name = document.project.extra
             .get(crate::traffic_grounds::TARGET_FIELD)
             .and_then(serde_json::Value::as_str)
@@ -114,20 +250,78 @@ pub fn prepare(
     } else {
         None
     };
+    if let Some((_, _, route)) = &civilian {
+        spawn = Some(route.start());
+    }
+    let world_kind = if civilian.is_some() || !traffic.is_empty() || automatic_ground || police.is_some() { rockport_document::SceneKind::Rockport } else { kind };
+    let ride = document.project.extra.get(crate::garage::FIELD)
+        .map(|value| serde_json::from_value::<crate::garage::Selection>(value.clone()))
+        .transpose().map_err(|error| format!("career vehicle: {error}"))?;
+    let (unit, installed_model) = if let Some(ride) = &ride {
+        if !matches!(kind, rockport_document::SceneKind::Rockport | rockport_document::SceneKind::RaceTestingGrounds)
+            && police.is_none()
+        {
+            return Err("Career vehicle requires a road scene".into());
+        }
+        ride.load(root).map_err(|error| format!("{}: {error}", ride.model))?
+    } else if kind == rockport_document::SceneKind::PursuitTestingGrounds && police.is_none() {
+        let id = document.project.extra.get(crate::pursuit_grounds::FIELD)
+            .and_then(serde_json::Value::as_str)
+            .ok_or("Select and spawn a vehicle from the pursuit fleet")?;
+        if spawn.is_none() {
+            spawn = Some((crate::pursuit_grounds::START, 0.));
+        }
+        if let Some(definition) = rockport_assets::vehicles::POLICE.into_iter().find(|def| def.name == id) {
+            let source = rockport_assets::vehicles::Source::open(root).map_err(|error| error.to_string())?;
+            let attributes = source.attributes().map_err(|error| error.to_string())?;
+            let (unit, model) = crate::pursuit_grounds::Unit::installed(&source, &attributes, definition)
+                .map_err(|error| format!("{id}: {error}"))?;
+            (Some(unit), Some(model))
+        } else {
+            let unit = crate::pursuit_grounds::FLEET.iter().copied().find(|unit| unit.id == id)
+                .ok_or_else(|| format!("Unknown pursuit fleet vehicle {id}"))?;
+            (Some(unit), None)
+        }
+    } else {
+        (None, None)
+    };
     let (authored_props, prop_diagnostics) = crate::project_props::prepare(document, catalog);
     let drive::LoadedWorld {
         mut scene,
         mut driver,
         rockport_loader,
         ..
-    } = drive::load_world(root, spawn, kind, &authored_props)
-        .map_err(|e| format!("spawn/world validation: {e}"))?;
+    } = drive::load_world_with_unit(
+        root,
+        spawn,
+        world_kind,
+        &authored_props,
+        unit,
+        installed_model,
+        kind == rockport_document::SceneKind::Rockport && ride.is_some() && spawn.is_some(),
+        &mut |_| Ok(()),
+    )
+    .map_err(|e| format!("spawn/world validation: {e}"))?;
     driver.set_recording_projection(true);
-    driver
-        .vehicle
-        .set_native_transmission_mode(nfsmw_vehicle::native_manual::TransmissionMode::Manual);
+    if ride.as_ref().map_or(unit.is_none(), |ride| !ride.automatic) && race.is_none() {
+        driver
+            .vehicle
+            .set_native_transmission_mode(nfsmw_vehicle::native_manual::TransmissionMode::Manual);
+    }
+    if bmw_speed > 0. {
+        driver.vehicle.scenario_initial_speed(bmw_speed / 3.6)?;
+    }
+    for (resource, route, offset, stationary, network, goal, setup) in traffic {
+        driver.add_traffic_car(root, &mut scene, resource, route, offset, stationary, network, goal, setup)?;
+    }
+    let requested_spawn = if let Some((name, request, route)) = civilian {
+        driver.use_civilian(root, &mut scene, name, route, request.autonomous)?;
+        None
+    } else {
+        spawn.map(|s| s.0.to_array())
+    };
     let actual_spawn = driver.vehicle.state.position.to_array();
-    if let Some((requested, _)) = spawn {
+    if let Some(requested) = requested_spawn.filter(|_| race.is_none()).map(Vec3::from) {
         if requested.distance(driver.vehicle.state.position) > 1e-5 {
             diagnostics.push(Diagnostic {
                 code: "spawn.height_adjustment".into(),
@@ -153,8 +347,45 @@ pub fn prepare(
             }
         }
     }
-    if let Some(loader) = rockport_loader {
+    let career_groups = document.project.extra.get("career_barriers")
+        .map(|v| serde_json::from_value::<Vec<String>>(v.clone()))
+        .transpose().map_err(|e| format!("Career barrier list: {e}"))?;
+    let finale = document.project.extra.get("career_bridge")
+        .map(|v| v.as_bool().ok_or("Invalid career bridge setting"))
+        .transpose()?.unwrap_or(false);
+    let bridge = if finale || career_groups.is_some() {
+        if kind != rockport_document::SceneKind::Rockport || rockport_loader.is_none() {
+            return Err("Career world gates require streamed Rockport".into());
+        }
+        Some(crate::racing::BridgeDoor::load(root)?)
+    } else {
+        None
+    };
+    if let Some(mut loader) = rockport_loader {
+        if let Some(door) = bridge.as_ref().filter(|_| finale) {
+            loader.switchable_placements(&mut scene, door.placements());
+        }
         driver.enable_rockport_with_loader(root, &mut scene, loader)?;
+    }
+    let police_traffic = police.as_ref().is_some_and(|(request, _, _)| request.traffic);
+    if let Some((request, network, lane)) = police {
+        driver.configure_police(root, &mut scene, request, network, lane)?;
+    }
+    if kind == rockport_document::SceneKind::Rockport || automatic_ground || police_traffic {
+        driver.configure_traffic(root, &mut scene, population.unwrap_or_default())?;
+    }
+    if kind == rockport_document::SceneKind::Rockport {
+        let enabled = document.project.extra.get(crate::police_spawn::FIELD)
+            .map(|value| value.as_bool().ok_or("Ambient police setting must be a boolean"))
+            .transpose()?.unwrap_or(true);
+        if enabled {
+            let grid = document.project.extra.get("career_police")
+                .map(|v| serde_json::from_value::<(String, u32)>(v.clone()))
+                .transpose().map_err(|e| e.to_string())?;
+            driver.configure_ambient_grid(root, &mut scene, grid)?;
+        } else {
+            driver.configure_free_roam_sites(root, &mut scene)?;
+        }
     }
     diagnostics.extend(prop_diagnostics);
     if testing {
@@ -196,12 +427,31 @@ pub fn prepare(
         scene.meshes.extend(target.meshes);
         faces.extend(target_faces);
     }
-    driver.set_custom_colliders(faces)?;
+    if let Some((course, config)) = race {
+        let (traffic, police) = (config.traffic, config.police);
+        let level = course.src.effective_traffic_level;
+        course.furniture(&mut scene, &mut faces, config.rivals.len()+1);
+        driver.race = Some(Box::new(crate::racing::Race::load(
+            root, course, config, &mut scene, &driver.world, &mut driver.vehicle,
+            unit.map(|car| car.rpm_limit()),
+        )?));
+        if traffic {
+            let density = if level == 0 { 0.45 } else { f32::from(level) / 100. };
+            driver.configure_traffic(root, &mut scene, crate::traffic_population::Settings {enabled:true, density})?;
+        }
+        if police {
+            driver.configure_ambient_police(root, &mut scene)?;
+        }
+    }
+    if let Some(groups) = &career_groups {
+        crate::racing::career_barriers(root, groups, &mut scene, &mut faces)?;
+    }
+    driver.install_colliders(faces, bridge)?;
     Ok(PreparedPlay {
         scene,
         driver,
         diagnostics,
-        requested_spawn: spawn.map(|s| s.0.to_array()),
+        requested_spawn,
         actual_spawn,
         document: document.clone(),
     })
@@ -374,6 +624,18 @@ struct ProjectDriver {
 }
 
 impl nfsmw_render::Driver for ProjectDriver {
+    fn player_name(&self) -> &'static str {
+        self.driver.player_name()
+    }
+    fn player_meshes(&self) -> std::ops::Range<usize> {
+        self.driver.player_meshes()
+    }
+    fn player_suspension_rest(&self) -> f32 {
+        self.driver.player_suspension_rest()
+    }
+    fn career(&self) -> Option<nfsmw_render::menu::Career> {
+        self.driver.career()
+    }
     fn reset(&mut self) {
         self.driver.reset();
     }
@@ -392,6 +654,12 @@ impl nfsmw_render::Driver for ProjectDriver {
     fn update_visuals(&mut self, dt: f32) {
         self.driver.update_visuals(dt);
     }
+    fn present_interpolated(&mut self, dt: f32, fraction: f32) {
+        self.driver.present_interpolated(dt, fraction);
+    }
+    fn toggle_chase_camera(&mut self) {
+        self.driver.toggle_chase_camera();
+    }
     fn hud_assets(&self) -> Option<nfsmw_render::hud::HudAssets> {
         self.driver.hud_assets()
     }
@@ -406,6 +674,9 @@ impl nfsmw_render::Driver for ProjectDriver {
     }
     fn rendered_props(&mut self, instances: &[(u32, usize)]) {
         self.driver.rendered_props(instances);
+    }
+    fn weather_audio(&mut self, sample: nfsmw_render::weather::WeatherSample) {
+        self.driver.weather_audio(sample);
     }
     fn take_scene_updates(&mut self) -> Vec<SceneUpdate> {
         let mut updates = self.driver.take_scene_updates();
@@ -432,15 +703,23 @@ impl nfsmw_render::Driver for ProjectDriver {
 
 pub fn run_cli(args: &[String]) -> Result<(), Box<dyn std::error::Error>> {
     use std::io::{IsTerminal, Write};
+    let mut environment = None;
     let mut root = std::env::var_os("NFS_MW_ROOT")
         .or_else(|| std::env::var_os("NFSMW_GAME_ROOT"))
         .map(std::path::PathBuf::from);
     let mut project = None;
+    let mut race_id = None;
+    let mut list = false;
     let mut validate = false;
     let mut audio = true;
     let mut at = 0;
     while at < args.len() {
         match args[at].as_str() {
+            "--list-races" => list = true,
+            "--race" => {
+                at += 1;
+                race_id = Some(args.get(at).ok_or("--race requires an event ID")?);
+            }
             "--project" => {
                 at += 1;
                 project = Some(std::path::PathBuf::from(
@@ -454,20 +733,51 @@ pub fn run_cli(args: &[String]) -> Result<(), Box<dyn std::error::Error>> {
                 ));
             }
             "--validate-project" => validate = true,
+            "--environment" => {
+                at += 1;
+                environment = Some(crate::environment::Environment::parse(
+                    args.get(at).map(String::as_str),
+                )?);
+            }
             "--no-audio" => audio = false,
             other => return Err(format!("unsupported project option: {other}").into()),
         }
         at += 1;
     }
     let root = root.ok_or("set NFS_MW_ROOT or --game-root")?;
-    let project = project.ok_or("--project required")?;
-    let directory = if project.is_file() {
-        project.parent().ok_or("project parent absent")?.to_owned()
-    } else {
-        project
+    if list {
+        for event in crate::racing::catalog(&root)? {
+            println!("{}\t{}\t{}\t{} laps\t{} opponents", event.id,
+                event.mode.label(), event.name, event.laps, event.opponents);
+        }
+        return Ok(());
+    }
+    crate::environment::Environment::launch(environment)?;
+    let (document, catalog) = match (project, race_id) {
+        (Some(project), None) => {
+            let directory = if project.is_file() {
+                project.parent().ok_or("project parent absent")?.to_owned()
+            } else {
+                project
+            };
+            (rockport_document::storage::read_project(&directory)?, Catalog::load(&root)?)
+        }
+        (None, Some(id)) => {
+            use crate::racing;
+            let event = racing::catalog(&root)?.into_iter()
+                .find(|e| e.id.eq_ignore_ascii_case(id))
+                .ok_or_else(|| format!("Unknown race {id}. Use --list-races for installed IDs."))?;
+            let mut document = Document::default();
+            document.project.world_profile = rockport_document::SceneKind::RaceTestingGrounds.profile().into();
+            let setup = racing::Settings {
+                rivals: event.cars(), event: event.id,
+                traffic: event.traffic, police: event.police, ..Default::default()
+            };
+            document.project.extra.insert(racing::FIELD.into(), serde_json::to_value(setup)?);
+            (document, Catalog { entries: vec![] })
+        }
+        _ => return Err("Select one project or race".into()),
     };
-    let document = rockport_document::storage::read_project(&directory)?;
-    let catalog = Catalog::load(&root)?;
     let mut prepared = prepare(&root, &document, &catalog)?;
     for diagnostic in &prepared.diagnostics {
         println!(
@@ -497,6 +807,9 @@ pub fn run_cli(args: &[String]) -> Result<(), Box<dyn std::error::Error>> {
             return Err("launch cancelled".into());
         }
     }
+    if prepared.driver.race.is_none() {
+        prepared.driver.open_pursuit_career();
+    }
     if audio {
         if let Err(e) = prepared.driver.enable_audio(&root) {
             eprintln!("Audio unavailable: {e}");
@@ -504,6 +817,7 @@ pub fn run_cli(args: &[String]) -> Result<(), Box<dyn std::error::Error>> {
     }
     let options = nfsmw_render::Options {
         title: "Rockport Engine — project runtime".into(),
+        weather_root: Some(root.clone()),
         width: 1280,
         height: 720,
         camera_limits: Some(nfsmw_render::CameraLimits {

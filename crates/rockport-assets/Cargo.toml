@@ -7,5 +7,10 @@ nfsmw-formats = { path = "../nfsmw-formats" }
 nfsmw-render = { path = "../nfsmw-render" }
 nfsmw-vehicle = { path = "../nfsmw-vehicle" }
 glam = "0.27"
+sha2 = "0.10"
+[dev-dependencies]
+image = { version = "0.24.9", default-features = false, features = ["png"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
 [lints]
 workspace = true

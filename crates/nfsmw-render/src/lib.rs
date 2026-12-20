@@ -1,9 +1,47 @@
-//! Minimal, independent GPU viewer. Coordinates are right handed, Y up.
+//! Rockport forward renderer. Coordinates are right handed, Y up.
 //! Lighting and orbit controls are viewer functionality, not reconstructed game behavior.
 //! Vertex colors modulate diffuse texture RGBA; original material shaders remain approximate.
+mod architecture;
+mod environment;
+mod environment_bank;
+mod environment_geometry;
+mod eaves;
+mod botany;
+mod forest;
+mod remaining;
+mod trunks;
+mod surfaces;
+mod surface_audit;
+pub use surface_audit::{audit_surfaces, SurfaceDraw};
+pub use forest::{audit_near_forest, ForestAudit};
+mod skyline;
+pub use environment_geometry::audit_environment_geometry;
+mod environment_model;
+mod environment_signs;
+pub use environment::{environment_enabled, environment_treatment, EnvironmentAlpha, EnvironmentSource};
+mod architecture_maps;
+mod window_trim;
+mod benchmark;
+mod civilian;
+mod emergency;
+pub use civilian::CivilianLightStats;
+mod foliage;
+mod ground_cover;
+pub use ground_cover::{shrub_inventory, ShrubCounts};
+mod terrain;
+pub use terrain::clearance::TerrainClearance;
+mod vegetation;
+mod vehicle_maps;
 pub mod chase_projection;
+pub mod graphics;
+pub use graphics::ColorGrading;
+pub mod weather;
 pub mod hud;
+pub mod menu;
 pub mod profile;
+mod studio;
+pub use studio::Showroom;
+use graphics::{Graphics, Surface, HDR};
 use bytemuck::{Pod, Zeroable};
 use glam::{Mat4, Vec3, Vec4};
 use std::{
@@ -45,6 +83,8 @@ pub struct Texture {
 }
 #[derive(Clone, Debug)]
 pub struct Mesh {
+    /// Present only for imported world geometry. Never part of collision or source byte accounting.
+    pub environment: Option<EnvironmentSource>,
     pub name: String,
     pub vertices: Vec<Vertex>,
     pub indices: Vec<u32>,
@@ -52,6 +92,25 @@ pub struct Mesh {
     pub tint: [f32; 4],
     pub transparent: bool,
 }
+
+/// Native race scenery uses the unlit transparent passes. The four tint
+/// channels carry the descriptor's UV constants until GPU material upload.
+/// All colour modulation for these two passes comes from the vertex stream.
+pub fn track_barrier_mesh(label: &str, texture: Texture, additive: bool, uv: [f32; 4]) -> Mesh {
+    let pass = if additive { BARRIER_ADD } else { BARRIER_ALPHA };
+    Mesh {
+        name: format!("{pass}{label}"),
+        texture,
+        tint: uv,
+        transparent: true,
+        environment: None,
+        vertices: Vec::new(),
+        indices: Vec::new(),
+    }
+}
+const BARRIER_ADD: &str = "Race additive | ";
+const BARRIER_ALPHA: &str = "Race alpha | ";
+
 #[derive(Clone, Debug)]
 pub struct Scene {
     pub meshes: Vec<Mesh>,
@@ -73,6 +132,8 @@ pub struct CameraLimits {
 }
 #[derive(Clone, Debug)]
 pub struct Options {
+    /// Optional PC installation supplying regional weather and rain exclusions.
+    pub weather_root: Option<PathBuf>,
     pub title: String,
     pub width: u32,
     pub height: u32,
@@ -84,6 +145,7 @@ pub struct Options {
 impl Default for Options {
     fn default() -> Self {
         Self {
+            weather_root: std::env::var_os("NFS_MW_ROOT").map(PathBuf::from),
             title: "BMW M3 GTR — independent Rust viewer".into(),
             width: 1280,
             height: 800,
@@ -106,6 +168,7 @@ struct Camera {
     up: Vec3,
     native_fov_turns: Option<u16>,
     recording_fov: bool,
+    motion: Option<ChaseMotion>,
 }
 impl Camera {
     fn new(center: Vec3, radius: f32) -> Self {
@@ -118,6 +181,7 @@ impl Camera {
             up: Vec3::Y,
             native_fov_turns: None,
             recording_fov: false,
+            motion: None,
             limits: CameraLimits {
                 near: radius * 0.005,
                 far: radius * 100.0,
@@ -182,20 +246,26 @@ impl Camera {
             ) * self.distance
     }
     fn matrix(&self, aspect: f32) -> Mat4 {
+        self.projection(aspect) * Mat4::look_at_rh(self.eye(), self.target, self.up)
+    }
+    fn relative_matrix(&self, aspect: f32) -> Mat4 {
+        self.projection(aspect) * Mat4::look_at_rh(Vec3::ZERO, self.target - self.eye(), self.up)
+    }
+    fn projection(&self, aspect: f32) -> Mat4 {
         if let Some(angle) = self.native_fov_turns {
             let projection = if self.recording_fov {
                 chase_projection::recording_matrix(angle, aspect, self.limits.near, self.limits.far)
             } else {
                 chase_projection::matrix(angle, aspect, self.limits.near, self.limits.far)
             };
-            return projection * Mat4::look_at_rh(self.eye(), self.target, self.up);
+            return projection;
         }
         Mat4::perspective_rh(
             self.vertical_fov_degrees.to_radians(),
             aspect,
             self.limits.near,
             self.limits.far,
-        ) * Mat4::look_at_rh(self.eye(), self.target, self.up)
+        )
     }
     fn orbit(&mut self, dx: f32, dy: f32) {
         self.yaw -= dx * 0.007;
@@ -219,10 +289,13 @@ impl Camera {
 struct CameraUniform {
     matrix: [[f32; 4]; 4],
     eye: [f32; 4],
+    wind: [f32; 4],
+    weather: [f32; 4],
 }
 #[repr(C)]
 #[derive(Clone, Copy, Pod, Zeroable)]
 struct ModelUniform {
+    signals: [f32; 4],
     matrix: [[f32; 4]; 4],
     normal: [[f32; 4]; 4],
 }
@@ -274,37 +347,136 @@ struct DrawStats {
     resident: usize,
     visible: usize,
     triangles: u64,
+    rock_instances: usize,
+    rock_draws: usize,
+    rock_triangles: u64,
+    crowns: usize,
+    close_crowns: usize,
+    crown_triangles: u64,
 }
 #[derive(Default)]
 struct DrawBatch {
-    commands: Vec<(wgpu::Id<wgpu::Buffer>, wgpu::Id<wgpu::Buffer>, u32)>,
+    commands: Vec<DrawCommand>,
     bundle: Option<wgpu::RenderBundle>,
 }
+#[derive(Clone, Copy, PartialEq, Eq)]
+struct DrawCommand {
+    vertices: wgpu::Id<wgpu::Buffer>,
+    indices: wgpu::Id<wgpu::Buffer>,
+    model: wgpu::Id<wgpu::Buffer>,
+    material: wgpu::Id<wgpu::BindGroup>,
+    lod: stream_lod::Draw,
+}
 
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Unlit {
+    Alpha,
+    Additive,
+    Arrow,
+}
 struct GpuMesh {
+    model_lods: Option<[u32; 3]>,
+    close_detail: bool,
+    wheel: bool,
+    coarse: u32,
+    optics: Option<Box<civilian::Optics>>,
+    emergency: emergency::Geometry,
+    rain_faces: Box<[weather::Face]>,
+    spot_axis: Vec3,
+    brake: f32,
+    surface: Surface,
     world_scene: Option<u32>,
     prop_instance: Option<(u32, usize)>,
     prop_visible: bool,
+    traffic_slot: bool,
     model_buffer: wgpu::Buffer,
     model_group: wgpu::BindGroup,
     model_matrix: Mat4,
-    vertices: wgpu::Buffer,
-    indices: wgpu::Buffer,
+    vertices: Arc<wgpu::Buffer>,
+    indices: Arc<wgpu::Buffer>,
     count: u32,
-    material: wgpu::BindGroup,
+    material: Arc<wgpu::BindGroup>,
     transparent: bool,
-    particle_blend: Option<bool>,
+    unlit: Option<Unlit>,
     center: Vec3,
     bounds: Bounds,
+}
+impl GpuMesh {
+    fn detail_visible(&self, eye: Vec3, range: f32) -> bool {
+        !self.close_detail || ((eye - self.bounds.center).abs() - self.bounds.extent)
+            .max(Vec3::ZERO).length_squared() < range * range
+    }
+
+    fn caster_range(&self, eye: Vec3) -> std::ops::Range<u32> {
+        if let Some([near, mid, far]) = self.model_lods {
+            return near + mid..near + mid + far;
+        }
+        if self.coarse != 0 && self.surface == Surface::Foliage {
+            return self.count..self.count + self.coarse;
+        }
+        self.index_range(eye)
+    }
+    // Both index lists reference the same displaced vertices. Distance to
+    // the box keeps the near representation on long roadside cuts.
+    fn index_range(&self, eye: Vec3) -> std::ops::Range<u32> {
+        if let Some(lods) = self.model_lods {
+            let center = self.model_matrix.transform_point3(self.bounds.center);
+            return environment::lod_range(lods, self.bounds.extent.length(), center.distance(eye));
+        }
+        // Keep the folds of a whole grove stable in the main view. The
+        // cheaper four-corner cards suffice for shadows and reflections.
+        if self.coarse != 0 && self.surface != Surface::Foliage {
+            let gap = ((eye - self.bounds.center).abs() - self.bounds.extent).max(Vec3::ZERO);
+            if gap.length_squared() > 112. * 112. {
+                return self.count..self.count + self.coarse;
+            }
+        }
+        0..self.count
+    }
+    fn set_coarse(&mut self, count: u32) {
+        self.coarse = count;
+        self.count -= count;
+    }
 }
 /// Validated and batched immutable world data. Construction performs all CPU
 /// geometry batching and texture hashing; callers may run it on an asset worker.
 /// Private fields prevent unvalidated data from bypassing the upload checks.
 #[derive(Debug)]
 pub struct PreparedScene {
+    terrain: terrain::Terrain,
+    cover: ground_cover::Habitat,
+    maps: vegetation::Maps,
     scene: Scene,
     bytes: u64,
     fingerprints: TextureFingerprints,
+}
+/// Polygon counts for the terrain part of a prepared renderer payload.
+/// Both index lists share a vertex buffer. Instances use a global library.
+#[derive(Default, Debug)]
+pub struct TerrainStats {
+    pub draws: usize,
+    pub input_triangles: usize,
+    pub near_triangles: usize,
+    pub far_triangles: usize,
+    pub displaced_vertices: usize,
+    pub protected_vertices: usize,
+    pub instances: usize,
+    pub extra_bytes: usize,
+    pub max_offset: f32,
+}
+/// Run the production terrain worker in isolation for the map-wide audit.
+pub fn terrain_stats(scene: Scene, clearance: &TerrainClearance) -> Result<TerrainStats> {
+    validate(&scene)?;
+    let mut batches = batch_streamed_scene(scene);
+    let prepared = terrain::build(&mut batches, clearance);
+    validate(&batches)?;
+    for site in &prepared.sites {
+        let radius = site.axes.iter().map(|a| a.length_squared()).sum::<f32>().sqrt();
+        if clearance.distance(site.center) < radius + 2.0 {
+            return Err(format!("outcrop intrudes on driving clearance at {:?}", site.center).into());
+        }
+    }
+    Ok(prepared.stats)
 }
 impl PreparedScene {
     pub fn payload_bytes(&self) -> u64 {
@@ -313,38 +485,115 @@ impl PreparedScene {
     pub fn mesh_count(&self) -> usize {
         self.scene.meshes.len()
     }
+
+    /// Drop only decorative geometry and the largest panel mip if admitting
+    /// this sector would otherwise block publication of a driving surface.
+    /// Keep terrain ranges aligned with the surviving mesh indices.
+    fn reduce_optional_detail(&mut self) {
+        let mut index = 0;
+        self.terrain.coarse.retain(|_| {
+            let keep = !self.scene.meshes[index].name.ends_with(":DETAIL");
+            index += 1;
+            keep
+        });
+        self.scene.meshes.retain(|m| !m.name.ends_with(":DETAIL"));
+        for mesh in &mut self.scene.meshes {
+            if environment_signs::reconstructed(mesh) {
+                let key = vegetation::key(mesh, Surface::classify(&mesh.name), &mut self.fingerprints);
+                let levels = self.maps.take(key, &mesh.texture);
+                if let Some(smaller) = levels.get(1) {
+                    mesh.texture = smaller.clone();
+                }
+            }
+        }
+        (self.bytes, self.maps, self.fingerprints) = prepare_materials(&self.scene);
+    }
+}
+
+fn enhance_environment(scene: &mut Scene) {
+    build_environment(scene, |_| {});
+}
+
+fn build_environment(scene: &mut Scene, inspect: impl FnOnce(&Scene)) {
+    if environment_enabled() {
+        environment::mark_paving_edges(scene);
+        environment_model::replace(scene);
+        let eaves = eaves::Pending::collect(scene);
+        let skins = surfaces::Original::collect(scene);
+        environment_geometry::enhance(scene);
+        eaves.rebuild(scene);
+        remaining::rebuild(scene);
+        skyline::rebuild(scene);
+        environment_signs::enhance(scene);
+        inspect(scene);
+        skins.rebuild(scene);
+    }
+}
+
+// Original trunk contours locate the branch sockets even on merged draws.
+// Replace the supporting wood only once those positions have been recorded.
+fn prepare_trees(scene: &mut Scene) -> Vec<forest::Site> {
+    let trees = forest::collect(scene);
+    if environment_enabled() {
+        trunks::rebuild(scene);
+    }
+    trees
 }
 pub fn prepare_stream_scene(scene: Scene) -> Result<PreparedScene> {
+    prepare_stream_scene_with_clearance(scene, &TerrainClearance::default())
+}
+/// The driving world supplies the installed support index, including road
+/// decks and tunnel interiors owned by other scenery packages.
+pub fn prepare_stream_scene_with_clearance(
+    scene: Scene, clearance: &TerrainClearance,
+) -> Result<PreparedScene> {
     {
         let _span = profile::span("render.validate_stream_scene");
         validate(&scene)?;
     }
-    let scene = {
+    // Inspect original draw names before material batching merges different terrain.
+    let mut cover = ground_cover::Habitat::authored(&scene);
+    let mut scene = scene;
+    enhance_environment(&mut scene);
+    cover.trees = prepare_trees(&mut scene);
+    let mut scene = {
         let _span = profile::span("render.batch_stream_scene");
         batch_streamed_scene(scene)
     };
-    let bytes = {
+    let mut terrain = terrain::build(&mut scene, clearance);
+    vegetation::stand_lods(&mut scene, &mut terrain.coarse);
+    cover.ground(&scene, &terrain.coarse);
+    let (bytes, maps, fingerprints) = prepare_materials(&scene);
+    Ok(PreparedScene { terrain, cover, maps, scene, bytes, fingerprints })
+}
+
+fn prepare_materials(scene: &Scene) -> (u64, vegetation::Maps, TextureFingerprints) {
+    let mut bytes = {
         let _span = profile::span("render.scene_payload_bytes");
-        scene_payload_bytes(&scene)
+        payload_bytes(scene, true)
     };
+    let mut maps = vegetation::Maps::default();
     let fingerprints = {
         let _span = profile::span("render.prepare_texture_fingerprints");
         let mut cache = TextureFingerprints::new();
         for mesh in &scene.meshes {
-            texture_key(&mesh.texture, &mut cache);
+            let surface = Surface::classify(&mesh.name);
+            let key = vegetation::key(mesh, surface, &mut cache);
+            bytes += maps.prepare(key, &mesh.texture);
         }
         cache
     };
-    Ok(PreparedScene {
-        scene,
-        bytes,
-        fingerprints,
-    })
+    (bytes, maps, fingerprints)
 }
 
 /// Independent sector uploads. Replacing an ID releases its previous resources.
 /// The initial scene remains resident and its mesh-transform indices never change.
 pub enum SceneUpdate {
+    /// Local driving motion in metres and metres/second, for texture prefetch.
+    LookAhead {
+        position: [f32; 3],
+        velocity: [f32; 3],
+    },
     /// Complete bounded environmental particle frame; empty batches clear draws.
     Particles {
         batches: Vec<ParticleBatch>,
@@ -378,6 +627,31 @@ pub struct ParticleBatch {
     /// Original material SRCALPHA/ONE versus SRCALPHA/INVSRCALPHA.
     pub additive: bool,
 }
+
+const MAX_PARTICLE_TEXTURES: usize = 12;
+
+fn reserve_particle_textures<T>(
+    cache: &mut BTreeMap<u32, T>,
+    active: &std::collections::HashSet<u32>,
+) {
+    // Reserve space for the whole frame before uploading any new texture.
+    // Inactive meshes can stay warm only in the slots left over.
+    let mut spare = MAX_PARTICLE_TEXTURES - active.len();
+    if cache.len() <= spare {
+        return;
+    }
+    cache.retain(|key, _| {
+        if active.contains(key) {
+            true
+        } else if spare > 0 {
+            spare -= 1;
+            true
+        } else {
+            false
+        }
+    });
+}
+
 #[derive(Clone, Debug)]
 pub struct InstanceTransform {
     pub scene: u32,
@@ -397,6 +671,7 @@ mod prop_render_tests {
             rgba: vec![255; 4].into(),
         };
         let make = |name: &str| Mesh {
+            environment: None,
             name: name.into(),
             vertices: vec![
                 Vertex {
@@ -441,6 +716,33 @@ mod prop_render_tests {
         assert_eq!(world_scene_id("171:2:cone:0:m63"), Some(171));
     }
     #[test]
+    fn particle_cache_reuses_active_meshes_across_texture_turnover() {
+        let capacity = MAX_PARTICLE_TEXTURES as u32;
+        let mut cache = BTreeMap::new();
+        for start in 0..100 {
+            let active = (start..start + capacity).collect();
+            reserve_particle_textures(&mut cache, &active);
+            for &key in &active {
+                let uploaded = cache.entry(key).or_insert(start);
+                assert_eq!(*uploaded, (key + 1).saturating_sub(capacity));
+            }
+            assert_eq!(cache.len(), MAX_PARTICLE_TEXTURES);
+            reserve_particle_textures(&mut cache, &Default::default());
+            assert_eq!(cache.len(), MAX_PARTICLE_TEXTURES);
+        }
+    }
+
+    #[test]
+    fn particle_cache_evicts_only_as_many_inactive_meshes_as_needed() {
+        let capacity = MAX_PARTICLE_TEXTURES as u32;
+        let mut cache = (0..capacity).map(|key| (key, ())).collect();
+        reserve_particle_textures(&mut cache, &[0, capacity - 1, capacity].into());
+        assert_eq!(cache.len(), MAX_PARTICLE_TEXTURES - 1);
+        assert!(cache.contains_key(&0));
+        assert!(cache.contains_key(&(capacity - 1)));
+    }
+
+    #[test]
     fn latest_particle_frame_clears_previous_draws_independently_of_sectors() {
         let updates = latest_scene_updates(vec![
             SceneUpdate::Particles {
@@ -475,12 +777,14 @@ mod prop_render_tests {
 /// sector evicted later in the same batch. Unload followed by reload is valid.
 fn latest_scene_updates(updates: Vec<SceneUpdate>) -> Vec<SceneUpdate> {
     let mut seen = std::collections::HashSet::new();
+    let mut motion_seen = false;
     let mut visibility_seen = false;
     let mut particles_seen = false;
     let mut transforms_seen = std::collections::HashSet::new();
     let mut latest = Vec::new();
     for update in updates.into_iter().rev() {
         let retain = match &update {
+            SceneUpdate::LookAhead { .. } => !std::mem::replace(&mut motion_seen, true),
             SceneUpdate::Particles { .. } => {
                 let retain = !particles_seen;
                 particles_seen = true;
@@ -505,13 +809,25 @@ fn latest_scene_updates(updates: Vec<SceneUpdate>) -> Vec<SceneUpdate> {
     latest.reverse();
     latest
 }
+mod mip_upload;
+mod stream_lod;
+use mip_upload::Refinements;
 struct GpuSector {
+    refinements: Refinements,
+    shadow_batches: [RefCell<Vec<graphics::ShadowBatch>>; 2],
+    rocks: Vec<terrain::Site>,
+    cover: ground_cover::Habitat,
+    shared: UploadedTextures,
     custom: bool,
     meshes: Vec<GpuMesh>,
     bytes: u64,
 }
 // A sector is published atomically after every original draw has reached the GPU.
 struct PendingGpuSector {
+    refinements: Refinements,
+    terrain: terrain::Terrain,
+    cover: ground_cover::Habitat,
+    maps: vegetation::Maps,
     remaining: VecDeque<Mesh>,
     meshes: Vec<GpuMesh>,
     bytes: u64,
@@ -546,15 +862,17 @@ impl<T> UploadQueue<T> {
     }
 }
 const STREAM_UPLOAD_BUDGET: std::time::Duration = std::time::Duration::from_millis(2);
-const STREAM_UPLOAD_MESH_LIMIT: usize = 8;
+// Keep the 2 ms deadline authoritative for typical meshes. A low fixed
+// ceiling left most of the budget unused on small material batches.
+const STREAM_UPLOAD_MESH_LIMIT: usize = 48;
 fn upload_budget_allows(uploaded: usize, elapsed: std::time::Duration) -> bool {
     uploaded < STREAM_UPLOAD_MESH_LIMIT && (uploaded == 0 || elapsed < STREAM_UPLOAD_BUDGET)
 }
 const MAX_STREAMED_SECTORS: usize = 64;
 const MAX_STREAMED_BYTES: u64 = 512 * 1024 * 1024;
 
-type TextureKey = (u32, u32, u64);
-type UploadedTextures = HashMap<TextureKey, Vec<(Texture, wgpu::TextureView)>>;
+type TextureKey = (u32, u32, u64, vegetation::Filter);
+type UploadedTextures = HashMap<TextureKey, Vec<(Texture, Arc<wgpu::TextureView>, u64)>>;
 type TextureFingerprints = HashMap<(usize, u32, u32, usize), TextureKey>;
 fn texture_key(t: &Texture, fingerprints: &mut TextureFingerprints) -> TextureKey {
     // Cache only for one immutable scene upload/accounting pass. Arc allocations
@@ -563,12 +881,18 @@ fn texture_key(t: &Texture, fingerprints: &mut TextureFingerprints) -> TextureKe
     *fingerprints.entry(identity).or_insert_with(|| {
         let mut hash = std::collections::hash_map::DefaultHasher::new();
         t.rgba.hash(&mut hash);
-        (t.width, t.height, hash.finish())
+        (t.width, t.height, hash.finish(), vegetation::Filter::Source)
     })
 }
 /// Geometry, uniforms and unique uncompressed RGBA payloads; excludes driver/GPU overhead.
 pub fn scene_payload_bytes(scene: &Scene) -> u64 {
-    let mut textures: HashMap<TextureKey, Vec<&Texture>> = HashMap::new();
+    // World residency and gameplay use decoded source size, independent of
+    // material choices. Renderer-only variants are budgeted after batching.
+    payload_bytes(scene, false)
+}
+fn payload_bytes(scene: &Scene, filtered: bool) -> u64 {
+    let mut textures: HashMap<TextureKey, Vec<Texture>> = HashMap::new();
+    let mut opaque = HashMap::new();
     let mut bytes = 0;
     let mut fingerprints = TextureFingerprints::new();
     for m in &scene.meshes {
@@ -576,21 +900,45 @@ pub fn scene_payload_bytes(scene: &Scene) -> u64 {
             + m.indices.len() * 4
             + std::mem::size_of::<ModelUniform>()
             + 16) as u64;
-        let bucket = textures
-            .entry(texture_key(&m.texture, &mut fingerprints))
-            .or_default();
+        // The world planner originally counted format-5 images with opaque
+        // alpha. Two uses of an atlas (cutout and reflective) can otherwise
+        // merge or split when only its visual mask changes. Recreate that
+        // fingerprint once per masked source, only for world accounting.
+        let texture = if !filtered && m.name.contains('@') && matches!(Surface::classify(&m.name), Surface::Glazed(_)) {
+            let t = &m.texture;
+            &*opaque.entry((t.rgba.as_ptr(), t.width, t.height)).or_insert_with(|| {
+                let mut value = t.clone();
+                for pixel in Arc::make_mut(&mut value.rgba).chunks_exact_mut(4) {
+                    pixel[3] = 255;
+                }
+                value
+            })
+        } else {
+            &m.texture
+        };
+        let key = if filtered {
+            vegetation::key(m, Surface::classify(&m.name), &mut fingerprints)
+        } else {
+            texture_key(texture, &mut fingerprints)
+        };
+        let bucket = textures.entry(key).or_default();
         if !bucket
             .iter()
-            .any(|t| Arc::ptr_eq(&t.rgba, &m.texture.rgba) || t.rgba == m.texture.rgba)
+            .any(|t| Arc::ptr_eq(&t.rgba, &texture.rgba) || t.rgba == texture.rgba)
         {
-            bytes += m.texture.rgba.len() as u64;
-            bucket.push(&m.texture);
+            bytes += texture.rgba.len() as u64;
+            bucket.push(texture.clone());
         }
     }
     bytes
 }
 #[derive(Hash, PartialEq, Eq)]
 struct BatchKey {
+    surface_layer: u8,
+    folded_crown: bool,
+    treatment: &'static str,
+    terrain: Option<terrain::Kind>,
+    surface: Surface,
     world_scene: Option<u32>,
     texture: TextureKey,
     tint: [u32; 4],
@@ -602,7 +950,7 @@ fn world_scene_id(name: &str) -> Option<u32> {
     prefix.parse().ok()
 }
 fn prop_instance(name: &str) -> Option<(u32, usize)> {
-    if !name.ends_with(":m63") {
+    if !name.ends_with(":m63") && !name.ends_with(":breaker") {
         return None;
     }
     let mut fields = name.split(':');
@@ -623,15 +971,32 @@ fn batch_streamed_scene(scene: Scene) -> Scene {
     let mut batches: Vec<Mesh> = Vec::new();
     let mut by_material: HashMap<BatchKey, Vec<usize>> = HashMap::new();
     let mut fingerprints = TextureFingerprints::new();
-    for mesh in scene.meshes {
+    for mut mesh in scene.meshes {
         // Preserve the original submission exactly once. Its vertices remain in
         // the original world pose; the session later supplies a pose delta.
-        if prop_instance(&mesh.name).is_some() {
+        let surface = Surface::classify(&mesh.name);
+        if mesh.environment.as_ref().is_some_and(|s| s.model_lods.is_some()) {
+            batches.push(mesh);
+            continue;
+        }
+        if matches!(surface, Surface::Shrub | Surface::Reeds) && prop_instance(&mesh.name).is_none() {
+            continue;
+        }
+        if !mesh.name.ends_with(":DETAIL") { vegetation::add_sprays(&mut mesh, surface); }
+        if matches!(surface, Surface::Glazed(_)) {
+            window_trim::add(&mut mesh);
+        }
+        if prop_instance(&mesh.name).is_some() || matches!(surface, Surface::Lamp | Surface::ParkLantern | Surface::TunnelSpot) {
             batches.push(mesh);
             continue;
         }
         let center = indexed_bounds(&mesh).center;
         let key = BatchKey {
+            surface_layer: if environment_enabled() {environment::surface_layer(&mesh)} else {0},
+            folded_crown: mesh.name.contains(":treecards:STAND"),
+            treatment: if environment_enabled() { environment_treatment(&mesh) } else { "source" },
+            terrain: terrain::kind(&mesh),
+            surface,
             world_scene: world_scene_id(&mesh.name),
             texture: texture_key(&mesh.texture, &mut fingerprints),
             tint: mesh.tint.map(f32::to_bits),
@@ -651,6 +1016,7 @@ fn batch_streamed_scene(scene: Scene) -> Scene {
         let index = existing.unwrap_or_else(|| {
             let index = batches.len();
             batches.push(Mesh {
+                environment: mesh.environment.clone(),
                 name: mesh.name.clone(),
                 vertices: Vec::new(),
                 indices: Vec::new(),
@@ -683,16 +1049,43 @@ fn validate_stream_budget(count: usize, bytes: u64) -> Result<()> {
     }
     Ok(())
 }
-pub struct Renderer {
-    hud: Option<hud::HudRenderer>,
-    surface: wgpu::Surface<'static>,
-    device: wgpu::Device,
-    queue: wgpu::Queue,
-    config: wgpu::SurfaceConfiguration,
+type UploadedScene = (Vec<GpuMesh>, Vec<terrain::Site>, ground_cover::Habitat);
+
+const WORLD_SHADER: &str = concat!(
+    include_str!("lighting.wgsl"), include_str!("civilian.wgsl"), include_str!("architecture.wgsl"),
+    include_str!("terrain/rock.wgsl"), include_str!("finish.wgsl"), include_str!("light_range.wgsl"),
+    include_str!("shader.wgsl"), include_str!("terrain/instance.wgsl"), include_str!("environment.wgsl"),
+    include_str!("facades.wgsl"), include_str!("forest.wgsl"), include_str!("surface_detail.wgsl"),
+    include_str!("weather/wet.wgsl")
+);
+
+struct WorldPipelines {
+    graphics: Graphics,
+    outcrops: terrain::instances::Outcrops,
+    forest: Option<forest::Renderer>,
     opaque: wgpu::RenderPipeline,
     transparent: wgpu::RenderPipeline,
     particle_alpha: wgpu::RenderPipeline,
     particle_additive: wgpu::RenderPipeline,
+    arrow: wgpu::RenderPipeline,
+}
+pub struct Renderer {
+    frame_timer: Option<profile::GpuTimer>,
+    studio: Option<Box<studio::Studio>>,
+    studio_msaa: bool,
+    targets: graphics::Targets,
+    world: std::cell::OnceCell<WorldPipelines>,
+    building: Cell<Option<std::thread::JoinHandle<WorldPipelines>>>,
+    scene_upload: Option<std::thread::JoinHandle<std::result::Result<UploadedScene, String>>>,
+    studio_car: studio::Car,
+    hud_visible: bool,
+    rocks: Vec<terrain::Site>,
+    cover: ground_cover::Habitat,
+    hud: Option<hud::HudRenderer>,
+    surface: wgpu::Surface<'static>,
+    device: Arc<wgpu::Device>,
+    queue: Arc<wgpu::Queue>,
+    config: wgpu::SurfaceConfiguration,
     particle_meshes: BTreeMap<u32, GpuMesh>,
     camera_buffer: wgpu::Buffer,
     camera_group: wgpu::BindGroup,
@@ -700,10 +1093,13 @@ pub struct Renderer {
     depth_size: [u32; 2],
     meshes: Vec<GpuMesh>,
     sectors: BTreeMap<u32, GpuSector>,
+    look_ahead: Option<mip_upload::LookAhead>,
+    stream_epoch: std::time::Instant,
+    deferred_mips: u8,
     active_world_scenes: Option<std::collections::HashSet<u32>>,
     pending_uploads: UploadQueue<PendingGpuSector>,
-    model_layout: wgpu::BindGroupLayout,
-    material_layout: wgpu::BindGroupLayout,
+    model_layout: Arc<wgpu::BindGroupLayout>,
+    material_layout: Arc<wgpu::BindGroupLayout>,
     camera: Camera,
     initial: Camera,
     adapter: String,
@@ -769,14 +1165,56 @@ pub fn validate_scene_options(scene: &Scene, options: &Options) -> Result<()> {
     Ok(())
 }
 impl Renderer {
+    /// Start world shaders and procedural material maps on the same device as
+    /// the interactive studio. Viewers and offline captures retain eager startup.
+    pub async fn new_loading(window: Arc<Window>, options: &Options) -> Result<Self> {
+        Self::new_with_bounds(window, Scene { meshes: Vec::new() }, options, Vec3::ZERO, 1., true).await
+    }
+
+    pub fn world_ready(&mut self) -> Result<bool> {
+        if self.building.get_mut().as_ref().is_some_and(|job| !job.is_finished()) {
+            return Ok(false);
+        }
+        if let Some(job) = self.building.take() {
+            let mut world = job.join().map_err(|_| "world renderer initialization failed")?;
+            world.graphics.freeze_clock(true);
+            let _ = self.world.set(world);
+        }
+        Ok(true)
+    }
+
+    // Non-studio consumers can still use a loading renderer directly. Their
+    // first world operation waits for initialization only if it is outstanding.
+    fn world(&self) -> &WorldPipelines {
+        self.world.get_or_init(|| {
+            self.building.take().expect("world initialization")
+                .join().expect("world renderer initialization failed")
+        })
+    }
+
+    fn world_mut(&mut self) -> &mut WorldPipelines {
+        self.world();
+        self.world.get_mut().unwrap()
+    }
+
+    fn resize_targets(&mut self) {
+        self.targets = graphics::Targets::new(&self.device, self.depth_size);
+        if let Some(world) = self.world.get_mut() {
+            world.graphics.resize();
+        }
+        if let Some(studio) = &mut self.studio {
+            studio.resize(&self.device, &self.targets);
+        }
+    }
+
     pub async fn new(window: Arc<Window>, scene: Scene, options: &Options) -> Result<Self> {
         let (center, radius) = validate(&scene)?;
-        Self::new_with_bounds(window, scene, options, center, radius).await
+        Self::new_with_bounds(window, scene, options, center, radius, false).await
     }
 
     /// Initialize the device and viewport before streamed geometry is available.
     pub async fn new_empty(window: Arc<Window>, options: &Options) -> Result<Self> {
-        Self::new_with_bounds(window, Scene { meshes: Vec::new() }, options, Vec3::ZERO, 1.).await
+        Self::new_with_bounds(window, Scene { meshes: Vec::new() }, options, Vec3::ZERO, 1., false).await
     }
 
     async fn new_with_bounds(
@@ -785,9 +1223,19 @@ impl Renderer {
         options: &Options,
         center: Vec3,
         radius: f32,
+        background: bool,
     ) -> Result<Self> {
         let camera = Camera::configured(center, radius, options)?;
-        let instance = wgpu::Instance::default();
+        // Probing OpenGL alongside the native backends can crash on hybrid Windows GPUs.
+        let default_backends = if cfg!(target_os = "windows") {
+            wgpu::Backends::PRIMARY
+        } else {
+            wgpu::Backends::all()
+        };
+        let instance = wgpu::Instance::new(wgpu::InstanceDescriptor {
+            backends: wgpu::util::backend_bits_from_env().unwrap_or(default_backends),
+            ..Default::default()
+        });
         let surface = instance.create_surface(window.clone())?;
         let adapter = instance
             .request_adapter(&wgpu::RequestAdapterOptions {
@@ -802,7 +1250,12 @@ impl Renderer {
             .request_device(
                 &wgpu::DeviceDescriptor {
                     label: Some("NFS independent viewer"),
-                    required_features: wgpu::Features::empty(),
+                    required_features: (adapter.features() & wgpu::Features::TEXTURE_COMPRESSION_BC)
+                    | if profile::enabled() || std::env::var_os("ROCKPORT_GRAPHICS_BENCH").is_some() {
+                        adapter.features() & wgpu::Features::TIMESTAMP_QUERY
+                    } else {
+                        wgpu::Features::empty()
+                    },
                     required_limits: wgpu::Limits::default(),
                 },
                 None,
@@ -844,7 +1297,7 @@ impl Renderer {
             label: Some("model transform"),
             entries: &[wgpu::BindGroupLayoutEntry {
                 binding: 0,
-                visibility: wgpu::ShaderStages::VERTEX,
+                visibility: wgpu::ShaderStages::VERTEX_FRAGMENT,
                 ty: wgpu::BindingType::Buffer {
                     ty: wgpu::BufferBindingType::Uniform,
                     has_dynamic_offset: false,
@@ -856,6 +1309,17 @@ impl Renderer {
         let material_layout = device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
             label: Some("material"),
             entries: &[
+                // Previous complete mip tail. The two views alias one texture.
+                wgpu::BindGroupLayoutEntry {
+                    binding: 3,
+                    visibility: wgpu::ShaderStages::FRAGMENT,
+                    ty: wgpu::BindingType::Texture {
+                        sample_type: wgpu::TextureSampleType::Float { filterable: true },
+                        view_dimension: wgpu::TextureViewDimension::D2,
+                        multisampled: false,
+                    },
+                    count: None,
+                },
                 wgpu::BindGroupLayoutEntry {
                     binding: 0,
                     visibility: wgpu::ShaderStages::FRAGMENT,
@@ -874,7 +1338,7 @@ impl Renderer {
                 },
                 wgpu::BindGroupLayoutEntry {
                     binding: 2,
-                    visibility: wgpu::ShaderStages::FRAGMENT,
+                    visibility: wgpu::ShaderStages::VERTEX_FRAGMENT,
                     ty: wgpu::BindingType::Buffer {
                         ty: wgpu::BufferBindingType::Uniform,
                         has_dynamic_offset: false,
@@ -898,39 +1362,79 @@ impl Renderer {
                 resource: camera_buffer.as_entire_binding(),
             }],
         });
-        let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
-            label: Some("viewer lighting"),
-            source: wgpu::ShaderSource::Wgsl(include_str!("shader.wgsl").into()),
-        });
-        let layout = device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
-            label: Some("viewer"),
-            bind_group_layouts: &[&camera_layout, &material_layout, &model_layout],
-            push_constant_ranges: &[],
-        });
-        let make_pipeline = |transparent, particle, additive| {
-            device.create_render_pipeline(&wgpu::RenderPipelineDescriptor { label: Some(if transparent { "transparent" } else { "opaque" }), layout: Some(&layout),
-            vertex: wgpu::VertexState { module: &shader, entry_point: "vs_main", buffers: &[wgpu::VertexBufferLayout { array_stride: std::mem::size_of::<Vertex>() as u64, step_mode: wgpu::VertexStepMode::Vertex, attributes: &wgpu::vertex_attr_array![0 => Float32x3, 1 => Float32x3, 2 => Float32x2, 3 => Float32x4] }] },
-            fragment: Some(wgpu::FragmentState { module: &shader, entry_point: if particle { "fs_particle" } else { "fs_main" }, targets: &[Some(wgpu::ColorTargetState { format, blend: if additive { Some(wgpu::BlendState { color: wgpu::BlendComponent { src_factor: wgpu::BlendFactor::SrcAlpha, dst_factor: wgpu::BlendFactor::One, operation: wgpu::BlendOperation::Add }, alpha: wgpu::BlendComponent::OVER }) } else if transparent { Some(wgpu::BlendState::ALPHA_BLENDING) } else { None }, write_mask: wgpu::ColorWrites::ALL })] }),
-            primitive: wgpu::PrimitiveState { cull_mode: None, ..Default::default() },
-            depth_stencil: Some(wgpu::DepthStencilState { format: wgpu::TextureFormat::Depth32Float, depth_write_enabled: !transparent, depth_compare: wgpu::CompareFunction::LessEqual, stencil: Default::default(), bias: Default::default() }), multisample: Default::default(), multiview: None,
-        })
-        };
-        let opaque = make_pipeline(false, false, false);
-        let transparent = make_pipeline(true, false, false);
-        let particle_alpha = make_pipeline(true, true, false);
-        let particle_additive = make_pipeline(true, true, true);
-        let meshes = Self::upload_scene(&device, &queue, &model_layout, &material_layout, scene)?;
         let depth = Self::depth(&device, &config);
+        let targets = graphics::Targets::new(&device, [config.width, config.height]);
+        let (device, queue) = (Arc::new(device), Arc::new(queue));
+        let (material_layout, model_layout) = (Arc::new(material_layout), Arc::new(model_layout));
+        let build = {
+            let weather_root = options.weather_root.clone();
+            let device = Arc::clone(&device);
+            let queue = Arc::clone(&queue);
+            let config = config.clone();
+            let model_layout = Arc::clone(&model_layout);
+            let material_layout = Arc::clone(&material_layout);
+            move || {
+                let _span = profile::span("startup.world_pipelines");
+                let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
+                    label: Some("viewer lighting"),
+                    source: wgpu::ShaderSource::Wgsl(WORLD_SHADER.into()),
+                });
+                let graphics=Graphics::new(&device,&queue,&config,[&camera_layout,&material_layout,&model_layout],&shader,weather_root.as_deref());
+                let layout = device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
+                    label: Some("viewer"),
+                    bind_group_layouts: &[&camera_layout, &material_layout, &model_layout, &graphics.layout],
+                    push_constant_ranges: &[],
+                });
+                let make_pipeline = |transparent, unlit: Option<Unlit>| {
+                    let particle = unlit.is_some();
+                    let additive = matches!(unlit, Some(Unlit::Additive | Unlit::Arrow));
+                    // The resolve pass fills sky through uncovered alpha. An additive
+                    // arrow adds light but contributes no sky coverage.
+                    let write_mask = if unlit == Some(Unlit::Arrow) { wgpu::ColorWrites::COLOR } else { wgpu::ColorWrites::ALL };
+                    device.create_render_pipeline(&wgpu::RenderPipelineDescriptor { label: Some(if transparent { "transparent" } else { "opaque" }), layout: Some(&layout),
+                    vertex: wgpu::VertexState { module: &shader, entry_point: "vs_main", buffers: &[wgpu::VertexBufferLayout { array_stride: std::mem::size_of::<Vertex>() as u64, step_mode: wgpu::VertexStepMode::Vertex, attributes: &wgpu::vertex_attr_array![0 => Float32x3, 1 => Float32x3, 2 => Float32x2, 3 => Float32x4] }] },
+                    fragment: Some(wgpu::FragmentState { module: &shader, entry_point: if particle { "fs_particle" } else { "fs_main" }, targets: &[Some(wgpu::ColorTargetState { format:HDR, blend: if additive { Some(wgpu::BlendState { color: wgpu::BlendComponent { src_factor: wgpu::BlendFactor::SrcAlpha, dst_factor: wgpu::BlendFactor::One, operation: wgpu::BlendOperation::Add }, alpha: wgpu::BlendComponent::OVER }) } else if transparent { Some(wgpu::BlendState::ALPHA_BLENDING) } else { None }, write_mask }),Some(wgpu::ColorTargetState{format:HDR,blend:None,write_mask:if particle||transparent{wgpu::ColorWrites::empty()}else{wgpu::ColorWrites::ALL}})] }),
+                    primitive: wgpu::PrimitiveState { cull_mode: None, ..Default::default() },
+                    depth_stencil: Some(wgpu::DepthStencilState { format: wgpu::TextureFormat::Depth32Float, depth_write_enabled: !transparent, depth_compare: wgpu::CompareFunction::LessEqual, stencil: Default::default(), bias: Default::default() }), multisample: Default::default(), multiview: None,
+                })
+                };
+                let opaque = make_pipeline(false, None);
+                let transparent = make_pipeline(true, None);
+                let particle_alpha = make_pipeline(true, Some(Unlit::Alpha));
+                let particle_additive = make_pipeline(true, Some(Unlit::Additive));
+                let arrow = make_pipeline(true, Some(Unlit::Arrow));
+                let outcrops = terrain::instances::Outcrops::new(&device, &queue,
+                    [&camera_layout, &material_layout, &model_layout, &graphics.layout], &shader);
+                let forest = environment_enabled().then(|| forest::Renderer::new(&device,
+                    [&camera_layout, &material_layout, &model_layout, &graphics.layout], &shader));
+                WorldPipelines { graphics, outcrops, forest, opaque, transparent, particle_alpha, particle_additive, arrow }
+            }
+        };
+        let world = std::cell::OnceCell::new();
+        let building = if background {
+            Some(std::thread::Builder::new().name("rockport-materials".into()).spawn(build)?)
+        } else {
+            world.get_or_init(build);
+            None
+        };
+        let (meshes, rocks, cover) = Self::upload_scene(&device, &queue, &model_layout, &material_layout, scene)?;
         Ok(Self {
+            frame_timer: profile::GpuTimer::new(&device),
+            targets,
+            world,
+            building: Cell::new(building),
+            scene_upload: None,
+            studio: None,
+            studio_msaa: studio::supports_msaa(&adapter),
+            studio_car: studio::Car::default(),
+            hud_visible: true,
+            rocks,
+            cover,
             hud: None,
             surface,
             device,
             queue,
             config: config.clone(),
-            opaque,
-            transparent,
-            particle_alpha,
-            particle_additive,
             particle_meshes: BTreeMap::new(),
             camera_buffer,
             camera_group,
@@ -938,6 +1442,9 @@ impl Renderer {
             depth_size: [config.width, config.height],
             meshes,
             sectors: BTreeMap::new(),
+            look_ahead: None,
+            stream_epoch: std::time::Instant::now(),
+            deferred_mips: 0,
             active_world_scenes: None,
             pending_uploads: UploadQueue::default(),
             model_layout,
@@ -956,26 +1463,91 @@ impl Renderer {
         queue: &wgpu::Queue,
         model_layout: &wgpu::BindGroupLayout,
         material_layout: &wgpu::BindGroupLayout,
-        scene: Scene,
-    ) -> Result<Vec<GpuMesh>> {
+        mut scene: Scene,
+    ) -> Result<UploadedScene> {
         let _span = profile::span("render.upload_scene");
+        let mut cover = ground_cover::Habitat::authored(&scene);
+        enhance_environment(&mut scene);
+        cover.trees = prepare_trees(&mut scene);
+        let mut terrain = terrain::build(&mut scene, &TerrainClearance::default());
+        vegetation::stand_lods(&mut scene, &mut terrain.coarse);
+        cover.ground(&scene, &terrain.coarse);
+        graphics::smooth_panels(&mut scene.meshes);
+        for mesh in &mut scene.meshes {
+            let surface = Surface::classify(&mesh.name);
+            if !mesh.name.ends_with(":DETAIL") { vegetation::add_sprays(mesh, surface); }
+            if matches!(surface, Surface::Glazed(_)) {
+                window_trim::add(mesh);
+            }
+        }
         let mut textures = UploadedTextures::new();
         let mut fingerprints = TextureFingerprints::new();
-        scene
-            .meshes
-            .iter()
-            .map(|m| {
-                Self::upload_mesh(
+        vehicle_maps::prepare(device, queue, &scene.meshes, &mut textures, &mut fingerprints);
+        let mut meshes: Vec<GpuMesh> = Vec::with_capacity(scene.meshes.len());
+        let mut traffic = HashMap::<&str, (usize, &Mesh)>::new();
+        for mesh in &scene.meshes {
+            if mesh.name.starts_with(TRAFFIC_SLOT_PREFIX) {
+                if let Some(&(index, original)) = traffic.get(mesh.name.as_str()) {
+                    if mesh.indices != original.indices
+                        || bytemuck::cast_slice::<Vertex, u8>(&mesh.vertices)
+                            != bytemuck::cast_slice::<Vertex, u8>(&original.vertices)
+                        || mesh.tint != original.tint
+                        || mesh.transparent != original.transparent
+                        || mesh.texture.width != original.texture.width
+                        || mesh.texture.height != original.texture.height
+                        || mesh.texture.rgba != original.texture.rgba
+                    {
+                        return Err(format!("conflicting traffic mesh {}", mesh.name).into());
+                    }
+                    let template = &meshes[index];
+                    let (model_buffer, model_group) = Self::model_binding(device, model_layout);
+                    meshes.push(GpuMesh {
+                        model_lods: None,
+                        close_detail: false,
+                        wheel: template.wheel,
+                        coarse: 0,
+                        optics: template.optics.clone(),
+                        emergency: template.emergency.clone(),
+                        rain_faces: Box::default(),
+                        spot_axis: template.spot_axis,
+                        surface: template.surface,
+                        world_scene: None,
+                        prop_instance: None,
+                        prop_visible: false,
+                        traffic_slot: true,
+                        model_buffer,
+                        model_group,
+                        brake: 0.,
+                        model_matrix: Mat4::IDENTITY,
+                        vertices: Arc::clone(&template.vertices),
+                        indices: Arc::clone(&template.indices),
+                        count: template.count,
+                        material: Arc::clone(&template.material),
+                        transparent: template.transparent,
+                        unlit: None,
+                        center: template.center,
+                        bounds: template.bounds,
+                    });
+                    continue;
+                }
+                traffic.insert(&mesh.name, (meshes.len(), mesh));
+            }
+            meshes.push(Self::upload_mesh(
                     device,
                     queue,
                     model_layout,
                     material_layout,
-                    m,
+                    mesh,
                     &mut textures,
                     &mut fingerprints,
-                )
-            })
-            .collect()
+                    &mut vegetation::Maps::default(),
+                    None,
+                )?);
+        }
+        for (mesh, count) in meshes.iter_mut().zip(terrain.coarse) {
+            mesh.set_coarse(count);
+        }
+        Ok((meshes, terrain.sites, cover))
     }
     fn upload_mesh(
         device: &wgpu::Device,
@@ -985,89 +1557,180 @@ impl Renderer {
         m: &Mesh,
         textures: &mut UploadedTextures,
         fingerprints: &mut TextureFingerprints,
+        maps: &mut vegetation::Maps,
+        mut stream: Option<(&mut Refinements, usize)>,
     ) -> Result<GpuMesh> {
         if m.texture.width > device.limits().max_texture_dimension_2d
             || m.texture.height > device.limits().max_texture_dimension_2d
         {
             return Err(format!("{} texture exceeds GPU limit", m.name).into());
         }
-        let bucket = textures
-            .entry(texture_key(&m.texture, fingerprints))
-            .or_default();
+        let surface = Surface::classify(&m.name);
+        let key = vegetation::key(m, surface, fingerprints);
+        let bucket = textures.entry(key).or_default();
         let slot = match bucket
             .iter()
-            .position(|(t, _)| Arc::ptr_eq(&t.rgba, &m.texture.rgba) || t.rgba == m.texture.rgba)
+            .position(|(t, _, _)| Arc::ptr_eq(&t.rgba, &m.texture.rgba) || t.rgba == m.texture.rgba)
         {
             Some(slot) => slot,
             None => {
+                let mut levels = maps.take(key, &m.texture);
                 let tex = device.create_texture(&wgpu::TextureDescriptor {
                     label: Some(&m.name),
                     size: wgpu::Extent3d {
-                        width: m.texture.width,
-                        height: m.texture.height,
+                        width: levels[0].width,
+                        height: levels[0].height,
                         depth_or_array_layers: 1,
                     },
-                    mip_level_count: 1,
+                    mip_level_count: levels.len() as u32,
                     sample_count: 1,
                     dimension: wgpu::TextureDimension::D2,
                     format: wgpu::TextureFormat::Rgba8UnormSrgb,
                     usage: wgpu::TextureUsages::TEXTURE_BINDING | wgpu::TextureUsages::COPY_DST,
                     view_formats: &[],
                 });
-                queue.write_texture(
-                    tex.as_image_copy(),
-                    &m.texture.rgba,
-                    wgpu::ImageDataLayout {
-                        offset: 0,
-                        bytes_per_row: Some(m.texture.width * 4),
-                        rows_per_image: Some(m.texture.height),
-                    },
-                    tex.size(),
-                );
-                let view = tex.create_view(&Default::default());
-                bucket.push((m.texture.clone(), view));
+                let base = if stream.is_some() {
+                    mip_upload::base_level(&levels)
+                } else { 0 };
+                for (i, level) in levels.iter().enumerate().skip(base).rev() {
+                    queue.write_texture(
+                        wgpu::ImageCopyTexture {
+                            mip_level: i as u32,
+                            ..tex.as_image_copy()
+                        },
+                        &level.rgba,
+                        wgpu::ImageDataLayout {
+                            offset: 0,
+                            bytes_per_row: Some(level.width * 4),
+                            rows_per_image: Some(level.height),
+                        },
+                        wgpu::Extent3d {
+                            width: level.width,
+                            height: level.height,
+                            depth_or_array_layers: 1,
+                        },
+                    );
+                }
+                let view = Arc::new(mip_upload::view(&tex, base));
+                let bytes = levels.iter().map(|t| t.rgba.len() as u64).sum();
+                if base > 0 {
+                    levels.truncate(base);
+                    stream.as_mut().unwrap().0.add(key, bucket.len(), tex, levels);
+                }
+                bucket.push((m.texture.clone(), view, bytes));
                 bucket.len() - 1
             }
         };
         let view = &bucket[slot].1;
         let sampler = device.create_sampler(&wgpu::SamplerDescriptor {
-            label: Some("bilinear repeat"),
+            label: Some("material repeat"),
+            anisotropy_clamp: if m.name.contains("::") {
+                8
+            } else if surface.is_architecture() || matches!(
+                surface,
+                Surface::Asphalt | Surface::Marking | Surface::Concrete | Surface::Bark | Surface::Turf | Surface::Rock
+            ) {
+                4
+            } else if surface == Surface::Foliage {
+                2
+            } else {
+                1
+            },
             address_mode_u: wgpu::AddressMode::Repeat,
             address_mode_v: wgpu::AddressMode::Repeat,
             mag_filter: wgpu::FilterMode::Linear,
+            mipmap_filter: wgpu::FilterMode::Linear,
             min_filter: wgpu::FilterMode::Linear,
             ..Default::default()
         });
+        let mut detail = if let Some(kind) = terrain::kind(m) {
+            [kind.detail(), 0., 0., 0.]
+        } else if surface.is_architecture() {
+            architecture::details(m)
+        } else {
+            vehicle_maps::projectors(m, surface)
+        };
+        if environment_enabled() && m.environment.is_some() {
+            environment::set_parameters(m, &mut detail);
+            environment::apply_surface(m, &mut detail);
+        }
+        let unlit = if m.name.starts_with(BARRIER_ADD) {
+            Some(Unlit::Arrow)
+        } else if m.name.starts_with(BARRIER_ALPHA) {
+            Some(Unlit::Alpha)
+        } else {
+            None
+        };
+        let diffuse = if unlit.is_some() {
+            detail = m.tint;
+            [1.;4]
+        } else {
+            m.tint
+        };
+        let substrate = weather::substrate(m, surface);
+        let retention = weather::retention(surface, substrate);
+        let streaming = [0., 0., substrate, retention];
         let tint = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
             label: Some("tint"),
-            contents: bytemuck::cast_slice(&m.tint),
-            usage: wgpu::BufferUsages::UNIFORM,
+            contents: bytemuck::cast_slice(&[diffuse, surface.params(), detail, streaming]),
+            usage: wgpu::BufferUsages::UNIFORM | wgpu::BufferUsages::COPY_DST,
         });
-        let material = device.create_bind_group(&wgpu::BindGroupDescriptor {
-            label: Some(&m.name),
-            layout: material_layout,
-            entries: &[
-                wgpu::BindGroupEntry {
-                    binding: 0,
-                    resource: wgpu::BindingResource::TextureView(view),
-                },
-                wgpu::BindGroupEntry {
-                    binding: 1,
-                    resource: wgpu::BindingResource::Sampler(&sampler),
-                },
-                wgpu::BindGroupEntry {
-                    binding: 2,
-                    resource: tint.as_entire_binding(),
-                },
-            ],
-        });
+        let material = mip_upload::bind(device, material_layout, view, view, &sampler, &tint);
+        if let Some((upgrades, index)) = stream {
+            upgrades.track(key, slot, index, sampler, tint);
+        }
         let mesh_center = m
             .vertices
             .iter()
             .map(|v| Vec3::from(v.position))
             .sum::<Vec3>()
             / m.vertices.len() as f32;
+        let (model_buffer, model_group) = Self::model_binding(device, model_layout);
+        Ok(GpuMesh {
+            model_lods: m.environment.as_ref().and_then(|s| s.model_lods),
+            close_detail: m.name.ends_with(":DETAIL"),
+            wheel: m.name.split_once("::").is_some_and(|(part, _)| {
+                part.ends_with("_TIRE_A") || part.ends_with("_BRAKE_A")
+            }),
+            coarse: 0,
+            optics: (surface == Surface::Civilian).then(|| Box::new(civilian::Optics::new(m))),
+            emergency: emergency::Geometry::new(m, surface),
+            rain_faces: weather::faces(m, surface, retention),
+            spot_axis: Vec3::from_array(m.vertices[0].normal),
+            surface,
+            world_scene: world_scene_id(&m.name),
+            prop_instance: prop_instance(&m.name),
+            prop_visible: !m.name.starts_with(TRAFFIC_SLOT_PREFIX),
+            traffic_slot: m.name.starts_with(TRAFFIC_SLOT_PREFIX),
+            model_buffer,
+            model_group,
+            brake: 0.,
+            model_matrix: Mat4::IDENTITY,
+            vertices: Arc::new(device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
+                label: Some(&m.name),
+                contents: bytemuck::cast_slice(&m.vertices),
+                usage: wgpu::BufferUsages::VERTEX | wgpu::BufferUsages::COPY_DST,
+            })),
+            indices: Arc::new(device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
+                label: Some(&m.name),
+                contents: bytemuck::cast_slice(&m.indices),
+                usage: wgpu::BufferUsages::INDEX | wgpu::BufferUsages::COPY_DST,
+            })),
+            // Keep transform slots and prop identities without drawing legacy cards.
+            count: if matches!(surface, Surface::Shrub | Surface::Reeds) { 0 } else { m.indices.len() as u32 },
+            material: Arc::new(material),
+            transparent: m.transparent || matches!(surface, Surface::Glass | Surface::Lens),
+            unlit,
+            center: mesh_center,
+            bounds: m.environment.as_ref().and_then(|s| s.model_bounds)
+                .map(|(center, extent)| Bounds { center: center.into(), extent: extent.into() })
+                .unwrap_or_else(|| indexed_bounds(m)),
+        })
+    }
+
+    fn model_binding(device: &wgpu::Device, layout: &wgpu::BindGroupLayout) -> (wgpu::Buffer, wgpu::BindGroup) {
         let identity = ModelUniform {
+            signals: [0.; 4],
             matrix: Mat4::IDENTITY.to_cols_array_2d(),
             normal: Mat4::IDENTITY.to_cols_array_2d(),
         };
@@ -1078,52 +1741,20 @@ impl Renderer {
         });
         let model_group = device.create_bind_group(&wgpu::BindGroupDescriptor {
             label: Some("model transform"),
-            layout: model_layout,
+            layout,
             entries: &[wgpu::BindGroupEntry {
                 binding: 0,
                 resource: model_buffer.as_entire_binding(),
             }],
         });
-        Ok(GpuMesh {
-            world_scene: world_scene_id(&m.name),
-            prop_instance: prop_instance(&m.name),
-            prop_visible: true,
-            model_buffer,
-            model_group,
-            model_matrix: Mat4::IDENTITY,
-            vertices: device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
-                label: Some(&m.name),
-                contents: bytemuck::cast_slice(&m.vertices),
-                usage: wgpu::BufferUsages::VERTEX | wgpu::BufferUsages::COPY_DST,
-            }),
-            indices: device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
-                label: Some(&m.name),
-                contents: bytemuck::cast_slice(&m.indices),
-                usage: wgpu::BufferUsages::INDEX | wgpu::BufferUsages::COPY_DST,
-            }),
-            count: m.indices.len() as u32,
-            material,
-            transparent: m.transparent,
-            particle_blend: None,
-            center: mesh_center,
-            bounds: indexed_bounds(m),
-        })
+        (model_buffer, model_group)
     }
     fn update_particles(&mut self, batches: Vec<ParticleBatch>) -> Result<()> {
-        // Five glass/water textures, plus coin, wood dust, leaf and two light spark textures.
-        const MAX_PARTICLE_TEXTURES: usize = 10;
         if batches.len() > MAX_PARTICLE_TEXTURES
             || batches.iter().map(|b| b.mesh.vertices.len()).sum::<usize>() > 4096
             || batches.iter().map(|b| b.mesh.indices.len()).sum::<usize>() > 6144
         {
             return Err("environment particle frame exceeds the texture or geometry budget".into());
-        }
-        let new_keys = batches
-            .iter()
-            .filter(|b| !self.particle_meshes.contains_key(&b.texture_key))
-            .count();
-        if self.particle_meshes.len() + new_keys > MAX_PARTICLE_TEXTURES {
-            return Err("environment particle texture cache exceeds the texture budget".into());
         }
         let mut keys = std::collections::HashSet::new();
         for batch in &batches {
@@ -1132,11 +1763,13 @@ impl Renderer {
             }
             validate_meshes(std::slice::from_ref(&batch.mesh))?;
         }
+        reserve_particle_textures(&mut self.particle_meshes, &keys);
         for mesh in self.particle_meshes.values_mut() {
             mesh.count = 0;
         }
         for batch in batches {
             let m = batch.mesh;
+            let blend = if batch.additive { Unlit::Additive } else { Unlit::Alpha };
             if let std::collections::btree_map::Entry::Vacant(entry) =
                 self.particle_meshes.entry(batch.texture_key)
             {
@@ -1148,15 +1781,17 @@ impl Renderer {
                     &m,
                     &mut UploadedTextures::new(),
                     &mut TextureFingerprints::new(),
+                    &mut vegetation::Maps::default(),
+                    None,
                 )?;
-                gpu.particle_blend = Some(batch.additive);
+                gpu.unlit = Some(blend);
                 entry.insert(gpu);
             }
             let gpu = self
                 .particle_meshes
                 .get_mut(&batch.texture_key)
                 .expect("inserted particle mesh");
-            if gpu.particle_blend != Some(batch.additive) {
+            if gpu.unlit != Some(blend) {
                 return Err("particle material changed".into());
             }
             let vertices = bytemuck::cast_slice(&m.vertices);
@@ -1168,7 +1803,7 @@ impl Renderer {
                         label: Some("particle vertices"),
                         contents: vertices,
                         usage: wgpu::BufferUsages::VERTEX | wgpu::BufferUsages::COPY_DST,
-                    });
+                    }).into();
             } else {
                 self.queue.write_buffer(&gpu.vertices, 0, vertices);
             }
@@ -1179,7 +1814,7 @@ impl Renderer {
                         label: Some("particle indices"),
                         contents: indices,
                         usage: wgpu::BufferUsages::INDEX | wgpu::BufferUsages::COPY_DST,
-                    });
+                    }).into();
             } else {
                 self.queue.write_buffer(&gpu.indices, 0, indices);
             }
@@ -1189,17 +1824,41 @@ impl Renderer {
         }
         Ok(())
     }
+    fn resident_bytes(&self, custom: Option<bool>) -> u64 {
+        let mut seen = std::collections::HashSet::new();
+        let mut bytes = 0;
+        for sector in self.sectors.values().filter(|s| custom.is_none_or(|c| c == s.custom)) {
+            bytes += sector.bytes;
+            for (_, view, size) in sector.shared.values().flatten() {
+                if !seen.insert(Arc::as_ptr(view)) {
+                    bytes -= size;
+                }
+            }
+        }
+        bytes
+    }
     pub fn scene_updates(&mut self, updates: Vec<SceneUpdate>) -> Result<()> {
         let updates = latest_scene_updates(updates);
         // Eviction cancels both partial GPU work and its CPU texture cache.
         for update in &updates {
             if let SceneUpdate::Visibility { scene_ids } = update {
-                self.active_world_scenes = Some(scene_ids.iter().copied().collect());
+                let visible = scene_ids.iter().copied().collect();
+                if self.active_world_scenes.as_ref() != Some(&visible) {
+                    let meshes = self.meshes.iter().chain(self.sectors.values().flat_map(|s| &s.meshes));
+                    self.world().graphics.rain.cover.changed(meshes.filter(|mesh| {
+                        world_scene_visible(mesh.world_scene, self.active_world_scenes.as_ref())
+                            != world_scene_visible(mesh.world_scene, Some(&visible))
+                    }));
+                    self.active_world_scenes = Some(visible);
+                }
             }
             if let SceneUpdate::Unload { id } = update {
                 let _span = profile::span("render.sector_evict");
                 self.pending_uploads.remove(*id);
-                self.sectors.remove(id);
+                if let Some(old) = self.sectors.remove(id) {
+                    self.world().graphics.far.invalidate();
+                    self.world().graphics.rain.cover.changed(old.meshes.iter());
+                }
                 if profile::enabled() {
                     profile::event("render.sector_evict_id", id.to_string());
                 }
@@ -1207,6 +1866,10 @@ impl Renderer {
         }
         for update in updates {
             let (id, prepared) = match update {
+                SceneUpdate::LookAhead { position, velocity } => {
+                    self.look_ahead = mip_upload::LookAhead::new(position.into(), velocity.into());
+                    continue;
+                }
                 SceneUpdate::Particles { batches } => {
                     self.update_particles(batches)?;
                     continue;
@@ -1232,7 +1895,13 @@ impl Renderer {
                     }
                     for t in transforms {
                         let matrix = Mat4::from_cols_array_2d(&t.matrix);
+                        self.cover.transform((t.scene, t.instance), matrix, t.visible);
+                        if let Some(sector) = self.sectors.get_mut(&id) {
+                            sector.cover.transform((t.scene, t.instance), matrix, t.visible);
+                        }
                         let uniform = ModelUniform {
+                            // Original props leave their authored pose on impact.
+                            signals: [f32::from(matrix != Mat4::IDENTITY), 0., 0., 0.],
                             matrix: t.matrix,
                             normal: matrix.inverse().transpose().to_cols_array_2d(),
                         };
@@ -1243,6 +1912,13 @@ impl Renderer {
                             .flat_map(|s| s.meshes.iter_mut());
                         for mesh in self.meshes.iter_mut().chain(sector_meshes) {
                             if mesh.prop_instance == Some((t.scene, t.instance)) {
+                                let was_static = mesh.prop_visible && mesh.model_matrix == Mat4::IDENTITY;
+                                if was_static != (t.visible && matrix == Mat4::IDENTITY) {
+                                    if let Some(world) = self.world.get() {
+                                        world.graphics.far.invalidate();
+                                        world.graphics.rain.cover.changed(std::iter::once(&*mesh));
+                                    }
+                                }
                                 mesh.prop_visible = t.visible;
                                 if mesh.model_matrix == matrix {
                                     continue;
@@ -1262,19 +1938,15 @@ impl Renderer {
                 SceneUpdate::PreparedLoad { id, prepared } => (id, prepared),
                 SceneUpdate::Unload { .. } | SceneUpdate::Visibility { .. } => continue,
             };
-            let PreparedScene {
-                scene,
-                bytes,
-                fingerprints,
-            } = prepared;
+            let mut prepared = prepared;
             {
                 if profile::enabled() {
                     profile::event(
                         "render.sector_load_begin",
-                        format!("id={id};draws={}", scene.meshes.len()),
+                        format!("id={id};draws={}", prepared.scene.meshes.len()),
                     );
                 }
-                if scene.meshes.iter().any(|m| {
+                if prepared.scene.meshes.iter().any(|m| {
                     m.texture.width > self.device.limits().max_texture_dimension_2d
                         || m.texture.height > self.device.limits().max_texture_dimension_2d
                 }) {
@@ -1284,12 +1956,7 @@ impl Renderer {
                 // Reserve complete GPU payload plus the CPU batch retained during upload.
                 // Existing sector replacement allocation also remains inside this bound.
                 let custom = id & 0x80000000 != 0;
-                let resident = self
-                    .sectors
-                    .iter()
-                    .filter(|(key, _)| (**key & 0x80000000 != 0) == custom)
-                    .map(|(_, s)| s.bytes)
-                    .sum::<u64>();
+                let resident = self.resident_bytes(Some(custom));
                 let pending = self
                     .pending_uploads
                     .sectors
@@ -1306,6 +1973,12 @@ impl Renderer {
                     .filter(|key| (*key & 0x80000000 != 0) == custom)
                     .collect::<std::collections::BTreeSet<_>>()
                     .len();
+                let limit = if custom {128 * 1024 * 1024} else {MAX_STREAMED_BYTES};
+                if environment_enabled() && resident + pending + prepared.bytes * 2 > limit {
+                    prepared.reduce_optional_detail();
+                    eprintln!("Rockport environment: reduced optional detail in sector {id} for stream budget");
+                }
+                let PreparedScene { terrain, cover, maps, scene, bytes, fingerprints } = prepared;
                 if custom {
                     if resident + pending + bytes * 2 > 128 * 1024 * 1024 {
                         return Err("Custom instance upload budget exceeded (128 MiB)".into());
@@ -1316,6 +1989,10 @@ impl Renderer {
                 self.pending_uploads.insert(
                     id,
                     PendingGpuSector {
+                        refinements: Default::default(),
+                        terrain,
+                        cover,
+                        maps,
                         remaining: scene.meshes.into(),
                         meshes: Vec::new(),
                         bytes,
@@ -1339,6 +2016,13 @@ impl Renderer {
         let start = std::time::Instant::now();
         let mut uploaded = 0usize;
         let mut ready = Vec::new();
+        // A continuous run of large geometry batches must not starve texture
+        // refinement. Charge the same deadline and still advance one mesh.
+        let mip_first = self.deferred_mips >= 3;
+        if mip_first {
+            self.refine_texture(start);
+            self.deferred_mips = 0;
+        }
         while upload_budget_allows(uploaded, start.elapsed()) {
             let Some(id) = self.pending_uploads.front() else {
                 break;
@@ -1348,8 +2032,11 @@ impl Renderer {
                 .sectors
                 .get_mut(&id)
                 .expect("queued upload");
+            if pending.meshes.is_empty() {
+                pending.maps.reuse(&self.sectors, &mut pending.textures);
+            }
             if let Some(mesh) = pending.remaining.pop_front() {
-                pending.meshes.push(Self::upload_mesh(
+                let mut gpu = Self::upload_mesh(
                     &self.device,
                     &self.queue,
                     &self.model_layout,
@@ -1357,11 +2044,16 @@ impl Renderer {
                     &mesh,
                     &mut pending.textures,
                     &mut pending.fingerprints,
-                )?);
+                    &mut pending.maps,
+                    (id & 0x8000_0000 == 0).then_some((&mut pending.refinements, pending.meshes.len())),
+                )?;
+                gpu.set_coarse(pending.terrain.coarse[pending.meshes.len()]);
+                pending.meshes.push(gpu);
                 uploaded += 1;
             }
             if pending.remaining.is_empty() {
-                let complete = self.pending_uploads.remove(id).expect("completed upload");
+                let mut complete = self.pending_uploads.remove(id).expect("completed upload");
+                complete.textures.retain(|key, _| key.3 != vegetation::Filter::Source);
                 if profile::enabled() {
                     profile::event(
                         "render.sector_ready",
@@ -1374,9 +2066,23 @@ impl Renderer {
                 }
                 {
                     let _span = profile::span("render.sector_insert");
+                    if id & 0x8000_0000 == 0 {
+                        complete.cover.join_boundary(&self.cover);
+                        for sector in self.sectors.values().filter(|s| !s.custom) {
+                            complete.cover.join_boundary(&sector.cover);
+                        }
+                    }
+                    self.world().graphics.far.invalidate();
+                    let replaced = self.sectors.get(&id).into_iter().flat_map(|s| &s.meshes);
+                    self.world().graphics.rain.cover.changed(complete.meshes.iter().chain(replaced));
                     self.sectors.insert(
                         id,
                         GpuSector {
+                            refinements: complete.refinements,
+                            shadow_batches: Default::default(),
+                            rocks: complete.terrain.sites,
+                            cover: complete.cover,
+                            shared: complete.textures,
                             custom: id & 0x8000_0000 != 0,
                             meshes: complete.meshes,
                             bytes: complete.bytes,
@@ -1384,6 +2090,14 @@ impl Renderer {
                     );
                 }
                 ready.push(id);
+            }
+        }
+        if !mip_first && self.sectors.values().any(|s| !s.refinements.is_empty()) {
+            if start.elapsed() + std::time::Duration::from_micros(250) < STREAM_UPLOAD_BUDGET {
+                self.refine_texture(start);
+                self.deferred_mips = 0;
+            } else {
+                self.deferred_mips += 1;
             }
         }
         if profile::enabled() && uploaded > 0 {
@@ -1410,7 +2124,7 @@ impl Renderer {
                 sample_count: 1,
                 dimension: wgpu::TextureDimension::D2,
                 format: wgpu::TextureFormat::Depth32Float,
-                usage: wgpu::TextureUsages::RENDER_ATTACHMENT,
+                usage: wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::TEXTURE_BINDING,
                 view_formats: &[],
             })
             .create_view(&Default::default())
@@ -1422,10 +2136,26 @@ impl Renderer {
             self.surface.configure(&self.device, &self.config);
             self.depth = Self::depth(&self.device, &self.config);
             self.depth_size = [size.width, size.height];
+            self.resize_targets();
+        }
+    }
+    /// Reconfigure only between frames. Drivers without an immediate or mailbox
+    /// mode can still fall back to the platform's guaranteed FIFO swap chain.
+    pub fn set_vsync(&mut self, enabled: bool) {
+        let mode = if enabled {
+            wgpu::PresentMode::Fifo
+        } else {
+            wgpu::PresentMode::AutoNoVsync
+        };
+        if self.config.present_mode != mode {
+            self.config.present_mode = mode;
+            self.surface.configure(&self.device, &self.config);
         }
     }
     fn draw(&self, encoder: &mut wgpu::CommandEncoder, view: &wgpu::TextureView) {
         let eye = self.camera.eye();
+        let settings = self.graphics();
+        let limit_sq = settings.scenery_distance * settings.scenery_distance;
         let frustum = Frustum::new(
             self.camera
                 .matrix(self.config.width as f32 / self.config.height as f32),
@@ -1434,7 +2164,13 @@ impl Renderer {
         let mut order: Vec<(&GpuMesh, f32)> = self
             .meshes
             .iter()
-            .filter(|m| m.prop_visible)
+            .filter(|m| m.detail_visible(eye, settings.detail_distance))
+            .filter(|m| m.prop_visible && ((!m.traffic_slot && m.unlit.is_none() && m.optics.is_none() && m.surface != Surface::Emergency) || frustum.intersects(Bounds {
+                center: m.model_matrix.transform_point3(m.bounds.center),
+                extent: Vec3::splat(m.bounds.extent.length()),
+            })))
+            .filter(|m| m.optics.is_none() || m.model_matrix.transform_point3(m.bounds.center)
+                .distance_squared(eye) < 190. * 190.)
             .map(|m| {
                 (
                     m,
@@ -1447,7 +2183,7 @@ impl Renderer {
         order.extend(
             self.particle_meshes
                 .values()
-                .filter(|m| m.count > 0 && frustum.intersects(m.bounds))
+                .filter(|m| settings.particles && m.count > 0 && frustum.intersects(m.bounds))
                 .map(|m| (m, m.center.distance_squared(eye))),
         );
         let mut resident = order.len();
@@ -1467,10 +2203,14 @@ impl Renderer {
                     m.bounds
                 };
                 if m.prop_visible
+                    && m.detail_visible(eye, settings.detail_distance)
                     && (sector.custom
                         || moved_prop
                         || world_scene_visible(m.world_scene, self.active_world_scenes.as_ref()))
                     && frustum.intersects(bounds)
+                    && (limit_sq.is_infinite() || sector.custom
+                        || ((bounds.center - eye).abs() - bounds.extent).max(Vec3::ZERO)
+                            .length_squared() <= limit_sq)
                 {
                     order.push((m, bounds.center.distance_squared(eye)));
                 }
@@ -1494,51 +2234,74 @@ impl Renderer {
                 }
             })
         });
-        self.draw_stats.set(DrawStats {
-            resident,
-            visible: order.len(),
-            triangles: order.iter().map(|(m, _)| m.count as u64 / 3).sum(),
-        });
-        // Each uploaded mesh owns unique vertex and index buffers. Their contents
-        // and model uniforms can change without changing the draw commands.
+        let forest = self.world().forest.as_ref().map(|trees| trees.prepare(self, &frustum)).unwrap_or_default();
+        let rocks = self.light_scene(encoder, &frustum, &forest);
+        if profile::enabled() {
+            profile::event("render.draw_calls", format!(
+                "scene={};traffic={}",
+                order.len(), order.iter().filter(|(mesh, _)| mesh.traffic_slot).count(),
+            ));
+        }
+        // Traffic instances share geometry, so the model buffer also identifies
+        // the draw. Its contents can change without rebuilding a bundle.
         // Reuse only exact runs in the sorted visibility list. A changing run
         // draws directly, avoiding bundle compilation during camera motion.
         const BATCH_SIZE: usize = 128;
         let mut cached = self.draw_batches.borrow_mut();
         cached.resize_with(order.len().div_ceil(BATCH_SIZE), DrawBatch::default);
+        let mut triangles = rocks.triangles + forest.triangles;
         for (batch, draws) in cached.iter_mut().zip(order.chunks(BATCH_SIZE)) {
-            let keys = draws.iter().map(|(mesh, _)| {
-                (
-                    mesh.vertices.global_id(),
-                    mesh.indices.global_id(),
-                    mesh.count,
-                )
-            });
-            if batch.commands.iter().copied().eq(keys.clone()) {
+            let mut changed = batch.commands.len() != draws.len();
+            batch.commands.truncate(draws.len());
+            for (i, (mesh, _)) in draws.iter().enumerate() {
+                let command = DrawCommand {
+                    vertices: mesh.vertices.global_id(),
+                    indices: mesh.indices.global_id(),
+                    model: mesh.model_buffer.global_id(),
+                    material: mesh.material.global_id(),
+                    lod: mesh.main_draw(eye, &settings),
+                };
+                triangles += command.lod.indices() as u64 / 3;
+                if let Some(old) = batch.commands.get_mut(i) {
+                    changed |= *old != command;
+                    *old = command;
+                } else {
+                    batch.commands.push(command);
+                }
+            }
+            if !changed {
                 if batch.bundle.is_none() {
-                    batch.bundle = Some(self.encode_draw_bundle(draws));
+                    batch.bundle = Some(self.encode_draw_bundle(draws, &batch.commands));
                 }
             } else {
                 batch.bundle = None;
-                batch.commands.clear();
-                batch.commands.extend(keys);
             }
         }
+        self.draw_stats.set(DrawStats {
+            resident,
+            visible: order.len(),
+            triangles,
+            crowns: forest.total,
+            close_crowns: forest.close,
+            crown_triangles: forest.triangles,
+            rock_instances: rocks.instances,
+            rock_draws: rocks.draws,
+            rock_triangles: rocks.triangles,
+        });
         let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
-            label: Some("BMW viewer"),
-            color_attachments: &[Some(wgpu::RenderPassColorAttachment {
+            label: Some("HDR scene"),
+            color_attachments: [
+                &self.targets.color,
+                &self.targets.normals,
+            ]
+            .map(|view| Some(wgpu::RenderPassColorAttachment {
                 view,
                 resolve_target: None,
                 ops: wgpu::Operations {
-                    load: wgpu::LoadOp::Clear(wgpu::Color {
-                        r: 0.035,
-                        g: 0.047,
-                        b: 0.066,
-                        a: 1.0,
-                    }),
+                    load: wgpu::LoadOp::Clear(wgpu::Color::TRANSPARENT),
                     store: wgpu::StoreOp::Store,
                 },
-            })],
+            })).as_slice(),
             depth_stencil_attachment: Some(wgpu::RenderPassDepthStencilAttachment {
                 view: &self.depth,
                 depth_ops: Some(wgpu::Operations {
@@ -1550,24 +2313,31 @@ impl Renderer {
             timestamp_writes: None,
             occlusion_query_set: None,
         });
+        self.world().outcrops.draw(&rocks, &mut pass, &self.camera_group, Some(&self.world().graphics.group));
+        if let Some(trees) = &self.world().forest {
+            trees.draw(self, &forest, &mut pass, None);
+        }
         for (batch, draws) in cached.iter().zip(order.chunks(BATCH_SIZE)) {
             if let Some(bundle) = &batch.bundle {
                 pass.execute_bundles(std::iter::once(bundle));
             } else {
-                self.encode_draws(&mut pass, draws);
+                self.encode_draws(&mut pass, draws, &batch.commands);
             }
         }
+        self.world().graphics.cover.draw(&mut pass, &self.world().graphics.group, false);
+        self.world().graphics.rain.draw(&mut pass);
         drop(pass);
-        if let Some(hud) = &self.hud {
+        self.world().graphics.resolve(self, encoder, view);
+        if let Some(hud) = self.hud.as_ref().filter(|_| self.hud_visible) {
             hud.draw(encoder, view);
         }
     }
-    fn encode_draw_bundle(&self, draws: &[(&GpuMesh, f32)]) -> wgpu::RenderBundle {
+    fn encode_draw_bundle(&self, draws: &[(&GpuMesh, f32)], commands: &[DrawCommand]) -> wgpu::RenderBundle {
         let mut bundle =
             self.device
                 .create_render_bundle_encoder(&wgpu::RenderBundleEncoderDescriptor {
                     label: Some("resident mesh draws"),
-                    color_formats: &[Some(self.config.format)],
+                    color_formats: &[Some(HDR),Some(HDR)],
                     depth_stencil: Some(wgpu::RenderBundleDepthStencil {
                         format: wgpu::TextureFormat::Depth32Float,
                         depth_read_only: false,
@@ -1576,7 +2346,7 @@ impl Renderer {
                     sample_count: 1,
                     multiview: None,
                 });
-        self.encode_draws(&mut bundle, draws);
+        self.encode_draws(&mut bundle, draws, commands);
         bundle.finish(&wgpu::RenderBundleDescriptor { label: None })
     }
 
@@ -1584,43 +2354,95 @@ impl Renderer {
         &'a self,
         encoder: &mut impl wgpu::util::RenderEncoder<'a>,
         draws: &[(&'a GpuMesh, f32)],
+        commands: &[DrawCommand],
     ) {
         encoder.set_bind_group(0, &self.camera_group, &[]);
+        let world = self.world();
+        encoder.set_bind_group(3, &world.graphics.group, &[]);
         let mut pipeline = None;
-        for &(mesh, _) in draws {
-            let kind = (mesh.particle_blend, mesh.transparent);
+        let mut material = None;
+        let mut geometry = None;
+        for (&(mesh, _), command) in draws.iter().zip(commands) {
+            let kind = (mesh.unlit, mesh.transparent);
             if pipeline != Some(kind) {
                 encoder.set_pipeline(match kind {
-                    (Some(true), _) => &self.particle_additive,
-                    (Some(false), _) => &self.particle_alpha,
-                    (None, true) => &self.transparent,
-                    (None, false) => &self.opaque,
+                    (Some(Unlit::Additive), _) => &world.particle_additive,
+                    (Some(Unlit::Arrow), _) => &world.arrow,
+                    (Some(Unlit::Alpha), _) => &world.particle_alpha,
+                    (None, true) => &world.transparent,
+                    (None, false) => &world.opaque,
                 });
                 pipeline = Some(kind);
             }
-            encoder.set_bind_group(1, &mesh.material, &[]);
+            let material_id = command.material;
+            if material != Some(material_id) {
+                encoder.set_bind_group(1, &mesh.material, &[]);
+                material = Some(material_id);
+            }
             encoder.set_bind_group(2, &mesh.model_group, &[]);
-            encoder.set_vertex_buffer(0, mesh.vertices.slice(..));
-            encoder.set_index_buffer(mesh.indices.slice(..), wgpu::IndexFormat::Uint32);
-            encoder.draw_indexed(0..mesh.count, 0, 0..1);
+            let geometry_ids = (command.vertices, command.indices);
+            if geometry != Some(geometry_ids) {
+                encoder.set_vertex_buffer(0, mesh.vertices.slice(..));
+                encoder.set_index_buffer(mesh.indices.slice(..), wgpu::IndexFormat::Uint32);
+                geometry = Some(geometry_ids);
+            }
+            command.lod.submit(|indices, instances| {
+                encoder.draw_indexed(indices, 0, instances);
+            });
         }
     }
     /// Device/queue are shared with the editor UI; no second graphics backend.
     pub fn replace_scene(&mut self, scene: Scene) -> Result<()> {
-        self.meshes = Self::upload_scene(
+        let uploaded = Self::upload_scene(
             &self.device,
             &self.queue,
             &self.model_layout,
             &self.material_layout,
             scene,
         )?;
+        self.install_scene(uploaded);
+        Ok(())
+    }
+    /// Build the traffic pool and other initial resources while the preview
+    /// remains drawable. Streamed updates still use the bounded upload queue.
+    pub fn start_scene_upload(&mut self, scene: Scene) -> Result<()> {
+        if self.scene_upload.is_some() {
+            return Err("initial scene upload already pending".into());
+        }
+        let device = Arc::clone(&self.device);
+        let queue = Arc::clone(&self.queue);
+        let model = Arc::clone(&self.model_layout);
+        let material = Arc::clone(&self.material_layout);
+        self.scene_upload = Some(std::thread::Builder::new()
+            .name("rockport-initial-scene".into())
+            .spawn(move || Self::upload_scene(&device, &queue, &model, &material, scene)
+                .map_err(|e| e.to_string()))?);
+        Ok(())
+    }
+    pub fn poll_scene_upload(&mut self) -> Result<bool> {
+        if self.scene_upload.as_ref().is_some_and(|job| !job.is_finished()) {
+            return Ok(false);
+        }
+        if let Some(job) = self.scene_upload.take() {
+            self.install_scene(job.join().map_err(|_| "scene upload failed")??);
+        }
+        Ok(true)
+    }
+    fn install_scene(&mut self, uploaded: UploadedScene) {
+        if let Some(world) = self.world.get() {
+            world.graphics.far.invalidate();
+            world.graphics.rain.reset();
+        }
+        (self.meshes, self.rocks, self.cover) = uploaded;
         self.draw_batches.get_mut().clear();
         self.particle_meshes.clear();
         self.sectors.clear();
+        self.look_ahead = None;
+        self.deferred_mips = 0;
         self.active_world_scenes = None;
         self.pending_uploads = UploadQueue::default();
+        self.studio_car = studio::Car::default();
         self.hud = None;
-        Ok(())
     }
     pub fn adapter_name(&self) -> &str {
         &self.adapter
@@ -1630,6 +2452,12 @@ impl Renderer {
     }
     pub fn has_pending_uploads(&self) -> bool {
         self.pending_uploads.front().is_some()
+    }
+    pub fn pending_upload_count(&self) -> usize {
+        self.pending_uploads.sectors.len()
+    }
+    pub fn set_hud_visible(&mut self, visible: bool) {
+        self.hud_visible = visible;
     }
     pub fn device(&self) -> &wgpu::Device {
         &self.device
@@ -1658,6 +2486,7 @@ impl Renderer {
         self.camera.up = Vec3::Y;
         self.camera.native_fov_turns = None;
         self.camera.recording_fov = false;
+        self.camera.motion = None;
     }
     pub fn view_projection(&self, size: [u32; 2]) -> [[f32; 4]; 4] {
         self.camera
@@ -1707,6 +2536,20 @@ impl Renderer {
                 pixel.swap(0, 2);
             }
         }
+        #[cfg(debug_assertions)]
+        if path.extension().is_some_and(|ext| ext == "rgba") {
+            // The standalone validation tour keeps its video segment at
+            // one resolution. Stream the readback directly to disk.
+            use std::io::Write;
+            std::fs::OpenOptions::new()
+                .create(true)
+                .append(true)
+                .open(path)?
+                .write_all(&rgba)?;
+            drop(bytes);
+            buffer.unmap();
+            return Ok(());
+        }
         image::save_buffer(
             path,
             &rgba,
@@ -1723,6 +2566,17 @@ impl Renderer {
     pub fn rendered_props(&self) -> Vec<(u32, usize)> {
         self.rendered_props.borrow().clone()
     }
+    fn set_target_size(&mut self, size: [u32; 2]) -> [u32; 2] {
+        let previous = [self.config.width, self.config.height];
+        self.config.width = size[0].max(1);
+        self.config.height = size[1].max(1);
+        if self.depth_size != [self.config.width, self.config.height] {
+            self.depth = Self::depth(&self.device, &self.config);
+            self.depth_size = [self.config.width, self.config.height];
+            self.resize_targets();
+        }
+        previous
+    }
     pub fn render_target(
         &mut self,
         encoder: &mut wgpu::CommandEncoder,
@@ -1730,28 +2584,35 @@ impl Renderer {
         size: [u32; 2],
         hud_state: hud::HudState,
     ) {
-        let previous = [self.config.width, self.config.height];
-        self.config.width = size[0].max(1);
-        self.config.height = size[1].max(1);
-        if self.depth_size != [self.config.width, self.config.height] {
-            self.depth = Self::depth(&self.device, &self.config);
-            self.depth_size = [self.config.width, self.config.height];
-        }
+        self.world_mut().graphics.freeze_clock(false);
+        let previous = self.set_target_size(size);
         let uniform = CameraUniform {
             matrix: self
                 .camera
-                .matrix(self.config.width as f32 / self.config.height as f32)
+                .relative_matrix(self.config.width as f32 / self.config.height as f32)
                 .to_cols_array_2d(),
             eye: self.camera.eye().extend(1.).to_array(),
+            wind: [0.; 4],
+            weather: [0.; 4],
         };
         self.queue
             .write_buffer(&self.camera_buffer, 0, bytemuck::bytes_of(&uniform));
         self.hud_frame(hud_state);
+        if let Some(timer) = &mut self.frame_timer {
+            timer.begin(encoder, &self.device, &self.queue);
+        }
         self.draw(encoder, view);
+        if let Some(timer) = &mut self.frame_timer {
+            timer.end(encoder);
+        }
         self.config.width = previous[0];
         self.config.height = previous[1];
     }
     pub fn render(&mut self) -> std::result::Result<(), wgpu::SurfaceError> {
+        self.render_with_fade(1.)
+    }
+    pub fn render_with_fade(&mut self, opacity: f32) -> std::result::Result<(), wgpu::SurfaceError> {
+        self.world_mut().graphics.freeze_clock(opacity < 1.);
         let started = std::time::Instant::now();
         if profile::enabled() {
             let buffer_bytes: u64 = self
@@ -1767,7 +2628,7 @@ impl Renderer {
                 .sum();
             profile::event("render.resources", format!(
                 "mesh_buffer_bytes={buffer_bytes};streamed_payload_bytes={};pending_reserved_bytes={};particle_textures={}",
-                self.sectors.values().map(|sector| sector.bytes).sum::<u64>(),
+                self.resident_bytes(None),
                 self.pending_uploads.sectors.values().map(|sector| sector.bytes + sector.cpu_bytes).sum::<u64>(),
                 self.particle_meshes.len(),
             ));
@@ -1775,9 +2636,11 @@ impl Renderer {
         let uniform = CameraUniform {
             matrix: self
                 .camera
-                .matrix(self.config.width as f32 / self.config.height as f32)
+                .relative_matrix(self.config.width as f32 / self.config.height as f32)
                 .to_cols_array_2d(),
             eye: self.camera.eye().extend(1.0).to_array(),
+            wind: [0.; 4],
+            weather: [0.; 4],
         };
         self.queue
             .write_buffer(&self.camera_buffer, 0, bytemuck::bytes_of(&uniform));
@@ -1790,6 +2653,9 @@ impl Renderer {
         {
             let _span = profile::span("render.draw_encode");
             self.draw(&mut encoder, &view);
+            if opacity < 1. {
+                self.fade_gameplay(&mut encoder, &view, opacity);
+            }
         }
         {
             let _span = profile::span("render.submit");
@@ -1823,17 +2689,18 @@ impl Renderer {
             }
         }
     }
-    pub fn capture(&self, directory: &std::path::Path, name: &str) -> Result<()> {
-        let _capture = profile::span("capture.total");
-        profile::event("capture.begin", name);
+    /// Read one full frame without PNG compression or diagnostic files.
+    pub fn capture_rgba(&self) -> Result<Vec<u8>> {
         // A screenshot key can arrive before the next requested redraw.
         // Upload the current camera so metadata and pixels describe the same state.
         let uniform = CameraUniform {
             matrix: self
                 .camera
-                .matrix(self.config.width as f32 / self.config.height as f32)
+                .relative_matrix(self.config.width as f32 / self.config.height as f32)
                 .to_cols_array_2d(),
             eye: self.camera.eye().extend(1.0).to_array(),
+            wind: [0.; 4],
+            weather: [0.; 4],
         };
         self.queue
             .write_buffer(&self.camera_buffer, 0, bytemuck::bytes_of(&uniform));
@@ -1897,6 +2764,14 @@ impl Renderer {
                 p.swap(0, 2);
             }
         }
+        drop(data);
+        buffer.unmap();
+        Ok(rgba)
+    }
+    pub fn capture(&self, directory: &std::path::Path, name: &str) -> Result<()> {
+        let _capture = profile::span("capture.total");
+        profile::event("capture.begin", name);
+        let rgba = self.capture_rgba()?;
         image::save_buffer(
             directory.join(format!("{name}.png")),
             &rgba,
@@ -1904,9 +2779,17 @@ impl Renderer {
             self.config.height,
             image::ColorType::Rgba8,
         )?;
-        drop(data);
-        buffer.unmap();
         let stats = self.draw_stats.get();
+        fs::write(directory.join(format!("{name}-trees.txt")), format!(
+            "Visible 3D crowns: {}\nClose crowns: {}\nBranch and leaf triangles: {}\n",
+            stats.crowns, stats.close_crowns, stats.crown_triangles
+        ))?;
+        let (candidates, selected, end) = self.world().graphics.scenery_lights.get();
+        fs::write(directory.join(format!("{name}-lighting.txt")), format!(
+            "Scenery lights: {selected}/{candidates}\nBudgeted light fade end: {end:.1} m\nSettings: {:?}\n", self.graphics()
+        ))?;
+        fs::write(directory.join(format!("{name}-cover.txt")), self.world().graphics.cover.report())?;
+        fs::write(directory.join(format!("{name}-civilian.txt")), format!("{:?}\n", self.civilian_light_stats()))?;
         let selected = self.active_world_scenes.as_ref().map(|ids| {
             let mut ids: Vec<_> = ids.iter().copied().collect();
             ids.sort_unstable();
@@ -1916,8 +2799,8 @@ impl Renderer {
             "Selected original scenery IDs (None means unfiltered static viewer): {selected:?}\nResident streamed meshes admitted by scenery selection before frustum: {}\n",
             self.sectors.values().flat_map(|s| &s.meshes).filter(|m| world_scene_visible(m.world_scene, self.active_world_scenes.as_ref())).count()
         ))?;
-        fs::write(directory.join(format!("{name}-render.txt")), format!("Resident meshes: {}\nVisible meshes: {}\nCulled streamed meshes: {}\nVisible triangles: {}\nLast render CPU wall time including surface wait/submission: {:.3} ms\n",stats.resident,stats.visible,stats.resident-stats.visible,stats.triangles,self.frame_ms.get()))?;
-        fs::write(directory.join(format!("{name}-streaming.txt")), format!("Resident streamed sectors: {}\nStreamed mesh count: {}\nStreamed GPU payload bytes (excluding allocation overhead): {}\nSector IDs: {:?}\nPending upload sectors: {}\nPending GPU plus CPU reserved bytes: {}\n", self.sectors.len(), self.sectors.values().map(|s| s.meshes.len()).sum::<usize>(), self.sectors.values().map(|s| s.bytes).sum::<u64>(), self.sectors.keys().collect::<Vec<_>>(),self.pending_uploads.sectors.len(),self.pending_uploads.sectors.values().map(|s|s.bytes+s.cpu_bytes).sum::<u64>()))?;
+        fs::write(directory.join(format!("{name}-render.txt")), format!("Resident meshes: {}\nVisible meshes: {}\nCulled streamed meshes: {}\nVisible triangles: {}\nOutcrop instances: {}\nOutcrop draws: {}\nOutcrop triangles: {}\nLast render CPU wall time including surface wait/submission: {:.3} ms\n",stats.resident,stats.visible,stats.resident-stats.visible,stats.triangles,stats.rock_instances,stats.rock_draws,stats.rock_triangles,self.frame_ms.get()))?;
+        fs::write(directory.join(format!("{name}-streaming.txt")), format!("Resident streamed sectors: {}\nStreamed mesh count: {}\nStreamed GPU payload bytes (excluding allocation overhead): {}\nSector IDs: {:?}\nPending upload sectors: {}\nPending GPU plus CPU reserved bytes: {}\n", self.sectors.len(), self.sectors.values().map(|s| s.meshes.len()).sum::<usize>(), self.resident_bytes(None), self.sectors.keys().collect::<Vec<_>>(),self.pending_uploads.sectors.len(),self.pending_uploads.sectors.values().map(|s|s.bytes+s.cpu_bytes).sum::<u64>()))?;
         fs::write(directory.join(format!("{name}.txt")), format!("GPU: {}\nCapture: {}\nScripted captures exercise renderer/simulation code; they do not inject OS input or establish original-game equivalence.\nCamera: {:?}\nView-projection (column-major): {:?}\nMeshes: {}\nTriangles: {}\n", self.adapter, name, self.camera, self.camera.matrix(self.config.width as f32 / self.config.height as f32).to_cols_array(), self.meshes.len(), self.meshes.iter().map(|m| m.count as u64 / 3).sum::<u64>()))?;
         Ok(())
     }
@@ -2124,6 +3007,26 @@ pub fn run(scene: Scene, options: Options) -> Result<()> {
 mod tests {
     use super::*;
     #[test]
+    fn relative_projection_preserves_panel_depth_order_at_city_coordinates() {
+        let mut camera = Camera::new(Vec3::new(373., 167., -2468.), 3.);
+        camera.distance = 3.;
+        camera.limits.near = 0.05;
+        camera.limits.far = 1500.;
+        for yaw in [0., 0.54, 1.8, 3.14, 4.5] {
+            camera.yaw = yaw;
+            let offset = camera.target - camera.eye();
+            let vp = camera.relative_matrix(16. / 9.);
+            let depth = |p: Vec3| {
+                let clip = vp * p.extend(1.);
+                clip.z / clip.w
+            };
+            assert!(depth(offset - offset.normalize() * 0.0005) < depth(offset));
+            let clip = camera.matrix(16. / 9.) * camera.target.extend(1.);
+            assert!((depth(offset) - clip.z / clip.w).abs() < 0.0002);
+        }
+    }
+
+    #[test]
     fn orbit_pan_zoom_reset_are_finite_and_bounded() {
         let initial = Camera::new(Vec3::ZERO, 3.0);
         let mut c = initial.clone();
@@ -2226,6 +3129,7 @@ mod tests {
     fn invalid_scenes_are_rejected_before_gpu_use() {
         assert!(validate(&Scene { meshes: vec![] }).is_err());
         let mesh = Mesh {
+            environment: None,
             name: "bounds-test".into(),
             vertices: vec![Vertex {
                 position: [0.0; 3],
@@ -2266,6 +3170,11 @@ pub struct DrivingInput {
     pub brake: f32,
     pub steering: f32,
     pub handbrake: bool,
+    /// Held while requesting a shot from an installed nitrous tank.
+    pub nitrous: bool,
+    /// Held chase-camera controls. Positive lateral input looks to the car's left.
+    pub look_side: i8,
+    pub look_back: bool,
     /// One physical shift press consumed by this fixed tick: +1 up (E), -1 down (Q),
     /// or 0. This is an action, not a held control; catch-up ticks do not repeat it.
     pub shift_delta: i8,
@@ -2276,8 +3185,29 @@ pub struct MeshTransform {
     /// Affine column-major matrix, applied to the uploaded mesh's vertices.
     pub matrix: [[f32; 4]; 4],
 }
+
+/// Pooled meshes are drawn only when a driving frame supplies a transform.
+pub const TRAFFIC_SLOT_PREFIX: &str = "population-slot/";
+
+/// Controls sampled on the simulation tick. Solar activation belongs to the
+/// renderer so paused editor views also follow changes of hour.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct CivilianLights {
+    pub brake: f32,
+    pub reverse: bool,
+    /// -1 left, 1 right, 0 dark (including the dark phase of a flash).
+    pub signal: i8,
+    pub damaged_left: bool,
+    pub tunnel: f32,
+}
+
 #[derive(Clone, Debug)]
 pub struct DrivingFrame {
+    /// Translation during chase. Cinematic and classic views leave this disabled.
+    pub camera_motion: Option<ChaseMotion>,
+    /// Ranges index the submitted transform list, independent of GPU mesh ordering.
+    pub brakes: Vec<(std::ops::Range<usize>, f32)>,
+    pub civilian_lights: Vec<(std::ops::Range<usize>, CivilianLights)>,
     pub mesh_transforms: Vec<MeshTransform>,
     pub camera_eye: [f32; 3],
     pub camera_target: [f32; 3],
@@ -2289,17 +3219,43 @@ pub struct DrivingFrame {
     pub camera_recording_fov: bool,
     pub speed_kmh: f32,
 }
+#[derive(Clone, Copy, Debug)]
+pub struct ChaseMotion {
+    pub anchor: Vec3,
+    pub velocity: Vec3,
+}
 /// Physics lives in the caller. The renderer supplies bounded 120 Hz steps.
 pub trait Driver: 'static {
+    fn weather_audio(&mut self, _sample: weather::WeatherSample) {}
     fn reset(&mut self);
     fn step(&mut self, input: DrivingInput, dt: f32);
     fn frame(&self) -> DrivingFrame;
+    /// Contiguous, car-local meshes of the current player in the initial scene.
+    fn player_meshes(&self) -> std::ops::Range<usize> {
+        0..0
+    }
+    fn player_name(&self) -> &'static str {
+        "PLAYER VEHICLE"
+    }
+    /// The gameplay assembly raises the sprung parts to the full-droop reference.
+    fn player_suspension_rest(&self) -> f32 {
+        0.
+    }
+    fn career(&self) -> Option<menu::Career> {
+        None
+    }
     /// Visual controllers receive one admitted presentation delta independently
     /// of the number of fixed physics ticks. Offline fixtures may remain fixed.
     fn presentation_started(&mut self) {}
+    /// Switch between the selected classic chase profile and Modern Chase.
+    fn toggle_chase_camera(&mut self) {}
     /// Audio/lifecycle notification only. It must not advance vehicle physics.
     fn presentation_paused(&mut self, _paused: bool) {}
     fn update_visuals(&mut self, _dt: f32) {}
+    /// The unconsumed fraction of a fixed step samples the two latest poses.
+    fn present_interpolated(&mut self, dt: f32, _fraction: f32) {
+        self.update_visuals(dt);
+    }
     /// Installed original artwork and recovered package layout, uploaded once.
     fn hud_assets(&self) -> Option<hud::HudAssets> {
         None
@@ -2429,7 +3385,7 @@ pub fn capture_driving_frames_with_particles(
 
 /// Capture caller-selected diagnostic checkpoints through one persistent renderer.
 /// Only completed GPU uploads acknowledge residency. Selection may reposition a
-/// diagnostic vehicle; this function does not advance physics or prove driving.
+/// diagnostic vehicle. ROCKPORT_DRIVE_FRAMES optionally drives from each checkpoint.
 pub fn capture_streaming_driver<D: Driver>(
     scene: Scene,
     options: Options,
@@ -2466,6 +3422,22 @@ pub fn capture_streaming_driver<D: Driver>(
     );
     let mut renderer = pollster::block_on(Renderer::new(window, scene, &options))?;
     renderer.camera.vertical_fov_degrees = 50.;
+    if let Ok(hour) = std::env::var("ROCKPORT_CAPTURE_HOUR") {
+        let quality = match std::env::var("ROCKPORT_CAPTURE_QUALITY").as_deref() {
+            Ok("low") => graphics::Quality::Low,
+            Ok("high") => graphics::Quality::High,
+            _ => graphics::Quality::Balanced,
+        };
+        renderer.set_graphics(graphics::GraphicsSettings {
+            hour: hour.parse()?,
+            sun_offset_degrees: std::env::var("ROCKPORT_CAPTURE_SUN_OFFSET")
+                .unwrap_or_else(|_| "0".into()).parse()?,
+            wetness: std::env::var("ROCKPORT_CAPTURE_WETNESS").unwrap_or_else(|_| "0".into()).parse()?,
+            cycle_minutes: 0.,
+            quality,
+            ..Default::default()
+        });
+    }
     if let Some(assets) = driver.hud_assets() {
         renderer.hud = Some(hud::HudRenderer::new(
             &renderer.device,
@@ -2503,9 +3475,44 @@ pub fn capture_streaming_driver<D: Driver>(
         driver.update_visuals(1. / 120.);
         renderer.driving_frame(&driver.frame())?;
         renderer.hud_frame(driver.hud_frame());
+        // A static inspection pose changes only the camera. Retain the driver's
+        // sector selection and time for repeatable before/after measurements.
+        let inspection = std::env::var("ROCKPORT_CAPTURE_VIEW").ok();
+        if let Some(view) = &inspection {
+            let values = view.split_whitespace().map(str::parse::<f32>)
+                .collect::<std::result::Result<Vec<_>, _>>()?;
+            let [x, y, z, tx, ty, tz] = values[..] else {
+                return Err("ROCKPORT_CAPTURE_VIEW requires eye XYZ and target XYZ".into());
+            };
+            let fov = renderer.camera.native_fov_turns;
+            let recording = renderer.camera.recording_fov;
+            renderer.set_free_camera([x,y,z], [tx,ty,tz]);
+            if recording && std::env::var_os("ROCKPORT_RECORDING_FOV").is_some() {
+                renderer.camera.native_fov_turns = fov;
+                renderer.camera.recording_fov = true;
+            }
+            renderer.hud = None;
+        }
         renderer.capture(directory, label)?;
+        if std::env::var_os("ROCKPORT_COMPARE_GRADING").is_some() {
+            renderer.compare_grading(directory, label)?;
+        }
+        if std::env::var_os("ROCKPORT_GRAPHICS_BENCH").is_some() {
+            let inspect = std::env::var_os("ROCKPORT_INSPECT_CAR").is_some();
+            if !inspect || index == 0 {
+                renderer.benchmark_view(directory, label)?;
+            }
+            if inspection.is_none() {
+                let camera = renderer.camera.clone();
+                renderer.inspect_view(directory, label, &driver.frame(), inspect)?;
+                renderer.camera = camera;
+            }
+        }
         let state = driver.telemetry();
         fs::write(directory.join(format!("{label}-vehicle.txt")), &state)?;
+        if let Ok(frames) = std::env::var("ROCKPORT_DRIVE_FRAMES") {
+            renderer.capture_approach(directory, label, &mut driver, frames.parse()?)?;
+        }
         let status = driver.status();
         writeln!(
             telemetry,
@@ -2551,6 +3558,19 @@ pub fn validate_driving_frame(frame: &DrivingFrame, mesh_count: usize) -> Result
     {
         return Err("driving frame has an invalid camera or speed".into());
     }
+    if frame.civilian_lights.iter().any(|(indices, s)| {
+        indices.start >= indices.end
+            || indices.end > frame.mesh_transforms.len()
+            || !(0.0..=1.0).contains(&s.brake)
+            || !(0.0..=1.0).contains(&s.tunnel)
+            || !(-1..=1).contains(&s.signal)
+    }) || frame.brakes.iter().any(|(indices, pedal)| {
+        indices.start > indices.end
+            || indices.end > frame.mesh_transforms.len()
+            || !(0.0..=1.0).contains(pedal)
+    }) {
+        return Err("invalid vehicle light controls".into());
+    }
     let mut used = std::collections::HashSet::new();
     for transform in &frame.mesh_transforms {
         let m = Mat4::from_cols_array_2d(&transform.matrix);
@@ -2580,18 +3600,44 @@ impl Renderer {
     }
     pub fn driving_frame(&mut self, frame: &DrivingFrame) -> Result<()> {
         validate_driving_frame(frame, self.meshes.len())?;
-        for transform in &frame.mesh_transforms {
+        for mesh in self.meshes.iter_mut().filter(|mesh| mesh.traffic_slot && mesh.prop_visible) {
+            mesh.prop_visible = false;
+        }
+        let mut previous_uniform: Option<ModelUniform> = None;
+        for (index, transform) in frame.mesh_transforms.iter().enumerate() {
             let m = &mut self.meshes[transform.mesh_index];
+            if m.traffic_slot {
+                m.prop_visible = true;
+            }
             let matrix = Mat4::from_cols_array_2d(&transform.matrix);
-            if m.model_matrix == matrix {
+            if let Some(optics) = &mut m.optics {
+                optics.state = frame.civilian_lights.iter()
+                    .find(|(range, _)| range.contains(&index))
+                    .map(|(_, lights)| *lights);
+            }
+            let brake = if m.surface == Surface::Tail {
+                frame.brakes.iter()
+                    .find(|(range, _)| range.contains(&index))
+                    .map_or(0., |(_, value)| *value)
+            } else {
+                0.
+            };
+            if m.model_matrix == matrix && m.brake == brake {
                 continue;
             }
-            let uniform = ModelUniform {
-                matrix: transform.matrix,
-                normal: matrix.inverse().transpose().to_cols_array_2d(),
-            };
+            m.brake = brake;
+            let signals = m.optics.as_ref().map_or([brake, 0., 0., 0.], |o| o.signals.get());
+            if previous_uniform.as_ref().is_none_or(|uniform| {
+                uniform.matrix != transform.matrix || uniform.signals != signals
+            }) {
+                previous_uniform = Some(ModelUniform {
+                    signals,
+                    matrix: transform.matrix,
+                    normal: matrix.inverse().transpose().to_cols_array_2d(),
+                });
+            }
             self.queue
-                .write_buffer(&m.model_buffer, 0, bytemuck::bytes_of(&uniform));
+                .write_buffer(&m.model_buffer, 0, bytemuck::bytes_of(previous_uniform.as_ref().unwrap()));
             m.model_matrix = matrix;
         }
         let delta = Vec3::from(frame.camera_eye) - Vec3::from(frame.camera_target);
@@ -2603,6 +3649,8 @@ impl Renderer {
         self.camera.up = frame.camera_up.into();
         self.camera.native_fov_turns = frame.camera_native_fov_turns;
         self.camera.recording_fov = frame.camera_recording_fov;
+        self.camera.motion = frame.camera_motion;
+        self.world().graphics.rain.track(frame);
         Ok(())
     }
 }
@@ -2639,6 +3687,10 @@ impl HeldDrivingKeys {
             steering: held(KeyCode::KeyA, KeyCode::ArrowLeft) as u8 as f32
                 - held(KeyCode::KeyD, KeyCode::ArrowRight) as u8 as f32,
             handbrake: self.held.contains(&KeyCode::Space),
+            nitrous: self.held.contains(&KeyCode::ShiftLeft),
+            look_side: i8::from(self.held.contains(&KeyCode::KeyJ))
+                - i8::from(self.held.contains(&KeyCode::KeyL)),
+            look_back: self.held.contains(&KeyCode::KeyK),
             shift_delta: self.shifts.pop_front().unwrap_or(0),
         }
     }
@@ -2793,12 +3845,15 @@ pub fn run_driving<D: Driver>(
                         // once with scheduler duration after the physics batch.
                         // Use admitted simulated duration, not wall time/stalls.
                         let visual_dt = steps as f32 * DT as f32;
-                        if !first_frame { driver.update_visuals(visual_dt); }
+                        if !first_frame { driver.present_interpolated(visual_dt, (accumulator / DT) as f32); }
                         let frame={ let _span=profile::span("frame.driver_frame"); driver.frame() };
                         { let _span=profile::span("frame.driving_upload"); renderer.driving_frame(&frame)?; renderer.hud_frame(driver.hud_frame()); }
                         window.set_title(&format!("{} | {:.0} km/h | WASD/arrows · Q/E shifts · Space handbrake · R reset · F12 capture | {}{}",options.title,frame.speed_kmh,driver.status(),if !focused&&!scripted {" | PAUSED"} else {""}));
                         match renderer.render() {
-                            Ok(()) => { driver.rendered_props(&renderer.rendered_props()); },
+                            Ok(()) => {
+                                driver.rendered_props(&renderer.rendered_props());
+                                driver.weather_audio(renderer.weather_sample());
+                            },
                             Err(wgpu::SurfaceError::Lost|wgpu::SurfaceError::Outdated)=>renderer.resize(window.inner_size()),
                             Err(wgpu::SurfaceError::Timeout)=>{},
                             Err(wgpu::SurfaceError::OutOfMemory)=>return Err("GPU out of memory".into()),
@@ -2907,6 +3962,8 @@ mod driving_tests {
     #[test]
     fn malformed_simulation_frames_are_rejected_before_gpu_upload() {
         let mut frame = DrivingFrame {
+            brakes: Vec::new(),
+            civilian_lights: Vec::new(),
             mesh_transforms: vec![MeshTransform {
                 mesh_index: 0,
                 matrix: Mat4::IDENTITY.to_cols_array_2d(),
@@ -2917,9 +3974,30 @@ mod driving_tests {
             camera_up: Vec3::Y.to_array(),
             camera_native_fov_turns: None,
             camera_recording_fov: false,
+            camera_motion: None,
             speed_kmh: 0.0,
         };
         assert!(validate_driving_frame(&frame, 1).is_ok());
+        frame.brakes = vec![(0..1, 1.)];
+        assert!(validate_driving_frame(&frame, 1).is_ok());
+        for signal in [(0..2, 1.), (0..1, f32::NAN), (0..1, -0.1), (0..1, 1.1)] {
+            frame.brakes[0] = signal;
+            assert!(validate_driving_frame(&frame, 1).is_err());
+        }
+        frame.brakes.clear();
+        let lights = CivilianLights { signal: -1, ..Default::default() };
+        frame.civilian_lights.push((0..1, lights));
+        assert!(validate_driving_frame(&frame, 1).is_ok());
+        for bad in [
+            (0..2, lights), (1..1, lights),
+            (0..1, CivilianLights { brake: f32::NAN, ..lights }),
+            (0..1, CivilianLights { tunnel: 1.01, ..lights }),
+            (0..1, CivilianLights { signal: 2, ..lights }),
+        ] {
+            frame.civilian_lights[0] = bad;
+            assert!(validate_driving_frame(&frame, 1).is_err());
+        }
+        frame.civilian_lights.clear();
         for angle in [f32::NAN, f32::INFINITY, 0., -1., 180.] {
             frame.camera_vertical_fov_degrees = angle;
             assert!(validate_driving_frame(&frame, 1).is_err());
@@ -2952,6 +4030,18 @@ mod driving_tests {
 mod streaming_tests {
     use super::*;
     #[test]
+    fn latest_motion_supersedes_prefetch_direction_even_when_stopping() {
+        let motion = |speed| SceneUpdate::LookAhead {
+            position: [0.; 3],
+            velocity: [speed, 0., 0.],
+        };
+        let updates = latest_scene_updates(vec![motion(30.), SceneUpdate::Unload { id: 141 }, motion(0.)]);
+        assert!(matches!(&updates[..], [
+            SceneUpdate::Unload { id: 141 },
+            SceneUpdate::LookAhead { velocity, .. }
+        ] if *velocity == [0.; 3]));
+    }
+    #[test]
     fn pending_upload_replacement_and_eviction_cancel_all_old_work() {
         let mut queue = UploadQueue::default();
         queue.insert(141, vec![1, 2, 3]);
@@ -2972,7 +4062,8 @@ mod streaming_tests {
         assert!(upload_budget_allows(0, Duration::from_secs(1)));
         assert!(upload_budget_allows(7, Duration::from_micros(1999)));
         assert!(!upload_budget_allows(1, Duration::from_millis(2)));
-        assert!(!upload_budget_allows(8, Duration::ZERO));
+        assert!(upload_budget_allows(8, Duration::ZERO));
+        assert!(!upload_budget_allows(STREAM_UPLOAD_MESH_LIMIT, Duration::ZERO));
         // A single expensive GPU allocation can exceed the soft budget. The
         // scheduler must stop afterwards rather than drain a whole sector.
         assert!(!upload_budget_allows(1, Duration::from_millis(110)));
@@ -2990,6 +4081,7 @@ mod streaming_tests {
     #[test]
     fn texture_deduplication_preserves_content_and_dimensions() {
         let mesh = Mesh {
+            environment: None,
             name: "test".into(),
             vertices: vec![
                 Vertex {
@@ -3093,6 +4185,7 @@ mod culling_tests {
             color: [1.; 4],
         };
         let mesh = Mesh {
+            environment: None,
             name: "bounds".into(),
             vertices: vec![
                 vertex([0., 0., 0.]),
@@ -3117,8 +4210,25 @@ mod culling_tests {
 #[cfg(test)]
 mod batching_tests {
     use super::*;
+    #[test]
+    fn pane_masks_do_not_change_world_residency() {
+        let mut building = mesh(0.);
+        building.name = "101:1:XB_SHOP:glassreflect@ARC_SHOPFRONT_BA_LZ".into();
+        let mut cutout = building.clone();
+        cutout.name = "101:2:XO_SIGN:decal".into();
+        Arc::make_mut(&mut cutout.texture.rgba)[3] = 68;
+        for pixel in Arc::make_mut(&mut building.texture.rgba).chunks_exact_mut(4) {
+            pixel[3] = 255;
+        }
+        let mut scene = Scene { meshes: vec![building, cutout] };
+        let original = scene_payload_bytes(&scene);
+        scene.meshes[0].texture = scene.meshes[1].texture.clone();
+        assert_eq!(scene_payload_bytes(&scene), original);
+        assert_eq!(scene.meshes[0].texture.rgba[3], 68);
+    }
     fn mesh(x: f32) -> Mesh {
         Mesh {
+            environment: None,
             name: "world:TRN_batch".into(),
             vertices: vec![
                 Vertex {
@@ -3161,6 +4271,24 @@ mod batching_tests {
             .iter()
             .map(|&i| mesh.vertices[i as usize])
             .collect()
+    }
+    #[test]
+    fn stream_budget_sheds_only_optional_trim_and_keeps_terrain_alignment() {
+        let mut detail = mesh(6.);
+        detail.name = "101:0:ENV:DETAIL".into();
+        let mut b = mesh(9.);
+        b.name = "102:3:building:wall".into();
+        let mut prepared = prepare_stream_scene(Scene {
+            meshes: vec![mesh(0.), detail, b],
+        }).unwrap();
+        let bytes = prepared.bytes;
+        assert_eq!(prepared.scene.meshes.len(), 3);
+        prepared.terrain.coarse = vec![1,2,3];
+        prepared.reduce_optional_detail();
+        assert_eq!(prepared.terrain.coarse, [1,3]);
+        assert_eq!(prepared.scene.meshes.len(), 2);
+        assert_eq!(prepared.scene.meshes[1].name, "102:3:building:wall");
+        assert!(prepared.bytes < bytes);
     }
     #[test]
     fn same_batch_eviction_drops_stale_upload_but_later_reload_survives() {
@@ -3253,6 +4381,43 @@ mod batching_tests {
         assert_eq!(world_scene_id("BMW:body"), None);
     }
     #[test]
+    fn leaf_clusters_stay_inside_the_authored_crown_and_skip_backdrops() {
+        let mut tree = mesh(0.);
+        tree.name = "101:6:XT_CT_FALLTREES_1B_JG_00:treeleaves".into();
+        tree.vertices[3].position = [2., 2., 1.];
+        tree.indices = vec![0, 1, 2, 2, 1, 3];
+        let original = indexed_vertices(&tree);
+        let bounds = indexed_bounds(&tree);
+        let mut backdrop = tree.clone();
+        backdrop.name = "101:36:XT_CT_TREELINE1_1B_00:treecards".into();
+        vegetation::add_sprays(&mut backdrop, Surface::Foliage);
+        assert_eq!(backdrop.indices, tree.indices);
+        vegetation::add_sprays(&mut tree, Surface::Foliage);
+        assert_eq!(tree.indices.len(), 12);
+        assert_eq!(indexed_bounds(&tree).center, bounds.center);
+        assert_eq!(indexed_bounds(&tree).extent, bounds.extent);
+        assert_eq!(
+            bytemuck::cast_slice::<Vertex, u8>(&original),
+            bytemuck::cast_slice::<Vertex, u8>(&indexed_vertices(&tree)[..6])
+        );
+        assert!(tree.vertices[4..].iter().all(|v| v.color[3] < 0.));
+    }
+    #[test]
+    fn different_filters_share_source_budget_but_have_separate_gpu_chains() {
+        let mut road = mesh(0.);
+        // Remove the fixture's unused sentinel vertex before comparing sizes.
+        road.vertices.truncate(3);
+        road.name = "101:6:TRN_ROAD_:PavementA_PED".into();
+        let mut tree = road.clone();
+        tree.name = "101:7:XT_CT_TREELINE1_1B_00:treecards".into();
+        let scene = Scene { meshes: vec![road,tree] };
+        let source_bytes = scene_payload_bytes(&scene);
+        let prepared = prepare_stream_scene(scene).unwrap();
+        // A 2x1 RGBA source is shared by the loader. GPU filtering needs
+        // another 8-byte copy plus two different 1x1 mip texels.
+        assert_eq!(prepared.payload_bytes(), source_bytes + 16);
+    }
+    #[test]
     fn worker_preparation_preserves_every_triangle_attribute_and_payload() {
         fn assert_send<T: Send>() {}
         assert_send::<PreparedScene>();
@@ -3307,6 +4472,29 @@ mod batching_tests {
         })
         .is_err());
         assert!(prepare_stream_scene(Scene { meshes: vec![] }).is_err());
+    }
+    #[test]
+    fn coarse_forest_keeps_each_crowns_outer_vertices_after_batching() {
+        let mut stand = mesh(0.);
+        stand.name = "101:12:PAN_CT_TREESA_03:treecards:STAND".into();
+        stand.vertices.truncate(3);
+        stand.vertices.extend_from_within(0..3);
+        stand.indices = vec![5,4,1,4,2,1,1,2,3,2,0,3];
+        let mut ordinary = stand.clone();
+        ordinary.name = "101:12:XT_TREE:treecards".into();
+        let mut movable = stand.clone();
+        movable.name = "101:22:XO_CT_CAMPUSSMACKTREE:treecards:STAND:m63".into();
+        assert_eq!(prop_instance(&movable.name), Some((101, 22)));
+        assert_eq!(Surface::classify(&movable.name), Surface::Foliage);
+        let mut scene = batch_streamed_scene(Scene { meshes: vec![stand.clone(), ordinary, stand, movable] });
+        assert_eq!(scene.meshes.len(), 3);
+        let mut coarse = [0; 3];
+        vegetation::stand_lods(&mut scene, &mut coarse);
+        assert_eq!(coarse, [12,0,0]);
+        let forest = &scene.meshes[0];
+        assert_eq!(forest.vertices.len(),12);
+        assert_eq!(&forest.indices[24..], &[0,1,4,1,5,4, 6,7,10,7,11,10]);
+        assert_eq!(scene.meshes[2].indices, [5,4,1,4,2,1,1,2,3,2,0,3]);
     }
     #[test]
     fn batching_compacts_and_preserves_every_indexed_vertex_attribute() {

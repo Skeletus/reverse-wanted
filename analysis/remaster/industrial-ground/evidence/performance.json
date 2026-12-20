@@ -1,0 +1,434 @@
+[
+  {
+    "name": "chase",
+    "pair": 1,
+    "variant": "before",
+    "gpu_ms": {
+      "frames": 506,
+      "mean_ms": 2.333,
+      "median_ms": 2.282,
+      "p95_ms": 2.799
+    },
+    "offscreen_latency": {
+      "frames": 506,
+      "mean_ms": 11.874,
+      "median_ms": 11.667,
+      "p95_ms": 14.197,
+      "fps": 84.22
+    },
+    "stream": [
+      "Resident streamed sectors: 42",
+      "Streamed mesh count: 3826",
+      "Streamed GPU payload bytes (excluding allocation overhead): 337507556",
+      "Sector IDs: [190, 195, 388, 408, 418, 423, 441, 458, 471, 1503, 1536, 1543, 1549, 1550, 1553, 1555, 1556, 1576, 1577, 1590, 1599, 1621, 1658, 1659, 1660, 1661, 1662, 1677, 1678, 1841, 1848, 1852, 1853, 1870, 1877, 1890, 1891, 1892, 1894, 1897, 1950, 1959]",
+      "Pending upload sectors: 0",
+      "Pending GPU plus CPU reserved bytes: 0"
+    ],
+    "render": [
+      "Resident meshes: 3896",
+      "Visible meshes: 1028",
+      "Culled streamed meshes: 2868",
+      "Visible triangles: 321892",
+      "Outcrop instances: 0",
+      "Outcrop draws: 0",
+      "Outcrop triangles: 0",
+      "Last render CPU wall time including surface wait/submission: 0.000 ms"
+    ]
+  },
+  {
+    "name": "chase",
+    "pair": 1,
+    "variant": "final",
+    "gpu_ms": {
+      "frames": 413,
+      "mean_ms": 2.374,
+      "median_ms": 2.319,
+      "p95_ms": 2.832
+    },
+    "offscreen_latency": {
+      "frames": 413,
+      "mean_ms": 14.546,
+      "median_ms": 14.264,
+      "p95_ms": 19.042,
+      "fps": 68.75
+    },
+    "stream": [
+      "Resident streamed sectors: 42",
+      "Streamed mesh count: 3826",
+      "Streamed GPU payload bytes (excluding allocation overhead): 337507556",
+      "Sector IDs: [190, 195, 388, 408, 418, 423, 441, 458, 471, 1503, 1536, 1543, 1549, 1550, 1553, 1555, 1556, 1576, 1577, 1590, 1599, 1621, 1658, 1659, 1660, 1661, 1662, 1677, 1678, 1841, 1848, 1852, 1853, 1870, 1877, 1890, 1891, 1892, 1894, 1897, 1950, 1959]",
+      "Pending upload sectors: 0",
+      "Pending GPU plus CPU reserved bytes: 0"
+    ],
+    "render": [
+      "Resident meshes: 3896",
+      "Visible meshes: 1028",
+      "Culled streamed meshes: 2868",
+      "Visible triangles: 321892",
+      "Outcrop instances: 0",
+      "Outcrop draws: 0",
+      "Outcrop triangles: 0",
+      "Last render CPU wall time including surface wait/submission: 0.000 ms"
+    ]
+  },
+  {
+    "name": "chase",
+    "pair": 2,
+    "variant": "before",
+    "gpu_ms": {
+      "frames": 425,
+      "mean_ms": 2.292,
+      "median_ms": 2.254,
+      "p95_ms": 2.604
+    },
+    "offscreen_latency": {
+      "frames": 425,
+      "mean_ms": 14.122,
+      "median_ms": 13.695,
+      "p95_ms": 18.246,
+      "fps": 70.81
+    },
+    "stream": [
+      "Resident streamed sectors: 42",
+      "Streamed mesh count: 3826",
+      "Streamed GPU payload bytes (excluding allocation overhead): 337507556",
+      "Sector IDs: [190, 195, 388, 408, 418, 423, 441, 458, 471, 1503, 1536, 1543, 1549, 1550, 1553, 1555, 1556, 1576, 1577, 1590, 1599, 1621, 1658, 1659, 1660, 1661, 1662, 1677, 1678, 1841, 1848, 1852, 1853, 1870, 1877, 1890, 1891, 1892, 1894, 1897, 1950, 1959]",
+      "Pending upload sectors: 0",
+      "Pending GPU plus CPU reserved bytes: 0"
+    ],
+    "render": [
+      "Resident meshes: 3896",
+      "Visible meshes: 1028",
+      "Culled streamed meshes: 2868",
+      "Visible triangles: 321892",
+      "Outcrop instances: 0",
+      "Outcrop draws: 0",
+      "Outcrop triangles: 0",
+      "Last render CPU wall time including surface wait/submission: 0.000 ms"
+    ]
+  },
+  {
+    "name": "chase",
+    "pair": 2,
+    "variant": "final",
+    "gpu_ms": {
+      "frames": 487,
+      "mean_ms": 2.364,
+      "median_ms": 2.323,
+      "p95_ms": 2.799
+    },
+    "offscreen_latency": {
+      "frames": 487,
+      "mean_ms": 12.33,
+      "median_ms": 11.961,
+      "p95_ms": 15.577,
+      "fps": 81.1
+    },
+    "stream": [
+      "Resident streamed sectors: 42",
+      "Streamed mesh count: 3826",
+      "Streamed GPU payload bytes (excluding allocation overhead): 337158024",
+      "Sector IDs: [190, 195, 388, 408, 418, 423, 441, 458, 471, 1503, 1536, 1543, 1549, 1550, 1553, 1555, 1556, 1576, 1577, 1590, 1599, 1621, 1658, 1659, 1660, 1661, 1662, 1677, 1678, 1841, 1848, 1852, 1853, 1870, 1877, 1890, 1891, 1892, 1894, 1897, 1950, 1959]",
+      "Pending upload sectors: 0",
+      "Pending GPU plus CPU reserved bytes: 0"
+    ],
+    "render": [
+      "Resident meshes: 3896",
+      "Visible meshes: 1028",
+      "Culled streamed meshes: 2868",
+      "Visible triangles: 321892",
+      "Outcrop instances: 0",
+      "Outcrop draws: 0",
+      "Outcrop triangles: 0",
+      "Last render CPU wall time including surface wait/submission: 0.000 ms"
+    ]
+  },
+  {
+    "name": "dry",
+    "pair": 1,
+    "variant": "before",
+    "gpu_ms": {
+      "frames": 573,
+      "mean_ms": 2.107,
+      "median_ms": 2.061,
+      "p95_ms": 2.408
+    },
+    "offscreen_latency": {
+      "frames": 573,
+      "mean_ms": 10.478,
+      "median_ms": 10.284,
+      "p95_ms": 13.548,
+      "fps": 95.44
+    },
+    "stream": [
+      "Resident streamed sectors: 42",
+      "Streamed mesh count: 4044",
+      "Streamed GPU payload bytes (excluding allocation overhead): 339018292",
+      "Sector IDs: [190, 195, 388, 418, 423, 441, 451, 458, 471, 1503, 1536, 1543, 1549, 1550, 1553, 1555, 1556, 1576, 1577, 1590, 1599, 1621, 1658, 1659, 1660, 1661, 1662, 1677, 1678, 1841, 1848, 1852, 1853, 1870, 1877, 1890, 1891, 1892, 1894, 1897, 1952, 1959]",
+      "Pending upload sectors: 0",
+      "Pending GPU plus CPU reserved bytes: 0"
+    ],
+    "render": [
+      "Resident meshes: 4114",
+      "Visible meshes: 995",
+      "Culled streamed meshes: 3119",
+      "Visible triangles: 342603",
+      "Outcrop instances: 8",
+      "Outcrop draws: 6",
+      "Outcrop triangles: 576",
+      "Last render CPU wall time including surface wait/submission: 0.000 ms"
+    ]
+  },
+  {
+    "name": "dry",
+    "pair": 1,
+    "variant": "final",
+    "gpu_ms": {
+      "frames": 504,
+      "mean_ms": 2.154,
+      "median_ms": 2.117,
+      "p95_ms": 2.552
+    },
+    "offscreen_latency": {
+      "frames": 504,
+      "mean_ms": 11.918,
+      "median_ms": 11.407,
+      "p95_ms": 15.902,
+      "fps": 83.91
+    },
+    "stream": [
+      "Resident streamed sectors: 42",
+      "Streamed mesh count: 4044",
+      "Streamed GPU payload bytes (excluding allocation overhead): 338668760",
+      "Sector IDs: [190, 195, 388, 418, 423, 441, 451, 458, 471, 1503, 1536, 1543, 1549, 1550, 1553, 1555, 1556, 1576, 1577, 1590, 1599, 1621, 1658, 1659, 1660, 1661, 1662, 1677, 1678, 1841, 1848, 1852, 1853, 1870, 1877, 1890, 1891, 1892, 1894, 1897, 1952, 1959]",
+      "Pending upload sectors: 0",
+      "Pending GPU plus CPU reserved bytes: 0"
+    ],
+    "render": [
+      "Resident meshes: 4114",
+      "Visible meshes: 995",
+      "Culled streamed meshes: 3119",
+      "Visible triangles: 342603",
+      "Outcrop instances: 8",
+      "Outcrop draws: 6",
+      "Outcrop triangles: 576",
+      "Last render CPU wall time including surface wait/submission: 0.000 ms"
+    ]
+  },
+  {
+    "name": "dry",
+    "pair": 2,
+    "variant": "before",
+    "gpu_ms": {
+      "frames": 589,
+      "mean_ms": 2.141,
+      "median_ms": 2.076,
+      "p95_ms": 2.576
+    },
+    "offscreen_latency": {
+      "frames": 589,
+      "mean_ms": 10.197,
+      "median_ms": 9.845,
+      "p95_ms": 13.462,
+      "fps": 98.07
+    },
+    "stream": [
+      "Resident streamed sectors: 42",
+      "Streamed mesh count: 4044",
+      "Streamed GPU payload bytes (excluding allocation overhead): 339018292",
+      "Sector IDs: [190, 195, 388, 418, 423, 441, 451, 458, 471, 1503, 1536, 1543, 1549, 1550, 1553, 1555, 1556, 1576, 1577, 1590, 1599, 1621, 1658, 1659, 1660, 1661, 1662, 1677, 1678, 1841, 1848, 1852, 1853, 1870, 1877, 1890, 1891, 1892, 1894, 1897, 1952, 1959]",
+      "Pending upload sectors: 0",
+      "Pending GPU plus CPU reserved bytes: 0"
+    ],
+    "render": [
+      "Resident meshes: 4114",
+      "Visible meshes: 995",
+      "Culled streamed meshes: 3119",
+      "Visible triangles: 342603",
+      "Outcrop instances: 8",
+      "Outcrop draws: 6",
+      "Outcrop triangles: 576",
+      "Last render CPU wall time including surface wait/submission: 0.000 ms"
+    ]
+  },
+  {
+    "name": "dry",
+    "pair": 2,
+    "variant": "final",
+    "gpu_ms": {
+      "frames": 592,
+      "mean_ms": 2.217,
+      "median_ms": 2.196,
+      "p95_ms": 2.556
+    },
+    "offscreen_latency": {
+      "frames": 592,
+      "mean_ms": 10.141,
+      "median_ms": 9.811,
+      "p95_ms": 12.586,
+      "fps": 98.61
+    },
+    "stream": [
+      "Resident streamed sectors: 42",
+      "Streamed mesh count: 4044",
+      "Streamed GPU payload bytes (excluding allocation overhead): 339018292",
+      "Sector IDs: [190, 195, 388, 418, 423, 441, 451, 458, 471, 1503, 1536, 1543, 1549, 1550, 1553, 1555, 1556, 1576, 1577, 1590, 1599, 1621, 1658, 1659, 1660, 1661, 1662, 1677, 1678, 1841, 1848, 1852, 1853, 1870, 1877, 1890, 1891, 1892, 1894, 1897, 1952, 1959]",
+      "Pending upload sectors: 0",
+      "Pending GPU plus CPU reserved bytes: 0"
+    ],
+    "render": [
+      "Resident meshes: 4114",
+      "Visible meshes: 995",
+      "Culled streamed meshes: 3119",
+      "Visible triangles: 342603",
+      "Outcrop instances: 8",
+      "Outcrop draws: 6",
+      "Outcrop triangles: 576",
+      "Last render CPU wall time including surface wait/submission: 0.000 ms"
+    ]
+  },
+  {
+    "name": "rain",
+    "pair": 1,
+    "variant": "before",
+    "gpu_ms": {
+      "frames": 451,
+      "mean_ms": 2.717,
+      "median_ms": 2.657,
+      "p95_ms": 3.155
+    },
+    "offscreen_latency": {
+      "frames": 451,
+      "mean_ms": 13.303,
+      "median_ms": 13.099,
+      "p95_ms": 15.894,
+      "fps": 75.17
+    },
+    "stream": [
+      "Resident streamed sectors: 42",
+      "Streamed mesh count: 4044",
+      "Streamed GPU payload bytes (excluding allocation overhead): 339018292",
+      "Sector IDs: [190, 195, 388, 418, 423, 441, 451, 458, 471, 1503, 1536, 1543, 1549, 1550, 1553, 1555, 1556, 1576, 1577, 1590, 1599, 1621, 1658, 1659, 1660, 1661, 1662, 1677, 1678, 1841, 1848, 1852, 1853, 1870, 1877, 1890, 1891, 1892, 1894, 1897, 1952, 1959]",
+      "Pending upload sectors: 0",
+      "Pending GPU plus CPU reserved bytes: 0"
+    ],
+    "render": [
+      "Resident meshes: 4114",
+      "Visible meshes: 995",
+      "Culled streamed meshes: 3119",
+      "Visible triangles: 342603",
+      "Outcrop instances: 8",
+      "Outcrop draws: 6",
+      "Outcrop triangles: 576",
+      "Last render CPU wall time including surface wait/submission: 0.000 ms"
+    ]
+  },
+  {
+    "name": "rain",
+    "pair": 1,
+    "variant": "final",
+    "gpu_ms": {
+      "frames": 395,
+      "mean_ms": 2.762,
+      "median_ms": 2.711,
+      "p95_ms": 3.212
+    },
+    "offscreen_latency": {
+      "frames": 395,
+      "mean_ms": 15.217,
+      "median_ms": 14.866,
+      "p95_ms": 19.465,
+      "fps": 65.72
+    },
+    "stream": [
+      "Resident streamed sectors: 42",
+      "Streamed mesh count: 4044",
+      "Streamed GPU payload bytes (excluding allocation overhead): 339018292",
+      "Sector IDs: [190, 195, 388, 418, 423, 441, 451, 458, 471, 1503, 1536, 1543, 1549, 1550, 1553, 1555, 1556, 1576, 1577, 1590, 1599, 1621, 1658, 1659, 1660, 1661, 1662, 1677, 1678, 1841, 1848, 1852, 1853, 1870, 1877, 1890, 1891, 1892, 1894, 1897, 1952, 1959]",
+      "Pending upload sectors: 0",
+      "Pending GPU plus CPU reserved bytes: 0"
+    ],
+    "render": [
+      "Resident meshes: 4114",
+      "Visible meshes: 995",
+      "Culled streamed meshes: 3119",
+      "Visible triangles: 342603",
+      "Outcrop instances: 8",
+      "Outcrop draws: 6",
+      "Outcrop triangles: 576",
+      "Last render CPU wall time including surface wait/submission: 0.000 ms"
+    ]
+  },
+  {
+    "name": "rain",
+    "pair": 2,
+    "variant": "before",
+    "gpu_ms": {
+      "frames": 523,
+      "mean_ms": 2.799,
+      "median_ms": 2.662,
+      "p95_ms": 3.182
+    },
+    "offscreen_latency": {
+      "frames": 523,
+      "mean_ms": 11.481,
+      "median_ms": 11.141,
+      "p95_ms": 14.937,
+      "fps": 87.1
+    },
+    "stream": [
+      "Resident streamed sectors: 42",
+      "Streamed mesh count: 4044",
+      "Streamed GPU payload bytes (excluding allocation overhead): 338668760",
+      "Sector IDs: [190, 195, 388, 418, 423, 441, 451, 458, 471, 1503, 1536, 1543, 1549, 1550, 1553, 1555, 1556, 1576, 1577, 1590, 1599, 1621, 1658, 1659, 1660, 1661, 1662, 1677, 1678, 1841, 1848, 1852, 1853, 1870, 1877, 1890, 1891, 1892, 1894, 1897, 1952, 1959]",
+      "Pending upload sectors: 0",
+      "Pending GPU plus CPU reserved bytes: 0"
+    ],
+    "render": [
+      "Resident meshes: 4114",
+      "Visible meshes: 995",
+      "Culled streamed meshes: 3119",
+      "Visible triangles: 342603",
+      "Outcrop instances: 8",
+      "Outcrop draws: 6",
+      "Outcrop triangles: 576",
+      "Last render CPU wall time including surface wait/submission: 0.000 ms"
+    ]
+  },
+  {
+    "name": "rain",
+    "pair": 2,
+    "variant": "final",
+    "gpu_ms": {
+      "frames": 517,
+      "mean_ms": 2.821,
+      "median_ms": 2.725,
+      "p95_ms": 3.258
+    },
+    "offscreen_latency": {
+      "frames": 517,
+      "mean_ms": 11.627,
+      "median_ms": 11.215,
+      "p95_ms": 15.359,
+      "fps": 86.01
+    },
+    "stream": [
+      "Resident streamed sectors: 42",
+      "Streamed mesh count: 4044",
+      "Streamed GPU payload bytes (excluding allocation overhead): 339018292",
+      "Sector IDs: [190, 195, 388, 418, 423, 441, 451, 458, 471, 1503, 1536, 1543, 1549, 1550, 1553, 1555, 1556, 1576, 1577, 1590, 1599, 1621, 1658, 1659, 1660, 1661, 1662, 1677, 1678, 1841, 1848, 1852, 1853, 1870, 1877, 1890, 1891, 1892, 1894, 1897, 1952, 1959]",
+      "Pending upload sectors: 0",
+      "Pending GPU plus CPU reserved bytes: 0"
+    ],
+    "render": [
+      "Resident meshes: 4114",
+      "Visible meshes: 995",
+      "Culled streamed meshes: 3119",
+      "Visible triangles: 342603",
+      "Outcrop instances: 8",
+      "Outcrop draws: 6",
+      "Outcrop triangles: 576",
+      "Last render CPU wall time including surface wait/submission: 0.000 ms"
+    ]
+  }
+]

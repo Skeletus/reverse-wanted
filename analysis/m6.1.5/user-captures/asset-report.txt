@@ -85,7 +85,7 @@ Source coordinates X-forward/Y-left/Z-up -> viewer [X,Z,-Y]. Original body verti
 LOD selection: named _A; no native LOD behavior claimed. BASE duplicates six separately selected window solids. DAMAGE0, DECAL, DRIVER explicitly excluded.
 Rendering policy: race PSRTEST original design/mask through an explicit viewer diffuse compositor, road silver paint; simplified glass and lighting, no original shader equivalence.
 
-Game root: D:\NFS MW\Need for Speed Most Wanted 2005
+Game root: C:\NFS MW 2005
 Car variant: BMWM3GTRE46
 Native wheel vectors (source coordinates) [[1.6, 0.91, 0.27, 0.33], [1.6, -0.91, 0.27, 0.33], [-1.13, -0.91, 0.27, 0.33], [-1.13, 0.91, 0.27, 0.33]]; attribute layout offset 0x3ce70. Pose includes native 0x737ad0 FRONT_TIRE_OFFSET/REAR_TIRE_OFFSET z correction [0.27, 0.27]; left wheel rotated 180 degrees around source Z. This static pose is not suspension reconstruction. Brake marker offsets front=[0.0, 0.060895164, 0.0], rear=[0.0, 0.060847957, 0.0].
 Hero livery: viewer RGB/mask compositor using original BMWM3GTRE46/VINYLS.BIN PSRTEST [849FF2F5] + PSRTEST_MASK [02C984A0]; silver base RGB(220,223,228); original shader equivalence unclaimed
@@ -144,20 +144,22 @@ BMWM3GTRE46_KIT00_FRONT_RIGHT_WINDOW_A draw 0 WINDOW_RIGHT_FRONT: triangles=11 s
 Selected 17/98 solids, 13754 source vertices, 70 draw meshes, 15840 triangles, 20 material keys. All selected index ranges and texture slots bounds-checked.
 Wheel anchors and brake markers are original assets; the static pose and renderer policies require visual validation.
 
-Driving visual width scale: 1.08; height and length unchanged. Wheel support track uses the same lateral scale.
+Driving body width scale: 1.08. BMW wheel and brake assemblies use authored width and tread-centered pivots. Physics support offsets are unchanged.
 Original engine layout 0x132f0, transmission layout 0x1e7ac, pvehicle layout 0x2eb00.
 Base torque lb-ft [170.0, 251.0, 340.0, 428.0, 467.0, 452.0, 411.0, 375.0, 350.0]; sample RPM range 800..9500, native input clamp 8500.
 Original forward ratios [4.1, 2.53, 1.67, 1.23, 1.0, 0.83], reverse 3.2, final drive 3.4.
 Mass 1300kg is verified through the racer rigid-body initializer; drivetrain efficiency 0.85 remains provisional. Shifting, grip and response policies are not native-equivalent.
+Visual spring sag front/rear [0.025413662, 0.023707533] m, shell reference lift 0.024560597 m. Hubs [Vec3(-0.76443636, 0.27, -1.365), Vec3(0.76443636, 0.27, -1.365), Vec3(0.76443636, 0.27, 1.365), Vec3(-0.76443636, 0.27, 1.365)]
 Native BMW body: pvehicle layout 0x2eb00, collision key 0xcae3e635, GLOBALB model record 0x2340b0; signed bounds [938, 621, 2284], half-extents [0.938, 0.62100005, 2.2840002]. Mass 1300, inertia scales [1.0, 2.0, 1.0], local inertia [2427.6624, 5283.6343, 548.3769]; inherited racers rigidbodyspecs layout 0x119e0, initial local COM [0.0, 0.0, 0.0]. 8 original world-contact child primitives; box padding Vec3(0.0, 0.0, 0.0). Consumers 0x689820/0x685240/0x6e8f50/0x6b59f0/0x672050/0x66a890/0x6a6da0; x87 bit parity and matched driving parity unmeasured.
+Dynamic-pair collision inertia coefficients [4.0, 15.0, 3.0] from inherited rigidbodyspecs +0x30/+0x34/+0x38 (6982a0 -> 488f70); driving inertia and static-wall response unchanged.
 
 Native tire/suspension force inputs loaded. Spatial triangle selection and missing-material mapping use declared host adapters (original fallback material 0x90a4d09a). Runtime-only tire globals use retained initialized samples; driving parity unmeasured.
+Native force adapter ACTIVE: per-wheel suspension, tire slip/grip/braking, differential, force/torque accumulation, body integration and aero. Independent front-wheel directions use native split with chassis wheelbase 2.73, track 1.608. Native crank/clutch coupling and induction spool are active. Native central player steering is active; ordinary original automatic decisions, shift timers and clutch transitions are active. Original pedal/direction/idle-brake arithmetic is active with declared host signed-speed input; original speed cache/device override, spatial collision selection remains provisional; original collision strips and surface collections are active; original driving parity is unmeasured.
 Camera index2: ECAR field0x0c2da793, inherited through[4e085fb3, a6abc921, eec2271a]; camerainfo node0xc6eceb8c, layout file0x2b0b0; ChaseProfile { index: 2, distance: -4.7, lateral_offset: 0.0, height: 1.62, pitch_degrees: 0.0, fov_degrees: 78.0, acceleration_up: true }; other state+dc parameter0.5.
 Camera index3: ECAR field0xccf03cb3, inherited through[4e085fb3, a6abc921, eec2271a]; camerainfo node0x18ec50c6, layout file0x2b1a0; ChaseProfile { index: 3, distance: -5.436, lateral_offset: 0.0, height: 1.7, pitch_degrees: 0.0, fov_degrees: 90.0, acceleration_up: true }; other state+dc parameter0.5.
 Native4713c0 array row0: ordinary single-player close/far View1 plus mirrorView3 selects playstate1 through6cfa10/46afa0; row1 requires View2 as well. Original profile values are loaded from installed ATTRIBUTES.BIN, not inferred from video. Camera distance uses the ordinary state+c4 divisor1; event modifiers remain isolated.
-Native force adapter ACTIVE: per-wheel suspension, tire slip/grip/braking, differential, force/torque accumulation, body integration and aero. Independent front-wheel directions use native split with chassis wheelbase 2.73, track 1.608. Native crank/clutch coupling and induction spool are active. Native central player steering is active; ordinary original automatic decisions, shift timers and clutch transitions are active. Original pedal/direction/idle-brake arithmetic is active with declared host signed-speed input; original speed cache/device override, spatial collision selection remains provisional; original collision strips and surface collections are active; original driving parity is unmeasured.
 
-Camera projection: recording WidescreenFix Scaling1. Motion uses the recovered original camera in both modes.
+Most Wanted 2005 close chase, projection recording WidescreenFix Scaling1.
 
 Transmission mode: Manual. Manual Q/E uses the recovered direct request; automatic overrides remain isolated.
 

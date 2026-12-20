@@ -1,4 +1,4 @@
-//! Installed glass and water-barrel emitter profiles. No invented defaults.
+//! Installed environmental emitter profiles and their original group bindings.
 use std::{error::Error, path::Path};
 
 pub const GLASS_EMITTERS: [u32; 4] = [0x969a_c15a, 0x746d_82d5, 0xf4c0_ddc9, 0x2c6f_c730];
@@ -6,7 +6,6 @@ pub const GLASS_GROUP: u32 = 0xb14a_8cf9;
 pub const COIN_EMITTERS: [u32; 2] = [0x12939cf4, 0x746d82d5];
 pub const WOOD_DUST_EMITTERS: [u32; 2] = [0x746d82d5, 0xd32a536a];
 pub const HIT_DUST_EMITTERS: [u32; 1] = [0x746d82d5];
-pub const LEAF_EMITTERS: [u32; 2] = [0x746d82d5, 0xe8d35f0f];
 pub const SPARK_EMITTERS: [u32; 3] = [0xe1fc8a96, 0xbddb97e4, 0x087456de];
 pub const LARGE_SPARK_EMITTERS: [u32; 3] = [0x384dcc64, 0xeb53451f, 0xb54ff087];
 pub const WATER_GROUP: u32 = 0x898e_e059;
@@ -94,14 +93,6 @@ pub fn load_wood_dust(root: &Path) -> Result<Vec<ParticleProfile>, Box<dyn Error
     Ok(wood)
 }
 
-pub fn load_leaves(root: &Path) -> Result<Vec<ParticleProfile>, Box<dyn Error>> {
-    decode_group(
-        &std::fs::read(root.join("GLOBAL/attributes.bin"))?,
-        0x4a707043,
-        LEAF_EMITTERS,
-    )
-}
-
 pub fn load_light_sparks(root: &Path) -> Result<Vec<ParticleProfile>, Box<dyn Error>> {
     decode_group(
         &std::fs::read(root.join("GLOBAL/attributes.bin"))?,
@@ -125,21 +116,92 @@ fn decode_group<const N: usize>(
 ) -> Result<Vec<ParticleProfile>, Box<dyn Error>> {
     let attributes =
         crate::attribute_layout::AttributeIndex::new(data, &[0xaba8_6e60, 0xb30b_18af])?;
+    let profiles = read_group(&attributes, key)?;
+    if !profiles.iter().map(|p| p.key).eq(emitters) {
+        return Err("unsupported original emitter reference".into());
+    }
+    Ok(profiles)
+}
+
+/// CARP particle names and their lowercase Attrib hashes in the Effects
+/// collection. Resolve the actual groups and emitter order at load time.
+const BREAKER_EFFECTS: &[(&str, u32)] = &[
+    ("dustfall_md1", 0xb6d4_e7f3),
+    ("dustfall_lg1", 0xf99c_8d72),
+    ("dust_exp_lg1", 0x294e_68dd),
+    ("dustbillow_lg1", 0x953f_c63c),
+    ("dustbillow_md1", 0xf2e2_9ed9),
+    ("waterbarrel_lg1", 0x5622_bef4),
+    ("sprkdir_lg1", 0xc101_294d),
+    ("glasstrail1", 0xed9d_bd4d),
+    ("firearea1", 0xa824_e021),
+    ("exp_lg2", 0xd106_3a9c),
+    ("exp_gasstation", 0x0a1e_fbed),
+    ("fountain1", 0x06ad_bcb7),
+    ("hitdust1", 0x8249_2b58),
+    ("wooddust1", 0xe2ff_9bc0),
+];
+
+pub fn load_breakers(
+    root: &Path,
+) -> Result<Vec<(&'static str, Vec<ParticleProfile>)>, Box<dyn Error>> {
+    const EFFECTS: u32 = 0xebce_e74c;
+    const GROUP: u32 = 0xaba8_6e60;
+    let data = std::fs::read(root.join("GLOBAL/attributes.bin"))?;
+    let index =
+        crate::attribute_layout::AttributeIndex::new(&data, &[EFFECTS, GROUP, 0xb30b_18af])?;
+    let mut groups = Vec::with_capacity(BREAKER_EFFECTS.len());
+    for &(name, id) in BREAKER_EFFECTS {
+        let reference = index
+            .inherited_field(id, EFFECTS, GROUP, 8)?
+            .ok_or_else(|| format!("missing breaker effect reference {name}"))?;
+        if reference[..4] != GROUP.to_le_bytes() {
+            return Err(format!("invalid breaker effect group for {name}").into());
+        }
+        let key = u32::from_le_bytes(reference[4..].try_into()?);
+        let profiles = read_group(&index, key)?;
+        // Unit event vectors drive all of these references at full strength.
+        let coefficients = index
+            .inherited_field(id, EFFECTS, 0xa940_2c33, 16)?
+            .ok_or("missing effect strength")?;
+        let strength: f32 = coefficients
+            .chunks_exact(4)
+            .map(|v| f32::from_le_bytes(v.try_into().unwrap()))
+            .sum();
+        if !strength.is_finite()
+            || strength < 1.
+            || profiles.iter().any(|p| {
+                !matches!(p.word(0x90), 0 | 2 | 4)
+                    || !(0. ..=32.).contains(&p.scalar(0xb8))
+                    || !(0. ..=200.).contains(&p.scalar(0xc4))
+            })
+        {
+            return Err(format!("unsupported breaker effect {name}").into());
+        }
+        groups.push((name, profiles));
+    }
+    Ok(groups)
+}
+
+fn read_group(
+    attributes: &crate::attribute_layout::AttributeIndex<'_>,
+    key: u32,
+) -> Result<Vec<ParticleProfile>, Box<dyn Error>> {
     let (group, _) = attributes.layout(key, 0xaba8_6e60, 0x88)?;
     // Native group dense +00 is capacity/count, +04 stride; references start +08.
-    if usize::from(u16::from_le_bytes(group[2..4].try_into()?)) != N
+    let count = usize::from(u16::from_le_bytes(group[2..4].try_into()?));
+    if count == 0
+        || count > (group.len() - 8) / 12
         || u32::from_le_bytes(group[4..8].try_into()?) != 12
     {
         return Err("unsupported original particle group layout".into());
     }
     let mut profiles = Vec::new();
-    for (i, key) in emitters.into_iter().enumerate() {
-        let row = &group[8 + i * 12..20 + i * 12];
-        if u32::from_le_bytes(row[0..4].try_into()?) != 0xb30b_18af
-            || u32::from_le_bytes(row[4..8].try_into()?) != key
-        {
+    for row in group[8..].chunks_exact(12).take(count) {
+        if u32::from_le_bytes(row[0..4].try_into()?) != 0xb30b_18af {
             return Err("unsupported original emitter reference".into());
         }
+        let key = u32::from_le_bytes(row[4..8].try_into()?);
         let (layout, source_offset) = attributes.layout(key, 0xb30b_18af, 0x118)?;
         let profile = ParticleProfile {
             key,
@@ -176,6 +238,25 @@ fn decode_group<const N: usize>(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    #[ignore = "requires original assets via NFS_MW_ROOT"]
+    fn installed_breaker_effects_bind_existing_textures() {
+        let root = std::path::PathBuf::from(std::env::var_os("NFS_MW_ROOT").unwrap());
+        let groups = load_breakers(&root).unwrap();
+        let mut keys = std::collections::BTreeSet::new();
+        for (name, profiles) in groups {
+            for p in profiles {
+                keys.insert(p.texture_key());
+                assert_eq!(p.scalar(0xb8) == 0., name == "fountain1", "{name}");
+            }
+        }
+        let keys = keys.into_iter().collect::<Vec<_>>();
+        let textures =
+            crate::destruction_particle_textures::load_selected(&root, &keys).unwrap();
+        assert_eq!(textures.len(), 14);
+        assert_eq!(textures[&0x8176_e13f].name, "FX_GLOW01_ADDITIVE");
+    }
+
     #[test]
     #[ignore = "requires installed original game"]
     fn installed_glass_emitters_are_exact_and_bounded() {

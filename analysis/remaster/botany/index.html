@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rockport · Tree forms and roadside structures</title>
+<style>
+:root{color-scheme:dark;--ink:#f5f1e9;--quiet:#b1b4b7;--edge:#323638;--orange:#ff8750;--paper:#121416;--cut:46%;font:16px/1.5 "Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:auto;background:var(--paper);color:var(--ink);max-width:1600px;padding:0 clamp(14px,4vw,64px) 60px}
+header,.bar,.tools,.controls,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:20px 0;border-bottom:1px solid var(--edge)}
+h1,h2,p{margin:0}
+h1{font:italic 900 clamp(24px,3vw,36px)/1 Arial,sans-serif;letter-spacing:-.055em;text-transform:uppercase}
+h1:before{content:"";display:inline-block;transform:skew(-24deg);width:.65em;height:.7em;background:repeating-linear-gradient(90deg,var(--orange) 0 .15em,transparent .15em .23em);margin-right:.24em}
+.label,.counter,.badge,th,summary{font:600 12px/1.5 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.08em}
+.label,small,p,footer{color:var(--quiet)}
+.bar{margin:18px 0 14px}
+h2{font-size:clamp(21px,2.3vw,30px);line-height:1.2;letter-spacing:-.035em}
+.counter,.accent{color:var(--orange)}
+button,a{font:inherit;color:inherit}
+button{background:none;border:1px solid var(--edge);border-radius:5px;padding:7px 14px;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#2b2f31;color:var(--ink);border-color:var(--quiet)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+button.icon{font-size:22px;line-height:1.22;padding:6px 13px}
+#stage{isolation:isolate;position:relative;aspect-ratio:16/9;background:#090a0a;overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none;border-radius:6px}
+#viewer{max-width:min(100%, max(72vw,112vh));margin:0 auto}
+#stage:fullscreen{border-radius:0}
+#stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#before{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#divider{position:absolute;left:var(--cut);top:0;height:100%;border-left:2px solid white;filter:drop-shadow(0 1px 3px #1119);transform:translateX(-50%)}
+#divider:after{content:"‹  ›";position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:50%;height:42px;width:42px;background:var(--ink);color:#131418;text-align:center;font:700 23px/40px Arial}
+.badge{position:absolute;top:14px;padding:5px 10px;background:#101215de;border-radius:3px;pointer-events:none}
+#l{left:14px}
+#r{right:14px;color:var(--orange)}
+#status{position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);padding:8px 16px;background:var(--paper)}
+#status:empty{display:none}
+.controls{margin:12px 0 16px;font-size:14px}
+.tools{gap:6px}
+a{text-underline-offset:4px;text-decoration-color:var(--quiet)}
+a:hover{color:var(--orange)}
+nav{display:grid;grid-template-columns:repeat(10,minmax(93px,1fr));gap:8px;overflow:auto;padding:5px 4px 12px}
+nav button{border:0;padding:0;text-align:left;line-height:1.15;font-size:13px;color:var(--quiet);border-radius:0}
+nav img{display:block;width:100%;aspect-ratio:16/9;border-radius:4px;margin-bottom:7px;opacity:.7;object-fit:cover}
+nav button[aria-current=true] img,nav button:hover img{outline:2px solid var(--orange);opacity:1}
+nav button[aria-current=true]{color:var(--orange)}
+nav button:hover{background:none}
+details{border-top:1px solid var(--edge);margin-top:14px}
+summary{cursor:pointer;padding:18px 0;color:var(--orange)}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-bottom:1px solid var(--edge);padding:10px 12px}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+th{color:var(--quiet)}
+p{max-width:90ch;margin:16px 0}
+footer{font-size:14px;border-top:1px solid var(--edge);padding-top:18px}
+footer a{margin-right:12px}
+@media(max-width:680px){.badge{font-size:10px;top:8px;padding:3px 5px}#l{left:8px}#r{right:8px}.controls button{padding:6px 9px}.label{font-size:11px}.bar{gap:8px}.bar small{display:block}nav{grid-template-columns:repeat(10,113px)}#divider:after{width:30px;height:30px;line-height:28px}}
+.stats{display:flex;flex-wrap:wrap;gap:12px 32px;padding:14px 0 0;border-top:1px solid var(--edge)}
+.stats b{display:block;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.stats b strong{color:var(--orange);font-weight:500}
+</style>
+<header><h1>Rockport</h1><span class="label">Tree forms and roadside structures &nbsp; / &nbsp; 1920 × 1080 · Balanced</span></header>
+<main>
+<div id="viewer">
+    <div class="bar">
+        <div><span id="count" class="counter"></span><h2 id="title" aria-live="polite"></h2></div>
+        <div class="tools"><button id="prev" class="icon" aria-label="Previous view">←</button><button id="next" class="icon" aria-label="Next view">→</button><button id="expand">Full screen</button></div>
+    </div>
+    <div id="stage" tabindex="0" role="slider" aria-label="Previous environment share, drag to compare" aria-valuemin="0" aria-valuemax="100" aria-valuenow="46">
+        <img id="after" alt=""><img id="before" alt="">
+        <span id="divider"></span><span class="badge" id="l">Previous</span><span class="badge" id="r">Updated</span>
+        <span id="status" role="status"></span>
+    </div>
+    <div class="controls">
+        <div class="tools"><button data-cut="100">Previous</button><button data-cut="50">Split</button><button data-cut="0">Updated</button></div>
+        <small>Drag the divider or use the arrow keys.</small>
+        <div class="tools"><a id="rawL" target="_blank" rel="noopener">Previous PNG</a> · <a id="rawR" target="_blank" rel="noopener">Updated PNG</a></div>
+    </div>
+    <nav id="scenes" aria-label="Choose location"></nav>
+    <div class="stats" aria-label="Previous and updated counts">
+        <span><small>Visible triangles</small><b id="triangles"></b></span>
+        <span><small>Visible meshes</small><b id="meshes"></b></span>
+        <span><small>Streamed GPU payload</small><b id="payload"></b></span>
+        <span><small>3D crowns and branch groups</small><b id="crowns"></b></span>
+    </div>
+        <p>Both images use the remastered environment on the same dry afternoon. Each pair matches the vehicle pose, camera projection and loaded sectors. Wind can move the foliage between captures.</p>
+    <footer><span>Direct engine captures</span><div><a href="previous.json">Previous capture data</a><a href="updated.json">Updated capture data</a></div></footer>
+</div>
+</main>
+<script>
+const data = {"views":[{"name":"campus","title":"College canopy","time":"15:30","sector":169,"previous":"previous/campus.png","crowns":24,"close":2,"triangles":[243576,832644],"meshes":[740,738],"payload":[263220348,254132344]},{"name":"sashes","title":"Upper windows","time":"15:30","sector":141,"previous":"../shells/updated/sashes.png","crowns":26,"close":2,"triangles":[269714,888942],"meshes":[710,708],"payload":[263220348,254132344]},{"name":"branches","title":"Maple forks","time":"15:30","sector":144,"previous":"previous/branches.png","crowns":48,"close":17,"triangles":[102163,2359523],"meshes":[276,271],"payload":[249339384,239264132]},{"name":"dormers","title":"Dormers and eaves","time":"15:30","sector":144,"previous":"../shells/updated/dormers.png","crowns":52,"close":16,"triangles":[94513,2338037],"meshes":[246,244],"payload":[249339384,239264132]},{"name":"cedar","title":"Asylum cedars","time":"15:30","sector":1762,"previous":"previous/cedar.png","crowns":24,"close":2,"triangles":[184077,664149],"meshes":[417,412],"payload":[289441688,278911628]},{"name":"woods","title":"Mixed woodland","time":"15:30","sector":1657,"previous":"../shells/updated/woods.png","crowns":4,"close":1,"triangles":[112416,242644],"meshes":[218,214],"payload":[289441688,278911628]},{"name":"skyline","title":"Asylum Road skyline","time":"15:30","sector":1657,"previous":"../shells/updated/skyline.png","crowns":3,"close":0,"triangles":[270435,320747],"meshes":[767,765],"payload":[289441688,278911628]},{"name":"glass","title":"Glasshouses","time":"15:30","sector":1747,"previous":"previous/glass.png","crowns":0,"close":0,"triangles":[121109,117381],"meshes":[302,298],"payload":[244963388,235787932]},{"name":"gate","title":"Beach entrance","time":"15:30","sector":1665,"previous":"previous/gate.png","crowns":2,"close":0,"triangles":[283982,324242],"meshes":[1263,1261],"payload":[213985684,203959124]},{"name":"awning","title":"Tire shop","time":"15:30","sector":142,"previous":"previous/awning.png","crowns":3,"close":0,"triangles":[103798,155990],"meshes":[383,379],"payload":[263220348,254132344]}]};
+const $ = id => document.getElementById(id);
+const stage = $('stage'), scenes = $('scenes');
+let current = 0, cut = 46, token = 0;
+function split(value) {
+    cut = Math.max(0, Math.min(100, Math.round(value)));
+    stage.style.setProperty('--cut',cut+'%');
+    stage.setAttribute('aria-valuenow',cut);
+    stage.setAttribute('aria-valuetext',cut+'% previous, '+(100-cut)+'% updated');
+    $('divider').hidden = cut===0 || cut===100;
+    $('l').hidden = cut < 17;
+    $('r').hidden = cut > 78;
+    document.querySelectorAll('[data-cut]').forEach(b=>b.setAttribute('aria-pressed',cut===Number(b.dataset.cut)));
+}
+function drag(e) {
+    const box = stage.getBoundingClientRect();
+    split(100*(e.clientX-box.left)/box.width);
+}
+stage.onpointerdown = e => { stage.setPointerCapture(e.pointerId); drag(e) };
+stage.onpointermove = e => { if (stage.hasPointerCapture(e.pointerId)) drag(e) };
+stage.onkeydown = e => {
+    const keys = {ArrowLeft:cut-2,ArrowRight:cut+2,ArrowUp:cut+2,ArrowDown:cut-2,Home:0,End:100};
+    if (e.key in keys) { e.preventDefault(); split(keys[e.key]) }
+};
+document.querySelectorAll('[data-cut]').forEach(b=>b.onclick=()=>split(+b.dataset.cut));
+$('expand').onclick = ()=>stage.requestFullscreen();
+if(!document.fullscreenEnabled) $('expand').hidden = true;
+const pad = n=>String(n).padStart(2,'0');
+async function openView(i) {
+    const request = ++token;
+    current = (i+data.views.length)%data.views.length;
+    const v = data.views[current];
+    $('crowns').textContent = v.crowns+' visible · '+v.close+' at full detail';
+    for(const field of ['triangles','meshes','payload']) {
+        const [a,b] = v[field].map(x=>field==='payload' ? (x/1048576).toFixed(1)+' MiB' : x.toLocaleString('en-US'));
+        const value = document.createElement('strong');
+        value.textContent = b;
+        $(field).replaceChildren(a+' → ',value);
+    }
+    $('title').textContent = v.title;
+    $('count').textContent = pad(current+1)+' / '+pad(data.views.length)+'   ·   '+v.time+'   ·   '+'Sector '+v.sector;
+    [...scenes.children].forEach((b,j)=>b.setAttribute('aria-current',j===current));
+    const thumb=scenes.children[current];
+    scenes.scrollLeft = thumb.offsetLeft - scenes.offsetLeft - (scenes.clientWidth-thumb.offsetWidth)/2;
+    $('status').textContent = 'Loading frames…';
+    $('before').hidden = $('after').hidden = true;
+    $('before').src = $('rawL').href = v.previous;
+    $('after').src = $('rawR').href = 'updated/'+v.name+'.png';
+    try {
+        await Promise.all([$('before').decode(),$('after').decode()]);
+        if (request!==token) return;
+        $('before').hidden = $('after').hidden = false;
+        $('status').textContent = '';
+    } catch {
+        if (request===token) $('status').textContent = 'Image unavailable. Keep the botany and shells folders together.';
+    }
+}
+data.views.forEach((v,i)=>{
+    const b = document.createElement('button'), image = new Image();
+    image.alt = '';
+    image.loading = 'lazy';
+    image.src = 'updated/'+v.name+'.png';
+    b.append(image,v.title);
+    b.onclick = ()=>openView(i);
+    scenes.append(b);
+});
+$('prev').onclick=()=>openView(current-1);
+$('next').onclick=()=>openView(current+1);
+split(cut);
+openView(Math.max(0,data.views.findIndex(v=>'#'+v.name===location.hash)));
+</script>
+</html>
+
+

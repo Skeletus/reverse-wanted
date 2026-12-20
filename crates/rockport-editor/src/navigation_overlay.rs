@@ -379,7 +379,7 @@ fn screen(clip: Vec4, rect: Rect) -> Pos2 {
     )
 }
 
-fn segment(matrix: Mat4, rect: Rect, from: [f32; 3], to: [f32; 3]) -> Option<[Pos2; 2]> {
+pub(super) fn segment(matrix: Mat4, rect: Rect, from: [f32; 3], to: [f32; 3]) -> Option<[Pos2; 2]> {
     let a = matrix * Vec3::from(from).extend(1.);
     let b = matrix * Vec3::from(to).extend(1.);
     if !a.is_finite() || !b.is_finite() {

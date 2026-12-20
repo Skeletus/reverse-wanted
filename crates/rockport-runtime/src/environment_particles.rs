@@ -177,9 +177,26 @@ impl EnvironmentParticles {
         owner: u64,
         pose: Mat4,
         source_vector: Vec3,
-        mut seed: u32,
+        seed: u32,
         keys: &[u32],
     ) -> Result<(), String> {
+        self.spawn_group_until(owner, pose, source_vector, seed, keys, 0.)
+    }
+
+    /// Some object effects have zero authored emitter duration. Their owning
+    /// action supplies the stop time separately via EStopObjectEffect.
+    pub(crate) fn spawn_group_until(
+        &mut self,
+        owner: u64,
+        pose: Mat4,
+        source_vector: Vec3,
+        mut seed: u32,
+        keys: &[u32],
+        stop_after: f32,
+    ) -> Result<(), String> {
+        if !(0. ..=60.).contains(&stop_after) {
+            return Err("invalid object effect lifetime".into());
+        }
         if !pose.is_finite() || !source_vector.is_finite() {
             return Err("nonfinite particle event".into());
         }
@@ -215,7 +232,11 @@ impl EnvironmentParticles {
                 profile: i,
                 pose,
                 vector: source_vector,
-                remaining: p.scalar(0xb8),
+                remaining: if p.scalar(0xb8) == 0. {
+                    stop_after
+                } else {
+                    p.scalar(0xb8)
+                },
                 fraction: 0.,
                 seed,
             });
@@ -453,19 +474,14 @@ fn color(p: &ParticleProfile, age: f32) -> [f32; 4] {
 mod tests {
     use super::*;
     #[test]
-    #[ignore = "requires installed original leaf and spark emitters"]
+    #[ignore = "requires installed original spark emitters"]
     fn thin_prop_effects_use_their_own_textures_and_expire() {
         use rockport_assets::particles::{
-            self, LARGE_SPARK_EMITTERS, LEAF_EMITTERS, SPARK_EMITTERS,
+            self, LARGE_SPARK_EMITTERS, SPARK_EMITTERS,
         };
         let root = std::path::PathBuf::from(std::env::var_os("NFS_MW_ROOT").unwrap());
         let mut system = EnvironmentParticles::new(particles::load(&root).unwrap()).unwrap();
         for (profiles, keys, expected) in [
-            (
-                particles::load_leaves(&root).unwrap(),
-                LEAF_EMITTERS.as_slice(),
-                0x5799147d,
-            ),
             (
                 particles::load_light_sparks(&root).unwrap(),
                 SPARK_EMITTERS.as_slice(),
@@ -595,8 +611,10 @@ mod tests {
     #[test]
     #[ignore = "requires installed original game"]
     fn installed_burst_is_bounded_deterministic_and_expires() {
-        let root = std::path::Path::new(r"D:\NFS MW\Need for Speed Most Wanted 2005");
-        let profiles = rockport_assets::particles::load(root).unwrap();
+        let root = std::env::var_os("NFS_MW_ROOT")
+            .map(std::path::PathBuf::from)
+            .unwrap_or_else(|| "D:/NFS MW/Need for Speed Most Wanted 2005".into());
+        let profiles = rockport_assets::particles::load(&root).unwrap();
         let mut a = EnvironmentParticles::new(profiles.clone()).unwrap();
         let mut b = EnvironmentParticles::new(profiles).unwrap();
         a.spawn_glass(Mat4::IDENTITY, Vec3::Y, 123).unwrap();

@@ -6,7 +6,6 @@ use std::{
     collections::{BTreeMap, BTreeSet},
     error::Error,
     fmt::Write,
-    fs,
     path::Path,
 };
 
@@ -23,7 +22,7 @@ struct Binding {
     description: String,
 }
 
-fn hash(name: &str) -> u32 {
+pub(crate) fn hash(name: &str) -> u32 {
     name.bytes().fold(u32::MAX, |h, b| {
         h.wrapping_mul(33).wrapping_add(u32::from(b))
     })
@@ -42,6 +41,15 @@ fn white() -> Texture {
 fn hero_skin(car: &Path) -> Result<AssetTexture> {
     let design_key = hash("BMWM3GTRE46_PSRTEST");
     let mask_key = hash("BMWM3GTRE46_PSRTEST_MASK");
+    let pixels = vinyl(car, design_key, mask_key, [220, 223, 228])?;
+    Ok(AssetTexture {
+        name: "BMWM3GTRE46_SKIN1 viewer composite".into(),
+        source: format!("viewer RGB/mask compositor using original BMWM3GTRE46/VINYLS.BIN PSRTEST [{design_key:08X}] + PSRTEST_MASK [{mask_key:08X}]; silver base RGB(220,223,228); original shader equivalence unclaimed"),
+        pixels,
+    })
+}
+
+pub(crate) fn vinyl(car: &Path, design_key: u32, mask_key: u32, paint: [u8; 3]) -> Result<Texture> {
     let bytes = read_capped(&car.join("VINYLS.BIN"))?;
     let originals = plain_tpk::parse_compressed_selected(
         &bytes,
@@ -51,45 +59,36 @@ fn hero_skin(car: &Path) -> Result<AssetTexture> {
     let design = originals
         .iter()
         .find(|t| t.key == design_key)
-        .ok_or("hero design missing")?;
+        .ok_or("vinyl design missing")?;
     let mask = originals
         .iter()
         .find(|t| t.key == mask_key)
-        .ok_or("hero mask missing")?;
+        .ok_or("vinyl mask missing")?;
     if design.width != mask.width
         || design.height != mask.height
         || design.rgba.len() != mask.rgba.len()
     {
-        return Err("hero design/mask dimensions differ".into());
+        return Err("vinyl design/mask dimensions differ".into());
     }
     let mut rgba = Vec::with_capacity(design.rgba.len());
-    let silver = [220u16, 223, 228];
     for (d, m) in design.rgba.chunks_exact(4).zip(mask.rgba.chunks_exact(4)) {
-        if m[0] != m[1] || m[0] != m[2] {
-            return Err("hero mask is not grayscale".into());
-        }
-        let coverage = u16::from(m[0]);
+        // The SUPRA rival mask has distinct channels. Blend the corresponding
+        // color planes, identical to the BMW path for monochrome masks.
         for c in 0..3 {
+            let coverage = u16::from(m[c]);
             rgba.push(
-                ((u16::from(d[c]) * coverage + silver[c] * (255 - coverage) + 127) / 255) as u8,
+                ((u16::from(d[c]) * coverage + u16::from(paint[c]) * (255 - coverage) + 127) / 255) as u8,
             );
         }
         rgba.push(255);
     }
-    Ok(AssetTexture {
-        name: "BMWM3GTRE46_SKIN1 viewer composite".into(),
-        source: format!("viewer RGB/mask compositor using original BMWM3GTRE46/VINYLS.BIN PSRTEST [{design_key:08X}] + PSRTEST_MASK [{mask_key:08X}]; silver base RGB(220,223,228); original shader equivalence unclaimed"),
-        pixels: Texture {width:u32::from(design.width),height:u32::from(design.height),rgba: rgba.into()},
-    })
+    Ok(Texture {width:u32::from(design.width),height:u32::from(design.height),rgba: rgba.into()})
 }
 fn to_viewer(v: [f32; 3]) -> [f32; 3] {
     [v[0], v[2], -v[1]]
 }
 fn read_capped(path: &Path) -> Result<Vec<u8>> {
-    if fs::metadata(path)?.len() > 64 * 1024 * 1024 {
-        return Err(format!("asset exceeds 64 MiB cap: {}", path.display()).into());
-    }
-    Ok(fs::read(path)?)
+    Ok(nfsmw_formats::pack::vehicle(path)?)
 }
 
 fn register(
@@ -238,6 +237,15 @@ fn placements(
         .collect()
 }
 fn brake_marker(bytes: &[u8], tire: &geometry::Solid<'_>, key: u32) -> Result<Option<[f32; 3]>> {
+    let Some(matrix) = mount(bytes, tire, key)? else { return Ok(None) };
+    let translation = matrix.w_axis.truncate().to_array();
+    if !translation.iter().all(|n| n.abs() < 1.) {
+        return Err("invalid brake marker translation".into());
+    }
+    Ok(Some(translation))
+}
+
+pub(crate) fn mount(bytes: &[u8], tire: &geometry::Solid<'_>, key: u32) -> Result<Option<glam::Mat4>> {
     let body = &bytes[tire.offset + 8..tire.offset + tire.size];
     for item in nfsmw_formats::chunk::Chunks::new(body) {
         let c = item?;
@@ -257,14 +265,14 @@ fn brake_marker(bytes: &[u8], tire: &geometry::Solid<'_>, key: u32) -> Result<Op
             if u32::from_le_bytes(r[..4].try_into()?) != key {
                 continue;
             }
-            let mut v = [0.0; 3];
+            let mut v = [0.0; 16];
             for (axis, n) in v.iter_mut().enumerate() {
-                *n = f32::from_le_bytes(r[64 + axis * 4..68 + axis * 4].try_into()?);
+                *n = f32::from_le_bytes(r[16 + axis * 4..20 + axis * 4].try_into()?);
             }
-            if !v.iter().all(|n| n.is_finite() && n.abs() < 1.0) {
-                return Err("invalid brake marker translation".into());
+            if !v.iter().all(|n| n.is_finite() && n.abs() < 10.) {
+                return Err("invalid vehicle mount matrix".into());
             }
-            return Ok(Some(v));
+            return Ok(Some(glam::Mat4::from_cols_array(&v)));
         }
     }
     Ok(None)
@@ -433,6 +441,7 @@ pub fn load_with_car(root: &Path, car_name: &str) -> Result<(Scene, String)> {
                     })
                     .collect();
                 meshes.push(Mesh {
+                    environment: None,
                     name: format!("{}::{}::{draw_number}::{instance}", solid.name, draw.name),
                     vertices: placed_vertices,
                     indices: indices.clone(),

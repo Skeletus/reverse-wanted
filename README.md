@@ -1,5 +1,19 @@
 # Need for Speed: Most Wanted (2005) — engine and file-format investigation
 
+Open **Run Rockport Game.cmd** to launch the [standalone player](docs/rockport-engine/M12-STANDALONE.md).
+See [controls and settings](docs/rockport-engine/M12-SETTINGS.md) for driving, display and audio options.
+
+Open **Run Rockport Career.cmd** for [career profiles and the Challenge Series](docs/rockport-engine/M11-CAREER.md).
+Use **Career Testing Grounds** in Rockport Editor for chapter, reward and save tests.
+
+Open **Run Rockport Races.cmd** for the [Race Testing Grounds](docs/rockport-engine/M9-RACING.md).
+Choose a local event, configure rivals and drive any of the six race modes.
+The [data audit](docs/rockport-engine/M9-DATA.md) and [AI report](docs/rockport-engine/M9-DRIVERS.md)
+describe the recovered inputs and outstanding fidelity questions.
+The [race scenery report](docs/rockport-engine/M9-BARRIERS.md) covers the installed
+arrow models, animation and collision. The [field test report](docs/rockport-engine/M9-MATRIX.md)
+tracks finishes, losses and stalled drivers across all 217 events.
+
 The reconstruction now includes a [standalone Rust BMW viewer](RUST.md), using
 the original race car, blue/silver livery, wheels and textures. Launch it with
 `Run BMW Viewer.cmd`. See [M1 acceptance evidence](analysis/m1-viewer/ACCEPTANCE.md)

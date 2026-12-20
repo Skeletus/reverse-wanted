@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rockport · Environment comparison</title>
+<style>
+:root{color-scheme:dark;--ink:#f5f1e9;--quiet:#b1b4b7;--edge:#323638;--orange:#ff8750;--paper:#121416;--cut:46%;font:16px/1.5 "Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:auto;background:var(--paper);color:var(--ink);max-width:1600px;padding:0 clamp(14px,4vw,64px) 60px}
+header,.bar,.tools,.controls,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:20px 0;border-bottom:1px solid var(--edge)}
+h1,h2,p{margin:0}
+h1{font:italic 900 clamp(24px,3vw,36px)/1 Arial,sans-serif;letter-spacing:-.055em;text-transform:uppercase}
+h1:before{content:"";display:inline-block;transform:skew(-24deg);width:.65em;height:.7em;background:repeating-linear-gradient(90deg,var(--orange) 0 .15em,transparent .15em .23em);margin-right:.24em}
+.label,.counter,.badge,th,summary{font:600 12px/1.5 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.08em}
+.label,small,p,footer{color:var(--quiet)}
+.bar{margin:18px 0 14px}
+h2{font-size:clamp(21px,2.3vw,30px);line-height:1.2;letter-spacing:-.035em}
+.counter,.accent{color:var(--orange)}
+button,a{font:inherit;color:inherit}
+button{background:none;border:1px solid var(--edge);border-radius:5px;padding:7px 14px;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#2b2f31;color:var(--ink);border-color:var(--quiet)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+button.icon{font-size:22px;line-height:1.22;padding:6px 13px}
+#stage{isolation:isolate;position:relative;aspect-ratio:16/9;background:#090a0a;overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none;border-radius:6px}
+#viewer{max-width:min(100%, max(72vw,112vh));margin:0 auto}
+#stage:fullscreen{border-radius:0}
+#stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#before{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#divider{position:absolute;left:var(--cut);top:0;height:100%;border-left:2px solid white;filter:drop-shadow(0 1px 3px #1119);transform:translateX(-50%)}
+#divider:after{content:"‹  ›";position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:50%;height:42px;width:42px;background:var(--ink);color:#131418;text-align:center;font:700 23px/40px Arial}
+.badge{position:absolute;top:14px;padding:5px 10px;background:#101215de;border-radius:3px;pointer-events:none}
+#l{left:14px}
+#r{right:14px;color:var(--orange)}
+#status{position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);padding:8px 16px;background:var(--paper)}
+#status:empty{display:none}
+.controls{margin:12px 0 16px;font-size:14px}
+.tools{gap:6px}
+a{text-underline-offset:4px;text-decoration-color:var(--quiet)}
+a:hover{color:var(--orange)}
+nav{display:grid;grid-template-columns:repeat(9,minmax(93px,1fr));gap:8px;overflow:auto;padding:5px 4px 12px}
+nav button{border:0;padding:0;text-align:left;line-height:1.15;font-size:13px;color:var(--quiet);border-radius:0}
+nav img{display:block;width:100%;aspect-ratio:16/9;border-radius:4px;margin-bottom:7px;opacity:.7;object-fit:cover}
+nav button[aria-current=true] img,nav button:hover img{outline:2px solid var(--orange);opacity:1}
+nav button[aria-current=true]{color:var(--orange)}
+nav button:hover{background:none}
+details{border-top:1px solid var(--edge);margin-top:14px}
+summary{cursor:pointer;padding:18px 0;color:var(--orange)}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-bottom:1px solid var(--edge);padding:10px 12px}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+th{color:var(--quiet)}
+p{max-width:90ch;margin:16px 0}
+footer{font-size:14px;border-top:1px solid var(--edge);padding-top:18px}
+footer a{margin-right:12px}
+@media(max-width:680px){.badge{font-size:10px;top:8px;padding:3px 5px}#l{left:8px}#r{right:8px}.controls button{padding:6px 9px}.label{font-size:11px}.bar{gap:8px}.bar small{display:block}nav{grid-template-columns:repeat(9,113px)}#divider:after{width:30px;height:30px;line-height:28px}}
+</style>
+<header><h1>Rockport</h1><span class="label">Environment comparison &nbsp; / &nbsp; 1920 × 1080 · Balanced</span></header>
+<main>
+<div id="viewer">
+    <div class="bar">
+        <div><span id="count" class="counter"></span><h2 id="title" aria-live="polite"></h2></div>
+        <div class="tools"><button id="prev" class="icon" aria-label="Previous view">←</button><button id="next" class="icon" aria-label="Next view">→</button><button id="expand">Full screen</button></div>
+    </div>
+    <div id="stage" tabindex="0" role="slider" aria-label="Current environment share, drag to compare" aria-valuemin="0" aria-valuemax="100" aria-valuenow="46">
+        <img id="after" alt=""><img id="before" alt="">
+        <span id="divider"></span><span class="badge" id="l">Current</span><span class="badge" id="r">Remastered</span>
+        <span id="status" role="status"></span>
+    </div>
+    <div class="controls">
+        <div class="tools"><button data-cut="100">Current</button><button data-cut="50">Split</button><button data-cut="0">Remastered</button></div>
+        <small>Drag the divider or use the arrow keys.</small>
+        <div class="tools"><a id="rawL" target="_blank" rel="noopener">Current PNG</a> · <a id="rawR" target="_blank" rel="noopener">Remastered PNG</a></div>
+    </div>
+    <nav id="scenes" aria-label="Choose location"></nav>
+    <details open>
+        <summary>Rendering measurements</summary>
+        <p id="benchText"></p>
+        <div class="scroll"><table>
+            <thead><tr><th>View</th><th>Mean frame</th><th>Frame p95</th><th>GPU mean</th><th>Peak VRAM</th><th>Streamed</th><th>Initial load</th></tr></thead>
+            <tbody id="timings"></tbody>
+        </table></div>
+        <p>Each stationary view ran for six seconds after 40 warm-up frames. Frame times include CPU encoding, submission and GPU completion. The timer excludes initial streaming, simulation, image export and presentation. Peak VRAM is the highest sampled dedicated process allocation during the timed interval. Streamed memory counts shared payloads once and excludes driver overhead.</p>
+        <h2>Driving sample</h2>
+        <p>One 240-frame throttle run per mode, starting from the intersection with the first sectors resident. The recorded camera positions and speeds match in every frame. Each frame advances two physics ticks and includes streaming updates and rendering. PNG exports every 30 frames sit outside the timer and can give workers extra time between frames.</p>
+        <div class="scroll"><table>
+            <thead><tr><th>Environment</th><th>Mean frame</th><th>Frame p95</th><th>Slowest</th><th>Top speed</th><th>Sector uploads</th></tr></thead>
+            <tbody id="drive"></tbody>
+        </table></div>
+        <p>These short runs sample one machine and one driving route. Load and GPU clocks can vary. The comparison checks each still image pair for matching projection, vehicle pose, resident sectors and capture settings. Wind can still move between frames.</p>
+    </details>
+    <footer><span>Direct engine captures</span><div><a href="checks.json">Capture checks</a><a href="benchmarks.csv">Benchmarks</a><a href="driving.csv">Driving data</a></div></footer>
+</div>
+</main>
+<script>
+const data = /*CAPTURE_DATA*/;
+const $ = id => document.getElementById(id);
+const stage = $('stage'), scenes = $('scenes');
+let current = 0, cut = 46, token = 0;
+function split(value) {
+    cut = Math.max(0, Math.min(100, Math.round(value)));
+    stage.style.setProperty('--cut',cut+'%');
+    stage.setAttribute('aria-valuenow',cut);
+    stage.setAttribute('aria-valuetext',cut+'% current, '+(100-cut)+'% remastered');
+    $('divider').hidden = cut===0 || cut===100;
+    $('l').hidden = cut < 17;
+    $('r').hidden = cut > 78;
+    document.querySelectorAll('[data-cut]').forEach(b=>b.setAttribute('aria-pressed',cut===Number(b.dataset.cut)));
+}
+function drag(e) {
+    const box = stage.getBoundingClientRect();
+    split(100*(e.clientX-box.left)/box.width);
+}
+stage.onpointerdown = e => { stage.setPointerCapture(e.pointerId); drag(e) };
+stage.onpointermove = e => { if (stage.hasPointerCapture(e.pointerId)) drag(e) };
+stage.onkeydown = e => {
+    const keys = {ArrowLeft:cut-2,ArrowRight:cut+2,ArrowUp:cut+2,ArrowDown:cut-2,Home:0,End:100};
+    if (e.key in keys) { e.preventDefault(); split(keys[e.key]) }
+};
+document.querySelectorAll('[data-cut]').forEach(b=>b.onclick=()=>split(+b.dataset.cut));
+$('expand').onclick = ()=>stage.requestFullscreen();
+if(!document.fullscreenEnabled) $('expand').hidden = true;
+const pad = n=>String(n).padStart(2,'0');
+async function openView(i) {
+    const request = ++token;
+    current = (i+data.views.length)%data.views.length;
+    const v = data.views[current];
+    $('title').textContent = v.title;
+    $('count').textContent = pad(current+1)+' / '+pad(data.views.length)+'   ·   '+v.time+'   ·   '+(v.wet ? Math.round(v.wet*100)+'% wet' : 'dry');
+    [...scenes.children].forEach((b,j)=>b.setAttribute('aria-current',j===current));
+    const thumb=scenes.children[current];
+    scenes.scrollLeft = thumb.offsetLeft - scenes.offsetLeft - (scenes.clientWidth-thumb.offsetWidth)/2;
+    $('status').textContent = 'Loading frames…';
+    $('before').hidden = $('after').hidden = true;
+    $('before').src = $('rawL').href = 'current/'+v.name+'.png';
+    $('after').src = $('rawR').href = 'remastered/'+v.name+'.png';
+    try {
+        await Promise.all([$('before').decode(),$('after').decode()]);
+        if (request!==token) return;
+        $('before').hidden = $('after').hidden = false;
+        $('status').textContent = '';
+    } catch {
+        if (request===token) $('status').textContent = 'Image unavailable. Keep both PNG folders beside this page.';
+    }
+}
+data.views.forEach((v,i)=>{
+    const b = document.createElement('button'), image = new Image();
+    image.alt = '';
+    image.loading = 'lazy';
+    image.src = 'remastered/'+v.name+'.png';
+    b.append(image,v.title);
+    b.onclick = ()=>openView(i);
+    scenes.append(b);
+});
+$('prev').onclick=()=>openView(current-1);
+$('next').onclick=()=>openView(current+1);
+split(cut);
+openView(0);
+$('benchText').textContent = data.gpu+' · Each cell shows current → remastered for one matched camera.';
+function row(target,values) {
+    const tr = $(target).insertRow();
+    values.forEach(value=>tr.insertCell().textContent=value);
+}
+for(const a of data.timings.filter(t=>t.mode==='current')){
+    const b=data.timings.find(t=>t.view===a.view && t.mode==='remastered');
+    const pair=(key,unit,decimals=2)=>a[key].toFixed(decimals)+' → '+b[key].toFixed(decimals)+' '+unit;
+    row('timings',[data.views.find(v=>v.name===a.view).title,pair('meanMs','ms'),pair('p95Ms','ms'),pair('gpuMs','ms'),pair('peakMiB','MiB',1),pair('streamedMiB','MiB',1),pair('readyMs','ms',0)]);
+}
+for(const d of data.drive){
+    row('drive',[d.mode==='current'?'Current':'Remastered',d.meanMs+' ms',d.p95Ms+' ms',d.worstMs+' ms',d.peakKmh.toFixed(1)+' km/h',d.uploads]);
+}
+</script>
+</html>

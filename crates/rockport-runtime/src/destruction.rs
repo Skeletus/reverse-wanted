@@ -133,7 +133,11 @@ impl StorefrontProgram {
             &resources.sequence_entries,
             &fragments,
             &markers,
-            if resources.source.sequence_key == rockport_assets::thin_props::HEAD_SEQUENCE {
+            if let Some(n) =
+                rockport_assets::impact_fragments::street_actions(resources.source.sequence_key)
+            {
+                n
+            } else if resources.source.sequence_key == rockport_assets::thin_props::HEAD_SEQUENCE {
                 3
             } else if resources.source.sequence_key == rockport_assets::thin_props::LIGHT_SEQUENCE {
                 13
@@ -166,11 +170,16 @@ impl StorefrontProgram {
             Some(resources),
         )
     }
-    pub(crate) fn wood_fragment_effects(
+    pub(crate) fn fragment_effects(
         fragment: &rockport_assets::destruction::BarrelFragmentResource,
     ) -> Result<crate::fragment_effects::FragmentEffectProgram> {
-        let count = rockport_assets::wood_impact::action_count(fragment.profile.sequence_key)
-            .ok_or("unknown wood fragment sequence")?;
+        let panel = fragment.profile.sequence_key == 0xc8873d22;
+        let count = if panel {
+            1
+        } else {
+            rockport_assets::wood_impact::action_count(fragment.profile.sequence_key)
+                .ok_or("unknown fragment sequence")?
+        };
         let program = Self::compile(
             &fragment.profile,
             &fragment.sequence_entries,
@@ -187,20 +196,29 @@ impl StorefrontProgram {
                 DestructionCommand::Effect {
                     action_index,
                     resource_name,
-                    marker_key: 0,
+                    marker_key,
                     raw_words,
-                } => Some(crate::fragment_effects::FragmentEffectAction {
-                    action_index,
-                    resource_name,
-                    marker_key: 0,
-                    raw_words,
-                }),
+                } if panel || marker_key == 0 => {
+                    Some(crate::fragment_effects::FragmentEffectAction {
+                        action_index,
+                        resource_name,
+                        marker_key,
+                        raw_words,
+                    })
+                }
                 _ => None,
             })
             .collect::<Vec<_>>();
-        if actions.len() != 1 || actions[0].raw_words != rockport_assets::wood_impact::SOUND_ACTION
+        let expected = if panel {
+            [0xc1af4fdd, 0x63530001, 0xed9dbd4d, 0x3f800000, 0, 1, 0, 0]
+        } else {
+            rockport_assets::wood_impact::SOUND_ACTION
+        };
+        if actions.len() != 1
+            || actions[0].raw_words != expected
+            || (panel && actions[0].resource_name != "glasstrail1")
         {
-            return Err("secondary wood controller has an unexpected owner effect");
+            return Err("unexpected secondary fragment effect");
         }
         Ok(crate::fragment_effects::FragmentEffectProgram {
             actions,
@@ -225,8 +243,14 @@ impl StorefrontProgram {
             rockport_assets::impact_fragments::uses_impact_dust(resources.collision_key)
         });
         let wood = rockport_assets::wood_impact::action_count(source.sequence_key).is_some();
-        let impact_trigger =
-            source.sequence_key == rockport_assets::impact_fragments::SEQUENCE || wood || head;
+        let shelter = source.sequence_key == rockport_assets::impact_fragments::SHELTER;
+        let booth = source.sequence_key == rockport_assets::impact_fragments::BOOTH;
+        let panel = source.sequence_key == 0xc8873d22;
+        let impact_trigger = shelter
+            || panel
+            || source.sequence_key == rockport_assets::impact_fragments::SEQUENCE
+            || wood
+            || head;
         if !source.mass.is_finite()
             || source.mass <= 0.
             || !source.contact_release.is_finite()
@@ -259,7 +283,7 @@ impl StorefrontProgram {
         }
         let transition = entry(0x6554_0001)?;
         let chevron = source.key == rockport_assets::destruction::CHEVRON_SIGN_ATTRIBUTE;
-        let transition_words: &[u32] = if head {
+        let transition_words: &[u32] = if head || shelter || panel {
             &[1, 0, crate::fragment_effects::IMPACT_1, DAMAGED, 0x65410000]
         } else if impact_trigger {
             &[
@@ -274,7 +298,7 @@ impl StorefrontProgram {
             ]
         } else if cable {
             &[1, 0, POLE_FALLEN, DAMAGED, 0x6541_0000]
-        } else if chevron || thin {
+        } else if chevron || thin || booth {
             &[1, 0, WORLD_DETACHED, DAMAGED, 0x6541_0000]
         } else {
             &[
@@ -342,10 +366,14 @@ impl StorefrontProgram {
                 continue;
             }
             match native.type_key {
+                // Both booth explosion actions were checked against the immediate children.
+                0x31bb_bae2 if booth => continue,
                 // The asset binder verified that every effect and explosion marker is
                 // absent from this particular source's immediate collision children.
                 0xc1af_4fdd | 0x31bb_bae2
                     if !thin
+                        && !shelter
+                        && !panel
                         && (impact_trigger || detach_fragments)
                         && !(impact_dust && matches!(action_index, 3 | 4))
                         && !(wood

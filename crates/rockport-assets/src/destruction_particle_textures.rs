@@ -70,7 +70,13 @@ fn decode_selected(bytes: &[u8], keys: &[u32]) -> Result<BTreeMap<u32, ParticleT
     let mut out = BTreeMap::new();
     for t in plain_tpk::parse_selected_at(bytes, 0, Some(keys), Limits::default())? {
         let expected = match t.key {
-            0x5799147d => ("FX_LEAF01_BLEND_ANIM", 64, 64, 1),
+            0x9e64_79bb => ("FX_DEBRIS02_BLEND", 64, 64, 1),
+            0x1c96_0c2e => ("FX_SMK03_BLEND", 32, 32, 1),
+            0x82a1_92ac => ("FX_SMK01_BLEND", 32, 32, 1),
+            0x5bf6_1d64 => ("FX_WATER01_BLEND", 32, 32, 1),
+            0xcf9b_cf6d => ("FX_SMK02_BLEND", 32, 32, 1),
+            0x8176_e13f => ("FX_GLOW01_ADDITIVE", 64, 64, 2),
+            0xf5ea_96e6 => ("FX_WATER03_BLEND", 32, 32, 1),
             0xea4db8eb => ("FX_SPARK01_ADDITIVE_ANI", 64, 64, 2),
             0xc55cfa87 => ("FX_SPARK01_ADDITIVE", 32, 32, 2),
             0xfbbc7865 => ("FX_GRASS01_BLEND_ANIM", 64, 64, 1),

@@ -7,14 +7,18 @@ pub mod event_barriers;
 pub mod geometry;
 pub mod huff;
 pub mod jdlz;
+pub mod minimap;
+pub mod pack;
 pub mod mesh;
 pub mod plain_tpk;
 pub mod prop_hierarchy;
 pub mod prop_sequence;
 pub mod props;
+pub mod race_barriers;
 pub mod road_network;
 pub mod scenery;
 pub mod texture;
+pub mod weather;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Error(pub &'static str);

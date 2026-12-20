@@ -1,4 +1,4 @@
-//! Opt-in wall-clock profiling. No GPU timestamp or hardware-counter claims.
+//! Opt-in wall-clock spans and asynchronous world-pass GPU timestamps.
 use std::{
     fs::{self, File},
     io::{BufWriter, Write},
@@ -130,6 +130,77 @@ pub fn flush() {
         };
         if p.tx.send(r).is_ok() {
             let _ = rx.recv_timeout(std::time::Duration::from_secs(5));
+        }
+    }
+}
+
+// Read one batch from the preceding submissions without waiting on the GPU.
+// Only the two interactive hosts call render_target once per submission.
+pub(crate) struct GpuTimer {
+    query: wgpu::QuerySet,
+    resolved: wgpu::Buffer,
+    read: std::sync::Arc<wgpu::Buffer>,
+    frames: u32,
+    mapping: std::sync::Arc<std::sync::atomic::AtomicBool>,
+}
+
+impl GpuTimer {
+    const BATCH: u32 = 32;
+    const SIZE: u64 = Self::BATCH as u64 * 16;
+
+    pub fn new(device: &wgpu::Device) -> Option<Self> {
+        if !enabled() || !device.features().contains(wgpu::Features::TIMESTAMP_QUERY) {
+            return None;
+        }
+        let buffer = |usage| device.create_buffer(&wgpu::BufferDescriptor {
+            label: Some("world GPU timing"),
+            size: Self::SIZE, usage, mapped_at_creation: false,
+        });
+        Some(Self {
+            query: device.create_query_set(&wgpu::QuerySetDescriptor {
+                label: Some("world GPU timing"),
+                ty: wgpu::QueryType::Timestamp,
+                count: Self::BATCH * 2,
+            }),
+            resolved: buffer(wgpu::BufferUsages::QUERY_RESOLVE | wgpu::BufferUsages::COPY_SRC),
+            read: std::sync::Arc::new(buffer(wgpu::BufferUsages::COPY_DST | wgpu::BufferUsages::MAP_READ)),
+            frames: 0, mapping: Default::default(),
+        })
+    }
+
+    pub fn begin(&mut self, encoder: &mut wgpu::CommandEncoder, device: &wgpu::Device, queue: &wgpu::Queue) {
+        if self.frames == Self::BATCH {
+            let read = self.read.clone();
+            let busy = self.mapping.clone();
+            let scale = queue.get_timestamp_period() as f64 / 1e6;
+            busy.store(true, Ordering::Release);
+            self.read.slice(..).map_async(wgpu::MapMode::Read, move |status| {
+                if status.is_ok() {
+                    let data = read.slice(..).get_mapped_range();
+                    for pair in bytemuck::cast_slice::<u8, u64>(&data).chunks_exact(2) {
+                        value("render.gpu_ms", pair[1].saturating_sub(pair[0]) as f64 * scale);
+                    }
+                    drop(data);
+                    read.unmap();
+                }
+                busy.store(false, Ordering::Release);
+            });
+            device.poll(wgpu::Maintain::Poll);
+            self.frames = 0;
+        }
+        encoder.write_timestamp(&self.query, 2 * self.frames);
+    }
+
+    pub fn end(&mut self, encoder: &mut wgpu::CommandEncoder) {
+        encoder.write_timestamp(&self.query, 2 * self.frames + 1);
+        self.frames += 1;
+        if self.frames == Self::BATCH {
+            if self.mapping.load(Ordering::Acquire) {
+                self.frames = 0;
+                return;
+            }
+            encoder.resolve_query_set(&self.query, 0..Self::BATCH * 2, &self.resolved, 0);
+            encoder.copy_buffer_to_buffer(&self.resolved, 0, &self.read, 0, Self::SIZE);
         }
     }
 }

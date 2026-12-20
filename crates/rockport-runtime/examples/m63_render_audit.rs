@@ -33,16 +33,30 @@ fn main() -> Result<(), Box<dyn Error>> {
     for (ordinal, sector) in inventory.iter().enumerate() {
         match loader.load(sector.id) {
             Ok((scene, report, _)) => {
+                let mut owners = std::collections::BTreeSet::new();
                 let mut placements = BTreeMap::<(u32, usize), [usize; 3]>::new();
                 for mesh in &scene.meshes {
                     let mut parts = mesh.name.split(':');
                     if let (Some(id), Some(index)) = (parts.next(), parts.next()) {
                         if let (Ok(id), Ok(index)) = (id.parse(), index.parse()) {
+                            if mesh.name.ends_with(":m63") {
+                                owners.insert((id, index));
+                            }
                             let totals = placements.entry((id, index)).or_default();
                             totals[0] += 1;
                             totals[1] += mesh.vertices.len();
                             totals[2] += mesh.indices.len();
                         }
+                    }
+                }
+                for prop in loader.load_prop_registrations(sector.id)? {
+                    let key = (prop.identity.scene_id, prop.identity.placement_index);
+                    if !owners.contains(&key) {
+                        writeln!(
+                            diagnostics,
+                            "MISSING PROP DRAW {} {key:?} {}",
+                            sector.id, prop.model_name
+                        )?;
                     }
                 }
                 for ((id, index), [count, vertices, indices]) in placements {

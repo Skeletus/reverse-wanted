@@ -272,11 +272,8 @@ pub(crate) fn load(root: &Path) -> Result<LoadedShiftProfile> {
     let path = root.join("GLOBAL/attributes.bin");
     let decoded =
         decode(&std::fs::read(&path).map_err(|error| format!("{}: {error}", path.display()))?)?;
-    let executable = root.join("speed.exe");
-    let envelope_lut = decode_envelope_lut(
-        &std::fs::read(&executable)
-            .map_err(|error| format!("{}: {error}", executable.display()))?,
-    )?;
+    let bytes = crate::player_tables::read(root).map_err(|e| e.to_string())?;
+    let envelope_lut = decode_envelope_lut(&bytes)?;
     Ok(LoadedShiftProfile {
         profile: decoded.profile,
         class: decoded.class,
@@ -287,6 +284,9 @@ pub(crate) fn load(root: &Path) -> Result<LoadedShiftProfile> {
 }
 
 fn decode_envelope_lut(bytes: &[u8]) -> Result<[i32; 513]> {
+    if bytes.starts_with(b"RPT1") {
+        return envelope_words(crate::player_tables::get(bytes, 0x8f1550, 513 * 4)?);
+    }
     if bytes.len() > 64 * 1024 * 1024 || bytes.get(..2) != Some(b"MZ") {
         return Err("original shift SDK table requires PE32 image".into());
     }
@@ -328,6 +328,10 @@ fn decode_envelope_lut(bytes: &[u8]) -> Result<[i32; 513]> {
         }
     }
     let raw = raw.ok_or("original shift SDK table is unmapped")?;
+    envelope_words(raw)
+}
+
+fn envelope_words(raw: &[u8]) -> Result<[i32; 513]> {
     let fingerprint = raw.iter().fold(0xcbf2_9ce4_8422_2325u64, |hash, byte| {
         (hash ^ u64::from(*byte)).wrapping_mul(0x100_0000_01b3)
     });

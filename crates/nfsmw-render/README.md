@@ -17,7 +17,10 @@ render pipeline, GPU readback, and PNG output; it does **not** substitute for a 
 of OS mouse/keyboard event delivery. The parent application must supply original
 asset data for an asset validation run.
 
-The separate `run_driving` adapter uses WASD/arrows, Space handbrake, Q downshift,
+The `nfsmw-drive` game uses the Rockport desktop host. In gameplay, **Esc**
+opens the [pause and loading studio](../../docs/rockport-engine/M12.1-STUDIO.md).
+
+The legacy viewer's `run_driving` adapter uses WASD/arrows, Space handbrake, Q downshift,
 E upshift, R reset, F12/P capture, and Esc quit. Each Q/E physical press queues one
 `DrivingInput.shift_delta` action (+1/-1), consumed in order once per fixed tick.
 Holding a shift key or OS key repeat does not generate repeated shifts. A render

@@ -7,10 +7,10 @@
 use crate::destruction::StorefrontResources;
 use nfsmw_formats::{chunk, plain_tpk, scenery, texture::Limits, world_mesh};
 use nfsmw_render::{Mesh, Scene, Texture, Vertex};
+use nfsmw_formats::pack::Reader as File;
 use std::{
     collections::{BTreeMap, BTreeSet},
     error::Error,
-    fs::File,
     io::{Read, Seek, SeekFrom},
     path::Path,
     sync::Arc,
@@ -196,6 +196,49 @@ pub fn load(root: &Path, resources: &StorefrontResources) -> Result<Vec<Scene>> 
 
 /// Shared exact-solid texture/mesh decoder; source-owner selection stays with
 /// each resource-specific adapter and no replacement geometry is generated.
+pub fn breaker_fragments(
+    root: &Path,
+    sections: &[scenery::Section],
+    wanted: &BTreeSet<u32>,
+) -> Result<BTreeMap<u32, Scene>> {
+    let mut file = File::open(root.join("TRACKS/STREAML2RA.BUN"))?;
+    let mut missing = wanted.clone();
+    let mut scenes = BTreeMap::new();
+    let mut index = FragmentTextureIndex::default();
+    for section in sections {
+        if missing.is_empty() {
+            break;
+        }
+        let data = read_region(&mut file, section.stream_offset, section.stream_bytes)?;
+        let keys: Vec<_> = world_mesh::parse(&data, section.stream_offset)?
+            .into_iter()
+            .filter_map(|s| missing.remove(&s.key).then_some(s.key))
+            .collect();
+        if keys.is_empty() {
+            continue;
+        }
+        match load_keys_with_index(root, section, &keys, &mut index) {
+            Ok(loaded) => scenes.extend(keys.into_iter().zip(loaded)),
+            Err(_) => {
+                // A variant with a missing material must not suppress other
+                // structures sharing its pack. Keep its complete parent draw.
+                for key in keys {
+                    match load_keys_with_index(root, section, &[key], &mut index) {
+                        Ok(mut part) => {
+                            scenes.insert(key, part.remove(0));
+                        }
+                        Err(e) => eprintln!("Breaker fragment {key:08x} unavailable: {e}"),
+                    }
+                }
+            }
+        }
+    }
+    if !missing.is_empty() {
+        eprintln!("Unresolved breaker fragment solids: {missing:x?}");
+    }
+    Ok(scenes)
+}
+
 pub(crate) fn load_keys(root: &Path, owner: &scenery::Section, keys: &[u32]) -> Result<Vec<Scene>> {
     load_keys_with_index(root, owner, keys, &mut FragmentTextureIndex::default())
 }
@@ -207,7 +250,7 @@ pub(crate) fn load_keys_with_index(
 ) -> Result<Vec<Scene>> {
     let track = std::fs::read(root.join("TRACKS/L2RA.BUN"))?;
     let mut file = File::open(root.join("TRACKS/STREAML2RA.BUN"))?;
-    let directory = scenery::directory(&track, file.metadata()?.len() as usize)?;
+    let directory = scenery::directory(&track, file.logical_len() as usize)?;
     let section = directory
         .iter()
         .find(|s| s.id == owner.id)
@@ -295,6 +338,7 @@ pub(crate) fn load_keys_with_index(
                 })
                 .collect();
             meshes.push(Mesh {
+                environment: None,
                 name: format!(
                     "m63-fragment:{:08x}:{}:{}",
                     solid.key, solid.name, draw.name

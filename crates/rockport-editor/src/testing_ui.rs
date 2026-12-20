@@ -15,6 +15,30 @@ pub(super) struct TestingUi {
     inactive: std::collections::BTreeMap<SceneKind, InactiveScene>,
     pub(super) traffic: Option<TrafficDisplay>,
     traffic_vehicle: Option<&'static str>,
+    pub(super) pursuit_unit: usize,
+    pub(super) police_lane: u32,
+    pub(super) police_speed: f32,
+    pub(super) police_heat: u8,
+    pub(super) heat_factor_index: Option<u8>,
+    pub(super) police_tactic: rockport_runtime::police_coordination::Tactic,
+    pub(super) police_fleet: Vec<&'static str>,
+    pub(super) police_traffic: bool,
+    pub(super) police_density: Option<f32>,
+    pub(super) police_target_vehicle: Option<&'static str>,
+    pub(super) police_target_goal: u32,
+    pub(super) play_police_scenario: Option<bool>,
+    traffic_route: [u32; 2],
+    pub(super) traffic_drive: Option<(u32, u32, bool)>,
+    pub(super) traffic_parked: bool,
+    pub(super) traffic_scenario: Vec<(&'static str, u32, u32, f32, bool, rockport_runtime::traffic_grounds::CollisionSetup)>,
+    traffic_collision: rockport_runtime::traffic_grounds::CollisionSetup,
+    pub(super) traffic_bmw_speed: f32,
+    traffic_offset: f32,
+    traffic_stationary: bool,
+    pub(super) play_traffic_scenario: bool,
+    pub(super) traffic_effect_preview: Option<(&'static str, u32, u32)>,
+    pub(super) play_automatic_traffic: bool,
+    pub(super) hide_traffic_debug: bool,
     asset_index: Option<usize>,
     filter: String,
     page: usize,
@@ -31,6 +55,7 @@ pub(super) struct TestingUi {
 pub(super) struct TrafficDisplay {
     displays: Vec<rockport_runtime::traffic_grounds::Display>,
     unavailable: Vec<String>,
+    pursuit: Vec<Result<rockport_runtime::pursuit_grounds::Unit>>,
 }
 
 #[derive(Clone, Copy, Default, PartialEq, Eq)]
@@ -81,13 +106,129 @@ impl Missing {
 
 pub(super) fn default_eye(kind: SceneKind) -> Vec3 {
     match kind {
-        SceneKind::Rockport => Vec3::new(380., 180., -2440.),
+        SceneKind::Rockport | SceneKind::RaceTestingGrounds => Vec3::new(380., 180., -2440.),
         SceneKind::PropTestingGrounds => Vec3::new(17., 18., 690.),
         SceneKind::TrafficTestingGrounds => Vec3::new(49., 38., 708.),
+        SceneKind::PursuitTestingGrounds => Vec3::new(17., 5., 654.),
     }
 }
 
 impl App {
+    pub(super) fn population_panel(&mut self, ctx: &egui::Context, playing: bool) {
+        if playing && self.testing.hide_traffic_debug {
+            return;
+        }
+        use rockport_runtime::traffic_population::{Settings, FIELD};
+        let kind = self.editor.document().scene_kind();
+        if !matches!(
+            kind,
+            Some(SceneKind::Rockport | SceneKind::TrafficTestingGrounds)
+        ) {
+            return;
+        }
+        egui::Window::new("Traffic population")
+            .default_open(false)
+            .show(ctx, |ui| {
+                if let Some(session) = &self.session {
+                    if let Some(police) = session.ambient_police_status() {
+                        use rockport_runtime::police_spawn::Phase;
+                        ui.label(match police.phase {
+                            Phase::Waiting => "No nearby patrol",
+                            Phase::Patrolling => "Police patrolling",
+                            Phase::Pursuing => "Police pursuit active",
+                        });
+                        ui.label(format!("{} patrols admitted · {} pursuits started", police.spawned, police.started));
+                        ui.separator();
+                    }
+                    let stats = session.traffic_population();
+                    if let Some(region) = session.traffic_region() {
+                        ui.label(format!("Profile {region}"));
+                    }
+                    ui.label(format!(
+                        "{} active · {} target · {} slots",
+                        stats.active, stats.target, stats.capacity
+                    ));
+                    ui.label(format!(
+                        "{} spawned · {} retired · {} rejected",
+                        stats.spawned, stats.retired, stats.rejected
+                    ));
+                    ui.label(format!("{} long-distance cutoffs", stats.distant_cutoffs));
+                    ui.collapsing("Models", |ui| {
+                        for model in session.traffic_models() {
+                            if model.available {
+                                ui.label(format!(
+                                    "{} · {} active · {} spawned",
+                                    model.name, model.active, model.spawned
+                                ));
+                            } else {
+                                ui.label(format!("{} · unavailable", model.name));
+                            }
+                        }
+                    });
+                    ui.collapsing("Rejection reasons", |ui| {
+                        for (label, count) in rockport_runtime::traffic_population::REJECTION_LABELS
+                            .iter()
+                            .zip(stats.reasons)
+                        {
+                            ui.label(format!("{label} · {count}"));
+                        }
+                    });
+                } else if !playing {
+                    if kind == Some(SceneKind::Rockport) {
+                        let field = rockport_runtime::police_spawn::FIELD;
+                        let mut enabled = self.editor.document().project.extra.get(field)
+                            .and_then(serde_json::Value::as_bool).unwrap_or(true);
+                        if ui.checkbox(&mut enabled, "Ambient police").changed() {
+                            if let Err(error) = self.editor.edit("Set ambient police", |doc| {
+                                doc.project.extra.insert(field.into(), serde_json::json!(enabled));
+                                Ok(())
+                            }) {
+                                self.message(error.to_string());
+                            }
+                        }
+                    }
+                    let id = ui.id().with("traffic-density-draft");
+                    let mut settings = ui
+                        .data(|data| data.get_temp::<Settings>(id))
+                        .unwrap_or_else(|| {
+                            self.editor
+                                .document()
+                                .project
+                                .extra
+                                .get(FIELD)
+                                .and_then(|value| {
+                                    serde_json::from_value::<Settings>(value.clone()).ok()
+                                })
+                                .unwrap_or_default()
+                        });
+                    let enabled = ui.checkbox(&mut settings.enabled, "Automatic civilian traffic");
+                    let density =
+                        ui.add(egui::Slider::new(&mut settings.density, 0. ..=1.).text("Density"));
+                    if density.dragged() {
+                        ui.data_mut(|data| data.insert_temp(id, settings));
+                    } else if enabled.changed() || density.changed() || density.drag_stopped() {
+                        ui.data_mut(|data| data.remove::<Settings>(id));
+                        let result = self.editor.edit("Traffic population settings", |document| {
+                            document
+                                .project
+                                .extra
+                                .insert(FIELD.into(), serde_json::json!(settings));
+                            Ok(())
+                        });
+                        if let Err(error) = result {
+                            self.message(error);
+                        }
+                    }
+                    if kind == Some(SceneKind::TrafficTestingGrounds)
+                        && ui.button("Drive Rockport with these settings").clicked()
+                    {
+                        self.testing.play_automatic_traffic = true;
+                        self.action = Some(super::Action::Play);
+                    }
+                }
+            });
+    }
+
     pub(super) fn dirty_inactive_scene(&self) -> Option<SceneKind> {
         self.testing.inactive.iter().find_map(|(&kind, scene)| {
             let dirty = scene.store.as_ref().map_or_else(
@@ -133,17 +274,25 @@ impl App {
 
     pub(super) fn load_edit_scene(root: &std::path::Path, kind: SceneKind) -> Result<EditScene> {
         match kind {
-            SceneKind::Rockport => Ok((
+            SceneKind::Rockport | SceneKind::RaceTestingGrounds => Ok((
                 Scene { meshes: Vec::new() },
                 Some(Streaming::new_editor(root)?),
                 None,
             )),
             SceneKind::PropTestingGrounds => Ok((grounds::preview(root)?, None, None)),
+            SceneKind::PursuitTestingGrounds => {
+                let (scene, pursuit) = rockport_runtime::pursuit_grounds::preview_installed(root)
+                    .map_err(|error| error.to_string())?;
+                Ok((scene, None, Some(TrafficDisplay {
+                    displays: Vec::new(), unavailable: Vec::new(), pursuit,
+                })))
+            }
             SceneKind::TrafficTestingGrounds => {
                 let grounds = rockport_runtime::traffic_grounds::preview(root)?;
                 Ok((grounds.scene, None, Some(TrafficDisplay {
                     displays: grounds.displays,
                     unavailable: grounds.unavailable,
+                    pursuit: Vec::new(),
                 })))
             }
         }
@@ -284,7 +433,210 @@ impl App {
         Ok(())
     }
 
+    pub(super) fn pursuit_panel(&mut self, ctx: &egui::Context, playing: bool) {
+        if self.editor.document().scene_kind() != Some(SceneKind::PursuitTestingGrounds) {
+            return;
+        }
+        use rockport_assets::vehicles::POLICE;
+        use rockport_runtime::pursuit_grounds::display_position;
+        egui::Window::new("Pursuit fleet").default_pos([12., 112.]).show(ctx, |ui| {
+            if let Some(session) = &mut self.session {
+                let Some(status) = session.pursuit_status() else {
+                    if let Some(director) = session.pursuit_diagnostics() {
+                        use rockport_runtime::pursuit_director::{Decision, MAX_HEAT};
+                        ui.label(format!("Heat {:.3}", director.heat_value));
+                        ui.label(format!("{:?} · Strategy {}", director.phase, director.strategy));
+                        let support = director.support;
+                        if !support.plan.is_empty() {
+                            ui.label(format!("{} · 3 s confidence {:.0}%", support.plan, support.confidence * 100.));
+                            if support.unseen > 0. {
+                                ui.label(format!("Last seen {:.1} s ago", support.unseen));
+                            } else if let Some(m) = support.fork_metres {
+                                ui.label(format!("Next fork {m:.0} m"));
+                            }
+                            if support.airborne {
+                                ui.label(if support.air_sight { "Helicopter tracking" } else { "Helicopter airborne" });
+                            }
+                            if support.roadblock {
+                                ui.label(if support.spikes { "Roadblock with spikes" } else { "Roadblock" });
+                            }
+                            let flats = support.flats.iter().filter(|&&flat| flat).count();
+                            if flats > 0 { ui.label(format!("Punctured tires {flats}")); }
+                        }
+                        if director.cooldown_progress > 0. {
+                            ui.label(format!("Cooldown {:.0}%", director.cooldown_progress * 100.));
+                        } else if director.bust_progress > 0. {
+                            ui.label(format!("Bust {:.0}%", director.bust_progress * 100.));
+                        }
+                        if let Some(seconds) = director.backup_in {
+                            ui.label(format!("Backup in {seconds:.1} s"));
+                        }
+                        ui.label(format!("Chasing {} · Roadblock units {} · Reserve {}",
+                            director.active - support.block_units, support.block_units, director.reserve));
+                        ui.label(format!("Chase admission limit {}", director.population_limit));
+                        if let Some(seconds) = director.arrival_in {
+                            ui.label(format!("Next reinforcement attempt in {seconds:.1} s"));
+                        }
+                        ui.label(format!("Arrivals {} · Retired {}", director.arrivals, director.retired));
+                        ui.label(match director.decision {
+                            Decision::Ready => "Director ready",
+                            Decision::Escalated => "Heat increased",
+                            Decision::Requested => "Reinforcement queued",
+                            Decision::AtLimit => "Heat population limit reached",
+                            Decision::NoReserve => "No reserve units available",
+                            Decision::WaitingForPlacement => "Waiting for a clear arrival point",
+                            Decision::ReinforcementArrived => "Reinforcement arrived",
+                            Decision::UnitRetired => "Unit returned to reserve",
+                        });
+                        if ui.add_enabled(director.heat < MAX_HEAT, egui::Button::new("Force Heat escalation")).clicked() {
+                            session.force_heat_escalation();
+                        }
+                        if ui.add_enabled(director.arrival_in.is_none(), egui::Button::new("Request reinforcement")).clicked() {
+                            session.request_reinforcement();
+                        }
+                        ui.separator();
+                    }
+                    for car in session.police_debug() {
+                        ui.label(format!("{} · {} · {:.0} / {:.0} km/h", car.unit, car.mode,
+                            car.speed_kmh, car.requested_kmh));
+                        if car.assist_mps2 > 0. {
+                            ui.label(format!("Catch-up boost +{:.1} m/s²", car.assist_mps2));
+                        }
+                        let order = car.assignment;
+                        ui.label(format!("{:?} · {:?} · {} · {:.1} s cooldown",
+                            order.role, order.tactic, order.reason, order.cooldown));
+                        if order.transitions > 0 {
+                            ui.label(format!("Last transition {:?} → {:?} · {} total",
+                                order.previous_role, order.role, order.transitions));
+                        }
+                        if let Some((aim, goal)) = car.aim.zip(car.goal_lane) {
+                            ui.label(format!("Lane {} → {}", aim.lane, goal));
+                        }
+                    }
+                    if ui.button("Reset pursuit scenario").clicked() {
+                        session.reset_pursuit_vehicle();
+                    }
+                    return;
+                };
+                ui.heading(status.unit.name);
+                let mut lights = status.lights;
+                let mut siren = status.siren;
+                let lights_changed = ui.checkbox(&mut lights, "Emergency lights").changed();
+                let siren_changed = ui.checkbox(&mut siren, "Siren").changed();
+                if lights_changed || siren_changed {
+                    session.set_pursuit_equipment(lights, siren);
+                }
+                ui.label(format!("Body damage {:.0}%", status.damage * 100.));
+                ui.label(format!("Peak barrier impact {:.1} km/h", status.impact_mps * 3.6));
+                if ui.button("Reset and repair").clicked() {
+                    session.reset_pursuit_vehicle();
+                }
+                return;
+            }
+            ui.add_enabled_ui(!playing, |ui| {
+                let Some(display) = &self.testing.traffic else { return };
+                for (index, definition) in POLICE.iter().enumerate() {
+                    if ui.selectable_label(self.testing.pursuit_unit == index, definition.name).clicked() {
+                        self.testing.pursuit_unit = index;
+                        let offset = Vec3::new(4.5, 2.8, 6.5);
+                        self.eye = display_position(index) + Vec3::Y + offset;
+                        self.yaw = (-offset.x).atan2(offset.z);
+                        self.pitch = (-offset.y / offset.x.hypot(offset.z)).atan();
+                    }
+                }
+                let Some(result) = display.pursuit.get(self.testing.pursuit_unit) else { return };
+                let unit = match result {
+                    Ok(unit) => unit,
+                    Err(error) => { ui.label(error); return; }
+                };
+                let [width, height, length] = unit.dimensions;
+                ui.label(unit.role);
+                ui.label(format!("{:.0} kg · {length:.2} m long · {width:.2} m wide · {height:.2} m tall", unit.mass_kg));
+                ui.label(format!("Wheelbase {:.2} m · Center of mass {:.2} m high", unit.wheelbase, unit.com_height));
+                if ui.button("Drive police vehicle manually").clicked() {
+                    self.testing.play_police_scenario = Some(false);
+                    self.action = Some(Action::Play);
+                }
+                ui.separator();
+                ui.label("Rockport pursuit");
+                if self.testing.police_lane == 0 {
+                    self.testing.police_lane = 10068;
+                }
+                ui.horizontal(|ui| {
+                    ui.label("Start lane ID");
+                    ui.add(egui::DragValue::new(&mut self.testing.police_lane));
+                });
+                egui::ComboBox::from_label("Pursuit target")
+                    .selected_text(self.testing.police_target_vehicle.unwrap_or("Player"))
+                    .show_ui(ui, |ui| {
+                        use rockport_assets::vehicles::{Role, CIVILIAN};
+                        ui.selectable_value(&mut self.testing.police_target_vehicle, None, "Player");
+                        for model in CIVILIAN.iter().filter(|model| model.role == Role::Powered) {
+                            ui.selectable_value(&mut self.testing.police_target_vehicle, Some(model.name), model.name);
+                        }
+                    });
+                if self.testing.police_target_vehicle.is_some() {
+                    if self.testing.police_target_goal == 0 {
+                        self.testing.police_target_goal = 10070;
+                    }
+                    ui.horizontal(|ui| {
+                        ui.label("Target destination lane ID");
+                        ui.add(egui::DragValue::new(&mut self.testing.police_target_goal));
+                    });
+                }
+                ui.add(egui::Slider::new(&mut self.testing.police_speed, 0. ..=300.)
+                    .text("Target start speed (km/h)"));
+                ui.checkbox(&mut self.testing.police_traffic, "Civilian traffic");
+                if self.testing.police_traffic {
+                    ui.add(egui::Slider::new(self.testing.police_density.get_or_insert(
+                        rockport_runtime::traffic_population::Settings::default().density), 0. ..=1.)
+                        .text("Traffic density"));
+                }
+                egui::ComboBox::from_label("Tactic")
+                    .selected_text(format!("{:?}", self.testing.police_tactic))
+                    .show_ui(ui, |ui| {
+                        for tactic in rockport_runtime::police_coordination::Tactic::OPTIONS {
+                            ui.selectable_value(&mut self.testing.police_tactic, tactic, format!("{tactic:?}"));
+                        }
+                    });
+                let max_heat = rockport_runtime::pursuit_director::MAX_HEAT;
+                ui.add(egui::Slider::new(&mut self.testing.police_heat, 0..=max_heat)
+                    .text("Initial Heat")
+                    .custom_formatter(|heat, _| if heat == 0. { "Off".to_owned() } else { format!("{heat:.0}") }));
+                if self.testing.police_heat > 0 {
+                    ui.add(egui::Slider::new(self.testing.heat_factor_index.get_or_insert(14), 0..=14)
+                        .text("Heat factor index"))
+                        .on_hover_text("Selects the installed progression table entry. Testing Grounds defaults to 14. Rockport free roam uses 0.");
+                    ui.label("The first fleet unit starts active. Additional units are reserves in fleet order.");
+                }
+                if ui.add_enabled(self.testing.police_fleet.len() < 8, egui::Button::new("Add selected unit")).clicked() {
+                    self.testing.police_fleet.push(POLICE[self.testing.pursuit_unit].name);
+                }
+                let mut remove = None;
+                for (index, name) in self.testing.police_fleet.iter().enumerate() {
+                    ui.horizontal(|ui| {
+                        ui.label(*name);
+                        if ui.small_button("Remove").clicked() { remove = Some(index); }
+                    });
+                }
+                if let Some(index) = remove { self.testing.police_fleet.remove(index); }
+                let play_label = if self.testing.police_target_vehicle.is_some() {
+                    "Run civilian pursuit"
+                } else {
+                    "Drive as pursuit target"
+                };
+                if ui.add_enabled(!self.testing.police_fleet.is_empty(), egui::Button::new(play_label)).clicked() {
+                    self.testing.play_police_scenario = Some(true);
+                    self.action = Some(Action::Play);
+                }
+            });
+        });
+    }
+
     pub(super) fn traffic_panel(&mut self, ctx: &egui::Context) {
+        if self.editor.document().scene_kind() != Some(SceneKind::TrafficTestingGrounds) {
+            return;
+        }
         let Some(traffic) = &self.testing.traffic else {
             return;
         };
@@ -293,6 +645,9 @@ impl App {
             *selected = traffic.displays.first().map(|row| row.definition.name);
         }
         let mut focus = None;
+        if self.testing.traffic_route == [0, 0] {
+            self.testing.traffic_route = [10068, 10070];
+        }
         egui::Window::new("Civilian vehicle catalog").show(ctx, |ui| {
             egui::ComboBox::from_id_source("traffic-catalog")
                 .selected_text(selected.unwrap_or("No vehicles available"))
@@ -345,8 +700,102 @@ impl App {
                     focus = Some((row.position, row.profile.towed_collection.is_some()));
                 }
                 if ui.add_enabled(row.parked_collision, egui::Button::new("Spawn parked target and test with BMW")).clicked() {
+                    self.testing.traffic_drive = None;
+                    self.testing.traffic_parked = true;
                     self.action = Some(Action::Play);
                 }
+                ui.horizontal(|ui| {
+                    ui.label("Start lane");
+                    ui.add(egui::DragValue::new(&mut self.testing.traffic_route[0]));
+                    ui.label("Destination lane");
+                    ui.add(egui::DragValue::new(&mut self.testing.traffic_route[1]));
+                });
+                let effects_vehicle = if row.definition.role == rockport_assets::vehicles::Role::Towable {
+                    traffic.displays.iter().find(|tractor| tractor.profile.towed_collection == Some(row.definition.collection))
+                        .map(|tractor| tractor.definition.name)
+                } else {
+                    Some(row.definition.name)
+                };
+                if let Some(vehicle) = effects_vehicle {
+                    if ui.button("Test audio and visual effects").clicked() {
+                        let [start, goal] = self.testing.traffic_route;
+                        self.testing.traffic_effect_preview = Some((vehicle, start, goal));
+                        self.action = Some(Action::Play);
+                    }
+                }
+                if row.definition.role != rockport_assets::vehicles::Role::Towable {
+                    ui.horizontal(|ui| {
+                        ui.label("Scenario offset");
+                        ui.add(egui::DragValue::new(&mut self.testing.traffic_offset).clamp_range(0.0..=1000.0).suffix(" m"));
+                    });
+                    ui.checkbox(&mut self.testing.traffic_stationary, "Coast without route control");
+                    ui.collapsing("Collision presets", |ui| {
+                        for (label, heading, lateral, speed, chain) in [
+                            ("Frontal", 180., 0., 100., false),
+                            ("Door", 90., 0., 80., false),
+                            ("Rear-end", 0., 0., 80., false),
+                            ("Front corner", 180., 0.7, 100., false),
+                            ("Push under throttle", 180., 0., 18., false),
+                            ("Three-vehicle chain", 0., 0., 100., true),
+                        ] {
+                            if ui.button(label).clicked() {
+                                let [start, goal] = self.testing.traffic_route;
+                                let setup = rockport_runtime::traffic_grounds::CollisionSetup {
+                                    heading_degrees: heading, lateral_offset_m: lateral,
+                                    ..Default::default()
+                                };
+                                self.testing.traffic_bmw_speed = speed;
+                                self.testing.traffic_scenario = vec![(row.definition.name, start, goal, 0., true, setup)];
+                                if chain {
+                                    self.testing.traffic_scenario.push(("TRAFTAXI", start, goal, row.dimensions[2] + 4., true, Default::default()));
+                                }
+                            }
+                        }
+                    });
+                    let collision = &mut self.testing.traffic_collision;
+                    ui.horizontal(|ui| {
+                        ui.label("Civilian start");
+                        ui.add(egui::DragValue::new(&mut collision.speed_kmh).clamp_range(0.0..=300.0).suffix(" km/h"));
+                        ui.add(egui::DragValue::new(&mut collision.lateral_offset_m).speed(0.1).clamp_range(-10.0..=10.0).suffix(" m across lane"));
+                        ui.add(egui::DragValue::new(&mut collision.heading_degrees).clamp_range(-180.0..=180.0).suffix("° from lane"));
+                    });
+                    let mut override_mass = collision.mass_kg.is_some();
+                    if ui.checkbox(&mut override_mass, "Override collision mass").changed() {
+                        collision.mass_kg = override_mass.then_some(row.profile.mass);
+                    }
+                    if let Some(mass) = &mut collision.mass_kg {
+                        ui.add(egui::DragValue::new(mass).clamp_range(100.0..=100_000.0).suffix(" kg"));
+                    }
+                    if ui.add_enabled(self.testing.traffic_scenario.len() < 64,
+                        egui::Button::new("Add to BMW traffic scenario")).clicked() {
+                        let [start, goal] = self.testing.traffic_route;
+                        self.testing.traffic_scenario.push((row.definition.name, start, goal, self.testing.traffic_offset, self.testing.traffic_stationary, self.testing.traffic_collision));
+                    }
+                    for (label, autonomous) in [("Drive in Rockport", false), ("Follow route in Rockport", true)] {
+                        if ui.button(label).clicked() {
+                            let [start, goal] = self.testing.traffic_route;
+                            self.testing.traffic_drive = Some((start, goal, autonomous));
+                            self.testing.traffic_parked = false;
+                            self.action = Some(Action::Play);
+                        }
+                    }
+                }
+            }
+            for (name, start, goal, offset, stationary, setup) in &self.testing.traffic_scenario {
+                ui.label(format!("{name}  {start} → {goal} · {offset:.0} m · {:.0} km/h · {:.0}°{}", setup.speed_kmh, setup.heading_degrees, if *stationary { " · coast" } else { "" }));
+            }
+            if !self.testing.traffic_scenario.is_empty() {
+                ui.horizontal(|ui| {
+                    ui.label("BMW initial speed");
+                    ui.add(egui::DragValue::new(&mut self.testing.traffic_bmw_speed).clamp_range(0.0..=300.0).suffix(" km/h"));
+                    if ui.button("Play BMW traffic scenario").clicked() {
+                        self.testing.play_traffic_scenario = true;
+                        self.action = Some(Action::Play);
+                    }
+                    if ui.button("Remove last car").clicked() {
+                        self.testing.traffic_scenario.pop();
+                    }
+                });
             }
             for error in &traffic.unavailable {
                 ui.label(error);
@@ -367,6 +816,126 @@ impl App {
     pub(super) fn traffic_target(&self) -> Option<&'static str> {
         self.testing.traffic.as_ref()
             .and(self.testing.traffic_vehicle)
+    }
+
+    pub(super) fn civilian_play_panel(&mut self, ctx: &egui::Context) {
+        if self.editor.document().scene_kind() == Some(SceneKind::RaceTestingGrounds) { return; }
+        if self.testing.hide_traffic_debug { return; }
+        let Some(session) = &mut self.session else { return };
+        if let Some((mut audio, mut visuals)) = session.traffic_effect_controls() {
+            use rockport_runtime::traffic_grounds::EffectPreview;
+            egui::Window::new("Civilian effects").show(ctx, |ui| {
+                let audio_changed = ui.checkbox(&mut audio, "Traffic audio").changed();
+                let visual_changed = ui.checkbox(&mut visuals, "Traffic visual effects").changed();
+                let mut action = EffectPreview::Driving;
+                ui.horizontal_wrapped(|ui| {
+                    for (label, effect) in [
+                        ("Rev engine", EffectPreview::Rev), ("Horn", EffectPreview::Horn), ("Brake lights", EffectPreview::Brake),
+                        ("Reverse lights", EffectPreview::Reverse), ("Skid", EffectPreview::Skid),
+                        ("Left signal", EffectPreview::SignalLeft), ("Right signal", EffectPreview::SignalRight),
+                        ("Impact", EffectPreview::Impact),
+                    ] {
+                        if ui.button(label).clicked() {
+                            action = effect;
+                        }
+                    }
+                });
+                if audio_changed || visual_changed || action != EffectPreview::Driving {
+                    session.set_traffic_effects(audio, visuals, action);
+                }
+            });
+        }
+        let Some((mut autonomous, target, telemetry)) = session.civilian_inspection() else { return };
+        egui::Window::new("Civilian driving").show(ctx, |ui| {
+            if ui.checkbox(&mut autonomous, "Autonomous").changed() {
+                session.set_civilian_autonomy(autonomous);
+            }
+            if let Some(target) = target {
+                ui.label(format!("Lane {} · {:.1} m remaining", target.lane, target.remaining));
+                ui.label(format!("Route offset {:.2} m · curvature {:.4} m⁻¹", target.offset, target.curvature));
+            }
+            for value in telemetry.split(',').filter(|value| {
+                ["speed_kmh=", "target_kmh=", "rpm=", "gear=", "steer=", "throttle=", "brake=", "collision_steps=", "resident=", "recovering="]
+                    .iter().any(|prefix| value.starts_with(prefix))
+            }) {
+                ui.label(value);
+            }
+        });
+    }
+
+    pub(super) fn paint_civilian_trajectory(&self, ui: &egui::Ui, matrix: Mat4) {
+        if self.testing.hide_traffic_debug { return; }
+        if let Some(session) = &self.session {
+            let painter = ui.painter().with_clip_rect(self.rect);
+            for car in session.police_debug() {
+                for (points, color) in [
+                    (car.route, egui::Color32::GOLD),
+                    (&car.prediction[..], egui::Color32::LIGHT_BLUE),
+                ] {
+                    for pair in points.windows(2) {
+                        if let (Some(a), Some(b)) = (self.project_point(matrix, pair[0]), self.project_point(matrix, pair[1])) {
+                            painter.line_segment([a, b], egui::Stroke::new(2_f32, color));
+                        }
+                    }
+                }
+                if let Some(point) = self.project_point(matrix, car.position + Vec3::Y * 2.) {
+                    if let Some(goal) = car.assignment.point.and_then(|goal| self.project_point(matrix, goal)) {
+                        painter.line_segment([point, goal], egui::Stroke::new(1_f32, egui::Color32::LIGHT_GREEN));
+                        painter.circle_filled(goal, 4., egui::Color32::LIGHT_GREEN);
+                    }
+                    painter.text(point, egui::Align2::CENTER_BOTTOM, format!("{:?} · {}", car.assignment.role, car.mode),
+                        egui::FontId::monospace(12.), egui::Color32::GOLD);
+                }
+                if let Some(point) = car.aim.and_then(|aim| self.project_point(matrix, aim.point)) {
+                    painter.circle_filled(point, 3., egui::Color32::GOLD);
+                }
+            }
+            for decision in session.traffic_decisions() {
+                let Some(origin) = self.project_point(matrix, decision.position) else { continue };
+                if let Some(end) = self.project_point(matrix,
+                    decision.position + decision.forward * decision.range) {
+                    painter.line_segment([origin, end], egui::Stroke::new(1_f32, egui::Color32::GRAY));
+                    painter.circle_filled(end, 2., egui::Color32::GRAY);
+                }
+                let (label, color) = if let Some(lead) = decision.lead {
+                    if let Some(end) = self.project_point(matrix, lead) {
+                        painter.line_segment([origin, end], egui::Stroke::new(2_f32, egui::Color32::GOLD));
+                    }
+                    (if decision.yielding { "Yielding" } else { "Following" }, egui::Color32::GOLD)
+                } else {
+                    ("Route", egui::Color32::LIGHT_BLUE)
+                };
+                if let Some(target) = decision.target.and_then(|target| self.project_point(matrix, target.point)) {
+                    painter.circle_filled(target, 3., egui::Color32::LIGHT_BLUE);
+                }
+                let label = if decision.incident {
+                    "Accident stop"
+                } else if decision.recovering {
+                    "Recovering"
+                } else if decision.adjacent {
+                    "Adjacent lane"
+                } else if decision.reroutes > 0 && decision.lead.is_none() {
+                    "Detour"
+                } else {
+                    label
+                };
+                painter.text(origin, egui::Align2::CENTER_BOTTOM,
+                    format!("{label} · {:.0} km/h", decision.target_speed * 3.6),
+                    egui::FontId::monospace(12.), color);
+            }
+        }
+        if let Some([origin, predicted, target]) = self.session.as_ref()
+            .and_then(|session| session.civilian_trajectory()) {
+            let painter = ui.painter().with_clip_rect(self.rect);
+            if let Some(origin) = self.project_point(matrix, origin) {
+                for (point, color) in [(predicted, egui::Color32::LIGHT_BLUE), (target, egui::Color32::GOLD)] {
+                    if let Some(end) = self.project_point(matrix, point) {
+                        painter.line_segment([origin, end], egui::Stroke::new(2_f32, color));
+                        painter.circle_filled(end, 4., color);
+                    }
+                }
+            }
+        }
     }
 
     pub(super) fn testing_panel(&mut self, ctx: &egui::Context, playing: bool) {
@@ -440,7 +1009,7 @@ impl App {
                             Missing::Destruction => entry.prop.as_ref().is_none_or(|p| p.destruction.is_none() && p.barrel.is_none()),
                             Missing::Particles | Missing::Audio => entry.prop.as_ref().is_none_or(|p| {
                                 use rockport_assets::props::PropKind;
-                                let known_effect = p.destruction.is_some() || matches!(p.kind, PropKind::WaterCrashBarrel | PropKind::BreakableGlass | PropKind::CoinRelease);
+                                let known_effect = p.destruction.is_some() || p.barrel.as_ref().is_some_and(|r| rockport_assets::impact_fragments::street_actions(r.source.sequence_key).is_some()) || matches!(p.kind, PropKind::WaterCrashBarrel | PropKind::BreakableGlass | PropKind::CoinRelease);
                                 let wood_sound = key.1 == Missing::Audio && p.barrel.as_ref().is_some_and(|r| rockport_assets::wood_impact::action_count(r.source.sequence_key).is_some());
                                 let (wood_dust, hit_dust) = rockport_assets::wood_impact::source_dust(p.collision_key);
                                 let dust = key.1 == Missing::Particles && (wood_dust || hit_dust || rockport_assets::impact_fragments::uses_impact_dust(p.collision_key));
@@ -565,6 +1134,12 @@ impl App {
                             ui.label(format!("Original impact sequence · {} bound fragments", program.fragments.len()));
                             if rockport_assets::impact_fragments::uses_impact_dust(prop.collision_key) {
                                 ui.label("Impact emits wooddust1 and hitdust1 from their original markers.");
+                            }
+                        } else if let Some(program) = prop.barrel.as_ref().filter(|r| rockport_assets::impact_fragments::street_actions(r.source.sequence_key).is_some()) {
+                            if program.source.sequence_key == rockport_assets::impact_fragments::SHELTER {
+                                ui.label("Impact breaks the shelter into six pieces. Glass panels emit shards on contact.");
+                            } else {
+                                ui.label(format!("Release threshold {} · six fragments · glass, dust and coin sounds", program.source.contact_release));
                             }
                         } else if let Some(barrel) = &prop.barrel {
                             ui.label(format!("Original barrel sequence · release {} · {} bound fragments · original water emitters · original BMW impact/release sounds", barrel.source.contact_release, barrel.fragments.len()));

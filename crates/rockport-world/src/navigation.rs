@@ -2,7 +2,7 @@
 #[path = "navigation/native.rs"]
 mod native;
 use glam::{DVec3, Vec3};
-pub use native::{EventBarrier, EventRouteState, NativeEdgeRules, NativeRouteOptions};
+pub use native::{EventBarrier, EventRouteState, NativeEdgeRules, NativeRouteOptions, PursuitNavigators};
 use serde::Deserialize;
 use std::{
     cmp::Ordering,
@@ -176,6 +176,13 @@ impl Network {
         Some(&self.data.lanes[*self.lanes.get(&id)?])
     }
 
+    /// Legal directed continuations, deduplicated and sorted by lane ID.
+    pub fn successors(&self, id: u32) -> impl Iterator<Item = &Lane> {
+        self.lanes.get(&id).into_iter()
+            .flat_map(|&i| self.outgoing[i].iter())
+            .map(|&i| &self.data.lanes[i])
+    }
+
     /// Find a least-cost route over explicit directed lane connections.
     /// Each cost covers a full lane, including the first lane. The callback
     /// may add a turn penalty or return None to disallow a lane or turn.
@@ -240,20 +247,80 @@ impl Network {
         radius_m: f64,
         permits: impl Fn(&Lane, Vec3) -> bool,
     ) -> Option<LanePosition> {
+        self.recover_geometry(position, radius_m, permits, false, Vec3::ZERO, 0..self.data.lanes.len())
+    }
+
+    /// Project a wide timing gate onto nearby roads in both directions.
+    /// Use the existing spline projections and spatial index. A caller can
+    /// resolve ambiguous roads with the preceding and following controls.
+    pub fn roads_at_gate(&self, point: Vec3, radius: f64) -> Vec<LanePosition> {
+        let project = |index| self.recover_geometry(
+            point, radius, |_, _| true, false, Vec3::ZERO, std::iter::once(index));
+        if radius <= 32. {
+            if let Some(indices) = self.pursuit_recovery_candidates(point) {
+                return indices.iter().copied().filter_map(project).collect();
+            }
+        }
+        (0..self.data.lanes.len()).filter_map(project).collect()
+    }
+
+    /// Project onto the same authored lane center used by route followers.
+    pub fn recover_lane_center(
+        &self,
+        position: Vec3,
+        radius_m: f64,
+        direction: Vec3,
+    ) -> Option<LanePosition> {
+        self.recover_geometry(position, radius_m, |_, tangent| tangent.dot(direction) > 0.45, true, Vec3::ZERO, 0..self.data.lanes.len())
+    }
+
+    /// Recovery score from 0x785a00, evaluated on directed lane centers.
+    pub fn recover_pursuit_lane(&self, position: Vec3, direction: Vec3) -> Option<LanePosition> {
+        let direction = direction.with_y(0.).normalize_or_zero();
+        if let Some(candidates) = self.pursuit_recovery_candidates(position) {
+            return self.recover_geometry(position, 32., |_, _| true, true, direction, candidates.iter().copied());
+        }
+        self.recover_geometry(position, 32., |_, _| true, true, direction, 0..self.data.lanes.len())
+    }
+
+    fn recover_geometry(
+        &self,
+        position: Vec3,
+        radius_m: f64,
+        permits: impl Fn(&Lane, Vec3) -> bool,
+        centers: bool,
+        heading: Vec3,
+        candidates: impl Iterator<Item = usize>,
+    ) -> Option<LanePosition> {
         if !position.is_finite() || !valid_cost(&radius_m) {
             return None;
         }
         let query = position.as_dvec3();
         let mut best: Option<LanePosition> = None;
-        for (lane, &(min, max)) in self.data.lanes.iter().zip(&self.bounds) {
-            let limit = best.as_ref().map_or(radius_m, |hit| hit.offset_m);
-            if query.distance(query.clamp(min, max)) > limit {
+        let mut best_score = f64::INFINITY;
+        for index in candidates {
+            let lane = &self.data.lanes[index];
+            let (min, max) = self.bounds[index];
+            let limit = best_score.min(radius_m);
+            let offsets = if centers {
+                self.native_lane_center_offsets_at(index).unwrap_or([None; 2])
+            } else {
+                [None; 2]
+            }.map(|offset| offset.unwrap_or(0.));
+            let extent = f64::from(offsets[0].abs().max(offsets[1].abs()));
+            if query.distance(query.clamp(min, max)) > limit + extent {
                 continue;
             }
             let mut along = 0.;
-            for pair in lane.points.windows(2) {
-                let start = point(pair[0]);
-                let delta = point(pair[1]) - start;
+            let sample = |index| if centers {
+                lane_center_point(lane, index, offsets).as_dvec3()
+            } else {
+                point(lane.points[index])
+            };
+            let mut start = sample(0);
+            for index in 1..lane.points.len() {
+                let next = sample(index);
+                let delta = next - start;
                 let length = delta.length();
                 if length == 0. {
                     continue;
@@ -262,12 +329,18 @@ impl Network {
                 let projected = (query - start).dot(direction).clamp(0., length);
                 let candidate = start + direction * projected;
                 let offset = candidate.distance(query);
+                let score = if heading == Vec3::ZERO {
+                    offset
+                } else {
+                    let alignment = direction.as_vec3().with_y(0.).normalize_or_zero().dot(heading);
+                    offset + f64::from(10. * (1. - alignment.clamp(-1., 1.)))
+                };
                 if offset <= radius_m
-                    && best.as_ref().is_none_or(|hit| {
-                        offset < hit.offset_m || (offset == hit.offset_m && lane.id < hit.lane)
-                    })
+                    && (score < best_score
+                        || (score == best_score && best.as_ref().is_some_and(|hit| lane.id < hit.lane)))
                     && permits(lane, direction.as_vec3())
                 {
+                    best_score = score;
                     best = Some(LanePosition {
                         lane: lane.id,
                         position: candidate.as_vec3(),
@@ -277,10 +350,20 @@ impl Network {
                     });
                 }
                 along += length;
+                start = next;
             }
         }
         best
     }
+}
+
+/// Sample one lane vertex with interpolated offsets to the right of travel.
+pub fn lane_center_point(lane: &Lane, index: usize, offsets: [f32; 2]) -> Vec3 {
+    let previous = Vec3::from(lane.points[index.saturating_sub(1)]);
+    let next = Vec3::from(lane.points[(index + 1).min(lane.points.len() - 1)]);
+    let right = (next - previous).cross(Vec3::Y).normalize_or_zero();
+    let fraction = index as f32 / (lane.points.len() - 1) as f32;
+    Vec3::from(lane.points[index]) + right * (offsets[0] + (offsets[1] - offsets[0]) * fraction)
 }
 
 fn point(value: [f32; 3]) -> DVec3 {
@@ -403,6 +486,9 @@ mod tests {
             .unwrap();
         assert_eq!(westbound.lane, 50);
         assert_eq!(westbound.position, Vec3::new(15., 0., 0.));
+        assert_eq!(network.recover_pursuit_lane(westbound.position, Vec3::NEG_X).unwrap().lane, 50);
+        assert_eq!(network.recover_pursuit_lane(westbound.position, Vec3::X).unwrap().lane, 20);
+        assert!(network.recover_pursuit_lane(Vec3::new(15., 40., 0.), Vec3::X).is_none());
         assert!(network
             .recover(Vec3::new(15., 0., 5.), 2., |_, _| true)
             .is_none());

@@ -4,6 +4,7 @@ use nfsmw_render::*;
 fn scene(x: f32) -> Scene {
     Scene {
         meshes: vec![Mesh {
+            environment: None,
             name: "streaming-test-triangle".into(),
             vertices: [[x - 0.4, 0., 0.], [x + 0.4, 0., 0.], [x, 0.8, 0.]]
                 .map(|position| Vertex {
@@ -63,10 +64,13 @@ impl Driver for Smoke {
     }
     fn frame(&self) -> DrivingFrame {
         DrivingFrame {
+            brakes: Vec::new(),
+            civilian_lights: Vec::new(),
             camera_vertical_fov_degrees: 50.,
             camera_up: [0., 1., 0.],
             camera_native_fov_turns: None,
             camera_recording_fov: false,
+            camera_motion: None,
             mesh_transforms: vec![MeshTransform {
                 mesh_index: 0,
                 matrix: glam::Mat4::IDENTITY.to_cols_array_2d(),

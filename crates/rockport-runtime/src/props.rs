@@ -49,7 +49,7 @@ struct DestructionPreload {
 struct BarrelPreload {
     program: Arc<StorefrontProgram>,
     scenes: Vec<Scene>,
-    wood_fragment_programs: BTreeMap<u32, FragmentEffectProgram>,
+    fragment_programs: BTreeMap<u32, FragmentEffectProgram>,
 }
 struct FragmentInstance {
     owner: u64,
@@ -112,6 +112,7 @@ pub struct PropRuntime {
     streamed_prop_sectors: Option<Vec<u32>>,
     restore_render_defaults: bool,
     pub bodies: Vec<DynamicBody>,
+    pub(crate) traffic_contact_radii: Vec<f32>,
     pub originals: BTreeMap<u64, OriginalProp>,
     impacted: BTreeSet<u64>,
     hidden: BTreeSet<u64>,
@@ -133,6 +134,7 @@ pub struct PropRuntime {
     destruction_diagnostics: BTreeMap<u64, String>,
     simulation_ticks: u64,
     particles: Option<crate::environment_particles::EnvironmentParticles>,
+    breaker_emitters: BTreeMap<&'static str, Vec<u32>>,
     particle_textures:
         BTreeMap<u32, rockport_assets::destruction_particle_textures::ParticleTexture>,
 }
@@ -265,7 +267,7 @@ impl PropRuntime {
         let needs_impact_dust = resources
             .iter()
             .any(|r| rockport_assets::impact_fragments::uses_impact_dust(r.collision_key));
-        let needs_leaves = resources.iter().any(|r| {
+        let has_woody_plants = resources.iter().any(|r| {
             matches!(
                 r.source.sequence_key,
                 rockport_assets::thin_props::TREE_SEQUENCE
@@ -278,9 +280,10 @@ impl PropRuntime {
         let needs_large_sparks = resources
             .iter()
             .any(|r| r.source.sequence_key == rockport_assets::thin_props::CABLE_SEQUENCE);
-        let needs_wood_dust = needs_leaves
+        let needs_wood_dust = has_woody_plants
             || resources.iter().any(|r| {
-                rockport_assets::wood_impact::source_dust(r.collision_key) != (false, false)
+                rockport_assets::impact_fragments::street_actions(r.source.sequence_key).is_some()
+                    || rockport_assets::wood_impact::source_dust(r.collision_key) != (false, false)
             });
         let keys: Vec<_> = resources
             .iter()
@@ -289,12 +292,16 @@ impl PropRuntime {
         let mut visuals = rockport_assets::barrel_visuals::load_solids(root, &keys)?.into_iter();
         for resource in resources {
             let program = Arc::new(StorefrontProgram::from_barrel_resources(&resource)?);
-            let mut wood_fragment_programs = BTreeMap::new();
-            if rockport_assets::wood_impact::action_count(resource.source.sequence_key).is_some() {
-                for child in &resource.fragments {
-                    wood_fragment_programs.insert(
+            let mut fragment_programs = BTreeMap::new();
+            for child in &resource.fragments {
+                if rockport_assets::wood_impact::action_count(resource.source.sequence_key)
+                    .is_some()
+                    || (resource.source.sequence_key == rockport_assets::impact_fragments::SHELTER
+                        && matches!(child.profile.sequence_key, 0xc8873d22 | 0xd7115df4))
+                {
+                    fragment_programs.insert(
                         child.profile.key,
-                        StorefrontProgram::wood_fragment_effects(child)?,
+                        StorefrontProgram::fragment_effects(child)?,
                     );
                 }
             }
@@ -307,7 +314,7 @@ impl PropRuntime {
                 BarrelPreload {
                     program,
                     scenes,
-                    wood_fragment_programs,
+                    fragment_programs,
                 },
             );
         }
@@ -345,12 +352,6 @@ impl PropRuntime {
                 .extend(rockport_assets::destruction_particle_textures::load_wood_dust(root)?);
         }
         for (needed, texture, emitters, load) in [
-            (
-                needs_leaves,
-                0x5799147d,
-                rockport_assets::particles::LEAF_EMITTERS.as_slice(),
-                rockport_assets::particles::load_leaves as fn(&Path) -> _,
-            ),
             (
                 needs_sparks,
                 0xc55cfa87,
@@ -429,6 +430,8 @@ impl PropRuntime {
             matches!(
                 name,
                 "sfx_glass_shatter"
+                    | "sfx_tollbooth_brk"
+                    | "sfx_coin_spray"
                     | "sfx_tree_brk"
                     | "sfx_shrub_brk"
                     | rockport_assets::wood_impact::EFFECT_NAME
@@ -1214,6 +1217,7 @@ impl PropRuntime {
                 matches!(
                     r.source.sequence_key,
                     rockport_assets::impact_fragments::SEQUENCE
+                        | rockport_assets::impact_fragments::SHELTER
                         | rockport_assets::thin_props::HEAD_SEQUENCE
                 ) || rockport_assets::wood_impact::action_count(r.source.sequence_key).is_some()
             })
@@ -1360,7 +1364,8 @@ impl PropRuntime {
         self.effect_requests.retain(|request| {
             use rockport_assets::particles::*;
             let group: &[u32] = match request.resource_name.as_str() {
-                "leaffall1" => &LEAF_EMITTERS,
+                // Consume the original event without spawning or deferring it.
+                "leaffall1" => return false,
                 "sprkdir_lg1" => &LARGE_SPARK_EMITTERS,
                 "sprkdir_md1" => &SPARK_EMITTERS,
                 "wooddust1" => &WOOD_DUST_EMITTERS,
@@ -1390,6 +1395,135 @@ impl PropRuntime {
             false
         });
         particles.tick();
+    }
+    pub(crate) fn preload_breaker_particles(
+        &mut self,
+        root: &Path,
+    ) -> Result<(), Box<dyn std::error::Error>> {
+        use rockport_assets::{destruction_particle_textures as textures, particles as assets};
+        if !self.breaker_emitters.is_empty() {
+            return Ok(());
+        }
+        let groups = assets::load_breakers(root)?;
+        let texture_keys: BTreeSet<_> = groups
+            .iter()
+            .flat_map(|(_, group)| group.iter().map(assets::ParticleProfile::texture_key))
+            .filter(|key| !self.particle_textures.contains_key(key))
+            .collect();
+        let textures =
+            textures::load_selected(root, &texture_keys.into_iter().collect::<Vec<_>>())?;
+        if self.particles.is_none() {
+            self.particles = Some(crate::environment_particles::EnvironmentParticles::new(
+                assets::load(root)?,
+            )?);
+        }
+        let particles = self.particles.as_mut().unwrap();
+        let mut emitters = BTreeMap::new();
+        for (name, profiles) in groups {
+            // exp_lg2 references two profiles five times. Share their bytes
+            // without merging the five authored instances.
+            let keys = profiles.iter().map(|p| p.key).collect::<Vec<_>>();
+            particles.add_shared_group(profiles, &keys)?;
+            emitters.insert(name, keys);
+        }
+        self.particle_textures.extend(textures);
+        self.breaker_emitters = emitters;
+        Ok(())
+    }
+
+    /// ESpawnExplosion is a physical stimulus. Its associated visible effects
+    /// arrive separately as named triggers in the same CARP action.
+    pub(crate) fn breaker_expansion(
+        &mut self,
+        origin: Vec3,
+        pulse: crate::breaker_sequence::Pulse,
+    ) {
+        let crate::breaker_sequence::Pulse { speed, radius, end } = pulse;
+        if speed > 0. && radius >= 0. && radius < end && (2. / 120. ..=30.).contains(&(end / speed))
+        {
+            self.expansions.push(Expansion {
+                owner: u64::MAX,
+                origin,
+                radius,
+                end,
+                speed,
+                affect_source: true,
+            });
+        }
+    }
+
+    pub(crate) fn breaker_effect(
+        &mut self,
+        name: &str,
+        position: Vec3,
+        seed: u32,
+        stop_after: f32,
+    ) {
+        let (Some(system), Some(group)) = (&mut self.particles, self.breaker_emitters.get(name))
+        else {
+            return;
+        };
+        let owner = (1u64 << 61) | u64::from(seed);
+        let _ = system.spawn_group_until(
+            owner,
+            Mat4::from_translation(position),
+            Vec3::Y,
+            seed,
+            group,
+            stop_after,
+        );
+    }
+
+    pub(crate) fn preload_traffic_particles(
+        &mut self,
+        root: &Path,
+    ) -> Result<(), Box<dyn std::error::Error>> {
+        use rockport_assets::{destruction_particle_textures as textures, particles as assets};
+        if self.particles.is_none() {
+            self.particles = Some(crate::environment_particles::EnvironmentParticles::new(
+                assets::load(root)?,
+            )?);
+            self.particle_textures = textures::load(root)?;
+        }
+        let particles = self.particles.as_mut().unwrap();
+        if !self.particle_textures.contains_key(&0xfbbc7865) {
+            particles.add_wood_profiles(assets::load_wood_dust(root)?)?;
+            self.particle_textures
+                .extend(textures::load_wood_dust(root)?);
+        }
+        if !self.particle_textures.contains_key(&0xc55cfa87) {
+            particles
+                .add_shared_group(assets::load_light_sparks(root)?, &assets::SPARK_EMITTERS)?;
+            self.particle_textures
+                .extend(textures::load_selected(root, &[0xc55cfa87])?);
+        }
+        Ok(())
+    }
+
+    pub(crate) fn remove_traffic_particles(&mut self, id: usize) {
+        if let Some(particles) = &mut self.particles {
+            particles.remove_owner((1u64 << 63) | id as u64);
+        }
+    }
+
+    pub(crate) fn traffic_particles(
+        &mut self,
+        id: usize,
+        position: Vec3,
+        velocity: Vec3,
+        seed: u32,
+        group: &[u32],
+    ) {
+        if let Some(particles) = &mut self.particles {
+            let owner = (1u64 << 63) | id as u64;
+            let _ = particles.spawn_group_owned(
+                owner,
+                glam::Mat4::from_translation(position),
+                velocity.try_normalize().unwrap_or(Vec3::Y),
+                seed,
+                group,
+            );
+        }
     }
     /// Full transient frame; empty batches explicitly clear the renderer.
     /// Camera changes affect billboard orientation only, never simulation state.
@@ -1432,9 +1566,7 @@ impl PropRuntime {
                 let Some(program) = self
                     .barrel_preloads
                     .get(&(resource.solid_key, resource.collision_key))
-                    .and_then(|preload| {
-                        preload.wood_fragment_programs.get(&fragment.attribute_key)
-                    })
+                    .and_then(|preload| preload.fragment_programs.get(&fragment.attribute_key))
                 else {
                     return;
                 };
@@ -1699,6 +1831,53 @@ impl PropRuntime {
 mod tests {
     use super::*;
     use rockport_assets::props::{NativePropIdentity, PropKind};
+
+    #[test]
+    #[ignore = "requires installed original assets via NFS_MW_ROOT"]
+    fn installed_breaker_particles_use_named_emitters_and_stop() {
+        let root = std::path::PathBuf::from(std::env::var_os("NFS_MW_ROOT").unwrap());
+        let mut runtime = PropRuntime::default();
+        runtime.preload_breaker_particles(&root).unwrap();
+        runtime.preload_traffic_particles(&root).unwrap();
+        runtime.preload_breaker_particles(&root).unwrap();
+        assert_eq!(runtime.breaker_emitters.len(), 14);
+        assert_eq!(
+            runtime.breaker_emitters["exp_lg2"],
+            [0xd6598640, 0x14ee7562, 0xd6598640, 0xd6598640, 0x14ee7562],
+        );
+        runtime.breaker_effect("ESpawnExplosion", Vec3::ZERO, 1, 0.);
+        runtime.advance_particles();
+        assert_eq!(runtime.particles.as_ref().unwrap().active_count(), 0);
+        for (effect, texture) in [
+            ("exp_gasstation", 0xcf9b_cf6d),
+            ("dustbillow_lg1", 0x1c96_0c2e),
+            ("sprkdir_lg1", 0xc967_8ba8),
+            ("fountain1", 0xf5ea_96e6),
+            ("waterbarrel_lg1", 0xa8f0_5a25),
+            ("glasstrail1", 0x8aa1_2c5f),
+        ] {
+            let stop = if effect == "fountain1" {
+                7.9533 - 1.62
+            } else {
+                0.
+            };
+            runtime.breaker_effect(effect, Vec3::Y, 42, stop);
+            let particles = runtime.particles.as_mut().unwrap();
+            let mut seen = false;
+            for _ in 0..60 {
+                particles.tick();
+                seen |= particles.sprites().iter().any(|s| s.texture_key == texture);
+            }
+            assert!(
+                seen && runtime.particle_textures.contains_key(&texture),
+                "{effect}"
+            );
+            for _ in 0..1200 {
+                particles.tick();
+            }
+            assert_eq!(particles.active_count(), 0, "{effect} failed to stop");
+        }
+    }
     #[test]
     fn explosion_contacts_oriented_box_faces_edges_and_interior() {
         let half = Vec3::new(1., 2., 3.);
@@ -1803,9 +1982,9 @@ mod tests {
                 .filter(|r| action_count(r.source.sequence_key).is_some())
                 .cloned(),
         )?;
-        let mut stream = std::fs::File::open(root.join("TRACKS/STREAML2RA.BUN"))?;
+        let mut stream = nfsmw_formats::pack::Reader::open(root.join("TRACKS/STREAML2RA.BUN"))?;
         let directory =
-            nfsmw_formats::scenery::directory(&track, stream.metadata()?.len() as usize)?;
+            nfsmw_formats::scenery::directory(&track, stream.logical_len() as usize)?;
         let mut count = 0;
         let mut tested_wood_fragments = BTreeSet::new();
         for section in directory {
@@ -1998,7 +2177,7 @@ mod tests {
             }
         }
         assert!(
-            hits >= 35,
+            hits >= 256,
             "scaled BMW contact coverage regressed to {hits}"
         );
         println!("All {hits} admitted scaled registrations contacted the original BMW primitives.");
@@ -2223,9 +2402,9 @@ mod tests {
         assert_eq!(tree_audio.descriptor_ordinals(), [519, 520, 521]);
         let shrub_audio = crate::audio_environment::GlassAudioProfile::load_shrub_break(&root, 1)?;
         assert!(!shrub_audio.descriptor_ordinals().is_empty());
-        let mut stream = std::fs::File::open(root.join("TRACKS/STREAML2RA.BUN"))?;
+        let mut stream = nfsmw_formats::pack::Reader::open(root.join("TRACKS/STREAML2RA.BUN"))?;
         let mut found = BTreeMap::new();
-        for section in nfsmw_formats::scenery::directory(&track, stream.metadata()?.len() as usize)?
+        for section in nfsmw_formats::scenery::directory(&track, stream.logical_len() as usize)?
         {
             stream.seek(SeekFrom::Start(section.stream_offset as u64))?;
             let mut bytes = vec![0; section.stream_bytes];
@@ -2392,6 +2571,88 @@ mod tests {
         );
         Ok(())
     }
+    #[test]
+    #[ignore = "requires installed street object sequences, visuals and particles"]
+    fn street_effects() -> Result<(), Box<dyn std::error::Error>> {
+        let root = std::path::PathBuf::from(std::env::var_os("NFS_MW_ROOT").unwrap());
+        let mut loader = rockport_assets::sector::SectorLoader::new(&root)?;
+        let mut runtime = PropRuntime::default();
+        runtime.preload_barrels(
+            &root,
+            loader
+                .prop_catalog()
+                .barrel_resources()
+                .filter(|r| {
+                    rockport_assets::impact_fragments::street_actions(r.source.sequence_key)
+                        .is_some()
+                })
+                .cloned(),
+        )?;
+        for (sector, solid, booth) in [(146, 0x157f7079, false), (143, 0xc434de72, true)] {
+            let source = loader
+                .load_prop_registrations(sector)?
+                .into_iter()
+                .find(|p| p.solid_keys[0] == solid)
+                .unwrap();
+            let id = source.identity.registration_offset as u64;
+            let center = source
+                .original_pose
+                .transform_point3(source.placed_center());
+            runtime.sync([source], 0.);
+            runtime.record(impact(id, false));
+            assert!(runtime.fragments.is_empty());
+            let mut event = impact(id, booth);
+            event.impacts[0].relative_velocity = Vec3::X * 15.;
+            event.impacts[0].prop_linear_impulse = Vec3::X;
+            runtime.record(event.clone());
+            assert_eq!(runtime.fragments.len(), 6);
+            assert!(runtime.hidden.contains(&id));
+            let sounds = runtime.take_sequence_sounds();
+            assert_eq!(sounds.len(), if booth { 2 } else { 1 });
+            assert_eq!(sounds[0].resource_name, "sfx_tollbooth_brk");
+            assert!(sounds[0]
+                .resolved_pose
+                .unwrap()
+                .w_axis
+                .truncate()
+                .abs_diff_eq(center, 0.001));
+            if booth {
+                assert_eq!(sounds[1].resource_name, "sfx_coin_spray");
+            } else {
+                let (&panel, _) = runtime
+                    .fragments
+                    .iter()
+                    .find(|(_, f)| f.attribute_key == 0xc8873d22)
+                    .unwrap();
+                event.impacts[0].id = panel;
+                runtime.record(event);
+            }
+            let mut textures = BTreeSet::new();
+            for _ in 0..30 {
+                runtime.record(StepReport::default());
+                textures.extend(
+                    runtime
+                        .particles
+                        .as_ref()
+                        .unwrap()
+                        .sprites()
+                        .iter()
+                        .map(|s| s.texture_key),
+                );
+            }
+            assert!(textures.contains(&0x8aa12c5f), "{textures:x?}");
+            assert!(
+                textures.contains(if booth { &0xfbbc7865 } else { &0x0384c271 }),
+                "{textures:x?}"
+            );
+            assert!(runtime.take_effect_requests().is_empty());
+            runtime.reset();
+            assert!(runtime.fragments.is_empty());
+            assert_eq!(runtime.bodies.len(), 1);
+        }
+        Ok(())
+    }
+
     fn impact(id: u64, released: bool) -> StepReport {
         StepReport {
             impacts: vec![PropImpact {

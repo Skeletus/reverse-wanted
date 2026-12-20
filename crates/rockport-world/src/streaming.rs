@@ -1,10 +1,12 @@
 //! Bounded Rockport residency; independent scheduling policy, not native equivalence.
+mod forecast;
+use forecast::Forecast;
 use glam::Vec3;
 use nfsmw_render::{PreparedScene, Scene, SceneUpdate};
 use nfsmw_vehicle::{CollisionWorld, Triangle};
 use rockport_assets::sector::{SectorInfo, SectorLoader};
 use std::{
-    collections::{BTreeMap, HashMap, HashSet},
+    collections::{BTreeMap, HashMap, HashSet, VecDeque},
     path::Path,
     sync::{mpsc, Arc},
     thread,
@@ -17,16 +19,22 @@ const MAX_RESIDENT: usize = 42;
 const LOAD_RADIUS: f32 = 450.;
 const KEEP_RADIUS: f32 = 650.;
 const RESIDENT_BYTES: u64 = 384 * 1024 * 1024;
+const MAX_IN_FLIGHT: usize = 2;
 
 pub struct Surfaces {
     pub support: Vec<Triangle>,
     pub obstacles: Vec<Triangle>,
+    pub movable: Vec<bool>,
+    // Visual classification only. Never changes wheel support or friction.
+    sidewalks: Vec<Triangle>,
 }
 pub fn surfaces(scene: &Scene) -> Surfaces {
     let _profile = nfsmw_render::profile::span("stream.surfaces");
     let mut out = Surfaces {
         support: Vec::new(),
         obstacles: Vec::new(),
+        movable: Vec::new(),
+        sidewalks: Vec::new(),
     };
     for mesh in &scene.meshes {
         // Panoramas are background representations selected by original scene
@@ -45,10 +53,19 @@ pub fn surfaces(scene: &Scene) -> Surfaces {
         {
             continue;
         }
+        // These placements get instance transforms or disappear on destruction.
+        // Their baked poses must never pull the chase camera toward the player.
+        let movable = mesh.name.ends_with(":m63") || mesh.name.ends_with(":breaker");
+        let sidewalk = solid_name.starts_with("TRN_")
+            && mesh.name.rsplit(':').next().is_some_and(|s| s.to_ascii_uppercase().contains("SIDEWALK"));
         for indices in mesh.indices.chunks_exact(3) {
             let p = |i: u32| Vec3::from_array(mesh.vertices[i as usize].position);
             let t = Triangle::new(p(indices[0]), p(indices[1]), p(indices[2]));
             out.obstacles.push(t);
+            out.movable.push(movable);
+            if sidewalk {
+                out.sidewalks.push(t);
+            }
             if mesh.name.contains(":TRN_") {
                 out.support.push(t);
             }
@@ -58,6 +75,7 @@ pub fn surfaces(scene: &Scene) -> Surfaces {
 }
 
 struct PreparedSector {
+    sidewalks: Vec<Triangle>,
     props: Vec<rockport_assets::props::OriginalProp>,
     pick: Option<crate::picking::PickSector>,
     prepared: PreparedScene,
@@ -69,40 +87,51 @@ fn prepare(
     collision: nfsmw_formats::collision::CollisionGeometry,
     bounds: &SectorInfo,
     materials: &crate::ground_materials::GroundMaterials<'_>,
+    clearance: &nfsmw_render::TerrainClearance,
 ) -> Result<PreparedSector, String> {
     let _profile = nfsmw_render::profile::span("stream.prepare_collision");
-    let source_bytes = nfsmw_render::scene_payload_bytes(&scene);
     let geometry = surfaces(&scene);
-    let world = Arc::new(crate::ground_world::build_with_materials(
+    let source_bytes = nfsmw_render::scene_payload_bytes(&scene)
+        + std::mem::size_of_val(geometry.sidewalks.as_slice()) as u64;
+    let mut world = crate::ground_world::build_with_materials(
         collision,
         bounds,
         materials,
         geometry.obstacles,
-    )?);
+    )?;
+    world.set_movable_obstacles(geometry.movable);
     if nfsmw_render::profile::enabled() {
         nfsmw_render::profile::event(
             "collision.worker_snapshot",
             format!("{:?}", nfsmw_vehicle::profile::take_snapshot()),
         );
     }
-    let prepared = nfsmw_render::prepare_stream_scene(scene).map_err(|e| e.to_string())?;
+    let prepared = nfsmw_render::prepare_stream_scene_with_clearance(scene, clearance)
+        .map_err(|e| e.to_string())?;
     Ok(PreparedSector {
+        sidewalks: geometry.sidewalks,
         props: Vec::new(),
         pick: None,
         prepared,
         source_bytes,
-        world,
+        world: Arc::new(world),
     })
 }
 pub struct Streaming {
+    sidewalks: BTreeMap<u32, Vec<Triangle>>,
     pub props: BTreeMap<u32, Vec<rockport_assets::props::OriginalProp>>,
     editor_mode: bool,
     editor_target: Option<u32>,
     editor_settled_at: Option<Vec3>,
+    pub horizon: f32,
+    pub sight: Vec3,
+    pub route: [Option<Vec3>; 6],
     picking: BTreeMap<u32, crate::picking::PickSector>,
     inventory: Vec<SectorInfo>,
     visibility: Option<nfsmw_formats::world_visibility::WorldVisibility>,
     scene_owners: HashMap<u32, Vec<u32>>,
+    terrain_scenes: HashSet<u32>,
+    recent_terrain: HashMap<u32, Vec3>,
     region_disks: HashSet<u32>,
     active_region: Option<u16>,
     visibility_history: Vec<u16>,
@@ -112,9 +141,10 @@ pub struct Streaming {
     // Retain decoded sizes after eviction: budget-excluded sectors must not thrash.
     sizes: BTreeMap<u32, u64>,
     wanted: HashSet<u32>,
+    last_wanted: HashMap<u32, Vec3>,
     commands: mpsc::Sender<u32>,
     results: mpsc::Receiver<(u32, Result<PreparedSector, String>)>,
-    pending: Option<u32>,
+    pending: VecDeque<u32>,
     failed: HashSet<u32>,
     updates: Vec<SceneUpdate>,
     pub loads: usize,
@@ -131,6 +161,14 @@ fn distance(info: &SectorInfo, position: Vec3) -> f32 {
 }
 
 impl Streaming {
+    /// A local terrain tag used by the pursuit observer. Check height too so
+    /// a sidewalk below a bridge cannot report a car on the upper deck.
+    pub fn on_sidewalk(&self, point: Vec3) -> bool {
+        self.sidewalks.values().flatten().any(|t| {
+            t.height(point).is_some_and(|h| (point.y - h).abs() < 1.0)
+        })
+    }
+
     pub fn new(root: &Path, initial: Scene) -> Result<Self, String> {
         Self::new_at(root, initial, 141, false)
     }
@@ -169,6 +207,7 @@ impl Streaming {
         // Register authored scenery, not a hand-built geographic district mask.
         // File ranges, placements and supported geometry remain checked by the loader.
         let inventory = loader.streaming_inventory().map_err(|e| e.to_string())?;
+        let terrain_scenes = loader.terrain_scenes().map_err(|e| e.to_string())?;
         let (visibility, scene_owners, region_disks) = if editor {
             (None, HashMap::new(), HashSet::new())
         } else {
@@ -218,6 +257,7 @@ impl Streaming {
             return Err("initial sector exceeds residency budget".into());
         }
         let initial_pick = editor.then(|| crate::picking::PickSector::new(&initial));
+        let clearance = loader.terrain_clearance().map_err(|e| e.to_string())?;
         let materials = crate::ground_materials::GroundMaterials::new(&attributes)
             .map_err(|error| error.to_string())?;
         let initial = prepare(
@@ -225,41 +265,61 @@ impl Streaming {
             collision,
             inventory.iter().find(|s| s.id == initial_id).unwrap(),
             &materials,
+            &clearance,
         )?;
         drop(materials);
         let worker_inventory = inventory.clone();
         let initial_props = loader
             .load_prop_registrations(initial_id)
             .map_err(|e| e.to_string())?;
+        // The decoder owns the file/cache, and can begin the next sector
+        // while the second worker builds collision and batches the first.
+        // Rendezvous handoff + two outstanding requests bounds staging.
+        let (decoded_tx, decoded_rx) = mpsc::sync_channel(0);
         thread::Builder::new()
             .name("rockport-assets".into())
             .spawn(move || {
-                let materials = crate::ground_materials::GroundMaterials::new(&attributes)
-                    .map_err(|error| error.to_string());
                 while let Ok(id) = rx.recv() {
                     nfsmw_render::profile::event("stream.load.begin", format!("sector={id}"));
-                    let _load_profile = nfsmw_render::profile::span("stream.worker.load");
-                    let result = (|| {
+                    let load = nfsmw_render::profile::span("stream.worker.load");
+                    let decoded = (|| -> Result<_, String> {
+                        let _decode = nfsmw_render::profile::span("stream.worker.decode");
+                        let ((scene, _, _), collision) =
+                            loader.load_with_collision(id).map_err(|e| e.to_string())?;
+                        let props = loader.load_prop_registrations(id).map_err(|e| e.to_string())?;
+                        Ok((scene, collision, props))
+                    })();
+                    if decoded_tx.send((id, decoded, load)).is_err() {
+                        break;
+                    }
+                }
+            })
+            .map_err(|e| e.to_string())?;
+        thread::Builder::new()
+            .name("rockport-prepare".into())
+            .spawn(move || {
+                let materials = crate::ground_materials::GroundMaterials::new(&attributes)
+                    .map_err(|error| error.to_string());
+                while let Ok((id, decoded, load)) = decoded_rx.recv() {
+                    let result = decoded.and_then(|(scene, collision, props)| {
+                        let _prepare = nfsmw_render::profile::span("stream.worker.prepare");
                         let bounds = worker_inventory
                             .iter()
                             .find(|s| s.id == id)
                             .ok_or("collision outside registered sectors")?;
-                        let ((scene, _, _), collision) =
-                            loader.load_with_collision(id).map_err(|e| e.to_string())?;
                         let pick = editor.then(|| crate::picking::PickSector::new(&scene));
                         let mut result = prepare(
                             scene,
                             collision,
                             bounds,
                             materials.as_ref().map_err(Clone::clone)?,
+                            &clearance,
                         )?;
-                        result.props = loader
-                            .load_prop_registrations(id)
-                            .map_err(|e| e.to_string())?;
+                        result.props = props;
                         result.pick = pick;
                         Ok(result)
-                    })();
-                    drop(_load_profile);
+                    });
+                    drop(load);
                     nfsmw_render::profile::event(
                         "stream.load.end",
                         format!("sector={id},ok={}", result.is_ok()),
@@ -277,13 +337,19 @@ impl Streaming {
         resident.insert(initial_id, initial.world);
         Ok(Self {
             props: BTreeMap::from([(initial_id, initial_props)]),
+            sidewalks: BTreeMap::from([(initial_id, initial.sidewalks)]),
             editor_mode: editor,
             editor_target: None,
             editor_settled_at: None,
+            horizon: 3.,
+            sight: Vec3::ZERO,
+            route: [None; 6],
             picking: initial_pick.into_iter().map(|p| (initial_id, p)).collect(),
             inventory,
             visibility,
             scene_owners,
+            terrain_scenes,
+            recent_terrain: HashMap::new(),
             region_disks,
             active_region: None,
             visibility_history: Vec::new(),
@@ -296,9 +362,10 @@ impl Streaming {
             },
             sizes,
             wanted: HashSet::from([initial_id]),
+            last_wanted: HashMap::new(),
             commands,
             results,
-            pending: None,
+            pending: VecDeque::new(),
             failed: HashSet::new(),
             updates: vec![SceneUpdate::PreparedLoad {
                 id: initial_id,
@@ -365,12 +432,29 @@ impl Streaming {
         }
         result
     }
+    #[cfg(test)]
     fn plan(&self, position: Vec3, velocity: Vec3) -> Vec<u32> {
+        self.plan_with_target(position, velocity, &[])
+    }
+
+    #[cfg(test)]
+    fn plan_with_target(&self, position: Vec3, velocity: Vec3, vehicles: &[(Vec3, Vec3)]) -> Vec<u32> {
+        self.rank(position, velocity, vehicles, &self.forecast(position, velocity))
+    }
+
+    fn rank(
+        &self,
+        position: Vec3,
+        velocity: Vec3,
+        vehicles: &[(Vec3, Vec3)],
+        preview: &Forecast,
+    ) -> Vec<u32> {
         if self.editor_mode {
             return self.editor_plan(position);
         }
         // Never let look-ahead priority displace a sector under/around the car.
-        let ahead = position + velocity.clamp_length_max(60.) * 3.;
+        let motion = velocity.with_y(0.).clamp_length_max(105.) * self.horizon.clamp(2., 5.);
+        let ahead = position + motion;
         // M6.2 host residency guard: a wall owner may have no nearby road and
         // its geometry can extend outside its visual sector bounds. Retain
         // existing nearby physical resources independently of camera visibility.
@@ -392,8 +476,19 @@ impl Streaming {
         let mut road_distances = HashMap::<u32, (f32, f32)>::new();
         if let Some(v) = &self.visibility {
             for region in &v.regions {
-                let current = region.distance([position.x, -position.z]);
-                let forecast = current.min(region.distance([ahead.x, -ahead.z]));
+                let proximity = |p: Vec3| {
+                    let point = [p.x, -p.z];
+                    if region.near_bounds(point, LOAD_RADIUS) {
+                        region.distance(point)
+                    } else {
+                        f32::INFINITY
+                    }
+                };
+                let current = proximity(position);
+                let forecast = if motion == Vec3::ZERO { current } else { current.min(proximity(ahead)) };
+                if !forecast.is_finite() {
+                    continue;
+                }
                 for id in self
                     .scene_owners
                     .get(&u32::from(region.id))
@@ -410,46 +505,98 @@ impl Streaming {
                 }
             }
         }
-        let eligible = self.visibility.as_ref().and_then(|v| {
-            let current = v.select([position.x, -position.z], self.active_region)?;
-            let next = v.select([ahead.x, -ahead.z], Some(current.id));
-            Some(
-                current
-                    .scene_ids
-                    .iter()
-                    .chain(next.into_iter().flat_map(|r| r.scene_ids.iter()))
-                    .chain(self.visible_scenes.iter().flatten())
-                    .filter_map(|id| self.scene_owners.get(id))
-                    .flatten()
-                    .copied()
-                    .collect::<HashSet<_>>(),
-            )
-        });
+        // A civilian pursuit can move several sectors away from the parked
+        // player. Rank its road owners after local player support and before
+        // distant scenery, without changing camera visibility or budgets.
+        let mut pursuit_distance = HashMap::<u32, f32>::new();
+        if let Some(v) = &self.visibility {
+            for &(at, motion) in vehicles {
+                // Include the next road even when the heading still points
+                // along the approach to a turn. Decode closer boundaries
+                // first, independently of distance from the camera.
+                let radius = (motion.length() * 3.).clamp(45., 120.);
+                for region in &v.regions {
+                    if !region.near_bounds([at.x, -at.z], radius) {
+                        continue;
+                    }
+                    let gap = region.distance([at.x, -at.z]);
+                    if gap <= radius {
+                        if let Some(owners) = self.scene_owners.get(&u32::from(region.id)) {
+                            for &id in owners {
+                                pursuit_distance.entry(id).and_modify(|d| *d = d.min(gap)).or_insert(gap);
+                            }
+                        }
+                    }
+                }
+                for p in [at, at + motion.clamp_length_max(60.) * 2.] {
+                    if let Some(region) = v.select([p.x, -p.z], None) {
+                        if let Some(owners) = self.scene_owners.get(&u32::from(region.id)) {
+                            let gap = p.distance(at);
+                            for &id in owners {
+                                pursuit_distance.entry(id).and_modify(|d| *d = d.min(gap)).or_insert(gap);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        // Bridge decks and overlapping road polygons can have different
+        // collision and scene owners. Keep the actual supporting sector
+        // eligible even when the visibility selector changes under a car.
+        for (&id, world) in &self.resident {
+            if vehicles.iter().any(|&(at, _)| {
+                world.resident_at(at) && world.ground_contact(at, 2., 3.).is_some()
+            }) {
+                pursuit_distance.insert(id, 0.);
+            }
+        }
+        #[derive(PartialEq, Eq, PartialOrd, Ord)]
+        enum Priority {
+            Contact,
+            Road,
+            LocalTerrain,
+            FutureRoad,
+            Visible,
+            FutureTerrain,
+            FutureScenery,
+            Spare,
+        }
+        // A long route or several distant pursuits can together exhaust
+        // residency. Keep immediate crossings ahead of nearby terrain, but
+        // do not evict that terrain for a road several seconds away.
+        let imminent = (velocity.with_y(0.).length() * 1.5).clamp(60., 160.);
         let mut ranked: Vec<_> = self
             .inventory
             .iter()
-            // Visibility is not collision ownership. Original road-region
-            // packages remain eligible for bounded spatial/contact prefetch.
-            .filter(|s| {
-                eligible.as_ref().is_none_or(|ids| ids.contains(&s.id))
-                    || self.region_disks.contains(&s.id)
-                    || collision_pins.contains(&s.id)
-            })
-            .map(|s| {
-                let (current, forecast) = road_distances.get(&s.id).copied().unwrap_or_else(|| {
-                    (
-                        distance(s, position),
-                        distance(s, position).min(distance(s, ahead)),
-                    )
+            .filter_map(|s| {
+                let id = s.id;
+                let visible = preview.current.contains(&id);
+                let approaching = preview.approaching.get(&id).copied();
+                let crossing = preview.roads.get(&id).copied();
+                let pursuit = pursuit_distance.contains_key(&id);
+                let road = road_distances.get(&id).copied();
+                if self.visibility.is_some()
+                    && !visible && approaching.is_none() && crossing.is_none()
+                    && !pursuit && !collision_pins.contains(&id)
+                    && road.is_none()
+                    && !self.resident.contains_key(&id)
+                {
+                    return None;
+                }
+                let gap = distance(s, position);
+                let (current, forecast) = road.unwrap_or_else(|| {
+                    if self.region_disks.contains(&id) {
+                        (f32::INFINITY, f32::INFINITY)
+                    } else {
+                        (gap, gap.min(distance(s, ahead)))
+                    }
                 });
-                let selected = eligible.as_ref().is_some_and(|ids| ids.contains(&s.id));
                 // A package can include scenery far outside its road polygon.
                 // Such a broad AABB must not pin invisible remote roads ahead
                 // of the selected local bridge/tunnel/support packages.
-                let local_road = (self.visibility.is_none() || road_distances.contains_key(&s.id))
-                    && current <= 12.;
+                let local_road = (self.visibility.is_none() || road.is_some()) && current <= 12.;
                 let contact = self.resident.get(&s.id).is_some_and(|world| {
-                    distance(s, position) <= 12.
+                    gap <= 12.
                         && [
                             Vec3::ZERO,
                             Vec3::new(-2., 0., -2.),
@@ -460,36 +607,53 @@ impl Streaming {
                         .iter()
                         .any(|offset| world.ground_contact(position + *offset, 2., 3.).is_some())
                 });
-                (
-                    s.id,
-                    local_road || contact || collision_pins.contains(&s.id),
-                    forecast,
-                    selected,
-                )
+                let terrain = preview.terrain.contains(&id);
+                // Weigh progress along the path as well as proximity to its
+                // endpoint so the far end cannot starve the next crossing.
+                let along = gap.min(distance(s, ahead) + 0.35 * motion.length());
+                let actor_gap = pursuit_distance.get(&id).copied().unwrap_or(f32::INFINITY);
+                let road_gap = crossing.unwrap_or(f32::INFINITY).min(actor_gap);
+                let (priority, score) = if local_road || contact || collision_pins.contains(&id) {
+                    (Priority::Contact, current)
+                } else if crossing.is_some_and(|d| d <= imminent) || actor_gap <= 45. {
+                    (Priority::Road, road_gap)
+                } else if terrain && (visible || approaching.is_some()) && along < 160. {
+                    (Priority::LocalTerrain, along)
+                } else if pursuit || crossing.is_some() {
+                    (Priority::FutureRoad, road_gap)
+                } else if visible {
+                    (Priority::Visible, along)
+                } else if let Some(entry) = approaching {
+                    let group = if terrain { Priority::FutureTerrain } else { Priority::FutureScenery };
+                    (group, entry + along)
+                } else if forecast < LOAD_RADIUS && (self.visibility.is_none() || road.is_some()) {
+                    (Priority::Spare, forecast)
+                } else {
+                    return None;
+                };
+                // Give equally useful work already decoded or in flight a
+                // small lead, avoiding thrash at bends and package limits.
+                let keep = self.resident.contains_key(&id) || self.pending.contains(&id);
+                let score = if keep && priority >= Priority::Visible { score - 35. } else { score };
+                Some((id, priority, score))
             })
             .collect();
-        ranked.sort_by(|a, b| {
-            (!a.1)
-                .cmp(&(!b.1))
-                .then((!a.3).cmp(&(!b.3)))
+        ranked.sort_unstable_by(|a, b| {
+            a.1.cmp(&b.1)
                 .then(a.2.total_cmp(&b.2))
                 .then(a.0.cmp(&b.0))
         });
         let mut plan = Vec::new();
         let mut bytes = 0;
-        // Retain local road neighbors and actual nearby ground independently
-        // of visibility; a multi-level collision owner can be visually hidden.
-        for &(id, local, _, _) in &ranked {
-            if local && self.resident.contains_key(&id) {
+        // Always retain actual contact owners even when visibility changes.
+        for &(id, ref priority, _) in &ranked {
+            if *priority == Priority::Contact && self.resident.contains_key(&id) {
                 plan.push(id);
                 bytes += self.sizes.get(&id).copied().unwrap_or(0);
             }
         }
-        for (id, local, priority, selected) in ranked {
-            if plan.contains(&id)
-                || (!local && !selected && priority >= LOAD_RADIUS)
-                || self.failed.contains(&id)
-            {
+        for (id, _, _) in ranked {
+            if plan.contains(&id) || self.failed.contains(&id) {
                 continue;
             }
             let size = self.sizes.get(&id).copied().unwrap_or(0);
@@ -500,8 +664,46 @@ impl Streaming {
         }
         plan
     }
+    fn admit(&mut self, id: u32, sector: PreparedSector, position: Vec3, plan: &[u32]) {
+        let bytes = sector.source_bytes;
+        // The plan already accounts for this sector's actual size and all
+        // contact pins. Only reclaim space outside that plan, farthest first.
+        let mut evictable: Vec<_> = self.inventory.iter()
+            .filter(|s| self.resident.contains_key(&s.id) && !plan.contains(&s.id))
+            .map(|s| (s.id, distance(s, position)))
+            .collect();
+        evictable.sort_by(|a, b| b.1.total_cmp(&a.1));
+        for (old, _) in evictable {
+            if self.resident_bytes() + bytes <= RESIDENT_BYTES && self.resident.len() < MAX_RESIDENT {
+                break;
+            }
+            self.evict(old);
+        }
+        if self.resident_bytes() + bytes > RESIDENT_BYTES || self.resident.len() >= MAX_RESIDENT {
+            return;
+        }
+        if let Some(pick) = sector.pick {
+            let used: usize = self.picking.values().map(|p| p.bytes).sum();
+            if used + pick.bytes <= 64 * 1024 * 1024 {
+                self.picking.insert(id, pick);
+            } else {
+                self.error = Some("Editor picking budget exceeded; geometry is visible but not selectable".into());
+            }
+        }
+        self.props.insert(id, sector.props);
+        self.sidewalks.insert(id, sector.sidewalks);
+        self.resident.insert(id, sector.world);
+        nfsmw_render::profile::event(
+            "stream.admit",
+            format!("sector={id},bytes={bytes},resident={}", self.resident.len()),
+        );
+        self.updates.push(SceneUpdate::PreparedLoad { id, prepared: sector.prepared });
+        self.loads += 1;
+    }
     fn evict(&mut self, id: u32) {
+        self.last_wanted.remove(&id);
         self.props.remove(&id);
+        self.sidewalks.remove(&id);
         self.picking.remove(&id);
         if self.resident.remove(&id).is_some() {
             self.visual_ready.remove(&id);
@@ -516,6 +718,10 @@ impl Streaming {
     }
     /// Residency follows the car; native scene visibility follows the camera.
     pub fn tick_with_view(&mut self, position: Vec3, velocity: Vec3, view: Vec3) -> bool {
+        self.tick_with_pursuit(position, velocity, view, &[])
+    }
+
+    pub fn tick_with_pursuit(&mut self, position: Vec3, velocity: Vec3, view: Vec3, vehicles: &[(Vec3, Vec3)]) -> bool {
         let _profile = nfsmw_render::profile::span("stream.tick");
         if self.editor_settled_at == Some(position) {
             return false;
@@ -539,22 +745,24 @@ impl Streaming {
                 self.visibility_history.retain(|old| *old != id);
                 self.visibility_history.insert(0, id);
             }
-            let mut scenes = selected.map(|r| r.scene_ids.clone()).unwrap_or_else(|| {
-                // Native731870 fallback when no visibility list is selected.
-                self.scene_owners
-                    .keys()
-                    .filter(|id| **id % 100 < 10)
-                    .copied()
-                    .collect()
+        }
+        let mut preview = self.forecast(position, velocity);
+        if self.visibility.is_some() {
+            self.updates.push(SceneUpdate::LookAhead {
+                position: position.to_array(),
+                velocity: velocity.to_array(),
             });
-            if selected.is_some() {
-                scenes.extend(
-                    self.scene_owners
-                        .keys()
-                        .filter(|id| (2600..2700).contains(*id))
-                        .copied(),
-                );
+            // Keep the previous stretch of road visible through camera lag,
+            // switchbacks and short gaps between authored selectors. Historical
+            // scenes get no new residency priority and cannot pin a package.
+            let mut scenes = std::mem::take(&mut preview.scenes);
+            for &id in &scenes {
+                if self.terrain_scenes.contains(&id) {
+                    self.recent_terrain.insert(id, position);
+                }
             }
+            self.recent_terrain.retain(|_, p| p.distance_squared(position) <= 90. * 90.);
+            scenes.extend(self.recent_terrain.keys().copied());
             scenes.sort_unstable();
             scenes.dedup();
             if self.visible_scenes.as_ref() != Some(&scenes) {
@@ -564,86 +772,55 @@ impl Streaming {
                 self.visible_scenes = Some(scenes);
             }
         }
-        while let Ok((id, result)) = self.results.try_recv() {
-            nfsmw_render::profile::event(
-                "stream.receive",
-                format!(
-                    "sector={id},position={position:?},resident={}",
-                    self.resident.len()
-                ),
-            );
-            if self.pending == Some(id) {
-                self.pending = None;
-            }
-            match result {
-                Ok(PreparedSector {
-                    props,
-                    pick,
-                    prepared,
-                    source_bytes: bytes,
-                    world,
-                }) => {
-                    self.sizes.insert(id, bytes);
-                    if bytes > RESIDENT_BYTES {
-                        self.failed.insert(id);
-                        self.error = Some(format!("sector {id} exceeds residency budget"));
-                        continue;
-                    }
-                    let plan = self.plan(position, velocity);
-                    // A turn/reset can make an outstanding request obsolete. Drop its
-                    // CPU scene without uploading it or disturbing current ground.
-                    if !plan.contains(&id) || self.resident.contains_key(&id) {
-                        continue;
-                    }
-                    let mut evictable: Vec<_> = self
-                        .inventory
-                        .iter()
-                        .filter(|s| self.resident.contains_key(&s.id) && !plan.contains(&s.id))
-                        .map(|s| (s.id, distance(s, position)))
-                        .collect();
-                    evictable.sort_by(|a, b| b.1.total_cmp(&a.1));
-                    for (old, _) in evictable {
-                        if self.resident_bytes() + bytes <= RESIDENT_BYTES
-                            && self.resident.len() < MAX_RESIDENT
-                        {
-                            break;
-                        }
-                        self.evict(old);
-                        changed = true;
-                    }
-                    if self.resident_bytes() + bytes > RESIDENT_BYTES
-                        || self.resident.len() >= MAX_RESIDENT
-                    {
-                        continue;
-                    }
-                    if let Some(pick) = pick {
-                        let used: usize = self.picking.values().map(|p| p.bytes).sum();
-                        if used + pick.bytes <= 64 * 1024 * 1024 {
-                            self.picking.insert(id, pick);
-                        } else {
-                            self.error=Some("Editor picking budget exceeded; geometry is visible but not selectable".into());
-                        }
-                    }
-                    self.props.insert(id, props);
-                    self.resident.insert(id, world);
+        // At most one GPU publication at a time. Re-evaluate a completed
+        // request against the current path and actual size before evicting
+        // anything. A reset/turn can make either outstanding job obsolete.
+        let mut staged = None;
+        if self.resident.keys().all(|id| self.visual_ready.contains(id)) {
+            match self.results.try_recv() {
+                Ok((id, result)) => {
                     nfsmw_render::profile::event(
-                        "stream.admit",
-                        format!("sector={id},bytes={bytes},resident={}", self.resident.len()),
+                        "stream.receive",
+                        format!("sector={id},position={position:?},resident={}", self.resident.len()),
                     );
-                    self.updates
-                        .push(SceneUpdate::PreparedLoad { id, prepared });
-                    self.loads += 1;
-                    changed = true;
+                    match result {
+                        Ok(sector) if sector.source_bytes <= RESIDENT_BYTES => {
+                            self.sizes.insert(id, sector.source_bytes);
+                            staged = Some((id, sector));
+                        }
+                        other => {
+                            self.pending.retain(|&p| p != id);
+                            self.failed.insert(id);
+                            let error = other.err().unwrap_or_else(|| "exceeds residency budget".into());
+                            self.error = Some(format!("sector {id}: {error}"));
+                            eprintln!("Rockport streaming: {:?}", self.error);
+                        }
+                    }
                 }
-                Err(error) => {
-                    self.failed.insert(id);
-                    self.error = Some(format!("sector {id}: {error}"));
-                    eprintln!("Rockport streaming: {:?}", self.error);
+                Err(mpsc::TryRecvError::Disconnected) if !self.pending.is_empty() => {
+                    self.pending.clear();
+                    self.error = Some("Rockport asset worker disconnected".into());
                 }
+                Err(_) => {}
             }
         }
-        let plan = self.plan(position, velocity);
-        self.wanted = plan.iter().copied().collect();
+        let plan = self.rank(position, velocity, vehicles, &preview);
+        if let Some((id, sector)) = staged {
+            // Keep the in-flight tie-break through the last ranking pass.
+            // Otherwise a sector can lose its spot solely by completing.
+            self.pending.retain(|&p| p != id);
+            if plan.contains(&id) && !self.resident.contains_key(&id) {
+                self.admit(id, sector, position, &plan);
+                changed = true;
+            }
+        }
+        self.wanted.clear();
+        self.wanted.extend(plan.iter().copied());
+        for &id in &plan {
+            if self.resident.contains_key(&id) {
+                self.last_wanted.insert(id, position);
+            }
+        }
         let evict: Vec<_> = self
             .inventory
             .iter()
@@ -651,6 +828,8 @@ impl Streaming {
                 self.resident.contains_key(&s.id)
                     && !self.wanted.contains(&s.id)
                     && distance(s, position) > KEEP_RADIUS
+                    && (self.editor_mode || self.last_wanted.get(&s.id)
+                        .is_none_or(|p| p.distance_squared(position) > 140. * 140.))
             })
             .map(|s| s.id)
             .collect();
@@ -658,20 +837,18 @@ impl Streaming {
             self.evict(id);
             changed = true;
         }
-        // Keep the producer bounded through GPU publication, not merely CPU
-        // decoding. Pending uploads retain both CPU data and GPU reservations.
-        if self.pending.is_none()
-            && self
-                .resident
-                .keys()
-                .all(|id| self.visual_ready.contains(id))
-        {
-            if let Some(&id) = plan.iter().find(|id| !self.resident.contains_key(id)) {
-                match self.commands.send(id) {
-                    Ok(()) => self.pending = Some(id),
-                    Err(_) => self.error = Some("Rockport asset worker disconnected".into()),
-                }
+        for &id in &plan {
+            if self.pending.len() == MAX_IN_FLIGHT {
+                break;
             }
+            if self.resident.contains_key(&id) || self.pending.contains(&id) {
+                continue;
+            }
+            if self.commands.send(id).is_err() {
+                self.error = Some("Rockport asset worker disconnected".into());
+                break;
+            }
+            self.pending.push_back(id);
         }
         if self.editor_mode && self.ready() {
             self.editor_settled_at = Some(position);
@@ -706,10 +883,10 @@ impl Streaming {
         self.wanted.len()
     }
     pub fn pending_id(&self) -> Option<u32> {
-        self.pending
+        self.pending.front().copied()
     }
     pub fn ready(&self) -> bool {
-        self.pending.is_none()
+        self.pending.is_empty()
             && self
                 .wanted
                 .iter()
@@ -719,7 +896,7 @@ impl Streaming {
         std::mem::take(&mut self.updates)
     }
     pub fn waiting(&self) -> bool {
-        self.pending.is_some()
+        !self.pending.is_empty()
             || self
                 .resident
                 .keys()
@@ -760,6 +937,7 @@ mod tests {
         )?);
         let prepared = nfsmw_render::prepare_stream_scene(scene).map_err(|e| e.to_string())?;
         Ok(PreparedSector {
+            sidewalks: geometry.sidewalks,
             props: Vec::new(),
             pick: None,
             prepared,
@@ -780,6 +958,7 @@ mod tests {
     fn scene() -> Scene {
         Scene {
             meshes: vec![Mesh {
+                environment: None,
                 name: "sector:TRN_test".into(),
                 vertices: [[0., 0., 0.], [1., 0., 0.], [0., 0., 1.]]
                     .map(|position| Vertex {
@@ -800,20 +979,53 @@ mod tests {
             }],
         }
     }
+    #[test]
+    fn chase_ignores_baked_prop_positions_but_keeps_the_wall_and_visibility_rays() {
+        let mut scene = scene();
+        let template = scene.meshes.pop().unwrap();
+        for (name, y) in [
+            ("141:1:XO_POLE:metal:m63", 1.),
+            ("141:2:XO_SIGN:board:breaker", 2.),
+            ("141:3:XB_WALL:brick", 4.),
+        ] {
+            let mut mesh = template.clone();
+            mesh.name = name.into();
+            for vertex in &mut mesh.vertices {
+                vertex.position[1] = y;
+            }
+            scene.meshes.push(mesh);
+        }
+        let geometry = surfaces(&scene);
+        let mut world = CollisionWorld::from_collision_surfaces(vec![], geometry.obstacles).unwrap();
+        world.set_movable_obstacles(geometry.movable);
+        let world = CollisionWorld::from_sectors(vec![Arc::new(world)]).unwrap();
+        let start = Vec3::new(0.25, 0., 0.25);
+        let end = start + Vec3::Y * 5.;
+        assert_eq!(world.segment_hit(start, end, 0.), Some(1.));
+        assert_eq!(world.camera_fraction(start, start + Vec3::Y * 3., 0.3), 1.);
+        assert!((world.camera_fraction(start, end, 0.3) * 5. - 3.7).abs() < 1e-4);
+    }
+
     type ResponseSender = mpsc::SyncSender<(u32, Result<PreparedSector, String>)>;
     fn fixture(inventory: Vec<SectorInfo>) -> (Streaming, mpsc::Receiver<u32>, ResponseSender) {
         let (commands, requests) = mpsc::channel();
         let (responses, results) = mpsc::sync_channel(1);
         (
             Streaming {
+                sidewalks: BTreeMap::new(),
                 props: BTreeMap::new(),
                 editor_mode: false,
                 editor_target: None,
                 editor_settled_at: None,
+                horizon: 3.,
+                sight: Vec3::ZERO,
+                route: [None; 6],
                 picking: BTreeMap::new(),
                 inventory,
                 visibility: None,
                 scene_owners: HashMap::new(),
+                terrain_scenes: HashSet::new(),
+                recent_terrain: HashMap::new(),
                 region_disks: HashSet::new(),
                 active_region: None,
                 visibility_history: Vec::new(),
@@ -822,9 +1034,10 @@ mod tests {
                 visual_ready: HashSet::new(),
                 sizes: BTreeMap::new(),
                 wanted: HashSet::new(),
+                last_wanted: HashMap::new(),
                 commands,
                 results,
-                pending: None,
+                pending: VecDeque::new(),
                 failed: HashSet::new(),
                 updates: vec![],
                 loads: 0,
@@ -834,6 +1047,20 @@ mod tests {
             requests,
             responses,
         )
+    }
+    #[test]
+    fn sidewalk_uses_terrain_material_and_rejects_other_decks() {
+        let (mut stream, _, _) = fixture(vec![info(1, 0.)]);
+        let mut mesh = scene();
+        mesh.meshes[0].name = "101:29:TRN_CT_ROAD:SPEC_TRNS_All_LZ_SidewalkA_01".into();
+        stream.sidewalks.insert(1, surfaces(&mesh).sidewalks);
+        assert!(stream.on_sidewalk(Vec3::new(0.25, 0.1, 0.25)));
+        assert!(!stream.on_sidewalk(Vec3::new(0.25, 4., 0.25)));
+        assert!(!stream.on_sidewalk(Vec3::new(0.9, 0., 0.9)));
+        mesh.meshes[0].name = "101:29:XO_SidewalkRailing:Metal".into();
+        assert!(surfaces(&mesh).sidewalks.is_empty());
+        stream.evict(1);
+        assert!(!stream.on_sidewalk(Vec3::new(0.25, 0.1, 0.25)));
     }
     #[test]
     fn editor_visits_distant_registry_and_reloads_without_road_visibility() {
@@ -873,13 +1100,28 @@ mod tests {
         }
     }
     #[test]
+    fn long_forecasts_cannot_starve_an_adjacent_terrain_sheet() {
+        let (mut s, _, _) = fixture(vec![info(1, 0.), info(2, 50.), info(3, 80.), info(4, 350.)]);
+        for id in 1..=4 {
+            s.sizes.insert(id, RESIDENT_BYTES / 3);
+        }
+        let mut forecast = Forecast::default();
+        forecast.terrain.insert(3);
+        forecast.current.insert(3);
+        forecast.roads.extend([(2, 50.), (4, 350.)]);
+        let plan = s.rank(Vec3::ZERO, Vec3::X * 90., &[], &forecast);
+        assert_eq!(plan, [1, 2, 3]);
+    }
+
+    #[test]
     fn budget_pressure_preserves_current_ground_and_does_not_thrash_far_sector() {
         let (mut s, requests, responses) = fixture(vec![info(1, 0.), info(2, 400.), info(3, 30.)]);
         for id in [1, 2] {
             s.resident.insert(id, empty_surfaces());
             s.sizes.insert(id, RESIDENT_BYTES / 2);
         }
-        s.pending = Some(3);
+        s.mark_visual_ready(&[1, 2]);
+        s.pending.push_back(3);
         responses.send((3, prepare(scene()))).unwrap();
         assert!(s.tick(Vec3::ZERO, Vec3::ZERO));
         assert!(s.resident.contains_key(&1));
@@ -903,7 +1145,7 @@ mod tests {
         s.resident.insert(1, empty_surfaces());
         s.mark_visual_ready(&[1]);
         s.sizes.insert(1, RESIDENT_BYTES);
-        s.pending = Some(9);
+        s.pending.push_back(9);
         responses.send((9, prepare(scene()))).unwrap();
         assert!(!s.tick(Vec3::ZERO, Vec3::ZERO));
         assert!(s.resident.contains_key(&1));
@@ -911,6 +1153,58 @@ mod tests {
         assert!(s.take_updates().is_empty());
         assert!(requests.try_recv().is_err());
         assert!(s.ready());
+    }
+    #[test]
+    fn teleport_discards_both_pipeline_jobs_and_reschedules_the_new_road() {
+        let (mut s, requests, responses) =
+            fixture(vec![info(1, 0.), info(2, 80.), info(3, 3000.)]);
+        s.tick(Vec3::ZERO, Vec3::ZERO);
+        assert_eq!(requests.try_recv().unwrap(), 1);
+        assert_eq!(requests.try_recv().unwrap(), 2);
+        let destination = Vec3::X * 3000.;
+        for old in [1, 2] {
+            responses.send((old, prepare(scene()))).unwrap();
+            assert!(!s.tick(destination, Vec3::ZERO));
+            assert!(s.take_updates().is_empty());
+        }
+        assert_eq!(requests.try_recv().unwrap(), 3);
+        assert!(requests.try_recv().is_err());
+        responses.send((3, prepare(scene()))).unwrap();
+        assert!(s.tick(destination, Vec3::ZERO));
+        assert!(!s.ready());
+        s.mark_visual_ready(&[3]);
+        assert!(s.ready());
+    }
+    #[test]
+    fn decoding_overlaps_preparation_and_upload_but_publication_waits() {
+        let (mut s, requests, responses) = fixture(vec![info(1, 0.), info(2, 50.), info(3, 70.)]);
+        s.tick(Vec3::ZERO, Vec3::ZERO);
+        assert_eq!(requests.try_recv().unwrap(), 1);
+        assert_eq!(requests.try_recv().unwrap(), 2);
+        assert!(requests.try_recv().is_err());
+        responses.send((1, prepare(scene()))).unwrap();
+        s.tick(Vec3::ZERO, Vec3::ZERO);
+        assert_eq!(requests.try_recv().unwrap(), 3);
+        responses.send((2, prepare(scene()))).unwrap();
+        assert!(!s.tick(Vec3::ZERO, Vec3::ZERO));
+        assert_eq!(s.loads, 1);
+        assert!(requests.try_recv().is_err());
+        s.mark_visual_ready(&[1]);
+        assert!(s.tick(Vec3::ZERO, Vec3::ZERO));
+        assert_eq!(s.loads, 2);
+        assert!(requests.try_recv().is_err());
+    }
+    #[test]
+    fn fast_drive_prefetches_three_seconds_without_displacing_current_ground() {
+        let (mut s, _, _) = fixture(vec![info(1, 0.), info(2, 680.), info(3, 730.)]);
+        let velocity = Vec3::X * (300. / 3.6);
+        assert_eq!(s.plan(Vec3::ZERO, Vec3::ZERO), vec![1]);
+        assert_eq!(s.plan(Vec3::ZERO, velocity), vec![1, 2]);
+        assert_eq!(s.plan(Vec3::ZERO, velocity * 3.), vec![1, 2, 3]);
+        s.resident.insert(1, empty_surfaces());
+        s.sizes.insert(1, RESIDENT_BYTES);
+        s.sizes.insert(2, 1);
+        assert_eq!(s.plan(Vec3::ZERO, velocity), vec![1]);
     }
     #[test]
     fn current_ground_wins_over_high_speed_lookahead_and_failed_sectors_do_not_retry() {
@@ -956,7 +1250,7 @@ mod tests {
         s.sizes.insert(1, 100);
         s.mark_visual_ready(&[1]);
         let original = s.collision_world().unwrap().triangle_count();
-        s.pending = Some(3);
+        s.pending.push_back(3);
         responses.send((3, prepare(scene()))).unwrap();
         assert!(s.tick(Vec3::ZERO, Vec3::ZERO));
         assert_eq!(s.collision_world().unwrap().triangle_count(), original);
@@ -1008,6 +1302,77 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "requires installed game collision packages"]
+    fn installed_pursuit_support_owners() {
+        let root = std::path::PathBuf::from(std::env::var_os("NFS_MW_ROOT").unwrap());
+        let mut loader = SectorLoader::new(&root).unwrap();
+        let attributes = std::fs::read(root.join("GLOBAL/ATTRIBUTES.BIN")).unwrap();
+        let materials = crate::ground_materials::GroundMaterials::new(&attributes).unwrap();
+        let inventory = loader.streaming_inventory().unwrap();
+        // Last supported pose and the horizontal location of the subsequent
+        // fall, sampled at road height in each case.
+        let samples = [
+            Vec3::new(4801.55, 13.70, -1062.09), Vec3::new(4798.28, 13.70, -1042.78),
+            Vec3::new(382.55, 166.10, -2476.98), Vec3::new(397.64, 166.10, -2467.16),
+        ];
+        let mut owners = [vec![], vec![], vec![], vec![]];
+        let mut crossing = [0; 21];
+        for sector in &inventory {
+            if samples.iter().all(|&at| super::distance(sector, at) > 30.) { continue; }
+            let world = super::prepare(loader.load(sector.id).unwrap().0,
+                loader.collision_geometry(sector.id).unwrap(), sector, &materials,
+                &nfsmw_render::TerrainClearance::default()).unwrap().world;
+            for (i, owner) in crossing.iter_mut().enumerate() {
+                let at = samples[0].lerp(samples[1], i as f32 / 20.);
+                if world.ground_height(at, 3., 4.).is_some() { *owner = sector.id; }
+            }
+            for (list, &at) in owners.iter_mut().zip(&samples) {
+                if let Some(y) = world.ground_height(at, 3., 4.) {
+                    list.push((sector.id, y));
+                }
+            }
+        }
+        eprintln!("Pursuit support owners {owners:?}, crossing {crossing:?}");
+        assert!(crossing.iter().all(|&id| id != 0));
+        assert!(owners[0].iter().any(|v| v.0 == 1675));
+        assert!(owners[1].iter().any(|v| v.0 == 1665));
+        assert!(owners[2].iter().any(|v| v.0 == 141));
+    }
+
+    #[test]
+    #[ignore = "requires original installed game assets"]
+    fn installed_forecast_prioritizes_the_next_road_without_revealing_its_panorama() {
+        let root = std::path::PathBuf::from(std::env::var_os("NFS_MW_ROOT").unwrap());
+        let mut loader = SectorLoader::new(&root).unwrap();
+        let (mut stream, requests, _) = fixture(loader.streaming_inventory().unwrap());
+        stream.visibility = Some(nfsmw_formats::world_visibility::WorldVisibility::parse(
+            &std::fs::read(root.join("TRACKS/L2RA.BUN")).unwrap(),
+        ).unwrap());
+        stream.scene_owners = loader.scene_owners().unwrap();
+        stream.terrain_scenes = loader.terrain_scenes().unwrap();
+        let spawn = Vec3::new(373., 166., -2468.);
+        let speed = Vec3::Z * 100.;
+        // 101 -> 103 -> 904. The last selector owns terrain scene 904
+        // and can see PAN scene 197, which overlaps the initial road.
+        stream.tick(spawn, speed);
+        assert_eq!(requests.try_recv().unwrap(), 141);
+        assert_eq!(requests.try_recv().unwrap(), 143);
+        let visible = stream.visible_scenes.as_ref().unwrap();
+        assert!(visible.contains(&101) && visible.contains(&904));
+        assert!(!visible.contains(&197));
+        let preview = stream.forecast(spawn, speed);
+        assert!(preview.roads[&143] < preview.roads[&944]);
+        assert!(!stream.forecast(spawn, -speed).roads.contains_key(&944));
+        assert!(!stream.forecast(spawn, speed / 3.).roads.contains_key(&944));
+        // A brief camera excursion out of bounds should retain the car's
+        // terrain, then let an expired approach disappear after travel.
+        stream.tick_with_view(spawn, Vec3::ZERO, Vec3::splat(1.0e5));
+        assert!(stream.visible_scenes.as_ref().unwrap().contains(&904));
+        stream.tick(spawn - Vec3::X * 95., Vec3::ZERO);
+        assert!(!stream.visible_scenes.as_ref().unwrap().contains(&904));
+    }
+
+    #[test]
     #[ignore = "requires original installed game assets"]
     fn original_industrial_visibility_prioritizes_support_over_remote_road_packages() {
         let root = std::env::var_os("NFS_MW_ROOT").expect("set NFS_MW_ROOT");
@@ -1019,6 +1384,7 @@ mod tests {
         )
         .unwrap();
         stream.scene_owners = loader.scene_owners().unwrap();
+        stream.terrain_scenes = loader.terrain_scenes().unwrap();
         stream.region_disks = visibility
             .regions
             .iter()
@@ -1049,6 +1415,17 @@ mod tests {
         }
         assert!(plan.len() <= MAX_RESIDENT);
 
+        // A second vehicle in a city pursuit needs its collision owner
+        // without taking the industrial player's local road out of the plan.
+        let target = Vec3::new(4725.64, 21.27, -819.64);
+        let region = stream.visibility.as_ref().unwrap()
+            .select([target.x, -target.z], None).unwrap();
+        let owners = &stream.scene_owners[&u32::from(region.id)];
+        let pursuit = stream.plan_with_target(position, Vec3::ZERO, &[(target, Vec3::ZERO)]);
+        assert!(!owners.is_empty() && owners.iter().all(|id| pursuit.contains(id)));
+        assert!(pursuit.contains(&221) && pursuit.len() <= MAX_RESIDENT);
+        assert_eq!(stream.plan(position, Vec3::ZERO), plan);
+
         // Original selector 1515 omits the collision owner's scenes here.
         // Visibility must not evict its still-valid ground beneath the car.
         let position = Vec3::new(2980.7083, 36.61133, -317.58334);
@@ -1068,12 +1445,18 @@ mod tests {
             loader.collision_geometry(1877).unwrap(),
             bounds,
             &materials,
+            &nfsmw_render::TerrainClearance::default(),
         )
         .unwrap();
         assert!(prepared.world.ground_contact(position, 2., 3.).is_some());
         stream.sizes.insert(1877, prepared.source_bytes);
         stream.resident.insert(1877, prepared.world);
         assert!(stream.plan(position, Vec3::ZERO).contains(&1877));
+        let remote = stream.plan_with_target(target, Vec3::ZERO, &[(position, Vec3::ZERO)]);
+        assert!(remote.contains(&1877) && remote.len() <= MAX_RESIDENT);
+        let crossing = Vec3::new(4801.55, 13.70, -1062.09);
+        let city = stream.plan_with_target(target, Vec3::ZERO, &[(crossing, Vec3::Z * 10.)]);
+        assert!(city.contains(&1665) && city.contains(&1675), "{city:?}");
     }
 
     #[test]

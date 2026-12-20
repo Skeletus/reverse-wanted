@@ -204,12 +204,34 @@ fn signed_word(b: &[u8], offset: usize) -> Result<i16> {
     Ok(i16::from_le_bytes(region(b, offset, 2)?.try_into()?))
 }
 
+pub(crate) struct FifthWheel {
+    /// Root center and socket marker in model space, before the Z reflection.
+    pub origin: Vec3,
+    pub marker: Vec3,
+    pub basis: Quat,
+    /// Matching 0x100 / 0x200 limit records in pitch, yaw order.
+    stops: [(u32, f32); 2],
+}
+
+impl FifthWheel {
+    pub fn limits(&self, trailer: &Self) -> Result<[f32; 2]> {
+        let mut limits = [0.; 2];
+        for (i, &(key, angle)) in self.stops.iter().enumerate() {
+            if key == 0 || angle <= 0. || !trailer.stops.iter().any(|stop| stop.0 == key) {
+                return Err("unmatched fifth-wheel stop".into());
+            }
+            limits[i] = angle;
+        }
+        Ok(limits)
+    }
+}
+
 pub(crate) fn fifth_wheel(
     global: &[u8],
     first: usize,
     count: usize,
     flag: u16,
-) -> Result<Vec3> {
+) -> Result<FifthWheel> {
     // 0x6718f0 filters direct children by 5THWHEEL and tractor/trailer role.
     let parent = region(global, first, 0x30)?;
     let start = usize::try_from(signed_word(parent, 0x1e)?)?;
@@ -222,11 +244,45 @@ pub(crate) fn fifth_wheel(
         let record = region(global, first + child * 0x30, 0x30)?;
         let flags = u16::from_le_bytes(record[14..16].try_into()?);
         if flags & flag != 0 && word(record, 0x28)? == 0x3c74d344 {
-            let candidate = Vec3::new(
-                signed_word(record, 8)? as f32,
-                signed_word(record, 10)? as f32,
-                signed_word(record, 12)? as f32,
-            ) * 0.001;
+            let xyz = |r: &[u8], p| -> Result<Vec3> {
+                Ok(Vec3::new(signed_word(r, p)? as f32, signed_word(r, p + 2)? as f32,
+                    signed_word(r, p + 4)? as f32) * 0.001)
+            };
+            let q = Quat::from_xyzw(signed_word(record, 0)? as f32, signed_word(record, 2)? as f32,
+                signed_word(record, 4)? as f32, signed_word(record, 6)? as f32);
+            if q.length_squared() < 1. {
+                return Err("invalid fifth-wheel orientation".into());
+            }
+            let basis = q.normalize().conjugate();
+            let origin = xyz(parent, 0x18)?;
+            let marker = xyz(record, 0x18)?;
+            // The joint takes body-local +8 XYZ. The marker at +0x18 is
+            // already in model axes, including the rotated CMT socket.
+            if (origin + basis * xyz(record, 8)?).distance(marker) > 0.003 {
+                return Err("inconsistent fifth-wheel coordinate frames".into());
+            }
+            let first_stop = usize::try_from(signed_word(record, 0x1e)?)?;
+            let end_stop = first_stop + usize::from(record[0x16]);
+            if end_stop > count {
+                return Err("fifth-wheel stops outside model".into());
+            }
+            let mut stops = [(0, 0.); 2];
+            for i in first_stop..end_stop {
+                let stop = region(global, first + i * 0x30, 0x30)?;
+                let key = word(stop, 0x28)?;
+                let flags = signed_word(stop, 14)? as u16;
+                if flag == 0x800 && flags & 0x1000 != 0 {
+                    let slot = stops.iter_mut().find(|s| s.0 == 0).ok_or("too many trailer stops")?;
+                    *slot = (key, 0.);
+                } else if flag == 0x400 && flags & 0x300 != 0 {
+                    // 0x671f54 / 0x671fe9 -> 0x5cb5d0 -> 0x45ded0.
+                    let size = xyz(stop, 16)?;
+                    let ticks = crate::native_chase::native_atan(2. * size.y, size.x);
+                    let axis = usize::from(flags & 0x200 != 0);
+                    stops[axis] = (key, ticks as f32 * (std::f32::consts::TAU / 65536.));
+                }
+            }
+            let candidate = FifthWheel { origin, marker, basis, stops };
             if point.replace(candidate).is_some() {
                 return Err("ambiguous fifth-wheel child".into());
             }

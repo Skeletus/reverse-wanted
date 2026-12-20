@@ -275,6 +275,13 @@ pub fn parse_sector(bytes: &[u8], file_offset: usize) -> Result<CollisionGeometr
 #[cfg(test)]
 mod tests {
     use super::*;
+    fn installed_tracks() -> std::path::PathBuf {
+        std::env::var_os("NFS_MW_ROOT")
+            .map(std::path::PathBuf::from)
+            .unwrap_or_else(|| r"D:\NFS MW\Need for Speed Most Wanted 2005".into())
+            .join("TRACKS")
+    }
+
     #[test]
     fn rejects_truncated_chunk() {
         assert!(parse_sector(&[1, 184, 3, 0, 40, 0, 0, 0], 0).is_err());
@@ -287,9 +294,7 @@ mod tests {
     #[ignore = "requires installed original game"]
     fn original_sector_141() {
         use std::io::{Read, Seek, SeekFrom};
-        let mut f =
-            std::fs::File::open(r"D:\NFS MW\Need for Speed Most Wanted 2005\TRACKS\STREAML2RA.BUN")
-                .unwrap();
+        let mut f = std::fs::File::open(installed_tracks().join("STREAML2RA.BUN")).unwrap();
         f.seek(SeekFrom::Start(0x95d0800)).unwrap();
         let mut d = vec![0; 207200];
         f.read_exact(&mut d).unwrap();
@@ -321,7 +326,7 @@ mod tests {
     #[ignore = "requires installed original game"]
     fn original_rosewood_collision_inventory() {
         use std::io::{Read, Seek, SeekFrom};
-        let root = std::path::Path::new(r"D:\NFS MW\Need for Speed Most Wanted 2005\TRACKS");
+        let root = installed_tracks();
         let track = std::fs::read(root.join("L2RA.BUN")).unwrap();
         let mut f = std::fs::File::open(root.join("STREAML2RA.BUN")).unwrap();
         let directory =

@@ -1,17 +1,36 @@
 //! Installed FEng textures and geometry, composited after the world pass.
-//! Layout and animation are supplied by the recovered package adapter; this
-//! module neither manufactures artwork nor modifies simulated vehicle state.
+//! The pursuit instruments combine local geometry with the installed body font.
 use crate::{Result, Texture};
 use bytemuck::{Pod, Zeroable};
 use wgpu::util::DeviceExt;
+mod damage;
+mod heat;
+mod minimap;
+mod pursuit;
+pub use pursuit::race::{RaceHud, RaceRow};
+pub use pursuit::{ArrestAssets, OutcomeAssets, PursuitAssets, PursuitFont, PursuitPhase, PursuitState, INFRACTIONS};
+pub use heat::HeatAssets;
+pub use minimap::{MapAssets, MapCar, MapState, SupportIcons};
 
 #[derive(Clone, Copy, Debug, Default)]
 pub struct HudState {
+    pub race: Option<RaceHud>,
+    /// Fade all driving instruments together during a world moment.
+    pub cinematic: f32,
+    /// Range in metres and bearing right of vehicle forward in radians.
+    pub police_radar: Option<[f32; 2]>,
+    pub pursuit: Option<PursuitState>,
+    pub map: Option<MapState>,
+    /// Fractional player Heat. None hides the entire Heat widget.
+    pub heat: Option<f32>,
+    /// Damage from police impacts in free roam. A wreck is 1.0.
+    pub police_damage: Option<f32>,
+    pub time_seconds: f32,
     pub speed_mps: f32,
     pub rpm: f32,
     /// Logical gear: reverse -1, neutral 0, forward 1 and above.
     pub gear: i32,
-    /// Absent until a simulated nitrous reservoir exists.
+    /// Fraction left in the installed tank. Unequipped cars have no gauge.
     pub nitrous: Option<f32>,
 }
 
@@ -42,6 +61,12 @@ pub fn tachometer_degrees(rpm: f32, engine_range_rpm: f32) -> f32 {
 
 #[derive(Clone, Debug)]
 pub struct HudAssets {
+    pub arrest: std::sync::Arc<ArrestAssets>,
+    pub outcome: std::sync::Arc<OutcomeAssets>,
+    pub pursuit: std::sync::Arc<PursuitAssets>,
+    pub pursuit_font: PursuitFont,
+    pub map: Option<MapAssets>,
+    pub heat: Option<HeatAssets>,
     pub textures: Vec<Texture>,
     /// Original logical viewport; geometry is in its pixel coordinates.
     pub viewport: [f32; 2],
@@ -92,6 +117,7 @@ pub enum HudBinding {
 #[repr(C)]
 #[derive(Clone, Copy, Pod, Zeroable)]
 struct HudVertex {
+    mask: [f32; 3],
     position: [f32; 2],
     uv: [f32; 2],
     color: [f32; 4],
@@ -174,7 +200,44 @@ fn validate_assets(assets: &HudAssets) -> Result<()> {
         return Err("invalid HUD viewport".into());
     }
     let valid_index = |i: usize| i < assets.textures.len();
-    for element in &assets.elements {
+    if !valid_index(assets.pursuit_font.texture) {
+        return Err("invalid pursuit font atlas".into());
+    }
+    if !assets.pursuit.valid_indices(assets.textures.len())
+        || !assets.outcome.valid_indices(assets.textures.len())
+        || !assets.arrest.valid_indices(assets.textures.len()) {
+        return Err("invalid pursuit texture".into());
+    }
+    if let Some(map) = &assets.map {
+        if ![
+            map.atlas,
+            map.mask,
+            map.backing.texture,
+            map.player.texture,
+            map.cop.texture,
+        ]
+        .into_iter()
+        .all(valid_index)
+            || !map.span.is_finite()
+            || map.span <= 0.
+            || !map.origin.iter().all(|x| x.is_finite())
+        {
+            return Err("invalid minimap assets".into());
+        }
+    }
+    if let Some(heat) = &assets.heat {
+        if !valid_index(heat.mask) || heat.labels.is_empty() {
+            return Err("invalid Heat assets".into());
+        }
+    }
+    for element in assets
+        .elements
+        .iter()
+        .chain(assets.heat.iter().flat_map(HeatAssets::elements))
+        .chain(assets.map.iter().flat_map(|m| m.landmarks.iter().flatten()))
+        .chain(assets.map.as_ref().and_then(|m| m.support.as_ref()).into_iter().flat_map(|s|
+            [&s.helicopter, &s.rotor, &s.sight, &s.roadblock]))
+    {
         if !valid_index(element.texture)
             || !element
                 .positions
@@ -236,7 +299,10 @@ pub(crate) struct HudRenderer {
     groups: Vec<wgpu::BindGroup>,
     pipeline: wgpu::RenderPipeline,
     vertices: wgpu::Buffer,
-    draws: Vec<(usize, u32)>,
+    draws: Vec<(usize, usize, u32)>,
+    heat_animation: heat::Animation,
+    pursuit_animation: pursuit::Animation,
+    staging: Vec<HudVertex>,
 }
 
 impl HudRenderer {
@@ -275,7 +341,10 @@ impl HudRenderer {
             ..Default::default()
         });
         let mut groups = Vec::new();
-        for image in &assets.textures {
+        // Append the pursuit overlay without changing any package texture index.
+        let damage_texture = damage::texture();
+        let captions = pursuit::atlas();
+        for image in assets.textures.iter().chain([&damage_texture, &captions]) {
             if image.width == 0
                 || image.height == 0
                 || image.width > device.limits().max_texture_dimension_2d
@@ -330,7 +399,7 @@ impl HudRenderer {
         });
         let pipeline_layout = device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
             label: Some("HUD"),
-            bind_group_layouts: &[&layout],
+            bind_group_layouts: &[&layout, &layout],
             push_constant_ranges: &[],
         });
         let pipeline = device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
@@ -342,7 +411,7 @@ impl HudRenderer {
                 buffers: &[wgpu::VertexBufferLayout {
                     array_stride: std::mem::size_of::<HudVertex>() as u64,
                     step_mode: wgpu::VertexStepMode::Vertex,
-                    attributes: &wgpu::vertex_attr_array![0=>Float32x2,1=>Float32x2,2=>Float32x4],
+                    attributes: &wgpu::vertex_attr_array![3=>Float32x3,0=>Float32x2,1=>Float32x2,2=>Float32x4],
                 }],
             },
             fragment: Some(wgpu::FragmentState {
@@ -350,7 +419,7 @@ impl HudRenderer {
                 entry_point: "fs_main",
                 targets: &[Some(wgpu::ColorTargetState {
                     format,
-                    blend: Some(wgpu::BlendState::ALPHA_BLENDING),
+                    blend: Some(wgpu::BlendState::PREMULTIPLIED_ALPHA_BLENDING),
                     write_mask: wgpu::ColorWrites::ALL,
                 })],
             }),
@@ -363,7 +432,9 @@ impl HudRenderer {
             label: Some("HUD dynamic quads"),
             contents: &vec![
                 0_u8;
-                assets.elements.len().max(1) * 6 * std::mem::size_of::<HudVertex>()
+                (assets.elements.len() + minimap::MAX_QUADS + heat::MAX_QUADS + damage::MAX_QUADS + pursuit::MAX_QUADS + pursuit::race::MAX_QUADS + pursuit::nitrous::MAX_QUADS)
+                    * 6
+                    * std::mem::size_of::<HudVertex>()
             ],
             usage: wgpu::BufferUsages::VERTEX | wgpu::BufferUsages::COPY_DST,
         });
@@ -373,36 +444,121 @@ impl HudRenderer {
             pipeline,
             vertices,
             draws: Vec::new(),
+            heat_animation: heat::Animation::default(),
+            pursuit_animation: pursuit::Animation::default(),
+            staging: Vec::new(),
         })
     }
 
     pub(crate) fn update(&mut self, queue: &wgpu::Queue, size: [u32; 2], state: HudState) {
         self.draws.clear();
-        let mut vertices = Vec::with_capacity(self.assets.elements.len() * 6);
-        // Preserve the logical viewport's proportions and its bottom-right anchor.
+        let vertices = &mut self.staging;
+        vertices.clear();
+        let opacity = 1. - state.cinematic.clamp(0., 1.);
+        if opacity == 0. {
+            return;
+        }
+        // Both corners use the original viewport's height scale.
         let scale = size[1] as f32 / self.assets.viewport[1];
-        let offset = [size[0] as f32 - self.assets.viewport[0] * scale, 0.];
-        for element in &self.assets.elements {
-            let Some((texture, positions)) = resolve(element, state) else {
-                continue;
-            };
-            if texture >= self.groups.len() {
-                continue;
+        let right = size[0] as f32 - self.assets.viewport[0] * scale;
+        let map_mask = self.assets.map.as_ref().map_or(0, |m| m.mask);
+        let mut emit = |element: &HudElement,
+                        texture: usize,
+                        positions: [[f32; 2]; 4],
+                        left: bool,
+                        mask: [[f32; 3]; 4],
+                        mask_texture: usize| {
+            if self.draws.last().is_none_or(|&(t, m, _)| (t, m) != (texture, mask_texture)) {
+                self.draws.push((texture, mask_texture, vertices.len() as u32));
             }
-            self.draws.push((texture, vertices.len() as u32));
+            let mut color = element.color;
+            color[3] *= opacity;
+            if left {
+                // The original packed icon tints are display RGB. WGPU blends
+                // the decoded sRGB texture and vertex color in linear space.
+                for c in &mut color[..3] {
+                    if *c > 0. && *c < 1. {
+                        *c = if *c <= 0.04045 {
+                            *c / 12.92
+                        } else {
+                            ((*c + 0.055) / 1.055).powf(2.4)
+                        };
+                    }
+                }
+            }
             for i in [0, 1, 2, 0, 2, 3] {
                 vertices.push(HudVertex {
+                    mask: mask[i],
                     position: [
-                        (positions[i][0] * scale + offset[0]) / size[0] as f32 * 2. - 1.,
-                        1. - (positions[i][1] * scale + offset[1]) / size[1] as f32 * 2.,
+                        (positions[i][0] * scale + if left { 0. } else { right }) / size[0] as f32
+                            * 2.
+                            - 1.,
+                        1. - positions[i][1] * scale / size[1] as f32 * 2.,
                     ],
                     uv: element.uv[i],
-                    color: element.color,
+                    color,
                 });
             }
+        };
+        if !state.pursuit.is_some_and(|s| s.full_result(state.speed_mps)) {
+            if let (Some(map), Some(frame)) = (&self.assets.map, state.map) {
+                map.draw(frame, state.speed_mps, |e, mask| {
+                    emit(e, e.texture, e.positions, true, mask, map_mask)
+                });
+            }
+            if let Some(heat) = &self.assets.heat {
+                self.heat_animation.draw(heat, state, |e, mask| {
+                    emit(e, e.texture, e.positions, true, mask, heat.mask)
+                });
+            }
+            for element in &self.assets.elements {
+                if let Some((texture, positions)) = resolve(element, state) {
+                    if texture < self.groups.len() {
+                        emit(element, texture, positions, false, [[0.; 3]; 4], map_mask);
+                    }
+                }
+            }
+            if let Some(charge) = state.nitrous.filter(|x| x.is_finite()) {
+                let pivot = self.assets.elements.iter().find_map(|e| match e.binding {
+                    HudBinding::RpmRotation { pivot, .. } => Some(pivot),
+                    _ => None,
+                });
+                if let Some(pivot) = pivot {
+                    pursuit::nitrous::draw(
+                        pivot, charge, &self.assets.pursuit_font, self.assets.textures.len() + 1,
+                        |e| emit(e, e.texture, e.positions, false, [[0.; 3]; 4], map_mask),
+                    );
+                }
+            }
+        }
+        let viewport = [size[0] as f32 / scale, self.assets.viewport[1]];
+        self.pursuit_animation.draw(&self.assets.pursuit, &self.assets.pursuit_font, &state, viewport, |e, mask, index| {
+            emit(e, e.texture, e.positions, true, mask, index.unwrap_or(map_mask))
+        });
+        if let Some(pursuit) = &state.pursuit {
+            pursuit.draw(
+                &state,
+                viewport,
+                &self.assets.pursuit_font,
+                &self.assets.outcome,
+                &self.assets.arrest,
+                self.assets.textures.len() + 1,
+                |element| {
+                    emit(element, element.texture, element.positions, true, [[0.; 3]; 4], map_mask)
+                },
+            );
+        } else {
+            damage::draw(state, viewport, self.assets.textures.len(), |element| {
+                emit(element, element.texture, element.positions, true, [[0.; 3]; 4], map_mask)
+            });
+        }
+        if let Some(race) = &state.race {
+            race.draw(viewport, &self.assets.pursuit_font, self.assets.textures.len() + 1,
+                state.police_radar.is_some() || state.pursuit.is_some_and(|s| matches!(s.phase, PursuitPhase::Chase | PursuitPhase::Cooldown)),
+                |element| emit(element, element.texture, element.positions, true, [[0.; 3]; 4], map_mask));
         }
         if !vertices.is_empty() {
-            queue.write_buffer(&self.vertices, 0, bytemuck::cast_slice(&vertices));
+            queue.write_buffer(&self.vertices, 0, bytemuck::cast_slice(vertices));
         }
     }
     pub(crate) fn draw(&self, encoder: &mut wgpu::CommandEncoder, view: &wgpu::TextureView) {
@@ -425,9 +581,15 @@ impl HudRenderer {
         });
         pass.set_pipeline(&self.pipeline);
         pass.set_vertex_buffer(0, self.vertices.slice(..));
-        for &(texture, first) in &self.draws {
+        let mut current_mask = None;
+        for (index, &(texture, mask, first)) in self.draws.iter().enumerate() {
+            if current_mask != Some(mask) {
+                pass.set_bind_group(1, &self.groups[mask], &[]);
+                current_mask = Some(mask);
+            }
             pass.set_bind_group(0, &self.groups[texture], &[]);
-            pass.draw(first..first + 6, 0..1);
+            let end = self.draws.get(index + 1).map_or(self.staging.len() as u32, |next| next.2);
+            pass.draw(first..end, 0..1);
         }
     }
 }
@@ -510,11 +672,21 @@ mod tests {
     }
     #[test]
     fn invalid_dynamic_texture_references_fail_before_gpu_upload() {
-        let assets = HudAssets {
-            textures: vec![],
+        let mut assets = HudAssets {
+            arrest: Default::default(),
+            outcome: Default::default(),
+            pursuit: Default::default(),
+            pursuit_font: PursuitFont::new(0),
+            map: None,
+            heat: None,
+            textures: vec![pursuit::atlas()],
             viewport: [640., 480.],
             elements: vec![digit(0, false)],
         };
+        assert!(validate_assets(&assets).is_err());
+        assets.elements.clear();
+        assert!(validate_assets(&assets).is_ok());
+        assets.pursuit_font = PursuitFont::new(1);
         assert!(validate_assets(&assets).is_err());
     }
     #[test]

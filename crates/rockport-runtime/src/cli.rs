@@ -27,6 +27,7 @@ fn check_capture_path(root: &std::path::Path, dir: &std::path::Path) -> Result<(
 
 pub fn run() -> Result<(), Box<dyn Error>> {
     let mut root = std::env::var_os("NFS_MW_ROOT").map(PathBuf::from);
+    let mut environment = None;
     let mut options = nfsmw_render::Options {
         title: "BMW M3 GTR — Rockport 141 driving prototype".into(),
         width: 1280,
@@ -62,7 +63,7 @@ pub fn run() -> Result<(), Box<dyn Error>> {
     let mut camera_gpu: Option<PathBuf> = None;
     let mut framing_gpu: Option<PathBuf> = None;
     let mut transmission = None;
-    let mut chase_close = None;
+    let mut chase_camera = "close";
     // User confirmed close chase with installed WidescreenFix Scaling1 and
     // requested that recording's projection as the playable default.
     let mut recording_fov = true;
@@ -74,6 +75,11 @@ pub fn run() -> Result<(), Box<dyn Error>> {
     while let Some(arg) = args.next() {
         match arg.to_str() {
             Some("--game-root") => root = Some(args.next().ok_or("--game-root needs path")?.into()),
+            Some("--environment") => {
+                environment = Some(environment::Environment::parse(
+                    args.next().as_deref().and_then(|s| s.to_str()),
+                )?);
+            }
             Some("--capture-dir") => {
                 options.capture_dir = Some(args.next().ok_or("--capture-dir needs path")?.into())
             }
@@ -125,11 +131,12 @@ pub fn run() -> Result<(), Box<dyn Error>> {
                 };
             }
             Some("--chase-camera") => {
-                chase_close = Some(match args.next().as_deref().and_then(|s| s.to_str()) {
-                    Some("close") => true,
-                    Some("far") => false,
-                    _ => return Err("--chase-camera needs close or far".into()),
-                });
+                chase_camera = match args.next().as_deref().and_then(|s| s.to_str()) {
+                    Some("close") => "close",
+                    Some("far") => "far",
+                    Some("modern") => "modern",
+                    _ => return Err("--chase-camera needs close, far or modern".into()),
+                };
             }
             Some("--camera-scenarios") => {
                 camera_scenarios = Some(
@@ -260,13 +267,16 @@ pub fn run() -> Result<(), Box<dyn Error>> {
                 );
             }
             Some("--help") => {
-                println!("nfsmw-drive --game-root PATH [--rockport] [--transmission manual|automatic] [--chase-camera close|far] [--camera-projection original|recording] [--no-audio] [--capture-dir PATH] [--ground-neighbor-scenario DIR | --ground-contract-scenarios DIR | --ground-scenarios DIR | --audio-stems DIR | --audio-scenarios DIR | --audio-device-check DIR | --self-test | --validate-sim | --validate-route TSV | --handling-scenarios DIR | --low-speed-scenarios DIR | --roll-scenarios DIR | --roll-gpu-captures DIR | --manual-shift-scenarios DIR | --high-speed-scenarios DIR | --camera-scenarios DIR | --camera-gpu-captures DIR | --camera-framing-captures DIR]\nW/Up accelerate; S/Down brake then reverse; A/D or Left/Right steer; Q downshift/E upshift in manual mode; Space handbrake; R reset; F12 capture; Esc quit.\nInteractive driving defaults to vehicle audio, manual, close chase and recording-compatible FOV; existing scripted/validation fixtures default to automatic. Provisional handling for manual comparison. Interactive driving streams Rockport. --rockport enables full-map streaming for scripted runs; --rosewood is a compatibility alias. --rockport-validation DIR runs world coverage diagnostics.");
+                println!("--environment auto|current|remastered selects the world material pack. Auto uses a validated local pack when available.");
+                println!("nfsmw-drive --game-root PATH [--rockport] [--transmission manual|automatic] [--chase-camera close|far|modern] [--camera-projection original|recording] [--no-audio] [--capture-dir PATH] [--ground-neighbor-scenario DIR | --ground-contract-scenarios DIR | --ground-scenarios DIR | --audio-stems DIR | --audio-scenarios DIR | --audio-device-check DIR | --self-test | --validate-sim | --validate-route TSV | --handling-scenarios DIR | --low-speed-scenarios DIR | --roll-scenarios DIR | --roll-gpu-captures DIR | --manual-shift-scenarios DIR | --high-speed-scenarios DIR | --camera-scenarios DIR | --camera-gpu-captures DIR | --camera-framing-captures DIR]\nW/Up accelerate; S/Down brake then reverse; A/D or Left/Right steer; Q downshift/E upshift in manual mode; Space handbrake; C toggle Modern Chase Camera / Most Wanted 2005; J/L look left/right; K look backward; R reset; F12 capture; Esc pause/resume.\nInteractive driving defaults to vehicle audio, manual, close chase and recording-compatible FOV; existing scripted/validation fixtures default to automatic. Provisional handling for manual comparison. Interactive driving streams Rockport. --rockport enables full-map streaming for scripted runs; --rosewood is a compatibility alias. --rockport-validation DIR runs world coverage diagnostics.");
                 return Ok(());
             }
             _ => return Err(format!("unknown argument {}", arg.to_string_lossy()).into()),
         }
     }
     let root = root.ok_or("set NFS_MW_ROOT or pass --game-root")?;
+    options.weather_root = Some(root.clone());
+    environment::Environment::launch(environment)?;
     if let Some((checkpoints, destination)) = map_fidelity_checkpoints {
         check_capture_path(&root, &destination)?;
         return rockport_validation::fidelity_checkpoints(
@@ -362,41 +372,156 @@ pub fn run() -> Result<(), Box<dyn Error>> {
     if scripted && options.capture_dir.is_none() {
         return Err("--self-test needs --capture-dir".into());
     }
-    let (mut scene, mut driver, mut report) = drive::load(&root)?;
-    driver.set_recording_projection(recording_fov);
-    report.push_str(&format!(
-        "\nCamera projection: {}. Motion uses the recovered original camera in both modes.\n",
-        if recording_fov {
-            "recording WidescreenFix Scaling1"
-        } else {
-            "unmodified speed.exe"
-        }
-    ));
-    if let Some(close) = chase_close {
-        driver.select_chase_camera(&root, close)?;
-    }
     use nfsmw_vehicle::native_manual::TransmissionMode;
-    let mode = transmission.unwrap_or(if scripted || validate || route.is_some() {
-        TransmissionMode::Automatic
-    } else {
+    use rockport_desktop::driving::{run_loading, Loading};
+    let interactive = !scripted && !validate && route.is_none();
+    let streaming = interactive || rockport;
+    let mode = transmission.unwrap_or(if interactive {
         TransmissionMode::Manual
+    } else {
+        TransmissionMode::Automatic
     });
-    driver.vehicle.set_native_transmission_mode(mode);
-    report.push_str(&format!("\nTransmission mode: {mode:?}. Manual Q/E uses the recovered direct request; automatic overrides remain isolated.\n"));
-    if rockport || (!scripted && !validate && route.is_none()) {
-        driver.enable_rockport(&root, &mut scene)?;
+    if streaming {
         options.title = "BMW M3 GTR - Rockport free roam".into();
-        report.push_str("\nRockport streaming enabled; authored scenery inventory, bounded resident sector resources.\n");
     }
     options.title.push_str(match mode {
         TransmissionMode::Manual => " - Manual Q/E",
         TransmissionMode::Automatic => " - Automatic",
     });
-    println!("{report}");
-    if let Some(dir) = &options.capture_dir {
-        std::fs::create_dir_all(dir)?;
-        std::fs::write(dir.join("asset-report.txt"), &report)?;
+
+    // Interactive and diagnostic launches use the same preparation path.
+    // Count completed jobs, never elapsed time or estimated percentages.
+    let capture_dir = options.capture_dir.clone();
+    let asset_root = root.clone();
+    let worker_jobs = 9 + u32::from(cfg!(windows) && audio_enabled);
+    let prepare = move |loading: Option<&Loading>| -> nfsmw_render::Result<_> {
+        let root = asset_root.as_path();
+        let progress = |done, next| -> nfsmw_render::Result<()> {
+            if let Some(loading) = loading {
+                loading.progress(done, worker_jobs, next)?;
+            }
+            Ok(())
+        };
+        progress(0, "BMW M3 GTR")?;
+        let drive::LoadedWorld {
+            mut scene,
+            mut driver,
+            mut report,
+            rockport_loader,
+        } = drive::load_world_with_unit(
+            root,
+            None,
+            rockport_document::SceneKind::Rockport,
+            &[],
+            None,
+            None,
+            false,
+            &mut |job| {
+                use drive::Loaded;
+                match job {
+                    Loaded::Player(car) => {
+                        if let Some(loading) = loading {
+                            // Only vertex/index arrays need a transient copy.
+                            // Texture pixels are shared with the playable car.
+                            loading.preview(car.clone())?;
+                        }
+                        progress(1, "Rockport sectors")
+                    }
+                    Loaded::SectorIndex => progress(2, "Streets and collision"),
+                    Loaded::Streets => progress(3, "Vehicle dynamics"),
+                    Loaded::Handling => progress(4, "Scenery and effects"),
+                    Loaded::Props => progress(5, "Instruments and map"),
+                }
+            },
+        )?;
+        driver.set_recording_projection(recording_fov);
+        if chase_camera == "modern" {
+            driver.set_modern_chase(true);
+            report.push_str("\nModern Chase Camera with dynamic vertical FOV.\n");
+        } else {
+            if chase_camera == "far" {
+                driver.select_chase_camera(root, false)?;
+            }
+            let projection = if recording_fov { "recording WidescreenFix Scaling1" } else { "unmodified speed.exe" };
+            report.push_str(&format!("\nMost Wanted 2005 {chase_camera} chase, projection {projection}.\n"));
+        }
+        driver.vehicle.set_native_transmission_mode(mode);
+        report.push_str(&format!("\nTransmission mode: {mode:?}. Manual Q/E uses the recovered direct request; automatic overrides remain isolated.\n"));
+        if streaming {
+            progress(6, "Streaming world")?;
+            driver.enable_rockport_with_loader(
+                root,
+                &mut scene,
+                rockport_loader.ok_or("missing Rockport sector loader")?,
+            )?;
+            progress(7, "Traffic")?;
+            let mut traffic = crate::traffic_population::Settings::default();
+            if let Some(value) = std::env::var_os("NFS_MW_TRAFFIC_DENSITY") {
+                traffic.density = value.to_string_lossy().parse()?;
+            }
+            driver.configure_traffic(root, &mut scene, traffic)?;
+            if interactive {
+                progress(8, "Patrols and career")?;
+                driver.configure_ambient_police(root, &mut scene)?;
+                driver.open_pursuit_career();
+            }
+            report.push_str("\nRockport streaming enabled; authored scenery inventory, bounded resident sector resources.\n");
+        }
+        println!("{report}");
+        if let Some(dir) = &capture_dir {
+            std::fs::create_dir_all(dir)?;
+            std::fs::write(dir.join("asset-report.txt"), &report)?;
+        }
+        Ok((scene, driver))
+    };
+
+    // Keep replay, validation and benchmark clocks independent of the studio.
+    if interactive
+        && std::env::var_os("NFS_MW_PROFILE_FRAMES").is_none()
+        && std::env::var_os("NFS_MW_PROFILE_INPUT").is_none()
+    {
+        let start_audio = move |driver: &mut drive::Drive| {
+            // The first audio callback can run before the first driving frame.
+            driver.presentation_paused(true);
+            if audio_enabled {
+                if let Err(error) = driver.enable_audio(&root) {
+                    eprintln!("Vehicle audio could not start: {error}");
+                }
+            }
+        };
+        // CPAL's WASAPI stream can move with the driver. Keep sample-bank
+        // decoding and device initialization off the window thread.
+        #[cfg(windows)]
+        return run_loading(
+            options,
+            move |loading| {
+                let (scene, mut driver) = prepare(Some(&loading))?;
+                if audio_enabled {
+                    loading.progress(9, worker_jobs, "Vehicle audio")?;
+                }
+                start_audio(&mut driver);
+                loading.progress(worker_jobs, worker_jobs, "World ready")?;
+                Ok((scene, driver))
+            },
+            Ok,
+        );
+        // Other audio backends may require thread-local stream ownership.
+        #[cfg(not(windows))]
+        return run_loading(
+            options,
+            move |loading| {
+                let (scene, driver) = prepare(Some(&loading))?;
+                loading.progress(worker_jobs, worker_jobs, "World ready")?;
+                Ok((scene, driver.into_prepared()?))
+            },
+            move |prepared| {
+                let mut driver = prepared.activate();
+                start_audio(&mut driver);
+                Ok(driver)
+            },
+        );
     }
+    let (scene, mut driver) = prepare(None)?;
     if let Some(path) = route {
         let dir = options
             .capture_dir

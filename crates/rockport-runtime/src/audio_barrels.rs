@@ -257,6 +257,17 @@ impl PropContactAudio {
         self.selection
             .centered(profile, hit.point.to_array(), strength)
     }
+    pub(crate) fn prepare_traffic_impact(
+        &mut self, position: glam::Vec3, delta_speed: f32,
+    ) -> Result<Option<EnvironmentRequest>, String> {
+        // Generic installed metal impact row, pending the native chassis material selector.
+        let Some(profile) = self.profiles.get(&0xba404853) else {
+            return Ok(None);
+        };
+        let strength = profile.contact_strength(delta_speed, delta_speed, false, 1., 1.)?;
+        self.selection.centered(profile, position.to_array(), strength)
+    }
+
     pub(crate) fn prepare_world(
         &mut self,
         attribute: u32,

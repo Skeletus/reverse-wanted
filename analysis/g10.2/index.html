@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rockport • Terrain comparison</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101414;color:#eff3eb;font:15px/1.45 system-ui,sans-serif}
+main{width:min(1280px,94vw);margin:auto;padding:34px 0}
+header,footer,nav,.caption{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.tag,.label,dt{font:600 12px/1.3 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+.tag{color:#c0df8e} h1{font-size:clamp(26px,4vw,44px);line-height:1.1;letter-spacing:-.045em;margin:7px 0 12px}
+p,footer,dt{color:#abb7b3}p{margin:4px 0}
+a{color:#c0df8e;text-underline-offset:3px}
+nav{justify-content:start;gap:6px;margin:20px 0 12px}
+button{border:1px solid #3e4b46;background:transparent;color:inherit;cursor:pointer;padding:9px 13px;font:inherit;border-radius:6px}
+button:hover{border-color:#c0df8e}
+button[aria-pressed=true]{background:#c0df8e;color:#14210d;border-color:#c0df8e}
+#frame{aspect-ratio:16/9;position:relative;overflow:hidden;background:#212b29;--split:42%;border-radius:5px;touch-action:pan-y}
+img{width:100%;height:100%;display:block;position:absolute;object-fit:contain}
+#old{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.label{position:absolute;top:14px;padding:6px 9px;border-radius:4px;background:#0c1212de}
+#bar{position:absolute;left:var(--split);top:0;bottom:0;border-left:2px solid white;pointer-events:none}
+#bar:after{content:'‹  ›';position:absolute;top:50%;left:-21px;width:40px;line-height:40px;background:#16201ffc;text-align:center;font-size:21px;border:1px solid white;border-radius:100%}
+input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:ew-resize}
+#frame:focus-within{outline:2px solid #c0df8e;outline-offset:3px}
+.caption{margin:9px 0 21px;font-size:14px}
+dl{display:grid;grid-template-columns:repeat(4,1fr);margin:0;border-block:1px solid #36423f;padding:17px 0;gap:17px}
+dd{margin:5px 0 0;font:600 clamp(14px,1.65vw,21px) ui-monospace,monospace;letter-spacing:-.06em}
+dd span{color:#c0df8e}footer{margin-top:18px;font-size:13px}
+@media(max-width:830px){dl{grid-template-columns:repeat(2,1fr)}.label{top:6px;font-size:10px}main{padding:18px 0}button{font-size:13px;padding:8px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="tag">Rockport &nbsp; / &nbsp; G10.2</div><h1>Terrain &amp; rock formations</h1></div>
+<div><a href="reference-car.png">Car-level view</a> &nbsp; <a href="benchmarks.csv">Frame timings and memory</a> &nbsp; <a href="sectors.csv">605-sector audit</a></div></header>
+<p>Drag across the frame or use the arrow keys to compare the same view. Double-click to reset.</p>
+<nav aria-label="Capture locations" id="locations"></nav>
+<div id="frame">
+<img id="new" alt="Remastered terrain" draggable="false">
+<img id="old" alt="Original terrain" draggable="false">
+<div class="label" style="left:12px">Before</div><div class="label" style="right:12px">After</div>
+<div id="bar"></div>
+<input id="divider" type="range" min="0" max="100" value="42" aria-label="Percentage of original visible">
+</div>
+<div class="caption"><div id="meta" aria-live="polite"></div><div>Full resolution &nbsp; <a id="before">Before</a> &nbsp; <a id="after">After</a></div></div>
+<dl id="measures"></dl>
+<footer><span>RTX 5060 Laptop GPU · Vulkan · Balanced · 1280 × 720 · Synchronous offscreen draws</span><a href="README.md">Method and limitations</a></footer>
+</main>
+<script src="measurements.js"></script>
+<script>
+const byId = id => document.getElementById(id);
+const slider = byId('divider'), frame = byId('frame');
+function split(){frame.style.setProperty('--split',slider.value+'%')}
+slider.oninput=split;
+frame.ondblclick=()=>{slider.value=42;split()};
+const views={junction:['North Junction','Reference cliff · 15:30'],tunnel:['Highway 4','Tunnel approach · 15:00'],highlands:['Highlands','Exposed ridge · 15:48'],golf:['Golf course','Roadside cut · 13:00'],night:['After dark','North Junction · 20:30']};
+for(const [id,[name,caption]] of Object.entries(views)){
+    const button = document.createElement('button');
+    byId('locations').append(button);
+    button.textContent=name;
+    button.onclick=()=>{
+        for(const b of byId('locations').children) b.setAttribute('aria-pressed',String(b===button));
+        byId('new').src=byId('after').href='after/'+id+'.png';
+        byId('old').src=byId('before').href='before/'+id+'.png';
+        byId('meta').textContent=caption;
+        const rows = ['before','after'].map(build=>measurements.find(r=>r.Build===build && r.View===id));
+        byId('measures').replaceChildren();
+        for(const [metric,key,digits] of [['Scene triangles','Triangles',0],['GPU · ms','GPUms',3],['Dedicated · MiB','DedicatedMiB',2],['Frame · ms','FrameMs',2]]){
+            const labels=rows.map(r=>Number(r[key]).toLocaleString('en-US',{minimumFractionDigits:digits,maximumFractionDigits:digits}));
+            const term=document.createElement('dt'),value=document.createElement('dd'),pair=document.createElement('div');
+            term.textContent=metric;
+            value.innerHTML=labels[0]+' → <span>'+labels[1]+'</span>';
+            pair.append(term,value);
+            byId('measures').append(pair);
+        }
+    }
+}
+byId('locations').firstChild.click();
+</script>
+</body>
+</html>

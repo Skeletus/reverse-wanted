@@ -1,0 +1,21 @@
+GPU: AdapterInfo { name: "NVIDIA GeForce RTX 5060 Laptop GPU", vendor: 4318, device: 11609, device_type: DiscreteGpu, driver: "NVIDIA", driver_info: "621.47", backend: Vulkan }
+Capture: street-0030
+Scripted captures exercise renderer/simulation code; they do not inject OS input or establish original-game equivalence.
+Camera: Camera { target: Vec3(117.38806, 222.01518, -2048.199), yaw: -2.0584767, pitch: 0.0955104, distance: 5.2429996, limits: CameraLimits { near: 0.05, far: 1500.0, min_distance: 0.1, max_distance: 2000.0 }, vertical_fov_degrees: 50.438232, up: Vec3(-0.0078029246, 1.0, -0.0027210256), native_fov_turns: Some(14196), recording_fov: false }
+View-projection (column-major): [-0.5789728, 0.17762782, 0.87942517, 0.87939584, -0.0015483999, 2.1135907, -0.09536844, -0.095365256, 1.091236, 0.09724235, 0.4664578, 0.46644226, 2303.3767, -290.92892, 878.5308, 878.5515]
+Meshes: 70
+Triangles: 15840
+Resident meshes: 2862
+Visible meshes: 614
+Culled streamed meshes: 2248
+Visible triangles: 128418
+Outcrop instances: 0
+Outcrop draws: 0
+Outcrop triangles: 0
+Last render CPU wall time including surface wait/submission: 5.416 ms
+Resident streamed sectors: 31
+Streamed mesh count: 2792
+Streamed GPU payload bytes (excluding allocation overhead): 155051308
+Sector IDs: [141, 143, 146, 155, 169, 173, 175, 181, 183, 184, 185, 190, 193, 195, 196, 197, 199, 902, 905, 942, 943, 944, 945, 956, 960, 962, 1053, 1060, 1681, 1682, 1894]
+Pending upload sectors: 0
+Pending GPU plus CPU reserved bytes: 0

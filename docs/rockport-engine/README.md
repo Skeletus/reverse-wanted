@@ -1,5 +1,18 @@
 # Running Rockport Engine
 
+Open **Run Rockport Game.cmd** to launch the [standalone player](M12-STANDALONE.md).
+See [controls and settings](M12-SETTINGS.md) for driving, display and audio options.
+See [EA Trax and pursuit music](MUSIC.md) for the original music bank, playlist and verification.
+See [Garage, Car Lot and Performance](GARAGE.md) for car sales, Blacklist locks,
+Junkman markers, tuning controls and the standalone driving checks.
+
+[Rain and wet roads](WEATHER.md) covers the automatic forecast, editor controls,
+installation data and [matched gameplay recordings](../../analysis/weather/index.html).
+
+Use **Run Rockport Races.cmd** to open [Race Testing Grounds](M9-RACING.md)
+in the editor. To start a race directly, pass `--race race_bin_15/15_2_1_sprint`
+to `nfsmw-drive`. Use `--list-races` to see all locally available IDs.
+
 Use `Run Rockport Editor.cmd`, or:
 
 ```powershell
@@ -10,8 +23,19 @@ cargo run --offline -p nfsmw-drive -- --project 'D:\Projects\MyRockport'
 cargo run --offline -p nfsmw-drive -- --project 'D:\Projects\MyRockport' --validate-project
 ```
 
-Without `--project`, the standalone keeps the legacy command-line path. All launchers
+Outside project and race modes, the standalone keeps the legacy command-line path. All launchers
 invoke Cargo so an old executable is not silently used after source edits.
+
+For standalone free roam, run `cargo run --offline -p nfsmw-drive -- --rockport`.
+Press **C** while driving to switch between the selected Most Wanted 2005 profile
+and [Modern Chase Camera](../../analysis/modern-chase/refined/README.md). Start in Modern
+with `--chase-camera modern`. The default remains `close`, and `far` is also available.
+In editor Play mode, use the **Modern Chase Camera** checkbox.
+Press **Esc** during gameplay to open the [pause and loading studio](M12.1-STUDIO.md).
+Use **Q / E** to change sections and **Esc** to resume.
+
+See [Civilian motion, truck hitches and loads](M7.10-CIVILIAN-PHYSICS.md)
+for traffic behavior, installed-asset checks and daylight views of the rigs.
 
 In the editor, select a layer, choose a catalog asset / point / route / spawn tool
 and click visible world geometry. Right-drag looks around; WASD moves the free camera;

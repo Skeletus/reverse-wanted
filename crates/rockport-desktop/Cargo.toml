@@ -7,5 +7,7 @@ wgpu = "=0.19.4"
 pollster = "0.3"
 nfsmw-render = { path = "../nfsmw-render" }
 winit = "=0.29.15"
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.54", features = ["Gaming_Input", "Foundation_Collections"] }
 [lints]
 workspace = true

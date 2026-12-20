@@ -106,8 +106,8 @@ pub struct Contact {
 }
 
 #[derive(Clone, Copy)]
-struct Hit {
-    fraction: f32,
+pub(super) struct Hit {
+    pub(super) fraction: f32,
     normal: Vec3,
     depth: f32,
     rotated: bool,
@@ -128,15 +128,15 @@ fn sweep(center: Vec3, rotation: Quat, half: Vec3, delta: Vec3, t: Triangle) -> 
     if face.length_squared() < 1e-12 {
         return None;
     }
-    let mut axes = vec![Vec3::X, Vec3::Y, Vec3::Z, face.normalize()];
-    for edge in edges {
-        for axis in [Vec3::X, Vec3::Y, Vec3::Z] {
-            let cross = edge.cross(axis);
-            if cross.length_squared() > 1e-12 {
-                axes.push(cross.normalize());
-            }
-        }
-    }
+    let axes = [Vec3::X, Vec3::Y, Vec3::Z, face.normalize()]
+        .into_iter()
+        .chain(edges.into_iter().flat_map(|edge| {
+            [Vec3::X, Vec3::Y, Vec3::Z]
+                .into_iter()
+                .map(move |axis| edge.cross(axis))
+                .filter(|cross| cross.length_squared() > 1e-12)
+                .map(Vec3::normalize)
+        }));
     let mut entry = f32::NEG_INFINITY;
     let mut exit: f32 = 1.;
     let mut entry_normal = Vec3::ZERO;
@@ -293,7 +293,7 @@ fn roots(a: f32, b: f32, c: f32) -> Vec<f32> {
 
 /// Analytic translation CCD against triangle faces, finite edge cylinders and
 /// vertices. The union is the exact radius-offset of a finite triangle.
-fn sphere_sweep(center: Vec3, radius: f32, delta: Vec3, triangle: Triangle) -> Option<Hit> {
+pub(super) fn sphere_sweep(center: Vec3, radius: f32, delta: Vec3, triangle: Triangle) -> Option<Hit> {
     // Work relative to one source vertex. Subtracting two contact positions at
     // kilometre-scale world coordinates needlessly perturbs a face's normal.
     let center = center - triangle.a;
@@ -409,27 +409,34 @@ fn primitive_hit(
     primitive: Primitive,
     triangle: Triangle,
 ) -> Option<Hit> {
+    let (offset, radius) = match primitive {
+        Primitive::Box { center, half, .. } => (center, half.length()),
+        Primitive::Sphere { center, radius } => (center, radius),
+    };
+    // The narrow phase interpolates the child center between these endpoints.
+    // Reject remote faces before SAT or the angular bisection tests.
+    let start = center + rotation * offset;
+    let end = destination + destination_q * offset;
+    let extent = Vec3::splat(radius + SKIN);
+    let low = triangle.a.min(triangle.b).min(triangle.c);
+    let high = triangle.a.max(triangle.b).max(triangle.c);
+    if low.cmpgt(start.max(end) + extent).any() || high.cmplt(start.min(end) - extent).any() {
+        return None;
+    }
     let mut hit = match primitive {
         Primitive::Box {
-            center: local,
+            center: _,
             rotation: local_q,
             half,
         } => motion_hit(
-            center + rotation * local,
+            start,
             rotation * local_q,
-            destination + destination_q * local,
+            end,
             destination_q * local_q,
             half,
             triangle,
         ),
-        Primitive::Sphere {
-            center: local,
-            radius,
-        } => {
-            let start = center + rotation * local;
-            let end = destination + destination_q * local;
-            sphere_sweep(start, radius, end - start, triangle)
-        }
+        Primitive::Sphere { radius, .. } => sphere_sweep(start, radius, end - start, triangle),
     }?;
     // Child offsets rotate around the body origin. Interpolate body orientation
     // at the shared TOI, rather than treating each child as a separate body.
@@ -572,7 +579,7 @@ fn solve_velocities(body: &mut NativeRigidBody, contacts: &mut [Contact]) {
     }
 }
 
-fn solve(body: &mut NativeRigidBody, contacts: &mut [Contact]) {
+fn solve(body: &mut NativeRigidBody, contacts: &mut [Contact], padding: f32) {
     solve_velocities(body, contacts);
     // Split position correction: geometric displacement introduces no velocity
     // or kinetic energy. Iterate constraints rather than summing duplicate faces.
@@ -585,7 +592,7 @@ fn solve(body: &mut NativeRigidBody, contacts: &mut [Contact]) {
             // Leave a positive representable separation. Correcting only to
             // penetration == SKIN can round back to the same kilometre-scale
             // f32 pose and repeatedly report a zero-time hit while separating.
-            let deficit = (contact.penetration + SKIN - correction.dot(contact.normal)).max(0.);
+            let deficit = (contact.penetration + padding - correction.dot(contact.normal)).max(0.);
             correction += contact.normal * deficit;
             contact.position_correction += contact.normal * deficit;
         }
@@ -631,6 +638,18 @@ fn record_contacts(output: &mut Vec<Contact>, contacts: Vec<Contact>) {
 /// contact constraints after each increment. This retains tangential motion and
 /// integrates gravity/rotation coherently, without a velocity clamp or frozen
 /// pose with accumulating velocity. It is a provisional discrete fallback.
+fn new_penetration(
+    depth: f32,
+    initial: Option<(Vec3, Quat)>,
+    primitive: Primitive,
+    triangle: Triangle,
+) -> f32 {
+    if depth <= SKIN {
+        return depth;
+    }
+    let existing = initial.and_then(|(p, q)| primitive_hit(p, q, p, q, primitive, triangle));
+    (depth - existing.map_or(0., |h| h.depth)).max(0.)
+}
 fn advance_contact_manifold(
     body: &mut NativeRigidBody,
     primitives: &[Primitive],
@@ -638,6 +657,7 @@ fn advance_contact_manifold(
     triangles: &[CollisionTriangle],
     dt: f32,
     output: &mut Vec<Contact>,
+    initial: Option<(Vec3, Quat)>,
 ) {
     let all = primitives.iter().copied().chain(strip_proxy);
     let mut minimum = f32::INFINITY;
@@ -697,7 +717,12 @@ fn advance_contact_manifold(
                         owner: source.owner,
                         point,
                         normal: hit.normal,
-                        penetration: hit.depth,
+                        penetration: new_penetration(
+                            hit.depth,
+                            initial,
+                            *primitive,
+                            source.triangle,
+                        ),
                         relative_velocity: Vec3::ZERO,
                         normal_impulse: 0.,
                         tangent_impulse: Vec3::ZERO,
@@ -717,7 +742,7 @@ fn advance_contact_manifold(
             }
         }
         if !contacts.is_empty() {
-            solve(body, &mut contacts);
+            solve(body, &mut contacts, if initial.is_some() { 0. } else { SKIN });
             record_contacts(output, contacts);
         }
     }
@@ -758,9 +783,23 @@ pub fn resolve_compound(
     triangles: &[CollisionTriangle],
     dt: f32,
 ) -> Vec<Contact> {
-    resolve_impl(body, previous, primitives, None, triangles, dt, false)
+    resolve_impl(
+        body, previous, primitives, None, triangles, dt, false, false,
+    )
 }
 
+/// A route-driven compound may already straddle a wall when physics takes
+/// ownership. Constrain inward motion and correct penetration added by this
+/// tick, without translating the rig by the pre-existing overlap.
+pub fn resolve_traffic_obstacles(
+    body: &mut NativeRigidBody,
+    previous: &NativeRigidBody,
+    primitives: &[Primitive],
+    triangles: &[CollisionTriangle],
+    dt: f32,
+) -> Vec<Contact> {
+    resolve_impl(body, previous, primitives, None, triangles, dt, false, true)
+}
 /// Swept obstacle pass. Wall triangles carry bit31 in triangle_id and use
 /// the decoded compound. Explicitly authored strip colliders and dynamic prop
 /// bodies still use the box adapter. BMW terrain probes run separately.
@@ -784,6 +823,7 @@ pub fn resolve_world(
         triangles,
         dt,
         false,
+        false,
     )
 }
 
@@ -796,18 +836,47 @@ pub(crate) fn resolve_planar_prop(
     triangles: &[CollisionTriangle],
     dt: f32,
 ) -> Vec<Contact> {
-    resolve_impl(body, previous, primitives, None, triangles, dt, true)
+    resolve_impl(body, previous, primitives, None, triangles, dt, true, false)
 }
 
 /// BMW terrain pass modeled on 6ba510. Project each decoded chassis probe
 /// into the original strip's XZ footprint and resolve the selected plane.
 /// Terrain boundaries do not contribute lateral box/triangle separating axes.
-pub(crate) fn resolve_ground(
+pub fn resolve_ground(
     body: &mut NativeRigidBody,
     half_extents: Vec3,
     probes: &[Vec3],
     terrain: &[CollisionTriangle],
     dt: f32,
+) -> Vec<Contact> {
+    resolve_ground_inner(body, half_extents, probes, terrain, dt, None)
+}
+
+pub fn resolve_ground_from_previous(
+    body: &mut NativeRigidBody,
+    previous: &NativeRigidBody,
+    previous_rotation: Quat,
+    probes: &[Vec3],
+    terrain: &[CollisionTriangle],
+    dt: f32,
+) -> Vec<Contact> {
+    resolve_ground_inner(
+        body,
+        Vec3::ZERO,
+        probes,
+        terrain,
+        dt,
+        Some((Vec3::from(previous.position), previous_rotation)),
+    )
+}
+
+fn resolve_ground_inner(
+    body: &mut NativeRigidBody,
+    half_extents: Vec3,
+    probes: &[Vec3],
+    terrain: &[CollisionTriangle],
+    dt: f32,
+    previous: Option<(Vec3, Quat)>,
 ) -> Vec<Contact> {
     if terrain.is_empty() {
         return Vec::new();
@@ -828,14 +897,28 @@ pub(crate) fn resolve_ground(
         let Some((height, source)) = terrain
             .iter()
             .filter_map(|source| source.triangle.height(point).map(|y| (y, source)))
-            .filter(|(y, _)| *y < point.y + search_height + 1.)
+            .filter(|(y, face)| {
+                previous.map_or(*y < point.y + search_height + 1., |(p, q)| {
+                    let before = p + q * *local;
+                    let n = face.triangle.normal();
+                    (before.max(Vec3::new(before.x, p.y, before.z)) - face.triangle.a).dot(n)
+                        * n.y.signum()
+                        >= -0.02
+                })
+            })
             .max_by(|a, b| a.0.total_cmp(&b.0))
         else {
             continue;
         };
         let normal = source.triangle.normal();
         let normal = if normal.y < 0. { -normal } else { normal };
-        let penetration = (height - point.y) * normal.y;
+        let mut penetration = (height - point.y) * normal.y;
+        if let Some((p, q)) = previous {
+            // An authored route may start with a child inside a bank or curb.
+            // Enforce non-increasing depth, including its support impulse.
+            let prior_depth = (source.triangle.a - (p + q * *local)).dot(normal);
+            penetration -= (prior_depth - SKIN).max(0.);
+        }
         if penetration <= 1e-6 || contacts.iter().any(|c: &Contact| c.point == point) {
             continue;
         }
@@ -882,6 +965,7 @@ fn resolve_impl(
     triangles: &[CollisionTriangle],
     dt: f32,
     allow_planar: bool,
+    incremental_depth: bool,
 ) -> Vec<Contact> {
     if triangles.is_empty()
         || dt <= 0.
@@ -894,6 +978,12 @@ fn resolve_impl(
     {
         return Vec::new();
     }
+    let initial = incremental_depth.then(|| {
+        (
+            Vec3::from(previous.position),
+            Quat::from_array(previous.quaternion),
+        )
+    });
     let target = body.clone();
     let start_q = Quat::from_array(previous.quaternion);
     let end_q = Quat::from_array(target.quaternion);
@@ -1028,7 +1118,11 @@ fn resolve_impl(
                         owner: source.owner,
                         point,
                         normal: hit.normal,
-                        penetration: if separation > 0. { 0. } else { hit.depth },
+                        penetration: if separation > 0. {
+                            0.
+                        } else {
+                            new_penetration(hit.depth, initial, *primitive, source.triangle)
+                        },
                         relative_velocity: Vec3::ZERO,
                         normal_impulse: 0.,
                         tangent_impulse: Vec3::ZERO,
@@ -1046,7 +1140,7 @@ fn resolve_impl(
                     });
                 }
             }
-            solve(&mut working, &mut contacts);
+            solve(&mut working, &mut contacts, if initial.is_some() { 0. } else { SKIN });
             record_contacts(&mut output, contacts);
             remaining -= horizon * earliest;
             if remaining <= 1e-8 {
@@ -1061,6 +1155,7 @@ fn resolve_impl(
                 triangles,
                 remaining,
                 &mut output,
+                initial,
             );
         }
     }
@@ -1480,7 +1575,15 @@ mod tests {
         let mut b = body(origin + Vec3::Y * 0.999, Vec3::new(4., -0.1, 0.));
         let before = Vec3::from_array(b.position);
         let mut contacts = vec![];
-        advance_contact_manifold(&mut b, &[shape], None, &floor, 1. / 120., &mut contacts);
+        advance_contact_manifold(
+            &mut b,
+            &[shape],
+            None,
+            &floor,
+            1. / 120.,
+            &mut contacts,
+            None,
+        );
         assert!(b.position[0] > before.x + 0.02);
         assert!(b.position[1] >= origin.y + 0.999);
         assert!(b.velocity[1] > -0.02);

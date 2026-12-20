@@ -17,6 +17,9 @@ struct Executable(Vec<u8>);
 impl Executable {
     fn mapped(&self, va: u32, size: usize) -> Result<&[u8]> {
         let b = &self.0;
+        if b.starts_with(b"RPT1") {
+            return Ok(crate::player_tables::get(b, va, size)?);
+        }
         if b.get(..2) != Some(b"MZ") {
             return Err("original executable DOS header".into());
         }
@@ -101,6 +104,7 @@ impl HandlingProfile {
             controls: self.controls,
             differential: self.differential,
             front_drive_share: self.front_drive_share,
+            launch_assist: true,
             crank_rpm_ramp_upper: self.crank_rpm_ramp_upper,
             crank_ratio_boost: self.crank_ratio_boost,
             crank_reaction_factor: self.crank_reaction_factor,
@@ -108,6 +112,8 @@ impl HandlingProfile {
             automatic: self.automatic,
             induction: self.induction,
             player_steering: self.player_steering,
+            ai_steering: false,
+            performance: None,
             engine_speed_divisor: self.engine_speed_divisor,
             tire_mix_samples: self.tire_mix_samples,
             mapped_input: self.mapped_input,
@@ -311,7 +317,7 @@ pub(crate) fn read(
     attributes: &[u8],
     mode_c8: u16,
 ) -> Result<(HandlingProfile, String)> {
-    let exe = Executable(std::fs::read(root.join("speed.exe"))?);
+    let exe = Executable(crate::player_tables::read(root)?);
     // Fixed-profile sentinels supplement the SHA-bound investigation ledger.
     if exe.scalar(0x890960)? != 360. || exe.scalar(0x89096c)? != 1. {
         return Err("unsupported native executable physics profile".into());
@@ -459,12 +465,12 @@ pub(crate) fn read(
         0.,
     )?; //9377f4/f8 observed zero in runtime-force-globals/curve snapshots.
     let radius = |axle: usize| -> Result<f32> {
-        Ok(((scalar(tires, 0x28 + axle * 4)? as f64
-            * 0.01_f32 as f64
-            * scalar(tires, 0x40 + axle * 4)? as f64
-            * 0.002_f32 as f64)
-            + scalar(tires, 0x30 + axle * 4)? as f64 * unit_length as f64) as f32
-            * 0.5)
+        Ok(inputs::radius_from_dimensions(
+            scalar(tires, 0x28 + axle * 4)?,
+            scalar(tires, 0x40 + axle * 4)?,
+            scalar(tires, 0x30 + axle * 4)?,
+            unit_length,
+        ))
     };
     let radius = [radius(0)?, radius(0)?, radius(1)?, radius(1)?];
     let mapped = exe.mapped(0x8f8ee0, 20)?;

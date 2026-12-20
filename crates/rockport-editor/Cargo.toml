@@ -3,12 +3,14 @@ name = "rockport-editor"
 version = "0.1.0"
 edition.workspace = true
 [dependencies]
+rockport-media = { path = "../rockport-media" }
 rockport-runtime = { path = "../rockport-runtime" }
 rockport-assets = { path = "../rockport-assets" }
 rockport-world = { path = "../rockport-world" }
 rockport-document = { path = "../rockport-document" }
 rockport-desktop = { path = "../rockport-desktop" }
 nfsmw-render = { path = "../nfsmw-render" }
+nfsmw-formats = { path = "../nfsmw-formats" }
 glam = "0.27"
 wgpu = "=0.19.4"
 winit = "=0.29.15"

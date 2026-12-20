@@ -73,6 +73,7 @@ pub fn batches(
             texture_key: key,
             additive: texture.raw_blend == 2,
             mesh: Mesh {
+                environment: None,
                 name: format!("m63-original-particle-{key:08x}"),
                 vertices,
                 indices,

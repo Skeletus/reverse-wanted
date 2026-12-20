@@ -29,6 +29,13 @@ pub struct Diagnostics {
 }
 
 pub struct Realtime {
+    // Engine, road effects and scanner gain. Advance all sources while muted.
+    buses: [crate::MasterGain; 3],
+    gains: [f32; 3],
+    targets: [f32; 3],
+    scanner: crate::scanner::Receiver,
+    weather: crate::audio_weather::Weather,
+    traffic: Option<crate::traffic_audio::Renderer>,
     environment: Option<crate::audio_environment::EnvironmentRenderer>,
     environment_sender: Option<crate::audio_environment::EnvironmentSender>,
     pub mixer: Mixer,
@@ -44,7 +51,7 @@ pub struct Realtime {
     idle: f32,
     limiter: f32,
     skid_controller: crate::audio_skid::SkidController,
-    engine_bank: crate::audio_engine_bank::EngineBankController,
+    engine_bank: Option<crate::audio_engine_bank::EngineBankController>,
     tranny_bank: Option<crate::audio_tranny_bank::TrannyBankController>,
     pub last_tranny: [crate::audio_tranny_bank::TrannyBankVoice; 3],
     pub last_tranny_packet: [i32; 9],
@@ -71,10 +78,28 @@ impl Realtime {
         initial: State,
         diagnostics: Arc<Diagnostics>,
     ) -> Result<Self, String> {
-        let profile = audio_assets::load_bmw_profile(root)?;
+        Self::load_vehicle(root, sample_rate, mailbox, initial, diagnostics, None)
+    }
+
+    fn load_vehicle(
+        root: &Path,
+        sample_rate: u32,
+        mailbox: Arc<Mailbox>,
+        initial: State,
+        diagnostics: Arc<Diagnostics>,
+        sound: Option<crate::garage::EngineSound>,
+    ) -> Result<Self, String> {
+        let (profile, idle, limiter) = if let Some(sound) = sound {
+            (audio_assets::load_engine_profile(root, sound.node)?, sound.idle, sound.limiter)
+        } else {
+            let (engine, _) = crate::powertrain::read(
+                &std::fs::read(root.join("GLOBAL/ATTRIBUTES.BIN")).map_err(|e| e.to_string())?,
+            ).map_err(|e| e.to_string())?;
+            (audio_assets::load_bmw_profile(root)?, engine.rpm_min, engine.rpm_limit)
+        };
         let shifting = crate::audio_shift_assets::load(root)?;
         let source_description = format!(
-            "BMW base pvehicle4e085fb3 -> engineaudio{:08x} {}: acceleration={}, deceleration={}; enginebank={} ({} original samples, native eight-player AEMS graph active), sparse e3836473={} (device filtering isolated). Static installed reference; original resource-residency substitution is not emulated.",
+            "Player engineaudio{:08x} {}: acceleration={}, deceleration={}; enginebank={} ({} original samples), sparse e3836473={} (device filtering isolated). Static installed reference; original resource-residency substitution is not emulated.",
             profile.node, profile.name, profile.acceleration_file, profile.deceleration_file,
             profile.bank_file, profile.bank.len(), profile.sparse_e3836473);
         let source_description = format!(
@@ -83,17 +108,22 @@ impl Realtime {
         );
         let shift_controller =
             crate::audio_shift::ShiftController::new(shifting.profile, shifting.envelope_lut)?;
-        let (engine, _) = crate::powertrain::read(
-            &std::fs::read(root.join("GLOBAL/ATTRIBUTES.BIN")).map_err(|e| e.to_string())?,
-        )
-        .map_err(|e| e.to_string())?;
         let initial_profile = EngineProfile::new(profile.layout_words, profile.idle_accel_level)
             .and_then(|p| p.with_player_rpm_curve(profile.player_rpm_curve))
             .ok_or("invalid original player engine audio control profile")?;
-        let engine_bank = crate::audio_engine_bank::EngineBankController::new(
+        let engine_bank = match crate::audio_engine_bank::EngineBankController::new(
             &std::fs::read(root.join("SOUND/ENGINE").join(&profile.bank_file))
                 .map_err(|e| e.to_string())?,
-        )?;
+        ) {
+            Ok(controller) => Some(controller),
+            // Only CAR66's auxiliary graph is decoded. Retain the selected
+            // GIN voices, skid, scanner and environment buses on other cars.
+            Err(error) if sound.is_some() => {
+                eprintln!("{} auxiliary graph unavailable: {error}", profile.bank_file);
+                None
+            }
+            Err(error) => return Err(error),
+        };
         let bank_index = profile.layout_words[0x94 / 4] as i32;
         let engine_filter_cap = profile.sparse_e3836473 as i32;
         let skids = audio_assets::load_abk(&root.join("SOUND/SKIDS/SKID_BIG_MB.abk"))?;
@@ -129,6 +159,12 @@ impl Realtime {
                 }
             };
         Ok(Self {
+            buses: std::array::from_fn(|_| crate::MasterGain::new(1.)),
+            gains: [1.; 3],
+            targets: [1.; 3],
+            scanner: crate::scanner::Receiver::new(sample_rate),
+            weather: crate::audio_weather::Weather::load(root, sample_rate),
+            traffic: None,
             environment,
             environment_sender,
             mixer,
@@ -141,8 +177,8 @@ impl Realtime {
             control_time_seconds: 0.,
             last_shift: crate::audio_shift::ShiftOutput::default(),
             initial_profile,
-            idle: engine.rpm_min,
-            limiter: engine.rpm_limit,
+            idle,
+            limiter,
             skid_controller,
             engine_bank,
             tranny_bank,
@@ -362,7 +398,8 @@ impl Realtime {
                 sputter_q15: 0,        // Ordinary Engine+ec; special modulation remains isolated.
             },
         );
-        let voices = self.engine_bank.step(&self.last_engine_packet);
+        let Some(bank) = &mut self.engine_bank else { return };
+        let voices = bank.step(&self.last_engine_packet);
         for (index, voice) in voices.into_iter().enumerate() {
             let restart = voice.generation != self.last_engine_bank[index].generation;
             let command = crate::audio_bank_mix::Command {
@@ -388,6 +425,7 @@ impl Realtime {
 
 impl Render for Realtime {
     fn begin_buffer(&mut self) {
+        self.targets = self.buses.each_ref().map(crate::MasterGain::get);
         if let Some(state) = self.mailbox.read() {
             self.state = state;
         }
@@ -395,6 +433,12 @@ impl Render for Realtime {
             self.resetting = true;
         }
         self.mixer.paused(self.state.paused || self.resetting);
+        self.scanner.begin(self.resetting);
+        let grounded = self.state.wheels.iter().filter(|wheel| wheel.grounded).count() as f32 * 0.25;
+        self.weather.begin(self.state.paused, self.resetting, grounded);
+        if let Some(traffic) = &mut self.traffic {
+            traffic.begin_buffer(self.resetting);
+        }
         if let Some(environment) = &mut self.environment {
             environment.set_paused(self.state.paused || self.resetting);
             environment.begin_buffer();
@@ -422,7 +466,7 @@ impl Render for Realtime {
                 environment.set_paused(self.state.paused);
             }
             self.skid_controller.reset();
-            self.engine_bank.reset();
+            if let Some(bank) = &mut self.engine_bank { bank.reset(); }
             if let Some(controller) = &mut self.tranny_bank {
                 controller.reset();
             }
@@ -458,30 +502,51 @@ impl Render for Realtime {
             }
             self.skid_clock += 50;
         }
-        let mut pair = self.mixer.next_stereo();
+        let step = 200. / self.mixer.sample_rate as f32;
+        for (gain, target) in self.gains.iter_mut().zip(self.targets) {
+            *gain = target.clamp(*gain - step, *gain + step);
+        }
+        let [engine, effects, scanner] = self.gains;
+        let mut pair = self.mixer.next_stereo(engine, effects);
         if let Some(environment) = &mut self.environment {
             let effect = environment.next_stereo();
             if effect != [0.; 2] {
-                pair[0] += effect[0];
-                pair[1] += effect[1];
+                pair[0] += effect[0] * effects;
+                pair[1] += effect[1] * effects;
             }
         }
-        pair
+        if !self.state.paused && !self.resetting {
+            let voice = self.scanner.next() * scanner;
+            pair[0] += voice;
+            pair[1] += voice;
+            if let Some(traffic) = &mut self.traffic {
+                for (sample, effect) in pair.iter_mut().zip(traffic.next_stereo()) {
+                    *sample += effect * effects;
+                }
+            }
+        }
+        self.weather.mix(pair, effects)
     }
 }
 
 pub struct Audio {
+    buses: [crate::MasterGain; 3],
+    pub(crate) scanner: crate::scanner::Mailbox,
+    pub(crate) weather: crate::audio_weather::Mailbox,
+    traffic: Option<crate::traffic_audio::Mailbox>,
     spatial: crate::audio_environment::SpatialScene,
     environment_sender: Option<crate::audio_environment::EnvironmentSender>,
     glass_profile: Option<crate::audio_environment::GlassAudioProfile>,
     shrub_profile: Option<crate::audio_environment::GlassAudioProfile>,
     tree_profile: Option<crate::audio_environment::GlassAudioProfile>,
+    booth_profile: Option<crate::audio_environment::GlassAudioProfile>,
+    spray_profile: Option<crate::audio_environment::GlassAudioProfile>,
     wood_profile: Option<crate::audio_environment::GlassAudioProfile>,
     contact_profiles: Option<crate::audio_environment::PropContactAudio>,
     coin_release_profile: Option<crate::audio_environment::GlassAudioProfile>,
     barrel_release_profile: Option<crate::audio_environment::GlassAudioProfile>,
     mailbox: Arc<Mailbox>,
-    output: Output,
+    output: Option<Output>,
     diagnostics: Arc<Diagnostics>,
 }
 impl Audio {
@@ -493,31 +558,68 @@ impl Audio {
         initial: State,
         master: crate::audio_output::MasterGain,
     ) -> Result<Self, String> {
-        let mailbox = Arc::new(Mailbox::new(initial));
-        let diagnostics = Arc::new(Diagnostics::default());
-        let mut source_description = String::new();
-        let mut environment_sender = None;
+        Self::start_session(root, initial, master, false, None)
+    }
+    pub(crate) fn start_session(
+        root: &Path,
+        initial: State,
+        master: crate::audio_output::MasterGain,
+        traffic_enabled: bool,
+        sound: Option<crate::garage::EngineSound>,
+    ) -> Result<Self, String> {
+        let mut session = None;
         let output = Output::start_with_master(
             |rate| {
-                let renderer =
-                    Realtime::load(root, rate, mailbox.clone(), initial, diagnostics.clone())?;
-                source_description.clone_from(&renderer.source_description);
-                environment_sender = renderer.environment_sender.clone();
+                let (audio, renderer) = Self::session_mix(root, initial, rate, traffic_enabled, sound)?;
+                println!("{}", renderer.source_description);
+                session = Some(audio);
                 Ok(renderer)
             },
             master,
         )?;
-        println!("Vehicle audio: {}. Original BMW profile/player RPM Bezier, ordinary audio shifting, native dual-Ginsu, float-decoded CAR66 and original CAR_TRANNY; host control clock60Hz. Evidence and remaining dependencies: analysis/m5/vehicle-audio-whine-pass.md", output.description);
-        println!("{source_description}");
-        Ok(Self {
+        println!("Vehicle audio: {}. Installed player RPM profile, dual Ginsu, 60 Hz host control clock.", output.description);
+        let mut session = session.ok_or("Missing session mixer")?;
+        session.output = Some(output);
+        Ok(session)
+    }
+    // Both CPAL and fixed-step gameplay recordings consume this same graph.
+    pub(crate) fn session_mix(
+        root: &Path,
+        initial: State,
+        rate: u32,
+        traffic_enabled: bool,
+        sound: Option<crate::garage::EngineSound>,
+    ) -> Result<(Self, Realtime), String> {
+        let mailbox = Arc::new(Mailbox::new(initial));
+        let diagnostics = Arc::new(Diagnostics::default());
+        let mut renderer =
+            Realtime::load_vehicle(root, rate, mailbox.clone(), initial, diagnostics.clone(), sound)?;
+        if traffic_enabled {
+            renderer.traffic = crate::traffic_audio::Renderer::load(root, rate);
+        }
+        let audio = Self {
+            buses: renderer.buses.clone(),
+            scanner: renderer.scanner.mailbox.clone(),
+            weather: renderer.weather.mailbox.clone(),
+            traffic: renderer.traffic.as_ref().map(|traffic| traffic.mailbox.clone()),
             spatial: crate::audio_environment::SpatialScene::load(root),
-            environment_sender,
+            environment_sender: renderer.environment_sender.clone(),
             shrub_profile: crate::audio_environment::GlassAudioProfile::load_shrub_break(root, 1)
                 .map_err(|error| eprintln!("Original shrub break audio unavailable: {error}"))
                 .ok(),
             tree_profile: crate::audio_environment::GlassAudioProfile::load_tree_break(root, 1)
                 .map_err(|error| eprintln!("Original tree break audio unavailable: {error}"))
                 .ok(),
+            booth_profile: crate::audio_environment::GlassAudioProfile::load_street(
+                root, 0x454f8bb6,
+            )
+            .map_err(|e| eprintln!("booth sound: {e}"))
+            .ok(),
+            spray_profile: crate::audio_environment::GlassAudioProfile::load_street(
+                root, 0x69d9bab5,
+            )
+            .map_err(|e| eprintln!("spray sound: {e}"))
+            .ok(),
             wood_profile: crate::audio_environment::GlassAudioProfile::load_wood_impact(root, 1)
                 .map_err(|error| eprintln!("Original wood impact audio unavailable: {error}"))
                 .ok(),
@@ -544,9 +646,15 @@ impl Audio {
                     })
                     .ok(),
             mailbox,
-            output,
+            output: None,
             diagnostics,
-        })
+        };
+        Ok((audio, renderer))
+    }
+    pub(crate) fn set_submix(&self, engine: f32, effects: f32, scanner: f32) {
+        for (bus, level) in self.buses.iter().zip([engine, effects, scanner]) {
+            bus.set(level);
+        }
     }
     pub fn publish(&self, state: State) {
         self.mailbox.publish(state);
@@ -560,11 +668,25 @@ impl Audio {
             crate::audio_environment::BodyPose::find(bodies, id)
         });
     }
+    pub(crate) fn traffic_gain(&self, position: glam::Vec3) -> [f32; 2] {
+        self.spatial.world_gain(position)
+    }
+    pub(crate) fn publish_traffic(&self, frame: crate::traffic_audio::Frame) {
+        if let Some(traffic) = &self.traffic {
+            traffic.force_push(frame);
+        }
+    }
     pub fn reset_environment(&mut self) {
         if let Some(profile) = &mut self.shrub_profile {
             profile.reset();
         }
         if let Some(profile) = &mut self.tree_profile {
+            profile.reset();
+        }
+        for profile in [&mut self.booth_profile, &mut self.spray_profile]
+            .into_iter()
+            .flatten()
+        {
             profile.reset();
         }
         if let Some(profile) = &mut self.wood_profile {
@@ -583,6 +705,25 @@ impl Audio {
             profile.reset();
         }
     }
+    pub(crate) fn traffic_impact(&mut self, position: glam::Vec3, delta_speed: f32, id: usize) {
+        if !self.spatial.admits(position) {
+            return;
+        }
+        if let (Some(contacts), Some(sender)) =
+            (&mut self.contact_profiles, &self.environment_sender)
+        {
+            if let Ok(Some(request)) = contacts.prepare_traffic_impact(position, delta_speed) {
+                sender.publish_world(
+                    request,
+                    &mut self.spatial,
+                    None,
+                    Some(crate::audio_environment::Pair::World(
+                        (1u64 << 63) | id as u64,
+                    )),
+                );
+            }
+        }
+    }
     /// Sequence-dispatched glass or wood sound in the original single-band registry.
     pub(crate) fn named_impact(
         &mut self,
@@ -597,6 +738,8 @@ impl Audio {
         let profile = match name {
             "sfx_shrub_brk" => &mut self.shrub_profile,
             "sfx_tree_brk" => &mut self.tree_profile,
+            "sfx_tollbooth_brk" => &mut self.booth_profile,
+            "sfx_coin_spray" => &mut self.spray_profile,
             "sfx_glass_shatter" => &mut self.glass_profile,
             rockport_assets::wood_impact::EFFECT_NAME => &mut self.wood_profile,
             _ => return Err("unknown sequence impact sound".into()),
@@ -702,7 +845,10 @@ impl Audio {
     }
     pub fn telemetry(&self) -> String {
         let d = &self.diagnostics;
-        let s = &self.output.stats;
+        let Some(output) = &self.output else {
+            return format!("audio_offline_updates={}", d.updates.load(Ordering::Relaxed));
+        };
+        let s = &output.stats;
         format!("audio_buffers={},audio_frames={},audio_errors={},audio_callback_max_ns={},audio_deadline_overruns={},audio_clipped_samples={},audio_updates={},audio_mapped_rpm={},audio_accel_gain={},audio_decel_gain={},audio_grain_rejected={},audio_splices={},audio_invalid_commands={},audio_reported_rpm={}",
             s.buffers.load(Ordering::Relaxed),s.frames.load(Ordering::Relaxed),s.errors.load(Ordering::Relaxed),
             s.max_callback_ns.load(Ordering::Relaxed),s.deadline_overruns.load(Ordering::Relaxed),s.clipped_samples.load(Ordering::Relaxed),

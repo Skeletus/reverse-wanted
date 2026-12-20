@@ -12,19 +12,31 @@ pub struct Region {
     pub scene_ids: Vec<u32>,
 }
 impl Region {
+    /// Cheap conservative rejection before computing every edge distance.
+    pub fn near_bounds(&self, p: [f32; 2], margin: f32) -> bool {
+        (0..2).all(|i| p[i] >= self.bounds_min[i] - margin && p[i] <= self.bounds_max[i] + margin)
+    }
     pub fn contains(&self, p: [f32; 2]) -> bool {
-        if (0..2).any(|i| p[i] < self.bounds_min[i] || p[i] > self.bounds_max[i]) {
+        if !self.near_bounds(p, 0.) {
             return false;
         }
         let mut inside = false;
-        for (a, b) in self.points.iter().zip(self.points.iter().cycle().skip(1)) {
-            let dx = b[0] - a[0];
-            let dy = b[1] - a[1];
-            if (a[1] > p[1]) != (b[1] > p[1]) && p[0] < a[0] + (p[1] - a[1]) * dx / dy {
+        for x in self.crossings(p[1]) {
+            if p[0] < x {
                 inside = !inside;
             }
         }
         inside
+    }
+
+    /// Horizontal intersections with the same half-open edge convention for
+    /// individual point queries and rows of precipitation exclusion samples.
+    pub(crate) fn crossings(&self, y: f32) -> impl Iterator<Item = f32> + '_ {
+        self.points.iter().zip(self.points.iter().cycle().skip(1))
+            .filter_map(move |(a, b)| {
+                ((a[1] > y) != (b[1] > y))
+                    .then(|| a[0] + (y - a[1]) * (b[0] - a[0]) / (b[1] - a[1]))
+            })
     }
     /// Horizontal distance to the original polygon, zero inside. Streamers may
     /// use this for proximity without conflating scenery-package bounds with
@@ -194,7 +206,7 @@ impl WorldVisibility {
     /// Only polygons linked to lists participate; panorama polygons alone cannot
     /// override the road region. Outside coverage is explicit, never all scenes.
     pub fn select(&self, point: [f32; 2], previous: Option<u16>) -> Option<&Region> {
-        self.select_ordered(point, &previous.into_iter().collect::<Vec<_>>())
+        self.select_ordered(point, previous.as_slice())
     }
     /// Native containment follows the linked list's move-to-front history.
     /// The caller promotes a successful selection in its retained order.
@@ -216,6 +228,7 @@ impl WorldVisibility {
                 let (p, d) = self
                     .fallback_polygons
                     .iter()
+                    .filter(|p| p.near_bounds(point, 0.1))
                     .map(|p| (p, p.distance(point)))
                     .min_by(|(a, da), (b, db)| da.total_cmp(db).then(a.id.cmp(&b.id)))?;
                 (d < 0.1)

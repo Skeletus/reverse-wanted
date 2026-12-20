@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/rockport-desktop", "crates/rockport-editor", "crates/rockport-runtime", "crates/rockport-document", "crates/rockport-world", "crates/rockport-assets", "crates/nfsmw-formats", "crates/nfsmw-inspect", "crates/nfsmw-render", "crates/nfsmw-viewer", "crates/nfsmw-sector-viewer", "crates/nfsmw-vehicle", "crates/nfsmw-drive"]
+members = ["crates/rockport-game", "crates/rockport-media", "crates/rockport-desktop", "crates/rockport-editor", "crates/rockport-runtime", "crates/rockport-document", "crates/rockport-world", "crates/rockport-assets", "crates/nfsmw-formats", "crates/nfsmw-inspect", "crates/nfsmw-render", "crates/nfsmw-viewer", "crates/nfsmw-sector-viewer", "crates/nfsmw-vehicle", "crates/nfsmw-drive"]
 resolver = "2"
 
 [workspace.package]
@@ -35,3 +35,15 @@ opt-level = 2
 
 [profile.dev.package.rockport-runtime]
 opt-level = 2
+# Streaming source IDs and pack verification hash a large volume of immutable pixels.
+[profile.dev.package.sha2]
+opt-level = 3
+
+[profile.production]
+inherits = "release"
+opt-level = 3
+lto = "thin"
+codegen-units = 8
+debug = "line-tables-only"
+split-debuginfo = "packed"
+strip = "none" # MSVC emits a separate PDB, excluded by the player allowlist.

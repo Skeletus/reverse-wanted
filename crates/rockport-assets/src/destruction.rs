@@ -685,6 +685,8 @@ impl BarrelResources {
             {
                 (GLASS_ATTRIBUTE, 0xd6e6c98f, 20)
             }
+            (0x157f7079, 0xb5e8e9b5) => (0x1fee2f7e, crate::impact_fragments::SHELTER, 12),
+            (0xc434de72, 0x8a06adbc) => (0xa98d0cb7, crate::impact_fragments::BOOTH, 20),
             (0xa9f4a96f, 0x859f04aa) => (0x2ce93cea, 0x2ce93cea, 15),
             (0xc58ec13f, 0x72b5220a) => (0xe01b8839, 0x9b351a25, 15),
             _ => return Err("unsupported detach resource identity".into()),
@@ -716,6 +718,7 @@ impl BarrelResources {
                 solid_key,
                 collision_key,
             ));
+        let street = crate::impact_fragments::street_actions(sequence_key).is_some();
         let coin = !detach && uses_coin_release(attribute);
         let impact = sequence_key == crate::impact_fragments::SEQUENCE;
         let wood = crate::wood_impact::action_count(sequence_key).is_some();
@@ -804,6 +807,22 @@ impl BarrelResources {
                         } => continue,
                         _ => return Err("unrecognized thin prop action".into()),
                     }
+                }
+                if street {
+                    match action {
+                        ActionReference::Effect { words, .. } if words[4] == 0 => continue,
+                        ActionReference::Unsupported {
+                            type_key: 0x31bbbae2,
+                            payload,
+                        } if payload.len() == 48 => {
+                            let marker = word(payload, 4)?;
+                            if marker != 0 && !children.iter().any(|p| p.marker_key == marker) {
+                                continue;
+                            }
+                        }
+                        _ => {}
+                    }
+                    return Err("unsupported street object action".into());
                 }
                 if coin {
                     let marker = match action {
@@ -991,7 +1010,7 @@ impl BarrelResources {
                 }
                 // The source binding above checked all effect/explosion markers are nonzero.
                 sequence.entries.clone()
-            } else if (impact || thin) && fragment_profile.sequence_key == 0 {
+            } else if (impact || thin || street) && fragment_profile.sequence_key == 0 {
                 Vec::new()
             } else if impact {
                 return Err(
@@ -1017,6 +1036,9 @@ impl BarrelResources {
                 profile: fragment_profile,
                 sequence_entries,
             });
+        }
+        if street && (fragments.len() != 6 || fragments[5].resource.action_words[7] != 1) {
+            return Err("street furniture fragment binding mismatch".into());
         }
         if coin && (!fragments.is_empty() || !children.iter().any(|p|p.marker_key==0xa51326af)
             || actions.iter().filter(|a|matches!(a,ActionReference::Effect{words,..} if *words==[0xc1af4fdd,0x63530002,0xa51326af,0x3f800000,0,1,0,0])).count()!=1) {

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rockport · Vegetation library comparison</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#121716;color:#f5f2ea;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1280px,94vw);margin:3vh auto}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(20px,3vw,32px);font-weight:600;letter-spacing:-.04em;margin:0}small,footer{color:#b6c2bd;font-size:14px}
+nav{justify-content:flex-start;margin:16px 0;gap:6px}button,select{background:#232c29;border:1px solid #37413e;color:inherit;padding:7px 13px;border-radius:6px;cursor:pointer;font:inherit;font-size:14px}
+button:hover,button[aria-pressed=true]{background:#f1b369;color:#171b19}#stage{margin-left:auto}
+figure{--split:50%;margin:0;aspect-ratio:16/9;position:relative;overflow:hidden;touch-action:none;cursor:ew-resize;border-radius:6px;background:#202622}
+img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#old{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#divider{position:absolute;left:var(--split);width:2px;top:0;bottom:0;background:white;box-shadow:0 0 3px #000}
+#divider::after{content:'◀ ▶';font-size:12px;white-space:nowrap;position:absolute;top:50%;transform:translate(-47%,-50%);background:#fffffff0;color:#171b19;border-radius:18px;padding:8px}
+.tag{position:absolute;top:12px;background:#101310d9;padding:4px 10px;border-radius:4px;font-size:13px;user-select:none}#left{left:12px}#right{right:12px}
+input{width:100%;accent-color:#f1b369;margin:14px 0;cursor:ew-resize}a{color:#f1b369}p{margin:6px 0 16px;max-width:78ch}
+</style>
+<main>
+<header><h1>Rockport / Vegetation library</h1><small>Editor &amp; driving renderer &nbsp;·&nbsp; Matched cameras</small></header>
+<nav id="views" aria-label="View"></nav>
+<figure id="frame"><img id="current" alt="Updated engine capture"><img id="old" alt="Original engine capture"><div id="divider"></div><span class="tag" id="left">Before</span><span class="tag" id="right">After</span></figure>
+<input type="range" id="split" min="0" max="100" step="0.1" value="50" aria-label="Percentage of original view">
+<p id="note"></p>
+<footer><span>Drag across the frame or use the arrow keys on the slider.</span><span><a id="source">Original PNG</a> &nbsp; / &nbsp; <a id="result">Comparison PNG</a> &nbsp; / &nbsp; <a href="README.md">Test notes</a></span></footer>
+</main>
+<script>
+const byId=id=>document.getElementById(id);
+const views=[
+['curve','Curved hedge','Sector 144 · The replacement follows each bend. Look along the top and at the gaps between the new stems.'],
+['bank','Grassy bank','Sector 160 · Small blade clusters follow the slope under the tree. The original fence and landscape stay in place.'],
+['shrubs','Roadside shrubs','Sector 444 · The shrubs stand between the rocks. Their prop identities are preserved for movement and visibility.'],
+['forest','Forest','Sector 749 · A large forest bush is composed of neighboring crowns. The original crossed cards have been removed.'],
+['garden','Garden','Sector 849 · A grouped flowering bush beside the road. Look for the individual tips against the building.'],
+['hedge','Hedge close-up','Timed view · Look through the outer leaves at the branched interior.'],
+['field','Grass close-up','Clumps vary in height and hue. Grass material detail continues between them.'],
+['litter','Static leaves','The original flecks of autumn color remain on the asphalt. No loose leaves are spawned.'],
+['run-12','Driving','The car crosses the same strip of grass in both builds at 68.75 km/h.'],
+['street','Street','Timed view · The vehicle and street geometry use the same camera and projection.']
+];
+const frame=byId('frame'),slider=byId('split');
+function show(i){
+ const [name,title,note]=views[i];
+ document.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ byId('note').textContent=note;
+ byId('old').onload=()=>frame.style.aspectRatio=byId('old').naturalWidth+'/'+byId('old').naturalHeight;
+ byId('old').src=byId('source').href='before/'+name+'.png';
+ byId('current').src=byId('result').href='after/'+name+'.png';
+}
+views.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v[1];b.onclick=()=>show(i);byId('views').append(b)});
+slider.oninput=()=>frame.style.setProperty('--split',slider.value+'%');
+function drag(e){const r=frame.getBoundingClientRect();slider.value=100*(e.clientX-r.left)/r.width;slider.oninput()}
+frame.onpointerdown=e=>{frame.setPointerCapture(e.pointerId);drag(e)};
+frame.onpointermove=e=>{if(frame.hasPointerCapture(e.pointerId))drag(e)};
+show(0);
+</script>
+</html>

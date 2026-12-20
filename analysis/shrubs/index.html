@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rockport • Shrub comparison</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#eef0e7;background:#131913;font:15px/1.45 system-ui,sans-serif}
+main{max-width:min(1280px,94vw);margin:3vh auto}
+header,nav,footer,.caption{display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:space-between}
+h1{font-weight:550;letter-spacing:-.045em;line-height:1.12;font-size:clamp(26px,4vw,44px);margin:4px 0}
+small,b,dt{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em}
+small,a,dd span{color:#c2e490}a{text-underline-offset:3px}
+nav{justify-content:start;gap:6px;margin:18px 0 10px}
+button{font:inherit;color:inherit;background:transparent;border-radius:6px;border:1px solid #485445;padding:8px 13px;cursor:pointer}
+button:hover{border-color:#c2e490}
+button[aria-pressed=true]{background:#c2e490;color:#152111;border-color:transparent}
+#stage{position:relative;overflow:hidden;aspect-ratio:16/9;border-radius:6px;--cut:45%;background:#273326}
+img{position:absolute;inset:0;width:100%;height:100%}
+#old{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+b{position:absolute;top:12px;padding:5px 10px;border-radius:3px;background:#111610d9}
+#divider{position:absolute;top:0;bottom:0;left:var(--cut);border-left:2px solid white}
+#divider:after{content:'‹  ›';position:absolute;left:-22px;top:calc(50% - 22px);width:40px;text-align:center;font-size:23px;line-height:40px;border-radius:50%;border:1px solid white;background:#141912ec}
+input{position:absolute;inset:0;opacity:0;cursor:ew-resize;margin:0;width:100%;height:100%}
+#stage:focus-within{outline:2px solid #c2e490;outline-offset:3px}
+.caption,footer{font-size:14px;margin:10px 0;color:#bac4b7}
+dl{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid #405140;padding:14px 0;gap:14px}
+dt{color:#bac4b7}
+dd{margin:4px 0 0;font:500 clamp(15px,1.8vw,21px) ui-monospace,monospace;letter-spacing:-.055em}
+@media(max-width:780px){dl{grid-template-columns:repeat(2,1fr)}button{font-size:13px;padding:7px 9px}b{font-size:10px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><small>Rockport &nbsp; / &nbsp; Vegetation</small><h1>Roadside shrubs</h1></div>
+<div><a href="benchmarks.csv">Performance</a> &nbsp; <a href="sectors.csv">Sector inventory</a> &nbsp; <a href="README.md">Method</a></div></header>
+<nav aria-label="Locations">
+<button value="signs">Asylum Road</button><button value="roadside">Rocky verge</button>
+<button value="hedge">Hedge</button><button value="garden">Flowering shrubs</button>
+</nav>
+<div id="stage">
+<img id="revised" alt="Refined foliage" src="after/signs.png">
+<img id="old" alt="Earlier foliage" src="before/signs.png">
+<b style="left:12px">Before</b><b style="right:12px">After</b>
+<div id="divider"></div>
+<input id="cut" type="range" min="0" max="100" value="45" aria-label="Percentage of original image visible">
+</div>
+<div class="caption"><span id="note" aria-live="polite"></span>
+<span>Full resolution &nbsp; <a id="before">Before</a> &nbsp; <a id="after">After</a></span></div>
+<dl id="metrics"></dl>
+<footer><span>Drag the divider or focus it and use the arrow keys.</span><span>RTX 5060 Laptop GPU · Vulkan · Balanced · 1280 × 720 · 15:30</span></footer>
+</main>
+<script src="measurements.js"></script>
+<script>
+const id = key => document.getElementById(key)
+const notes = {
+ signs:'North Bay and Dunwich Village. Look at the hillside left of the gantry.',
+ roadside:'Watch the leaf size, forked branches and gaps between the canes.',
+ hedge:'Follow the outline against the stone wall and compare the lower branches.',
+ garden:'The individual flowering shrubs now follow the curb.'
+}
+const buttons = document.querySelectorAll('button')
+const count = r => +r.Near + +r.Mid + +r.Far
+const triangles = r => r.Near*(r.Build==='before'?3264:3126) + r.Mid*(r.Build==='before'?312:300) + r.Far*36
+for(const button of buttons) {
+ button.onclick=()=>{
+    const key=button.value
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+    id('revised').src=id('after').href='after/'+key+'.png'
+    id('old').src=id('before').href='before/'+key+'.png'
+    id('note').textContent=notes[key]
+    const rows=['before','after'].map(build=>measurements.find(r=>r.Build===build && r.View===key))
+    id('metrics').replaceChildren()
+    for(const [label,fn,digits] of [['Shrub instances',count,0],['Shrub triangles',triangles,0],['Mean GPU · ms',r=>+r.GPUms,3],['Mean frame · ms',r=>+r.FrameMs,2]]) {
+        const values=rows.map(r=>fn(r).toLocaleString('en-US',{minimumFractionDigits:digits,maximumFractionDigits:digits}))
+        const block=document.createElement('div')
+        block.innerHTML='<dt>'+label+'</dt><dd>'+values[0]+' → <span>'+values[1]+'</span></dd>'
+        id('metrics').append(block)
+    }
+ }
+}
+id('cut').oninput=()=>id('stage').style.setProperty('--cut',id('cut').value+'%')
+buttons[0].click()
+</script>
+</body>
+</html>

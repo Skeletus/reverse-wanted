@@ -17,9 +17,11 @@ fn every_playable_rockport_placement_publishes_restores_and_evicts() -> fixture:
     let mut loader = SectorLoader::new(&root)?;
     let sector_ids: Vec<_> = loader.streaming_inventory()?.iter().map(|s| s.id).collect();
     let mut placements = BTreeSet::new();
+    let mut supplemental = 0;
     let mut models = BTreeSet::new();
     let mut pairs = BTreeSet::new();
     let runtime = &mut drive.props;
+    assert_eq!(sector_ids.len(), 605);
     for sector in sector_ids {
         let sources = loader.load_prop_registrations(sector)?;
         if sources.is_empty() {
@@ -28,6 +30,9 @@ fn every_playable_rockport_placement_publishes_restores_and_evicts() -> fixture:
         let mut centers = BTreeMap::new();
         for source in &sources {
             let id = source.identity.registration_offset as u64;
+            supplemental += usize::from(
+                source.identity.registration_offset & rockport_assets::props::SCENERY_BODY_ID != 0,
+            );
             assert!(placements.insert(id), "duplicate registration {id}");
             centers.insert(
                 id,
@@ -63,15 +68,66 @@ fn every_playable_rockport_placement_publishes_restores_and_evicts() -> fixture:
         assert!(runtime.originals.is_empty() && runtime.bodies.is_empty());
     }
     println!(
-        "registered placements={} models={} pairs={}",
+        "placements={} supplemental={supplemental} models={} pairs={}",
         placements.len(),
         models.len(),
         pairs.len()
     );
+    assert_eq!(supplemental, 482);
     assert_eq!(
         (placements.len(), models.len(), pairs.len()),
-        (12_562, 210, 195)
+        (13_354, 213, 198)
     );
+    Ok(())
+}
+
+#[test]
+#[ignore = "requires installed street furniture and streamed Rockport sectors"]
+fn street_furniture_at_original_placements() -> fixture::Result<()> {
+    let root = std::path::PathBuf::from(std::env::var_os("NFS_MW_ROOT").unwrap());
+    let mut failures = Vec::new();
+    for (sector, registration, kmh, breaks) in [
+        (146, 159817472, 60., true),
+        (141, 157291264, 60., false),
+        (146, 159816896, 100., true),
+        (162, 169910000, 60., true),
+        (1608, 510196384, 60., false),
+    ] {
+        let mut f = fixture::load_registration(&root, sector, registration)?;
+        let id = registration as u64;
+        let start = f.drive.vehicle.state.position;
+        f.drive
+            .vehicle
+            .diagnostic_initial_motion(f.toward * (kmh / 3.6), Vec3::ZERO)?;
+        let mut hit = false;
+        let mut peak = 0f32;
+        for _ in 0..120 {
+            f.drive.step(DrivingInput::default(), FIXED_DT);
+            hit |= f
+                .drive
+                .props
+                .last_report
+                .impacts
+                .iter()
+                .any(|i| i.id == id && i.impulse > 0.);
+            let car = &f.drive.vehicle.state;
+            assert!(car.velocity.is_finite() && car.position.is_finite());
+            peak = peak.max(car.velocity.length() * 3.6);
+        }
+        let removed = !f.drive.props.bodies.iter().any(|b| b.id == id);
+        println!("{} sector={sector} registration={id} hit={hit} removed={removed} peak_kmh={peak} travel_m={}",f.source.model_name,start.distance(f.drive.vehicle.state.position));
+        if !hit || peak >= kmh + 10. || removed != breaks {
+            failures.push(registration);
+        }
+        f.drive.props.reset();
+        assert!(f
+            .drive
+            .props
+            .bodies
+            .iter()
+            .any(|b| b.id == id && b.body.velocity == [0.; 3]));
+    }
+    assert!(failures.is_empty(), "{failures:?}");
     Ok(())
 }
 
@@ -217,7 +273,7 @@ fn every_admitted_generic_resource_restores_original_pose_and_releases_residency
             }
         }
     }
-    assert_eq!(representatives.len(), 82);
+    assert_eq!(representatives.len(), 83);
     assert!(representatives
         .contains_key(&(0xae27_4928, rockport_assets::props::STRIPED_DRUM_COLLISION,)));
     for source in representatives.into_values() {

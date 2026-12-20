@@ -109,7 +109,6 @@ pub fn run(drive: &mut Drive, path: &Path, output: &Path) -> Result<(), Box<dyn 
         let target_speed = if error.abs() > 0.45 { 2. } else { 3. };
         drive.step(
             DrivingInput {
-                shift_delta: 0,
                 // Test controller uses full accelerator pulses to reach its
                 // target; partial-throttle creep is a separate M5 discrepancy.
                 throttle: if drive.vehicle.state.speed < target_speed {
@@ -124,6 +123,7 @@ pub fn run(drive: &mut Drive, path: &Path, output: &Path) -> Result<(), Box<dyn 
                 },
                 steering: (error * 2.).clamp(-1., 1.),
                 handbrake: false,
+                ..DrivingInput::default()
             },
             1. / 120.,
         );

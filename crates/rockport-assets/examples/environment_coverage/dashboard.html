@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rockport · Environment coverage</title>
+<style>
+:root{color-scheme:dark;--line:#303c42;--muted:#a6b9c0;--mint:#64e8be;--warn:#ffbb64}
+*{box-sizing:border-box}body{font:15px/1.55 system-ui,sans-serif;margin:0 auto;padding:4vw 5vw 5rem;max-width:1300px;color:#f1f7f8;background:#10181c}
+header{letter-spacing:.18em;color:var(--mint);text-transform:uppercase;font-size:.8rem;font-weight:700}h1{font-size:clamp(2rem,4vw,4rem);letter-spacing:-.04em;margin:.25em 0 0}
+h2{margin:2rem 0 .5rem;font-size:1.2rem}p{color:var(--muted);max-width:85ch;margin:.5rem 0 1.4rem}strong{color:white}a{color:var(--mint)}
+#metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;padding:1.4rem 0;border-block:1px solid var(--line)}
+#metrics b{display:block;font:600 1.75rem/1.3 ui-monospace,monospace}#metrics span{color:var(--muted)}
+table{border-collapse:collapse;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:.5rem .8rem;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:0}th{position:sticky;top:0;background:#17242a;font-size:.83rem;color:var(--muted)}
+td:last-child{width:30%}meter{width:calc(100% - 6em);min-width:80px;height:.9rem;accent-color:var(--mint);margin-right:1em}meter::-webkit-meter-optimum-value{background:var(--mint)}
+tr:hover{background:#223036}section{overflow:auto;max-height:30rem}input,select{background:#1d2a30;border:1px solid #44545a;color:white;font:inherit;padding:.4rem;margin:0 .75rem .6rem 0}
+.warning{color:var(--warn)}#rows{color:var(--muted)}footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem}
+</style>
+<header>Rockport / Environment audit</header>
+<h1>Citywide coverage</h1>
+<p id="lead"></p><div id="metrics"></div>
+<h2>Renderer assignments</h2>
+<p>Each row counts original draws before batching. An assignment records what the renderer selects when enabled. It does not verify finished art or guarantee that each camera sees the change.</p>
+<section id="treatments"></section>
+<h2>Rebuilt models</h2>
+<p>Counts show each matching placement of the installed GLB models before visibility culling. Each replacement retains the original pivot and gameplay ownership.</p>
+<section id="replacement_models"></section>
+<h2>Sector details</h2>
+<label>Sector <input id="query" type="search" placeholder="Find by ID" size="12"></label>
+<label>Show <select id="filter"><option value="all">All sectors</option><option value="gaps">Source draws remain</option><option value="missing">Missing images</option></select></label>
+<span id="rows"></span><section id="sectors"></section>
+<h2>Material roles</h2><section id="roles"></section>
+<h2>Source alpha policy</h2><section id="alpha"></section>
+<h2>Draws retaining the source treatment</h2>
+<p>These atlas names and keys identify every unassigned draw, including parked car surfaces and special effects. The same image can serve other draws that receive a treatment. Unresolved inputs retain their original lookup key.</p>
+<section id="source_atlases"></section>
+<h2>Image identity</h2><p id="images"></p>
+<h2>Excluded placements</h2><p id="excluded"></p>
+<footer><a href="coverage.json">Open the machine-readable summary</a></footer>
+<script type="application/json" id="data">__CENSUS__</script>
+<script>
+const report=JSON.parse(document.getElementById("data").textContent), el=id=>document.getElementById(id), fmt=n=>n.toLocaleString("en-US"), pct=t=>(100*t.assigned/t.draws).toFixed(1)+"%";
+const add=(parent,tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;parent.appendChild(e);return e};
+const total=report.totals, sectors=Object.entries(report.sectors);
+el("lead").textContent=fmt(total.assigned)+" of "+fmt(total.draws)+" submitted draws have a remaster assignment. "+fmt(total.draws-total.assigned)+" retain their source treatment.";
+for(const [label,n] of [["Sectors",sectors.length],["Catalog models",report.catalog_models],["Placements",report.placements],["Resolved solids",report.solids],["Source images",report.unique_images],["Assigned",pct(total)]]){
+ const cell=add(el("metrics"),"div");add(cell,"b",typeof n==="string"?n:fmt(n));add(cell,"span",label)
+}
+function table(id,label,entries){
+ const parent=el(id);parent.replaceChildren();const t=add(parent,"table"),h=add(add(t,"thead"),"tr"),b=add(t,"tbody");
+ for(const title of [label,"Draws","Assigned","Source","Missing images","Coverage"])add(h,"th",title);
+ for(const [name,r] of entries){const tr=add(b,"tr");add(tr,"td",name);
+ for(const n of [r.draws,r.assigned,r.draws-r.assigned,r.missing_images])add(tr,"td",fmt(n));
+ if(r.missing_images)tr.lastChild.className="warning";const cell=add(tr,"td"),bar=add(cell,"meter");bar.max=r.draws;bar.value=r.assigned;cell.append(pct(r))}
+}
+for(const [id,title] of [["treatments","Treatment"],["roles","Role"],["alpha","Alpha use"],["source_atlases","Atlas · key"],["replacement_models","Source model"]])table(id,title,Object.entries(report[id]).sort((a,b)=>b[1].draws-a[1].draws));
+function update(){const mode=el("filter").value, rows=sectors.filter(([id,s])=>id.includes(el("query").value.trim())&&(mode==="all"||(mode==="gaps"?s.assigned<s.draws:s.missing_images>0)));
+el("rows").textContent=fmt(rows.length)+(rows.length===1?" sector":" sectors");table("sectors","Disk sector",rows)}
+el("query").oninput=el("filter").onchange=update;update();
+el("images").textContent=fmt(report.atlas_keys)+" resolved atlas keys, "+fmt(report.atlas_variants)+" distinct key and image combinations. "+fmt(report.repeated_keys_with_different_images)+" keys resolve to more than one image. "+fmt(report.missing_keys)+" unresolved keys affect "+fmt(total.missing_images)+" draws. Source image counts use the original dimensions and SHA-256 of the decoded RGBA pixels before masking.";
+el("excluded").textContent=Object.entries(report.placements_without_draws).map(([reason,n])=>fmt(n)+" "+reason).join(" · ")+". Global packages outside the free-roam inventory include "+report.excluded_global_sectors.join(", ")+".";
+</script></html>

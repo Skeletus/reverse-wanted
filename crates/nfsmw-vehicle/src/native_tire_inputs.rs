@@ -128,6 +128,11 @@ pub fn surface_profile(layout: &[u8]) -> Result<(TireSurface, f32), &'static str
 }
 
 /// 69d970 constructor values; minimum_radius is native global890cd4.
+pub fn radius_from_dimensions(aspect_percent: f32, width_mm: f32, rim_inches: f32, inch_m: f32) -> f32 {
+    ((aspect_percent as f64 * 0.01_f32 as f64 * width_mm as f64 * 0.002_f32 as f64
+        + rim_inches as f64 * inch_m as f64) as f32) * 0.5
+}
+
 pub fn initialize_wheel(
     radius: f32,
     wheel_index: usize,

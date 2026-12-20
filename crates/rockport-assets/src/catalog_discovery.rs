@@ -2,9 +2,9 @@
 use super::{CatalogEntry, OriginalSource};
 use glam::{Mat3, Mat4, Vec3};
 use nfsmw_formats::scenery;
+use nfsmw_formats::pack::Reader as File;
 use std::{
     collections::BTreeMap,
-    fs::File,
     io::{Read, Seek, SeekFrom},
     path::Path,
 };
@@ -17,7 +17,7 @@ pub(super) fn discover(
     let _profile = nfsmw_render::profile::span("assets.catalog_discovery");
     let track = std::fs::read(root.join("TRACKS/L2RA.BUN"))?;
     let mut stream = File::open(root.join("TRACKS/STREAML2RA.BUN"))?;
-    let sections = scenery::directory(&track, stream.metadata()?.len() as usize)?;
+    let sections = scenery::directory(&track, stream.logical_len() as usize)?;
     let mut found = BTreeMap::<String, CatalogEntry>::new();
     let props = loader.prop_catalog();
     loader.clear_decoded_cache();
@@ -52,24 +52,7 @@ pub(super) fn discover(
                         .push((ordinal, placement));
                 }
                 for (model_index, model) in scene.models.iter().enumerate() {
-                    let hex_name = model
-                        .name
-                        .as_bytes()
-                        .iter()
-                        .map(|b| format!("{b:02x}"))
-                        .collect::<String>();
-                    let keys = model
-                        .keys
-                        .iter()
-                        .map(|v| format!("{v:08x}"))
-                        .collect::<Vec<_>>()
-                        .join(",");
-                    let tail = model.raw_tail[1..]
-                        .iter()
-                        .map(|v| format!("{v:08x}"))
-                        .collect::<Vec<_>>()
-                        .join(",");
-                    let id = format!("nfsmw-scenery/{hex_name}/{keys}/{tail}");
+                    let id = super::scenery_id(model);
                     let entry = found.entry(id.clone()).or_insert_with(|| {
                         catalog_entry(id, root, scene.section_id, model, &preview_cache)
                     });

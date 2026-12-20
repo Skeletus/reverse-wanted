@@ -632,11 +632,87 @@ pub fn step_with_vehicle_response(
     gravity_y: f32,
     response: CollisionResponse,
 ) -> StepReport {
+    step_or_contact(
+        props,
+        vehicle,
+        previous_vehicle,
+        primitives,
+        world,
+        dt,
+        Some(gravity_y),
+        response,
+        None,
+    )
+}
+
+/// Solve a second vehicle against props already integrated by the session.
+pub fn contact_stepped_props(
+    props: &mut [DynamicBody],
+    vehicle: &mut NativeRigidBody,
+    previous_vehicle: &NativeRigidBody,
+    primitives: &[Primitive],
+    world: &CollisionWorld,
+    dt: f32,
+) -> StepReport {
+    step_or_contact(
+        props,
+        vehicle,
+        previous_vehicle,
+        primitives,
+        world,
+        dt,
+        None,
+        CollisionResponse::default(),
+        None,
+    )
+}
+
+/// Reuse shape bounds across a group of vehicles contacting the same props.
+/// Each query still reads the current prop positions after earlier contacts.
+pub struct SteppedProps<'a> {
+    props: &'a mut [DynamicBody],
+    radii: &'a [f32],
+}
+
+impl<'a> SteppedProps<'a> {
+    pub fn new(props: &'a mut [DynamicBody], scratch: &'a mut Vec<f32>) -> Self {
+        scratch.clear();
+        scratch.extend(props.iter().map(DynamicBody::radius));
+        Self { props, radii: scratch }
+    }
+
+    pub fn contact(
+        &mut self,
+        vehicle: &mut NativeRigidBody,
+        previous_vehicle: &NativeRigidBody,
+        primitives: &[Primitive],
+        world: &CollisionWorld,
+        dt: f32,
+    ) -> StepReport {
+        step_or_contact(
+            self.props, vehicle, previous_vehicle, primitives, world, dt, None,
+            CollisionResponse::default(), Some(self.radii),
+        )
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
+fn step_or_contact(
+    props: &mut [DynamicBody],
+    vehicle: &mut NativeRigidBody,
+    previous_vehicle: &NativeRigidBody,
+    primitives: &[Primitive],
+    world: &CollisionWorld,
+    dt: f32,
+    gravity_y: Option<f32>,
+    response: CollisionResponse,
+    prop_radii: Option<&[f32]>,
+) -> StepReport {
     let mut report = StepReport::default();
     if !dt.is_finite()
         || dt <= 0.
         || dt > 1. / 30.
-        || !gravity_y.is_finite()
+        || gravity_y.is_some_and(|g| !g.is_finite())
         || !response.valid_for_inertia(vehicle.local_inertia)
         || !valid(vehicle)
         || !valid(previous_vehicle)
@@ -645,8 +721,6 @@ pub fn step_with_vehicle_response(
     {
         return report;
     }
-    let mut order: Vec<_> = (0..props.len()).collect();
-    order.sort_by_key(|&i| props[i].id);
     let a0 = Pose::of(previous_vehicle);
     let a1 = Pose::of(vehicle);
     let vehicle_radius = primitives
@@ -655,6 +729,18 @@ pub fn step_with_vehicle_response(
         .fold(0., f32::max);
     let swept_min = a0.p.min(a1.p);
     let swept_max = a0.p.max(a1.p);
+    let mut order: Vec<_> = (0..props.len())
+        .filter(|&i| {
+            if gravity_y.is_some() {
+                return true;
+            }
+            let prop = &props[i];
+            let position = Vec3::from(prop.body.position);
+            let radius = Vec3::splat(vehicle_radius + prop_radii.map_or_else(|| prop.radius(), |r| r[i]));
+            !position.cmpgt(swept_max + radius).any() && !position.cmplt(swept_min - radius).any()
+        })
+        .collect();
+    order.sort_by_key(|&i| props[i].id);
     let mut hits = Vec::new();
     for (slot, &i) in order.iter().enumerate() {
         let duplicate = (slot > 0 && props[order[slot - 1]].id == props[i].id)
@@ -681,7 +767,7 @@ pub fn step_with_vehicle_response(
         if prop.simple_body {
             // 684f10 applies gravity. Flags 8 and 0x200 advance position and
             // orientation; flags 1 and 2 suppress both rigid-body pair maps.
-            if prop.body.awake {
+            if let Some(gravity_y) = gravity_y.filter(|_| prop.body.awake) {
                 let mut velocity = Vec3::from(prop.body.velocity);
                 velocity.y += gravity_y * dt;
                 let next = b0.p + velocity * dt;
@@ -698,7 +784,9 @@ pub fn step_with_vehicle_response(
             }
             continue;
         }
-        if prop.body.awake && !prop.pin.is_some_and(|p| p.pinned) {
+        if let Some(gravity_y) =
+            gravity_y.filter(|_| prop.body.awake && !prop.pin.is_some_and(|p| p.pinned))
+        {
             let old = prop.body.clone();
             prop.body.forces = NativeForceAccumulator {
                 force: [0., gravity_y / prop.body.inverse_mass, 0.],
@@ -740,7 +828,7 @@ pub fn step_with_vehicle_response(
                 .extend(contacts.into_iter().map(|c| (prop.id, c)));
         }
         // Bound candidate work before the compound narrow phase.
-        let radius = Vec3::splat(vehicle_radius + prop.radius());
+        let radius = Vec3::splat(vehicle_radius + prop_radii.map_or_else(|| prop.radius(), |r| r[i]));
         let min = swept_min - radius;
         let max = swept_max + radius;
         let b1 = Pose::of(&prop.body);
@@ -849,7 +937,11 @@ pub fn step_with_vehicle_response(
         prop.body.quaternion = bp.q.to_array();
         prop.body.refresh_orientation();
         let at_impact = prop.body.clone();
-        let remaining = dt * (1. - hit.t);
+        let remaining = if gravity_y.is_some() {
+            dt * (1. - hit.t)
+        } else {
+            0.
+        };
         if remaining > 1e-8 && !pinned {
             prop.body.integrate(remaining);
             prop.body.forces = NativeForceAccumulator::default();
@@ -1188,6 +1280,32 @@ mod tests {
                 assert!(!repeat.impacts[0].released);
             }
         }
+    }
+    #[test]
+    fn civilian_pass_releases_pinned_prop_without_second_gravity_step() {
+        let (old, mut car, mut props) = fixture(20., 0.);
+        props[0].pin = Some(crate::native_prop_release::PinState {
+            pinned: true,
+            threshold: 150.,
+        });
+        props.push(cone(2, Vec3::X * 25.));
+        props[1].body.awake = true;
+        let untouched = props[1].body.position;
+        let mut cached_props = props.clone();
+        let mut cached_car = car.clone();
+        let report = contact_stepped_props(&mut props, &mut car, &old, &shape(), &empty(), DT);
+        let cached_report = SteppedProps::new(&mut cached_props, &mut Vec::new())
+            .contact(&mut cached_car, &old, &shape(), &empty(), DT);
+        assert_eq!(cached_report.broadphase_candidates, report.broadphase_candidates);
+        assert_eq!(cached_report.impacts.len(), report.impacts.len());
+        assert_eq!(cached_car.velocity, car.velocity);
+        assert_eq!(cached_car.angular_velocity, car.angular_velocity);
+        assert_eq!(cached_props[0].body.velocity, props[0].body.velocity);
+        assert_eq!(report.impacts.len(), 1);
+        assert!(report.impacts[0].released);
+        assert!(props[0].body.velocity[2] > 0.);
+        assert_eq!(props[1].body.position, untouched);
+        assert_eq!(props[1].body.velocity, [0.; 3]);
     }
     #[test]
     fn twenty_to_180_kmh_transfer_passive_momentum_without_wall_response() {
@@ -1580,3 +1698,6 @@ mod tests {
         assert!(props[0].body.position[1] < 10.);
     }
 }
+
+#[path = "vehicle_contact.rs"]
+pub mod vehicle_contact;

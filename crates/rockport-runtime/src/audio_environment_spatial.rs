@@ -49,12 +49,14 @@ impl MixTables {
     // PC lookup tables are contiguous in the supported speed.exe. Read just
     // these tables off the audio thread and reject unknown binary layouts.
     fn load(root: &std::path::Path) -> Result<Self, String> {
-        use std::io::{Read, Seek, SeekFrom};
-        let mut exe = std::fs::File::open(root.join("speed.exe")).map_err(|e| e.to_string())?;
-        let mut read_table = |offset, bytes: &mut [u8], fingerprint| -> Result<(), String> {
-            exe.seek(SeekFrom::Start(offset))
-                .and_then(|_| exe.read_exact(bytes))
-                .map_err(|e| e.to_string())?;
+        let tables = crate::player_tables::read(root).map_err(|e| e.to_string())?;
+        let read_table = |offset: u32, bytes: &mut [u8], fingerprint| -> Result<(), String> {
+            let source = if tables.starts_with(b"RPT1") {
+                crate::player_tables::get(&tables, offset, bytes.len())?
+            } else {
+                tables.get(offset as usize..offset as usize + bytes.len()).ok_or("short spatial table")?
+            };
+            bytes.copy_from_slice(source);
             let hash = bytes.iter().fold(0xcbf29ce484222325u64, |hash, byte| {
                 (hash ^ u64::from(*byte)).wrapping_mul(0x100000001b3)
             });
@@ -393,6 +395,17 @@ impl SpatialScene {
             i += 1;
         }
     }
+    pub(crate) fn world_gain(&self, position: Vec3) -> [f32; 2] {
+        if !self.admits(position) {
+            return [0.; 2];
+        }
+        let control = self.listener.control(
+            self.tables.as_ref().unwrap(), position, CollisionRoute::World,
+        );
+        STEREO[usize::from(control.azimuth >> 8)]
+            .map(|speaker| f32::from(control.gain) / 32767. * speaker)
+    }
+
     pub(crate) fn admits(&self, position: Vec3) -> bool {
         self.tables.is_some()
             && position.distance_squared(self.listener.position)

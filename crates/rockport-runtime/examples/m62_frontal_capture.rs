@@ -89,6 +89,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             .collect(),
     )?;
     scene.meshes.push(Mesh {
+        environment: None,
         name: "SYNTHETIC frontal impact wall; not original Rockport".into(),
         vertices: p
             .iter()

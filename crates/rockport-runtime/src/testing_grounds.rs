@@ -21,6 +21,7 @@ pub fn terrain() -> (Scene, Vec<Triangle>) {
         Triangle::new(corners[0], corners[2], corners[3]),
     ];
     let mesh = |name: &str, corners: [Vec3; 4], rgba: Vec<u8>, tiled: bool| Mesh {
+        environment: None,
         name: name.into(),
         vertices: corners
             .into_iter()
@@ -169,6 +170,20 @@ pub fn classification(entry: &CatalogEntry) -> &'static str {
             } else {
                 "Movable · original wood impact sound"
             }
+        }
+        Some(prop)
+            if prop.barrel.as_ref().is_some_and(|r| {
+                r.source.sequence_key == rockport_assets::impact_fragments::SHELTER
+            }) =>
+        {
+            "Bus shelter · six impact fragments"
+        }
+        Some(prop)
+            if prop.barrel.as_ref().is_some_and(|r| {
+                r.source.sequence_key == rockport_assets::impact_fragments::BOOTH
+            }) =>
+        {
+            "Telephone booth · six detach fragments"
         }
         Some(prop) if prop.barrel.is_some() => "Pinned barrel · original detach sequence",
         Some(prop) if prop.destruction.is_some() => "Breakable · provisional",

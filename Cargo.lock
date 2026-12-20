@@ -754,6 +754,9 @@ name = "cursor-icon"
 version = "1.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f27ae1dd37df86211c42e150270f82743308803d90a6f6e6651cd730d5e1732f"
+dependencies = [
+ "serde",
+]
 
 [[package]]
 name = "d3d12"
@@ -1823,6 +1826,13 @@ dependencies = [
 [[package]]
 name = "nfsmw-formats"
 version = "0.1.0"
+dependencies = [
+ "crc32fast",
+ "serde",
+ "serde_json",
+ "sha2",
+ "zstd",
+]
 
 [[package]]
 name = "nfsmw-inspect"
@@ -1835,10 +1845,15 @@ dependencies = [
 name = "nfsmw-render"
 version = "0.1.0"
 dependencies = [
+ "ab_glyph_rasterizer",
  "bytemuck",
  "glam 0.27.0",
  "image",
+ "nfsmw-formats",
  "pollster",
+ "serde",
+ "serde_json",
+ "sha2",
  "wgpu",
  "winit",
 ]
@@ -2345,9 +2360,13 @@ name = "rockport-assets"
 version = "0.1.0"
 dependencies = [
  "glam 0.27.0",
+ "image",
  "nfsmw-formats",
  "nfsmw-render",
  "nfsmw-vehicle",
+ "serde",
+ "serde_json",
+ "sha2",
 ]
 
 [[package]]
@@ -2357,6 +2376,7 @@ dependencies = [
  "nfsmw-render",
  "pollster",
  "wgpu",
+ "windows 0.54.0",
  "winit",
 ]
 
@@ -2378,17 +2398,55 @@ dependencies = [
  "egui-wgpu",
  "egui-winit",
  "glam 0.27.0",
+ "nfsmw-formats",
  "nfsmw-render",
  "pollster",
  "rockport-assets",
  "rockport-desktop",
  "rockport-document",
+ "rockport-media",
  "rockport-runtime",
  "rockport-world",
  "serde_json",
  "uuid",
  "wgpu",
  "winit",
+]
+
+[[package]]
+name = "rockport-game"
+version = "0.1.0"
+dependencies = [
+ "crossbeam-queue",
+ "egui",
+ "egui-wgpu",
+ "glam 0.27.0",
+ "nfsmw-formats",
+ "nfsmw-render",
+ "pollster",
+ "rockport-assets",
+ "rockport-desktop",
+ "rockport-document",
+ "rockport-media",
+ "rockport-runtime",
+ "serde",
+ "serde_json",
+ "sha2",
+ "uuid",
+ "wgpu",
+ "winit",
+]
+
+[[package]]
+name = "rockport-media"
+version = "0.1.0"
+dependencies = [
+ "egui",
+ "glam 0.27.0",
+ "nfsmw-formats",
+ "nfsmw-render",
+ "rockport-runtime",
+ "uuid",
 ]
 
 [[package]]
@@ -2402,12 +2460,16 @@ dependencies = [
  "nfsmw-formats",
  "nfsmw-render",
  "nfsmw-vehicle",
+ "pollster",
  "rockport-assets",
  "rockport-desktop",
  "rockport-document",
  "rockport-world",
+ "serde",
  "serde_json",
+ "sha2",
  "uuid",
+ "winit",
 ]
 
 [[package]]
@@ -3752,6 +3814,7 @@ dependencies = [
  "redox_syscall 0.3.5",
  "rustix 0.38.44",
  "sctk-adwaita",
+ "serde",
  "smithay-client-toolkit 0.18.1",
  "smol_str",
  "unicode-segmentation",
@@ -3970,3 +4033,31 @@ name = "zmij"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
+
+[[package]]
+name = "zstd"
+version = "0.13.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b04655dc7bf4abd8ebe23dac6bef20fceea52a29ad19e37a4101b3951d7e8b45"
+dependencies = [
+ "zstd-safe",
+]
+
+[[package]]
+name = "zstd-safe"
+version = "7.4.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "df2575690b2a3eccad509fe7898cdde32a5afca06a06449ff4dcfb318c7b7281"
+dependencies = [
+ "zstd-sys",
+]
+
+[[package]]
+name = "zstd-sys"
+version = "2.2.0+zstd.1.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c3f4089cda6dda4dc43c43dd9f8964140064fd2f752f3da46c3a483c3c175160"
+dependencies = [
+ "cc",
+ "pkg-config",
+]

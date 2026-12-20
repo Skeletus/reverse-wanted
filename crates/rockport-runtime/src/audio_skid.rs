@@ -572,9 +572,10 @@ mod tests {
     #[test]
     #[ignore = "Requires installed original SKID bank"]
     fn installed_graph_silence_slip_and_reset() {
-        let bytes =
-            std::fs::read("D:/NFS MW/Need for Speed Most Wanted 2005/SOUND/SKIDS/SKID_BIG_MB.abk")
-                .unwrap();
+        let root = std::env::var_os("NFS_MW_ROOT")
+            .map(std::path::PathBuf::from)
+            .unwrap_or_else(|| "D:/NFS MW/Need for Speed Most Wanted 2005".into());
+        let bytes = std::fs::read(root.join("SOUND/SKIDS/SKID_BIG_MB.abk")).unwrap();
         let mut controller = SkidController::new(&bytes).unwrap();
         let mut packet = [0; 22];
         packet[0] = 32767;

@@ -1,0 +1,112 @@
+----- signs before -----
+GPU: AdapterInfo { name: "NVIDIA GeForce RTX 5060 Laptop GPU", vendor: 4318, device: 11609, device_type: DiscreteGpu, driver: "NVIDIA", driver_info: "621.47", backend: Vulkan }
+Camera: Camera { target: Vec3(3377.25, 89.48, -2002.92), yaw: -0.6943618, pitch: -0.06345975, distance: 6.780504, limits: CameraLimits { near: 0.05, far: 1500.0, min_distance: 0.1, max_distance: 2000.0 }, vertical_fov_degrees: 50.438232, up: Vec3(0.0, 1.0, 0.0), native_fov_turns: None, recording_fov: false }
+View-projection (column-major): [0.91780424, -0.086162955, 0.6386284, 0.6386071, 0.0, 2.1189952, 0.06341927, 0.06341715, 0.7642516, 0.10347473, -0.76694095, -0.7669154, -1568.9197, 308.63776, -3691.873, -3691.6997]
+Resident streamed sectors: 36
+Sector IDs: [190, 195, 197, 448, 450, 470, 1565, 1581, 1591, 1592, 1596, 1597, 1604, 1608, 1641, 1642, 1643, 1648, 1650, 1651, 1652, 1657, 1741, 1744, 1752, 1762, 1799, 1831, 1856, 1857, 1859, 1871, 1888, 1891, 1894, 1897]
+Pending upload sectors: 0
+Pending GPU plus CPU reserved bytes: 0
+Vehicle position=3376.0000/87.6318/-2002.0000,yaw=-1.75500
+instances [grass near, mid, far, shrub near, mid, far]=[0, 0, 627, 0, 14, 1472] bent=0
+Frame frames=698 mean_ms=8.602 median_ms=8.492 p95_ms=11.763 fps=116.25
+GPU frames=698 mean_ms=1.021 median_ms=1.020 p95_ms=1.045
+CPU encode_ms=5.308 median_ms=5.266 p95_ms=7.464
+
+----- signs after -----
+GPU: AdapterInfo { name: "NVIDIA GeForce RTX 5060 Laptop GPU", vendor: 4318, device: 11609, device_type: DiscreteGpu, driver: "NVIDIA", driver_info: "621.47", backend: Vulkan }
+Camera: Camera { target: Vec3(3377.25, 89.48, -2002.92), yaw: -0.6943618, pitch: -0.06345975, distance: 6.780504, limits: CameraLimits { near: 0.05, far: 1500.0, min_distance: 0.1, max_distance: 2000.0 }, vertical_fov_degrees: 50.438232, up: Vec3(0.0, 1.0, 0.0), native_fov_turns: None, recording_fov: false }
+View-projection (column-major): [0.91780424, -0.086162955, 0.6386284, 0.6386071, 0.0, 2.1189952, 0.06341927, 0.06341715, 0.7642516, 0.10347473, -0.76694095, -0.7669154, -1568.9197, 308.63776, -3691.873, -3691.6997]
+Resident streamed sectors: 36
+Sector IDs: [190, 195, 197, 448, 450, 470, 1565, 1581, 1591, 1592, 1596, 1597, 1604, 1608, 1641, 1642, 1643, 1648, 1650, 1651, 1652, 1657, 1741, 1744, 1752, 1762, 1799, 1831, 1856, 1857, 1859, 1871, 1888, 1891, 1894, 1897]
+Pending upload sectors: 0
+Pending GPU plus CPU reserved bytes: 0
+Vehicle position=3376.0000/87.6318/-2002.0000,yaw=-1.75500
+instances [grass near, mid, far, shrub near, mid, far]=[0, 0, 627, 0, 0, 342] bent=0
+Frame frames=734 mean_ms=8.183 median_ms=7.924 p95_ms=11.740 fps=122.21
+GPU frames=734 mean_ms=0.881 median_ms=0.880 p95_ms=0.897
+CPU encode_ms=5.082 median_ms=4.919 p95_ms=7.359
+
+----- roadside before -----
+GPU: AdapterInfo { name: "NVIDIA GeForce RTX 5060 Laptop GPU", vendor: 4318, device: 11609, device_type: DiscreteGpu, driver: "NVIDIA", driver_info: "621.47", backend: Vulkan }
+Camera: Camera { target: Vec3(2070.9, 90.37, -184.0), yaw: 0.027797695, pitch: 0.06377631, distance: 3.6087341, limits: CameraLimits { near: 0.05, far: 1500.0, min_distance: 0.1, max_distance: 2000.0 }, vertical_fov_degrees: 50.438232, up: Vec3(0.0, 1.0, 0.0), native_fov_turns: None, recording_fov: false }
+View-projection (column-major): [1.1938773, -0.0037611688, -0.027738536, -0.02773761, 0.0, 2.1189523, -0.06373521, -0.06373308, -0.033195592, -0.1352702, -0.99761474, -0.9975814, -2478.5088, -208.59044, -116.798775, -116.74487]
+Resident streamed sectors: 32
+Sector IDs: [190, 195, 256, 257, 349, 385, 386, 390, 392, 405, 426, 433, 442, 443, 444, 445, 446, 447, 454, 461, 466, 467, 468, 472, 473, 1245, 1541, 1542, 1551, 1554, 1683, 2067]
+Pending upload sectors: 0
+Pending GPU plus CPU reserved bytes: 0
+Vehicle position=2070.0000/90.0346/-177.0000,yaw=0.28000
+instances [grass near, mid, far, shrub near, mid, far]=[600, 2043, 3622, 16, 40, 118] bent=0
+Frame frames=629 mean_ms=9.547 median_ms=9.216 p95_ms=13.274 fps=104.75
+GPU frames=629 mean_ms=1.550 median_ms=1.547 p95_ms=1.584
+CPU encode_ms=5.803 median_ms=5.529 p95_ms=8.545
+
+----- roadside after -----
+GPU: AdapterInfo { name: "NVIDIA GeForce RTX 5060 Laptop GPU", vendor: 4318, device: 11609, device_type: DiscreteGpu, driver: "NVIDIA", driver_info: "621.47", backend: Vulkan }
+Camera: Camera { target: Vec3(2070.9, 90.37, -184.0), yaw: 0.027797695, pitch: 0.06377631, distance: 3.6087341, limits: CameraLimits { near: 0.05, far: 1500.0, min_distance: 0.1, max_distance: 2000.0 }, vertical_fov_degrees: 50.438232, up: Vec3(0.0, 1.0, 0.0), native_fov_turns: None, recording_fov: false }
+View-projection (column-major): [1.1938773, -0.0037611688, -0.027738536, -0.02773761, 0.0, 2.1189523, -0.06373521, -0.06373308, -0.033195592, -0.1352702, -0.99761474, -0.9975814, -2478.5088, -208.59044, -116.798775, -116.74487]
+Resident streamed sectors: 32
+Sector IDs: [190, 195, 256, 257, 349, 385, 386, 390, 392, 405, 426, 433, 442, 443, 444, 445, 446, 447, 454, 461, 466, 467, 468, 472, 473, 1245, 1541, 1542, 1551, 1554, 1683, 2067]
+Pending upload sectors: 0
+Pending GPU plus CPU reserved bytes: 0
+Vehicle position=2070.0000/90.0346/-177.0000,yaw=0.28000
+instances [grass near, mid, far, shrub near, mid, far]=[600, 2043, 3622, 3, 6, 100] bent=0
+Frame frames=646 mean_ms=9.296 median_ms=9.075 p95_ms=12.590 fps=107.58
+GPU frames=646 mean_ms=1.425 median_ms=1.420 p95_ms=1.463
+CPU encode_ms=5.671 median_ms=5.478 p95_ms=8.189
+
+----- hedge before -----
+GPU: AdapterInfo { name: "NVIDIA GeForce RTX 5060 Laptop GPU", vendor: 4318, device: 11609, device_type: DiscreteGpu, driver: "NVIDIA", driver_info: "621.47", backend: Vulkan }
+Camera: Camera { target: Vec3(643.0, 165.46, -2648.0), yaw: -0.5880026, pitch: 0.13779622, distance: 3.640055, limits: CameraLimits { near: 0.05, far: 1500.0, min_distance: 0.1, max_distance: 2000.0 }, vertical_fov_degrees: 50.438232, up: Vec3(0.0, 1.0, 0.0), native_fov_turns: None, recording_fov: false }
+View-projection (column-major): [0.9937499, 0.16178021, 0.5494606, 0.54944223, 0.0, 2.1031427, -0.13736515, -0.13736056, 0.66249996, -0.2426703, -0.82419086, -0.8241633, 1115.3187, -1094.6016, -2509.442, -2509.308]
+Resident streamed sectors: 25
+Sector IDs: [141, 142, 143, 144, 145, 146, 158, 160, 162, 163, 164, 165, 168, 169, 170, 187, 198, 199, 759, 772, 846, 848, 849, 862, 1052]
+Pending upload sectors: 0
+Pending GPU plus CPU reserved bytes: 0
+Vehicle position=598.0000/165.7939/-2679.0000,yaw=1.20000
+instances [grass near, mid, far, shrub near, mid, far]=[639, 1142, 82, 24, 0, 252] bent=0
+Frame frames=769 mean_ms=7.808 median_ms=7.502 p95_ms=11.059 fps=128.07
+GPU frames=769 mean_ms=1.211 median_ms=1.208 p95_ms=1.237
+CPU encode_ms=4.812 median_ms=4.559 p95_ms=7.144
+
+----- hedge after -----
+GPU: AdapterInfo { name: "NVIDIA GeForce RTX 5060 Laptop GPU", vendor: 4318, device: 11609, device_type: DiscreteGpu, driver: "NVIDIA", driver_info: "621.47", backend: Vulkan }
+Camera: Camera { target: Vec3(643.0, 165.46, -2648.0), yaw: -0.5880026, pitch: 0.13779622, distance: 3.640055, limits: CameraLimits { near: 0.05, far: 1500.0, min_distance: 0.1, max_distance: 2000.0 }, vertical_fov_degrees: 50.438232, up: Vec3(0.0, 1.0, 0.0), native_fov_turns: None, recording_fov: false }
+View-projection (column-major): [0.9937499, 0.16178021, 0.5494606, 0.54944223, 0.0, 2.1031427, -0.13736515, -0.13736056, 0.66249996, -0.2426703, -0.82419086, -0.8241633, 1115.3187, -1094.6016, -2509.442, -2509.308]
+Resident streamed sectors: 25
+Sector IDs: [141, 142, 143, 144, 145, 146, 158, 160, 162, 163, 164, 165, 168, 169, 170, 187, 198, 199, 759, 772, 846, 848, 849, 862, 1052]
+Pending upload sectors: 0
+Pending GPU plus CPU reserved bytes: 0
+Vehicle position=598.0000/165.7939/-2679.0000,yaw=1.20000
+instances [grass near, mid, far, shrub near, mid, far]=[639, 1142, 82, 23, 0, 242] bent=0
+Frame frames=764 mean_ms=7.857 median_ms=7.442 p95_ms=11.609 fps=127.28
+GPU frames=764 mean_ms=1.118 median_ms=1.117 p95_ms=1.140
+CPU encode_ms=4.887 median_ms=4.556 p95_ms=7.704
+
+----- garden before -----
+GPU: AdapterInfo { name: "NVIDIA GeForce RTX 5060 Laptop GPU", vendor: 4318, device: 11609, device_type: DiscreteGpu, driver: "NVIDIA", driver_info: "621.47", backend: Vulkan }
+Camera: Camera { target: Vec3(361.5, 183.6, -2912.8), yaw: -0.5667292, pitch: 0.29767078, distance: 6.819091, limits: CameraLimits { near: 0.05, far: 1500.0, min_distance: 0.1, max_distance: 2000.0 }, vertical_fov_degrees: 50.438232, up: Vec3(0.0, 1.0, 0.0), native_fov_turns: None, recording_fov: false }
+View-projection (column-major): [1.0076176, 0.3343352, 0.513282, 0.5132649, 0.0, 2.0298922, -0.293304, -0.29329422, 0.6412112, -0.5253839, -0.806586, -0.8065591, 1503.4664, -2023.8885, -2474.3552, -2474.2227]
+Resident streamed sectors: 31
+Sector IDs: [141, 142, 143, 158, 160, 162, 163, 164, 168, 169, 170, 185, 187, 198, 199, 772, 802, 842, 848, 849, 862, 942, 1002, 1010, 1041, 1042, 1049, 1050, 1051, 1052, 1998]
+Pending upload sectors: 0
+Pending GPU plus CPU reserved bytes: 0
+Vehicle position=339.0000/179.1533/-2835.0000,yaw=-1.30000
+instances [grass near, mid, far, shrub near, mid, far]=[301, 1212, 1548, 35, 27, 210] bent=0
+Frame frames=862 mean_ms=6.968 median_ms=6.662 p95_ms=9.957 fps=143.51
+GPU frames=862 mean_ms=1.274 median_ms=1.276 p95_ms=1.303
+CPU encode_ms=4.078 median_ms=3.902 p95_ms=6.116
+
+----- garden after -----
+GPU: AdapterInfo { name: "NVIDIA GeForce RTX 5060 Laptop GPU", vendor: 4318, device: 11609, device_type: DiscreteGpu, driver: "NVIDIA", driver_info: "621.47", backend: Vulkan }
+Camera: Camera { target: Vec3(361.5, 183.6, -2912.8), yaw: -0.5667292, pitch: 0.29767078, distance: 6.819091, limits: CameraLimits { near: 0.05, far: 1500.0, min_distance: 0.1, max_distance: 2000.0 }, vertical_fov_degrees: 50.438232, up: Vec3(0.0, 1.0, 0.0), native_fov_turns: None, recording_fov: false }
+View-projection (column-major): [1.0076176, 0.3343352, 0.513282, 0.5132649, 0.0, 2.0298922, -0.293304, -0.29329422, 0.6412112, -0.5253839, -0.806586, -0.8065591, 1503.4664, -2023.8885, -2474.3552, -2474.2227]
+Resident streamed sectors: 31
+Sector IDs: [141, 142, 143, 158, 160, 162, 163, 164, 168, 169, 170, 185, 187, 198, 199, 772, 802, 842, 848, 849, 862, 942, 1002, 1010, 1041, 1042, 1049, 1050, 1051, 1052, 1998]
+Pending upload sectors: 0
+Pending GPU plus CPU reserved bytes: 0
+Vehicle position=339.0000/179.1533/-2835.0000,yaw=-1.30000
+instances [grass near, mid, far, shrub near, mid, far]=[301, 1212, 1548, 8, 7, 210] bent=0
+Frame frames=876 mean_ms=6.848 median_ms=6.559 p95_ms=9.527 fps=146.03
+GPU frames=876 mean_ms=1.065 median_ms=1.063 p95_ms=1.091
+CPU encode_ms=4.187 median_ms=4.026 p95_ms=6.127
+

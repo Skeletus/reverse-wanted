@@ -183,6 +183,9 @@ pub(crate) fn read(bytes: &[u8]) -> Result<(CameraProfiles, String)> {
 }
 
 fn mapped_executable(bytes: &[u8], address: u32, size: usize) -> Result<&[u8]> {
+    if bytes.starts_with(b"RPT1") {
+        return Ok(crate::player_tables::get(bytes, address, size)?);
+    }
     if bytes.len() > 128 * 1024 * 1024 || bytes.get(..2) != Some(b"MZ") {
         return Err("unsupported camera executable image".into());
     }

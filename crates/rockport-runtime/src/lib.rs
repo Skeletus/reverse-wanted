@@ -1,4 +1,5 @@
 //! Shared Most Wanted runtime and retained diagnostic scenarios.
+mod player_tables;
 mod audio;
 mod audio_assets;
 mod audio_bank_mix;
@@ -12,7 +13,7 @@ mod audio_native;
 mod audio_output;
 pub mod destruction;
 pub mod prop_effect_dispatch;
-pub use audio_output::MasterGain;
+pub use audio_output::{MasterGain, Output as AudioOutput, Render as AudioRender};
 mod audio_scenarios;
 mod audio_shift;
 mod audio_shift_assets;
@@ -21,12 +22,19 @@ mod audio_state;
 mod audio_tranny_bank;
 mod audio_tranny_native;
 mod audio_voice;
+mod audio_weather;
+mod breaker_camera;
+mod breaker_sequence;
+use rockport_assets::breaker_catalog;
 mod camera_framing;
 mod camera_profile;
 mod camera_scenarios;
+pub mod career;
 mod cli;
 pub mod collision_inspection;
 pub mod drive;
+pub mod environment;
+pub mod garage;
 mod ground_contract_scenarios;
 mod ground_materials;
 mod ground_scenarios;
@@ -37,9 +45,11 @@ mod low_speed;
 mod manual_shifts;
 mod native_body_profile;
 mod native_chase;
+mod modern_chase;
 mod native_handling;
 mod powertrain;
 pub mod project;
+pub mod racing;
 pub mod project_colliders;
 pub mod project_props;
 mod rockport_validation;
@@ -50,7 +60,7 @@ pub mod session;
 mod streaming;
 pub fn run_cli() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    if args.iter().any(|s| s == "--project") {
+    if args.iter().any(|s| matches!(s.as_str(), "--project" | "--race" | "--list-races")) {
         project::run_cli(&args)
     } else {
         cli::run()
@@ -61,4 +71,20 @@ pub mod fragment_effects;
 mod particle_render;
 pub mod props;
 pub mod testing_grounds;
+pub mod pursuit_grounds;
+pub mod pursuit_career;
+pub mod pursuit_director;
+mod scanner;
+mod police_air;
+pub mod police_coordination;
+mod police_prediction;
+pub mod police_driving;
+mod police_steering;
+pub mod police_spawn;
 pub mod traffic_grounds;
+pub mod traffic_population;
+pub mod npc_motion;
+mod traffic_audio;
+mod traffic_cargo;
+mod traffic_trailer;
+mod traffic_visual;

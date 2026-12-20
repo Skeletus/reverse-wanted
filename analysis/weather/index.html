@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rain in Rockport · Gameplay comparison</title>
+<style>
+  :root { color-scheme:dark; --gold:#f1b75e; --muted:#b1bfca; --ink:#0b1015 }
+  * { box-sizing:border-box }
+  body { background:var(--ink); color:#f6f7f9; margin:0; font:16px/1.45 "Segoe UI",sans-serif }
+  main { max-width:1320px; margin:auto; padding:24px 20px 44px }
+  header,footer,.row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px }
+  header,footer { border-block:1px solid #32404e; padding:10px 0; color:var(--muted) }
+  a { color:var(--gold); text-underline-offset:4px }
+  .caps,.label { font:700 12px/1.4 ui-monospace,Consolas,monospace; text-transform:uppercase; letter-spacing:.12em }
+  h1 { margin:10px 0; font-size:clamp(28px,4.4vw,52px); letter-spacing:-.05em; font-weight:650 }
+  p { color:var(--muted); margin:8px 0 20px }
+  button { font:inherit; cursor:pointer; border:0; border-radius:4px; background:#1b2833; padding:9px 16px }
+  button[aria-pressed=true],button:hover { background:var(--gold); color:var(--ink) }
+  nav { display:flex; gap:6px; flex-wrap:wrap; padding:10px 0 16px }
+  .compare { --split:39%; aspect-ratio:16/9; position:relative; overflow:hidden; background:#151e26 }
+  img,video { display:block; width:100%; aspect-ratio:16/9 }
+  img,.rule,input,.label { position:absolute; inset:0 }
+  #before { clip-path:inset(0 calc(100% - var(--split)) 0 0) }
+  .rule { left:var(--split); width:2px; transform:translateX(-50%); background:var(--gold) }
+  .rule::before { content:"‹  ›"; white-space:pre; display:grid; place-items:center; font:bold 20px/1 sans-serif;
+     position:absolute; left:1px; top:50%; transform:translate(-50%,-50%); background:var(--gold);
+     color:var(--ink); border-radius:50%; width:38px; height:38px; box-shadow:0 1px 8px #0008 }
+  .compare:focus-within { outline:2px solid white; outline-offset:3px }
+  input { margin:0; width:100%; height:100%; opacity:0; cursor:ew-resize; touch-action:pan-y }
+  .label { background:#0b1015da; padding:6px 12px; top:12px; bottom:auto; width:auto }
+  .left { left:12px; right:auto }
+  .right { right:12px; left:auto; color:var(--gold) }
+  aside { padding:14px 0; font-size:14px }
+  [hidden] { display:none }
+  small { color:var(--muted) }
+  @media(max-width:600px) { main { padding:10px } button { font-size:14px; padding:8px 10px } .label { font-size:10px; top:5px } }
+</style>
+<main>
+  <header class="caps"><span>Rockport Engine &nbsp; / &nbsp; Weather</span><a href="README.md">Test report</a></header>
+  <div class="row"><h1>Rain in Rockport</h1><small>1280 × 720 &nbsp; · &nbsp; Remastered environment</small></div>
+  <nav aria-label="Scenes"></nav>
+  <div class="compare">
+    <img id="after" alt="Heavy rain with wet surfaces">
+    <img id="before" alt="Dry weather in the previous build">
+    <span class="label left">Before</span><span class="label right">Heavy rain</span>
+    <div class="rule"></div>
+    <input type="range" min="0" max="100" value="39" aria-label="Percentage of the dry image to display">
+  </div>
+  <video controls playsinline preload="none" hidden></video>
+  <aside class="row">
+    <span id="caption" aria-live="polite"></span>
+    <span><a id="dry">Dry PNG</a> &nbsp; <a id="rain">Wet PNG</a></span>
+    <button id="toggle">Play drive</button>
+  </aside>
+  <p>Drag across the image or use the arrow keys to compare the same camera in both builds. The recordings use scripted controls and the live vehicle simulation. The last two views use a parked camera.</p>
+  <footer><a href="transition.mp4">Watch a shower build and clear</a>
+    <a href="career/race.png">Career race</a><a href="career/pursuit.png">Career pursuit</a>
+    <a href="career/garage.png">Garage</a><a href="editor.png">Weather controls</a>
+    <a href="benchmarks.csv">Benchmarks</a>
+  </footer>
+</main>
+<script>
+  const scenes=[
+    ['sprint','Sprint','18:15 · Race 15.2.1 with three rivals'],
+    ['pursuit','Pursuit','22:00 · Four police cars in the rear view'],
+    ['road','High speed','13:00 · Daylight drive with local traffic'],
+    ['tunnel','Highlands','17:30 · Watch the entry and exit in the recording'],
+    ['detail','Bodywork','15:30 · Parked on a city street'],
+    ['hood','Windshield','15:30 · Rain on glass and paint']
+  ];
+  const get=s=>document.querySelector(s);
+  const pair=get('.compare'), player=get('video'), toggle=get('#toggle'), range=get('input');
+  function split(){
+    pair.style.setProperty('--split',range.value+'%');
+    get('.left').hidden=+range.value<20;
+    get('.right').hidden=+range.value>80;
+  }
+  function film(on){
+    pair.hidden=on;
+    player.hidden=!on;
+    toggle.textContent=on?'Compare stills':'Play drive';
+    if (on) player.play().catch(()=>{}); else player.pause();
+  }
+  function select(i){
+    const [file,label,caption]=scenes[i];
+    film(false);
+    toggle.hidden=i>=4;
+    if(i<4) player.src=file+'.mp4'; else player.removeAttribute('src');
+    get('#caption').textContent=caption;
+    get('#before').src=get('#dry').href='before/'+file+'.png';
+    get('#after').src=get('#rain').href='after/'+file+'.png';
+    document.querySelectorAll('nav button').forEach((b,k)=>b.setAttribute('aria-pressed',i===k));
+  }
+  scenes.forEach(([,name],i)=>{
+    const button=document.createElement('button');
+    button.textContent=name;
+    button.onclick=()=>select(i);
+    get('nav').append(button);
+  });
+  toggle.onclick=()=>film(player.hidden);
+  range.oninput=split;
+  split();
+  select(0);
+</script>
+</html>

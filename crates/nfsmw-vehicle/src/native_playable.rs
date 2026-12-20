@@ -6,6 +6,7 @@ use crate::{
     native_launch as launch, native_powertrain as power, native_rigidbody as rb,
     native_steering::{PlayerSteeringConfig, PlayerSteeringContext, PlayerSteeringHistory},
     native_suspension as su, native_tire as ti, native_tire_inputs as wi, CollisionWorld, Input,
+    performance::{Performance, Reservoir},
     Vehicle,
 };
 use glam::{EulerRot, Quat, Vec3};
@@ -28,6 +29,8 @@ pub struct NativeHandlingConfig {
     pub controls: controls::ControlGlobals,
     pub differential: [f32; 3],
     pub front_drive_share: f32,
+    /// Enable the original asymmetric full-throttle first-gear launch behavior.
+    pub launch_assist: bool,
     pub engine_speed_divisor: f32,
     pub tire_mix_samples: Vec<f32>,
     pub mapped_input: ti::TireCurve,
@@ -40,6 +43,19 @@ pub struct NativeHandlingConfig {
     pub automatic: crate::native_automatic::AutomaticConfig,
     pub induction: crank::InductionConfig,
     pub player_steering: PlayerSteeringConfig,
+    pub ai_steering: bool,
+    pub performance: Option<Performance>,
+}
+
+impl NativeHandlingConfig {
+    fn ai_steering_lock_turns(&self) -> f32 {
+        // Suspension+0x128 at 0x69ea0c, exposed by 0x6a9700 in turns.
+        if self.mode_c8 == 1 {
+            0.125
+        } else {
+            0.125 * self.player_steering.tire_scale
+        }
+    }
 }
 
 #[derive(Clone, Debug)]
@@ -56,12 +72,16 @@ pub(crate) struct NativePlayable {
     rotations: [f32; 4],
     crank: crank::CrankState,
     induction_spool: f32,
+    reservoir: Reservoir,
     automatic: crate::native_automatic::AutomaticState,
     transmission_mode: crate::native_manual::TransmissionMode,
     display_rpm: f32,
     original_input_adapter: bool,
     pub(crate) surfaces: [crate::native_ground::SurfaceState; 4],
     pub(crate) fresh_contacts: [bool; 4],
+    // Indexed in the force solver's wheel order. The untouched spawn snapshot
+    // restores all four tires when the drive is reset.
+    flat_tires: [bool; 4],
 }
 impl NativePlayable {
     fn reference_height(&self) -> f32 {
@@ -90,6 +110,13 @@ impl NativePlayable {
 }
 
 impl Vehicle {
+    pub fn ai_steering_lock_radians(&self) -> Option<f32> {
+        let native = self.native_handling.as_ref()?;
+        native.settings.ai_steering.then(|| {
+            native.settings.ai_steering_lock_turns() * std::f32::consts::TAU
+        })
+    }
+
     /// Session-owned prop coupling after the vehicle/static step.
     /// This split contact adapter is provisional, not original solver parity.
     pub fn step_with_props(
@@ -199,6 +226,11 @@ impl Vehicle {
     pub fn native_display_rpm(&self) -> Option<f32> {
         self.native_handling.as_ref().map(|n| n.display_rpm)
     }
+    pub fn nitrous_remaining(&self) -> Option<f32> {
+        let car = self.native_handling.as_ref()?;
+        car.settings.performance?.nitrous?;
+        Some(car.reservoir.remaining)
+    }
     /// Fully manual69ce20 action, before the pedal/direction helpers. This is
     /// not6af600's automatic override. Healthy owner and direct ITransmission
     /// interface are the declared playable context. No added RPM/timer gate.
@@ -281,6 +313,9 @@ impl Vehicle {
         }
         config.player_steering.validate()?;
         config.automatic.validate()?;
+        if config.performance.is_some_and(|p| !p.valid()) {
+            return Err("invalid player performance tuning".into());
+        }
         if !config
             .prop_collision_response
             .valid_for_inertia(config.local_inertia)
@@ -303,7 +338,7 @@ impl Vehicle {
             || config.collision_primitives.is_empty()
             || config.collision_primitives.iter().any(|p| !p.valid())
             || config.ground_probes.is_empty()
-            || config.ground_probes.len() > 16
+            || config.ground_probes.len() > 25
             || config.ground_probes.iter().any(|p| !p.is_finite())
             || config
                 .local_inertia
@@ -354,8 +389,16 @@ impl Vehicle {
             .collect::<Result<Vec<_>, _>>()?
             .try_into()
             .map_err(|_| "wheel count")?;
+        // 0x6aa020 adds the owner's ride-height delta to the wheel geometry.
+        // Retain the original model's reference height for the render pivot.
+        let mut forces = config.forces.clone();
+        if let Some(tuning) = config.performance {
+            for ride in &mut forces.ride_offset {
+                *ride += tuning.ride_height * config.com.length_units;
+            }
+        }
         let force = NativeForcePath {
-            config: config.forces.clone(),
+            config: forces,
             body,
             wheels,
             compression: [0.; 4],
@@ -388,6 +431,8 @@ impl Vehicle {
                 },
             ); 4],
             fresh_contacts: [false; 4],
+            flat_tires: [false; 4],
+            reservoir: Reservoir::full(),
             induction_spool: 0., //6a0760 initializes engine+90 and+98 to zero.
             crank: crank::CrankState {
                 omega: idle * f32::from_bits(0x3dd67750),
@@ -407,6 +452,46 @@ impl Vehicle {
 
     pub fn native_forces_active(&self) -> bool {
         self.native_handling.is_some()
+    }
+
+    /// Grounded wheel footprints in the same order as State::wheel_rotations.
+    /// ContactHit::point is a triangle vertex, so intersect the wheel's
+    /// vertical line with that plane before checking road features.
+    pub fn tire_footprints(&self) -> [Option<Vec3>; 4] {
+        let Some(native) = &self.native_handling else { return [None; 4] };
+        let body = &native.force.body;
+        std::array::from_fn(|wheel| {
+            let i = wheel ^ 1;
+            if !native.force.grounded[i] || !native.fresh_contacts[i] { return None; }
+            let hit = native.force.contacts[i].retained?;
+            let n = Vec3::from(hit.normal);
+            if n.y.abs() < 0.5 { return None; }
+            let p = Vec3::from(body.position) + Vec3::from(rb::native_transform(
+                native.settings.forces.wheel_positions[i], &body.orientation,
+            ));
+            Some(p + Vec3::Y * ((Vec3::from(hit.point) - p).dot(n) / n.y))
+        })
+    }
+
+    pub fn puncture_tire(&mut self, wheel: usize) {
+        if let Some(flat) = self.native_handling.as_mut()
+            .and_then(|n| n.flat_tires.get_mut(wheel ^ 1)) {
+            *flat = true;
+        }
+    }
+
+    pub fn punctured_tires(&self) -> [bool; 4] {
+        self.native_handling.as_ref().map_or([false; 4], |n| {
+            std::array::from_fn(|i| n.flat_tires[i ^ 1])
+        })
+    }
+
+    /// World position used by the original rigid-body interface. The public
+    /// driving pose uses the ground-level axle midpoint for rendering.
+    pub fn rigid_body_position(&self) -> Vec3 {
+        self.native_handling.as_ref().map_or(self.state.position, |native| {
+            Vec3::from_array(native.force.body.position)
+        })
     }
     /// Initial heading setup for the existing route checker. Keeps both state
     /// representations aligned; normal driving changes orientation by torque.
@@ -448,21 +533,44 @@ impl Vehicle {
         self.native_handling
             .as_ref()
             .map(|n| {
+                let delta = n.settings.performance.map_or(0., |p| p.ride_height * n.settings.com.length_units);
                 [
                     n.force.compression[1],
                     n.force.compression[0],
                     n.force.compression[3],
                     n.force.compression[2],
-                ]
+                ].map(|x| x - delta)
             })
             .unwrap_or([0.; 4])
     }
 
-    pub(crate) fn native_substep(&mut self, input: Input, dt: f32, world: &CollisionWorld) {
+    pub(crate) fn native_substep(
+        &mut self,
+        input: Input,
+        dt: f32,
+        world: &CollisionWorld,
+        extra_accel_mps2: f32,
+    ) {
         let mut native = self
             .native_handling
             .take()
             .expect("configured native force path");
+        // Use the same contact frame as the wheel forces. The body pass consumes
+        // and clears both together, so no boost leaks into a subsequent brake.
+        if extra_accel_mps2 > 0. {
+            let acceleration = pursuit_acceleration(
+                input,
+                self.state.gear,
+                native.force.grounded,
+                extra_accel_mps2,
+            );
+            if acceleration > 0. {
+                let thrust = acceleration * native.force.config.mass;
+                let body = &mut native.force.body;
+                let force = rb::native_transform([0., 0., thrust], &body.orientation);
+                body.forces.add_force_and_torque(force, [0.; 3]);
+            }
+        }
         let previous_body = native.force.body.clone();
         native.static_contacts.clear();
         native.diagnostics = crate::native_diagnostics::BodyDiagnostics {
@@ -568,42 +676,54 @@ impl Vehicle {
         self.state.velocity = Vec3::from_array(velocity);
         self.state.angular_velocity = Vec3::from_array(native.force.body.angular_velocity);
         native.elapsed += dt;
-        let steering = native
-            .player_steering
-            .step_context(
-                PlayerSteeringContext {
-                    raw_input: input.steer,
-                    forward_velocity: local_velocity[2],
-                    throttle: input.throttle.abs(),
-                    brake: input.brake,
-                    handbrake: f32::from(u8::from(input.handbrake)),
-                    dt,
-                    rear_slip_turns: [
-                        native.force.wheels[2].slip_angle,
-                        native.force.wheels[3].slip_angle,
-                    ],
-                    owner_modifier: None,
-                    // Reset68df60 and the ordinary no-event loop preserve zero.
-                    transient_remaining: 0.,
-                    transient_curve_output: None,
-                    transient_blend: 0.,
-                },
-                native.settings.player_steering,
-                native.elapsed,
-            )
-            .expect("verified player steering dependencies");
-        self.state.steering_angle = steering.turns * std::f32::consts::TAU;
+        let steering_turns = if native.settings.ai_steering {
+            input.steer * native.settings.ai_steering_lock_turns()
+        } else {
+            native
+                .player_steering
+                .step_context(
+                    PlayerSteeringContext {
+                        raw_input: input.steer,
+                        forward_velocity: local_velocity[2],
+                        throttle: input.throttle.abs(),
+                        brake: input.brake,
+                        handbrake: f32::from(u8::from(input.handbrake)),
+                        dt,
+                        rear_slip_turns: [
+                            native.force.wheels[2].slip_angle,
+                            native.force.wheels[3].slip_angle,
+                        ],
+                        owner_modifier: native.settings.performance.map(|p| p.steering),
+                        // Reset68df60 and the ordinary no-event loop preserve zero.
+                        transient_remaining: 0.,
+                        transient_curve_output: None,
+                        transient_blend: 0.,
+                    },
+                    native.settings.player_steering,
+                    native.elapsed,
+                )
+                .expect("verified player steering dependencies")
+                .turns
+        };
+        self.state.steering_angle = steering_turns * std::f32::consts::TAU;
         let (wheelbase, track) = self
             .steering_dimensions
             .expect("configured native steering dimensions");
-        let pair = crate::native::steering_angles(steering.turns, wheelbase, track)
+        let pair = crate::native::steering_angles(steering_turns, wheelbase, track)
             .expect("verified per-wheel steering split");
         self.state.front_steering = [pair[1], pair[0]];
         let previous_contacts = native.force.grounded.iter().filter(|v| **v).count();
-        native.force.body.local_com_offset =
-            su::suspension_center_of_mass(&native.settings.com, previous_contacts, 0., 0.);
+        native.force.body.local_com_offset = su::suspension_center_of_mass(
+            &native.settings.com, previous_contacts, 0.,
+            native.settings.performance.map_or(0., |p| p.ride_height),
+        );
         let engine = self.powertrain.as_ref().unwrap();
         let dynamics = self.powertrain_dynamics.as_ref().unwrap();
+        // 0x6af7b8 queries nitrous before shift dispatch. 0x691d40 applies
+        // its result to the induction-adjusted crank torque, before the clutch.
+        let nitrous = native.settings.performance.and_then(|p| p.nitrous).map_or(1., |kit| {
+            native.reservoir.step(kit, input, self.state.gear, self.state.speed, dt)
+        });
         // 692c50 induction precedes 6af670 gear dispatch in the native loop.
         let prior_shifting = native.automatic.shift_remaining > 0.;
         // 6af670 dispatches the PREVIOUS crank candidate before stepping timers.
@@ -678,7 +798,7 @@ impl Vehicle {
                 dt,
             )
             .expect("verified ordinary induction context");
-        let positive = ((1. + boost as f64) * engine.torque_nm_at(rpm) as f64) as f32;
+        let positive = ((1. + boost as f64) * engine.torque_nm_at(rpm) as f64) as f32 * nitrous;
         let output = crank::step(
             &mut native.crank,
             crank::CrankInput {
@@ -791,7 +911,7 @@ impl Vehicle {
                 } else {
                     1.
                 },
-                owner_bonus: 0.,
+                owner_bonus: native.settings.performance.map_or(0., |p| p.aerodynamics),
                 front_z: native.settings.com.front_z,
                 rear_z: native.settings.com.rear_z,
             },
@@ -870,13 +990,16 @@ impl Vehicle {
             &mut native.controls,
             context,
             &native.settings.controls,
-            None,
+            native.settings.performance.map(|p| controls::OwnerControlModifiers {
+                brake_bias: p.brakes,
+                lateral_longitudinal_bias: p.handling,
+            }),
             native.settings.front_drive_share,
             mix,
             false,
         )
         .expect("finite native wheel controls");
-        if modulation.launch_state_update_required {
+        if native.settings.launch_assist && modulation.launch_state_update_required {
             launch::update_launch(
                 &mut native.launch,
                 launch::LaunchInput {
@@ -968,10 +1091,18 @@ impl Vehicle {
                 0.
             };
             let forward = rb::native_transform([angle.sin(), 0., angle.cos()], &matrix);
+            // Gameplay tuning, applied once to the current surface sample.
+            // Leave the native surface cache, brakes and suspension intact.
+            let mut surface = native.surfaces[i].profile.tire;
+            if native.flat_tires[i] {
+                surface.longitudinal *= 0.22;
+                surface.lateral *= 0.18;
+                surface.spin_damping *= 2.;
+            }
             WheelForceInput {
                 contact,
                 forward,
-                surface: native.surfaces[i].profile.tire,
+                surface,
             }
         });
         native.force.accumulate_wheel_forces(dt, inputs);
@@ -1072,5 +1203,81 @@ impl Vehicle {
         self.state.angular_velocity = angular_velocity;
         self.state.speed = velocity.dot(crate::forward(self.state.yaw));
         Ok(())
+    }
+}
+impl Vehicle {
+    pub fn vehicle_contact_shapes(&self) -> &[crate::static_collision::Primitive] {
+        self.native_handling
+            .as_ref()
+            .map_or(&[], |native| &native.settings.collision_primitives)
+    }
+
+    pub fn publish_vehicle_contact(&mut self, body: rb::NativeRigidBody) {
+        let Some(native) = &mut self.native_handling else {
+            return;
+        };
+        native.force.body = body;
+        let (position, rotation) = native.render_pose();
+        let (yaw, pitch, roll) = rotation.to_euler(EulerRot::YXZ);
+        self.state.position = position;
+        self.state.yaw += (yaw - self.state.yaw + std::f32::consts::PI)
+            .rem_euclid(std::f32::consts::TAU)
+            - std::f32::consts::PI;
+        self.state.pitch = pitch;
+        self.state.roll = roll;
+        self.state.velocity = native.force.body.velocity.into();
+        self.state.angular_velocity = native.force.body.angular_velocity.into();
+        self.state.speed = self.state.velocity.dot(rotation * -Vec3::Z);
+        self.telemetry.collided = true;
+    }
+
+    pub fn scenario_initial_speed(&mut self, speed: f32) -> Result<(), String> {
+        self.diagnostic_initial_motion(crate::forward(self.state.yaw) * speed, Vec3::ZERO)?;
+        self.spawn = self.state;
+        self.native_spawn = self.native_handling.clone();
+        Ok(())
+    }
+}
+
+impl Vehicle {
+    pub fn vehicle_contact_response(&self) -> crate::dynamic_props::CollisionResponse {
+        self.native_handling
+            .as_ref()
+            .map_or_else(Default::default, |native| {
+                native.settings.prop_collision_response
+            })
+    }
+}
+
+fn pursuit_acceleration(input: Input, gear: i32, grounded: [bool; 4], requested: f32) -> f32 {
+    if gear > 0 && input.throttle > 0. && input.brake == 0. && !input.handbrake
+        && grounded.contains(&true) && requested.is_finite()
+    {
+        requested.clamp(0., 30.) * input.throttle
+    } else {
+        0.
+    }
+}
+
+#[test]
+fn pursuit_assist_is_bounded_and_requires_forward_traction() {
+    let gas = Input { throttle: 0.5, ..Input::default() };
+    let road = [true; 4];
+    assert_eq!(pursuit_acceleration(gas, 2, road, 8.), 4.);
+    assert_eq!(pursuit_acceleration(gas, 1, road, 100.), 15.);
+    for disabled in [0., -5., f32::NAN, f32::INFINITY] {
+        assert_eq!(pursuit_acceleration(gas, 1, road, disabled), 0.);
+    }
+    for gear in [-1, 0] {
+        assert_eq!(pursuit_acceleration(gas, gear, road, 10.), 0.);
+    }
+    assert_eq!(pursuit_acceleration(gas, 1, [false; 4], 10.), 0.);
+    for input in [
+        Input::default(),
+        Input { throttle: -1., ..gas },
+        Input { brake: 0.1, ..gas },
+        Input { handbrake: true, ..gas },
+    ] {
+        assert_eq!(pursuit_acceleration(input, 1, road, 10.), 0.);
     }
 }

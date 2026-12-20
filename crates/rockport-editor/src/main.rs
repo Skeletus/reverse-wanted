@@ -1,7 +1,11 @@
 mod audio_settings;
+use rockport_media as career_media;
+mod career_ui;
 mod collision_inspection;
 mod gizmo;
+mod graphics_panel;
 mod navigation_overlay;
+mod race_ui;
 mod recovery_ui;
 mod testing_ui;
 // Rockport editor. Documents remain independent of temporary gameplay sessions.
@@ -53,6 +57,7 @@ enum Action {
     Step,
     Stop,
     RestartImpact,
+    RestartRace,
     AcceptPlay,
     CancelPlay,
     ApplySpawn,
@@ -114,6 +119,7 @@ struct Viewport {
     size: [u32; 2],
 }
 type PreparationReceiver = std::sync::mpsc::Receiver<Result<project::PreparedPlayTransfer>>;
+const RACE_SMOKE_STEPS: u64 = 840;
 
 type EditScene = (Scene, Option<Streaming>, Option<testing_ui::TrafficDisplay>);
 struct EditSceneLoad {
@@ -175,7 +181,11 @@ struct Coverage {
     document: Vec<u8>,
 }
 struct App {
+    career: Option<career_ui::CareerUi>,
     testing: testing_ui::TestingUi,
+    race: race_ui::RaceUi,
+    graphics_open: bool,
+    environment: graphics_panel::EnvironmentPreference,
     audio_settings: audio_settings::AudioSettings,
     root: PathBuf,
     editor: EditorDocument,
@@ -303,8 +313,10 @@ impl App {
         window: Arc<Window>,
         root: PathBuf,
         project: Option<PathBuf>,
+        race: Option<String>,
         smoke: Option<PathBuf>,
         recovery_enabled: bool,
+        environment: graphics_panel::EnvironmentPreference,
     ) -> std::result::Result<Self, Box<dyn std::error::Error>> {
         let _startup = profile::span("editor.startup");
         let document_span = profile::span("editor.document_open");
@@ -318,6 +330,9 @@ impl App {
             (Some(store), doc)
         } else {
             let mut doc = Document::default();
+            if race.is_some() {
+                doc.project.world_profile = SceneKind::RaceTestingGrounds.profile().into();
+            }
             doc.add_layer("Main");
             (None, doc)
         };
@@ -326,7 +341,8 @@ impl App {
         let loading_edit_scene = EditSceneLoad::start(root.clone(), kind, None)?;
         let renderer = {
             let _span = profile::span("editor.renderer_initialize");
-            pollster::block_on(Renderer::new_empty(window.clone(), &options()))?
+            let options = Options { weather_root: Some(root.clone()), ..options() };
+            pollster::block_on(Renderer::new_empty(window.clone(), &options))?
         };
         let _shell = profile::span("editor.shell_initialize");
         let layer = document.project.layers.first().map(|r| r.id);
@@ -348,7 +364,11 @@ impl App {
         let (audio_settings, audio_error) =
             audio_settings::AudioSettings::load(audio_settings::AudioSettings::user_path());
         let app = Self {
+            career: None,
             testing: Default::default(),
+            race: race_ui::RaceUi::new(race),
+            graphics_open: false,
+            environment,
             audio_settings,
             root,
             editor: EditorDocument::new(document)?,
@@ -692,14 +712,36 @@ impl App {
     }
     fn ui(&mut self, ctx: &egui::Context) {
         let playing = self.session.is_some() || self.prepared.is_some() || self.preparing.is_some();
+        let racing = if self.career.is_some() {
+            self.session.as_ref().and_then(RuntimeSession::career).is_some_and(|t|t.event.is_some())
+        } else { self.editor.document().scene_kind() == Some(SceneKind::RaceTestingGrounds) };
+        let cinematic = self.career.as_mut().is_some_and(|c|c.screen(ctx));
+        if cinematic {
+            self.input.clear();
+            if self.career.as_ref().is_some_and(|c| c.ending()) {
+                egui::CentralPanel::default().frame(egui::Frame::none()).show(ctx, |ui| {
+                    self.rect = ui.add(egui::Image::new((self.viewport.id, ui.available_size()))).rect;
+                });
+            }
+            return;
+        }
         egui::TopBottomPanel::top("toolbar").show(ctx, |ui| {
-            ui.horizontal(|ui| {
+            ui.horizontal_wrapped(|ui| {
+                if self.career.is_some() {
+                    ui.heading("Rockport  /  Career");
+                    if ui.add_enabled(!playing,egui::Button::new("Back to editor")).clicked(){
+                        self.career = None;
+                    }
+                } else {
                 let active = self
                     .editor
                     .document()
                     .scene_kind()
                     .unwrap_or(SceneKind::Rockport);
                 ui.heading(active.title());
+                if ui.add_enabled(!playing,egui::Button::new("Career Testing Grounds")).clicked() {
+                    if let Err(e) = self.open_career(true) { self.message(e); }
+                }
                 if self.loading_edit_scene.is_some() {
                     ui.label("Loading scene...");
                 }
@@ -753,7 +795,11 @@ impl App {
                         }
                     }
                 });
+                }
                 ui.separator();
+                if ui.selectable_label(self.graphics_open, "Graphics").clicked() {
+                    self.graphics_open = !self.graphics_open;
+                }
                 ui.menu_button("Audio", |ui| {
                     let volume_changed = ui
                         .add(
@@ -786,12 +832,28 @@ impl App {
                 if self.session.is_none()
                     && self.prepared.is_none()
                     && self.preparing.is_none()
-                    && active != SceneKind::TrafficTestingGrounds
+                    && self.career.is_none()
+                    && !racing
+                    && !matches!(self.editor.document().scene_kind(), Some(SceneKind::TrafficTestingGrounds | SceneKind::PursuitTestingGrounds))
                     && ui.button("▶ Play").clicked()
                 {
                     self.action = Some(Action::Play);
                 }
-                if let Some(session) = &self.session {
+                if let Some(session) = &mut self.session {
+                    let mut modern = session.modern_chase();
+                    if ui.checkbox(&mut modern, "Modern Chase Camera").changed() {
+                        session.set_modern_chase(modern);
+                    }
+                    if self.career.is_some() {
+                        ui.separator();
+                    } else if racing {
+                        ui.checkbox(&mut self.race.telemetry, "AI telemetry");
+                        if ui.button("Restart race").clicked() {
+                            self.action = Some(Action::RestartRace);
+                        }
+                    } else {
+                        ui.checkbox(&mut self.testing.hide_traffic_debug, "Hide traffic debug");
+                    }
                     match session.inspect().state {
                         SessionState::Running if ui.button("Pause").clicked() => {
                             self.action = Some(Action::Pause);
@@ -806,13 +868,29 @@ impl App {
                         }
                         _ => {}
                     }
-                    if ui.button("Stop").clicked() {
+                    if ui.button(if self.career.is_some() { "Return to career" } else if racing { "Change event" } else { "Stop" }).clicked() {
                         self.action = Some(Action::Stop);
                     }
                     ui.label(format!("tick {}", session.inspect().ticks));
                 }
             });
         });
+        if let Some(career) = &mut self.career {
+            if career.panel(ctx, playing, self.session.as_mut()) {
+                self.action = Some(Action::Play);
+            }
+            if std::mem::take(&mut career.return_to_menu) {
+                self.action = Some(Action::Stop);
+            }
+        } else if racing {
+            self.race_panels(ctx, playing);
+        } else {
+            self.edit_panels(ctx, playing);
+        }
+        self.viewport_ui(ctx, playing, racing);
+    }
+
+    fn edit_panels(&mut self, ctx: &egui::Context, playing: bool) {
         egui::TopBottomPanel::top("navigation").show(ctx,|ui|{
             ui.add_enabled_ui(!playing,|ui|{ui.horizontal(|ui|{
                 ui.label("Camera X / Y up / Z");
@@ -993,6 +1071,9 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
             ui.label("Rockport original read-only · Colliders validated on Play · Right-drag to look · WASD fly · Q/E down/up · Shift ×8 · F focus · World Y up");
             egui::ScrollArea::vertical().stick_to_bottom(true).show(ui,|ui|{for message in &self.messages{ui.label(message);}});
         });
+    }
+
+    fn viewport_ui(&mut self, ctx: &egui::Context, playing: bool, racing: bool) {
         self.collision_inspector.panel(ctx, self.session.is_some());
         if self.collision_inspector.enabled {
             if let Some(session) = &self.session {
@@ -1047,10 +1128,12 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
                 }
                 let matrix =
                     Mat4::from_cols_array_2d(&self.renderer.view_projection(self.viewport.size));
-                if !self.is_testing() {
+                if racing {
+                    self.paint_race_route(ui, matrix);
+                } else if !self.is_testing() {
                     self.navigation_overlay.paint(ui, self.rect, matrix);
                 }
-                let gizmo_used = self.draw_overlays(ui, matrix);
+                let gizmo_used = racing || self.draw_overlays(ui, matrix);
                 if response.clicked() && !gizmo_used {
                     if let Some(mouse) = response.interact_pointer_pos() {
                         let ndc = Vec3::new(
@@ -1083,7 +1166,43 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
                 Mat4::from_cols_array_2d(&self.renderer.view_projection(self.viewport.size)),
                 self.rect,
             );
+            if playing {
+                let matrix = Mat4::from_cols_array_2d(&self.renderer.view_projection(self.viewport.size));
+                if racing {
+                    if self.race.telemetry {
+                        self.paint_race_route(ui, matrix);
+                    }
+                } else {
+                    self.paint_civilian_trajectory(ui, matrix);
+                }
+                if let Some(status) = self.session.as_ref().filter(|_| !racing).and_then(RuntimeSession::ambient_police_status)
+                    .filter(|s| s.phase == rockport_runtime::police_spawn::Phase::Pursuing || s.player_damage >= 1.)
+                {
+                    let message = if status.player_damage >= 1. {
+                        "Wrecked".to_owned()
+                    } else if status.player_damage > 0. {
+                        let percent = (status.player_damage * 100.).round().clamp(1., 99.);
+                        format!("Police pursuit   ·   Damage {percent:.0}%")
+                    } else {
+                        "Police pursuit".to_owned()
+                    };
+                    ui.painter().text(
+                        self.rect.center_top() + egui::vec2(0., 18.),
+                        egui::Align2::CENTER_TOP,
+                        message,
+                        egui::FontId::proportional(20.),
+                        egui::Color32::LIGHT_RED,
+                    );
+                }
+            }
         });
+        graphics_panel::show(
+            ctx,
+            &mut self.graphics_open,
+            &self.renderer,
+            &mut self.environment,
+            &self.root,
+        );
         self.dialogs(ctx);
         if ctx.wants_keyboard_input() {
             self.input.clear();
@@ -1310,9 +1429,14 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
     }
     fn dialogs(&mut self, ctx: &egui::Context) {
         let playing = self.session.is_some() || self.prepared.is_some() || self.preparing.is_some();
-        self.testing_panel(ctx, playing);
-        if !playing {
-            self.traffic_panel(ctx);
+        if self.career.is_none() {
+            self.testing_panel(ctx, playing);
+            self.pursuit_panel(ctx, playing);
+            self.civilian_play_panel(ctx);
+            self.population_panel(ctx, playing);
+            if !playing {
+                self.traffic_panel(ctx);
+            }
         }
         if self.path_dialog && !playing {
             egui::Window::new(if self.open_requested {
@@ -1461,7 +1585,7 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
                     for d in diagnostics {
                         ui.label(format!("{}: {}", d.code, d.message));
                     }
-                    if prepared.requested_spawn.is_some()
+                    if self.career.is_none() && prepared.requested_spawn.is_some()
                         && ui
                             .button("Apply admitted position to spawn and revalidate")
                             .clicked()
@@ -1561,12 +1685,85 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
             Action::Play => {
                 self.drag = None;
                 let mut document = self.editor.document().clone();
-                if document.scene_kind() == Some(SceneKind::TrafficTestingGrounds) {
+                use rockport_runtime::traffic_population::FIELD;
+                let automatic = std::mem::take(&mut self.testing.play_automatic_traffic);
+                if let Some(career) = &self.career {
+                    document = career.document()?;
+                } else if document.scene_kind() == Some(SceneKind::RaceTestingGrounds) {
+                    self.race.apply(&mut document)?;
+                } else if document.scene_kind() == Some(SceneKind::PursuitTestingGrounds) {
+                    use rockport_runtime::pursuit_grounds::FIELD;
+                    use rockport_assets::vehicles::POLICE;
+                    document.project.extra.insert(FIELD.into(), json!(POLICE[self.testing.pursuit_unit].name));
+                    let field = rockport_runtime::police_driving::FIELD;
+                    match self.testing.play_police_scenario.take() {
+                        Some(true) => {
+                            if let Some(density) = self.testing.police_density {
+                                document.project.extra.insert(
+                                    rockport_runtime::traffic_population::FIELD.into(),
+                                    json!({"density": density, "enabled": true}),
+                                );
+                            }
+                            document.project.extra.insert(field.into(), json!({
+                                "lane": self.testing.police_lane,
+                                "speed_kmh": self.testing.police_speed,
+                                "tactic": self.testing.police_tactic,
+                                "initial_heat": (self.testing.police_heat > 0).then_some(self.testing.police_heat),
+                                "heat_factor_index": self.testing.heat_factor_index,
+                                "units": self.testing.police_fleet,
+                                "traffic": self.testing.police_traffic,
+                                "civilian_target": self.testing.police_target_vehicle.map(|vehicle| json!({
+                                    "vehicle": vehicle, "goal": self.testing.police_target_goal,
+                                })),
+                            }));
+                        }
+                        Some(false) => {
+                            document.project.extra.remove(field);
+                        }
+                        None => {}
+                    }
+                } else if automatic {
+                    use rockport_runtime::traffic_grounds::{DRIVE_FIELD, SCENARIO_FIELD};
+                    document.project.extra.entry(FIELD.into())
+                        .or_insert_with(|| json!(rockport_runtime::traffic_population::Settings::default()));
+                    document.project.extra.remove(DRIVE_FIELD);
+                    document.project.extra.remove(SCENARIO_FIELD);
+                } else if document.scene_kind() == Some(SceneKind::TrafficTestingGrounds) {
+                    document.project.extra.remove(FIELD);
                     let name = self.traffic_target().ok_or("Select a civilian collision target")?;
                     document.project.extra.insert(
                         rockport_runtime::traffic_grounds::TARGET_FIELD.into(),
                         json!(name),
                     );
+                    use rockport_runtime::traffic_grounds::{DRIVE_FIELD, SCENARIO_FIELD};
+                    if let Some((vehicle, start, goal)) = self.testing.traffic_effect_preview.take() {
+                        document.project.extra.remove(DRIVE_FIELD);
+                        document.project.extra.insert(SCENARIO_FIELD.into(), json!([
+                            { "vehicle": vehicle, "start": start, "goal": goal, "stationary": true }
+                        ]));
+                        document.project.extra.insert(
+                            rockport_runtime::traffic_grounds::SCENARIO_SPEED_FIELD.into(), json!(0.),
+                        );
+                    } else if std::mem::take(&mut self.testing.play_traffic_scenario) {
+                        document.project.extra.remove(DRIVE_FIELD);
+                        let cars: Vec<_> = self.testing.traffic_scenario.iter().map(|&(vehicle, start, goal, offset, stationary, setup)| {
+                            json!({ "vehicle": vehicle, "start": start, "goal": goal, "offset": offset, "stationary": stationary, "speed_kmh": setup.speed_kmh, "heading_degrees": setup.heading_degrees, "lateral_offset_m": setup.lateral_offset_m, "mass_kg": setup.mass_kg })
+                        }).collect();
+                        document.project.extra.insert(SCENARIO_FIELD.into(), json!(cars));
+                        document.project.extra.insert(
+                            rockport_runtime::traffic_grounds::SCENARIO_SPEED_FIELD.into(),
+                            json!(self.testing.traffic_bmw_speed),
+                        );
+                    } else if let Some((start, goal, autonomous)) = self.testing.traffic_drive.take() {
+                        document.project.extra.remove(SCENARIO_FIELD);
+                        document.project.extra.insert(
+                            rockport_runtime::traffic_grounds::DRIVE_FIELD.into(),
+                            json!({ "start": start, "goal": goal, "autonomous": autonomous }),
+                        );
+                    } else if std::mem::take(&mut self.testing.traffic_parked) {
+                        document.project.extra.remove(SCENARIO_FIELD);
+                        document.project.extra.remove(rockport_runtime::traffic_grounds::DRIVE_FIELD);
+                    }
                 }
                 let root = self.root.clone();
                 let cache = self.catalog_cache.clone();
@@ -1620,6 +1817,7 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
             }
             Action::AcceptPlay => self.start_play()?,
             Action::CancelPlay => {
+                if let Some(c) = &mut self.career { c.cancel(); }
                 self.preparing = None;
                 self.prepared = None;
                 self.editor.freeze(false);
@@ -1632,6 +1830,14 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
             Action::Resume => {
                 if let Some(s) = &mut self.session {
                     s.resume();
+                }
+            }
+            Action::RestartRace => {
+                if let Some(session) = &mut self.session {
+                    session.pause();
+                    session.reset_race();
+                    session.resume();
+                    self.viewport_focus = true;
                 }
             }
             Action::Step => {
@@ -1679,7 +1885,16 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
         {
             self.message(format!("Audio unavailable: {e}"));
         }
-        let session = RuntimeSession::new(prepared.driver, &prepared.document)?;
+        let mut session = RuntimeSession::new(prepared.driver, &prepared.document)?;
+        if let Some(c) = &mut self.career { c.start(&mut session)?; }
+        if self.career.is_some() || prepared.document.scene_kind() == Some(SceneKind::RaceTestingGrounds) {
+            self.viewport_focus = true;
+            self.context.memory_mut(|m| {
+                if let Some(id) = m.focused() {
+                    m.surrender_focus(id);
+                }
+            });
+        }
         self.renderer
             .set_hud(session.hud_assets())
             .map_err(|e| e.to_string())?;
@@ -2059,6 +2274,7 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
                 &c.dir.join(format!("edit-{}-sector-{target}.png", c.index)),
             )?;
             let mut row = json!({"sector":target,"eye":self.eye.to_array(),"registered":world.registry().len(),"resident":world.resident.len(),"resident_sectors":world.resident.keys().copied().collect::<Vec<_>>(),"bytes":world.resident_bytes(),"loads":world.loads,"unloads":world.unloads,"failed":world.failed_ids(),"diagnostic":world.error.as_deref(),"arrival":if c.index==2 && c.capture_pose.is_none() {"continuous 8-second flight"}else{"direct relocation"},"seconds":c.started.elapsed().as_secs_f32()});
+            row["view_projection"] = json!(self.renderer.view_projection(self.viewport.size));
             if let Some(route) = self.navigation_overlay.route() {
                 let image = format!("navigation-{}-sector-{target}.png", c.index);
                 self.capture_overlays(&c.dir, Some(&c.dir.join(&image)))?;
@@ -2127,7 +2343,8 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
                     match result {
                         Ok(transfer) => {
                             let prepared = transfer.activate();
-                            let needs_acceptance = prepared.requires_acceptance();
+                            let needs_acceptance = prepared.requires_acceptance() &&
+                                (self.career.is_none() || prepared.blocked());
                             self.prepared = Some(prepared);
                             if !needs_acceptance && self.action.is_none() {
                                 self.action = Some(Action::AcceptPlay);
@@ -2135,6 +2352,7 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
                         }
                         Err(error) => {
                             self.editor.freeze(false);
+                            if let Some(c) = &mut self.career { c.fail(error.clone()); }
                             self.message(error);
                         }
                     }
@@ -2160,6 +2378,7 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
         let step = match self.action() {
             Ok(ticks) => ticks,
             Err(e) => {
+                if let Some(c) = &mut self.career { c.fail(e.clone()); }
                 self.message(e);
                 0
             }
@@ -2170,24 +2389,38 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
             let ticks = if step > 0 {
                 step
             } else {
+                let _span = profile::span("editor.play_physics");
                 session.advance(if transition { 0. } else { elapsed }, input)
             };
-            self.renderer.scene_updates(session.scene_updates())?;
-            let ids = self.renderer.pump_stream_uploads()?;
+            let ids = {
+                let _span = profile::span("editor.play_scene_updates");
+                self.renderer.scene_updates(session.scene_updates())?;
+                self.renderer.pump_stream_uploads()?
+            };
             if !ids.is_empty() {
                 session.sectors_ready(&ids);
                 self.renderer
                     .scene_updates(session.residency_scene_updates())?;
             }
+            let _span = profile::span("editor.play_presentation");
             session.present(ticks);
-            render_eye = if let Some(frame) = session.frame() {
+            render_eye = if let Some(mut frame) = session.frame() {
+                if let Some(c) = &self.career { c.present_ending(&mut frame); }
                 self.renderer.driving_frame(&frame)?;
                 Vec3::from(frame.camera_eye)
             } else {
                 self.eye
             };
         } else {
-            if self.drag.is_none() && self.viewport_focus && !context.wants_keyboard_input() {
+            // Only scripted captures have a fixed pose. Do not let live desktop
+            // input change the comparison between first arrival and reload.
+            if let Some((_, eye, yaw)) = self.coverage.as_ref().and_then(|capture| {
+                capture.capture_pose.filter(|(id, _, _)| *id == capture.targets[capture.index])
+            }) {
+                self.eye = eye;
+                self.yaw = yaw;
+                self.pitch = 0.;
+            } else if self.drag.is_none() && self.viewport_focus && !context.wants_keyboard_input() {
                 let speed = if self.input.held(KeyCode::ShiftLeft) {
                     self.navigation_speed * 8.
                 } else {
@@ -2323,6 +2556,7 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
         let hud = self
             .session
             .as_ref()
+            .filter(|_| !self.career.as_ref().is_some_and(|c| c.ending()))
             .map(|s| s.hud_frame())
             .unwrap_or_default();
         {
@@ -2331,6 +2565,7 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
                 .render_target(&mut encoder, &self.viewport.view, self.viewport.size, hud);
         }
         if let Some(session) = &mut self.session {
+            session.weather_audio(self.renderer.weather_sample());
             session.rendered_props(&self.renderer.rendered_props());
         }
         let buffers = self.ui_renderer.update_buffers(
@@ -2340,11 +2575,28 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
             &jobs,
             &screen,
         );
-        {
+        // Capture the weather controls and event panels with the same egui
+        // jobs as the window, including the live viewport underneath.
+        let capture = self.smoke.as_ref()
+            .filter(|_| self.graphics_open || self.career.is_some() || self.editor.document().scene_kind() == Some(SceneKind::RaceTestingGrounds))
+            .and_then(|dir| {
+                let name = match self.frame - self.smoke_wait {
+                    118 if self.graphics_open => "weather.png",
+                    78 if self.career.is_some() => "career-grounds.png",
+                    87 if self.career.is_some() => "career-events.png",
+                    tick if self.career.is_some() && tick == 91 + RACE_SMOKE_STEPS => "career-drive.png",
+                    87 if self.scene_presented && self.race.ready() => "race-setup.png",
+                    tick if tick == 91 + RACE_SMOKE_STEPS => "race-telemetry.png",
+                    _ => return None,
+                };
+                let (texture, view) = viewport_target(&self.renderer, screen.size_in_pixels);
+                Some((dir.join(name), texture, view))
+            });
+        for target in std::iter::once(&view).chain(capture.as_ref().map(|(_, _, view)| view)) {
             let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
                 label: Some("Editor UI"),
                 color_attachments: &[Some(wgpu::RenderPassColorAttachment {
-                    view: &view,
+                    view: target,
                     resolve_target: None,
                     ops: wgpu::Operations {
                         load: wgpu::LoadOp::Clear(wgpu::Color::BLACK),
@@ -2361,6 +2613,9 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
             .queue()
             .submit(buffers.into_iter().chain(Some(encoder.finish())));
         frame.present();
+        if let Some((path, texture, _)) = capture {
+            self.renderer.capture_texture(&texture, &path)?;
+        }
         if self.frame == 0 {
             profile::event("editor.first_present", "");
         }
@@ -2368,6 +2623,7 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
             && self.session.is_none()
             && self.loading_edit_scene.is_none()
             && (self.is_testing()
+                || self.editor.document().scene_kind() == Some(SceneKind::PursuitTestingGrounds)
                 || self.testing.traffic.is_some()
                 || self
                     .world
@@ -2403,9 +2659,16 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
         self.coverage_tick()?;
         if let Some(dir) = self.smoke.clone() {
             let smoke_frame = self.frame - self.smoke_wait;
+            let racing = self.editor.document().scene_kind() == Some(SceneKind::RaceTestingGrounds);
+            // Race smoke runs beyond the countdown, then exercises Restart before Stop.
+            let steps = if racing || self.career.is_some() { RACE_SMOKE_STEPS } else { 100 };
+            let stepped = 92 + steps;
+            let stopped = stepped + 2 + u64::from(racing);
             if (smoke_frame == 88
-                && (!self.scene_presented || (self.is_testing() && self.catalog.is_none())))
-                || (smoke_frame == 194 && !self.scene_presented)
+                && (!self.scene_presented
+                    || (self.is_testing() && self.catalog.is_none())
+                    || (racing && !self.race.ready())))
+                || (smoke_frame == stopped && !self.scene_presented)
             {
                 if self.smoke_wait >= 1800 {
                     return Err(
@@ -2416,7 +2679,13 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
                 return Ok(());
             }
             match smoke_frame {
-                1 => self.smoke_document = self.editor.document().bytes(),
+                1 => {
+                    if racing || self.career.is_some() {
+                        std::fs::create_dir_all(&dir)?;
+                    }
+                    self.smoke_document = self.editor.document().bytes();
+                }
+                82 => if let Some(c) = &mut self.career { c.smoke_trial()?; },
                 88 => self.action = Some(Action::Play),
                 89 => self.action = Some(Action::CancelPlay),
                 90 => {
@@ -2428,6 +2697,7 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
                     std::fs::create_dir_all(&dir)?;
                     self.renderer
                         .capture_texture(&self.viewport.texture, &dir.join("viewport.png"))?;
+                    if let Some(c) = &mut self.career { c.smoke_trial()?; }
                     self.action = Some(Action::Play);
                 }
                 91 => {
@@ -2451,18 +2721,75 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
                     }
                 }
                 92 => {
+                    if std::env::var_os("ROCKPORT_WEATHER_SMOKE").is_some() {
+                        self.graphics_open = true;
+                        let mut cfg = self.renderer.graphics();
+                        cfg.weather.rain = Some(1.);
+                        cfg.weather.transition_seconds = 0.;
+                        cfg.weather.lock_wetness = true;
+                        cfg.wetness = 0.9;
+                        self.renderer.set_graphics(cfg);
+                    }
+                    if racing {
+                        self.race.telemetry = true;
+                    }
                     self.audio_settings.muted = true;
                     self.audio_settings.apply();
                     self.smoke_ticks = self.session.as_ref().unwrap().inspect().ticks;
                     self.action = Some(Action::Step);
                 }
-                93..=191 => self.action = Some(Action::Step),
-                192 => {
+                frame if (93..stepped).contains(&frame) => {
+                    if frame == 119 && self.graphics_open {
+                        let sample = self.renderer.weather_sample();
+                        if sample.intensity != 1. || (sample.vehicle_exposure > 0. && sample.wetness != 0.9) {
+                            return Err(format!("Unexpected editor weather {sample:?}").into());
+                        }
+                        let mut cfg = self.renderer.graphics();
+                        cfg.weather.rain = Some(0.);
+                        cfg.weather.lock_wetness = false;
+                        cfg.wetness = 0.;
+                        self.renderer.set_graphics(cfg);
+                        self.graphics_open = false;
+                    }
+                    // Inspect the other chase camera on the grid, then restore
+                    // the session's initial choice before the race starts.
+                    if (racing || self.career.is_some()) && matches!(frame, 120 | 300) {
+                        let session = self.session.as_mut().unwrap();
+                        let modern = session.modern_chase();
+                        if frame == 300 {
+                            let image = if modern { "race-modern.png" } else { "race-classic.png" };
+                            self.renderer.capture_texture(&self.viewport.texture, &dir.join(image))?;
+                        }
+                        session.set_modern_chase(!modern);
+                        if session.modern_chase() == modern {
+                            return Err("Race camera switch failed".into());
+                        }
+                    }
+                    self.action = Some(Action::Step);
+                }
+                frame if frame == stepped => {
+                    if std::env::var_os("ROCKPORT_WEATHER_SMOKE").is_some()
+                        && self.renderer.weather_sample().intensity != 0.
+                    {
+                        return Err("Rain continued after the instant dry preset".into());
+                    }
                     self.audio_settings.volume = 75;
                     self.audio_settings.muted = false;
                     self.audio_settings.apply();
                     let current = self.session.as_ref().unwrap().inspect();
-                    if current.ticks != self.smoke_ticks + 100
+                    if self.career.is_some() {
+                        let session = self.session.as_ref().unwrap();
+                        let trial = session.career().ok_or("No live career observer")?;
+                        if trial.event.is_none() || trial.position == Vec3::ZERO || trial.report.is_some() {
+                            return Err("Career observer missed the race grid".into());
+                        }
+                    }
+                    if racing {
+                        let status = self.session.as_ref().unwrap().race_status()
+                            .ok_or("Race Play did not start a race")?;
+                        self.race.check_smoke(&status, &dir)?;
+                    }
+                    if current.ticks != self.smoke_ticks + steps
                         || current.state != SessionState::Paused
                     {
                         return Err("smoke Step tick count/state mismatch".into());
@@ -2471,19 +2798,28 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
                         .capture_texture(&self.viewport.texture, &dir.join("play-paused.png"))?;
                     self.action = Some(Action::Resume);
                 }
-                193 => {
-                    if self.session.as_ref().unwrap().inspect().ticks != self.smoke_ticks + 100 {
+                frame if frame == stepped + 1 => {
+                    if self.session.as_ref().unwrap().inspect().ticks != self.smoke_ticks + steps {
                         return Err("Resume accumulated wall-clock debt".into());
+                    }
+                    self.action = Some(if racing { Action::RestartRace } else { Action::Stop });
+                }
+                frame if racing && frame == stepped + 2 => {
+                    let status = self.session.as_ref().unwrap().race_status()
+                        .ok_or("Restart lost race state")?;
+                    if status.elapsed > 0. {
+                        return Err("Restart did not reset the race clock".into());
                     }
                     self.action = Some(Action::Stop);
                 }
-                194 => {
+                frame if frame == stopped => {
                     if self.session.is_some()
                         || self.editor.document().bytes() != self.smoke_document
                     {
                         return Err("Stop failed to preserve editing document".into());
                     }
-                    std::fs::write(dir.join("editor-smoke.txt"),format!("frames={} viewport={:?} catalog={}\nCancel preparation/Play/Pause/100 exact neutral Steps/Resume/Stop passed; document unchanged.\nSynthetic lifecycle/render smoke, not manual input/audio acceptance.\n",self.frame,self.viewport.size,self.catalog.as_ref().map_or(0, |catalog| catalog.entries.len())))?;
+                    let restart = if racing { "Restart/" } else { "" };
+                    std::fs::write(dir.join("editor-smoke.txt"),format!("frames={} viewport={:?} catalog={}\nCancel preparation/Play/Pause/{steps} exact neutral Steps/Resume/{restart}Stop passed; document unchanged.\nSynthetic lifecycle/render smoke, not manual input/audio acceptance.\n",self.frame,self.viewport.size,self.catalog.as_ref().map_or(0, |catalog| catalog.entries.len())))?;
                     self.exit = true;
                 }
                 _ => {}
@@ -2493,11 +2829,13 @@ if i>0&&ui.small_button("↑").clicked(){let mut entity=entity.clone();let mut p
     }
 }
 fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
-    profile::event("editor.main", "");
+    let mut environment = None;
     let mut root = std::env::var_os("NFS_MW_ROOT")
         .or_else(|| std::env::var_os("NFSMW_GAME_ROOT"))
         .map(PathBuf::from);
     let mut project = None;
+    let mut race = None;
+    let mut career = None;
     let mut coverage: Option<PathBuf> = None;
     let mut tunnel_capture: Option<PathBuf> = None;
     let mut capture_sector = 749u32;
@@ -2513,7 +2851,21 @@ fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
     while let Some(arg) = args.next() {
         match arg.to_str() {
             Some("--game-root") => root = Some(args.next().ok_or("--game-root needs path")?.into()),
+            Some("--environment") => {
+                environment = Some(rockport_runtime::environment::Environment::parse(
+                    args.next().as_deref().and_then(|s| s.to_str()),
+                )?);
+            }
             Some("--project") => project = Some(args.next().ok_or("--project needs path")?.into()),
+            Some("--career") => career = Some(false),
+            Some("--career-grounds") => career = Some(true),
+            Some("--race-grounds") => {
+                race.get_or_insert_with(String::new);
+            }
+            Some("--event") => {
+                race = Some(args.next().ok_or("--event needs an event ID")?.into_string()
+                    .map_err(|_| "event ID must be UTF-8")?);
+            }
             Some("--collision-inspection") => collision_inspection = true,
             Some("--navigation-data") => {
                 navigation_data = Some(args.next().ok_or("--navigation-data needs path")?.into());
@@ -2586,13 +2938,21 @@ fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
             }
             _ => {
                 return Err(
-                    "rockport-editor --game-root PATH [--project DIRECTORY] [--navigation-data PATH] [--navigation-rules PATH] [--navigation-route START GOAL] [--smoke-test OUTPUT]"
+                    "rockport-editor --game-root PATH [--environment auto|current|remastered] [--project DIRECTORY | --race-grounds [--event ID] | --career | --career-grounds] [--navigation-data PATH] [--navigation-rules PATH] [--navigation-route START GOAL] [--smoke-test OUTPUT]"
                         .into(),
                 )
             }
         }
     }
     let root = root.ok_or("set NFS_MW_ROOT or pass --game-root")?;
+    if career.is_some() && (race.is_some() || project.is_some() || coverage.is_some() || tunnel_capture.is_some()) {
+        return Err("Choose one editor launch mode".into());
+    }
+    if race.is_some() && (project.is_some() || coverage.is_some() || tunnel_capture.is_some()) {
+        return Err("Race Testing Grounds starts a fresh race scene. Open a saved project with --project alone.".into());
+    }
+    let environment = graphics_panel::EnvironmentPreference::launch(environment)?;
+    profile::event("editor.main", "");
     if navigation_data.is_some() && navigation_rules.is_some() {
         return Err("--navigation-rules requires the installed road graph".into());
     }
@@ -2614,7 +2974,8 @@ fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
     }
     rockport_desktop::run("Rockport Engine — Editor", move |window| {
         let recovery_enabled = smoke.is_none() && coverage.is_none() && tunnel_capture.is_none();
-        let mut app = App::new(window.clone(), root, project, smoke, recovery_enabled)?;
+        let mut app = App::new(window.clone(), root, project, race, smoke, recovery_enabled, environment)?;
+        if let Some(grounds) = career { app.open_career(grounds)?; }
         app.collision_inspector.enabled = collision_inspection;
         app.navigation_overlay.network = navigation;
         if let Some(options) = navigation_rules {

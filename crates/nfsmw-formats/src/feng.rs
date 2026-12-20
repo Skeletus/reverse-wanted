@@ -1,6 +1,9 @@
 //! Bounded PC FEng resource and object metadata used by HUD_SingleRace.fng.
-//! Numeric fields retain the original authored transforms; scripts are not run.
+//! Object transforms are the authored defaults. Call `scripts` to load optional animation data.
 use crate::{u32le, Error, Result};
+mod script;
+pub use script::{scripts, Script};
+
 #[derive(Debug, Clone)]
 pub struct Object {
     pub offset: usize,
@@ -10,6 +13,9 @@ pub struct Object {
     pub parent: Option<u32>,
     pub resource: usize,
     pub text_alignment: Option<u32>,
+    /// Language table key from the SH property of a text object.
+    pub string_key: Option<u32>,
+    /// PC FEng stores blue, green, red, alpha in this order.
     pub color: [u8; 4],
     pub position: [f32; 3],
     pub rotation: [f32; 4],
@@ -93,6 +99,7 @@ fn object(d: &[u8], offset: usize) -> Result<Object> {
         parent,
         resource: u32le(op, 12)? as usize,
         text_alignment: tagged(d, b"Sj\x04\0")?.map(|v| u32le(v, 0)).transpose()?,
+        string_key: tagged(d, b"SH\x04\0")?.map(|v| u32le(v, 0)).transpose()?,
         color: [
             u32le(sa, 0)? as u8,
             u32le(sa, 4)? as u8,
@@ -213,7 +220,9 @@ pub fn parse_font(d: &[u8]) -> Result<Font> {
             size: [r[2], r[3]],
             atlas_position: [u(4), u(6)],
             advance: u(14),
-            bearing: [i16::from(r[9] as i8), i16::from_le_bytes([r[10], r[11]])],
+            // X and Y are signed bytes. Byte 11 starts additional spacing
+            // data on glyphs such as A and T, not the high byte of Y.
+            bearing: [i16::from(r[9] as i8), i16::from(r[10] as i8)],
         });
     }
     Ok(Font {
@@ -230,6 +239,16 @@ pub fn parse_font(d: &[u8]) -> Result<Font> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn glyph_bearings_are_independent_signed_bytes() {
+        let mut data = vec![0u8; 0x290 + 32];
+        data[0x200..0x204].copy_from_slice(b"FNTF");
+        data[0x20a] = 1;
+        data[0x289..0x28c].copy_from_slice(&[0xff, 4, 2]);
+        assert_eq!(parse_font(&data).unwrap().glyphs[0].bearing, [-1, 4]);
+        data[0x28a] = 0xfe;
+        assert_eq!(parse_font(&data).unwrap().glyphs[0].bearing, [-1, -2]);
+    }
     #[test]
     fn rejects_unbounded_and_truncated_packages() {
         assert!(parse(b"FEn\xe7").is_err());

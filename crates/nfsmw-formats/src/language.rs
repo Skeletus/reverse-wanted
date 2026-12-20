@@ -1,7 +1,39 @@
-//! Selected ASCII labels from the observed PC language-table chunk.
-//! Other encodings and translated strings are not silently substituted.
+//! Labels from the observed PC language-table chunk.
 use crate::{chunk, u32le, Error, Result};
 pub fn ascii_label(bytes: &[u8], key: u32) -> Result<String> {
+    let (_, text) = label(bytes, key)?;
+    if !text.is_ascii() {
+        return Err(Error("selected language label is not ASCII"));
+    }
+    Ok(std::str::from_utf8(text)
+        .map_err(|_| Error("invalid language label"))?
+        .to_owned())
+}
+
+/// English.bin uses a single-byte alphabet with a Unicode translation table
+/// for extended glyphs. In particular, 0x81..=0x85 are not Latin-1.
+pub fn english_label(bytes: &[u8], key: u32) -> Result<String> {
+    let (table, text) = label(bytes, key)?;
+    let map = u32le(table, 0)? as usize;
+    let entries = u32le(table, 8)? as usize;
+    if map > entries || entries - map < 4 + 256 * 2 || u32le(table, map)? != 256 {
+        return Err(Error("unsupported English alphabet"));
+    }
+    text.iter()
+        .map(|&byte| {
+            if byte.is_ascii() {
+                return Ok(char::from(byte));
+            }
+            let pos = map + 4 + usize::from(byte) * 2;
+            let code = u16::from_le_bytes([table[pos], table[pos + 1]]);
+            char::from_u32(u32::from(code))
+                .filter(|c| !c.is_control())
+                .ok_or(Error("unsupported English glyph"))
+        })
+        .collect()
+}
+
+fn label(bytes: &[u8], key: u32) -> Result<(&[u8], &[u8])> {
     if bytes.len() > 4 * 1024 * 1024 {
         return Err(Error("language input cap exceeded"));
     }
@@ -40,12 +72,7 @@ pub fn ascii_label(bytes: &[u8], key: u32) -> Result<String> {
                 .iter()
                 .position(|&b| b == 0)
                 .ok_or(Error("unterminated language string"))?;
-            if !text[..end].is_ascii() {
-                return Err(Error("selected language label is not ASCII"));
-            }
-            return Ok(std::str::from_utf8(&text[..end])
-                .map_err(|_| Error("invalid language label"))?
-                .to_owned());
+            return Ok((d, &text[..end]));
         }
     }
     Err(Error("requested language label missing"))

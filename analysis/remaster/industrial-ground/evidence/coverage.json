@@ -1,0 +1,178 @@
+{
+  "total": 133415,
+  "disks": 605,
+  "scenes": 946,
+  "unchanged": 133037,
+  "changed": {
+    "draws": 378,
+    "sectors": 93,
+    "scenes": 104,
+    "placements": 378,
+    "triangles": 11563,
+    "area_m2": 547673.16,
+    "median_texels_m": 25.57
+  },
+  "roles": [
+    "Base"
+  ],
+  "keys": [
+    "a11b04fb",
+    "78fce082"
+  ],
+  "before": "soil",
+  "after": {
+    "industrial-ground": {
+      "draws": 334,
+      "sectors": 85,
+      "scenes": 91,
+      "placements": 334,
+      "triangles": 10237,
+      "area_m2": 516873.4,
+      "median_texels_m": 25.56
+    },
+    "rail-bed": {
+      "draws": 44,
+      "sectors": 19,
+      "scenes": 19,
+      "placements": 44,
+      "triangles": 1326,
+      "area_m2": 30799.75,
+      "median_texels_m": 28.18
+    }
+  },
+  "by_texture": {
+    "a11b04fb": {
+      "draws": 334,
+      "sectors": 85,
+      "scenes": 91,
+      "placements": 334,
+      "triangles": 10237,
+      "area_m2": 516873.4,
+      "median_texels_m": 25.56
+    },
+    "78fce082": {
+      "draws": 44,
+      "sectors": 19,
+      "scenes": 19,
+      "placements": 44,
+      "triangles": 1326,
+      "area_m2": 30799.75,
+      "median_texels_m": 28.18
+    }
+  },
+  "aliases": {
+    "SPEC_TRNS_GrungA_LD_GrungA": {
+      "draws": 64,
+      "sectors": 26,
+      "scenes": 26,
+      "placements": 64,
+      "triangles": 1400,
+      "area_m2": 34860.53,
+      "median_texels_m": 34.58
+    },
+    "TRNS_GrungA_LD_GrungA_01": {
+      "draws": 18,
+      "sectors": 10,
+      "scenes": 10,
+      "placements": 18,
+      "triangles": 996,
+      "area_m2": 110489.94,
+      "median_texels_m": 9.615
+    },
+    "Material--3299787": {
+      "draws": 4,
+      "sectors": 1,
+      "scenes": 1,
+      "placements": 4,
+      "triangles": 18,
+      "area_m2": 303.14,
+      "median_texels_m": 65.305
+    },
+    "Material--3299807": {
+      "draws": 3,
+      "sectors": 2,
+      "scenes": 2,
+      "placements": 3,
+      "triangles": 19,
+      "area_m2": 188.43,
+      "median_texels_m": 23.76
+    },
+    "SPEC_TRNS_GrungA_LD_GrungA_01.tga": {
+      "draws": 13,
+      "sectors": 5,
+      "scenes": 5,
+      "placements": 13,
+      "triangles": 233,
+      "area_m2": 8148.83,
+      "median_texels_m": 27.3
+    },
+    "SPEC_GrungA_LD_GrungA_01": {
+      "draws": 146,
+      "sectors": 22,
+      "scenes": 23,
+      "placements": 146,
+      "triangles": 4498,
+      "area_m2": 264230.92,
+      "median_texels_m": 25.51
+    },
+    "SPEC_TrainTracks": {
+      "draws": 22,
+      "sectors": 9,
+      "scenes": 9,
+      "placements": 22,
+      "triangles": 1180,
+      "area_m2": 20201.33,
+      "median_texels_m": 22.37
+    },
+    "SPEC_Material--3280891": {
+      "draws": 2,
+      "sectors": 1,
+      "scenes": 1,
+      "placements": 2,
+      "triangles": 145,
+      "area_m2": 1248.29,
+      "median_texels_m": 66.58
+    },
+    "SPEC_TRNS_GrungA_LD_GrungA_01": {
+      "draws": 84,
+      "sectors": 25,
+      "scenes": 25,
+      "placements": 84,
+      "triangles": 2928,
+      "area_m2": 97403.33,
+      "median_texels_m": 25.555
+    },
+    "TrainTracks": {
+      "draws": 22,
+      "sectors": 10,
+      "scenes": 10,
+      "placements": 22,
+      "triangles": 146,
+      "area_m2": 10598.42,
+      "median_texels_m": 51.75
+    }
+  },
+  "by_solid": {
+    "TRN": {
+      "draws": 377,
+      "sectors": 93,
+      "scenes": 103,
+      "placements": 377,
+      "triangles": 11557,
+      "area_m2": 547227.22,
+      "median_texels_m": 25.57
+    },
+    "SHADOW": {
+      "draws": 1,
+      "sectors": 1,
+      "scenes": 1,
+      "placements": 1,
+      "triangles": 6,
+      "area_m2": 445.94,
+      "median_texels_m": 25
+    }
+  },
+  "atlas_summary_sha256": "557326dd31873e242fe0aa66f5ca9d6d2a9b92dd95c214590fba007df146328d",
+  "before_sha256": "484ecbf6dcdb6579f397ca394fed82dae2d1b0d8fbcb83deab1b1a84847365cb",
+  "after_sha256": "c5ad28dd4e1cae5b8645e86c70e1b25e2539dcdc7b57402f82a0bc6bb50fef48"
+}

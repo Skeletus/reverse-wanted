@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Need for Speed Most Wanted Remake | Rockport Engine</title>
+<meta name="description" content="Explore the independent Most Wanted remake for Windows. See the BMW M3 GTR in Rockport, watch gameplay, and check release status and PC test results.">
+<meta name="theme-color" content="#090a0a">
+<link rel="icon" href="mark.svg">
+<link rel="preload" href="media/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#game">Skip to game overview</a>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="down" viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></symbol><symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol></svg>
+<header>
+<a class="brand" href="#home"><img src="mark.svg" alt="" width="46" height="40">Rockport<span>Engine</span></a>
+<button id="toggle" aria-controls="nav" aria-expanded="false">Menu ☰</button>
+<nav id="nav" aria-label="Main"><a href="#home">Home</a><a href="#game">The game</a><a href="#media">Media</a><a href="#specs">PC specs</a><a href="#updates">Changelog</a></nav>
+<a class="cta small" aria-describedby="status" href="#download"><svg><use href="#down"/></svg>Download</a>
+</header>
+<main>
+<section id="home" aria-label="Gameplay highlights">
+<img id="scene" fetchpriority="high" src="media/detail.jpg" alt="Silver and blue BMW M3 GTR in the rain in Rockport">
+<div class="shade"></div>
+<div class="intro">
+<h1 aria-label="Need for Speed Most Wanted Remake"><span>Need for Speed</span><b>Most</b><b>Wanted</b><em>Remake</em></h1>
+<p>Take back the streets of Rockport.</p>
+<div class="actions"><a class="cta" aria-describedby="status" href="#download"><svg><use href="#down"/></svg>Download now</a>
+<button class="watch" data-video="sprint"><i></i>Watch gameplay</button></div>
+</div>
+<div class="rail"><a href="#game"><span>↓</span>Scroll to explore</a>
+<div class="pager"><button aria-label="Previous screenshot" id="prev"><svg><use href="#arrow"/></svg></button><span aria-live="polite"><strong>01</strong> / 03</span><button aria-label="Next screenshot" id="next"><svg><use href="#arrow"/></svg></button></div></div>
+</section>
+<section id="game" class="block">
+<div><small>The game</small><h2>Own the <mark>streets.</mark></h2>
+<p>Razor has your BMW. Fifteen drivers stand between you and the top of the Blacklist. Start over in Rockport, build a car that can take the heat and win your M3 GTR back.</p>
+<p>This independent PC remake runs on Rockport Engine. Explore the city between races, from the streets of Rosewood to the industrial waterfront.</p></div>
+<div class="list">
+<details open><summary>Open world</summary><p>Find shortcuts and learn the back roads. A route that wins a sprint can also lose a patrol car.</p></details>
+<details><summary>Career &amp; Blacklist</summary><p>Win races, build bounty and hit pursuit milestones to challenge the next rival.</p></details>
+<details><summary>Police pursuits</summary><p>Break through roadblocks, dodge spike strips and stay out of sight through cooldown.</p></details>
+<details><summary>Garage &amp; Car Lot</summary><p>Pick your next ride at the Car Lot. Fit performance parts in the garage and tune the handling for your next race.</p></details>
+<details><summary>Enhanced graphics &amp; weather</summary><p>Watch rain sweep across the city as wet roads catch the glow of headlights and police strobes.</p></details>
+</div></section>
+<section id="media" class="block"><small>Gameplay showcase</small><h2>Inside <mark>Rockport.</mark></h2>
+<div class="grid">
+<button data-video="sprint"><img loading="lazy" src="media/sprint.jpg" alt="Sprint through a bend marked with yellow chevrons"><span>▶ &nbsp; Street racing <time>00:11</time></span></button>
+<button data-video="pursuit"><img loading="lazy" src="media/pursuit.jpg" alt="Police lights in a dark tunnel"><span>▶ &nbsp; Police pursuit <time>00:07</time></span></button>
+<button><img loading="lazy" src="media/road.jpg" alt="Rain and mist on the road ahead"><span>Dynamic weather</span></button>
+<button><img loading="lazy" src="media/garage.jpg" alt="Career garage with the performance menu"><span>Garage &amp; upgrades</span></button>
+<button><img loading="lazy" src="media/hood.jpg" alt="Close view of the BMW's blue and silver livery"><span>BMW M3 GTR</span></button>
+<button><img loading="lazy" src="media/tunnel.jpg" alt="Free roam through a Rockport tunnel"><span>Rockport underground</span></button>
+</div></section>
+<section id="specs" class="block">
+<div><small>PC specifications</small><h2>Tested <mark>on PC.</mark></h2><p>Minimum and recommended specifications are still being tested. These results come from a single standalone streaming benchmark.</p></div>
+<dl><dt>Platform</dt><dd>Windows x64 · Vulkan</dd><dt>Graphics</dt><dd>GeForce RTX 5060 Laptop GPU</dd><dt>Resolution</dt><dd>1280 × 720</dd><dt>Average frame rate</dt><dd>60 FPS</dd><dt>Installed files</dt><dd>2.91 GB plus setup overhead</dd></dl></section>
+<section id="download" class="block"><div><small>Windows PC</small><h2>Download</h2>
+<p id="status">Private test build only. A public download and release date have yet to be announced.</p>
+<a class="cta" id="file" hidden download><svg><use href="#down"/></svg>Download Setup.exe</a></div>
+<div><h3>Setup.exe &nbsp; / &nbsp; v0.1.0 &nbsp; / &nbsp; 2.71 GB</h3>
+<small>SHA-256</small><code>C7DC090018E7286068EB7ECD00733A942C3FA49F9C7D24E402558D34F2C1A461</code>
+<details><summary>Installation instructions</summary><ol><li>Once available, download Setup.exe. In PowerShell, run <kbd>Get-FileHash .\Setup.exe</kbd> in your download folder and compare the SHA-256 value above.</li><li>If it matches, open Setup.exe and choose an installation folder and shortcuts.</li><li>Select Launch Game. Start a new career or continue from your saved profile.</li></ol></details></div></section>
+<section id="updates" class="block"><h2>Changelog</h2><details open><summary>0.1.0 &nbsp; / &nbsp; Private test</summary><p>First Windows installer. Includes the standalone player, bundled runtimes, Start Menu and desktop shortcuts, and a choice to keep profiles during removal.</p></details></section>
+</main>
+<footer><a class="brand" href="#home"><img src="mark.svg" alt="" width="46" height="40">Rockport<span>Engine</span></a><p>Developed by the Rockport project contributors. Powered by Rockport Engine.</p><p>Independent fan project. Unaffiliated with Electronic Arts or BMW. Need for Speed and Most Wanted are trademarks of Electronic Arts. Vehicle names, logos and other assets belong to their respective owners.</p></footer>
+<dialog aria-label="Gameplay viewer"><button aria-label="Close viewer" id="close">×</button><div></div></dialog>
+</body></html>
+

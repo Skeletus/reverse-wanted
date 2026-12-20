@@ -68,11 +68,13 @@ impl<'a> AttributeIndex<'a> {
             }
             let chunk = region(v, cursor, total)?;
             if &chunk[..4] == b"NrtP" {
-                if !(total - 8).is_multiple_of(12) {
+                // FE_ATTRIB pads NrtP by four zero bytes to a 16-byte boundary.
+                let rows = chunk[8..].chunks_exact(12);
+                if !rows.remainder().is_empty() && rows.remainder() != [0; 4] {
                     return Err("invalid attribute relocation stride".into());
                 }
                 let mut source = None;
-                for row in chunk[8..].chunks_exact(12) {
+                for row in rows {
                     let flags = word(row, 4)?;
                     if flags & 0xffff == 2 {
                         source = Some(flags >> 16);
@@ -108,6 +110,15 @@ impl<'a> AttributeIndex<'a> {
         self.records.contains_key(&(name, class))
     }
 
+    pub(crate) fn collection_keys(&self, class: u32) -> Vec<u32> {
+        let mut keys: Vec<_> = self.records.iter().filter_map(|(&(name, kind), &offset)| {
+            (kind == class && offset.is_some_and(|offset| self.relocation(offset + 28).is_ok()))
+                .then_some(name)
+        }).collect();
+        keys.sort_unstable();
+        keys
+    }
+
     pub(crate) fn record(&self, name: u32, class: u32) -> Result<usize> {
         match self.records.get(&(name, class)) {
             Some(Some(offset)) => Ok(*offset),
@@ -134,11 +145,26 @@ impl<'a> AttributeIndex<'a> {
     /// Find a relocated field in the collection or its nearest ancestor.
     pub fn inherited_field(
         &self,
-        mut name: u32,
+        name: u32,
         class: u32,
         field: u32,
         size: usize,
     ) -> Result<Option<&'a [u8]>> {
+        self.inherited_slot(name, class, field)?
+            .map(|slot| self.relocated(slot, size)).transpose()
+    }
+
+    /// Four-byte scalar stored directly in an attribute record.
+    pub(crate) fn inherited_scalar(&self, name: u32, class: u32, field: u32) -> Result<Option<f32>> {
+        Ok(self.inherited_word(name, class, field)?.map(f32::from_bits))
+    }
+
+    pub(crate) fn inherited_word(&self, name: u32, class: u32, field: u32) -> Result<Option<u32>> {
+        self.inherited_slot(name, class, field)?
+            .map(|slot| word(self.v, slot)).transpose()
+    }
+
+    fn inherited_slot(&self, mut name: u32, class: u32, field: u32) -> Result<Option<usize>> {
         for _ in 0..32 {
             let record = self.record(name, class)?;
             let count = word(self.v, record + 12)? as usize;
@@ -156,7 +182,7 @@ impl<'a> AttributeIndex<'a> {
                 if matching.next().is_some() {
                     return Err("duplicate inherited attribute field".into());
                 }
-                return self.relocated(slot, size).map(Some);
+                return Ok(Some(slot));
             }
             name = word(self.v, record + 8)?;
             if name == 0 {

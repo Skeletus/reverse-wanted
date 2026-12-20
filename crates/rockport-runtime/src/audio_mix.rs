@@ -168,7 +168,7 @@ impl Mixer {
         self.gain_frames = 0;
         self.tire_frames = 0;
     }
-    pub fn next_stereo(&mut self) -> [f32; 2] {
+    pub fn next_stereo(&mut self, engine_gain: f32, effects_gain: f32) -> [f32; 2] {
         //10ms mechanical fade for focus/pause/reset; never an engine/tire curve.
         let gate_step = 1. / (self.sample_rate as f32 * 0.01);
         self.gate = self
@@ -212,13 +212,14 @@ impl Mixer {
             self.last_stems[2] = auxiliary * self.gate;
             self.last_stems[3] = 0.;
         }
+        value *= engine_gain;
         for i in 0..7 {
             if !self.tire_should_play[i] && self.tire_gains[i] == 0. {
                 self.tires[i].stop();
             }
             let sample =
                 self.tires[i].next(self.sample_rate, self.tire_pitches[i]) * self.tire_gains[i];
-            value += sample;
+            value += sample * effects_gain;
             if self.capture_stems {
                 self.last_stems[3] += sample * self.gate;
             }
@@ -229,7 +230,7 @@ impl Mixer {
             .tranny
             .as_mut()
             .map_or(0., |bank| bank.next(self.sample_rate));
-        value += tranny;
+        value += tranny * engine_gain;
         if self.capture_stems {
             self.last_stems[4] = tranny * self.gate;
         }

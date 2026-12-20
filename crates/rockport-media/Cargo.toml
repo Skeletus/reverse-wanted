@@ -1,0 +1,13 @@
+[package]
+name = "rockport-media"
+version = "0.1.0"
+edition.workspace = true
+[dependencies]
+rockport-runtime = { path = "../rockport-runtime" }
+nfsmw-render = { path = "../nfsmw-render" }
+nfsmw-formats = { path = "../nfsmw-formats" }
+glam = "0.27"
+egui = "=0.27.2"
+uuid = { version = "1", features = ["v4"] }
+[lints]
+workspace = true

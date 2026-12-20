@@ -4,11 +4,16 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
+ab_glyph_rasterizer = "0.1.10"
+nfsmw-formats = { path = "../nfsmw-formats" }
 wgpu = "0.19.4"
 winit = "0.29.15"
 glam = "0.27"
 bytemuck = { version = "1.25", features = ["derive"] }
 pollster = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
 image = { version = "0.24.9", default-features = false, features = ["png"] }
 
 [lints.rust]

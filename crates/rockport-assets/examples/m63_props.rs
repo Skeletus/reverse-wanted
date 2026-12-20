@@ -21,6 +21,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     );
     let mut count = 0;
     let mut unsupported = 0;
+    eprintln!("sectors={}", directory.len());
     for section in directory {
         stream.seek(SeekFrom::Start(section.stream_offset as u64))?;
         let mut bytes = vec![0; section.stream_bytes];
@@ -52,7 +53,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 .barrel
                 .as_ref()
                 .filter(|p| rockport_assets::thin_props::is_sequence(p.source.sequence_key));
-            let classification = if thin.is_some() {
+            let street = prop.barrel.as_ref().filter(|r| {
+                rockport_assets::impact_fragments::street_actions(r.source.sequence_key).is_some()
+            });
+            let classification = if street.is_some() {
+                "street_furniture_sequence"
+            } else if thin.is_some() {
                 "verified_registered_thin_sequence"
             } else if fixed {
                 "verified_fixed_propane_base"
@@ -84,7 +90,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 "verified_movable"
             };
             let post_destruction;
-            let destruction = if let Some(program) = thin {
+            let destruction = if let Some(program) = thin.or(street) {
                 post_destruction = format!(
                     "original_sequence_{:08x}_{}_bound_fragments",
                     program.source.sequence_key,
@@ -178,13 +184,25 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 .map(|x| format!("{x:08x}"))
                 .collect::<Vec<_>>()
                 .join(" ");
+            let placement_source =
+                if prop.identity.registration_offset & rockport_assets::props::SCENERY_BODY_ID != 0
+                {
+                    "host_matching_solid"
+                } else {
+                    "34027+exact34108_handle"
+                };
+            let confidence = if placement_source == "host_matching_solid" {
+                "inferred_from_registered_copy"
+            } else {
+                "native_registration_and_asset_join"
+            };
             let support = if (prop.visual_scale - glam::Vec3::ONE).abs().max_element() > 0.001 {
-                "scaled_visual_native_rigid_promotion"
+                "scaled_visual_rigid_pose"
             } else {
                 "unit_scale_catalog_supported"
             };
             println!(
-                "{},{},{},{},{},{},{},{:08x},{:08x},{:08x},{classification},TRACKS/STREAML2RA.BUN,34027+exact34108_handle,{collision_representation},{},{},{},{},{},{},{destruction},{},{},native_registration_and_asset_join,{support},{},{},{}",
+                "{},{},{},{},{},{},{},{:08x},{:08x},{:08x},{classification},TRACKS/STREAML2RA.BUN,{placement_source},{collision_representation},{},{},{},{},{},{},{destruction},{},{},{confidence},{support},{},{},{}",
                 id.disk_section,
                 id.scene_id,
                 id.placement_index,

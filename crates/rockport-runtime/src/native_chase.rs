@@ -360,7 +360,7 @@ fn native_sine(angle: u16) -> f32 {
 }
 
 /// `0x45ded0`: integer lookup interpolation for atan2(second, first).
-fn native_atan(first: f32, second: f32) -> u16 {
+pub(crate) fn native_atan(first: f32, second: f32) -> u16 {
     let mut quadrant = u16::from(first < 0.0);
     let first = first.abs();
     let second = if second < 0.0 {

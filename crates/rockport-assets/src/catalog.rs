@@ -8,6 +8,32 @@ mod discovery;
 mod registration;
 pub use registration::RegistrationMetadata;
 
+/// Stable identity shared by catalog entries, streamed draws and replacement
+/// manifests. The first tail word is intentionally outside the catalog key.
+pub fn scenery_id(model: &nfsmw_formats::scenery::Model) -> String {
+    use std::fmt::Write;
+    let mut id = String::with_capacity(80 + 2 * model.name.len());
+    id.push_str("nfsmw-scenery/");
+    for byte in model.name.bytes() {
+        write!(&mut id, "{byte:02x}").unwrap();
+    }
+    for values in [&model.keys[..], &model.raw_tail[1..]] {
+        for (index, value) in values.iter().enumerate() {
+            let sep = if index == 0 { '/' } else { ',' };
+            write!(&mut id, "{sep}{value:08x}").unwrap();
+        }
+    }
+    id
+}
+
+// Catalog rebasing changes the draw space while the original disk and
+// placement IDs remain useful for identifying the correct art.
+fn rebase_source(mesh: &mut Mesh, transform: Mat4) {
+    if let Some(source) = &mut mesh.environment {
+        source.local_to_world = transform * source.local_to_world;
+    }
+}
+
 struct PreviewCache {
     loader: crate::sector::SectorLoader,
     last: Option<(String, Scene, String)>,
@@ -77,6 +103,7 @@ impl Catalog {
                 let mut min = Vec3::splat(f32::INFINITY);
                 let mut max = Vec3::splat(f32::NEG_INFINITY);
                 for mesh in &mut meshes {
+                    rebase_source(mesh, inverse);
                     for vertex in &mut mesh.vertices {
                         let position = inverse.transform_point3(vertex.position.into());
                         vertex.position = position.to_array();
@@ -121,6 +148,7 @@ impl Catalog {
             .ok_or_else(|| format!("asset reference unavailable: {id}"))?;
         let mut meshes = entry.load_meshes()?;
         for mesh in &mut meshes {
+            rebase_source(mesh, transform);
             mesh.name = if entry.prop.is_some() {
                 format!("0:0:entity/{label}/{}:m63", mesh.name)
             } else {
@@ -178,6 +206,7 @@ fn collect_visuals(entries: &mut Vec<CatalogEntry>, scene: Scene, sector: u32) {
         }
         let pivot = (min + max) * 0.5;
         for mesh in &mut meshes {
+            rebase_source(mesh, Mat4::from_translation(-pivot));
             for v in &mut mesh.vertices {
                 v.position = (Vec3::from(v.position) - pivot).to_array();
             }
@@ -318,6 +347,7 @@ impl CatalogEntry {
         }
         let normal = source.pose.transpose();
         for mesh in &mut meshes {
+            rebase_source(mesh, inverse);
             for vertex in &mut mesh.vertices {
                 vertex.position = inverse.transform_point3(vertex.position.into()).to_array();
                 vertex.normal = normal

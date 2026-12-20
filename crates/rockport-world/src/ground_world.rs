@@ -4,6 +4,26 @@ use nfsmw_formats::collision::CollisionGeometry;
 use nfsmw_vehicle::{CollisionWorld, Triangle};
 use rockport_assets::sector::SectorInfo;
 
+/// Retain CARP identity and the high-bit wall tag used by AI clearance rays.
+pub fn wall_faces(
+    wall: &nfsmw_formats::collision::Wall,
+    sector: u32,
+    wall_id: usize,
+) -> [nfsmw_vehicle::static_collision::CollisionTriangle; 2] {
+    let p = wall.vertices.map(|p| Vec3::new(p[2], p[1], p[0]));
+    std::array::from_fn(|face| {
+        let [a, b, c] = [[0, 1, 2], [0, 2, 3]][face];
+        nfsmw_vehicle::static_collision::CollisionTriangle {
+            triangle: Triangle::new(p[a], p[b], p[c]),
+            sector,
+            resource: wall.model_id.into(),
+            triangle_id: 0x8000_0000 | ((wall_id as u32) << 1) | face as u32,
+            material: wall.material_key,
+            owner: None,
+        }
+    })
+}
+
 pub fn build(
     geometry: CollisionGeometry,
     bounds: &SectorInfo,
@@ -57,17 +77,7 @@ pub(crate) fn build_with_materials(
             if wall.activation_group != 0 {
                 continue;
             }
-            let p = wall.vertices.map(|p| Vec3::new(p[2], p[1], p[0]));
-            for (face, corners) in [[0, 1, 2], [0, 2, 3]].into_iter().enumerate() {
-                physical.push(nfsmw_vehicle::static_collision::CollisionTriangle {
-                    triangle: Triangle::new(p[corners[0]], p[corners[1]], p[corners[2]]),
-                    sector: bounds.id,
-                    resource: wall.model_id.into(),
-                    triangle_id: 0x8000_0000 | ((wall_id as u32) << 1) | face as u32,
-                    material: wall.material_key,
-                    owner: None,
-                });
-            }
+            physical.extend(wall_faces(wall, bounds.id, wall_id));
         }
         eprintln!("M6.2 sector {}: {} original strips, {} wheel candidates, {} wall rectangles, {} body faces; {} activation-gated strip/wall resources", bounds.id, geometry.triangles.len(), support.len(), geometry.walls.len(), physical.len(), geometry.triangles.iter().filter(|t|t.activation_group!=0).count()+geometry.walls.iter().filter(|t|t.activation_group!=0).count());
         if support.is_empty() && obstacles.is_empty() {
@@ -105,6 +115,19 @@ mod tests {
             ] {
                 let (scene, _, _) = loader.load(id).unwrap();
                 assert!(!scene.meshes.iter().any(|m| m.name.contains(":RFL_")));
+                assert!(!scene.meshes.iter().any(|m| {
+                    m.name.contains(":SHADOW_TUNNELWALL") || m.name.contains(":SHADOW_TUNNELROOF")
+                }));
+                if id == 1053 {
+                    let mut spots = 0;
+                    for m in scene.meshes.iter().filter(|m| m.name.contains(":XO_TUNNELLIGHT")
+                        && m.name.contains(":SFX_HeadlightGlow")) {
+                        assert!(m.name.ends_with(":TUNNEL_SPOT"));
+                        assert!(m.vertices[0].normal[1] < 0., "{}", m.name);
+                        spots += 1;
+                    }
+                    assert!(spots > 0);
+                }
                 let tris = |prefix: &str| {
                     scene
                         .meshes

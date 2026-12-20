@@ -426,14 +426,89 @@ pub(crate) fn load_engine_abk(path: &Path) -> Result<Vec<BankSample>, String> {
     load_bank_with_decoder(path, true)
 }
 
-fn load_bank_with_decoder(path: &Path, native_float: bool) -> Result<Vec<BankSample>, String> {
+pub(crate) fn read_abk(path: &Path) -> Result<Vec<u8>, String> {
     let size = fs::metadata(path)
         .map_err(|e| format!("{}: {e}", path.display()))?
         .len();
     if size > 16 * 1024 * 1024 {
         return Err("Original ABK exceeds bounded decoder size".into());
     }
-    let data = fs::read(path).map_err(|e| format!("{}: {e}", path.display()))?;
+    fs::read(path).map_err(|e| format!("{}: {e}", path.display()))
+}
+
+pub(crate) struct AbkPlayer {
+    pub index: usize,
+    pub pitch_q12: Option<u16>,
+}
+
+/// Resolve a registered PC event's initial player selection. This reads
+/// the ABKC graph's data tables without executing any controller code.
+pub(crate) fn abk_player(
+    bank: &[u8],
+    name: &[u8],
+    event: u32,
+    player: usize,
+) -> Option<AbkPlayer> {
+    if bank.get(..4)? != b"ABKC" {
+        return None;
+    }
+    let u32_at = |at: usize| -> Option<usize> {
+        Some(u32::from_le_bytes(bank.get(at..at.checked_add(4)?)?.try_into().ok()?) as usize)
+    };
+    let registrations = u32_at(0x38)?;
+    let count = u32_at(registrations)?;
+    if count > 256 {
+        return None;
+    }
+    for i in 0..count {
+        let row = registrations.checked_add(4 + i * 12)?;
+        let record = u32_at(row.checked_add(4)?)?;
+        let ids = u32_at(record)?;
+        let strings = record.checked_add(4)?;
+        if ids != event as usize
+            || bank.get(strings..strings.checked_add(name.len())?)? != name
+        {
+            continue;
+        }
+        // Event registration points four bytes into its ABK module descriptor.
+        let module = u32_at(row)?.checked_sub(4)?;
+        let controls = u32_at(module.checked_add(0x24)?)?;
+        if player >= controls & 0xff {
+            return None;
+        }
+        let data = u32_at(module.checked_add(0x2c)?)?;
+        let graph_size = u32_at(module.checked_add(0x30)?)?;
+        let relative = u32_at(module.checked_add(0x3c + player * 4)?)?;
+        if relative.checked_add(0x18)? > graph_size {
+            return None;
+        }
+        let node = data.checked_add(relative)?;
+        let table = u32_at(node.checked_add(4)?)?;
+        let selector = u32_at(node.checked_add(0x14)?)?;
+        if selector >= u32_at(table)? {
+            return None;
+        }
+        let index = u32_at(table.checked_add(8)?.checked_add(selector.checked_mul(12)?)?)?;
+        // AEMS controls are (id, previous, current) triples after the
+        // seven-word player header. Pitch is control 0, unity is 4096.
+        let params = (u32_at(node.checked_add(12)?)? >> 16) & 0xff;
+        let mut pitch_q12 = None;
+        if relative.checked_add(28 + params * 12)? <= graph_size {
+            for i in 0..params {
+                let at = node.checked_add(28 + i * 12)?;
+                if u32_at(at)? == 0 {
+                    pitch_q12 = u16::try_from(u32_at(at.checked_add(8)?)?).ok();
+                    break;
+                }
+            }
+        }
+        return Some(AbkPlayer { index, pitch_q12 });
+    }
+    None
+}
+
+fn load_bank_with_decoder(path: &Path, native_float: bool) -> Result<Vec<BankSample>, String> {
+    let data = read_abk(path)?;
     if native_float {
         decode_abk_with_decoder(&data, true)
     } else {

@@ -1,15 +1,36 @@
-use glam::{Mat3, Vec3};
+use glam::{Mat3, Mat4, Vec3};
+pub mod barriers;
 use nfsmw_formats::{plain_tpk, scenery, texture::Limits, world_mesh};
-use nfsmw_render::{Mesh, Scene, Texture, Vertex};
+use nfsmw_render::{EnvironmentAlpha, EnvironmentSource, Mesh, Scene, Texture, Vertex};
+use sha2::{Digest, Sha256};
+use nfsmw_formats::pack::Reader as File;
 use std::{
     collections::{HashMap, HashSet},
     error::Error,
-    fs::File,
     io::{Read, Seek, SeekFrom},
     path::Path,
-    sync::Arc,
+    sync::{Arc, OnceLock},
 };
 type Result<T> = std::result::Result<T, Box<dyn Error>>;
+
+// Format 0/6 terrain can carry a material mask in alpha. On these ground
+// sheets and tunnel linings there is no backing at the road edge. Treating
+// them as holes exposes sky, with coverage changing as the mips stream in.
+// TRN solids also contain railings, vegetation and water, so keep the scope
+// to the structural atlases found in the world inventory.
+fn continuous_surface(solid: &str, atlas: &str) -> bool {
+    solid.starts_with("TRN_")
+        && matches!(
+            atlas,
+            "TRNS_GRAVELA_LE_GRAVELA"
+                | "TRNS_GRAVELA_LD_GRAVELA"
+                | "TRN_CT_HILLS"
+                | "TRN_CT_HILLS2"
+                | "TRNS_ALL_LW_PAVEMENTB_I"
+                | "TRNS_ALL_LZ_SIDEWALKA_0"
+                | "ARC_TUNNEL_HIGHLANDS_JG"
+        )
+}
 
 fn read_region(file: &mut File, base: usize, size: usize) -> Result<Vec<u8>> {
     let _profile = nfsmw_render::profile::span("assets.disk_read");
@@ -51,11 +72,54 @@ fn profiled_textures(
     plain_tpk::parse_selected_at(bytes, base, keys, limits)
 }
 
+// Keep name and evidence with the exact pixels. Some local packs override a
+// shared key. Cache each digest once across placements and resident sectors.
+struct SourceAtlas {
+    name: Arc<str>,
+    image: Texture,
+    fingerprint: OnceLock<[u8; 32]>,
+    masked: OnceLock<bool>,
+}
+
+impl SourceAtlas {
+    fn new(name: &str, image: Texture) -> Arc<Self> {
+        Arc::new(Self {
+            name: name.into(),
+            image,
+            fingerprint: OnceLock::new(),
+            masked: OnceLock::new(),
+        })
+    }
+
+    fn decoded(t: plain_tpk::Texture) -> Arc<Self> {
+        Self::new(&t.name, Texture {
+            width: t.width.into(),
+            height: t.height.into(),
+            rgba: t.rgba.into(),
+        })
+    }
+
+    fn unresolved() -> Arc<Self> {
+        let atlas = Self::new("", Texture { width: 1, height: 1, rgba: Arc::from([255; 4]) });
+        // Never mistake the white fallback for an actual source image.
+        atlas.fingerprint.set([0; 32]).unwrap();
+        atlas
+    }
+
+    fn fingerprint(&self) -> [u8; 32] {
+        *self.fingerprint.get_or_init(|| Sha256::digest(&self.image.rgba).into())
+    }
+
+    fn has_mask(&self) -> bool {
+        *self.masked.get_or_init(|| self.image.rgba.chunks_exact(4).any(|p| p[3] != 255))
+    }
+}
+
 fn textures(
     bytes: &[u8],
     base: usize,
     needed: &HashSet<u32>,
-    out: &mut HashMap<u32, Texture>,
+    out: &mut HashMap<u32, Arc<SourceAtlas>>,
 ) -> Result<()> {
     let keys: Vec<_> = needed.iter().copied().collect();
     for chunk in nfsmw_formats::chunk::Chunks::new(bytes) {
@@ -75,21 +139,54 @@ fn textures(
             Some(&keys),
             limits,
         )? {
-            out.insert(
-                t.key,
-                Texture {
-                    width: t.width as u32,
-                    height: t.height as u32,
-                    rgba: t.rgba.into(),
-                },
-            );
+            out.insert(t.key, SourceAtlas::decoded(t));
         }
     }
     Ok(())
 }
 
+// Two crossed flare cards share a beam axis. Their high-V edges meet at
+// the housing. Replace them with a small luminous lens facing the roadway.
+fn replace_tunnel_glow(mesh: &mut Mesh) -> bool {
+    let v = &mesh.vertices;
+    if v.len() != 8 {
+        return false;
+    }
+    let point = |i: usize| Vec3::from_array(v[i].position);
+    let Some(axis) = (point(0) - point(1)).try_normalize() else {
+        return false;
+    };
+    let Some(side) = axis.cross(Vec3::Y).try_normalize() else {
+        return false;
+    };
+    let up = axis.cross(side);
+    let center = (point(1) + point(2)) * 0.5 + axis * 0.08;
+    mesh.name.push_str(":TUNNEL_SPOT");
+    mesh.texture = Texture { width: 1, height: 1, rgba: Arc::from([255; 4]) };
+    mesh.vertices = (0..12).map(|i| {
+        let (s, c) = (std::f32::consts::TAU * i as f32 / 12.).sin_cos();
+        Vertex {
+            position: (center + 0.15 * (side * c + up * s)).to_array(),
+            normal: axis.to_array(),
+            uv: [0.5; 2],
+            color: [1.; 4],
+        }
+    }).collect();
+    mesh.indices = (1..11).flat_map(|i| [0, i, i + 1]).collect();
+    true
+}
+
 fn viewer(p: [f32; 3]) -> [f32; 3] {
     [p[0], p[2], -p[1]]
+}
+
+// A replacement mesh uses the renderer's local, metre-scale Y-up basis.
+// Conjugate the entire affine placement to retain reflection, shear and scale.
+fn viewer_placement(matrix: Mat3, translation: [f32; 3]) -> Mat4 {
+    let basis = Mat3::from_cols(Vec3::X, Vec3::NEG_Z, Vec3::Y);
+    let mut pose = Mat4::from_mat3(basis * matrix * basis.transpose());
+    pose.w_axis = Vec3::from_array(viewer(translation)).extend(1.);
+    pose
 }
 
 // Preserve the four original ramp triangles and the rest of sector 1957 when
@@ -107,15 +204,27 @@ fn documented_unresolved_material(solid: &OwnedSolid, key: u32) -> bool {
             .all(|d| d.name == "ramp" && d.indices.len() == 12)
 }
 
-// Reflection enclosures are decoded assets for auxiliary views. Apply the
-// native static flags gate for player views 1/2 (4fae40 -> 729120) before
-// primary-view submission, rather than special-casing tunnel coordinates.
-// The category bound keeps this focused correction from changing event props
-// or other unresolved view passes. All 45 installed RFL placements reject this
-// mask; ordinary TRN roads/shells and CARP collision remain intact.
+// Player views 1/2 (4fae40 -> 729120). Restrict the gate to known auxiliary
+// geometry so event props and other unresolved passes retain their behavior.
 // Evidence/audit: analysis/rockport-engine/second-tunnel-obstruction-fix/.
-fn auxiliary_reflection_enclosure(solid: &OwnedSolid, flags: u32) -> bool {
-    solid.name.starts_with("RFL_") && !scenery::placement_visible_in_view(flags, 0x12)
+fn auxiliary_scenery(name: &str, flags: u32, catalog_preview: bool) -> Option<&'static str> {
+    if scenery::placement_visible_in_view(flags, 0x12) {
+        return None;
+    }
+    if name.starts_with("RFL_") {
+        return Some("tunnel enclosure");
+    }
+    // Freeway frames, arrows and destination panels have separate lower
+    // placements that can intersect tunnels. They share solids with the
+    // overhead signs, so decide per placement and keep catalog access.
+    if !catalog_preview
+        && ["XS_FWY_", "XS_RW_", "XS_RP_", "XS_GP_", "XS_PC_"]
+            .iter()
+            .any(|prefix| name.starts_with(prefix))
+    {
+        return Some("direction sign");
+    }
+    None
 }
 
 /// Metadata derived from authored scenery AABBs. Bounds prefer terrain models
@@ -125,6 +234,20 @@ pub struct SectorInfo {
     pub id: u32,
     pub bounds_min: [f32; 3],
     pub bounds_max: [f32; 3],
+}
+
+/// Audit-only data. Free-roam exclusions never become visible for an audit.
+#[derive(Default)]
+pub struct SectorAudit {
+    pub atlas_dimensions: HashMap<u32, [u32; 2]>,
+    pub exclusions: Vec<ExcludedPlacement>,
+}
+
+pub struct ExcludedPlacement {
+    pub scene: u32,
+    pub placement: usize,
+    pub catalog_id: String,
+    pub reason: &'static str,
 }
 
 struct OwnedDraw {
@@ -163,11 +286,7 @@ impl OwnedSolid {
     }
 }
 
-#[derive(Default)]
-struct ResourceIndex {
-    solids: HashMap<u32, (usize, usize)>,
-    textures: HashMap<u32, (usize, usize)>,
-}
+use nfsmw_formats::pack::Resources as ResourceIndex;
 
 /// Reuses directory and global source geometry across streaming loads. Only
 /// global solids/textures are cached; sector scenes remain caller-owned.
@@ -178,15 +297,19 @@ pub struct SectorLoader {
     shared: Vec<u8>,
     shared_base: usize,
     decoded_shared: HashMap<u32, Arc<OwnedSolid>>,
-    shared_textures: HashMap<u32, Texture>,
+    shared_textures: HashMap<u32, Arc<SourceAtlas>>,
     inventory_cache: Option<Vec<SectorInfo>>,
+    // Absolute chunk spans only. Ordinary inventory users never decode CARP.
+    collision_chunks: Vec<(usize, usize)>,
     scene_owners_cache: HashMap<u32, Vec<u32>>,
+    terrain_scenes: HashSet<u32>,
     texture_packs: Vec<(usize, Vec<u8>)>,
     resource_index: Option<ResourceIndex>,
     global_textures: Vec<u8>,
-    gray_mid_a: Texture,
+    gray_mid_a: Arc<SourceAtlas>,
     prop_catalog: Arc<crate::props::PropCatalog>,
     last_prop_registrations: Option<(u32, Vec<crate::props::OriginalProp>)>,
+    switchable: HashSet<(u32, usize)>,
 }
 impl SectorLoader {
     pub fn new(root: &Path) -> Result<Self> {
@@ -197,7 +320,7 @@ impl SectorLoader {
             &std::fs::read(root.join("GLOBAL/attributes.bin"))?,
         )?);
         let mut file = File::open(root.join("TRACKS/STREAML2RA.BUN"))?;
-        let directory = scenery::directory(&track, file.metadata()?.len() as usize)?;
+        let directory = scenery::directory(&track, file.logical_len() as usize)?;
         let global = directory
             .iter()
             .find(|s| s.id == 2400)
@@ -235,14 +358,33 @@ impl SectorLoader {
             decoded_shared: HashMap::new(),
             shared_textures: HashMap::new(),
             inventory_cache: None,
+            collision_chunks: Vec::new(),
             scene_owners_cache: HashMap::new(),
+            terrain_scenes: HashSet::new(),
             texture_packs,
             resource_index: None,
-            gray_mid_a: crate::destruction_visuals::gray_mid_a(root)?,
+            gray_mid_a: SourceAtlas::new("GRAY_MID_A", crate::destruction_visuals::gray_mid_a(root)?),
             global_textures: std::fs::read(root.join("GLOBAL/GLOBALB.BUN"))?,
             prop_catalog,
             last_prop_registrations: None,
+            switchable: HashSet::new(),
         })
+    }
+    /// Preserve individual draw identities for a session-controlled scenery
+    /// group. Include the initial sector, already decoded before streaming.
+    pub fn switchable_placements(
+        &mut self,
+        initial: &mut Scene,
+        members: impl IntoIterator<Item = (u32, usize)>,
+    ) {
+        self.switchable.extend(members);
+        for mesh in &mut initial.meshes {
+            if mesh.environment.as_ref().is_some_and(|source| {
+                self.switchable.contains(&(source.scene, source.placement))
+            }) && !mesh.name.ends_with(":m63") {
+                mesh.name.push_str(":m63");
+            }
+        }
     }
     /// Immutable verified archetypes and exact original handle table.
     pub fn prop_catalog(&self) -> Arc<crate::props::PropCatalog> {
@@ -271,9 +413,15 @@ impl SectorLoader {
         self.last_prop_registrations = Some((sector, records.clone()));
         Ok(records)
     }
+    /// Build once during packaging or lazily for a loose development installation.
+    pub fn resource_directory(&mut self) -> Result<&ResourceIndex> {
+        self.ensure_resource_index()?;
+        Ok(self.file.resources().or(self.resource_index.as_ref()).unwrap())
+    }
+
     // Cross-sector resources share keys but may be stored outside global packs.
     fn ensure_resource_index(&mut self) -> Result<()> {
-        if self.resource_index.is_some() {
+        if self.file.resources().is_some() || self.resource_index.is_some() {
             return Ok(());
         }
         let _profile = nfsmw_render::profile::span("assets.resource_index");
@@ -323,6 +471,9 @@ impl SectorLoader {
         }
         let mut result = Vec::new();
         let mut owners = HashMap::<u32, Vec<u32>>::new();
+        let mut terrain = HashSet::new();
+        let mut panoramas = HashSet::new();
+        let mut collision_chunks = Vec::new();
         for section in &self.directory {
             let mut at = section.stream_offset;
             let end = at
@@ -334,18 +485,26 @@ impl SectorLoader {
                 if id == 0x80034100 {
                     let bytes = read_region(&mut self.file, at, size)?;
                     scenes.extend(scenery::parse(&bytes, at)?);
+                } else if id == 0x3b801 {
+                    collision_chunks.push((at, size));
                 }
                 at += size;
             }
             if scenes.is_empty() {
                 continue;
             }
-            let has_terrain = scenes.iter().any(|scene| {
-                scene
-                    .placements
-                    .iter()
-                    .any(|p| scene.models[p.model_index].name.starts_with("TRN_"))
-            });
+            let mut has_terrain = false;
+            for scene in &scenes {
+                for p in &scene.placements {
+                    let name = &scene.models[p.model_index].name;
+                    if name.starts_with("TRN_") {
+                        terrain.insert(scene.section_id);
+                        has_terrain = true;
+                    } else if name.starts_with("PAN_") || name.starts_with("PANORAMA_") {
+                        panoramas.insert(scene.section_id);
+                    }
+                }
+            }
             let (mut min, mut max) = (Vec3::splat(f32::INFINITY), Vec3::splat(f32::NEG_INFINITY));
             for scene in scenes {
                 let disks = owners.entry(scene.section_id).or_default();
@@ -371,9 +530,28 @@ impl SectorLoader {
             }
         }
         self.scene_owners_cache = owners;
+        terrain.retain(|id| !panoramas.contains(id));
+        self.terrain_scenes = terrain;
+        self.collision_chunks = collision_chunks;
         self.inventory_cache = Some(result.clone());
         Ok(result)
     }
+    /// Read just the physical surfaces needed by the terrain renderer. A road
+    /// and its cliff can live on different disks with independent residency.
+    pub fn terrain_clearance(&mut self) -> Result<nfsmw_render::TerrainClearance> {
+        let _profile = nfsmw_render::profile::span("assets.terrain_clearance");
+        if self.inventory_cache.is_none() {
+            self.inventory()?;
+        }
+        let mut faces = Vec::new();
+        for &(offset, size) in &self.collision_chunks {
+            let bytes = read_region(&mut self.file, offset, size)?;
+            let geometry = nfsmw_formats::collision::parse_sector(&bytes, offset)?;
+            append_clearance(&mut faces, geometry);
+        }
+        Ok(nfsmw_render::TerrainClearance::new(faces))
+    }
+
     /// Spatial driving inventory. Section2600 is the observed global sky/aircraft
     /// package, not a terrain sector. Keep it in the raw inventory/audit, but do
     /// not let its whole-map AABB compete with roads or create residency ground.
@@ -429,8 +607,24 @@ impl SectorLoader {
         }
         Ok(self.scene_owners_cache.clone())
     }
+    /// Only authored road/terrain scenes are safe to reveal ahead of a
+    /// selector change. A panorama in the same disk can cover a nearby road.
+    pub fn terrain_scenes(&mut self) -> Result<HashSet<u32>> {
+        if self.inventory_cache.is_none() {
+            self.inventory()?;
+        }
+        Ok(self.terrain_scenes.clone())
+    }
     pub fn load(&mut self, sector: u32) -> Result<(Scene, String, [f32; 3])> {
-        self.load_selected(sector, None, None)
+        self.load_selected(sector, None, None, None)
+    }
+
+    /// Follow exactly the free-roam submission path, including masked uses
+    /// and omitted placements. The regular streaming path skips this ledger.
+    pub fn load_audited(&mut self, sector: u32) -> Result<(Scene, SectorAudit)> {
+        let mut audit = SectorAudit::default();
+        let (scene, _, _) = self.load_selected(sector, None, None, Some(&mut audit))?;
+        Ok((scene, audit))
     }
 
     pub fn load_with_collision(
@@ -441,7 +635,7 @@ impl SectorLoader {
         nfsmw_formats::collision::CollisionGeometry,
     )> {
         let mut collision = nfsmw_formats::collision::CollisionGeometry::default();
-        let scene = self.load_selected(sector, None, Some(&mut collision))?;
+        let scene = self.load_selected(sector, None, Some(&mut collision), None)?;
         Ok((scene, collision))
     }
     /// Isolated catalog preview. A user-selected race barrier can be inspected
@@ -452,13 +646,14 @@ impl SectorLoader {
         scene: u32,
         ordinal: usize,
     ) -> Result<(Scene, String, [f32; 3])> {
-        self.load_selected(sector, Some((scene, ordinal)), None)
+        self.load_selected(sector, Some((scene, ordinal)), None, None)
     }
     fn load_selected(
         &mut self,
         sector: u32,
         selection: Option<(u32, usize)>,
         collision: Option<&mut nfsmw_formats::collision::CollisionGeometry>,
+        mut audit: Option<&mut SectorAudit>,
     ) -> Result<(Scene, String, [f32; 3])> {
         let _profile = nfsmw_render::profile::span("assets.sector_load");
         nfsmw_render::profile::event("assets.sector", format!("sector={sector}"));
@@ -522,7 +717,7 @@ impl SectorLoader {
                     let mesh = if let Some(solid) = shared.get(&key) {
                         Arc::new(OwnedSolid::decode(solid)?)
                     } else {
-                        let index = &self.resource_index.as_ref().unwrap().solids;
+                        let index = &self.file.resources().or(self.resource_index.as_ref()).unwrap().solids;
                         let Some((actual_key, (at, size))) =
                             model.keys.iter().find_map(|candidate| {
                                 index.get(candidate).map(|span| (*candidate, *span))
@@ -589,14 +784,7 @@ impl SectorLoader {
                         ..Limits::default()
                     },
                 )? {
-                    self.shared_textures.insert(
-                        texture.key,
-                        Texture {
-                            width: texture.width as u32,
-                            height: texture.height as u32,
-                            rgba: texture.rgba.into(),
-                        },
-                    );
+                    self.shared_textures.insert(texture.key, SourceAtlas::decoded(texture));
                 }
             }
         }
@@ -605,6 +793,7 @@ impl SectorLoader {
             .filter_map(|key| self.shared_textures.get(key).map(|t| (*key, t.clone())))
             .collect();
         textures(&bytes, selected.stream_offset, &needed, &mut texture_map)?;
+        let gray_fallback = !texture_map.contains_key(&crate::destruction_visuals::GRAY_MID_A);
         if needed.contains(&crate::destruction_visuals::GRAY_MID_A) {
             texture_map
                 .entry(crate::destruction_visuals::GRAY_MID_A)
@@ -613,7 +802,7 @@ impl SectorLoader {
         if self
             .shared_textures
             .values()
-            .map(|t| t.rgba.len())
+            .map(|t| t.image.rgba.len())
             .sum::<usize>()
             > 128 * 1024 * 1024
         {
@@ -622,7 +811,7 @@ impl SectorLoader {
         let mut dependency_packs: HashMap<(usize, usize), Vec<u32>> = HashMap::new();
         for key in &needed {
             if !texture_map.contains_key(key) {
-                if let Some(span) = self.resource_index.as_ref().unwrap().textures.get(key) {
+                if let Some(span) = self.file.resources().or(self.resource_index.as_ref()).unwrap().textures.get(key) {
                     dependency_packs.entry(*span).or_default().push(*key);
                 }
             }
@@ -639,13 +828,10 @@ impl SectorLoader {
                 Some(&global_missing),
                 Limits::default(),
             )? {
-                let value = Texture {
-                    width: texture.width as u32,
-                    height: texture.height as u32,
-                    rgba: texture.rgba.into(),
-                };
-                self.shared_textures.insert(texture.key, value.clone());
-                texture_map.insert(texture.key, value);
+                let key = texture.key;
+                let value = SourceAtlas::decoded(texture);
+                self.shared_textures.insert(key, Arc::clone(&value));
+                texture_map.insert(key, value);
             }
         }
         for ((at, size), keys) in dependency_packs {
@@ -659,13 +845,10 @@ impl SectorLoader {
                     ..Limits::default()
                 },
             )? {
-                let value = Texture {
-                    width: texture.width as u32,
-                    height: texture.height as u32,
-                    rgba: texture.rgba.into(),
-                };
-                self.shared_textures.insert(texture.key, value.clone());
-                texture_map.insert(texture.key, value);
+                let key = texture.key;
+                let value = SourceAtlas::decoded(texture);
+                self.shared_textures.insert(key, Arc::clone(&value));
+                texture_map.insert(key, value);
             }
         }
         for key in &needed {
@@ -705,14 +888,12 @@ impl SectorLoader {
                     .into());
                 }
                 limitations.push(format!("unresolved primary texture {key:08x}: white diffuse + authored vertex RGB approximation, models/materials {description:?}"));
-                texture_map.insert(
-                    *key,
-                    Texture {
-                        width: 1,
-                        height: 1,
-                        rgba: vec![255; 4].into(),
-                    },
-                );
+                texture_map.insert(*key, SourceAtlas::unresolved());
+            }
+        }
+        if let Some(audit) = audit.as_deref_mut() {
+            for (&key, atlas) in &texture_map {
+                audit.atlas_dimensions.insert(key, [atlas.image.width, atlas.image.height]);
             }
         }
         let mut meshes = Vec::new();
@@ -729,21 +910,34 @@ impl SectorLoader {
             report.push_str(&format!("{note}\n"));
         }
         for scene in &scenery {
+            let mut model_ids = HashMap::<usize, Arc<str>>::new();
             for (instance, p) in scene.placements.iter().enumerate() {
                 if selection.is_some_and(|key| key != (scene.section_id, instance)) {
                     continue;
                 }
                 count += 1;
                 let model = &scene.models[p.model_index];
+                let mut exclude = |reason| {
+                    if let Some(audit) = audit.as_deref_mut() {
+                        audit.exclusions.push(ExcludedPlacement {
+                            scene: scene.section_id,
+                            placement: instance,
+                            catalog_id: crate::catalog::scenery_id(model),
+                            reason,
+                        });
+                    }
+                };
                 let key = model.keys[0];
                 if omitted.contains(&key) {
+                    exclude("missing decorative solid");
                     continue;
                 }
                 let solid = &decoded[&key];
                 let mesh = &decoded[&key];
-                if auxiliary_reflection_enclosure(solid, p.flags) {
+                if let Some(kind) = auxiliary_scenery(&solid.name, p.flags, selection.is_some()) {
+                    exclude(kind);
                     report.push_str(&format!(
-                        "auxiliary-view tunnel enclosure retained but not submitted: disk={sector} scene={} instance={instance} key={key:08x} flags={:08x} name={}\n",
+                        "auxiliary-view {kind} retained but not submitted: disk={sector} scene={} instance={instance} key={key:08x} flags={:08x} name={}\n",
                         scene.section_id, p.flags, solid.name
                     ));
                     continue;
@@ -751,7 +945,11 @@ impl SectorLoader {
                 // These separate SHD surfaces coincide with roads/terrain. Their
                 // native blend state is unresolved; opaque submission causes z-fighting.
                 // Retain decoded evidence, omit the unsupported shadow pass explicitly.
-                if solid.name.starts_with("SHD_") {
+                if solid.name.starts_with("SHD_")
+                    || solid.name.starts_with("SHADOW_TUNNELWALL")
+                    || solid.name.starts_with("SHADOW_TUNNELROOF")
+                {
+                    exclude("shadow overlay");
                     shadow_overlays += 1;
                     report.push_str(&format!(
                         "unsupported shadow overlay retained but not submitted: {}\n",
@@ -766,6 +964,7 @@ impl SectorLoader {
                         || solid.name.starts_with("XO_TRACKBARRIERTRAFFIC_")
                         || solid.name.starts_with("XO_TRACKBARRIERLOCKED_"))
                 {
+                    exclude("event barrier");
                     event_barriers += 1;
                     report.push_str(&format!(
                         "race barrier omitted by free-roam selection: disk={sector} scene={} instance={instance} model={} key={key:08x} name={} bounds={:?}..{:?}\n",
@@ -781,17 +980,54 @@ impl SectorLoader {
                     return Err("singular instance transform".into());
                 }
                 let normal_matrix = matrix.inverse().transpose();
-                for draw in &mesh.draws {
+                let local_to_world = viewer_placement(matrix, p.translation);
+                let catalog_id = model_ids.entry(p.model_index)
+                    .or_insert_with(|| crate::catalog::scenery_id(model).into());
+                let first = meshes.len();
+                for (draw_index, draw) in mesh.draws.iter().enumerate() {
                     let texture_key = solid.texture_keys[draw.texture_slots[0] as usize];
                     let format = mesh.streams[draw.stream].format;
+                    let raw = &texture_map[&texture_key];
+                    // The supplemental gray texture historically has no name
+                    // tag. Keep submission names byte-compatible for consumers.
+                    let atlas = if gray_fallback && texture_key == crate::destruction_visuals::GRAY_MID_A {
+                        ""
+                    } else {
+                        raw.name.as_ref()
+                    };
+                    // Format 5 glassreflect alpha marks panes, including panes
+                    // painted into a shared brick atlas. The renderer treats
+                    // these draws as opaque in color, shadow and probe passes.
+                    let glass = draw.name.eq_ignore_ascii_case("glassreflect");
+                    let masked = format == 5
+                        && glass
+                        && solid.name.starts_with("XB_")
+                        && raw.has_mask();
+                    let tag = if masked
+                        || (!glass && ["XB_", "XW_", "TRN_"].iter()
+                            .any(|prefix| solid.name.starts_with(prefix)))
+                    {
+                        format!("@{atlas}")
+                    } else {
+                        String::new()
+                    };
                     // Cache one opacity variant per key, shared across all draws.
                     // This preserves foliage alpha without duplicating building
                     // pixel storage for every instance/material submission.
-                    let texture = if matches!(format, 1 | 3 | 5) {
+                    let alpha = if masked {
+                        EnvironmentAlpha::Glazing
+                    } else if matches!(format, 1 | 3 | 5)
+                        || continuous_surface(&solid.name, atlas)
+                    {
+                        EnvironmentAlpha::Opaque
+                    } else {
+                        EnvironmentAlpha::Cutout
+                    };
+                    let texture = if alpha == EnvironmentAlpha::Opaque {
                         opaque_textures
                             .entry(texture_key)
                             .or_insert_with(|| {
-                                let mut value = texture_map[&texture_key].clone();
+                                let mut value = raw.image.clone();
                                 for pixel in Arc::make_mut(&mut value.rgba).chunks_exact_mut(4) {
                                     pixel[3] = 255;
                                 }
@@ -799,7 +1035,7 @@ impl SectorLoader {
                             })
                             .clone()
                     } else {
-                        texture_map[&texture_key].clone()
+                        raw.image.clone()
                     };
                     let vertices: Vec<_> = mesh.streams[draw.stream]
                         .vertices
@@ -833,14 +1069,34 @@ impl SectorLoader {
                             tri.swap(1, 2);
                         }
                     }
-                    meshes.push(Mesh {
+                    let mut submission = Mesh {
+                        environment: Some(EnvironmentSource {
+                            catalog_id: Arc::clone(catalog_id),
+                            disk: sector,
+                            scene: scene.section_id,
+                            placement: instance,
+                            solid: solid.key,
+                            draw: draw_index as u32,
+                            atlas: Arc::clone(&raw.name),
+                            texture_key,
+                            fingerprint: raw.fingerprint(),
+                            alpha,
+                            local_to_world,
+                            model_lods: None,
+                            model_bounds: None,
+                        }),
                         name: format!(
-                            "{}:{instance}:{}:{}{}",
+                            "{}:{instance}:{}:{}{}{}",
                             scene.section_id,
                             solid.name,
                             draw.name,
-                            if prop_visuals.contains(&(scene.section_id, instance)) {
+                            tag,
+                            if prop_visuals.contains(&(scene.section_id, instance))
+                                || self.switchable.contains(&(scene.section_id, instance))
+                            {
                                 ":m63"
+                            } else if crate::breaker_catalog::is_breaker_model(&model.name) {
+                                ":breaker"
                             } else {
                                 ""
                             }
@@ -850,7 +1106,18 @@ impl SectorLoader {
                         texture,
                         tint: [2.0, 2.0, 2.0, 1.0], // Inspection exposure, not native lighting.
                         transparent: false,
-                    });
+                    };
+                    if solid.name.starts_with("XO_TUNNELLIGHT")
+                        && draw.name.starts_with("SFX_HeadlightGlow")
+                    {
+                        if !replace_tunnel_glow(&mut submission) {
+                            continue;
+                        }
+                    }
+                    meshes.push(submission);
+                }
+                if first == meshes.len() {
+                    exclude("no submitted draw");
                 }
                 report.push_str(&format!(
                 "instance scene={} model={} key={key:08x} name={} determinant={determinant:.6}\n",
@@ -860,7 +1127,7 @@ impl SectorLoader {
         }
         let triangles: usize = meshes.iter().map(|m| m.indices.len() / 3).sum();
         let center = ((min + max) * 0.5).to_array();
-        report.push_str(&format!("\nRace barrier instances omitted: {event_barriers}. Formats 1/3/5 use opaque texture alpha; formats 0/6 retain cutouts. Inspection exposure multiplier 2.0. These are explicit viewer policies, not native shader/event equivalence.\n"));
+        report.push_str(&format!("\nRace barrier instances omitted: {event_barriers}. Ground sheets and formats 1/3/5 use opaque coverage. Other formats 0/6 retain cutouts. Inspection exposure multiplier 2.0. These are viewer policies.\n"));
         report.push_str(&format!("\nModels {}, placements {count}, unsupported shadow overlays {shadow_overlays}, draws {}, triangles {triangles}, primary textures {} / {}\nViewer bounds {:?} .. {:?}\nOriginal XYZ -> viewer X,Z,-Y. Original affine placement and inverse-transpose normals.\nViewer policy: first model key, primary UV/texture and vertex RGB (vertex opacity forced 1); texture alpha discard, two-sided drawing, approximate lighting. SHD overlay passes omitted. Native multipass shader/LOD/visibility behavior not reproduced.\n",decoded.len(),meshes.len(),texture_map.len(),needed.len(),min,max));
         let decoded_bytes: usize = self
             .decoded_shared
@@ -882,7 +1149,7 @@ impl SectorLoader {
         if self
             .shared_textures
             .values()
-            .map(|t| t.rgba.len())
+            .map(|t| t.image.rgba.len())
             .sum::<usize>()
             > 128 * 1024 * 1024
         {
@@ -897,16 +1164,294 @@ pub fn load(root: &Path, sector: u32) -> Result<(Scene, String, [f32; 3])> {
     SectorLoader::new(root)?.load(sector)
 }
 
+fn append_clearance(
+    faces: &mut Vec<[Vec3; 3]>,
+    geometry: nfsmw_formats::collision::CollisionGeometry,
+) {
+    // CARP's native basis differs from the visual assets' basis. Mirror the
+    // wheel-support filter in ground_world, including flags 1 and 2.
+    let point = |[x, y, z]: [f32; 3]| Vec3::new(z, y, x);
+    for triangle in geometry.triangles {
+        if triangle.flags & 8 != 0 {
+            continue;
+        }
+        let [a, b, c] = triangle.vertices.map(point);
+        let n = (b - a).cross(c - a).normalize_or_zero();
+        if n.y.abs() >= 0.84 {
+            faces.push([a, b, c]);
+        }
+    }
+    for wall in geometry.walls {
+        if wall.activation_group != 0 {
+            continue;
+        }
+        // Keep the contact band of each finite static barrier. Some walls
+        // extend up entire mountains and would suppress all relief above them.
+        let mut corners = wall.vertices.map(point);
+        let top = corners[0].y.min(corners[2].y) + 1.5;
+        for p in &mut corners {
+            p.y = p.y.min(top);
+        }
+        let [a, b, c, d] = corners;
+        faces.extend([[a, b, c], [a, c, d]]);
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
 
     #[test]
+    fn source_identity_and_affine_space_preserve_the_catalog_contract() {
+        let mut model = scenery::Model {
+            name: "A/B".into(),
+            keys: [1, 0xab, 0, 0xcde],
+            raw_tail: [123, 42, 0, 0],
+        };
+        let id = crate::catalog::scenery_id(&model);
+        assert_eq!(id, "nfsmw-scenery/412f42/00000001,000000ab,00000000,00000cde/0000002a,00000000,00000000");
+        model.raw_tail[0] += 1;
+        assert_eq!(crate::catalog::scenery_id(&model), id);
+        model.keys[1] += 1;
+        assert_ne!(crate::catalog::scenery_id(&model), id);
+
+        let placement = scenery::Placement {
+            matrix: [-16384, 1024, 0, 512, 8192, 0, 0, 1536, 4096],
+            translation: [10., 25., 3.],
+            model_index: 0,
+            flags: 0,
+            bounds_min: [0.; 3],
+            bounds_max: [0.; 3],
+            raw_word_1c: 0,
+        };
+        let matrix = Mat3::from_cols_array(&placement.matrix.map(|v| v as f32 / 8192.));
+        let pose = viewer_placement(matrix, placement.translation);
+        let p = [3., 4., -5.];
+        assert!(pose.determinant() < 0.);
+        assert_eq!(pose.transform_point3(viewer(p).into()).to_array(), viewer(placement.transform_point(p)));
+    }
+
+    #[test]
+    fn raw_mask_identity_survives_opaque_variants_and_distinguishes_missing() {
+        let raw = SourceAtlas::new("test", Texture { width: 1, height: 1, rgba: Arc::from([255, 255, 255, 0]) });
+        let mut opaque = raw.image.clone();
+        Arc::make_mut(&mut opaque.rgba)[3] = 255;
+        assert!(raw.has_mask());
+        assert_ne!(raw.fingerprint(), SourceAtlas::new("test", opaque.clone()).fingerprint());
+        assert_ne!(SourceAtlas::unresolved().fingerprint(), SourceAtlas::new("white", opaque).fingerprint());
+    }
+
+    #[test]
+    fn direction_signs_use_the_placement_view_flags() {
+        for name in [
+            "XS_FWY_3FRAME_1B_EA_00",
+            "XS_FWY_LRARROW_1B_EA",
+            "XS_RW_ROSEWOOD_1B_EA_00",
+            "XS_RP_MASTERSONSHIPYARD_1B_EA_00",
+            "XS_GP_NORTHBAY_1B_EA_00",
+            "XS_PC_OCEANHILLS_1B_EA_00",
+        ] {
+            for flags in [0x0200_8042, 0x0240_8042] {
+                assert_eq!(
+                    auxiliary_scenery(name, flags, false),
+                    Some("direction sign")
+                );
+                assert_eq!(auxiliary_scenery(name, flags, true), None);
+            }
+            for flags in [0x0210_8040, 0x0250_8040] {
+                assert_eq!(auxiliary_scenery(name, flags, false), None);
+            }
+        }
+        assert_eq!(
+            auxiliary_scenery("XS_BILLBOARDD_1B_00", 0x8042, false),
+            None
+        );
+        assert_eq!(
+            auxiliary_scenery("RFL_CT_REFWALL_28", 0x8042, false),
+            Some("tunnel enclosure")
+        );
+    }
+
+    #[test]
     #[ignore = "requires original installed game assets"]
-    fn original_prop_draws_keep_exact_ownership_and_unsupported_scales() {
+    fn colonial_and_college_highway_keep_only_the_overhead_signs() {
         let root = std::env::var_os("NFS_MW_ROOT").expect("set NFS_MW_ROOT");
         let mut loader = SectorLoader::new(Path::new(&root)).unwrap();
-        for sector in [171, 1848] {
+        let mut check = |disk, scene: u32, lower: &[usize], upper: &[usize]| {
+            let (world, _, _) = loader.load(disk).unwrap();
+            for (parts, expected) in [(lower, false), (upper, true)] {
+                for ordinal in parts {
+                    let prefix = format!("{scene}:{ordinal}:XS_");
+                    let visible = world.meshes.iter().any(|m| m.name.starts_with(&prefix));
+                    assert_eq!(visible, expected, "sign part {scene}:{ordinal}");
+                }
+            }
+        };
+        check(
+            958,
+            918,
+            &[33, 36, 38, 40, 42, 45, 46],
+            &[34, 37, 39, 41, 43, 44, 47],
+        );
+        check(
+            417,
+            417,
+            &[72, 74, 76, 85, 88, 90],
+            &[70, 75, 77, 86, 89, 91],
+        );
+        check(
+            460,
+            420,
+            &[85, 88, 92, 95, 99, 109],
+            &[86, 90, 91, 98, 102, 108],
+        );
+        check(219, 219, &[152, 159, 164], &[153, 157, 165]);
+        let (preview, _, _) = loader.load_placement(958, 918, 38).unwrap();
+        let source = preview.meshes.first().unwrap().environment.as_ref().unwrap();
+        assert_eq!((source.disk, source.scene, source.placement), (958, 918, 38));
+        assert_ne!(source.fingerprint, [0; 32]);
+        let (world, audit) = loader.load_audited(958).unwrap();
+        assert!(audit.exclusions.iter().any(|e| e.scene == 918 && e.placement == 38 && e.catalog_id == *source.catalog_id));
+        assert!(world.meshes.iter().all(|m| m.environment.is_some()));
+        assert!(preview
+            .meshes
+            .iter()
+            .any(|m| m.name.starts_with("918:38:XS_FWY_")));
+    }
+
+    #[test]
+    fn clearance_uses_physical_axes_support_flags_and_static_wall_bases() {
+        use nfsmw_formats::collision::{CollisionGeometry, Triangle, Wall};
+        let road = Triangle {
+            vertices: [[0., 2., 40.], [10., 2., 40.], [0., 2., 50.]],
+            material_key: 0,
+            flags: 3,
+            strip_flags: 0,
+            instance_flags: 0,
+            activation_group: 0,
+            instance_index: 0,
+            model_id: 0,
+        };
+        let wall = Wall {
+            vertices: [[0., 24., 20.], [8., 24., 20.], [8., 4., 20.], [0., 4., 20.]],
+            material_key: 0,
+            flags: 0,
+            instance_flags: 0,
+            activation_group: 0,
+            instance_index: 0,
+            model_id: 0,
+            wall_index: 0,
+            reciprocal_length: 0.125,
+        };
+        let steep = Triangle {
+            vertices: [[0., 0., 0.], [1., 0., 0.], [0., 1., 0.]],
+            ..road.clone()
+        };
+        let mut faces = Vec::new();
+        append_clearance(&mut faces, CollisionGeometry {
+            triangles: vec![steep, Triangle { flags: 8, ..road.clone() }, road],
+            walls: vec![Wall { activation_group: 7, ..wall.clone() }, wall],
+            ..Default::default()
+        });
+        assert_eq!(faces.len(), 3);
+        let index = nfsmw_render::TerrainClearance::new(faces);
+        assert!(index.distance(Vec3::new(43., 2., 3.)) < 0.001);
+        assert!(index.distance(Vec3::new(20., 5., 3.)) < 0.001);
+        assert!((index.distance(Vec3::new(20., 8., 3.)) - 2.5).abs() < 0.001);
+    }
+
+    #[test]
+    fn ground_masks_never_fill_unrelated_cutouts() {
+        for atlas in ["TRNS_GRAVELA_LE_GRAVELA", "TRNS_GRAVELA_LD_GRAVELA",
+                      "TRN_CT_HILLS", "TRN_CT_HILLS2", "TRNS_ALL_LW_PAVEMENTB_I",
+                      "TRNS_ALL_LZ_SIDEWALKA_0", "ARC_TUNNEL_HIGHLANDS_JG"] {
+            assert!(continuous_surface("TRN_CT_PROPS_HIGHLANDS", atlas));
+            assert!(!continuous_surface("XT_TREE", atlas));
+        }
+        for atlas in ["ARC_CHAINLINKWALL", "TRNS_POND_LILYPADS_01", "TRNS_WATERBREAK_A",
+                      "TRN_WATERFALL_A", "ARC_FRATFENCE1"] {
+            assert!(!continuous_surface("TRN_CT_PROPS", atlas));
+        }
+    }
+
+    #[test]
+    #[ignore = "requires original installed game assets"]
+    fn highlands_ground_and_tunnel_have_continuous_coverage() {
+        let root = std::env::var_os("NFS_MW_ROOT").expect("set NFS_MW_ROOT");
+        let mut loader = SectorLoader::new(Path::new(&root)).unwrap();
+        for (disk, id, placements, key) in [
+            (650, 650, [13, 15], 0x5603_313f),
+            (749, 709, [38, 40], 0x6bd5_a60b),
+        ] {
+            let (scene, _, _) = loader.load(disk).unwrap();
+            for placement in placements {
+                let mesh = scene.meshes.iter().find(|m| m.environment.as_ref().is_some_and(|s| {
+                    s.scene == id && s.placement == placement && s.texture_key == key
+                })).expect("Highlands structural surface");
+                assert_eq!(mesh.environment.as_ref().unwrap().alpha, EnvironmentAlpha::Opaque);
+                assert!(mesh.texture.rgba.chunks_exact(4).all(|p| p[3] == 255));
+            }
+        }
+    }
+
+    #[test]
+    #[ignore = "requires original installed game assets"]
+    fn terrain_clearance_finds_roads_before_loading_any_visual_sector() {
+        let root = std::env::var_os("NFS_MW_ROOT").expect("set NFS_MW_ROOT");
+        let mut loader = SectorLoader::new(Path::new(&root)).unwrap();
+        let index = loader.terrain_clearance().unwrap();
+        let terrain = loader.terrain_scenes().unwrap();
+        assert!(terrain.contains(&101) && terrain.contains(&904));
+        assert!(!terrain.contains(&191) && !terrain.contains(&197));
+        assert!(loader.decoded_shared.is_empty());
+        assert!(loader.resource_index.is_none());
+        // Highway 4 near the border of disks 944 and 1053, then North Junction.
+        for p in [Vec3::new(151.33, 219.214, -2030.25), Vec3::new(2868.8, 47.2, -2709.4)] {
+            assert!(index.distance(p) < 0.15, "{p:?} distance {}", index.distance(p));
+        }
+        assert_eq!(loader.streaming_inventory().unwrap().len(), 605);
+    }
+
+    #[test]
+    #[ignore = "requires original installed game assets"]
+    fn park_lamps_have_one_glass_emitter_per_placement() {
+        let root = std::env::var_os("NFS_MW_ROOT").expect("set NFS_MW_ROOT");
+        let mut loader = SectorLoader::new(Path::new(&root)).unwrap();
+        let mut lamps = HashSet::new();
+        let mut supports = HashSet::new();
+        // Disk sections from the original placement-bounds inventory.
+        for disk in [
+            311, 341, 347, 348, 354, 356, 843, 852, 853, 911, 950, 2006, 2017, 2047, 2049,
+            2052, 2053, 2056,
+        ] {
+            for mesh in loader.load(disk).unwrap().0.meshes {
+                let Some(source) = &mesh.environment else { continue };
+                if source.solid != 0xbe0aa00f {
+                    continue;
+                }
+                let id = (source.scene, source.placement);
+                let role = nfsmw_render::graphics::material_role(&mesh.name);
+                if source.draw == 0 {
+                    assert_eq!(source.atlas.as_ref(), "OBJ_ETHNICSTREETLIGHT");
+                    assert_eq!(role, "ParkLantern");
+                    assert!(lamps.insert(id), "duplicate lamp {id:?}");
+                } else {
+                    assert!(!matches!(role.as_str(), "ParkLantern" | "Lamp" | "Neon"));
+                    supports.insert(id);
+                }
+            }
+        }
+        assert_eq!(lamps, supports);
+        assert_eq!(lamps.len(), 125);
+        assert!(lamps.contains(&(2013, 69)));
+    }
+
+    #[test]
+    #[ignore = "requires original installed game assets"]
+    fn original_prop_draws_keep_exact_ownership_and_scaled_instances() {
+        let root = std::env::var_os("NFS_MW_ROOT").expect("set NFS_MW_ROOT");
+        let mut loader = SectorLoader::new(Path::new(&root)).unwrap();
+        for sector in [141, 143, 146, 162, 171, 348, 852, 1608, 1848] {
             let (scene, report, _) = loader.load(sector).unwrap();
             let props = loader.load_prop_registrations(sector).unwrap();
             let identities: HashSet<_> = props
@@ -927,9 +1472,8 @@ mod tests {
             }
             assert_eq!(observed, identities);
             if sector == 1848 {
-                assert!(report.contains("disk=1848 scene=1808 instance=14"));
-                assert!(report.contains("native promoted matrix exceeds rigid solver tolerance"));
-                assert!(!identities.contains(&(1808, 14)));
+                assert!(!report.contains("disk=1848 scene=1808 instance=14"));
+                assert!(identities.contains(&(1808, 14)));
             }
         }
     }
@@ -947,6 +1491,9 @@ mod tests {
             .collect::<Vec<_>>();
         assert!(!ramp.is_empty());
         assert!(ramp.iter().all(|m| m.indices.len() == 12));
+        assert!(ramp.iter().all(|m| m.environment.as_ref().is_some_and(
+            |s| s.texture_key == 0x61a56b42 && s.fingerprint == [0; 32]
+        )));
         assert!(scene
             .meshes
             .iter()

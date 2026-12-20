@@ -70,6 +70,14 @@ impl GlassAudioProfile {
             0xc79c81dd,
         )
     }
+    pub fn load_street(root: &Path, effect: u32) -> Result<Self, String> {
+        let sound = match effect {
+            0x454f8bb6 => 0xa04ec9f4,
+            0x69d9bab5 => 0xef1ffa1a,
+            _ => return Err("unknown street sound".into()),
+        };
+        Self::load_effect(root, 1, effect, sound)
+    }
     fn load_effect(root: &Path, seed: u32, effect: u32, sound: u32) -> Result<Self, String> {
         let data = std::fs::read(root.join("GLOBAL/attributes.bin")).map_err(|e| e.to_string())?;
         let v = AudioVlt::parse(&data)?;
@@ -207,6 +215,20 @@ impl GlassAudioProfile {
 }
 #[cfg(test)]
 mod tests {
+    #[test]
+    #[ignore = "requires installed collision bank"]
+    fn street_sound() {
+        let root = std::path::PathBuf::from(std::env::var_os("NFS_MW_ROOT").unwrap());
+        for key in [0x454f8bb6, 0x69d9bab5] {
+            let profile = GlassAudioProfile::load_street(&root, key).unwrap();
+            let expected = if key == 0x454f8bb6 {
+                114..=116
+            } else {
+                97..=104
+            };
+            assert_eq!(profile.descriptor_ordinals(), expected.collect::<Vec<_>>());
+        }
+    }
     use super::*;
     #[test]
     #[ignore = "requires installed wood Effects, Stitch registry and collision bank"]

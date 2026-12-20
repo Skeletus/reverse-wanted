@@ -12,6 +12,19 @@ pub const TIRE_ATTRIBUTE_KEY: u32 = 0x89b6_d9fa;
 pub const TIRE_PILE_COLLISION_KEY: u32 = 0x761d_32e0;
 const SMACKABLE_CLASS: u32 = 0xce70_d7db;
 
+/// Raw per-collection values used by the free-roam damage ledger. The
+/// interpretation of field 6db7d192 is provisional (PURSUIT-CAREER.md).
+pub fn pursuit_prop_values(attributes: &[u8]) -> Result<BTreeMap<u32, u32>> {
+    let index = crate::attribute_layout::AttributeIndex::new(attributes, &[SMACKABLE_CLASS])?;
+    let mut values = BTreeMap::new();
+    for key in index.collection_keys(SMACKABLE_CLASS) {
+        if let Some(value) = index.inherited_word(key, SMACKABLE_CLASS, 0x6db7_d192)? {
+            values.insert(key, value);
+        }
+    }
+    Ok(values)
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct NativePropIdentity {
     pub disk_section: u32,
@@ -122,6 +135,24 @@ fn scaled_body_pose(q: [f32; 4], center: Vec3) -> Option<(Quat, Vec3)> {
     Some((rotation, placed_offset - center))
 }
 
+// Some scaled placements encode scale before rotation. Project a well-conditioned
+// draw matrix onto its nearest proper rotation, keeping the actual drawn center.
+// This host fallback never puts stretch or shear into the contact solver.
+fn scaled_draw_pose(draw: Mat3, center: Vec3) -> Option<(Quat, Vec3)> {
+    if !draw.is_finite() || !center.is_finite() || draw.determinant() <= 0. {
+        return None;
+    }
+    let mut axes = draw;
+    for _ in 0..5 {
+        axes = (axes + axes.inverse().transpose()) * 0.5;
+    }
+    if !axes.is_finite() || !(axes.transpose() * axes).abs_diff_eq(Mat3::IDENTITY, 0.0001) {
+        return None;
+    }
+    let rotation = Quat::from_mat3(&axes).normalize();
+    Some((rotation, rotation.conjugate() * (draw * center) - center))
+}
+
 #[derive(Clone, Debug)]
 pub struct PropArchetype {
     pub kind: PropKind,
@@ -141,6 +172,9 @@ pub struct PropArchetype {
     pub attribute_layout_offset: usize,
     pub effect_references: Vec<u32>,
 }
+
+/// Host-only scene instances use a separate ID range from offsets, fragments and authored objects.
+pub const SCENERY_BODY_ID: usize = 1usize << 60;
 
 pub struct PropCatalog {
     handles: Vec<props::SceneryHandle>,
@@ -963,14 +997,19 @@ impl PropCatalog {
         .into_iter()
         .chain(crate::destruction::GLASS_MODELS.iter().copied())
         .chain(crate::destruction::COIN_MODELS.iter().copied())
-        {
+        .chain([
+            (0xb5e8e9b5, 0x157f7079, "XO_BusShelterB_1b_00"),
+            (0x8a06adbc, 0xc434de72, "XO_PhoneB_1b_00"),
+        ]) {
             let resource = Arc::new(crate::destruction::BarrelResources::from_bound_index(
                 &resources, &index, solid, collision,
             )?);
             let chevron = collision == CHEVRON_SIGN_COLLISION;
             let glass = resource.source.key == crate::destruction::GLASS_ATTRIBUTE;
             let coin = crate::destruction::uses_coin_release(resource.source.key);
-            let (half, center) = if glass || coin {
+            let street =
+                crate::impact_fragments::street_actions(resource.source.sequence_key).is_some();
+            let (half, center) = if glass || coin || street {
                 let collider = CollisionResource::selected(&resources.collisions[&collision])
                     .ok_or("missing glass collider")?;
                 let (half, center, shape) = box_collision(collider, glass)?;
@@ -1040,8 +1079,10 @@ impl PropCatalog {
                     "barrel collision padding differs from verified zero-padding profile".into(),
                 );
             }
-            for fragment in &resource.fragments {
-                if glass {
+            for (i, fragment) in resource.fragments.iter().enumerate() {
+                if street {
+                    crate::impact_fragments::collision(&resource, i)?;
+                } else if glass {
                     glass_fragment_collision(&resource, &fragment.resource.collision)?;
                     if fragment.profile.key != 0xfe7c4618 || fragment.resource.action_words[6] != 0
                     {
@@ -1067,7 +1108,9 @@ impl PropCatalog {
             barrel_profiles.insert(
                 collision,
                 PropArchetype {
-                    kind: if coin {
+                    kind: if street {
+                        PropKind::GenericMovable
+                    } else if coin {
                         PropKind::CoinRelease
                     } else if glass {
                         PropKind::BreakableGlass
@@ -1478,6 +1521,189 @@ impl PropCatalog {
         self.records_for_scenery(disk_section, bytes, base, &scenes)
     }
 
+    fn placed_profile(
+        &self,
+        attribute: u32,
+        collision: u32,
+        half: Vec3,
+        center: Vec3,
+        at: usize,
+    ) -> PropArchetype {
+        let mut profile = self.generic_profiles[&attribute].clone();
+        if attribute == STRIPED_DRUM_ATTRIBUTE {
+            profile.model_name = oil_drum_model(collision).unwrap().1;
+        }
+        profile.collision_key = collision;
+        profile.collision_file_offset = at;
+        profile.half_extents = half;
+        profile.local_center = center;
+        let squared = (half * 2.) * (half * 2.);
+        profile.local_inertia = Vec3::new(
+            squared.y + squared.z,
+            squared.x + squared.z,
+            squared.x + squared.y,
+        ) * (1. / 12.)
+            * profile.mass
+            * 2.
+            * Vec3::new(
+                profile.inertia_multiplier.z,
+                profile.inertia_multiplier.y,
+                profile.inertia_multiplier.x,
+            );
+
+        profile
+    }
+
+    // A subset of the same sidewalk solids occurs without a 34027 registration.
+    // Reuse only exact, unambiguous model/solid bindings from registered copies.
+    // Keep these host additions distinguishable from real offsets and handles.
+    fn add_street_scenery(
+        &self,
+        disk_section: u32,
+        scenes: &[scenery::Scenery],
+        claimed: &std::collections::HashSet<(u32, usize)>,
+        result: &mut Vec<OriginalProp>,
+    ) {
+        for scene in scenes {
+            for (i, p) in scene.placements.iter().enumerate() {
+                let model = &scene.models[p.model_index];
+                let (attribute, collision) = match (model.keys[0], model.name.as_str()) {
+                    (0x8a1e34f8, "XO_BusSignPostA_1b_00") => (0x014a1c7d, 0xf8f423b2),
+                    (0x25dfb2ca, "XO_Dumpster_1b_00") => (0xb50963ea, 0xf52b1011),
+                    (0x752b308e, "XO_FlatTire_1b_LR_00") => (0x89b6d9fa, 0xdeb5a220),
+                    (0x6bb85cfd, "XO_LawnChairA_1b_CK_00") => (0xc6cecf83, 0x25496dc0),
+                    (0xc58ec13f, "XO_ParkingMeter_1b_00") => (0xe01b8839, 0x72b5220a),
+                    (0xe59e2929, "XO_PatioTableLB_1b_00") => (0xbeec7818, 0x82272e3b),
+                    (0x64a734ff, "XO_PatioTable_1b_ARR_00") => (0xbeec7818, 0x8b282016),
+                    (0x43eca41b, "XO_Popmachine_Rush_1b_0") => (0x13750f5f, 0x21f233e2),
+                    (0x10e0247b, "XO_PortAPotty_1b_MS_00") => (0x61f84e5c, 0xddc80425),
+                    (0xf4610ab0, "XO_SandwichBoardA_1b_00") => (0x9663ad06, 0x7d96bbdd),
+                    (0x415b4771, "XO_SandwichBoardB_1b_00") => (0x9663ad06, 0x9688e411),
+                    (0x3393b8e2, "XO_Sawhorse_1b_00") => (0x9663ad06, 0xd4a1f964),
+                    (0xc886f0d0, "XO_SidewalkRailing_1b_0") => (0xf8d2d772, 0x06541c93),
+                    (0x2100cbab, "XO_TrashCanA_1b_00") => (0x47cc52b6, 0xa170506d),
+                    (0x62cbeb8a, "XO_TrashCan_1b_00") => (0x47cc52b6, 0xf8f2cdd5),
+                    (0x8903845c, "XS_DoNotEnter_1b_00") => (0x014a1c7d, 0x0ea5e0d9),
+                    (0x4d6814da, "XS_DoNotPass_1b_LZ_00") => (0x014a1c7d, 0x759e1fba),
+                    (0x93f6ad76, "XS_MedianPoleGreen_1b_C") => (0x014a1c7d, 0x45452039),
+                    (0xc64c3118, "XS_MedianPole_1b_00") => (0x014a1c7d, 0xb8fcc952),
+                    (0xcfcb0a9d, "XS_MedianPole_1b_LZ_00") => (0x014a1c7d, 0x04138448),
+                    (0x704ce833, "XS_Speed35_1b_00") => (0x014a1c7d, 0xc5c264c8),
+                    (0x5c8ebd14, "XS_Speed45_1b_00") => (0x014a1c7d, 0xc5c264c8),
+                    (0xc7ed6230, "XS_Speed50_1b_00") => (0x014a1c7d, 0x1c092f64),
+                    (0x48d091f5, "XS_Speed55_1b_00") => (0x014a1c7d, 0x0ea5e0d9),
+                    (0xb42f3711, "XS_Speed60_1b_00") => (0x014a1c7d, 0x0ea5e0d9),
+                    (0x921f9cb2, "XS_StopSignA_1b_00") => (0x014a1c7d, 0x489bc09d),
+                    (0xdf19d973, "XS_StopSignB_1b_00") => (0x014a1c7d, 0xf20f14c4),
+                    (0x632a1b92, "XS_WarnDeer_1b_00") => (0x014a1c7d, 0xc8f94d11),
+                    (0x1b631187, "XS_WarnGradCurveR_1b_00") => (0x014a1c7d, 0xc8f94d11),
+                    (0x1cf015ae, "XS_WarnTrucks_1b_00") => (0x014a1c7d, 0xc8f94d11),
+                    (0xebecb228, "XS_WeightLimit16_1b_00") => (0x014a1c7d, 0xc5c264c8),
+                    (0xc3b65e31, "XS_Yeild_1b_00") => (0x014a1c7d, 0xbf7c9cd5),
+                    (0x3d6601b2, "XO_BikeRack_1b_00") => (0xf8d2d772, 0xd1e5167e),
+                    (0xc0141071, "XO_Bike_1b_00") => (0x163ef67f, 0x86c3093d),
+                    (0xaf73e9fb, "XO_BusShelterD_1b_00") => (0xe92cf739, 0xe0af64a7),
+                    (0x55356007, "XO_CampusChair01_1b_00") => (0xbe35a64a, 0x4b18f131),
+                    (0x6f543fc9, "XO_GarbageBagA_1a_00") => (0xd96c718e, 0xe53d9ab1),
+                    (0x47f5d7a1, "XO_GarbageBagB_1a_MK_00") => (0xd96c718e, 0x1c45ee5f),
+                    (0x89052659, "XO_GarbageBinA_1b_00") => (0xb50963ea, 0x7d6ead3c),
+                    (0xd5ff631a, "XO_GarbageBinB_1b_00") => (0xb50963ea, 0xf4f4d3bb),
+                    (0x22f99fdb, "XO_GarbageBinC_1b_00") => (0xb50963ea, 0x222b4d8a),
+                    (0xfec979e0, "XO_GarbageBinGreen_1b_M") => (0x4617c838, 0x49128d90),
+                    (0x9f8ce645, "XO_ParkBenchA_1b_00") => (0xd7115df4, 0xcc1d9870),
+                    (0xc434de72, "XO_PhoneB_1b_00") => (0xa98d0cb7, 0x8a06adbc),
+                    (0xffb53e21, "XO_PicnicTableA_1b_BK_0") => (0x08758c56, 0x66dd6b9c),
+                    _ => continue,
+                };
+                if i > u16::MAX as usize
+                    || claimed.contains(&(scene.section_id, i))
+                    || !scenery::placement_visible_in_view(p.flags, 0x12)
+                {
+                    continue;
+                }
+                let binding = (attribute, model.keys[0], collision);
+                if self.impact_errors.contains_key(&binding) {
+                    continue;
+                }
+                let profile = if let Some(profile) = self.barrel_profiles.get(&collision) {
+                    profile.clone()
+                } else {
+                    let Some(&(half, center, at)) = self.generic_shapes.get(&collision) else {
+                        continue;
+                    };
+                    if !self.generic_profiles.contains_key(&attribute) {
+                        continue;
+                    }
+                    self.placed_profile(attribute, collision, half, center, at)
+                };
+                if !profile.local_inertia.is_finite() || profile.local_inertia.min_element() <= 0. {
+                    continue;
+                }
+                if profile.kind == PropKind::PinnedMetalPost
+                    && !self.post_models.contains_key(&(model.keys[0], collision))
+                {
+                    continue;
+                }
+                let basis = Mat3::from_cols(Vec3::X, -Vec3::Z, Vec3::Y);
+                let draw = basis
+                    * Mat3::from_cols_array(&p.matrix.map(|v| v as f32 / 8192.))
+                    * basis.transpose();
+                let Some((rotation, delta)) = scaled_draw_pose(draw, profile.local_center) else {
+                    continue;
+                };
+                let [x, y, z] = p.translation;
+                let scale = Vec3::new(
+                    draw.x_axis.length(),
+                    draw.y_axis.length(),
+                    draw.z_axis.length(),
+                );
+                let scaled = (scale - Vec3::ONE).abs().max_element() > 0.001;
+                let identity = NativePropIdentity {
+                    disk_section,
+                    scene_id: scene.section_id,
+                    placement_index: i,
+                    registration_offset: SCENERY_BODY_ID | (scene.source_offset << 16) | i,
+                    registration_index: usize::MAX,
+                    scenery_handle: u32::MAX,
+                };
+                result.push(OriginalProp {
+                    identity,
+                    kind: profile.kind,
+                    model_name: model.name.clone(),
+                    solid_keys: model.keys,
+                    collision_key: collision,
+                    attribute_key: attribute,
+                    original_pose: Mat4::from_rotation_translation(rotation, Vec3::new(x, z, -y)),
+                    visual_scale: scale,
+                    placement_center_delta: if scaled { delta } else { Vec3::ZERO },
+                    half_extents: profile.half_extents,
+                    local_center: profile.local_center,
+                    mass: profile.mass,
+                    gravity_y: profile.gravity_y,
+                    vehicle_unaffected: profile.vehicle_unaffected,
+                    explosion_force_scale: profile.explosion_force_scale,
+                    is_wooshable: profile.is_wooshable,
+                    local_inertia: profile.local_inertia,
+                    effect_references: profile.effect_references,
+                    flags: 0,
+                    destruction: None,
+                    barrel: self
+                        .barrels
+                        .get(&collision)
+                        .or_else(|| self.post_models.get(&(model.keys[0], collision)))
+                        .or_else(|| self.impact_programs.get(&binding))
+                        .cloned(),
+                    compound: self
+                        .compounds
+                        .get(&collision)
+                        .cloned()
+                        .or_else(|| self.additional_boxes.get(&collision).cloned().flatten()),
+                    guarded_release: self.guarded_models.get(&binding).copied(),
+                });
+            }
+        }
+    }
+
     pub(crate) fn records_for_scenery(
         &self,
         disk_section: u32,
@@ -1487,17 +1713,25 @@ impl PropCatalog {
     ) -> Result<PropSector> {
         let mut result = Vec::new();
         let mut diagnostics = Vec::new();
+        let mut claimed = std::collections::HashSet::new();
         for group in props::parse(bytes, base)? {
             if group.relocation_marker != 0 {
                 return Err("runtime-relocated prop asset unsupported".into());
             }
             for record in group.records {
+                if let Some(h) = self.handles.get(record.scenery_handle as usize) {
+                    claimed.insert((h.scene_id as u32, h.placement_index as usize));
+                }
                 if let Some(reason) = self.guarded_profile_errors.get(&record.attribute_key) {
                     diagnostics.push(format!("unsupported movable body profile: registration={} attribute={:08x}: {reason}", record.source_offset, record.attribute_key));
                     continue;
                 }
                 let chevron = record.attribute_key == CHEVRON_SIGN_ATTRIBUTE
                     && record.collision_key == CHEVRON_SIGN_COLLISION;
+                let street = self.barrels.get(&record.collision_key).is_some_and(|r| {
+                    r.source.key == record.attribute_key
+                        && crate::impact_fragments::street_actions(r.source.sequence_key).is_some()
+                });
                 let coin = self.barrels.get(&record.collision_key).is_some_and(|r| {
                     r.source.key == record.attribute_key
                         && crate::destruction::uses_coin_release(r.source.key)
@@ -1520,6 +1754,7 @@ impl PropCatalog {
                 if record.attribute_key != CONE_ATTRIBUTE_KEY
                     && record.attribute_key != BARREL_ATTRIBUTE_KEY
                     && !coin
+                    && !street
                     && !glass
                     && !chevron
                     && !post
@@ -1539,6 +1774,7 @@ impl PropCatalog {
                     && !(record.attribute_key == STRIPED_DRUM_ATTRIBUTE
                         && oil_drum_model(record.collision_key).is_some())
                     && !coin
+                    && !street
                     && !glass
                     && !chevron
                     && !post
@@ -1553,6 +1789,7 @@ impl PropCatalog {
                         .ok_or("cone attribute references unsupported collision resource")?
                 } else if record.attribute_key == BARREL_ATTRIBUTE_KEY
                     || coin
+                    || street
                     || glass
                     || chevron
                     || post
@@ -1571,27 +1808,13 @@ impl PropCatalog {
                         diagnostics.push(format!("unsupported generic collision: attribute={:08x} collision={:08x} registration={}", record.attribute_key, record.collision_key, record.source_offset));
                         continue;
                     };
-                    let mut profile = self.generic_profiles[&record.attribute_key].clone();
-                    if record.attribute_key == STRIPED_DRUM_ATTRIBUTE {
-                        profile.model_name = oil_drum_model(record.collision_key).unwrap().1;
-                    }
-                    profile.collision_key = record.collision_key;
-                    profile.collision_file_offset = at;
-                    profile.half_extents = half;
-                    profile.local_center = center;
-                    let squared = (half * 2.) * (half * 2.);
-                    profile.local_inertia = Vec3::new(
-                        squared.y + squared.z,
-                        squared.x + squared.z,
-                        squared.x + squared.y,
-                    ) * (1. / 12.)
-                        * profile.mass
-                        * 2.
-                        * Vec3::new(
-                            profile.inertia_multiplier.z,
-                            profile.inertia_multiplier.y,
-                            profile.inertia_multiplier.x,
-                        );
+                    let profile = self.placed_profile(
+                        record.attribute_key,
+                        record.collision_key,
+                        half,
+                        center,
+                        at,
+                    );
                     if !profile.local_inertia.is_finite()
                         || profile.local_inertia.min_element() <= 0.
                     {
@@ -1639,7 +1862,8 @@ impl PropCatalog {
                     ));
                     continue;
                 }
-                if (glass || coin) && self.barrels[&record.collision_key].solid_key != model.keys[0]
+                if (glass || coin || street)
+                    && self.barrels[&record.collision_key].solid_key != model.keys[0]
                 {
                     return Err("scripted registration solid mismatch".into());
                 }
@@ -1716,6 +1940,7 @@ impl PropCatalog {
                 let scaled = (lengths - Vec3::ONE).abs().max_element() > 0.001;
                 let (rotation, placement_center_delta) = if scaled {
                     let Some(pose) = scaled_body_pose(record.rotation, archetype.local_center)
+                        .or_else(|| scaled_draw_pose(render_rotation, archetype.local_center))
                     else {
                         diagnostics.push(format!(
                             "unsupported prop scale: disk={disk_section} scene={} instance={} attribute={:08x} row=0x{:x} scale={lengths:?}; native promoted matrix exceeds rigid solver tolerance",
@@ -1796,7 +2021,11 @@ impl PropCatalog {
                         .barrels
                         .get(&record.collision_key)
                         .filter(|_| {
-                            record.attribute_key == BARREL_ATTRIBUTE_KEY || coin || glass || chevron
+                            record.attribute_key == BARREL_ATTRIBUTE_KEY
+                                || street
+                                || coin
+                                || glass
+                                || chevron
                         })
                         .or(post_resource.filter(|_| post))
                         .or(impact_program)
@@ -1828,6 +2057,7 @@ impl PropCatalog {
                 });
             }
         }
+        self.add_street_scenery(disk_section, scenes, &claimed, &mut result);
         for placement in self.destruction.sector_records(disk_section, bytes, base)? {
             let resource = &self.destruction;
             let raw = &resource.root_collision;
@@ -1891,6 +2121,20 @@ impl PropCatalog {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn scaled_draw_pose_preserves_center_and_rejects_invalid_frames() {
+        let center = Vec3::new(0.25, 0.8, -0.5);
+        let axes = Mat3::from_rotation_y(1.2);
+        let scale = Mat3::from_diagonal(Vec3::new(1.1, 0.93, 1.05));
+        for draw in [scale * axes, axes * scale] {
+            let (rotation, delta) = scaled_draw_pose(draw, center).unwrap();
+            assert!(Mat3::from_quat(rotation).abs_diff_eq(axes, 1e-5));
+            assert!((rotation * (center + delta)).abs_diff_eq(draw * center, 1e-5));
+        }
+        for draw in [Mat3::ZERO, -axes, Mat3::NAN] {
+            assert!(scaled_draw_pose(draw, center).is_none());
+        }
+    }
     #[test]
     fn scaled_registration_uses_native_physical_matrix_independently_of_draw_scale() {
         let center = Vec3::new(0.125, -0.25, 0.75);
@@ -2119,6 +2363,7 @@ mod tests {
         let mut coin_placements = 0;
         let mut wood_placements = 0;
         let mut wood_fragments = BTreeMap::new();
+        let mut street = BTreeMap::new();
         let mut impact_placements = 0;
         let mut thin_placements = BTreeMap::<u32, usize>::new();
         let mut no_driveby_guarded = BTreeMap::<u32, usize>::new();
@@ -2131,7 +2376,11 @@ mod tests {
             let batch = catalog
                 .sector_records_with_diagnostics(section.id, &bytes, section.stream_offset)
                 .unwrap();
-            total += batch.props.len();
+            total += batch
+                .props
+                .iter()
+                .filter(|p| p.identity.registration_offset & SCENERY_BODY_ID == 0)
+                .count();
             diagnostics += batch
                 .diagnostics
                 .iter()
@@ -2140,6 +2389,9 @@ mod tests {
                 })
                 .count();
             for prop in batch.props {
+                if prop.identity.registration_offset & SCENERY_BODY_ID != 0 {
+                    continue;
+                }
                 assert!(prop.original_pose.is_finite());
                 if let Some(threshold) = prop.guarded_release.filter(|_| !prop.is_wooshable) {
                     assert_eq!(threshold, 1.);
@@ -2229,6 +2481,21 @@ mod tests {
                 {
                     assert!(!program.fragments.is_empty());
                     assert_eq!(program.solid_key, prop.solid_keys[0]);
+                    if crate::impact_fragments::street_actions(program.source.sequence_key)
+                        .is_some()
+                    {
+                        assert_eq!(program.fragments.len(), 6);
+                        assert!(prop.vehicle_unaffected);
+                        assert_eq!(
+                            (prop.mass, program.source.contact_release),
+                            if program.source.sequence_key == crate::impact_fragments::SHELTER {
+                                (100., 0.)
+                            } else {
+                                (500., 20000.)
+                            }
+                        );
+                        *street.entry(prop.collision_key).or_insert(0usize) += 1;
+                    }
                     impact_placements += 1;
                     continue;
                 }
@@ -2332,17 +2599,26 @@ mod tests {
             }
         }
         let expected_scaled = [
-            ("XO_CampusChair01_1b_00", 8),
-            ("XO_GarbageBagA_1a_00", 4),
+            ("XO_BwBinoculars_1b_00", 2),
+            ("XO_CampusChair01_1b_00", 41),
+            ("XO_GarbageBagA_1a_00", 12),
+            ("XO_GarbageBinA_1b_00", 2),
+            ("XO_ParkBenchA_1b_00", 24),
+            ("XO_ParkingArm_1b_LR_00", 4),
             ("XO_PatioTableLB_1b_00", 4),
-            ("XO_ParkingArm_1b_LR_00", 2),
-            ("XO_PicnicTableA_1b_BK_0", 5),
-            ("XO_RWPilonA_1b_00", 8),
-            ("XS_ChevrCnrA_1_00", 2),
-            ("XS_MedianPole_1b_00", 1),
+            ("XO_PicnicTableA_1b_BK_0", 7),
+            ("XO_RWPilonA_1b_00", 10),
+            ("XO_RoadsignA_1b_00", 1),
+            ("XO_Speakerbox_1b_00", 15),
+            ("XS_ChevrCnrA_1_00", 8),
+            ("XS_MedianPole_1b_00", 12),
+            ("XS_MedianPole_1b_LZ_00", 7),
             ("XS_OrangeBumper_1b_00", 3),
-            ("XT_PlanterRoundPalm_1b_", 4),
-            ("XW_OilLinkGateA_1b_BK_0", 4),
+            ("XS_StopSignB_1b_00", 2),
+            ("XT_PlanterRoundPalm_1b_", 16),
+            ("XW_OilLinkGateA_1b_BK_0", 5),
+            ("XW_PrisonWallC_1a_00", 2),
+            ("XW_PrisonWallS_1a_00", 2),
         ];
         assert_eq!(
             scaled,
@@ -2357,19 +2633,20 @@ mod tests {
                 (0x8e73f29b, 17),
                 (0x0ca673c9, 39),
                 (0x7334af6e, 34),
-                (0x76308e15, 5),
-                (0xd8a4cfc3, 64),
-                (0xfe12c9f0, 8),
+                (0x76308e15, 7),
+                (0xd8a4cfc3, 65),
+                (0xfe12c9f0, 10),
             ])
         );
-        assert_eq!(cones, 292);
-        assert_eq!(generic, 4384);
+        assert_eq!(cones, 294);
+        assert_eq!(generic, 4459);
         assert_eq!(fixed_bases, 6);
         assert_eq!(coin_placements, 303);
         assert_eq!(glass_placements, 29);
-        assert_eq!(impact_placements, 1445);
+        assert_eq!(street, BTreeMap::from([(0xb5e8e9b5, 85), (0x8a06adbc, 62)]));
+        assert_eq!(impact_placements, 1599);
         assert_eq!(wood_placements, 69);
-        assert_eq!(thin_placements.values().sum::<usize>(), 2875);
+        assert_eq!(thin_placements.values().sum::<usize>(), 2904);
         for &(_, _, collider) in crate::thin_props::BINDINGS {
             assert!(
                 thin_placements.contains_key(&collider),
@@ -2383,7 +2660,7 @@ mod tests {
                 (0x82272e3b, 61),
                 (0x8b282016, 53),
                 (0x1759b831, 104),
-                (0xcc1d9870, 271),
+                (0xcc1d9870, 295),
                 (0x02087825, 5),
                 (0x423ee0cb, 10),
                 (0x5a9aa529, 4),
@@ -2391,10 +2668,10 @@ mod tests {
                 (0xe0af64a7, 49)
             ])
         );
-        assert_eq!(metal_posts, 1494);
+        assert_eq!(metal_posts, 1514);
         assert_eq!(barrels, 415);
         assert_eq!(compounds, 141);
-        assert_eq!(chevrons, 178);
+        assert_eq!(chevrons, 184);
         assert_eq!(striped_drums, 279);
         assert_eq!(oil_drums, [40, 130]);
         assert_eq!(
@@ -2416,6 +2693,6 @@ mod tests {
                 + metal_posts
         );
         assert_eq!(windows, 2);
-        assert_eq!(diagnostics, 2);
+        assert_eq!(diagnostics, 0);
     }
 }

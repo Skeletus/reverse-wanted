@@ -24,6 +24,12 @@ pub struct Solid<'a> {
 /// Validate a single PC package and enumerate its uncompressed named solids.
 /// Does not select LODs, assemble parts, interpret matrices, or decode vertices.
 pub fn parse(bytes: &[u8]) -> Result<Vec<Solid<'_>>> {
+    parse_excluding(bytes, None)
+}
+
+/// Validate every child and omit an explicitly unselected solid from the result.
+/// Only duplicate keys belonging to that exact solid name can be excluded.
+pub fn parse_excluding<'a>(bytes: &'a [u8], excluded: Option<&str>) -> Result<Vec<Solid<'a>>> {
     if bytes.len() > 64 * 1024 * 1024 {
         return Err(Error("geometry input cap exceeded"));
     }
@@ -79,7 +85,7 @@ pub fn parse(bytes: &[u8]) -> Result<Vec<Solid<'_>>> {
     let mut keys = BTreeSet::new();
     for (i, row) in directory.chunks_exact(24).enumerate() {
         let key = u32le(row, 0)?;
-        if !keys.insert(key) || key != u32le(index, i * 8)? || u32le(index, i * 8 + 4)? != 0 {
+        if key != u32le(index, i * 8)? || u32le(index, i * 8 + 4)? != 0 {
             return Err(Error(
                 "solid index key mismatch/duplicate or unsupported index variant",
             ));
@@ -153,6 +159,13 @@ pub fn parse(bytes: &[u8]) -> Result<Vec<Solid<'_>>> {
             return Err(Error("invalid solid ASCII name"));
         }
         let name = std::str::from_utf8(&name[..end]).map_err(|_| Error("invalid solid name"))?;
+        let mesh_chunks = mesh.ok_or(Error("missing solid mesh container"))?;
+        if excluded == Some(name) {
+            continue;
+        }
+        if !keys.insert(key) {
+            return Err(Error("duplicate selected solid key"));
+        }
         solids.push(Solid {
             key,
             name,
@@ -161,7 +174,7 @@ pub fn parse(bytes: &[u8]) -> Result<Vec<Solid<'_>>> {
             directory_lengths: lengths,
             unknown_directory_words: [u32le(row, 16)?, u32le(row, 20)?],
             header,
-            mesh_chunks: mesh.ok_or(Error("missing solid mesh container"))?,
+            mesh_chunks,
             mesh_offset,
             texture_keys,
         });

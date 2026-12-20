@@ -101,6 +101,10 @@ impl InputState {
             brake,
             steering,
             handbrake: self.held.contains(&KeyCode::Space),
+            nitrous: self.held.contains(&KeyCode::ShiftLeft),
+            look_side: i8::from(self.held.contains(&KeyCode::KeyJ))
+                - i8::from(self.held.contains(&KeyCode::KeyL)),
+            look_back: self.held.contains(&KeyCode::KeyK),
             shift_delta: if consume_shift {
                 self.shifts.pop_front().unwrap_or(0)
             } else {
@@ -112,6 +116,27 @@ impl InputState {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn look_around_keys_are_independent_held_controls() {
+        let mut input = InputState::default();
+        input.key(KeyCode::KeyK, true, false);
+        input.key(KeyCode::KeyJ, true, false);
+        assert!(input.driving(true).look_back);
+        assert_eq!(input.driving(true).look_side, 1);
+
+        input.key(KeyCode::KeyL, true, false);
+        assert_eq!(input.driving(true).look_side, 0);
+        input.key(KeyCode::KeyJ, false, false);
+        assert_eq!(input.driving(true).look_side, -1);
+        input.key(KeyCode::KeyL, false, false);
+        let centered = input.driving(true);
+        assert!(centered.look_back);
+        assert_eq!(centered.look_side, 0);
+
+        input.clear();
+        assert!(!input.driving(true).look_back);
+    }
+
     #[test]
     fn repeat_and_focus_do_not_replay_actions() {
         let mut input = InputState::default();

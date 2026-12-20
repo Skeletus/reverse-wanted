@@ -28,6 +28,7 @@ pub mod native_steering;
 pub mod native_suspension;
 pub mod native_tire;
 pub mod native_tire_inputs;
+pub mod performance;
 pub mod profile;
 pub mod static_collision;
 
@@ -50,7 +51,8 @@ impl Triangle {
     fn normal(self) -> Vec3 {
         (self.b - self.a).cross(self.c - self.a).normalize_or_zero()
     }
-    fn height(self, p: Vec3) -> Option<f32> {
+    /// Interpolate Y at the sample's XZ, returning None outside the triangle.
+    pub fn height(self, p: Vec3) -> Option<f32> {
         let a = self.a.xz();
         let b = self.b.xz();
         let c = self.c.xz();
@@ -77,6 +79,7 @@ pub struct CollisionWorld {
     triangles: Vec<Triangle>,
     cells: HashMap<(i32, i32), Vec<usize>>,
     support_count: usize,
+    movable_obstacles: Vec<bool>,
     sectors: Vec<Arc<CollisionWorld>>,
     support_materials: Vec<Option<native_ground::SurfaceProfile>>,
     residency: Option<(Vec3, Vec3)>,
@@ -159,28 +162,33 @@ impl CollisionWorld {
         let (x0, z0) = cell(min);
         let (x1, z1) = cell(max);
         let mut indices: Vec<usize> = Vec::new();
-        // Very large debug queries iterate occupied cells, never billions of empty cells.
-        if (i64::from(x1) - i64::from(x0) + 1)
-            .checked_mul(i64::from(z1) - i64::from(z0) + 1)
-            .is_none_or(|n| n > 4096)
-        {
-            for (&(x, z), values) in &self.static_cells {
-                if x >= x0 && x <= x1 && z >= z0 && z <= z1 {
-                    indices.extend(values.iter().copied());
-                }
-            }
+        let ids = if (x0, z0) == (x1, z1) {
+            self.static_cells.get(&(x0, z0)).map_or(&[][..], Vec::as_slice)
         } else {
-            for x in x0..=x1 {
-                for z in z0..=z1 {
-                    if let Some(values) = self.static_cells.get(&(x, z)) {
-                        indices.extend(values.iter().copied());
+            // Very large debug queries iterate occupied cells.
+            if (i64::from(x1) - i64::from(x0) + 1)
+                .checked_mul(i64::from(z1) - i64::from(z0) + 1)
+                .is_none_or(|n| n > 4096)
+            {
+                for (&(x, z), values) in &self.static_cells {
+                    if x >= x0 && x <= x1 && z >= z0 && z <= z1 {
+                        indices.extend_from_slice(values);
+                    }
+                }
+            } else {
+                for x in x0..=x1 {
+                    for z in z0..=z1 {
+                        if let Some(values) = self.static_cells.get(&(x, z)) {
+                            indices.extend_from_slice(values);
+                        }
                     }
                 }
             }
-        }
-        indices.sort_unstable();
-        indices.dedup();
-        for i in indices {
+            indices.sort_unstable();
+            indices.dedup();
+            &indices
+        };
+        for &i in ids {
             let item = &self.static_geometry[i];
             let t = item.triangle;
             if t.a.min(t.b).min(t.c).cmple(max).all() && t.a.max(t.b).max(t.c).cmpge(min).all() {
@@ -199,6 +207,7 @@ impl CollisionWorld {
             triangles: Vec::new(),
             cells: HashMap::new(),
             support_count: 0,
+            movable_obstacles: Vec::new(),
             sectors,
             support_materials: Vec::new(),
             residency: None,
@@ -252,6 +261,7 @@ impl CollisionWorld {
             triangles,
             cells,
             support_count,
+            movable_obstacles: Vec::new(),
             sectors: Vec::new(),
             support_materials: vec![None; support_count],
             residency: None,
@@ -279,6 +289,7 @@ impl CollisionWorld {
             triangles: Vec::new(),
             cells: HashMap::new(),
             support_count: 0,
+            movable_obstacles: Vec::new(),
             sectors: Vec::new(),
             support_materials: Vec::new(),
             residency: None,
@@ -322,16 +333,84 @@ impl CollisionWorld {
                 .map(|s| s.triangle_count())
                 .sum::<usize>()
     }
+    /// One flag per visual obstacle, in the order passed to from_collision_surfaces.
+    /// Dynamic placements retain their original triangles for other visibility queries.
+    pub fn set_movable_obstacles(&mut self, movable: Vec<bool>) {
+        assert_eq!(movable.len(), self.triangles.len() - self.support_count);
+        self.movable_obstacles = movable;
+    }
+
+    /// Fraction of the chase boom that fits, including clearance around the lens.
+    pub fn camera_fraction(&self, start: Vec3, end: Vec3, radius: f32) -> f32 {
+        if !self.sectors.is_empty() {
+            return self.sectors.iter()
+                .map(|sector| sector.camera_fraction(start, end, radius))
+                .fold(1., f32::min);
+        }
+        let delta = end - start;
+        if !delta.is_finite() || !radius.is_finite() || radius <= 0. {
+            return 1.;
+        }
+        let min = start.min(end) - radius;
+        let max = start.max(end) + radius;
+        let mut fraction = 1.0_f32;
+        let mut check = |t: Triangle| {
+            if t.a.min(t.b).min(t.c).cmple(max).all() && t.a.max(t.b).max(t.c).cmpge(min).all() {
+                if let Some(hit) = static_collision::sphere_sweep(start, radius, delta, t) {
+                    fraction = fraction.min(hit.fraction);
+                }
+            }
+        };
+        let padding = f64::from(radius) + 0.01;
+        for &i in Self::segment_candidates(&self.cells, start, end, padding).iter() {
+            if self.original_support && i < self.support_count {
+                continue;
+            }
+            if i >= self.support_count && self.movable_obstacles.get(i - self.support_count) == Some(&true) {
+                continue;
+            }
+            check(self.triangles[i]);
+        }
+        // A wall may have a collision rectangle before its visual sector is ready.
+        for &i in Self::segment_candidates(&self.static_cells, start, end, padding).iter() {
+            let face = &self.static_geometry[i];
+            if face.triangle_id & 0x8000_0000 != 0 {
+                check(face.triangle);
+            }
+        }
+        fraction
+    }
+
     /// Nearest segment obstruction, using the existing spatial grid rather than
     /// scanning every resident sector for each chase-camera update.
     pub fn segment_hit(&self, start: Vec3, end: Vec3, min_distance: f32) -> Option<f32> {
+        self.segment_surface(start, end, min_distance, false)
+            .map(|(d, _)| d)
+    }
+
+    /// Mode-2 AI ray at 0x7732b0 checks finite wall rectangles and returns
+    /// a horizontal normal facing the ray origin.
+    pub fn wall_segment_hit(&self, start: Vec3, end: Vec3) -> Option<(f32, Vec3)> {
+        let (distance, triangle) = self.segment_surface(start, end, 0., true)?;
+        let normal = triangle.normal().with_y(0.).try_normalize()?;
+        let facing = if normal.dot(end - start) > 0. { -normal } else { normal };
+        Some((distance, facing))
+    }
+
+    fn segment_surface(
+        &self,
+        start: Vec3,
+        end: Vec3,
+        min_distance: f32,
+        walls_only: bool,
+    ) -> Option<(f32, &Triangle)> {
         let _profile = profile::Timer::new(profile::Stage::Segment);
         if !self.sectors.is_empty() {
             return self
                 .sectors
                 .iter()
-                .filter_map(|sector| sector.segment_hit(start, end, min_distance))
-                .min_by(f32::total_cmp);
+                .filter_map(|sector| sector.segment_surface(start, end, min_distance, walls_only))
+                .min_by(|a, b| a.0.total_cmp(&b.0));
         }
         let delta = end - start;
         let length = delta.length();
@@ -340,13 +419,27 @@ impl CollisionWorld {
         }
         let direction = delta / length;
         let mut nearest = length;
-        let mut found = false;
-        for &i in self.nearby((start + end) * 0.5, length * 0.5).iter() {
-            // Camera obstruction remains on its established render geometry.
-            if self.original_support && i < self.support_count {
+        let mut found = None;
+        let use_static = walls_only && (self.original_support || !self.static_geometry.is_empty());
+        let cells = if use_static { &self.static_cells } else { &self.cells };
+        for &i in Self::segment_candidates(cells, start, end, 0.01).iter() {
+            let t = if use_static {
+                let collider = &self.static_geometry[i];
+                // Installed collision data marks the two faces of every wall
+                // rectangle with bit 31. The remaining faces are strip data.
+                if self.original_support && collider.triangle_id & 0x8000_0000 == 0 {
+                    continue;
+                }
+                &collider.triangle
+            } else {
+                if self.original_support && i < self.support_count {
+                    continue;
+                }
+                &self.triangles[i]
+            };
+            if walls_only && !self.original_support && t.normal().y.abs() > 1e-4 {
                 continue;
             }
-            let t = self.triangles[i];
             let e1 = t.b - t.a;
             let e2 = t.c - t.a;
             let p = direction.cross(e2);
@@ -368,10 +461,57 @@ impl CollisionWorld {
             let d = e2.dot(q) * inv;
             if d > min_distance && d < nearest {
                 nearest = d;
-                found = true;
+                found = Some(t);
             }
         }
-        found.then_some(nearest)
+        found.map(|triangle| (nearest, triangle))
+    }
+    fn segment_candidates(
+        cells: &HashMap<(i32, i32), Vec<usize>>,
+        start: Vec3,
+        end: Vec3,
+        padding: f64,
+    ) -> Cow<'_, [usize]> {
+        let _profile = profile::Timer::new(profile::Stage::Nearby);
+        // Overlap adjacent cells at grid boundaries and at corner crossings.
+        let (x0, z0) = cell(start.min(end) - Vec3::splat(padding as f32));
+        let (x1, z1) = cell(start.max(end) + Vec3::splat(padding as f32));
+        if (x0, z0) == (x1, z1) {
+            let ids = cells.get(&(x0, z0)).map_or(&[][..], Vec::as_slice);
+            profile::lookup(1, ids.len() as u64, ids.len() as u64);
+            return Cow::Borrowed(ids);
+        }
+        let (start, end) = if start.x > end.x { (end, start) } else { (start, end) };
+        let dx = f64::from(end.x) - f64::from(start.x);
+        let dz = f64::from(end.z) - f64::from(start.z);
+        let start_z = f64::from(start.z);
+        let width = f64::from(CELL);
+        let mut ids = Vec::new();
+        let mut visited = 0;
+        for x in x0..=x1 {
+            let (lo, hi) = if dx == 0. {
+                (z0, z1)
+            } else {
+                let left = f64::from(x) * width - f64::from(start.x);
+                let a = start_z + dz * ((left - padding) / dx).clamp(0., 1.);
+                let b = start_z + dz * ((left + width + padding) / dx).clamp(0., 1.);
+                (
+                    ((a.min(b) - padding) / width).floor() as i32,
+                    ((a.max(b) + padding) / width).floor() as i32,
+                )
+            };
+            for z in lo..=hi {
+                if let Some(indices) = cells.get(&(x, z)) {
+                    ids.extend_from_slice(indices);
+                }
+            }
+            visited += (i64::from(hi) - i64::from(lo) + 1) as u64;
+        }
+        let references = ids.len() as u64;
+        ids.sort_unstable();
+        ids.dedup();
+        profile::lookup(visited, references, ids.len() as u64);
+        Cow::Owned(ids)
     }
     fn nearby(&self, p: Vec3, r: f32) -> Cow<'_, [usize]> {
         let _profile = profile::Timer::new(profile::Stage::Nearby);
@@ -409,6 +549,17 @@ impl CollisionWorld {
     /// Highest surface in the permitted vertical interval. Triangle winding is ignored.
     pub fn ground_height(&self, p: Vec3, max_up: f32, max_down: f32) -> Option<f32> {
         self.select_ground(p, max_up, max_down).map(|hit| hit.0)
+    }
+    /// Height at the query's XZ and the upward unit normal of the same surface.
+    /// The contact's stored point is a triangle vertex, not the vertical hit.
+    pub fn ground_height_and_normal(
+        &self,
+        p: Vec3,
+        max_up: f32,
+        max_down: f32,
+    ) -> Option<(f32, Vec3)> {
+        self.select_ground(p, max_up, max_down)
+            .map(|(height, hit, _)| (height, Vec3::from(hit.normal).normalize()))
     }
     /// Existing render-triangle selection, now retaining its point and normal
     /// for the native contact-plane adapter. This is not native spatial lookup.
@@ -457,30 +608,30 @@ impl CollisionWorld {
                     return None;
                 }
                 let t = self.triangles[i];
-                if t.normal().y.abs() < if self.original_support { 1e-6 } else { 0.6 } {
-                    return None;
-                }
-                let normal = native_suspension::original_triangle_normal([
-                    t.a.to_array(),
-                    t.b.to_array(),
-                    t.c.to_array(),
-                ]);
-                t.height(p)
-                    .filter(|y| *y <= p.y + max_up && *y >= p.y - max_down)
-                    .map(|y| {
-                        (
-                            y,
-                            native_suspension::ContactHit {
-                                // 789cc0 evaluates the selected triangle's first vertex
-                                // against the query origin, using the capped native normal.
-                                point: t.a.to_array(),
-                                normal,
-                            },
-                            self.support_materials[i],
-                        )
-                    })
+                let y = t.height(p)?;
+                (y <= p.y + max_up
+                    && y >= p.y - max_down
+                    && t.normal().y.abs() >= if self.original_support { 1e-6 } else { 0.6 })
+                    .then_some((y, i))
             })
             .max_by(|a, b| a.0.total_cmp(&b.0))
+            .map(|(y, i)| {
+                let t = self.triangles[i];
+                (
+                    y,
+                    native_suspension::ContactHit {
+                        // 789cc0 evaluates the selected triangle's first vertex
+                        // against the query origin, using the capped native normal.
+                        point: t.a.to_array(),
+                        normal: native_suspension::original_triangle_normal([
+                            t.a.to_array(),
+                            t.b.to_array(),
+                            t.c.to_array(),
+                        ]),
+                    },
+                    self.support_materials[i],
+                )
+            })
     }
     fn wheel_ground(&self, p: Vec3, yaw: f32, config: &Config) -> Option<[f32; 4]> {
         let f = forward(yaw);
@@ -696,6 +847,7 @@ pub struct Input {
     /// Positive is left. Values are clamped to [-1,1].
     pub steer: f32,
     pub handbrake: bool,
+    pub nitrous: bool,
 }
 /// Original asset curve/ratios with explicit provisional drivetrain tuning.
 #[derive(Clone, Debug)]
@@ -972,6 +1124,17 @@ impl Vehicle {
     }
     /// Call at FIXED_DT using a bounded accumulator. Long frames are capped to 0.1 s.
     pub fn step(&mut self, input: Input, dt: f32, world: &CollisionWorld) {
+        self.step_with_pursuit_assist(input, dt, world, 0.);
+    }
+    /// Apply a throttle-scaled forward force for this step only. Native vehicles
+    /// accept up to 30 m/s² of extra acceleration while driving on the ground.
+    pub fn step_with_pursuit_assist(
+        &mut self,
+        input: Input,
+        dt: f32,
+        world: &CollisionWorld,
+        extra_accel_mps2: f32,
+    ) {
         let _profile = profile::Timer::new(profile::Stage::Physics);
         if !dt.is_finite() || dt <= 0. {
             return;
@@ -983,6 +1146,7 @@ impl Vehicle {
             brake: clean(input.brake).max(0.),
             steer: clean(input.steer),
             handbrake: input.handbrake,
+            nitrous: input.nitrous,
         };
         self.telemetry = Telemetry {
             grounded: true,
@@ -998,14 +1162,15 @@ impl Vehicle {
         let steps = (subdivisions.ceil() as usize).clamp(1, 128);
         profile::substeps(steps);
         for _ in 0..steps {
-            self.substep(input, dt / steps as f32, world);
+            let sub_dt = dt / steps as f32;
+            if self.native_handling.is_some() {
+                self.native_substep(input, sub_dt, world, extra_accel_mps2);
+            } else {
+                self.substep(input, sub_dt, world);
+            }
         }
     }
     fn substep(&mut self, input: Input, dt: f32, world: &CollisionWorld) {
-        if self.native_handling.is_some() {
-            self.native_substep(input, dt, world);
-            return;
-        }
         let s = &mut self.state;
         let steer_target = input.steer * 0.55 / (1. + s.speed.abs() * 0.035);
         s.steering_angle += (steer_target - s.steering_angle) * (dt * 9.).min(1.);
@@ -1339,6 +1504,15 @@ mod tests {
             view.ground_contact(Vec3::ZERO, 1., 1.).unwrap().normal,
             a.ground_contact(Vec3::ZERO, 1., 1.).unwrap().normal
         );
+        let (height, normal) = view
+            .ground_height_and_normal(Vec3::Z * 8., 1., 1.)
+            .unwrap();
+        assert!((height - 0.8).abs() < 1e-5);
+        assert!(normal.abs_diff_eq(Vec3::new(0., 1., -0.1).normalize(), 1e-5));
+        assert_eq!(
+            view.ground_height_and_normal(-Vec3::Z * 8., 1., 1.),
+            Some((0., Vec3::Y))
+        );
         assert!(CollisionWorld::from_sectors(Vec::new()).is_err());
     }
     #[test]
@@ -1418,6 +1592,62 @@ mod tests {
         );
         assert_eq!(w.segment_hit(Vec3::Y, Vec3::new(0., 1., 6.), 0.25), None);
         assert_eq!(w.segment_hit(Vec3::Y, Vec3::new(0., 1., -2.), 0.25), None);
+    }
+    #[test]
+    fn camera_sweep_catches_a_grazing_edge_in_the_next_cell() {
+        let wall = Triangle::new(
+            Vec3::new(8.1, -2., 3.),
+            Vec3::new(8.1, 2., 3.),
+            Vec3::new(9., 0., 3.),
+        );
+        let world = CollisionWorld::new(vec![wall]).unwrap();
+        let from = Vec3::new(7.9, 0., 0.);
+        let to = from + Vec3::Z * 6.;
+        assert_eq!(world.segment_hit(from, to, 0.), None);
+        let eye = from.lerp(to, world.camera_fraction(from, to, 0.3));
+        assert!(eye.z < 3.);
+        assert!((eye.distance(Vec3::new(8.1, 0., 3.)) - 0.3).abs() < 1e-4);
+    }
+
+    #[test]
+    fn police_rays_select_authored_wall_rectangles() {
+        let plane = |z| Triangle::new(
+            Vec3::new(-2., -2., z), Vec3::new(2., -2., z), Vec3::new(0., 2., z),
+        );
+        let mut world = CollisionWorld::from_collision_surfaces(vec![], vec![plane(2.)]).unwrap();
+        world.set_static_geometry([(3., 0), (5., 0x8000_0000)].map(|(z, triangle_id)| {
+            static_collision::CollisionTriangle {
+                triangle: plane(z), triangle_id, owner: None, sector: 0, resource: 0, material: 0,
+            }
+        }).to_vec()).unwrap();
+        let end = Vec3::Z * 8.;
+        assert_eq!(world.segment_hit(Vec3::ZERO, end, 0.), Some(2.));
+        assert_eq!(world.wall_segment_hit(Vec3::ZERO, end), Some((5., Vec3::NEG_Z)));
+        world.set_movable_obstacles(vec![true]);
+        assert!((world.camera_fraction(Vec3::ZERO, end, 0.3) * 8. - 4.7).abs() < 1e-4);
+    }
+
+    #[test]
+    fn segment_hits_survive_cell_corners_and_boundary_aligned_rays() {
+        let wall = Triangle::new(
+            Vec3::new(8., 0., 8.),
+            Vec3::new(8., 4., 8.),
+            Vec3::new(8., 0., 16.),
+        );
+        let transverse = Triangle::new(
+            Vec3::new(8., 0., 16.),
+            Vec3::new(8., 4., 16.),
+            Vec3::new(12., 0., 16.),
+        );
+        let world = CollisionWorld::new(vec![wall, transverse]).unwrap();
+        for (from, to, distance) in [
+            (Vec3::Y, Vec3::new(24., 1., 24.), 8. * 2.0_f32.sqrt()),
+            (Vec3::new(16., 1., 16.), Vec3::Y, 8. * 2.0_f32.sqrt()),
+            (Vec3::new(8., 1., 0.), Vec3::new(8., 1., 24.), 16.),
+        ] {
+            let hit = world.segment_hit(from, to, 0.).unwrap();
+            assert!((hit - distance).abs() < 1e-5);
+        }
     }
     #[test]
     fn crosses_raised_sidewalk_and_returns_to_road() {
@@ -1507,6 +1737,7 @@ mod tests {
                 brake: f32::INFINITY,
                 steer: f32::NAN,
                 handbrake: false,
+                nitrous: false,
             },
             0.1,
             &w,
@@ -1613,6 +1844,7 @@ mod tests {
                         brake: if ticks >= 300 { 0.5 } else { 0. },
                         steer: if ticks > 120 && ticks < 240 { 0.4 } else { 0. },
                         handbrake: false,
+                        nitrous: false,
                     };
                     v.step(input, FIXED_DT, &w);
                     accumulator -= tick;

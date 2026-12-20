@@ -2,9 +2,9 @@
 use crate::destruction::BarrelResources;
 use nfsmw_formats::{scenery, world_mesh};
 use nfsmw_render::Scene;
+use nfsmw_formats::pack::Reader as File;
 use std::{
     error::Error,
-    fs::File,
     io::{Read, Seek, SeekFrom},
     path::Path,
 };
@@ -29,7 +29,7 @@ pub fn load_solids(root: &Path, keys: &[u32]) -> Result<Vec<Scene>> {
     }
     let track = std::fs::read(root.join("TRACKS/L2RA.BUN"))?;
     let mut file = File::open(root.join("TRACKS/STREAML2RA.BUN"))?;
-    let directory = scenery::directory(&track, file.metadata()?.len() as usize)?;
+    let directory = scenery::directory(&track, file.logical_len() as usize)?;
     let mut owners = std::collections::BTreeMap::new();
     // Inspect framed mesh chunks only, never whole texture carriers or a byte
     // signature search. At most one bounded chunk is resident during lookup.

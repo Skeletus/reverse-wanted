@@ -1,0 +1,8 @@
+capture,t,position,yaw,speed_kmh,gear,rpm,steer,pitch,roll,grounded,wall,boundary,throttle,brake,handbrake
+01-initial-vehicle.txt,0.000,373.0000/165.7592/-2468.0000,0.54000,0.000,1,800.0,0.0000,0.00000,0.00000,true,false,false,0,0,false
+02-accelerate-vehicle.txt,3.000,347.3966/166.1212/-2509.8704,0.55029,121.797,2,8146.6,0.0000,0.02484,-0.01592,true,false,false,1,0,false
+03-brake-vehicle.txt,5.000,338.2452/166.7673/-2524.8308,0.54902,-25.645,-1,3317.4,0.0000,0.04491,-0.01449,true,false,false,0,1,false
+04-steer-vehicle.txt,8.000,324.3566/167.3325/-2529.9321,1.71063,56.077,1,6710.4,0.2600,0.00722,0.04572,true,false,false,0.7,0,false
+05-handbrake-vehicle.txt,10.000,319.3369/167.4511/-2528.8501,2.16961,0.000,1,800.0,0.0000,0.00343,0.05925,true,false,false,0,0,true
+06-reverse-vehicle.txt,13.000,334.8684/167.6081/-2540.1404,1.69379,-0.252,-1,3374.6,0.0000,0.00415,0.08410,true,true,false,0,1,false
+07-reset-vehicle.txt,13.000,373.0000/165.7592/-2468.0000,0.54000,0.000,1,800.0,0.0000,0.00000,0.00000,true,false,false,0,0,false
