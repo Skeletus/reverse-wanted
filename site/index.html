@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#090a0a">
 <link rel="icon" href="mark.svg">
 <link rel="preload" href="media/anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=beta2">
-<script defer src="site.js?v=beta2"></script>
+<link rel="stylesheet" href="style.css?v=beta3">
+<script defer src="site.js?v=beta3"></script>
 </head>
 <body>
 <a class="skip" href="#game">Skip to game overview</a>
@@ -60,17 +60,20 @@
 <div><small>Private beta · Windows PC</small><h2>Join the <mark>playtest.</mark></h2>
 <p id="status">Help us test Rockport on different PCs. Run a race, shake off a pursuit and tell us where you hit a bug or a drop in frame rate.</p>
 <p>We review applications by hand. Selected drivers receive a private invitation by email. Please keep the test build private.</p>
-<p>Choose Gmail or your email app, then review the draft and press <strong>Send</strong>. Your answers go to <a id="recipient" href="mailto:ja2958110@gmail.com">ja2958110@gmail.com</a> for playtest selection.</p></div>
-<form id="application" hidden>
-<label>Email for your invitation<input name="Email" type="email" autocomplete="email" maxlength="120" required></label>
+<p>When you submit, <a id="recipient" href="https://formsubmit.co/">FormSubmit</a> processes your answers and forwards them to the Rockport team for playtest selection. You may be asked to complete a spam check.</p></div>
+<form id="application" method="post" action="https://formsubmit.co/ja2958110@gmail.com">
+<input type="hidden" name="_subject" value="Rockport | Private beta application">
+<input type="hidden" name="_template" value="table">
+<input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+<label>Email for your invitation<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
 <label>Windows version<select name="Windows" required><option value="">Choose a version</option><option>Windows 11</option><option>Windows 10</option><option>Other</option></select></label>
 <label>Processor<input name="CPU" placeholder="e.g. Ryzen 5 5600" maxlength="60" required></label>
 <label>Graphics card<input name="GPU" placeholder="e.g. GeForce RTX 3060" maxlength="60" required></label>
 <label>Memory (GB)<input name="RAM (GB)" type="number" min="1" max="9999" placeholder="16" required></label>
 <label>Can you report bugs?<select name="Feedback" required><option value="">Choose an answer</option><option>Yes</option><option>No</option></select></label>
 <label>Have you played Most Wanted before? (optional)<textarea name="Experience" rows="3" maxlength="200" placeholder="Tell us about your experience or what you’d like to test."></textarea></label>
-<div><button class="cta" value="gmail">Open Gmail <svg><use href="#arrow"/></svg></button><button class="other" value="app">Use email app</button></div>
-<p role="status"></p>
+<div><button class="cta" type="submit">Submit <svg><use href="#arrow"/></svg></button></div>
+
 </form>
 </section>
 <section id="updates" class="block"><h2>Changelog</h2><details open><summary>0.1.0 &nbsp; / &nbsp; Private test</summary><p>First Windows installer. Includes the standalone player, bundled runtimes, Start Menu and desktop shortcuts, and a choice to keep profiles during removal.</p></details></section>
