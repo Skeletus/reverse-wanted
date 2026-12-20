@@ -46,3 +46,21 @@ document.querySelectorAll('.grid button,.watch').forEach(button => {
 $('#close').onclick = () => viewer.close();
 viewer.onclick = event => { if (event.target === viewer) viewer.close(); };
 viewer.onclose = () => holder.replaceChildren();
+
+const application = $('#application');
+application.addEventListener('submit', event => {
+  event.preventDefault();
+  const address = $('#recipient').textContent;
+  const subject = 'Rockport | Private beta application';
+  const body = Array.from(new FormData(application), ([name, value]) =>
+    name + ': ' + (value.trim() || 'No answer')).join('\r\n');
+  const gmail = event.submitter?.value === 'gmail';
+  const url = gmail
+    ? 'https://mail.google.com/mail/?' + new URLSearchParams({view:'cm', fs:'1', to:address, su:subject, body})
+    : 'mailto:' + address + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  application.querySelector('[role=status]').textContent =
+    'Press Send in your draft to apply. If nothing opened, try the other email option.';
+  if (gmail) window.open(url, '_blank', 'noopener,noreferrer');
+  else window.location.href = url;
+});
+application.hidden = false;
