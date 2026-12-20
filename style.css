@@ -58,7 +58,7 @@ summary{justify-content:space-between;font-size:23px;padding:21px 0}
 summary::-webkit-details-marker{display:none}
 summary:after{content:"+";color:var(--y)}details[open] summary:after{content:"−"}
 details p{margin:0 0 24px}
-#media,#download{background:#141617}
+#media,#playtest{background:#141617}
 .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
 .grid button{grid-column:span 2;position:relative;overflow:hidden;text-align:left}
 .grid button:nth-child(-n+2){grid-column:span 3}
@@ -103,3 +103,11 @@ body{font-size:16px}h2{font-size:11vw}
 }
 @media(max-width:700px){#scene{object-position:69% 50%;height:51%;top:6%}}
 @media(forced-colors:active){h1 b{color:CanvasText}}
+
+.beta{display:inline-block;margin:0 0 12px 4%;padding:5px 12px;border:1px solid var(--y);color:var(--y);font:700 14px/1 Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase;transform:skew(-10deg);background:#08090ad9}
+#playtest ol{padding-left:1.4em}
+#playtest li{margin-bottom:1em}
+#playtest li::marker{color:var(--y);font-weight:bold}
+#form-state{color:var(--y)}
+@media(max-width:700px){.intro .cta{font-size:15px;padding-inline:14px}.intro .cta svg{display:none}.beta{font-size:12px}}
+@media(max-width:380px){.actions{gap:9px}.watch{font-size:13px}.watch i{display:none}}

@@ -18,16 +18,16 @@
 <a class="brand" href="#home"><img src="mark.svg" alt="" width="46" height="40">Rockport<span>Engine</span></a>
 <button id="toggle" aria-controls="nav" aria-expanded="false">Menu ☰</button>
 <nav id="nav" aria-label="Main"><a href="#home">Home</a><a href="#game">The game</a><a href="#media">Media</a><a href="#specs">PC specs</a><a href="#updates">Changelog</a></nav>
-<a class="cta small" aria-describedby="status" href="#download"><svg><use href="#down"/></svg>Download</a>
+<a class="cta small" aria-describedby="status" href="#playtest"><svg><use href="#arrow"/></svg>Early access</a>
 </header>
 <main>
 <section id="home" aria-label="Gameplay highlights">
 <img id="scene" fetchpriority="high" src="media/detail.jpg" alt="Silver and blue BMW M3 GTR in the rain in Rockport">
 <div class="shade"></div>
 <div class="intro">
-<h1 aria-label="Need for Speed Most Wanted Remake"><span>Need for Speed</span><b>Most</b><b>Wanted</b><em>Remake</em></h1>
+<span class="beta">Private beta</span><h1 aria-label="Need for Speed Most Wanted Remake"><span>Need for Speed</span><b>Most</b><b>Wanted</b><em>Remake</em></h1>
 <p>Take back the streets of Rockport.</p>
-<div class="actions"><a class="cta" aria-describedby="status" href="#download"><svg><use href="#down"/></svg>Download now</a>
+<div class="actions"><a class="cta" aria-describedby="status" href="#playtest"><svg><use href="#arrow"/></svg>Request Early Access</a>
 <button class="watch" data-video="sprint"><i></i>Watch gameplay</button></div>
 </div>
 <div class="rail"><a href="#game"><span>↓</span>Scroll to explore</a>
@@ -56,15 +56,18 @@
 <section id="specs" class="block">
 <div><small>PC specifications</small><h2>Tested <mark>on PC.</mark></h2><p>Minimum and recommended specifications are still being tested. These results come from a single standalone streaming benchmark.</p></div>
 <dl><dt>Platform</dt><dd>Windows x64 · Vulkan</dd><dt>Graphics</dt><dd>GeForce RTX 5060 Laptop GPU</dd><dt>Resolution</dt><dd>1280 × 720</dd><dt>Average frame rate</dt><dd>60 FPS</dd><dt>Installed files</dt><dd>2.91 GB plus setup overhead</dd></dl></section>
-<section id="download" class="block"><div><small>Windows PC</small><h2>Download</h2>
-<p id="status">Private test build only. A public download and release date have yet to be announced.</p>
-<a class="cta" id="file" hidden download><svg><use href="#down"/></svg>Download Setup.exe</a></div>
-<div><h3>Setup.exe &nbsp; / &nbsp; v0.1.0 &nbsp; / &nbsp; 2.71 GB</h3>
-<small>SHA-256</small><code>C7DC090018E7286068EB7ECD00733A942C3FA49F9C7D24E402558D34F2C1A461</code>
-<details><summary>Installation instructions</summary><ol><li>Once available, download Setup.exe. In PowerShell, run <kbd>Get-FileHash .\Setup.exe</kbd> in your download folder and compare the SHA-256 value above.</li><li>If it matches, open Setup.exe and choose an installation folder and shortcuts.</li><li>Select Launch Game. Start a new career or continue from your saved profile.</li></ol></details></div></section>
+<section id="playtest" class="block">
+<div><small>Private beta · Windows PC</small><h2>Join the <mark>playtest.</mark></h2>
+<p id="status">Help us test Rockport on different PCs. Run a race, shake off a pursuit and tell us where you hit a bug or a drop in frame rate.</p>
+<p id="form-state">Applications are opening soon. The installer is available by invitation only.</p></div>
+<div><h3>How it works</h3>
+<ol><li>Share your email, Windows version, CPU, graphics card and RAM in the application.</li>
+<li>Tell us about your experience with Most Wanted and whether you can report bugs.</li>
+<li>We review requests manually. Selected testers receive a private invitation by email.</li></ol>
+<p>Applying doesn’t guarantee access. Please keep the test build private.</p></div>
+</section>
 <section id="updates" class="block"><h2>Changelog</h2><details open><summary>0.1.0 &nbsp; / &nbsp; Private test</summary><p>First Windows installer. Includes the standalone player, bundled runtimes, Start Menu and desktop shortcuts, and a choice to keep profiles during removal.</p></details></section>
 </main>
 <footer><a class="brand" href="#home"><img src="mark.svg" alt="" width="46" height="40">Rockport<span>Engine</span></a><p>Developed by the Rockport project contributors. Powered by Rockport Engine.</p><p>Independent fan project. Unaffiliated with Electronic Arts or BMW. Need for Speed and Most Wanted are trademarks of Electronic Arts. Vehicle names, logos and other assets belong to their respective owners.</p></footer>
 <dialog aria-label="Gameplay viewer"><button aria-label="Close viewer" id="close">×</button><div></div></dialog>
 </body></html>
-
